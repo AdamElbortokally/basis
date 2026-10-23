@@ -1,0 +1,498 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { EvidenceLegend, Meter } from "../../../components/Evidence.tsx";
+import { Matcher } from "../../../components/Matcher.tsx";
+import { PhoneIllustration } from "../../../components/PhoneIllustration.tsx";
+import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../../../components/Scores.tsx";
+import { TermText } from "../../../components/Term.tsx";
+import { allPairs, formatDate, formatMonth, getPhone, pairSlug, phones } from "../../../lib/phones.ts";
+import { assessmentLabel, scorePhone } from "../../../lib/scoring.ts";
+import { SITE } from "../../../lib/site.ts";
+import { CATEGORY_IDS } from "../../../lib/types.ts";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return phones.map((p) => ({ slug: p.identity.slug }));
+}
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const p = getPhone(slug);
+  if (!p) return {};
+  const title = `${p.identity.model} — what it actually lets you do`;
+  const description = `${p.verdict.headline} Evidence-led Basis analysis of the ${p.identity.brand} ${p.identity.model}: computed scores, sources and limits.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/phones/${slug}/` },
+    openGraph: { title: `${title} | Basis`, description, url: `/phones/${slug}/`, type: "article" },
+  };
+}
+
+const USE_NAMES = { photography: "Photography", video: "Video", gaming: "Gaming", productivity: "Productivity", battery: "Battery" } as const;
+
+export default async function PhonePage({ params }: Props) {
+  const { slug } = await params;
+  const p = getPhone(slug);
+  if (!p) notFound();
+  const s = scorePhone(p);
+  const cats = CATEGORY_IDS.map((c) => s.groups[c]);
+  const top = s.topUseCases[0] ?? "photography";
+  const topChain = p.useCases[top].chain;
+  const releaseSrc = p.sources.find((x) => x.id === p.identity.releaseSourceId);
+  const compareLinks = allPairs().filter(([a, b]) => a === p || b === p);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${p.identity.brand} ${p.identity.model}`,
+    brand: { "@type": "Brand", name: p.identity.brand },
+    category: "Smartphone",
+    releaseDate: p.identity.released,
+    description: p.verdict.headline,
+    url: `${SITE.url}/phones/${p.identity.slug}/`,
+    subjectOf: {
+      "@type": "WebPage",
+      name: `Basis analysis of the ${p.identity.model}`,
+      dateModified: p.analysisUpdated,
+      publisher: { "@type": "Organization", name: "Basis" },
+    },
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      <section className="hero section-shell" aria-labelledby="phone-title">
+        <p className="eyebrow">Phone intelligence, not spec sheets</p>
+        <div className="hero-layout">
+          <div className="hero-copy">
+            <p className="brand">{p.identity.brand}</p>
+            <h1 id="phone-title">{p.identity.model}</h1>
+            <p className="meta">
+              {p.pricing.display} · Released {formatDate(p.identity.released)}
+              {releaseSrc?.url ? (
+                <>
+                  {" "}
+                  ·{" "}
+                  <a className="text-link" href={releaseSrc.url} target="_blank" rel="noopener noreferrer">
+                    source
+                  </a>
+                </>
+              ) : null}
+            </p>
+            <p className="verdict">{p.verdict.headline}</p>
+            <ul className="tags" aria-label="Best for">
+              <li>
+                <b>Best for:</b>
+              </li>
+              {s.topUseCases.map((c) => (
+                <li key={c}>
+                  {USE_NAMES[c]} · {s.groups[c].score?.toFixed(1)}
+                </li>
+              ))}
+            </ul>
+            <div className="overall">
+              <strong>{s.overall?.toFixed(1) ?? "—"}</strong>
+              <span>
+                Overall Basis read · {assessmentLabel(s.overall)}
+                <br />
+                Mean of the five computed use-case scores
+              </span>
+            </div>
+            <Meter value={s.coverage} label="Overall evidence coverage" />
+            <p className="updated">Basis analysis updated {formatMonth(p.analysisUpdated)}. Figures are not live and may change with new testing.</p>
+            <p style={{ marginTop: 18 }}>
+              <a className="text-link" href="#fit">
+                Match it to your priorities <span>↓</span>
+              </a>
+            </p>
+          </div>
+          <PhoneIllustration phone={p} />
+        </div>
+      </section>
+
+      <section className="basis-moment section-shell" aria-labelledby="chain-title">
+        <div>
+          <p className="eyebrow">The Basis chain · {USE_NAMES[top]}</p>
+          <h2 id="chain-title">What the hardware means in practice.</h2>
+        </div>
+        <ol className="hero-chain">
+          <li>
+            <b>Specification</b>
+            <span>
+              <TermText text={topChain.spec} />
+            </span>
+          </li>
+          <li>
+            <b>Hardware</b>
+            <span>
+              <TermText text={topChain.hardware} />
+            </span>
+          </li>
+          <li>
+            <b>Capability</b>
+            <span>{topChain.capability}</span>
+          </li>
+          <li>
+            <b>Real-world benefit</b>
+            <span>{topChain.benefit}</span>
+          </li>
+          <li>
+            <b>Best use case</b>
+            <span>{topChain.bestFor}</span>
+          </li>
+        </ol>
+      </section>
+
+      <section className="score-strip section-shell" aria-labelledby="score-heading">
+        <div>
+          <p className="eyebrow">Basis read</p>
+          <h2 id="score-heading">Five computed scores.</h2>
+          <p className="fine-print">
+            Each score is computed from the evidenced factors in its table below. Tap a score for a one-line explanation. Evidence coverage
+            shows how much of the score's weight has verified evidence.
+          </p>
+        </div>
+        <ScoreGrid groups={cats} />
+      </section>
+
+      <section id="fit" className="matcher" aria-labelledby="fit-title">
+        <div className="matcher-inner section-shell">
+          <div className="matcher-intro">
+            <p className="eyebrow">Your fit</p>
+            <h2 id="fit-title">Does it fit what you'll actually do?</h2>
+            <p>
+              Set your priorities. Your fit is the weighted average of this phone's computed scores for them — the formula is shown under
+              the result.
+            </p>
+          </div>
+          <div className="matcher-panel">
+            <Matcher phones={phones} focusSlug={p.identity.slug} />
+          </div>
+        </div>
+      </section>
+
+      <section className="deep-dives section-shell" aria-labelledby="deep-dives-title">
+        <div className="section-heading">
+          <p className="eyebrow">The practical read</p>
+          <h2 id="deep-dives-title">What the hardware gives you.</h2>
+          <p>Specifications are only the starting point. Each section makes the reasoning, evidence and limits visible.</p>
+          <EvidenceLegend />
+        </div>
+        {cats.map((g, i) => {
+          const u = p.useCases[g.id as keyof typeof p.useCases];
+          return (
+            <article className="use-case" id={g.id} key={g.id}>
+              <div className="use-index">
+                0{i + 1}
+                <span>
+                  <ScoreNumber group={g} />
+                  <small>{g.score === null ? "not scored" : "/10 computed"}</small>
+                </span>
+                <em>{g.coverage}% evidence</em>
+              </div>
+              <div className="use-body">
+                <h3>{g.name}</h3>
+                <p className="lead">
+                  <TermText text={u.summary} />
+                </p>
+                <div className="detail-grid">
+                  <div>
+                    <p className="detail-label">What it can actually do</p>
+                    <p>
+                      {u.chain.capability}. {u.chain.benefit}.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="detail-label">Best scenarios</p>
+                    <ul>
+                      {u.scenarios.map((sc) => (
+                        <li key={sc}>{sc}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <div className="reasoning">
+                  <p className="detail-label">The Basis chain</p>
+                  <ol>
+                    <li>
+                      <b>Specification</b>
+                      <span>
+                        <TermText text={u.chain.spec} />
+                      </span>
+                    </li>
+                    <li>
+                      <b>Hardware</b>
+                      <span>
+                        <TermText text={u.chain.hardware} />
+                      </span>
+                    </li>
+                    <li>
+                      <b>Capability</b>
+                      <span>{u.chain.capability}</span>
+                    </li>
+                    <li>
+                      <b>Real-world benefit</b>
+                      <span>{u.chain.benefit}</span>
+                    </li>
+                    <li>
+                      <b>Best use case</b>
+                      <span>{u.chain.bestFor}</span>
+                    </li>
+                  </ol>
+                </div>
+                <p className="limitations">
+                  <b>Where this stops being true</b>
+                  <TermText text={u.limitations} />
+                </p>
+                <details>
+                  <summary>
+                    Evidence &amp; scoring <span aria-hidden="true">+</span>
+                  </summary>
+                  <div className="evidence">
+                    <p>
+                      <b>Evidence coverage: {g.coverage}%</b> of weighted factors have verified evidence. Manufacturer claims are labelled as
+                      claims and never shown as measurements.
+                    </p>
+                    <EvidenceTable group={g} />
+                    <CalcPanel group={g} />
+                  </div>
+                </details>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+
+      <section className="section section-shell" aria-labelledby="extra-title">
+        <div className="split">
+          <div className="split-intro">
+            <p className="eyebrow">Matcher-only reads</p>
+            <h2 id="extra-title">Travel, AI and value.</h2>
+            <p>These feed Find My Phone. They use the same computed method and show their gaps.</p>
+          </div>
+          <div className="extra-groups">
+            {(["travel", "ai", "value"] as const).map((id) => {
+              const g = s.groups[id];
+              return (
+                <article key={id}>
+                  <p className="detail-label">{g.name}</p>
+                  <h3>
+                    <ScoreNumber group={g} /> {g.score !== null ? <small style={{ fontSize: 13 }}>/10</small> : null}
+                  </h3>
+                  <p>{g.explanation}</p>
+                  <Meter value={g.coverage} />
+                  <details>
+                    <summary>
+                      Evidence &amp; scoring <span aria-hidden="true">+</span>
+                    </summary>
+                    <EvidenceTable group={g} />
+                    <CalcPanel group={g} />
+                  </details>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell" aria-labelledby="sw-title">
+        <h2 id="sw-title" className="visually-hidden">
+          Strengths and limitations
+        </h2>
+        <div className="sw-grid">
+          <div>
+            <p className="section-kicker">Strengths</p>
+            <h3>Where it earns its place.</h3>
+            <ul>
+              {p.strengths.map((x) => (
+                <li key={x}>
+                  <TermText text={x} />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lim">
+            <p className="section-kicker" style={{ color: "var(--warn)" }}>
+              Limitations
+            </p>
+            <h3>Where it falls short.</h3>
+            <ul>
+              {p.weaknesses.map((x) => (
+                <li key={x}>
+                  <TermText text={x} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell" aria-labelledby="verdict-title">
+        <div className="split">
+          <div>
+            <p className="eyebrow">Basis verdict</p>
+            <h2 id="verdict-title">The short answer.</h2>
+          </div>
+          <div className="verdict-grid">
+            <article>
+              <h3>Best for</h3>
+              <ul>
+                {p.verdict.bestFor.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </article>
+            <article className="warn">
+              <h3>Avoid if</h3>
+              <ul>
+                {p.verdict.avoidIf.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </article>
+            <article>
+              <h3>Reason to buy</h3>
+              <p>{p.verdict.reasonToBuy}</p>
+            </article>
+            <article className="warn">
+              <h3>Reason not to</h3>
+              <p>{p.verdict.reasonNotTo}</p>
+            </article>
+            <article>
+              <h3>Biggest overlooked advantage</h3>
+              <p>{p.verdict.overlookedAdvantage}</p>
+            </article>
+            <article className="warn">
+              <h3>Biggest overlooked weakness</h3>
+              <p>{p.verdict.overlookedWeakness}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell" aria-labelledby="specs-title">
+        <div className="split">
+          <div className="split-intro">
+            <p className="eyebrow">Full specifications</p>
+            <h2 id="specs-title">The raw inputs.</h2>
+            <p>Every row links to where it came from. {p.pricing.note}</p>
+          </div>
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Full specifications">
+            <table className="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Specification</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                {p.specs.map((row, i) => {
+                  const src = p.sources.find((x) => x.id === row.sourceId);
+                  const newGroup = i === 0 || p.specs[i - 1].group !== row.group;
+                  return (
+                    <SpecRows key={`${row.group}-${row.label}-${i}`} group={newGroup ? row.group : null}>
+                      <tr>
+                        <td>{row.label}</td>
+                        <td>
+                          <TermText text={row.value} />
+                        </td>
+                        <td>
+                          {src?.url && src.status === "verified" ? (
+                            <a href={src.url} target="_blank" rel="noopener noreferrer">
+                              {src.publisher}
+                            </a>
+                          ) : src ? (
+                            <span className="status-unavail">{src.publisher} (unavailable)</span>
+                          ) : (
+                            "—"
+                          )}
+                        </td>
+                      </tr>
+                    </SpecRows>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell" aria-labelledby="regions-title">
+        <div className="section-heading" style={{ marginBottom: 28 }}>
+          <p className="eyebrow">Regional notes</p>
+          <h2 id="regions-title">What changes where you buy it.</h2>
+          <p>SIM configuration, bands, charging and availability differ by market. Check the exact model before buying or travelling.</p>
+        </div>
+        <div className="region-grid">
+          {(
+            [
+              ["us", "United States"],
+              ["europe", "Europe"],
+              ["middleEast", "Middle East"],
+              ["asia", "Asia"],
+            ] as const
+          ).map(([k, label]) => {
+            const r = p.regional[k];
+            return (
+              <article key={k}>
+                <h3>{label}</h3>
+                <dl>
+                  <dt>SIM</dt>
+                  <dd>{r.sim}</dd>
+                  <dt>Bands</dt>
+                  <dd>{r.bands}</dd>
+                  <dt>Charging</dt>
+                  <dd>{r.charging}</dd>
+                  <dt>Availability</dt>
+                  <dd>{r.availability}</dd>
+                </dl>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="compare section-shell" aria-labelledby="cmp-title">
+        <div>
+          <p className="eyebrow">Comparison</p>
+          <h2 id="cmp-title">Compare by what changes for you.</h2>
+        </div>
+        <div>
+          <ul className="pair-list">
+            {compareLinks.map(([a, b]) => {
+              const other = a === p ? b : a;
+              return (
+                <li key={pairSlug(a, b)}>
+                  <a href={`/compare/${pairSlug(a, b)}/`}>
+                    {p.identity.model} vs {other.identity.model} →
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="fine-print">
+            All {p.sources.length} sources for this phone are listed on the <a className="text-link" href={`/sources/#${p.identity.slug}`}>sources page</a>.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function SpecRows({ group, children }: { group: string | null; children: React.ReactNode }) {
+  return (
+    <>
+      {group ? (
+        <tr className="spec-group">
+          <td colSpan={3}>{group}</td>
+        </tr>
+      ) : null}
+      {children}
+    </>
+  );
+}

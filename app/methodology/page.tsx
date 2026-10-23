@@ -1,0 +1,206 @@
+import type { Metadata } from "next";
+import { EvidenceLegend } from "../../components/Evidence.tsx";
+import { FACTORS, GROUPS } from "../../lib/rubrics.ts";
+import { PRIORITY_IDS } from "../../lib/types.ts";
+
+export const metadata: Metadata = {
+  title: "Methodology — how Basis scores phones",
+  description:
+    "What Basis measures, how computed scores work, the evidence hierarchy, claims vs measurements, missing data, evidence coverage and why Basis doesn't rank raw specs.",
+  alternates: { canonical: "/methodology/" },
+  openGraph: { title: "Methodology | Basis", description: "How Basis turns sourced evidence into inspectable scores.", url: "/methodology/" },
+};
+
+export default function Methodology() {
+  return (
+    <>
+      <section className="page-head section-shell">
+        <p className="eyebrow">Methodology</p>
+        <h1>Scores should be inspectable.</h1>
+        <p className="lede">A specification is not the outcome. It is the starting point of the analysis. This page explains every step from a source to a score.</p>
+      </section>
+
+      <section className="section section-shell">
+        <div className="split">
+          <div>
+            <p className="eyebrow">01</p>
+            <h2>What Basis measures</h2>
+          </div>
+          <div className="prose">
+            <p>
+              Basis starts with a use case — photography, video, gaming, productivity, battery — and asks what hardware enables it and what
+              that changes for an owner. Every phone page follows the same chain: <b>specification → hardware → capability → real-world benefit
+              → best use case</b>.
+            </p>
+            <p>
+              Travel, AI and value are additional reads used by Find My Phone. They use the same method but are not full deep dives.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell">
+        <div className="split">
+          <div>
+            <p className="eyebrow">02</p>
+            <h2>How scores work</h2>
+          </div>
+          <div className="prose">
+            <p>Scores are computed, never typed. Three steps:</p>
+            <ol>
+              <li>
+                <b>Rate each factor.</b> A fixed rubric turns a sourced value into a 0–10 rating. The same rubric applies to every phone, so a
+                rating means the same thing everywhere.
+              </li>
+              <li>
+                <b>Weight and average.</b> Category score = Σ(weight × rating) ÷ Σ(weights of evidenced factors).
+              </li>
+              <li>
+                <b>Report coverage.</b> Evidence coverage = evidenced weight ÷ total weight. It sits next to every score.
+              </li>
+            </ol>
+            <p>
+              The overall read on a phone page is the plain mean of its five use-case scores. Every score on the site opens a &ldquo;How
+              this score was calculated&rdquo; panel with the actual numbers.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell">
+        <div className="split">
+          <div>
+            <p className="eyebrow">03</p>
+            <h2>The evidence hierarchy</h2>
+          </div>
+          <div className="prose">
+            <p>Every figure carries one of five evidence types, always shown separately:</p>
+            <EvidenceLegend />
+            <ul className="hierarchy">
+              <li>
+                <b>Independent measurement</b>
+                <span>A third party tested the phone: battery runtime (GSMArena), benchmarks (Notebookcheck, GSMArena), camera tests (DXOMARK).</span>
+              </li>
+              <li>
+                <b>Official specification</b>
+                <span>A fact the manufacturer lists on its spec sheet: sensor size, refresh rate, capacity, price.</span>
+              </li>
+              <li>
+                <b>Manufacturer claim</b>
+                <span>A benefit or feature the manufacturer asserts but that has not been independently tested here, such as a cooling design or an update promise.</span>
+              </li>
+              <li>
+                <b>Basis analysis</b>
+                <span>Our interpretation: the reasoning chains, verdicts and the rubrics themselves.</span>
+              </li>
+              <li>
+                <b>Data pending</b>
+                <span>Not published, not tested, or not verifiable. Excluded from scores.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell">
+        <div className="split">
+          <div>
+            <p className="eyebrow">04</p>
+            <h2>Claims vs measurements</h2>
+          </div>
+          <div className="prose">
+            <p>
+              A manufacturer claim is never displayed as a measurement. &ldquo;Up to 40% better sustained performance&rdquo; is a claim;
+              a 3DMark stress-test stability figure from a reviewer is a measurement. Validation fails the build if a figure labelled
+              independent comes from the manufacturer itself.
+            </p>
+            <p>
+              Figures that appear only in third-party spec databases — for example a battery capacity a manufacturer does not publish — are
+              neither official nor measured. Basis shows them in a note and leaves the factor pending.
+            </p>
+            <p>
+              Marketing terms such as &ldquo;optical-quality&rdquo; zoom describe crops of a sensor. Basis scores native optical zoom only.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell">
+        <div className="split">
+          <div>
+            <p className="eyebrow">05</p>
+            <h2>Missing data and evidence coverage</h2>
+          </div>
+          <div className="prose">
+            <p>
+              A missing test stays &ldquo;Data pending&rdquo;. It is removed from the score and lowers evidence coverage instead of being filled
+              with an estimate. A factor whose source link could not be verified is treated the same way.
+            </p>
+            <p>
+              So a phone can score well on 60% coverage. Read the two numbers together: the score says how good the evidence looks; coverage
+              says how much evidence there is. When sources or regions disagree — battery capacity often differs between China and global
+              models — both figures are shown and the note says which one is scored (for capacity, the lower one).
+            </p>
+            <p>Find My Phone excludes priorities with no scored data and says so, rather than guessing.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell">
+        <div className="split">
+          <div>
+            <p className="eyebrow">06</p>
+            <h2>Why Basis doesn&rsquo;t rank raw specs</h2>
+          </div>
+          <div className="prose">
+            <p>
+              A bigger number is not always a better phone. A larger battery can last less than a smaller one in a more efficient phone; a
+              vapor chamber can still throttle; a 200MP sensor can produce worse photos than a 50MP one. That is why measured outcomes —
+              endurance, sustained performance, camera tests — carry the largest weights, and specs carry less.
+            </p>
+            <p>Basis does not publish a single ranked list. It answers what a phone lets you do, and for whom.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell" aria-labelledby="rubrics-title">
+        <div className="section-heading" style={{ marginBottom: 24 }}>
+          <p className="eyebrow">07 · The rubrics</p>
+          <h2 id="rubrics-title">Every weight and threshold.</h2>
+          <p>These are Basis analysis choices. They are published so you can disagree with them precisely.</p>
+        </div>
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Rubrics and weights">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Priority</th>
+                <th scope="col">Factor</th>
+                <th scope="col">Weight</th>
+                <th scope="col">Rubric</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRIORITY_IDS.flatMap((id) =>
+                GROUPS[id].factors.map((f, i) => (
+                  <tr key={`${id}-${f.key}`}>
+                    <td>{i === 0 ? GROUPS[id].name : ""}</td>
+                    <td>
+                      {FACTORS[f.key].name}
+                      <small>{FACTORS[f.key].meaning}</small>
+                    </td>
+                    <td className="num">{f.weight}%</td>
+                    <td>{FACTORS[f.key].rubricNote}</td>
+                  </tr>
+                )),
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p className="fine-print">
+          Value is price-based: it rates the US launch price only. Find it next to the other scores rather than as a verdict on its own. See
+          also the <a className="text-link" href="/sources/">full source list</a>.
+        </p>
+      </section>
+    </>
+  );
+}

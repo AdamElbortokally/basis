@@ -1,0 +1,63 @@
+# Adding a phone to Basis
+
+Adding a phone is a data-only task:
+
+1. Create `data/phones/<slug>.ts` that default-exports a `PhoneData` object (see `lib/types.ts`).
+2. Add one import line to `data/phones/index.ts`.
+3. Run `npm run validate`, then `npm run build`.
+
+No component, page or rubric changes. Scores, compare pages, the matcher, the sitemap and the sources page all update automatically.
+
+## Data rules (non-negotiable)
+
+- Never invent a spec, benchmark, battery test, temperature, price, release date, update guarantee or URL.
+- Only released phones. `identity.released` must be a past date backed by `releaseSourceId`.
+- Research order: the manufacturer's own pages first, then GSMArena, PhoneArena, Notebookcheck, NanoReview, DXOMARK.
+- Every URL in `sources` must be one you actually opened and confirmed contains the figure. If you can't confirm a link, set `status: "unavailable"`, `url: null` and explain in `note`. Factors citing an unavailable source are excluded from scoring automatically.
+- If sources or regions disagree (battery capacity by region is common), put the scored figure in `value`/`measure` (the lower figure for capacity), add the other in `variants`, and say which one is scored in `note`.
+- Scores are never typed. They are computed from `factors` using `lib/rubrics.ts`.
+
+## Evidence types
+
+| Evidence | Use when | `reportedBy` |
+|---|---|---|
+| `Official specification` | The manufacturer's spec sheet / product page states it as a fact (sensor size, mAh, Hz, RAM, price). | `manufacturer` |
+| `Manufacturer claim` | The manufacturer asserts a performance or feature benefit (e.g. "vapor chamber", "up to X hours", update promises from press releases). | `manufacturer` |
+| `Independent measurement` | A third party measured it (GSMArena battery test, Notebookcheck 3DMark/Geekbench, DXOMARK). Source publisher must not be the brand. | `independent` |
+| `Basis analysis` | Basis's own interpretation. Rarely used in factors. | `basis` |
+| `Data pending` | Not available or not verifiable. `measure: null`, `sourceId: null`, `date: null`. Use `note` to say why (e.g. "Apple does not publish capacity; GSMArena lists 4,252mAh from regulatory filings — not scored"). | `none` |
+
+A figure that only appears in a third-party **spec database** (not the manufacturer, not a test) is **not** an official spec and **not** a measurement → `Data pending`, with the reported figure mentioned in `note`.
+
+## Factor keys and `measure` formats
+
+| Key | measure |
+|---|---|
+| `main-sensor-size` | decimal inch-type: 1/1.28" → `0.781`, 1/1.3" → `0.769`, 1" → `1.0` |
+| `telephoto-optical-zoom` | longest **native** optical zoom vs main, number (e.g. `5`). Not "optical-quality" crops. |
+| `ultrawide-resolution` | MP number |
+| `independent-camera-score` | DXOMARK Camera overall points |
+| `max-4k-framerate` | fps number (e.g. `120`) |
+| `pro-video-formats` | `"none"` / `"log"` / `"log-and-raw"` |
+| `independent-video-score` | DXOMARK Camera video sub-score |
+| `display-refresh-rate` | Hz number |
+| `cooling-design` | `"graphite"` / `"vapor-chamber"` (Manufacturer claim) |
+| `gpu-benchmark` | 3DMark Wild Life Extreme (unlimited / offscreen if both) points |
+| `sustained-performance` | 3DMark Wild Life Extreme Stress Test stability % |
+| `display-size` | inches number |
+| `ram` | GB of the base model |
+| `base-storage` | GB of the base model |
+| `software-support-years` | years of OS+security updates committed in writing by the manufacturer |
+| `cpu-benchmark` | Geekbench 6 multi-core points |
+| `battery-capacity` | mAh (rated/typical as published) |
+| `wired-charging` | W |
+| `wireless-charging` | W |
+| `independent-endurance` | GSMArena Active Use Score in hours (e.g. 15h 32m → `15.53`) |
+| `esim-support` | `"physical-only"` / `"esim-only"` / `"physical-and-esim"` — score the most restrictive major-market model, note the others |
+| `satellite-messaging` | `"none"` / `"emergency-only"` / `"messaging"` |
+| `ai-benchmark` | always `Data pending` for now |
+| `launch-price-usd` | USD number; must equal `pricing.launchPriceUSD` |
+
+## Writing the analysis text
+
+`useCases`, `strengths`, `weaknesses` and `verdict` are Basis analysis. They may only restate or reason from facts that appear in this file's specs/factors. If a test is pending, say so ("long-session thermals are not yet independently measured") rather than implying a result.

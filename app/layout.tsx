@@ -1,0 +1,57 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { Header } from "../components/Header.tsx";
+import { FOOTER_NAV, SITE } from "../lib/site.ts";
+import "./reference.css";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: { default: "Basis — Technology, translated.", template: "%s | Basis" },
+  description: "Basis explains what smartphone hardware actually lets you do — evidence-led, with every score's reasoning and sources visible.",
+  openGraph: { siteName: "Basis", type: "website", locale: "en_US" },
+  twitter: { card: "summary" },
+};
+
+export const viewport: Viewport = { themeColor: "#f5f3ed", width: "device-width", initialScale: 1 };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <footer className="site-footer">
+          <div className="foot-top">
+            <div>
+              <a className="logo" href="/">
+                Basis<span>.</span>
+              </a>
+              <p className="tagline">{SITE.tagline}</p>
+            </div>
+            <nav aria-label="Footer navigation">
+              {FOOTER_NAV.map((n) => (
+                <a key={n.href} href={n.href}>
+                  {n.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+          <p className="disclaimer">{SITE.disclaimer}</p>
+        </footer>
+      </body>
+    </html>
+  );
+}

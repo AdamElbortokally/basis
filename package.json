@@ -1,0 +1,25 @@
+{
+  "name": "basis",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.ts",
+    "test:scoring": "node scripts/test-scoring.ts",
+    "dev": "next dev",
+    "build": "npm run validate && npm run test:scoring && next build",
+    "serve": "npx --yes serve out -l 4173",
+    "build:portable": "npm run build && node scripts/make-portable.mjs out out-portable"
+  },
+  "dependencies": {
+    "next": "16.4.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}

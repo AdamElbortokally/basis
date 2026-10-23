@@ -1,0 +1,66 @@
+// Scoring tests: rubric math on a synthetic fixture, then a run over real phones.
+import assert from "node:assert/strict";
+import { phones } from "../data/phones/index.ts";
+import { FACTORS } from "../lib/rubrics.ts";
+import { rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import { matchPhones } from "../lib/matcher.ts";
+import type { PhoneData } from "../lib/types.ts";
+
+// 1. Rubric math
+assert.equal(rateFactor(FACTORS["display-refresh-rate"], 60), 0);
+assert.equal(rateFactor(FACTORS["display-refresh-rate"], 144), 10);
+assert.equal(rateFactor(FACTORS["display-refresh-rate"], 120), 7.1);
+assert.equal(rateFactor(FACTORS["display-refresh-rate"], 200), 10, "clamped high");
+assert.equal(rateFactor(FACTORS["launch-price-usd"], 1150), 5, "inverted rubric");
+assert.equal(rateFactor(FACTORS["pro-video-formats"], "log"), 8);
+assert.equal(rateFactor(FACTORS["pro-video-formats"], "bogus"), null);
+assert.equal(rateFactor(FACTORS["ram"], "12"), null, "string on numeric rubric is rejected");
+
+// 2. Group score: pending factors excluded from score, lower coverage; unverified sources excluded
+const fixture = {
+  sources: [
+    { id: "ok", name: "x", publisher: "Lab", url: "https://example.com", accessed: "2026-10", status: "verified" },
+    { id: "bad", name: "y", publisher: "Lab", url: null, accessed: "2026-10", status: "unavailable", note: "dead" },
+  ],
+  factors: {
+    "display-refresh-rate": { value: "120Hz", measure: 120, evidence: "Official specification", reportedBy: "manufacturer", sourceId: "ok", date: "2026-01" },
+    "cooling-design": { value: "Vapor chamber", measure: "vapor-chamber", evidence: "Manufacturer claim", reportedBy: "manufacturer", sourceId: "ok", date: "2026-01" },
+    "gpu-benchmark": { value: "5000", measure: 5000, evidence: "Independent measurement", reportedBy: "independent", sourceId: "bad", date: "2026-01" },
+    "sustained-performance": { value: "Pending", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null },
+  },
+} as unknown as PhoneData;
+
+const g = scoreGroup(fixture, "gaming");
+// counted: refresh (15 × 7.1) + cooling (10 × 8) → (106.5 + 80) / 25 = 7.46 → 7.5
+assert.equal(g.score, 7.5);
+assert.equal(g.coverage, 25);
+assert.equal(g.factors.find((f) => f.key === "gpu-benchmark")?.exclusion, "Source could not be verified.");
+console.log("✓ fixture gaming:", g.formula, `| coverage ${g.coverage}%`);
+
+const empty = scoreGroup(fixture, "ai");
+assert.equal(empty.score, null);
+assert.equal(empty.coverage, 0);
+console.log("✓ fixture ai:", empty.explanation);
+
+// 3. Real phones
+if (phones.length < 2) console.log(`(only ${phones.length} real phone(s) registered — add more to run the comparison check)`);
+for (const p of phones.slice(0, 2)) {
+  const s = scorePhone(p);
+  console.log(`\n${p.identity.model} — overall ${s.overall ?? "n/a"}, coverage ${s.coverage}%`);
+  for (const gr of Object.values(s.groups)) {
+    console.log(`  ${gr.name.padEnd(13)} ${String(gr.score ?? "—").padStart(4)}  cov ${String(gr.coverage).padStart(3)}%  ${gr.formula}`);
+    for (const f of gr.factors) {
+      if (f.counted) assert.ok(f.rating !== null && f.rating >= 0 && f.rating <= 10);
+      else assert.equal(f.rating, null);
+    }
+  }
+}
+
+// 4. Matcher
+if (phones.length >= 2) {
+  const res = matchPhones(phones, { photography: 3, battery: 2, ai: 1 });
+  assert.ok(res.ranked.length === phones.length);
+  assert.ok(res.unscored.includes("ai"), "AI has no scored data and must be reported as such");
+  console.log(`\n✓ matcher: best ${res.ranked[0].phone.identity.model} ${res.ranked[0].fit}% — unscored priorities: ${res.unscored.join(", ")}`);
+}
+console.log("\nAll scoring tests passed.");

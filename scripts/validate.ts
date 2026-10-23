@@ -1,0 +1,167 @@
+// Data validation. Runs before every build (`npm run build`) and fails it on any error.
+import { readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import { phones } from "../data/phones/index.ts";
+import { glossary } from "../data/glossary.ts";
+import { FACTORS, GROUPS } from "../lib/rubrics.ts";
+import { rateFactor, scorePhone } from "../lib/scoring.ts";
+import { CATEGORY_IDS, EVIDENCE_TYPES, FACTOR_KEYS } from "../lib/types.ts";
+import type { PhoneData } from "../lib/types.ts";
+
+const errors: string[] = [];
+const warnings: string[] = [];
+const err = (p: string, m: string) => errors.push(`✗ [${p}] ${m}`);
+const warn = (p: string, m: string) => warnings.push(`! [${p}] ${m}`);
+const filled = (s: unknown) => typeof s === "string" && s.trim().length > 0;
+const MONTH = /^\d{4}-\d{2}$/;
+const DATE = /^\d{4}-\d{2}(-\d{2})?$/;
+const today = new Date().toISOString().slice(0, 10);
+
+if (process.env.NODE_ENV === "production") {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!siteUrl || !/^https:\/\/[^/]+/i.test(siteUrl))
+    err("site", "NEXT_PUBLIC_SITE_URL must be an absolute https URL for a production build");
+}
+
+// Registry sanity
+for (const [id, g] of Object.entries(GROUPS)) {
+  const sum = g.factors.reduce((s, f) => s + f.weight, 0);
+  if (sum !== 100) err("rubrics", `group ${id} weights sum to ${sum}, expected 100`);
+  for (const f of g.factors) if (!FACTORS[f.key]) err("rubrics", `group ${id} references unknown factor ${f.key}`);
+}
+
+// Every phone file must be registered in index.ts
+const here = dirname(fileURLToPath(import.meta.url));
+const phoneDir = join(here, "..", "data", "phones");
+const files = readdirSync(phoneDir).filter((f) => f.endsWith(".ts") && f !== "index.ts");
+const slugs = new Set<string>();
+for (const f of files) {
+  const slug = f.replace(/\.ts$/, "");
+  if (!phones.some((p) => p.identity.slug === slug)) err("index", `${f} is not registered in data/phones/index.ts`);
+}
+
+function checkPhone(p: PhoneData) {
+  const id = p.identity?.slug ?? "unknown";
+  if (slugs.has(id)) err(id, "duplicate slug");
+  slugs.add(id);
+  if (!/^[a-z0-9-]+$/.test(id)) err(id, "slug must be lowercase letters, digits and hyphens");
+  if ("score" in (p as object) || JSON.stringify(p).includes('"score"')) err(id, "phone data must not contain hand-typed scores");
+
+  // identity
+  for (const k of ["brand", "model", "announced", "released", "displaySize", "weight"] as const)
+    if (!filled(p.identity[k])) err(id, `identity.${k} is empty`);
+  if (!DATE.test(p.identity.released)) err(id, "identity.released must be YYYY-MM or YYYY-MM-DD");
+  else if (p.identity.released > today) err(id, `released ${p.identity.released} is in the future — only released phones are allowed`);
+
+  // sources
+  const sourceIds = new Set<string>();
+  for (const s of p.sources) {
+    if (sourceIds.has(s.id)) err(id, `duplicate source id ${s.id}`);
+    sourceIds.add(s.id);
+    if (!filled(s.name) || !filled(s.publisher)) err(id, `source ${s.id} missing name/publisher`);
+    if (!MONTH.test(s.accessed)) err(id, `source ${s.id} accessed must be YYYY-MM`);
+    if (s.status === "verified" && !(s.url && /^https:\/\//.test(s.url))) err(id, `source ${s.id} is verified but has no https URL`);
+    if (s.status === "unavailable" && !filled(s.note)) err(id, `source ${s.id} is unavailable but has no note explaining why`);
+  }
+  const needSource = (sid: string | null, where: string) => {
+    if (sid !== null && !sourceIds.has(sid)) err(id, `${where} references unknown source ${sid}`);
+  };
+  needSource(p.identity.releaseSourceId, "identity.releaseSourceId");
+  if (!p.identity.releaseSourceId) err(id, "identity.releaseSourceId is required");
+
+  // pricing
+  if (!filled(p.pricing.display) || !filled(p.pricing.note)) err(id, "pricing.display and pricing.note are required");
+  if (p.pricing.launchPriceUSD === null && !/varies by market/i.test(p.pricing.display))
+    err(id, 'pricing.display must say "Price varies by market" when there is no USD launch price');
+  if (p.pricing.launchPriceUSD !== null) {
+    if (!p.pricing.sourceId) err(id, "a USD launch price needs pricing.sourceId");
+    const lp = p.factors["launch-price-usd"];
+    if (!lp || lp.measure !== p.pricing.launchPriceUSD) err(id, "factors.launch-price-usd must match pricing.launchPriceUSD");
+  }
+  needSource(p.pricing.sourceId, "pricing");
+
+  // regional
+  for (const r of ["us", "europe", "middleEast", "asia"] as const)
+    for (const k of ["sim", "bands", "charging", "availability"] as const)
+      if (!filled(p.regional?.[r]?.[k])) err(id, `regional.${r}.${k} is empty`);
+
+  // specs
+  if (p.specs.length < 10) err(id, `only ${p.specs.length} spec rows`);
+  for (const s of p.specs) {
+    if (!filled(s.label) || !filled(s.value) || !filled(s.group)) err(id, `spec row incomplete: ${JSON.stringify(s)}`);
+    needSource(s.sourceId, `spec "${s.label}"`);
+  }
+
+  // factors
+  for (const [key, f] of Object.entries(p.factors)) {
+    const where = `factor ${key}`;
+    if (!(FACTOR_KEYS as readonly string[]).includes(key)) { err(id, `${where} is not a known factor key`); continue; }
+    if (!f) continue;
+    if (!(EVIDENCE_TYPES as readonly string[]).includes(f.evidence)) err(id, `${where} has invalid evidence type "${f.evidence}"`);
+    if (!filled(f.value)) err(id, `${where} has no display value`);
+    const expected =
+      f.evidence === "Official specification" || f.evidence === "Manufacturer claim" ? "manufacturer"
+      : f.evidence === "Independent measurement" ? "independent"
+      : f.evidence === "Basis analysis" ? "basis" : "none";
+    if (f.reportedBy !== expected) err(id, `${where}: evidence "${f.evidence}" must have reportedBy "${expected}", got "${f.reportedBy}"`);
+    if (f.evidence === "Data pending") {
+      if (f.measure !== null) err(id, `${where} is Data pending but has a measure`);
+    } else {
+      if (!f.sourceId) err(id, `${where} has evidence but no source`);
+      needSource(f.sourceId, where);
+      if (!f.date || !DATE.test(f.date)) err(id, `${where} needs a date (YYYY-MM or YYYY-MM-DD)`);
+      if (rateFactor(FACTORS[key as keyof typeof FACTORS], f.measure) === null) err(id, `${where} measure ${JSON.stringify(f.measure)} cannot be rated by its rubric`);
+      if (f.evidence === "Independent measurement") {
+        const src = p.sources.find((s) => s.id === f.sourceId);
+        if (src && src.publisher.toLowerCase().includes(p.identity.brand.toLowerCase()))
+          err(id, `${where} is labelled independent but its source is published by ${p.identity.brand}`);
+      }
+    }
+    if (key === "ai-benchmark" && f.evidence !== "Data pending") err(id, "ai-benchmark must stay Data pending until a comparable test is adopted");
+    for (const v of f.variants ?? []) {
+      needSource(v.sourceId, `${where} variant`);
+      if (!filled(f.note)) err(id, `${where} has variants but no note saying which figure is scored`);
+    }
+  }
+  for (const key of FACTOR_KEYS) if (!p.factors[key]) warn(id, `factor ${key} has no entry (treated as Data pending)`);
+
+  // use cases and verdict
+  for (const c of CATEGORY_IDS) {
+    const u = p.useCases?.[c];
+    if (!u) { err(id, `useCases.${c} missing`); continue; }
+    if (!filled(u.summary) || !filled(u.limitations)) err(id, `useCases.${c} needs summary and limitations`);
+    for (const k of ["spec", "hardware", "capability", "benefit", "bestFor"] as const) if (!filled(u.chain[k])) err(id, `useCases.${c}.chain.${k} empty`);
+    if (u.scenarios.length < 2) err(id, `useCases.${c} needs at least 2 scenarios`);
+  }
+  if (p.strengths.length < 2 || p.weaknesses.length < 2) err(id, "need at least 2 strengths and 2 weaknesses");
+  for (const [k, v] of Object.entries(p.verdict)) {
+    if (Array.isArray(v) ? v.length === 0 || !v.every(filled) : !filled(v)) err(id, `verdict.${k} empty`);
+  }
+  if (!MONTH.test(p.analysisUpdated)) err(id, "analysisUpdated must be YYYY-MM");
+
+  // scoring must run
+  const s = scorePhone(p);
+  for (const c of CATEGORY_IDS) {
+    const g = s.groups[c];
+    if (g.coverage < 100 && g.score !== null) {
+      // fine: pending factors lower coverage
+    }
+    if (g.score === null) warn(id, `${c} has no evidenced factors yet`);
+  }
+}
+
+for (const p of phones) checkPhone(p);
+
+// glossary
+for (const g of glossary) {
+  if (!filled(g.term) || !filled(g.definition) || !filled(g.whyYouCare)) err("glossary", `entry ${g.id} incomplete`);
+}
+
+for (const w of warnings) console.log(w);
+if (errors.length) {
+  for (const e of errors) console.error(e);
+  console.error(`\nValidation failed: ${errors.length} error(s), ${warnings.length} warning(s).`);
+  process.exit(1);
+}
+console.log(`\nValidation passed: ${phones.length} phone(s), ${glossary.length} glossary terms, ${warnings.length} warning(s).`);

@@ -1,0 +1,30 @@
+import type { PhoneData } from "../lib/types.ts";
+import { GROUPS } from "../lib/rubrics.ts";
+import { assessmentLabel, scorePhone } from "../lib/scoring.ts";
+import { Meter } from "./Evidence.tsx";
+import { PhoneIllustration } from "./PhoneIllustration.tsx";
+
+export function PhoneCard({ phone, compact = false }: { phone: PhoneData; compact?: boolean }) {
+  const s = scorePhone(phone);
+  return (
+    <a href={`/phones/${phone.identity.slug}/`} className="card lift" aria-label={`${phone.identity.brand} ${phone.identity.model} — open analysis`}>
+      <PhoneIllustration phone={phone} size="small" />
+      <p className="brandline">{phone.identity.brand}</p>
+      <h3>{phone.identity.model}</h3>
+      <p className="price">{phone.pricing.display}</p>
+      {!compact ? (
+        <p className="assess">
+          <b>{s.overall?.toFixed(1) ?? "—"}</b> overall · {assessmentLabel(s.overall)}
+        </p>
+      ) : null}
+      <ul aria-label="Top use cases">
+        {s.topUseCases.map((c) => (
+          <li key={c}>
+            {GROUPS[c].name} {s.groups[c].score?.toFixed(1)}
+          </li>
+        ))}
+      </ul>
+      <Meter value={s.coverage} />
+    </a>
+  );
+}
