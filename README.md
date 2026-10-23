@@ -30,3 +30,10 @@ Browser tests (optional): `npm i -D playwright && npx playwright install chromiu
 - `app/reference.css` — the original design reference, untouched. `app/globals.css` extends it.
 
 Adding a phone is data-only: see `docs/ADDING-A-PHONE.md`.
+
+## Ask Basis (Claude-powered advisor)
+
+- UI: `components/Advisor.tsx`, page `/ask/`. Hidden until switched on: set `NEXT_PUBLIC_ASK_BASIS=on` in Vercel → Settings → Environment Variables and redeploy.
+- Backend: Supabase edge function `advisor` (project `kyerqqlwkusedouyhkex`, source in `supabase/functions/advisor/`). It reads phones from the live site's `/data/phones.json` (generated every build by `scripts/export-data.ts`), so it always matches what's published. Scores come from copies of `lib/{rubrics,scoring,types}.ts` in `_lib/` — re-copy them and redeploy after changing scoring.
+- Needs the secret `ANTHROPIC_API_KEY` set in Supabase → Edge Functions → Secrets. Until then it replies "The advisor isn't configured yet."
+- Rate limits: 20 questions per visitor per hour, 1,000 per day in total (table `advisor_requests`).

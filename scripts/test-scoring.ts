@@ -14,7 +14,7 @@ assert.equal(rateFactor(FACTORS["display-refresh-rate"], 60), 0);
 assert.equal(rateFactor(FACTORS["display-refresh-rate"], 144), 10);
 assert.equal(rateFactor(FACTORS["display-refresh-rate"], 120), 7.1);
 assert.equal(rateFactor(FACTORS["display-refresh-rate"], 200), 10, "clamped high");
-assert.equal(rateFactor(FACTORS["launch-price-usd"], 1150), 5, "inverted rubric");
+assert.equal(rateFactor(FACTORS["launch-price-usd"], 900), 5, "inverted rubric");
 assert.equal(rateFactor(FACTORS["pro-video-formats"], "log"), 8);
 assert.equal(rateFactor(FACTORS["pro-video-formats"], "bogus"), null);
 assert.equal(rateFactor(FACTORS["ram"], "12"), null, "string on numeric rubric is rejected");
@@ -39,6 +39,20 @@ assert.equal(g.score, 7.5);
 assert.equal(g.coverage, 25);
 assert.equal(g.factors.find((f) => f.key === "gpu-benchmark")?.exclusion, "Source could not be verified.");
 console.log("✓ fixture gaming:", g.formula, `| coverage ${g.coverage}%`);
+
+// Stability is capped by the graphics rating when both are evidenced
+const capped = scoreGroup(
+  {
+    ...fixture,
+    factors: {
+      "gpu-benchmark": { value: "3000", measure: 3000, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-01" },
+      "sustained-performance": { value: "95%", measure: 95, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-01" },
+    },
+  } as unknown as PhoneData,
+  "gaming",
+);
+assert.equal(capped.factors.find((f) => f.key === "sustained-performance")?.rating, 1, "stability capped at the GPU rating (1.0)");
+console.log("✓ stability cap:", capped.formula);
 
 const empty = scoreGroup(fixture, "ai");
 assert.equal(empty.score, null);

@@ -90,6 +90,10 @@ export function scoreFactor(phone: PhoneData, key: FactorKey, weight: number): S
 export function scoreGroup(phone: PhoneData, id: PriorityId): GroupScore {
   const group = GROUPS[id];
   const factors = group.factors.map((f) => scoreFactor(phone, f.key, f.weight));
+  for (const f of factors) {
+    const cap = f.definition.cappedBy ? factors.find((o) => o.key === f.definition.cappedBy) : undefined;
+    if (f.counted && cap?.counted && (f.rating as number) > (cap.rating as number)) f.rating = cap.rating;
+  }
   const counted = factors.filter((f) => f.counted);
   const totalWeight = factors.reduce((s, f) => s + f.weight, 0);
   const countedWeight = counted.reduce((s, f) => s + f.weight, 0);

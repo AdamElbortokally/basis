@@ -127,10 +127,10 @@ const server = http.createServer((req, res) => {
   await page.goto(base + "/phones/", { waitUntil: "networkidle" });
   await t("library search + filters", async () => {
     await page.fill('input[type="search"]', "pixel");
-    const n = await page.locator(".card").count(); if (n !== 2) throw new Error(`expected 2 pixels, got ${n}`);
+    const n = await page.locator(".card").count(); if (n !== 4) throw new Error(`expected 4 pixels, got ${n}`);
     await page.fill('input[type="search"]', "");
     await page.selectOption("select >> nth=0", "Apple");
-    const m = await page.locator(".card").count(); if (m !== 2) throw new Error(`expected 2 Apple, got ${m}`);
+    const m = await page.locator(".card").count(); if (m !== 4) throw new Error(`expected 4 Apple, got ${m}`);
     await page.selectOption("select >> nth=1", "varies");
     if ((await page.locator(".empty").count()) !== 1) throw new Error("expected empty state");
   });

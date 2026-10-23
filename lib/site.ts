@@ -11,12 +11,20 @@ export const SITE = {
     "Basis interprets publicly available specifications and testing. Manufacturer claims are identified as such. Missing evidence is not fabricated.",
   /** Contact address for corrections. Leave null until a real inbox exists — never invent one. */
   contactEmail: null as string | null,
+  /**
+   * Ask Basis (the Claude-powered advisor) is only shown once the backend has an Anthropic API key.
+   * Turn it on by setting NEXT_PUBLIC_ASK_BASIS=on in Vercel → Settings → Environment Variables, then redeploy.
+   */
+  askBasis: process.env.NEXT_PUBLIC_ASK_BASIS === "on",
 };
+
+const ASK = SITE.askBasis ? [{ href: "/ask/", label: "Ask Basis" }] : [];
 
 export const NAV = [
   { href: "/phones/", label: "Phones" },
   { href: "/compare/", label: "Compare" },
   { href: "/find-my-phone/", label: "Find My Phone" },
+  ...ASK,
   { href: "/methodology/", label: "Methodology" },
 ];
 
@@ -24,6 +32,7 @@ export const FOOTER_NAV = [
   { href: "/phones/", label: "Phones" },
   { href: "/compare/", label: "Compare" },
   { href: "/find-my-phone/", label: "Find My Phone" },
+  ...ASK,
   { href: "/methodology/", label: "Methodology" },
   { href: "/glossary/", label: "Glossary" },
   { href: "/about/", label: "About" },

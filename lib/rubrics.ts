@@ -26,6 +26,8 @@ export interface FactorDefinition {
   rubric: Rubric;
   /** Plain-language explanation of the rubric. Shown in "How this score was calculated". */
   rubricNote: string;
+  /** When set and that factor is evidenced, this factor's rating can't exceed that factor's rating. */
+  cappedBy?: FactorKey;
 }
 
 const d = (def: FactorDefinition) => def;
@@ -119,7 +121,9 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     name: "Sustained performance",
     meaning: "How much of its peak graphics performance the phone keeps over a long stress test (3DMark stability).",
     rubric: { kind: "numeric", worst: 40, best: 90, unit: "% stability" },
-    rubricNote: "40% stability rates 0; 90% or higher rates 10; linear in between.",
+    rubricNote:
+      "40% stability rates 0; 90% or higher rates 10; linear in between. Capped at the graphics benchmark rating: keeping a slow peak steady is not strong sustained performance.",
+    cappedBy: "gpu-benchmark",
   }),
   "display-size": d({
     key: "display-size",
@@ -223,8 +227,8 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "launch-price-usd",
     name: "US launch price",
     meaning: "The manufacturer's US launch price for the base configuration.",
-    rubric: { kind: "numeric", worst: 1600, best: 700, unit: "USD" },
-    rubricNote: "$1,600 rates 0; $700 rates 10; linear in between. No US launch price = Data pending.",
+    rubric: { kind: "numeric", worst: 1600, best: 200, unit: "USD" },
+    rubricNote: "$1,600 rates 0; $200 rates 10; linear in between. No US launch price = Data pending.",
   }),
 };
 

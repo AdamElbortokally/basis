@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Advisor } from "../components/Advisor.tsx";
 import { ConsequenceCards } from "../components/ConsequenceCards.tsx";
 import { Matcher } from "../components/Matcher.tsx";
 import { PhoneCard } from "../components/PhoneCard.tsx";
@@ -106,6 +107,29 @@ export default function Home() {
           </a>
         </p>
       </section>
+
+      {SITE.askBasis ? (
+        <section className="section section-shell" aria-labelledby="ask-title">
+          <div className="ask-home">
+            <div>
+              <p className="eyebrow">Ask Basis</p>
+              <h2 id="ask-title" className="ask-title">
+                Or just ask.
+              </h2>
+              <p className="lede-muted">
+                Describe how you use your phone. The advisor answers from Basis&rsquo;s own scores and evidence, names the compromise, and
+                says when something hasn&rsquo;t been measured.
+              </p>
+              <p>
+                <a className="text-link" href="/ask/">
+                  Open Ask Basis <span>→</span>
+                </a>
+              </p>
+            </div>
+            <Advisor names={Object.fromEntries(phones.map((p) => [p.identity.slug, p.identity.model]))} compact />
+          </div>
+        </section>
+      ) : null}
 
       <section id="matcher" className="matcher" aria-labelledby="matcher-title">
         <div className="matcher-inner section-shell">

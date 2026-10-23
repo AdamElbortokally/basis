@@ -12,7 +12,7 @@ export function PhoneIllustration({ phone, size = "large" }: { phone: PhoneData;
     "--s2": il.screen[1],
     "--s3": il.screen[2],
   } as CSSProperties;
-  const lenses = il.camera === "bar" ? 3 : il.camera === "corner-square" ? 3 : 3;
+  const lenses = il.lenses ?? 3;
   const inner = (
     <>
       <div className="halo" />

@@ -128,6 +128,8 @@ export interface Illustration {
   backAccent: string;
   camera: "island-3" | "island-wide" | "bar" | "circle" | "corner-square";
   screen: [string, string, string];
+  /** Rear lenses drawn (default 3). Illustrative only. */
+  lenses?: 1 | 2 | 3;
 }
 
 export interface PhoneData {
