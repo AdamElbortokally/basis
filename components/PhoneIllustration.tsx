@@ -37,18 +37,22 @@ export function PhoneIllustration({ phone, size = "large" }: { phone: PhoneData;
       role="img"
       aria-label={`Illustrative rendering of the ${phone.identity.brand} ${phone.identity.model}`}
     >
-      {size === "small" ? <div className="stage">{inner}</div> : inner}
-      {size === "large" ? (
+      {size === "small" ? (
         <>
-          <span className="device-label">Illustrative device rendering</span>
-          <span className="device-note">
-            {phone.identity.displaySize} display
-            <br />
-            {phone.identity.weight}
-          </span>
+          <div className="stage">{inner}</div>
+          <span className="device-label">Illustrative rendering</span>
         </>
       ) : (
-        <span className="device-label">Illustrative rendering</span>
+        <>
+          <div className="stage-lg">{inner}</div>
+          {/* Caption sits below the drawing so it can never overlap it. */}
+          <p className="device-caption">
+            <span className="device-label-lg">Illustrative rendering</span>
+            <span>
+              {phone.identity.model} · {phone.identity.displaySize} display
+            </span>
+          </p>
+        </>
       )}
     </div>
   );

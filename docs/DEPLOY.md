@@ -1,5 +1,9 @@
 # Putting Basis online
 
+**Live site: https://basis-phones.vercel.app** (Vercel, auto-deploys from `main` on GitHub).
+
+> ⚠️ **Do not use Netlify for this site.** Since mid-2026 every `*.netlify.app` site — and reportedly custom domains hosted on Netlify too — is unreachable from Egypt (WE, Orange, Vodafone) without a VPN. Tested from Cairo on 23 Oct 2026: Netlify blocked, Vercel and GitHub Pages fine. Always test a new host from Egypt **with VPN off**.
+
 Basis builds to plain static files (the `out/` folder). There is no server and no database, so it is fast, cheap (free tiers are enough) and has very little that can break. Any static host works.
 
 ## Why Netlify / Cloudflare were failing before
@@ -23,7 +27,7 @@ Every change pushed to GitHub (including new phones added by the scheduled updat
 
 1. Create a GitHub repository and push this folder to it.
 2. Pick one host and import the repo:
-   - **Vercel** (made by the Next.js team, least configuration): vercel.com → Add New → Project → import the repo → Deploy. Settings are detected automatically.
+   - **Vercel** ← **in use.** vercel.com → Add New → Project → import the repo → Deploy. Settings are detected automatically. On the free Hobby plan, pushes to a private repo only deploy when the commit author is the Vercel account owner, so commit as AdamElbortokally.
    - **Netlify**: Add new site → Import an existing project → pick the repo. `netlify.toml` already sets the build command (`npm run build`), the output folder (`out`) and Node 22.
    - **Cloudflare**: Workers & Pages → Create → Import a repository. Build command `npm run build`, deploy command `npx wrangler deploy` (`wrangler.jsonc` points it at `out`). If you use Cloudflare *Pages* instead, set the output directory to `out`.
 3. When you buy a domain, add it in the host's Domains settings, then set the environment variable `NEXT_PUBLIC_SITE_URL=https://yourdomain.com` and redeploy, so the sitemap and social previews use it.

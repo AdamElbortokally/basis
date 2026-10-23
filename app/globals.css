@@ -377,3 +377,10 @@ strong.provisional{color:var(--muted);font-style:italic}
 .understood li{display:list-item;padding:2px 0}
 .duel .big small{font:400 12px/1.3 var(--sans);letter-spacing:0}
 @media(max-width:760px){.compare-picker.live{position:static}}
+
+/* Large device drawing: caption below the drawing instead of absolutely positioned over it */
+.device:not(.small){flex-direction:column;height:auto}
+.device .stage-lg{position:relative;width:100%;height:440px;display:flex;align-items:center;justify-content:center}
+.device-caption{margin:18px 0 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:11px;line-height:1.4;color:var(--muted);text-align:center}
+.device-label-lg{text-transform:uppercase;letter-spacing:.6px;font-size:10px}
+@media(max-width:760px){.device .stage-lg{height:460px}.device:not(.small){margin-bottom:0}.device-caption{font-size:13px}}
