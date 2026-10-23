@@ -90,16 +90,16 @@ export default async function PhonePage({ params }: Props) {
               </li>
               {s.topUseCases.map((c) => (
                 <li key={c}>
-                  {USE_NAMES[c]} · {s.groups[c].score?.toFixed(1)}
+                  {USE_NAMES[c]} · {s.groups[c].confident?.toFixed(1)}
                 </li>
               ))}
             </ul>
             <div className="overall">
               <strong>{s.overall?.toFixed(1) ?? "—"}</strong>
               <span>
-                Overall Basis read · {assessmentLabel(s.overall)}
+                Overall Basis read · {assessmentLabel(s.overall, s)}
                 <br />
-                Mean of the five computed use-case scores
+                Mean of the five use-case scores, given only when each has at least 60% evidence
               </span>
             </div>
             <Meter value={s.coverage} label="Overall evidence coverage" />
@@ -190,7 +190,7 @@ export default async function PhonePage({ params }: Props) {
                 0{i + 1}
                 <span>
                   <ScoreNumber group={g} />
-                  <small>{g.score === null ? "not scored" : "/10 computed"}</small>
+                  <small>{g.score === null ? "not scored" : g.provisional ? "/10 provisional" : "/10 computed"}</small>
                 </span>
                 <em>{g.coverage}% evidence</em>
               </div>

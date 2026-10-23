@@ -2,8 +2,11 @@
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS } from "../lib/rubrics.ts";
-import { rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import { MIN_COVERAGE, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
 import { matchPhones } from "../lib/matcher.ts";
+import { compare } from "../lib/compare.ts";
+import { allPairs, pairSlug } from "../lib/phones.ts";
+import { CATEGORY_IDS, PRIORITY_IDS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
 
 // 1. Rubric math
@@ -63,4 +66,36 @@ if (phones.length >= 2) {
   assert.ok(res.unscored.includes("ai"), "AI has no scored data and must be reported as such");
   console.log(`\n✓ matcher: best ${res.ranked[0].phone.identity.model} ${res.ranked[0].fit}% — unscored priorities: ${res.unscored.join(", ")}`);
 }
+// 5. Missing evidence must never help a phone.
+for (const phone of phones) {
+  const s = scorePhone(phone);
+  for (const id of PRIORITY_IDS) {
+    const g = s.groups[id];
+    assert.equal(g.provisional, g.score !== null && g.coverage < MIN_COVERAGE, `${phone.identity.slug} ${id}: provisional flag`);
+    assert.equal(g.confident, g.provisional ? null : g.score, `${phone.identity.slug} ${id}: confident score`);
+  }
+  if (s.overall !== null)
+    assert.ok(CATEGORY_IDS.every((id) => s.groups[id].confident !== null), `${phone.identity.slug}: overall needs every use case ≥ ${MIN_COVERAGE}%`);
+  for (const id of s.topUseCases) assert.ok(s.groups[id].confident !== null, `${phone.identity.slug}: top use case ${id} must not be provisional`);
+}
+for (const [a, b] of allPairs()) {
+  for (const q of compare(a, b).questions) {
+    if (q.winner === "a" || q.winner === "b")
+      assert.ok(q.a.confident !== null && q.b.confident !== null, `${pairSlug(a, b)} ${q.id}: winner named on provisional evidence`);
+  }
+}
+for (const id of PRIORITY_IDS) {
+  const res = matchPhones(phones, { [id]: 3 });
+  const firstIncomplete = res.ranked.findIndex((r) => !r.complete);
+  if (firstIncomplete >= 0)
+    assert.ok(res.ranked.slice(firstIncomplete).every((r) => !r.complete), `${id}: a phone missing evidence ranked above one with it`);
+}
+console.log(`✓ provisional rule: scores under ${MIN_COVERAGE}% coverage never rank, win comparisons or build the overall score`);
+
+// 6. Pair URLs are stable: alphabetical and unique.
+const slugs = allPairs().map(([a, b]) => pairSlug(a, b));
+assert.equal(new Set(slugs).size, (phones.length * (phones.length - 1)) / 2);
+for (const [a, b] of allPairs()) assert.ok(a.identity.slug < b.identity.slug, "pair order is alphabetical");
+console.log(`✓ ${slugs.length} comparison pairs, every pair once, stable URLs`);
+
 console.log("\nAll scoring tests passed.");

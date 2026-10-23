@@ -1,6 +1,6 @@
 // Generates the question-by-question comparison from computed scores. No hand-written verdicts.
 import { GROUPS } from "./rubrics.ts";
-import { scorePhone } from "./scoring.ts";
+import { MIN_COVERAGE, scorePhone } from "./scoring.ts";
 import type { GroupScore, ScoredFactor } from "./scoring.ts";
 import type { PhoneData, PriorityId } from "./types.ts";
 
@@ -58,25 +58,31 @@ export function compare(pa: PhoneData, pb: PhoneData) {
     ];
     let winner: QuestionResult["winner"];
     let verdict: string;
-    if (a.score === null || b.score === null) {
+    const ca = a.confident;
+    const cb = b.confident;
+    if (a.score === null && b.score === null) {
       winner = "unknown";
-      verdict =
-        a.score === null && b.score === null
-          ? "Neither phone has scored evidence here yet, so Basis won't call it."
-          : `Only the ${a.score === null ? nameB : nameA} has scored evidence here, so Basis won't call a winner.`;
-    } else if (Math.abs(a.score - b.score) < MARGIN) {
+      verdict = "Neither phone has scored evidence here yet, so Basis won't call it.";
+    } else if (ca === null || cb === null) {
+      winner = "unknown";
+      const thin = [
+        ...(ca === null ? [`the ${nameA} (${a.score === null ? "no evidence" : `${a.coverage}% evidence`})`] : []),
+        ...(cb === null ? [`the ${nameB} (${b.score === null ? "no evidence" : `${b.coverage}% evidence`})`] : []),
+      ];
+      verdict = `Not enough evidence to call this: Basis needs at least ${MIN_COVERAGE}% for both phones, and ${thin.join(" and ")} ${
+        thin.length === 1 ? "falls" : "fall"
+      } short. Provisional numbers are shown below for reference only.`;
+    } else if (Math.abs(ca - cb) < MARGIN) {
       winner = "tie";
-      verdict = `Too close to call: ${a.score.toFixed(1)} vs ${b.score.toFixed(1)} is inside Basis's ${MARGIN}-point margin.`;
+      verdict = `Too close to call: ${ca.toFixed(1)} vs ${cb.toFixed(1)} is inside Basis's ${MARGIN}-point margin.`;
     } else {
-      winner = a.score > b.score ? "a" : "b";
+      winner = ca > cb ? "a" : "b";
       const w = winner === "a" ? nameA : nameB;
       const lead = edges.find((e) => e.edge === winner);
-      verdict = `The ${w} leads ${Math.max(a.score, b.score).toFixed(1)} to ${Math.min(a.score, b.score).toFixed(1)}${
+      verdict = `The ${w} leads ${Math.max(ca, cb).toFixed(1)} to ${Math.min(ca, cb).toFixed(1)}${
         lead ? `, mainly on ${lead.name.toLowerCase()} (${winner === "a" ? lead.a : lead.b} vs ${winner === "a" ? lead.b : lead.a})` : ""
       }.`;
     }
-    if (winner !== "unknown" && (a.coverage < 70 || b.coverage < 70))
-      verdict += ` Evidence coverage is limited (${a.coverage}% vs ${b.coverage}%), so treat this as provisional.`;
     return { id, question: GROUPS[id].question, a, b, winner, verdict, edges, gaps };
   });
 
@@ -92,7 +98,7 @@ export function compare(pa: PhoneData, pb: PhoneData) {
   chooseB.push(pb.verdict.bestFor[0]);
 
   const biggest = (wins: QuestionResult[]) =>
-    [...wins].sort((x, y) => Math.abs((y.a.score ?? 0) - (y.b.score ?? 0)) - Math.abs((x.a.score ?? 0) - (x.b.score ?? 0)))[0];
+    [...wins].sort((x, y) => Math.abs((y.a.confident ?? 0) - (y.b.confident ?? 0)) - Math.abs((x.a.confident ?? 0) - (x.b.confident ?? 0)))[0];
   const ba = biggest(winsA);
   const bb = biggest(winsB);
   let tradeoff: string;

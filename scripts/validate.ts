@@ -34,7 +34,7 @@ for (const [id, g] of Object.entries(GROUPS)) {
 // Every phone file must be registered in index.ts
 const here = dirname(fileURLToPath(import.meta.url));
 const phoneDir = join(here, "..", "data", "phones");
-const files = readdirSync(phoneDir).filter((f) => f.endsWith(".ts") && f !== "index.ts");
+const files = readdirSync(phoneDir).filter((f) => f.endsWith(".ts") && f !== "index.ts" && !f.startsWith("_"));
 const slugs = new Set<string>();
 for (const f of files) {
   const slug = f.replace(/\.ts$/, "");
@@ -152,6 +152,11 @@ function checkPhone(p: PhoneData) {
 }
 
 for (const p of phones) checkPhone(p);
+// Unfinished drafts must never reach the site.
+for (const p of phones) {
+  const text = JSON.stringify(p);
+  if (/\bTODO\b|YYYY-MM/.test(text)) err(p.identity.slug, "still contains TODO or placeholder dates — finish it or keep it as a _draft file");
+}
 
 // glossary
 for (const g of glossary) {

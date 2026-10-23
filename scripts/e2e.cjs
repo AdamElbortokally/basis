@@ -3,7 +3,6 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { chromium: pw } = require("playwright");
-const sparticuz = require("@sparticuz/chromium");
 
 const OUT = path.join(__dirname, "..", "out");
 const SHOTS = path.join(__dirname, "shots");
@@ -25,7 +24,8 @@ const server = http.createServer((req, res) => {
   const sitemap = fs.readFileSync(path.join(OUT, "sitemap.xml"), "utf8");
   const paths = [...sitemap.matchAll(/<loc>[^<]*?(\/[^<]*)<\/loc>/g)].map((m) => m[1].replace(/^\/\/[^/]+/, ""));
   const pages = paths.map((p) => p.replace(/^https?:\/\/[^/]+/, ""));
-  const browser = await pw.launch({ executablePath: await sparticuz.executablePath(), args: ['--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--no-zygote','--use-angle=swiftshader'], headless: true });
+  // Uses Playwright's own Chromium; set CHROMIUM_PATH to use another install.
+  const browser = await pw.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox', '--disable-dev-shm-usage'], headless: true });
   const widths = [375, 768, 1024, 1440];
   const problems = [];
   const titles = new Map();
@@ -69,7 +69,7 @@ const server = http.createServer((req, res) => {
         if (descs.has(info.desc)) problems.push(`duplicate description on ${p} and ${descs.get(info.desc)}`);
         descs.set(info.desc, p);
       }
-      const shoot = ["/", "/phones/", "/phones/iphone-17-pro/", "/compare/iphone-17-pro-vs-galaxy-s26-ultra/", "/find-my-phone/", "/methodology/"];
+      const shoot = ["/", "/phones/", "/phones/iphone-17-pro/", "/compare/galaxy-s26-ultra-vs-iphone-17-pro/", "/find-my-phone/", "/methodology/"];
       if (shoot.includes(p) && (w === 375 || w === 1440)) await page.screenshot({ path: path.join(SHOTS, `${w}${p.replace(/\//g, "_") || "_home"}.png`), fullPage: true });
       await page.close();
     }
@@ -136,11 +136,50 @@ const server = http.createServer((req, res) => {
   });
 
   await page.goto(base + "/compare/", { waitUntil: "networkidle" });
-  await t("compare picker navigates", async () => {
-    await page.selectOption("select >> nth=0", "oneplus-15");
-    await page.selectOption("select >> nth=1", "iphone-17-pro");
-    await page.click("button.btn");
-    await page.waitForURL(/\/compare\/iphone-17-pro-vs-oneplus-15\//);
+  await t("live compare: any two phones, instantly, with shareable address", async () => {
+    await page.selectOption(".compare-picker.live select >> nth=0", "oneplus-15");
+    await page.selectOption(".compare-picker.live select >> nth=1", "pixel-10-pro");
+    const h = await page.locator(".live-compare .cmp-title").innerText();
+    if (!/OnePlus 15/.test(h) || !/Pixel 10 Pro/.test(h)) throw new Error("live comparison did not update: " + h);
+    if (!/a=oneplus-15/.test(page.url()) || !/b=pixel-10-pro/.test(page.url())) throw new Error("address not updated: " + page.url());
+    if ((await page.locator(".live-compare article.q").count()) < 8) throw new Error("questions missing");
+    await page.click(".compare-picker.live .swap");
+    const h2 = await page.locator(".live-compare .cmp-title").innerText();
+    if (!/^Pixel 10 Pro/.test(h2.trim())) throw new Error("swap failed: " + h2);
+    await page.selectOption(".compare-picker.live select >> nth=1", "pixel-10-pro");
+    if (!(await page.locator("text=Choose two different phones").isVisible())) throw new Error("same-phone message missing");
+  });
+  await page.goto(base + "/compare/?a=xiaomi-17-ultra&b=galaxy-s26", { waitUntil: "networkidle" });
+  await t("live compare reads a shared address", async () => {
+    const h = await page.locator(".live-compare .cmp-title").innerText();
+    if (!/Xiaomi 17 Ultra/.test(h) || !/Galaxy S26/.test(h)) throw new Error("shared address ignored: " + h);
+    await page.click(".permalink a");
+    await page.waitForURL(/\/compare\/galaxy-s26-vs-xiaomi-17-ultra\//);
+  });
+  await t("picker on a comparison page goes to the right page (not a broken nested address)", async () => {
+    await page.selectOption("form.compare-picker select >> nth=0", "oneplus-15");
+    await page.selectOption("form.compare-picker select >> nth=1", "iphone-17-pro");
+    await page.click("form.compare-picker button.btn");
+    await page.waitForURL(/\/compare\/iphone-17-pro-vs-oneplus-15\/$/);
+    if (/404|not found/i.test(await page.title())) throw new Error("landed on 404");
+  });
+
+  await page.goto(base + "/find-my-phone/", { waitUntil: "networkidle" });
+  await t("describe-what-you-need box sets priorities and filters", async () => {
+    await page.fill("#need-input", "Mostly gaming, budget under $900, Android");
+    await page.click(".need-box button[type=submit]");
+    const u = await page.locator(".understood").innerText();
+    if (!/Gaming: Most important/.test(u) || !/\$900/.test(u)) throw new Error("not understood: " + u);
+    const r = await page.locator(".match-result").innerText();
+    if (/iPhone/.test(r.split("Left out by your filters")[0])) throw new Error("iPhone shown despite Android");
+    if (!/Left out by your filters/.test(r)) throw new Error("filtered phones not explained");
+    await page.click(".need-box .linkish");
+    if (await page.locator(".filters-line").count()) throw new Error("filters not cleared");
+  });
+  await t("describe box handles nonsense politely", async () => {
+    await page.fill("#need-input", "hello");
+    await page.click(".need-box button[type=submit]");
+    if (!(await page.locator("text=didn’t recognise").isVisible())) throw new Error("no help message");
   });
 
   await page.setViewportSize({ width: 375, height: 800 });

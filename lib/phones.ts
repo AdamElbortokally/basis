@@ -10,14 +10,18 @@ export const getPhone = (slug: string) => phones.find((p) => p.identity.slug ===
 
 export const phoneName = (p: PhoneData) => p.identity.model;
 
+import { pairSlugFor } from "./pairs.ts";
+export { pairSlugFor };
+
 export function pairSlug(a: PhoneData, b: PhoneData) {
-  return `${a.identity.slug}-vs-${b.identity.slug}`;
+  return pairSlugFor(a.identity.slug, b.identity.slug);
 }
 
-/** Every unordered pair once, in registry order. */
+/** Every unordered pair once, each ordered alphabetically by slug (matching its URL). */
 export function allPairs(): [PhoneData, PhoneData][] {
+  const sorted = [...phones].sort((p, q) => p.identity.slug.localeCompare(q.identity.slug));
   const out: [PhoneData, PhoneData][] = [];
-  for (let i = 0; i < phones.length; i++) for (let j = i + 1; j < phones.length; j++) out.push([phones[i], phones[j]]);
+  for (let i = 0; i < sorted.length; i++) for (let j = i + 1; j < sorted.length; j++) out.push([sorted[i], sorted[j]]);
   return out;
 }
 

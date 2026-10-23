@@ -14,13 +14,13 @@ export function PhoneCard({ phone, compact = false }: { phone: PhoneData; compac
       <p className="price">{phone.pricing.display}</p>
       {!compact ? (
         <p className="assess">
-          <b>{s.overall?.toFixed(1) ?? "—"}</b> overall · {assessmentLabel(s.overall)}
+          <b>{s.overall?.toFixed(1) ?? "—"}</b> overall · {assessmentLabel(s.overall, s)}
         </p>
       ) : null}
       <ul aria-label="Top use cases">
         {s.topUseCases.map((c) => (
           <li key={c}>
-            {GROUPS[c].name} {s.groups[c].score?.toFixed(1)}
+            {GROUPS[c].name} {s.groups[c].confident?.toFixed(1)}
           </li>
         ))}
       </ul>

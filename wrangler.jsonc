@@ -1,0 +1,11 @@
+// Cloudflare (Workers with static assets). In the dashboard: Workers & Pages → Create → Import a repository.
+// Build command: npm run build   ·   Deploy command: npx wrangler deploy
+{
+  "name": "basis",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ComparePicker } from "../../components/ComparePicker.tsx";
+import { LiveCompare } from "../../components/LiveCompare.tsx";
 import { allPairs, pairSlug, phones } from "../../lib/phones.ts";
 
 export const metadata: Metadata = {
@@ -15,11 +15,14 @@ export default function ComparePage() {
       <section className="page-head section-shell">
         <p className="eyebrow">Compare</p>
         <h1>Compare by what changes for you.</h1>
-        <p className="lede">Not two spec sheets side by side. Each comparison answers one question at a time and says why each phone wins or loses.</p>
+        <p className="lede">Choose any two phones below. Not two spec sheets side by side. Each comparison answers one question at a time and says why each phone wins or loses.</p>
       </section>
-      <section className="section-shell" style={{ paddingBottom: 80 }}>
-        <ComparePicker options={phones.map((p) => ({ slug: p.identity.slug, name: p.identity.model }))} />
-        <p className="detail-label">All {allPairs().length} comparisons</p>
+      <section className="section-shell">
+        <p className="detail-label">Pick any two phones — the comparison updates as you choose</p>
+      </section>
+      <LiveCompare phones={phones} />
+      <section className="section section-shell" style={{ paddingBottom: 80 }}>
+        <p className="detail-label">All {allPairs().length} comparisons as pages</p>
         <ul className="pair-list">
           {allPairs().map(([a, b]) => (
             <li key={pairSlug(a, b)}>

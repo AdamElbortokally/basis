@@ -6,11 +6,11 @@ import { Tip } from "./Tip.tsx";
 export function ScoreNumber({ group, align }: { group: GroupScore; align?: "left" | "right" }) {
   return (
     <Tip
-      label={group.score === null ? <span className="na">—</span> : <strong>{group.score.toFixed(1)}</strong>}
+      label={group.score === null ? <span className="na">—</span> : <strong className={group.provisional ? "provisional" : undefined}>{group.score.toFixed(1)}</strong>}
       title={`${group.name} score`}
       plain
       align={align}
-      ariaLabel={`${group.name}: ${group.score === null ? "not scored" : `${group.score.toFixed(1)} out of 10`}. Explain this score`}
+      ariaLabel={`${group.name}: ${group.score === null ? "not scored" : `${group.score.toFixed(1)} out of 10${group.provisional ? ", provisional" : ""}`}. Explain this score`}
     >
       {group.explanation}
     </Tip>
@@ -24,9 +24,9 @@ export function ScoreGrid({ groups }: { groups: GroupScore[] }) {
         <article className="score" key={g.id}>
           <span>{g.name}</span>
           <ScoreNumber group={g} align={i >= groups.length - 2 ? "right" : "left"} />
-          <small>{g.score === null ? "not scored yet" : "/10 · computed"}</small>
+          <small>{g.score === null ? "not scored yet" : g.provisional ? "/10 · provisional" : "/10 · computed"}</small>
           <div className="bar" aria-hidden="true">
-            <i style={{ width: `${(g.score ?? 0) * 10}%` }} />
+            <i className={g.provisional ? "provisional" : undefined} style={{ width: `${(g.score ?? 0) * 10}%` }} />
           </div>
           <em>Evidence coverage: {g.coverage}%</em>
         </article>

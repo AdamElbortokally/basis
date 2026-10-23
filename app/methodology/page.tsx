@@ -137,11 +137,13 @@ export default function Methodology() {
               with an estimate. A factor whose source link could not be verified is treated the same way.
             </p>
             <p>
-              So a phone can score well on 60% coverage. Read the two numbers together: the score says how good the evidence looks; coverage
-              says how much evidence there is. When sources or regions disagree — battery capacity often differs between China and global
+              Read the two numbers together: the score says how good the evidence looks; coverage says how much evidence there is. Because
+              pending factors are dropped rather than guessed, a thinly evidenced score can look better than it is. So below 60% coverage a
+              score is marked <b>provisional</b>: it is still shown, but it is not used to rank phones in Find My Phone, to name a winner in
+              a comparison, or to build the overall score. The overall score is only given when all five use cases reach 60%. When sources or regions disagree — battery capacity often differs between China and global
               models — both figures are shown and the note says which one is scored (for capacity, the lower one).
             </p>
-            <p>Find My Phone excludes priorities with no scored data and says so, rather than guessing.</p>
+            <p>Find My Phone excludes priorities without enough evidence and says so, and ranks phones with complete evidence for your priorities ahead of phones without it.</p>
           </div>
         </div>
       </section>

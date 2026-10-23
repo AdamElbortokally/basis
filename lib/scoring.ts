@@ -4,6 +4,12 @@
 //   group score       = Σ(w_i × r_i) / Σ(w_i)      over evidenced factors only
 //   evidence coverage = Σ(w_i evidenced) / Σ(w_i all) × 100
 //
+// A group whose coverage is below MIN_COVERAGE is "provisional": its number is
+// still shown (with that label), but it is never used to rank phones, call a
+// comparison winner, pick a phone's top use cases or build the overall score.
+// Without this rule a phone with less evidence could outscore a phone with
+// more evidence, because pending factors are dropped rather than guessed.
+//
 // A factor counts as evidenced when its evidence type is not "Data pending",
 // it has a measure, and its source is verified. Everything else is excluded
 // from the score and lowers coverage instead of being guessed.
@@ -30,12 +36,19 @@ export interface GroupScore {
   name: string;
   score: number | null;
   coverage: number;
+  /** True when a score exists but coverage is below MIN_COVERAGE. */
+  provisional: boolean;
+  /** The score when it is solid enough to rank and compare on; otherwise null. */
+  confident: number | null;
   factors: ScoredFactor[];
   /** Human-readable formula with the actual numbers. */
   formula: string;
   /** One-sentence explanation for hover/tap. */
   explanation: string;
 }
+
+/** Minimum evidence coverage (%) before a group score is used for rankings and verdicts. */
+export const MIN_COVERAGE = 60;
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const clamp = (n: number) => Math.min(10, Math.max(0, n));
@@ -88,14 +101,17 @@ export function scoreGroup(phone: PhoneData, id: PriorityId): GroupScore {
     : "No evidenced factors yet, so no score.";
 
   const pending = factors.filter((f) => !f.counted);
-  const explanation =
+  const provisional = score !== null && coverage < MIN_COVERAGE;
+  let explanation =
     score === null
       ? `${group.name} is not scored yet: none of its factors has verified evidence.`
       : `${score.toFixed(1)}/10 is the weighted average of ${counted.length} evidenced factor${counted.length === 1 ? "" : "s"}${
           pending.length ? `; ${pending.length} pending factor${pending.length === 1 ? " is" : "s are"} excluded, so coverage is ${coverage}%` : ", with full evidence coverage"
         }.`;
+  if (provisional)
+    explanation += ` That is below Basis's ${MIN_COVERAGE}% threshold, so this score is provisional: it is shown, but not used for rankings, comparisons or the overall score.`;
 
-  return { id, name: group.name, score, coverage, factors, formula, explanation };
+  return { id, name: group.name, score, coverage, provisional, confident: provisional ? null : score, factors, formula, explanation };
 }
 
 export function scorePhone(phone: PhoneData) {
@@ -103,20 +119,23 @@ export function scorePhone(phone: PhoneData) {
     (Object.keys(GROUPS) as PriorityId[]).map((id) => [id, scoreGroup(phone, id)]),
   ) as Record<PriorityId, GroupScore>;
   const cats = CATEGORY_IDS.map((id) => groups[id]);
-  const scored = cats.filter((g) => g.score !== null);
-  const overall = scored.length ? round1(scored.reduce((s, g) => s + (g.score as number), 0) / scored.length) : null;
+  const ready = cats.filter((g) => g.confident !== null);
+  // The overall score is only given when every use case has enough evidence.
+  // Averaging only the areas we happen to have would reward missing data.
+  const overall = ready.length === cats.length ? round1(ready.reduce((s, g) => s + (g.confident as number), 0) / ready.length) : null;
   const coverage = Math.round(cats.reduce((s, g) => s + g.coverage, 0) / cats.length);
-  const topUseCases = [...scored]
-    .sort((a, b) => (b.score as number) - (a.score as number) || b.coverage - a.coverage)
+  const topUseCases = [...ready]
+    .sort((a, b) => (b.confident as number) - (a.confident as number) || b.coverage - a.coverage)
     .slice(0, 3)
     .map((g) => g.id as CategoryId);
-  return { groups, overall, coverage, topUseCases };
+  return { groups, overall, coverage, topUseCases, areasReady: ready.length, areasTotal: cats.length };
 }
 
 export type PhoneScore = ReturnType<typeof scorePhone>;
 
-export function assessmentLabel(score: number | null): string {
-  if (score === null) return "Not yet scored";
+export function assessmentLabel(score: number | null, ready?: { areasReady: number; areasTotal: number }): string {
+  if (score === null)
+    return ready ? `Overall pending: ${ready.areasReady} of ${ready.areasTotal} areas have enough evidence` : "Not yet scored";
   if (score >= 8) return "Excellent on evidence so far";
   if (score >= 6.5) return "Strong on evidence so far";
   if (score >= 5) return "Mixed on evidence so far";

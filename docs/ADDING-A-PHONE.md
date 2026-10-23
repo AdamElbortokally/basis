@@ -2,11 +2,11 @@
 
 Adding a phone is a data-only task:
 
-1. Create `data/phones/<slug>.ts` that default-exports a `PhoneData` object (see `lib/types.ts`).
-2. Add one import line to `data/phones/index.ts`.
-3. Run `npm run validate`, then `npm run build`.
+1. `npm run new-phone -- "Samsung" "Galaxy S27 Ultra"` creates a draft, `data/phones/_galaxy-s27-ultra.ts`, with every factor set to Data pending. Drafts (files starting with `_`) are never published.
+2. Fill it in from sources (rules below). Leave anything you can't source as Data pending.
+3. Rename it without the underscore (`galaxy-s27-ultra.ts`) and run `npm run build`.
 
-No component, page or rubric changes. Scores, compare pages, the matcher, the sitemap and the sources page all update automatically.
+That's all. The registry (`data/phones/index.ts`) is regenerated before every build, so the phone page, the library, a comparison with every other phone, Find My Phone and the sitemap all appear automatically. The build refuses a phone that still has `TODO`, a placeholder date, a missing source or an unreleased date.
 
 ## Data rules (non-negotiable)
 

@@ -19,8 +19,8 @@ export default function FindMyPhone() {
         <p className="eyebrow">Find my phone</p>
         <h1>Start with what you&rsquo;ll actually do.</h1>
         <p className="lede">
-          Rate each priority. Basis computes a % fit for every phone from its scores and shows exactly how — including which priorities have
-          no scored data yet.
+          Describe what you need in your own words, or rate each priority. Basis computes a % fit for every phone from its scores and shows
+          exactly how — including which priorities don&rsquo;t have enough evidence yet.
         </p>
       </section>
       <section className="matcher" aria-labelledby="matcher-title">
