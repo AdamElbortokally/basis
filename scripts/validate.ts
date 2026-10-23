@@ -18,10 +18,13 @@ const MONTH = /^\d{4}-\d{2}$/;
 const DATE = /^\d{4}-\d{2}(-\d{2})?$/;
 const today = new Date().toISOString().slice(0, 10);
 
-if (process.env.NODE_ENV === "production") {
+// The site address is resolved in next.config.ts (your own NEXT_PUBLIC_SITE_URL first, then the
+// host's address on Netlify/Cloudflare/Vercel/Render). Only a value you set yourself is checked here,
+// so a deploy never fails just because no domain has been chosen yet.
+{
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-  if (!siteUrl || !/^https:\/\/[^/]+/i.test(siteUrl))
-    err("site", "NEXT_PUBLIC_SITE_URL must be an absolute https URL for a production build");
+  if (siteUrl && !/^https:\/\/[^/]+/i.test(siteUrl))
+    err("site", `NEXT_PUBLIC_SITE_URL is set to "${siteUrl}" — it must be an absolute https:// address`);
 }
 
 // Registry sanity
