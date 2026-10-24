@@ -110,14 +110,33 @@ const server = http.createServer((req, res) => {
   });
 
   await page.goto(base + "/", { waitUntil: "networkidle" });
-  await t("homepage matcher ranks phones and flags AI as unscored", async () => {
+  await t("homepage: sliders and text drive ONE answer, and it changes with priorities", async () => {
+    if ((await page.locator("#matcher .match-result").count()) !== 0) throw new Error("second, separate result panel still present");
+    await page.click("#matcher .fine-tune summary");
     const groups = page.locator('#matcher [role="radiogroup"]');
-    await groups.nth(0).locator('[role="radio"]').nth(3).click(); // photography most
+    const best = () => page.locator("#matcher .need-best h3 a").innerText();
+    await groups.nth(0).locator('[role="radio"]').nth(3).click(); // photography: most important
+    const photoPick = await best();
+    await groups.nth(0).locator('[role="radio"]').nth(0).click(); // photography off
+    await groups.nth(2).locator('[role="radio"]').nth(3).click(); // gaming: most important
+    const gamePick = await best();
+    if (photoPick === gamePick) throw new Error(`answer stuck on ${photoPick} after changing priorities`);
     await groups.nth(6).locator('[role="radio"]').nth(2).click(); // AI important
-    const txt = await page.locator("#matcher .match-result").innerText();
-    if (!/Best match/i.test(txt) || !/% fit/.test(txt)) throw new Error("no best match");
-    if (!/AI/.test(txt) || !/left out of the fit/.test(txt)) throw new Error("AI unscored notice missing");
-    if ((await page.locator("#matcher .runners a").count()) !== 3) throw new Error("expected 3 next matches");
+    const txt = await page.locator("#matcher .need-best").innerText();
+    if (!/% fit/.test(txt)) throw new Error("no fit shown");
+    if (!/AI isn’t measured for any phone yet/.test(txt)) throw new Error("AI unscored notice missing: " + txt.slice(0, 300));
+    if ((await page.locator("#matcher .need-runners a").count()) !== 2) throw new Error("expected 2 next-best phones");
+  });
+  await t("typing then changing a slider updates the same answer", async () => {
+    await page.fill("#matcher #need-input", "best camera phone");
+    await page.press("#matcher #need-input", "Enter");
+    await page.waitForTimeout(200);
+    const before = await page.locator("#matcher .need-best h3 a").innerText();
+    const groups = page.locator('#matcher [role="radiogroup"]');
+    await groups.nth(0).locator('[role="radio"]').nth(0).click(); // photography off
+    await groups.nth(3).locator('[role="radio"]').nth(3).click(); // battery most important
+    const after = await page.locator("#matcher .need-best h3 a").innerText();
+    if (before === after) throw new Error(`answer didn't follow the sliders (${before})`);
   });
   await t("consequence card toggles", async () => {
     const b = page.locator(".cq button").nth(1); await b.click();
@@ -167,7 +186,7 @@ const server = http.createServer((req, res) => {
   await page.goto(base + "/find-my-phone/", { waitUntil: "networkidle" });
   await t("describe box answers inline, in the visitor's words, as they type", async () => {
     await page.fill("#need-input", "Mostly gaming, budget under $900, Android");
-    await page.waitForSelector(".need-best h3", { timeout: 4000 });
+    await page.waitForSelector(".need-best h3 a", { timeout: 4000 });
     const card = await page.locator(".need-best").innerText();
     if (!/% fit/.test(card)) throw new Error("no fit in answer: " + card.slice(0, 120));
     if (/iPhone/.test(card)) throw new Error("iPhone suggested despite Android");

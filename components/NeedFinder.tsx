@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { reasonsFor } from "../lib/explain.ts";
-import { matchPhones } from "../lib/matcher.ts";
+import type { ReactNode } from "react";
 import type { MatchFilters, Selection } from "../lib/matcher.ts";
-import type { PhoneData } from "../lib/types.ts";
+import type { PriorityId } from "../lib/types.ts";
 import { EXAMPLES, understand } from "../lib/understand.ts";
 
 const BUDGETS = [
@@ -23,14 +22,21 @@ const USES = [
   { label: "Travel", text: "I travel a lot" },
 ];
 
-const money = (n: number | null) => (n === null ? null : `$${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`);
-
 /**
- * Describe-what-you-need box that answers right away: the best fit, why (in the visitor's own words),
- * the compromise, two alternatives, and a follow-up question when something important is missing.
- * Everything comes from computed scores; `onApply` pushes the same settings into the sliders below.
+ * The "tell us what you need" input. It turns the text into priorities and limits and hands them to
+ * the matcher (`onApply`); the answer itself is rendered by the matcher, so the sliders and the text
+ * always drive the same single result. `children` (sliders + answer) render under the input.
  */
-export function NeedFinder({ phones, onApply }: { phones: PhoneData[]; onApply: (sel: Selection, filters: MatchFilters) => void }) {
+export function NeedFinder({
+  onApply,
+  children,
+  adjusted = false,
+}: {
+  onApply: (sel: Selection, filters: MatchFilters, triggers: Partial<Record<PriorityId, string>>) => void;
+  children?: ReactNode;
+  /** True once the visitor has changed the sliders since typing — follow-up questions about the text are then stale. */
+  adjusted?: boolean;
+}) {
   const [text, setText] = useState("");
   const [query, setQuery] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -47,34 +53,13 @@ export function NeedFinder({ phones, onApply }: { phones: PhoneData[]; onApply: 
   }, []);
 
   const u = useMemo(() => understand(query), [query]);
-  const result = useMemo(() => (u.empty ? null : matchPhones(phones, u.selection, u.filters)), [phones, u]);
-
   useEffect(() => {
-    if (!u.empty) onApply(u.selection, u.filters);
+    if (!u.empty) onApply(u.selection, u.filters, u.triggers);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [u]);
 
   const add = (extra: string) => update(text.trim() ? `${text.trim().replace(/[.,]$/, "")}, ${extra}` : extra, true);
-
-  const best = result?.ranked[0];
-  const runners = result ? result.ranked.slice(1, 3) : [];
-  const budgetSet = !!u.filters.maxPriceUSD;
-  const weak = !!best && best.complete && best.fit < 65;
-  // If the best phone within budget is a weak fit, show what a moderate stretch would buy.
-  const stretch =
-    best && best.fit < 65 && u.filters.maxPriceUSD
-      ? matchPhones(phones, u.selection, { ...u.filters, maxPriceUSD: Math.round(u.filters.maxPriceUSD * 1.6) }).ranked.find(
-          (r) => r.complete && r.fit >= best.fit + 15 && (r.phone.pricing.launchPriceUSD ?? 0) > (u.filters.maxPriceUSD as number),
-        )
-      : undefined;
-  // Nothing passes the filters: show what comes closest if the budget were stretched.
-  const closest =
-    result && !best && u.filters.maxPriceUSD
-      ? matchPhones(phones, u.selection, { ...u.filters, maxPriceUSD: null }).ranked
-          .filter((r) => r.phone.pricing.launchPriceUSD !== null)
-          .sort((a, b) => (a.phone.pricing.launchPriceUSD as number) - (b.phone.pricing.launchPriceUSD as number))
-          .slice(0, 2)
-      : [];
+  const asked = query.trim().length > 0;
 
   return (
     <div className="need-box">
@@ -102,16 +87,15 @@ export function NeedFinder({ phones, onApply }: { phones: PhoneData[]; onApply: 
             className="btn ghost"
             onClick={() => {
               update("", true);
-              onApply({}, {});
+              onApply({}, {}, {});
             }}
-            aria-label="Clear"
           >
             Clear
           </button>
         ) : null}
       </form>
 
-      {!query.trim() ? (
+      {!asked ? (
         <div className="need-examples">
           <span>Try:</span>
           {EXAMPLES.map((ex) => (
@@ -131,103 +115,13 @@ export function NeedFinder({ phones, onApply }: { phones: PhoneData[]; onApply: 
             ))}
           </div>
         </div>
-      ) : (
-        <div className="need-answer" aria-live="polite">
-          {best ? (
-            <article className="need-best">
-              <p className="result-label">
-                {budgetSet ? "Best on Basis within your budget" : weak ? "Best within what you asked — but a weak fit" : "Your best fit on Basis"}
-              </p>
-              <h3>
-                <a href={`/phones/${best.phone.identity.slug}/`}>
-                  {best.phone.identity.model.startsWith(best.phone.identity.brand) ? "" : `${best.phone.identity.brand} `}
-                  {best.phone.identity.model}
-                </a>
-                <span className="fit">{best.complete ? `${best.fit}% fit` : `${best.fit}% fit on the ${best.dataCoverage}% that's measured`}</span>
-              </h3>
-              <p className="need-price">
-                {best.phone.pricing.display}
-                {result && result.ranked.length > 1
-                  ? ` · #1 of ${result.ranked.length} phones that match${budgetSet ? " your budget" : ""}`
-                  : ""}
-              </p>
-              {budgetSet && best.fit < 65 ? (
-                <p className="need-scale">
-                  Scores are measured against the best phones on the market, so a lower % at this price is normal — it&rsquo;s
-                  still the strongest option within your budget.
-                </p>
-              ) : null}
-              <ul className="need-reasons">
-                {reasonsFor(best.phone, u.selection, u.triggers).map((r) => (
-                  <li key={r.id} className={`tone-${r.tone}`}>
-                    <b>
-                      {r.trigger ? <>You said &ldquo;{r.trigger}&rdquo; → </> : null}
-                      {r.name}: {r.scoreText}
-                    </b>
-                    <span>{r.detail}</span>
-                  </li>
-                ))}
-              </ul>
-              {best.compromise && best.lines.filter((l) => l.score !== null).length > 1 ? (
-                <p className="need-compromise">
-                  <b>The trade-off:</b> {best.compromise.name.toLowerCase()} is its weakest area for you ({best.compromise.score?.toFixed(1)}/10).
-                </p>
-              ) : null}
-              {!best.complete ? (
-                <p className="need-compromise">Some of what you asked for isn&rsquo;t measured yet for any phone, so it was left out rather than guessed.</p>
-              ) : null}
-              {stretch ? (
-                <p className="need-stretch">
-                  <b>Worth knowing:</b> stretching to {money(stretch.phone.pricing.launchPriceUSD)} gets you the{" "}
-                  <a href={`/phones/${stretch.phone.identity.slug}/`}>{stretch.phone.identity.model}</a> at {stretch.fit}% fit.
-                </p>
-              ) : null}
-              {runners.length ? (
-                <div className="need-runners">
-                  <p className="result-label">Also worth a look</p>
-                  {runners.map((r) => {
-                    const reasons = reasonsFor(r.phone, u.selection, u.triggers);
-                    const top = reasons.find((x) => x.tone === "good" || x.tone === "ok");
-                    const missing = reasons.filter((x) => x.tone === "unknown" && u.selection[x.id] && x.id !== "ai").map((x) => x.name.toLowerCase());
-                    return (
-                      <a key={r.phone.identity.slug} href={`/phones/${r.phone.identity.slug}/`}>
-                        <strong>
-                          {r.phone.identity.model.startsWith(r.phone.identity.brand) ? "" : `${r.phone.identity.brand} `}
-                          {r.phone.identity.model}
-                        </strong>
-                        <span>
-                          {r.complete ? `${r.fit}% fit` : `not enough ${missing.join(" or ") || "evidence"} evidence to rate`}
-                          {money(r.phone.pricing.launchPriceUSD) ? ` · ${money(r.phone.pricing.launchPriceUSD)}` : ""}
-                          {top ? ` · ${top.name} ${top.scoreText}` : ""}
-                        </span>
-                      </a>
-                    );
-                  })}
-                </div>
-              ) : null}
-            </article>
-          ) : (
-            <article className="need-best">
-              <p className="result-label">No exact match</p>
-              <h3>Nothing on Basis fits all of that yet.</h3>
-              {closest.length ? (
-                <p>
-                  Closest if you can stretch the budget:{" "}
-                  {closest.map((r, i) => (
-                    <span key={r.phone.identity.slug}>
-                      {i ? " or " : ""}
-                      <a href={`/phones/${r.phone.identity.slug}/`}>{r.phone.identity.model}</a> ({money(r.phone.pricing.launchPriceUSD)})
-                    </span>
-                  ))}
-                  .
-                </p>
-              ) : (
-                <p>Try loosening the size, weight or brand you asked for.</p>
-              )}
-            </article>
-          )}
+      ) : null}
 
-          {u.ask.length ? (
+      {children}
+
+      {asked && !u.empty ? (
+        <>
+          {u.ask.length && !adjusted ? (
             <div className="need-followup">
               <p>{u.ask[0] === "budget" ? "What's your budget? It changes the answer a lot." : "What will you use it for most?"}</p>
               <div className="chips">
@@ -239,9 +133,8 @@ export function NeedFinder({ phones, onApply }: { phones: PhoneData[]; onApply: 
               </div>
             </div>
           ) : null}
-
           <details className="need-how">
-            <summary>How Basis read that</summary>
+            <summary>How Basis read what you typed</summary>
             <ul>
               {u.notes.map((n) => (
                 <li key={n.text} className={`note-${n.kind}`}>
@@ -249,15 +142,9 @@ export function NeedFinder({ phones, onApply }: { phones: PhoneData[]; onApply: 
                 </li>
               ))}
             </ul>
-            {result?.filteredOut.length ? (
-              <p>
-                <b>Left out:</b> {result.filteredOut.map((f) => `${f.phone.identity.model} (${f.reason})`).join(" · ")}
-              </p>
-            ) : null}
-            <p>The sliders below now match this, and you can fine-tune them. Ranking uses the same published formula either way.</p>
           </details>
-        </div>
-      )}
+        </>
+      ) : null}
     </div>
   );
 }

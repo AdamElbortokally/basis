@@ -98,12 +98,19 @@ for (const [a, b] of allPairs()) {
       assert.ok(q.a.confident !== null && q.b.confident !== null, `${pairSlug(a, b)} ${q.id}: winner named on provisional evidence`);
   }
 }
+// Missing evidence never helps: a priority without a confident score counts as 0 in the fit.
 for (const id of PRIORITY_IDS) {
-  const res = matchPhones(phones, { [id]: 3 });
-  const firstIncomplete = res.ranked.findIndex((r) => !r.complete);
-  if (firstIncomplete >= 0)
-    assert.ok(res.ranked.slice(firstIncomplete).every((r) => !r.complete), `${id}: a phone missing evidence ranked above one with it`);
+  const res = matchPhones(phones, { [id]: 3, battery: 1 });
+  for (const r of res.ranked) {
+    const expected = Math.round((100 * r.lines.filter((l) => !res.unscored.includes(l.id)).reduce((t, l) => t + l.weight * (l.score ?? 0), 0)) /
+      (10 * r.lines.filter((l) => !res.unscored.includes(l.id)).reduce((t, l) => t + l.weight, 0) || 1));
+    assert.equal(r.fit, expected, `${r.phone.identity.slug} ${id}: unmeasured priorities must count as 0`);
+  }
+  for (let i = 1; i < res.ranked.length; i++) assert.ok(res.ranked[i - 1].fit >= res.ranked[i].fit, `${id}: ranking follows fit`);
 }
+// Different priorities must be able to produce different winners (no single phone always wins).
+const winners = new Set(PRIORITY_IDS.filter((id) => id !== "ai").map((id) => matchPhones(phones, { [id]: 3 }).ranked[0].phone.identity.slug));
+assert.ok(winners.size >= 3, `only ${winners.size} distinct winners across priorities`);
 console.log(`✓ provisional rule: scores under ${MIN_COVERAGE}% coverage never rank, win comparisons or build the overall score`);
 
 // 6. Pair URLs are stable: alphabetical and unique.

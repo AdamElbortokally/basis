@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { matchPhones } from "../lib/matcher.ts";
 import type { MatchFilters, Selection } from "../lib/matcher.ts";
+import { AnswerCard } from "./AnswerCard.tsx";
 import { NeedFinder } from "./NeedFinder.tsx";
 import { GROUPS } from "../lib/rubrics.ts";
 import { scorePhone } from "../lib/scoring.ts";
@@ -76,6 +77,9 @@ export function Matcher({
 }) {
   const [sel, setSel] = useState<Selection>(initial);
   const [filters, setFilters] = useState<MatchFilters>({});
+  const [triggers, setTriggers] = useState<Partial<Record<PriorityId, string>>>({});
+  const [tuneOpen, setTuneOpen] = useState(false);
+  const [adjusted, setAdjusted] = useState(false);
   const chosen = PRIORITY_IDS.filter((id) => (sel[id] ?? 0) > 0);
   const focus = focusSlug ? phones.find((p) => p.identity.slug === focusSlug) : undefined;
   const { ranked, unscored, filteredOut } = useMemo(() => matchPhones(phones, sel, focus ? {} : filters), [phones, sel, filters, focus]);
@@ -84,36 +88,61 @@ export function Matcher({
   const others = ranked.filter((r) => r !== lead).slice(0, 3);
   const hasScoredSelection = chosen.length > 0 && !!lead && lead.dataCoverage > 0;
 
-  return (
-    <div className={light ? "light" : ""}>
-      {focus ? null : (
+  const sliders = (
+    <fieldset>
+      <legend>{focus ? `How well does the ${focus.identity.model} fit you?` : "Your priorities"}</legend>
+      {PRIORITY_IDS.map((id) => {
+        const g = focusScores?.groups[id];
+        return (
+          <div className="prio-row" key={id}>
+            <span className="name">
+              {GROUPS[id].name}
+              <small>
+                {HINTS[id]}
+                {g ? ` · ${g.score === null ? "not scored" : `${g.score.toFixed(1)}/10`} · ${g.coverage}% evidence` : ""}
+              </small>
+            </span>
+            <Segmented
+              id={id}
+              value={sel[id] ?? 0}
+              onChange={(v) => {
+                setSel((s) => ({ ...s, [id]: v }));
+                // A priority switched off no longer needs the visitor's quote next to it.
+                if (!v) setTriggers((t) => ({ ...t, [id]: undefined }));
+              }}
+            />
+          </div>
+        );
+      })}
+    </fieldset>
+  );
+
+  if (!focus)
+    return (
+      <div className={light ? "light" : ""}>
         <NeedFinder
-          phones={phones}
-          onApply={(nextSel, nextFilters) => {
+          adjusted={adjusted}
+          onApply={(nextSel, nextFilters, nextTriggers) => {
+            setAdjusted(false);
             setSel(nextSel);
             setFilters(nextFilters);
+            setTriggers(nextTriggers);
           }}
-        />
-      )}
-      <fieldset>
-        <legend>{focus ? `How well does the ${focus.identity.model} fit you?` : "Your priorities"}</legend>
-        {PRIORITY_IDS.map((id) => {
-          const g = focusScores?.groups[id];
-          return (
-            <div className="prio-row" key={id}>
-              <span className="name">
-                {GROUPS[id].name}
-                <small>
-                  {HINTS[id]}
-                  {g ? ` · ${g.score === null ? "not scored" : `${g.score.toFixed(1)}/10`} · ${g.coverage}% evidence` : ""}
-                </small>
-              </span>
-              <Segmented id={id} value={sel[id] ?? 0} onChange={(v) => setSel((s) => ({ ...s, [id]: v }))} />
-            </div>
-          );
-        })}
-      </fieldset>
+        >
+          <details className="fine-tune" open={tuneOpen} onToggle={(e) => setTuneOpen((e.target as HTMLDetailsElement).open)}>
+            <summary>
+              Adjust priorities yourself <span>{chosen.length ? `${chosen.length} set` : "none set"}</span>
+            </summary>
+            {sliders}
+          </details>
+          <AnswerCard phones={phones} selection={sel} filters={filters} triggers={triggers} onFiltersChange={setFilters} />
+        </NeedFinder>
+      </div>
+    );
 
+  return (
+    <div className={light ? "light" : ""}>
+      {sliders}
       <div className="match-result" aria-live="polite">
         {!chosen.length ? (
           <>

@@ -3,10 +3,10 @@
 //   weight: Most important = 3, Important = 2, Nice to have = 1
 //   fit %  = Σ(weight × priority score) ÷ (10 × Σ weight)  × 100
 //
-// Only priorities with a confident score (coverage ≥ MIN_COVERAGE) are included.
-// Others are listed, never guessed. Phones with confident scores for every
-// selected priority ("complete") always rank ahead of phones without, so a
-// phone can't win by missing the data for the priority it would lose on.
+// A priority only counts with a confident score (coverage ≥ MIN_COVERAGE). When a phone
+// has no confident score for a selected priority, that priority contributes 0 — never a
+// guess — while still counting in the denominator. So a phone can't win by missing the data
+// for the area it would lose on, and one gap doesn't knock an otherwise strong phone out.
 
 import { GROUPS } from "./rubrics.ts";
 import { MIN_COVERAGE, scorePhone } from "./scoring.ts";
@@ -117,25 +117,22 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
       return { id, name: GROUPS[id].name, weight, score: g.confident, coverage: g.coverage, reason: reasonFor(g) };
     });
     const scored = lines.filter((l) => l.score !== null);
+    // Priorities that no phone can be scored on (e.g. AI today) are left out for everyone.
+    // Anything else this phone lacks solid evidence for counts as 0: Basis can't vouch for it,
+    // so it can't help the phone — but it doesn't knock the phone out of the running either.
+    const counted = lines.filter((l) => !unscored.includes(l.id));
+    const wCounted = counted.reduce((t, l) => t + l.weight, 0);
     const wScored = scored.reduce((t, l) => t + l.weight, 0);
     const wAll = lines.reduce((t, l) => t + l.weight, 0);
-    const fit = wScored ? Math.round((100 * scored.reduce((t, l) => t + l.weight * (l.score as number), 0)) / (10 * wScored)) : 0;
-    const formula = scored.length
-      ? `(${scored.map((l) => `${l.weight} × ${(l.score as number).toFixed(1)}`).join(" + ")}) ÷ (10 × ${wScored}) = ${fit}%`
-      : "No selected priority has scored data for this phone.";
+    const fit = wCounted ? Math.round((100 * scored.reduce((t, l) => t + l.weight * (l.score as number), 0)) / (10 * wCounted)) : 0;
+    const formula = counted.length
+      ? `(${counted.map((l) => `${l.weight} × ${l.score === null ? "0 [not measured]" : (l.score as number).toFixed(1)}`).join(" + ")}) ÷ (10 × ${wCounted}) = ${fit}%`
+      : "No selected priority has scored data for any phone yet.";
     const compromise = [...scored].sort((a, b) => (a.score as number) - (b.score as number) || a.coverage - b.coverage)[0] ?? null;
     // Complete = confident on every selected priority that any phone can be scored on.
     const complete = chosen.length > 0 && lines.every((l) => l.score !== null || unscored.includes(l.id));
     return { phone, fit, dataCoverage: wAll ? Math.round((100 * wScored) / wAll) : 0, lines, formula, compromise, complete };
   });
-  // Complete phones first. Among phones missing evidence, the one with more of your priorities
-  // actually measured ranks first — otherwise a phone scored on one area could beat one scored on four.
-  const ranked = results.sort(
-    (a, b) =>
-      Number(b.complete) - Number(a.complete) ||
-      (a.complete ? 0 : b.dataCoverage - a.dataCoverage) ||
-      b.fit - a.fit ||
-      b.dataCoverage - a.dataCoverage,
-  );
+  const ranked = results.sort((a, b) => b.fit - a.fit || b.dataCoverage - a.dataCoverage);
   return { ranked, unscored, filteredOut };
 }
