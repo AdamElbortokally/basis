@@ -34,5 +34,5 @@ Every change pushed to GitHub (including new phones added by the scheduled updat
 
 ## After it's live
 
-- Submit `https://yourdomain/sitemap.xml` in Google Search Console so phone and comparison pages get indexed.
+- Submit `https://yourdomain/sitemap.xml` in Google Search Console so phone pages get indexed. Comparisons run live on `/compare/?a=…&b=…` and are not pre-built.
 - Fill in `SITE.contactEmail` in `lib/site.ts` once a real inbox exists (it is deliberately empty until then).

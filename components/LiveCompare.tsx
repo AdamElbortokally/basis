@@ -18,11 +18,15 @@ export function LiveCompare({ phones }: { phones: PhoneData[] }) {
   // Read ?a=&b= after the page loads (not during render, so the static HTML and the browser agree).
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const qa = q.get("a");
-    const qb = q.get("b");
+    // ?pair=a-vs-b comes from old comparison-page addresses (redirected by vercel.json).
+    const [pairA, pairB] = (q.get("pair") ?? "").split("-vs-");
+    const qa = q.get("a") ?? pairA ?? null;
+    const qb = q.get("b") ?? pairB ?? null;
     const known = (s: string | null): s is string => !!s && options.some((o) => o.slug === s);
     if (known(qa)) setA(qa);
     if (known(qb)) setB(qb);
+    // Only one phone given (e.g. "compare with any phone" from a phone page): pair it with the first other phone.
+    else if (known(qa)) setB(options.find((o) => o.slug !== qa)?.slug ?? "");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -56,7 +60,7 @@ export function LiveCompare({ phones }: { phones: PhoneData[] }) {
           <ComparisonView a={pa} b={pb} headingLevel={2} />
           <p className="section-shell permalink">
             <a className="text-link" href={compareHref(a, b)}>
-              Open this comparison as its own page <span>→</span>
+              Link to this comparison <span>→</span>
             </a>
           </p>
         </div>

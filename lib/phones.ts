@@ -27,11 +27,6 @@ export function allPairs(): [PhoneData, PhoneData][] {
   return out;
 }
 
-export function findPair(slug: string): [PhoneData, PhoneData] | null {
-  for (const [a, b] of allPairs()) if (pairSlug(a, b) === slug) return [a, b];
-  return null;
-}
-
 export const priceTier = (p: PhoneData) => PRICE_TIERS.find((t) => t.test(p.pricing.launchPriceUSD))!.id;
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];

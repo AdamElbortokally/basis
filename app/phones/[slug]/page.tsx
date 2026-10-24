@@ -5,7 +5,7 @@ import { Matcher } from "../../../components/Matcher.tsx";
 import { PhoneIllustration } from "../../../components/PhoneIllustration.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../../../components/Scores.tsx";
 import { TermText } from "../../../components/Term.tsx";
-import { allPairs, formatDate, formatMonth, fullName, getPhone, pairSlug, phones } from "../../../lib/phones.ts";
+import { formatDate, formatMonth, fullName, getPhone, phones, priceTier } from "../../../lib/phones.ts";
 import { assessmentLabel, scorePhone } from "../../../lib/scoring.ts";
 import { OG_IMAGES, SITE } from "../../../lib/site.ts";
 import { CATEGORY_IDS } from "../../../lib/types.ts";
@@ -42,7 +42,8 @@ export default async function PhonePage({ params }: Props) {
   const top = s.topUseCases[0] ?? "photography";
   const topChain = p.useCases[top].chain;
   const releaseSrc = p.sources.find((x) => x.id === p.identity.releaseSourceId);
-  const compareLinks = allPairs().filter(([a, b]) => a === p || b === p);
+  // Suggested comparisons: phones in the same price band. Any other phone is one pick away on /compare/.
+  const rivals = phones.filter((o) => o !== p && priceTier(o) === priceTier(p)).slice(0, 8);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -463,18 +464,25 @@ export default async function PhonePage({ params }: Props) {
           <h2 id="cmp-title">Compare by what changes for you.</h2>
         </div>
         <div>
-          <ul className="pair-list">
-            {compareLinks.map(([a, b]) => {
-              const other = a === p ? b : a;
-              return (
-                <li key={pairSlug(a, b)}>
-                  <a href={`/compare/${pairSlug(a, b)}/`}>
-                    {p.identity.model} vs {other.identity.model} →
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+          {rivals.length ? (
+            <>
+              <p className="detail-label">Same price band</p>
+              <ul className="pair-list">
+                {rivals.map((other) => (
+                  <li key={other.identity.slug}>
+                    <a href={`/compare/?a=${p.identity.slug}&b=${other.identity.slug}`}>
+                      {p.identity.model} vs {other.identity.model} →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+          <p>
+            <a className="text-link" href={`/compare/?a=${p.identity.slug}`}>
+              Compare with any other phone <span>→</span>
+            </a>
+          </p>
           <p className="fine-print">
             All {p.sources.length} sources for this phone are listed on the <a className="text-link" href={`/sources/#${p.identity.slug}`}>sources page</a>.
           </p>

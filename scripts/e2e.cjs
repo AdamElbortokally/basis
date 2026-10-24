@@ -69,7 +69,7 @@ const server = http.createServer((req, res) => {
         if (descs.has(info.desc)) problems.push(`duplicate description on ${p} and ${descs.get(info.desc)}`);
         descs.set(info.desc, p);
       }
-      const shoot = ["/", "/phones/", "/phones/iphone-17-pro/", "/compare/galaxy-s26-ultra-vs-iphone-17-pro/", "/find-my-phone/", "/methodology/"];
+      const shoot = ["/", "/phones/", "/phones/iphone-17-pro/", "/compare/?a=galaxy-s26-ultra&b=iphone-17-pro", "/find-my-phone/", "/methodology/"];
       if (shoot.includes(p) && (w === 375 || w === 1440)) await page.screenshot({ path: path.join(SHOTS, `${w}${p.replace(/\//g, "_") || "_home"}.png`), fullPage: true });
       await page.close();
     }
