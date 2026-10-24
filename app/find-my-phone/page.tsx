@@ -35,7 +35,7 @@ export default function FindMyPhone() {
               excluded from that phone&rsquo;s fit and listed, so you can see how much of your weighting each result rests on.
             </p>
             <p>
-              <a className="text-link" href="/methodology/" style={{ color: "#d5e5bf", borderColor: "#71907e" }}>
+              <a className="text-link" href="/methodology/" style={{ color: "var(--m-accent)", borderColor: "var(--m-line)" }}>
                 How the scores are built <span>→</span>
               </a>
             </p>

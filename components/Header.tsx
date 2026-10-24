@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV } from "../lib/site.ts";
+import { ThemeSwitch } from "./ThemeSwitch.tsx";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -23,16 +24,19 @@ export function Header() {
           </a>
         ))}
       </nav>
-      <button
-        className="menu-button"
-        type="button"
-        aria-label={open ? "Close navigation" : "Open navigation"}
-        aria-expanded={open}
-        aria-controls="main-nav"
-        onClick={() => setOpen((o) => !o)}
-      >
-        {open ? "Close" : "Menu"}
-      </button>
+      <div className="header-tools">
+        <ThemeSwitch />
+        <button
+          className="menu-button"
+          type="button"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="main-nav"
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+      </div>
     </header>
   );
 }

@@ -1,0 +1,73 @@
+/* Colour themes: Paper (default), Dark and Navy. lib/theme.ts sets data-theme on <html> before paint.
+   Paper values equal the original reference colours, so the default look is unchanged.
+   --green is the accent used for text and lines; --brand is the deep band behind the matcher. */
+:root{
+  color-scheme:light;
+  --brand:#184b3a;--on-accent:#fff;--accent-hover:#0f3a2c;--focus:#9cb6a3;--underline:#91aa9d;
+  --header-bg:rgba(245,243,237,.96);--surface-2:#eef0e7;--panel-2:#dedfd6;--panel-line:#bfc3b9;--tint:#e2e7d6;
+  --halo:#dbe1d4;--track:#d9ded5;--body2:#4d514b;--line-strong:#cbd0c6;--chip-line:#b9bfb3;--card-hover:#9db3a5;
+  --claim:#6b5b2e;--analysis:#3e4a5c;--measured-dot:#cfe0c8;--dot:#9aa39a;--dot-unknown:#8a8f86;
+  --tip-bg:#20241f;--tip-ink:#f5f3ed;--tip-accent:#d5e5bf;
+  /* on the --brand band */
+  --m-ink:#f7f5ef;--m-text:#e6ede4;--m-soft:#cbd8cb;--m-intro:#d1ddd0;--m-eyebrow:#b7cdb4;--m-line:#71907e;
+  --m-accent:#d5e5bf;--m-track:#3b6656;--m-filter:#f2e4bd;--m-warn:#f2d3c7;--seg-on-bg:#eef0e7;--input-on-brand:#f7f5ef;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#121411;--ink:#ebe8df;--muted:#a3a79c;--line:#2f332d;--green:#8fc9a8;--warn:#eba896;
+  --white:#1a1d19;--panel:#23271f;--soft:#1f2620;
+  --brand:#143f30;--on-accent:#0f2219;--accent-hover:#aadcbf;--focus:#5f8f75;--underline:#4f7a63;
+  --header-bg:rgba(18,20,17,.94);--surface-2:#1c201b;--panel-2:#191c18;--panel-line:#373c35;--tint:#24301f;
+  --halo:#232b25;--track:#353b34;--body2:#c6c8c0;--line-strong:#3d433b;--chip-line:#4a5148;--card-hover:#4f7a63;
+  --claim:#dcc47f;--analysis:#aebdd8;--measured-dot:#1f4a36;--dot:#7d837a;--dot-unknown:#8a8f86;
+  --tip-bg:#ebe8df;--tip-ink:#1a1d19;--tip-accent:#184b3a;
+  --input-on-brand:#1a1d19;
+}
+:root[data-theme="navy"]{
+  color-scheme:dark;
+  --paper:#0d1828;--ink:#e7ecf3;--muted:#a0aec2;--line:#24374f;--green:#9ccbf0;--warn:#f2ad97;
+  --white:#132238;--panel:#1a2c46;--soft:#172a42;
+  --brand:#17385f;--on-accent:#0b1a2c;--accent-hover:#bcdcf6;--focus:#5d8bb8;--underline:#4f7aa6;
+  --header-bg:rgba(13,24,40,.94);--surface-2:#102038;--panel-2:#111f34;--panel-line:#30455f;--tint:#1c3350;
+  --halo:#1b2e48;--track:#2c405c;--body2:#c4cedc;--line-strong:#35496a;--chip-line:#435a7c;--card-hover:#4f7aa6;
+  --claim:#e4ca84;--analysis:#bccbec;--measured-dot:#1c3d63;--dot:#7f8da3;--dot-unknown:#8a97ab;
+  --tip-bg:#e7ecf3;--tip-ink:#132238;--tip-accent:#17385f;
+  --m-ink:#f2f6fb;--m-text:#e4ecf6;--m-soft:#c5d3e5;--m-intro:#d0dbea;--m-eyebrow:#abc7e5;--m-line:#5579a3;
+  --m-accent:#cfe6f7;--m-track:#2d5684;--m-filter:#f2e4bd;--m-warn:#f6d0c4;--seg-on-bg:#e3eef8;--input-on-brand:#132238;
+}
+
+/* Reference rules (app/reference.css stays untouched) restated with the tokens above */
+.site-header{background:var(--header-bg)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline-color:var(--focus)}
+.text-link{border-bottom-color:var(--underline)}
+.halo{background:var(--halo)}
+.bar{background:var(--track)}
+.matcher{background:var(--brand);color:var(--m-ink)}
+.matcher .eyebrow{color:var(--m-eyebrow)}
+.matcher-intro p:not(.eyebrow){color:var(--m-intro)}
+.matcher-panel,.priority{border-top-color:var(--m-line)}
+.priority input{accent-color:var(--m-accent)}
+.priority small{color:var(--m-soft)}
+.match-result{background:var(--surface-2)}
+.match-result dl div{border-top-color:var(--line-strong)}
+.reasoning{background:var(--panel)}
+.buying-list p{color:var(--body2)}
+.methodology{background:var(--panel-2)}
+.method-grid article{border-top-color:var(--panel-line)}
+
+/* Dark themes: result boxes need an edge, since they no longer sit lighter than the page */
+:root:not([data-theme="light"])[data-theme] :is(.match-result,.need-best){border:1px solid var(--line-strong)}
+:root:not([data-theme="light"])[data-theme] .device .ph{box-shadow:10px 15px 0 rgba(0,0,0,.28)}
+
+/* Theme switch (header) */
+.header-tools{display:flex;align-items:center;gap:18px}
+.theme-switch{display:flex;gap:6px}
+.swatch{width:20px;height:20px;padding:0;border-radius:50%;border:1px solid var(--line-strong);cursor:pointer;position:relative}
+.swatch::after{content:"";position:absolute;inset:5px;border-radius:50%}
+.swatch-light{background:#f5f3ed}.swatch-light::after{background:#184b3a}
+.swatch-dark{background:#121411}.swatch-dark::after{background:#8fc9a8}
+.swatch-navy{background:#0d1828}.swatch-navy::after{background:#9ccbf0}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--green)}
+.swatch:hover{border-color:var(--green)}
+.swatch:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:760px){.header-tools{gap:14px}.swatch{width:24px;height:24px}.swatch::after{inset:6px}}
