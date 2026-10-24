@@ -255,7 +255,7 @@ const phone: PhoneData = {
       reportedBy: "independent",
       sourceId: "notebookcheck-review",
       date: "2025-09-20",
-      note: "Scored on Notebookcheck's Unlimited run. Other published runs are slightly higher; all are near the bottom of the Basis rubric range.",
+      note: "Scored on Notebookcheck's Unlimited run. Other published runs are slightly higher.",
       variants: [
         { label: "Notebookcheck Wild Life Extreme (standard)", value: "3,165 points", sourceId: "notebookcheck-review" },
         { label: "GSMArena review, Wild Life Extreme 'Highest' chart", value: "3,377 points", sourceId: "gsmarena-review-performance" },

@@ -181,7 +181,7 @@ const phone: PhoneData = {
       reportedBy: "independent",
       sourceId: "gsmarena-review-performance",
       date: "2025-08",
-      note: "Far below the Basis rubric floor (2,500), so it rates 0.",
+      note: "Rates about 0.5 out of 10 on the Basis scale (0 to 7,500 points).",
     },
     "sustained-performance": {
       value: "97% GPU stress-test stability",
@@ -339,7 +339,7 @@ const phone: PhoneData = {
         bestFor: "Very casual gamers",
       },
       scenarios: ["Word and puzzle games", "Simple arcade games"],
-      limitations: "365 points is far below the Basis floor; demanding 3D games will struggle even at low settings.",
+      limitations: "365 points rates about 0.5 out of 10 on Basis; demanding 3D games will struggle even at low settings.",
     },
     productivity: {
       summary: "A large screen and six years of updates at $199.99, but 4GB RAM is tight for multitasking.",

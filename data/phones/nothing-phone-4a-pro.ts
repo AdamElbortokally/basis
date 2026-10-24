@@ -177,7 +177,7 @@ const phone: PhoneData = {
       reportedBy: "independent",
       sourceId: "gsmarena-review-performance",
       date: "2026-04",
-      note: "Other run 2,047. Below the Basis rubric floor (2,500), so it rates 0.",
+      note: "Other run 2,047.",
     },
     "sustained-performance": {
       value: "Not precisely measured — GSMArena says it \"lost almost none of its performance\"",
@@ -323,7 +323,7 @@ const phone: PhoneData = {
         bestFor: "Occasional video",
       },
       scenarios: ["Short HDR clips outdoors", "1080p60 for smoother motion"],
-      limitations: "4K at 30fps rates 0 on the Basis rubric; no log or RAW; no independent video test.",
+      limitations: "4K only at 30fps; no log or RAW; no independent video test.",
     },
     gaming: {
       summary: "A 144Hz screen but modest graphics performance.",
@@ -335,7 +335,7 @@ const phone: PhoneData = {
         bestFor: "Casual gamers who value a fast screen",
       },
       scenarios: ["High-refresh casual games", "Light 3D games at low settings"],
-      limitations: "2,075 points is below the Basis floor. GSMArena reports little throttling but gives no percentage.",
+      limitations: "2,075 points is low for the price. GSMArena reports little throttling but gives no percentage.",
     },
     productivity: {
       summary: "A large, sharp 144Hz screen; short OS support and a mid-range CPU hold it back.",
@@ -347,7 +347,7 @@ const phone: PhoneData = {
         bestFor: "Readers and media watchers",
       },
       scenarios: ["Reading long documents outdoors", "Split-screen chat and browsing"],
-      limitations: "Only 3 years of OS updates (rates 0), 128GB base storage and a CPU below the rubric floor.",
+      limitations: "Only 3 years of OS updates, 128GB base storage and a modest CPU (Geekbench 6 multi-core 4,170).",
     },
     battery: {
       summary: "Good measured endurance and the fastest wired charging of the mid-range phones on Basis.",
@@ -370,7 +370,7 @@ const phone: PhoneData = {
   ],
   weaknesses: [
     "Only 3 years of OS updates (6 years of security patches).",
-    "Graphics and CPU performance below the Basis floor.",
+    "Modest graphics and CPU performance for the price.",
     "4K video only at 30fps.",
     "Only IP65, no wireless charging and no satellite feature.",
   ],
