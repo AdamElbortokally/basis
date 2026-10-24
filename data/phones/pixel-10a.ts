@@ -352,7 +352,7 @@ const phone: PhoneData = {
         bestFor: "Casual video, not editing or grading",
       },
       scenarios: ["Short 4K clips of kids and pets", "Stabilised walking videos for social media"],
-      limitations: "DXOMARK's video sub-score of 109 is below the bottom of the Basis rubric. No log or RAW recording is listed.",
+      limitations: "DXOMARK's video sub-score of 109 is low on the Basis scale (80 to 175). No log or RAW recording is listed.",
     },
     gaming: {
       summary: "A 120Hz screen helps casual games, but measured graphics performance is low.",
@@ -364,7 +364,7 @@ const phone: PhoneData = {
         bestFor: "Casual gamers",
       },
       scenarios: ["Puzzle, card and casual games", "Short sessions of lighter 3D titles"],
-      limitations: "2,683 points is near the bottom of the Basis rubric, and GSMArena reports throttling to about 70% under stress (not scored, no exact figure).",
+      limitations: "2,683 points is modest, and GSMArena reports throttling to about 70% under stress (not scored, no exact figure).",
     },
     productivity: {
       summary: "Seven years of updates is unusually long for a $499 phone, but 8GB RAM and a slow CPU limit heavy multitasking.",
@@ -376,7 +376,7 @@ const phone: PhoneData = {
         bestFor: "Buyers who keep phones a long time and do everyday tasks",
       },
       scenarios: ["Email, chat, maps and banking apps all day", "Keeping one phone well past 2030 with security patches"],
-      limitations: "4,545 in Geekbench 6 multi-core is below the bottom of the Basis rubric, and 8GB RAM with 128GB base storage leaves less headroom over time.",
+      limitations: "4,545 in Geekbench 6 multi-core is modest, and 8GB RAM with 128GB base storage leaves less headroom over time.",
     },
     battery: {
       summary: "Strong measured endurance for its size; charging is ordinary.",

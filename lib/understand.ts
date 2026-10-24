@@ -129,12 +129,19 @@ const BRANDS: Record<string, string[]> = {
   samsung: ["samsung", "galaxy"],
   google: ["google", "pixel"],
   oneplus: ["oneplus", "one plus"],
-  xiaomi: ["xiaomi"],
+  xiaomi: ["xiaomi", "redmi", "poco"],
   motorola: ["motorola", "moto"],
   nothing: ["nothing phone"],
+  honor: ["honor"],
+  oppo: ["oppo"],
+  realme: ["realme"],
+  infinix: ["infinix"],
+  tecno: ["tecno"],
+  vivo: ["vivo"],
 };
 const BRAND_NAME: Record<string, string> = {
   apple: "Apple", samsung: "Samsung", google: "Google", oneplus: "OnePlus", xiaomi: "Xiaomi", motorola: "Motorola", nothing: "Nothing",
+  honor: "Honor", oppo: "OPPO", realme: "realme", infinix: "Infinix", tecno: "Tecno", vivo: "vivo",
 };
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -313,10 +320,13 @@ export function understand(input: string): Understood {
   const not: string[] = [];
   // Accessories and computers say something about the person's ecosystem, not the phone they want.
   const brandText = lower.replace(/\b(apple watch|apple tv|airpods?|macbook|imac|mac|ipad|galaxy (?:watch|buds|tab)|pixel (?:watch|buds))\b/g, " ");
+  // "no Samsung or Xiaomi": a negation carries through a list made only of brand names.
+  const anyBrand = Object.values(BRANDS).flat().map(esc).join("|");
+  const listedBefore = `(?:(?:${anyBrand})s?\\s*(?:,|\\bor\\b|\\band\\b|\\bnor\\b)\\s*(?:an?\\s+|the\\s+)?)*`;
   for (const [brand, words] of Object.entries(BRANDS)) {
     for (const w of words) {
       if (!wordRe(w).test(brandText) && !new RegExp(`\\b${esc(w)}s\\b`).test(brandText)) continue;
-      if (new RegExp(`(?:no|not|avoid|without|hate|except|anything but|don't want(?: an?)?|dont want(?: an?)?|not an?|other than|instead of)\\s+(?:an?\\s+|the\\s+)?${esc(w)}s?\\b`, "i").test(brandText)) {
+      if (new RegExp(`(?:no|not|avoid|without|hate|except|anything but|don't want(?: an?)?|dont want(?: an?)?|not an?|other than|instead of)\\s+(?:an?\\s+|the\\s+)?${listedBefore}${esc(w)}s?\\b`, "i").test(brandText)) {
         if (!not.includes(brand)) not.push(brand);
       } else if (
         !new RegExp(`(?:switch|switching|move|moving|coming|change|changing|upgrade|upgrading)\\s+(?:away\\s+)?from\\s+(?:an?\\s+|my\\s+)?${esc(w)}`, "i").test(brandText) &&

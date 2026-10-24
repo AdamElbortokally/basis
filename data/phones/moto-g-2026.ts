@@ -186,7 +186,7 @@ const phone: PhoneData = {
       reportedBy: "independent",
       sourceId: "gsmarena-review-performance",
       date: "2026-02",
-      note: "Far below the Basis rubric floor (2,500), so it rates 0.",
+      note: "Rates about 0.5 out of 10 on the Basis scale (0 to 7,500 points).",
     },
     "sustained-performance": {
       value: "Not precisely measured — GSMArena reports \"virtually no thermal throttling\"",
@@ -344,7 +344,7 @@ const phone: PhoneData = {
         bestFor: "Very casual gamers",
       },
       scenarios: ["Puzzle and word games", "Simple arcade games"],
-      limitations: "384 points is far below the Basis floor. GSMArena says the 4GB phone can't even consistently deliver a smooth interface.",
+      limitations: "384 points is very low. GSMArena says the 4GB phone can't even consistently deliver a smooth interface.",
     },
     productivity: {
       summary: "A big screen and microSD slot, but 4GB RAM and a slow chip make multitasking hard.",

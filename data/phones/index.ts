@@ -2,9 +2,13 @@
 // To add a phone, add its file to this folder (see docs/ADDING-A-PHONE.md).
 import type { PhoneData } from "../../lib/types.ts";
 import p_galaxy_a17_5g from "./galaxy-a17-5g.ts";
+import p_galaxy_a27 from "./galaxy-a27.ts";
+import p_galaxy_a37 from "./galaxy-a37.ts";
 import p_galaxy_a57 from "./galaxy-a57.ts";
 import p_galaxy_s26_ultra from "./galaxy-s26-ultra.ts";
 import p_galaxy_s26 from "./galaxy-s26.ts";
+import p_honor_600 from "./honor-600.ts";
+import p_infinix_note_60_pro from "./infinix-note-60-pro.ts";
 import p_iphone_17_pro_max from "./iphone-17-pro-max.ts";
 import p_iphone_17_pro from "./iphone-17-pro.ts";
 import p_iphone_17e from "./iphone-17e.ts";
@@ -13,19 +17,29 @@ import p_iphone_18_pro from "./iphone-18-pro.ts";
 import p_moto_g_2026 from "./moto-g-2026.ts";
 import p_nothing_phone_4a_pro from "./nothing-phone-4a-pro.ts";
 import p_oneplus_15 from "./oneplus-15.ts";
+import p_oppo_reno16 from "./oppo-reno16.ts";
 import p_pixel_10_pro_xl from "./pixel-10-pro-xl.ts";
 import p_pixel_10_pro from "./pixel-10-pro.ts";
 import p_pixel_10a from "./pixel-10a.ts";
 import p_pixel_11_pro_xl from "./pixel-11-pro-xl.ts";
 import p_pixel_11_pro from "./pixel-11-pro.ts";
+import p_realme_16_pro_plus from "./realme-16-pro-plus.ts";
+import p_redmi_note_15_pro_plus from "./redmi-note-15-pro-plus.ts";
+import p_redmi_note_17_pro_max from "./redmi-note-17-pro-max.ts";
+import p_tecno_camon_50_ultra from "./tecno-camon-50-ultra.ts";
+import p_vivo_v70 from "./vivo-v70.ts";
 import p_xiaomi_17_ultra from "./xiaomi-17-ultra.ts";
 
 /** Every phone on Basis, newest announcement first. */
 export const phones: PhoneData[] = [
   p_galaxy_a17_5g,
+  p_galaxy_a27,
+  p_galaxy_a37,
   p_galaxy_a57,
   p_galaxy_s26_ultra,
   p_galaxy_s26,
+  p_honor_600,
+  p_infinix_note_60_pro,
   p_iphone_17_pro_max,
   p_iphone_17_pro,
   p_iphone_17e,
@@ -34,10 +48,16 @@ export const phones: PhoneData[] = [
   p_moto_g_2026,
   p_nothing_phone_4a_pro,
   p_oneplus_15,
+  p_oppo_reno16,
   p_pixel_10_pro_xl,
   p_pixel_10_pro,
   p_pixel_10a,
   p_pixel_11_pro_xl,
   p_pixel_11_pro,
+  p_realme_16_pro_plus,
+  p_redmi_note_15_pro_plus,
+  p_redmi_note_17_pro_max,
+  p_tecno_camon_50_ultra,
+  p_vivo_v70,
   p_xiaomi_17_ultra,
 ].sort((a, b) => b.identity.announced.localeCompare(a.identity.announced) || a.identity.model.localeCompare(b.identity.model));

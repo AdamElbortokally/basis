@@ -190,7 +190,7 @@ const phone: PhoneData = {
       reportedBy: "independent",
       sourceId: "gsmarena-review-performance",
       date: "2026-04",
-      note: "Lowest run 1,728. Below the bottom of the Basis rubric (2,500), so it rates 0.",
+      note: "Lowest run 1,728. Rates about 2.3 out of 10 on the Basis scale (0 to 7,500 points).",
     },
     "sustained-performance": {
       value: "92% GPU stress-test stability",
@@ -326,7 +326,7 @@ const phone: PhoneData = {
         bestFor: "Everyday shooters who want an ultra-wide",
       },
       scenarios: ["Group photos indoors with the ultra-wide", "Close-ups of food or flowers with the macro camera"],
-      limitations: "No telephoto, a 12MP ultra-wide at the bottom of the rubric, and no independent camera test. Samsung does not publish the sensor size.",
+      limitations: "No telephoto, a modest 12MP ultra-wide, and no independent camera test. Samsung does not publish the sensor size.",
     },
     video: {
       summary: "4K tops out at 30fps, which limits smooth motion.",
@@ -338,10 +338,10 @@ const phone: PhoneData = {
         bestFor: "Occasional video",
       },
       scenarios: ["Short family clips", "1080p60 for smoother motion"],
-      limitations: "4K at 30fps rates 0 on the Basis rubric; no pro formats and no independent video test.",
+      limitations: "4K only at 30fps; no pro formats and no independent video test.",
     },
     gaming: {
-      summary: "Stable but slow: graphics performance is below the Basis rubric floor.",
+      summary: "Stable but slow: graphics performance is low for the price.",
       chain: {
         spec: "Exynos 1680, 120Hz AMOLED, vapor chamber",
         hardware: "GPU scoring 1,742 in Wild Life Extreme with 92% stability",
@@ -350,7 +350,7 @@ const phone: PhoneData = {
         bestFor: "Casual gamers",
       },
       scenarios: ["Casual and 2D games at 120Hz", "Light 3D games at low settings"],
-      limitations: "1,742 in Wild Life Extreme rates 0. GSMArena notes rival mid-range MediaTek chips are faster.",
+      limitations: "1,742 in Wild Life Extreme is low for the price. GSMArena notes rival mid-range MediaTek chips are faster.",
     },
     productivity: {
       summary: "A big 6.7-inch screen and six years of updates; 8GB RAM and a slow CPU limit heavy multitasking.",
@@ -362,7 +362,7 @@ const phone: PhoneData = {
         bestFor: "Readers, streamers and long-term owners",
       },
       scenarios: ["Reading documents and watching video on a large screen", "Split-screen messaging and browsing"],
-      limitations: "4,411 multi-core is below the rubric floor; 8GB RAM and 128GB base storage with no microSD.",
+      limitations: "4,411 multi-core is modest for the price; 8GB RAM and 128GB base storage with no microSD.",
     },
     battery: {
       summary: "Solid endurance and 45W wired charging, but no wireless charging.",

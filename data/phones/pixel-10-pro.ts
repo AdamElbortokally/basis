@@ -449,7 +449,7 @@ const phone: PhoneData = {
         "Shorter sessions of heavier 3D games at reduced settings",
       ],
       limitations:
-        "3,400 points in Wild Life Extreme is near the bottom of the Basis rubric. GSMArena reports \"70+ percent\" stress-test stability but no exact figure, so sustained performance is not yet scored. Google does not list a vapor chamber on its spec pages, and Notebookcheck notes falling frame rates and no ray tracing.",
+        "3,400 points in Wild Life Extreme is low for a flagship. GSMArena reports \"70+ percent\" stress-test stability but no exact figure, so sustained performance is not yet scored. Google does not list a vapor chamber on its spec pages, and Notebookcheck notes falling frame rates and no ray tracing.",
     },
     productivity: {
       summary: "16GB RAM and seven years of updates make it a long-lived work phone, though CPU performance is mid-pack.",
