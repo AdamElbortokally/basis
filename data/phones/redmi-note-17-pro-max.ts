@@ -60,7 +60,7 @@ const phone: PhoneData = {
     { group: "Battery", label: "Capacity", value: "10,000mAh typical (global, Egypt, Saudi Arabia); 9,210mAh (UK, Germany)", sourceId: "mi-global-specs" },
     { group: "Battery", label: "Charging", value: "100W HyperCharge; 27W wired reverse charging; no wireless charging listed", sourceId: "mi-global-specs" },
     { group: "Connectivity", label: "SIM", value: "Dual SIM: nano + nano, nano + eSIM, or dual eSIM", sourceId: "mi-global-specs" },
-    { group: "Software", label: "Updates", value: "6 years of security updates; no OS upgrade count published", sourceId: "mi-global-product" },
+    { group: "Software", label: "Updates", value: "4 years of software updates and 6 years of security patches", sourceId: "mi-in-faq" },
   ],
   sources: [
     {
@@ -158,6 +158,14 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
       note: "Lists RRP RM1,999 (8+256) and RM2,299 (8+512) for the REDMI Note 17 Pro Max 5G, from 2 September 2026.",
+    },
+    {
+      id: "mi-in-faq",
+      name: "Xiaomi India — REDMI Note 17 Pro Max 5G FAQs",
+      publisher: "Xiaomi",
+      url: "https://www.mi.com/in/product/redmi-note-17-pro-max-5g/faq/",
+      accessed: "2026-10",
+      status: "verified",
     },
   ],
   factors: {
@@ -283,13 +291,13 @@ const phone: PhoneData = {
       note: "The 128GB version uses slower UFS 2.2 storage; 256GB and 512GB use UFS 4.1 (Xiaomi). GSMArena measured UFS 3.x-level speeds on its 256GB unit.",
     },
     "software-support-years": {
-      value: "No OS upgrade count published (6 years of security updates)",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Xiaomi's global product page promises 6 years of security updates but no number of Android/HyperOS upgrades. Basis scores the period covered by both, so this is not scored.",
+      value: "4 years of software updates and 6 years of security patches",
+      measure: 4,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "mi-in-faq",
+      date: "2026-08",
+      note: "Xiaomi India FAQ: \"comes with 4 years of software updates and 6 years of security patches\". Basis scores the period covered by both (4 years).",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 3,070 points",
@@ -421,7 +429,7 @@ const phone: PhoneData = {
         bestFor: "Heavy everyday users and travellers",
       },
       scenarios: ["Navigation and hotspot on a long trip", "Reading and streaming on a big screen"],
-      limitations: "3,070 multi-core is low for the price, the 128GB model uses slow UFS 2.2 storage, and Xiaomi publishes no OS upgrade count.",
+      limitations: "3,070 multi-core is low for the price, the 128GB model uses slow UFS 2.2 storage, and Xiaomi promises 4 years of OS updates (6 of security).",
     },
     battery: {
       summary: "Exceptional endurance and very fast charging.",
@@ -447,7 +455,7 @@ const phone: PhoneData = {
     "Modest chip for the price (Geekbench 6 multi-core 3,070; Wild Life Extreme 1,190).",
     "Heavy at 229.5g.",
     "No telephoto, an 8MP ultra-wide and 4K only at 30fps.",
-    "No published OS upgrade count (6 years of security updates only).",
+    "4 years of OS updates (6 of security) — shorter than Samsung's six.",
     "No wireless charging listed.",
   ],
   verdict: {
@@ -455,7 +463,7 @@ const phone: PhoneData = {
     bestFor: ["People who want the longest battery life", "Travellers and heavy users", "Anyone who needs a tough, water-resistant phone"],
     avoidIf: ["You play demanding games", "You want a light phone", "You need a zoom camera"],
     reasonToBuy: "Endurance near the top of GSMArena's all-time chart, very fast charging and IP69K toughness.",
-    reasonNotTo: "Its CPU score is close to the Galaxy A37's, and Xiaomi does not commit to a number of OS upgrades.",
+    reasonNotTo: "Its CPU score is close to the Galaxy A37's, and it gets 4 years of OS updates where the Galaxy A37 gets six.",
     overlookedAdvantage: "The Egypt and Saudi versions have a larger 10,000mAh battery than the 9,210mAh EU unit GSMArena tested.",
     overlookedWeakness: "The 128GB base model uses much slower UFS 2.2 storage than the 256GB and 512GB versions.",
   },
