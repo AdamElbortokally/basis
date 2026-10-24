@@ -270,13 +270,13 @@ const phone: PhoneData = {
       variants: [{ label: "NanoReview (aggregated 3DMark figure)", value: "7,123 points", sourceId: "nanoreview" }],
     },
     "sustained-performance": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "No 3DMark Wild Life Extreme Stress Test stability percentage found. GSMArena says the GPU throttled during the 20-minute Wild Life Extreme Stress Test, similar to the CPU dipping below 50% of max; Notebookcheck says cooling prioritises low surface temperature and performance is throttled. NanoReview lists 67% stability for Steel Nomad Light (a different test, not scored).",
+      value: "54% GPU stress-test stability (Notebookcheck)",
+      measure: 54,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2026-04-22",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart lists the Galaxy S26 Ultra at 54% stability.",
     },
     "display-size": {
       value: "6.9 inches",
@@ -441,7 +441,7 @@ const phone: PhoneData = {
         "Short competitive matches where peak performance matters most",
         "Playing on the large 120Hz screen at home",
       ],
-      limitations: "No Wild Life Extreme stress-test stability percentage is available yet. GSMArena says CPU and GPU dropped below about half of peak in its 20-minute test, and Notebookcheck says Samsung prioritises cool surface temperatures over sustained speed.",
+      limitations: "Notebookcheck measured 54% stability in the Wild Life Extreme stress test. GSMArena says CPU and GPU dropped below about half of peak in its 20-minute test, and Notebookcheck says Samsung prioritises cool surface temperatures over sustained speed.",
     },
     productivity: {
       summary: "A large 6.9-inch screen, 12GB RAM, 256GB base storage, fast processor results and a seven-year update commitment make it a long-life work phone.",
@@ -483,7 +483,7 @@ const phone: PhoneData = {
     "Built-in Privacy Display that hides the screen from side angles when switched on.",
   ],
   weaknesses: [
-    "Reviewers report heavy throttling under sustained load; no stress-test stability percentage is available yet.",
+    "Heavy throttling under sustained load: 54% stability in Notebookcheck's Wild Life Extreme stress test.",
     "Expensive at $1,299.99 for the base 256GB model, and no charger in the box.",
     "Battery capacity stays at 5,000mAh; GSMArena says endurance trails some rivals.",
     "Privacy Display roughly halves peak brightness when on, per GSMArena.",

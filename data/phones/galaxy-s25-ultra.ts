@@ -114,6 +114,14 @@ const phone: PhoneData = {
       status: "verified",
       note: "Published 25 June 2025: Camera 151, video 150. DXOMARK's product page also lists photo 152 and display 160."
     },
+    {
+      id: "notebookcheck-review",
+      name: "Notebookcheck — Samsung Galaxy S26 Ultra review (comparison chart)",
+      publisher: "Notebookcheck",
+      url: "https://www.notebookcheck.net/Blocks-prying-eyes-Samsung-Galaxy-S26-Ultra-review.1278349.0.html",
+      accessed: "2026-10",
+      status: "verified",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -203,13 +211,13 @@ const phone: PhoneData = {
       date: "2025-01",
     },
     "sustained-performance": {
-      value: "About 50% GPU drop reported (no exact stability figure)",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena reports \"41% CPU performance loss and 50% GPU performance drop\" but no readable 3DMark stability percentage, so this is not scored (same rule as the Galaxy S26 Ultra). It adds that in long gaming sessions it saw no visible throttling.",
+      value: "52.3% GPU stress-test stability (Notebookcheck)",
+      measure: 52.3,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2026-04-22",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart in its S26 Ultra review lists its measurement of the Galaxy S25 Ultra at 52.3% stability. GSMArena separately reports about a 50% GPU drop.",
     },
     "display-size": {
       value: "6.9 inches",
@@ -360,7 +368,7 @@ const phone: PhoneData = {
         bestFor: "Serious gamers",
       },
       scenarios: ["Demanding 3D games at high settings", "Long gaming sessions"],
-      limitations: "A 50% GPU drop in GSMArena's stress test (not scored without an exact figure).",
+      limitations: "Notebookcheck measured 52.3% stability in the Wild Life Extreme stress test, and GSMArena reports a similar 50% GPU drop.",
     },
     productivity: {
       summary: "A big QHD+ screen, flagship speed and seven years of updates.",

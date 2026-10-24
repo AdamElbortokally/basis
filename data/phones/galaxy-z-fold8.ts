@@ -119,6 +119,14 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
     },
+    {
+      id: "notebookcheck-review",
+      name: "Notebookcheck — Samsung Galaxy Z Fold8 review",
+      publisher: "Notebookcheck",
+      url: "https://www.notebookcheck.net/Shooting-to-the-top-with-a-new-form-factor-Samsung-Galaxy-Z-Fold8-review.1394389.0.html",
+      accessed: "2026-10",
+      status: "verified",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -210,13 +218,13 @@ const phone: PhoneData = {
       note: "Lowest run 3,392.",
     },
     "sustained-performance": {
-      value: "Heavy throttling reported (no exact figure)",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena: it \"can lose around half and sometimes even more of its initial burst performance\" and runs hotter than the S26 Ultra, but publishes no readable stability percentage.",
+      value: "60.8% GPU stress-test stability (Notebookcheck)",
+      measure: 60.8,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2026-09-09",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart lists the Z Fold8 at 60.8% stability.",
     },
     "display-size": {
       value: "7.6 inches (main, unfolded)",

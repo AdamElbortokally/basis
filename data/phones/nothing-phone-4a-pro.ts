@@ -89,6 +89,14 @@ const phone: PhoneData = {
       status: "verified",
       note: "Dated 3 April 2026.",
     },
+    {
+      id: "notebookcheck-review",
+      name: "Notebookcheck — Nothing Phone (4a) Pro review",
+      publisher: "Notebookcheck",
+      url: "https://www.notebookcheck.net/Hidden-gem-with-outstanding-design-Nothing-Phone-4a-Pro-review.1291726.0.html",
+      accessed: "2026-10",
+      status: "verified",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -180,13 +188,13 @@ const phone: PhoneData = {
       note: "Other run 2,047.",
     },
     "sustained-performance": {
-      value: "Not precisely measured — GSMArena says it \"lost almost none of its performance\"",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena gives no stability percentage.",
+      value: "97.7% GPU stress-test stability (Notebookcheck)",
+      measure: 97.7,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2026-05-11",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart lists the Phone (4a) Pro at 97.7% stability.",
     },
     "display-size": {
       value: "6.83 inches",

@@ -127,6 +127,14 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
     },
+    {
+      id: "notebookcheck-review",
+      name: "Notebookcheck — Xiaomi Redmi Note 15 Pro 5G smartphone review",
+      publisher: "Notebookcheck",
+      url: "https://www.notebookcheck.net/Xiaomi-Redmi-Note-15-Pro-5G-Smartphone-Review-Near-bezel-less-mid-range-phone-with-IP68-rating-and-30-hour-battery-life.1212512.0.html",
+      accessed: "2026-10",
+      status: "verified",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -215,13 +223,13 @@ const phone: PhoneData = {
       note: "Lowest run 964.",
     },
     "sustained-performance": {
-      value: "Practically no loss reported (no exact GPU figure)",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena reports \"practically no loss in long-term performance\" and a CPU test throttled to 83%, but publishes no GPU stability percentage, so this is not scored.",
+      value: "99.6% GPU stress-test stability (Notebookcheck)",
+      measure: 99.6,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2026-01-29",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart lists the Redmi Note 15 Pro 5G at 99.6% stability. High stability here reflects a modest peak, not high performance.",
     },
     "display-size": {
       value: "6.83 inches",
