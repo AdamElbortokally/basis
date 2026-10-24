@@ -9,8 +9,15 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   disclaimer:
     "Basis interprets publicly available specifications and testing. Manufacturer claims are identified as such. Missing evidence is not fabricated.",
-  /** Contact address for corrections. Leave null until a real inbox exists — never invent one. */
+  /**
+   * Contact address for corrections and privacy requests. Leave null until a real inbox exists — never invent one.
+   * The legal pages depend on it, so a production deploy fails while it is null (scripts/validate.ts).
+   */
   contactEmail: null as string | null,
+  /** Who runs Basis, as named on the legal pages. */
+  operator: { name: "Adam Elbortokally", country: "Egypt" },
+  /** Date the privacy policy, terms and cookie policy last changed (YYYY-MM-DD). Update it with any change to them. */
+  legalUpdated: "2026-10-24",
   /**
    * Ask Basis (the AI advisor) is only shown once the backend has a GROQ_API_KEY (Groq free tier, no card).
    * Turn it on by setting NEXT_PUBLIC_ASK_BASIS=on in Vercel → Settings → Environment Variables, then redeploy.
@@ -41,4 +48,10 @@ export const FOOTER_NAV = [
   { href: "/about/", label: "About" },
   { href: "/sources/", label: "Sources" },
   { href: "/contact/", label: "Contact" },
+];
+
+export const LEGAL_NAV = [
+  { href: "/privacy/", label: "Privacy policy" },
+  { href: "/terms/", label: "Terms of use" },
+  { href: "/cookies/", label: "Cookie policy" },
 ];

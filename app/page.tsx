@@ -117,8 +117,8 @@ export default function Home() {
                 Or just ask.
               </h2>
               <p className="lede-muted">
-                Describe how you use your phone. The advisor answers from Basis&rsquo;s own scores and evidence, names the compromise, and
-                says when something hasn&rsquo;t been measured.
+                Describe how you use your phone. The AI advisor is instructed to answer only from Basis&rsquo;s own scores and evidence, to name
+                the compromise, and to say when something hasn&rsquo;t been measured.
               </p>
               <p>
                 <a className="text-link" href="/ask/">

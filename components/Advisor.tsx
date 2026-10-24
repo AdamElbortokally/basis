@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { BACKEND, advisorEndpoint } from "../lib/backend.ts";
 
@@ -51,7 +51,10 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [consent, setConsent] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
+  const consentRef = useRef<HTMLInputElement>(null);
+  const consentId = useId();
 
   useEffect(() => {
     logRef.current?.lastElementChild?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -60,6 +63,13 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
   async function ask(question: string) {
     const q = question.trim();
     if (!q || busy) return;
+    // Nothing leaves the browser until the visitor has agreed (privacy policy, "Ask Basis").
+    if (!consent) {
+      setDraft(q);
+      setError("Please tick the box below first to agree to how your question is handled.");
+      consentRef.current?.focus();
+      return;
+    }
     setError(null);
     setBusy(true);
     setDraft("");
@@ -93,7 +103,7 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
       <div className="advisor-log" ref={logRef} aria-live="polite">
         {turns.length === 0 ? (
           <div className="advisor-empty">
-            <p>Ask in plain words. Answers come only from the phones and scores on Basis — never from guesses.</p>
+            <p>Ask in plain words. Ask Basis is an AI assistant, instructed to answer only from the phones and scores published on Basis.</p>
             <div className="advisor-starters">
               {STARTERS.map((s) => (
                 <button key={s} type="button" onClick={() => void ask(s)} disabled={busy}>
@@ -145,9 +155,26 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
           }}
         />
         <button type="submit" disabled={busy || !draft.trim()}>
-          Ask
+          Send question
         </button>
       </form>
+      <div className="advisor-consent">
+        <input
+          ref={consentRef}
+          id={consentId}
+          type="checkbox"
+          checked={consent}
+          onChange={(e) => {
+            setConsent(e.target.checked);
+            if (e.target.checked) setError(null);
+          }}
+        />
+        <label htmlFor={consentId}>
+          I agree that my question is sent to Groq, Inc. in the United States so its AI model can write the answer, as described in the{" "}
+          <a href="/privacy/">privacy policy</a>. I won&rsquo;t include personal details, and I&rsquo;m 15 or older or have a parent&rsquo;s
+          permission.
+        </label>
+      </div>
       <p className="advisor-note">
         Answers are written by an AI model from Basis&rsquo;s published data and can still be wrong. Check the phone page before buying.
         {turns.length ? (

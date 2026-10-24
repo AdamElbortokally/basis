@@ -1,11 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 import { Header } from "../components/Header.tsx";
-import { FOOTER_NAV, OG_IMAGES, SITE } from "../lib/site.ts";
+import { FOOTER_NAV, LEGAL_NAV, OG_IMAGES, SITE } from "../lib/site.ts";
 import { THEME_INIT } from "../lib/theme.ts";
 import "./reference.css";
 import "./globals.css";
 import "./themes.css";
+
+// Downloaded at build time and served from Basis itself, so visitors never contact Google Fonts.
+const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
+const serif = IBM_Plex_Serif({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -19,17 +24,10 @@ export const viewport: Viewport = { themeColor: "#f5f3ed", width: "device-width"
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         {/* Sets data-theme before first paint; see lib/theme.ts */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body>
         <a className="skip-link" href="#main">
@@ -54,6 +52,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </nav>
           </div>
           <p className="disclaimer">{SITE.disclaimer}</p>
+          <div className="foot-legal">
+            <p>
+              &copy; {new Date().getFullYear()} {SITE.operator.name}. Basis is run from {SITE.operator.country} and is not affiliated with any phone
+              maker or seller. Phone and brand names belong to their owners.
+            </p>
+            <nav aria-label="Legal">
+              {LEGAL_NAV.map((n) => (
+                <a key={n.href} href={n.href}>
+                  {n.label}
+                </a>
+              ))}
+            </nav>
+          </div>
         </footer>
       </body>
     </html>

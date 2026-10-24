@@ -25,8 +25,9 @@ export default function About() {
           </p>
           <h2>What Basis is not</h2>
           <p>
-            Basis is not a live price tracker, a lab, or a ranking. It interprets publicly available specifications and independent testing,
-            labels manufacturer claims as claims, and leaves gaps visible. Each phone page shows the month its analysis was last updated.
+            Basis is not a live price tracker or a lab, and it publishes no overall leaderboard: phones are ranked only against the priorities
+            you choose. It interprets publicly available specifications and independent testing, labels manufacturer claims as claims, and
+            leaves gaps visible. Each phone page shows the month its analysis was last updated.
           </p>
           <h2>How it stays honest</h2>
           <p>
