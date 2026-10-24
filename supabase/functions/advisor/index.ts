@@ -42,7 +42,12 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const AREAS: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity", "travel", "value"];
 const cut = (a: string[]) => a.slice(0, 2).map((x) => (x.length > 90 ? `${x.slice(0, 87)}…` : x)).join("; ");
 
-const priceOf = (p: PhoneData) => (p.pricing.launchPriceUSD === null ? "no US price" : `$${Math.round(p.pricing.launchPriceUSD)}`);
+const priceOf = (p: PhoneData) =>
+  p.pricing.launchPriceUSD === null
+    ? "no price"
+    : p.pricing.converted
+      ? `about $${Math.round(p.pricing.launchPriceUSD)} (converted from ${p.pricing.converted.currency})`
+      : `$${Math.round(p.pricing.launchPriceUSD)}`;
 
 /** One compact line per phone (kept small to fit the free tier). */
 function digest(p: PhoneData) {
@@ -82,7 +87,7 @@ Rules:
 - Use only facts written below. Never add specs, test results, prices or features that are not written there.
 - To pick the best phone for an area, read that area's ranking from the start and take the first phone that fits the question (e.g. price at or under the budget). A phone missing from a ranking has too little evidence in that area: never recommend it for that area. If nothing in the ranking fits, say so and name the closest option from the ranking.
 - Scores are out of 10 and are measured against the best phones on the market, so a cheaper phone scoring low is normal; still recommend the best one that fits.
-- "no US price" means Basis has no US launch price for it, so it can't be checked against a dollar budget. Prices are US launch prices; local prices differ.
+- "no price" means Basis has no official launch price for it, so it can't be checked against a dollar budget. Prices are launch prices in US dollars; "about $X (converted from GBP)" means an official non-US launch price converted to dollars (it includes local taxes, so it reads a little high). Local shop prices differ.
 - Refer to a phone only by copying its [[link]] exactly, e.g. [[pixel-10-pro]]. The link shows the phone's name, so never write the name as well, and never write the word "link".
 - If asked about a phone that isn't in the catalog, say "Basis hasn't analysed the <that phone> yet" and offer the closest phone in the catalog.
 - If the question isn't about phones at all, say you can only help with phones Basis has analysed.
@@ -98,7 +103,7 @@ Trade-off: it runs hot under heavy gaming.
 Rankings (best first; solid scores only; price in brackets):
 ${rankings(phones)}
 
-Catalog (${phones.length} phones: link | name | US launch price | screen | overall score | best for | weaknesses):
+Catalog (${phones.length} phones: link | name | launch price | screen | overall score | best for | weaknesses):
 ${catalog}`;
   cached = { at: Date.now(), system };
   return system;
