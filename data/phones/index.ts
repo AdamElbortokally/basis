@@ -2,6 +2,8 @@
 // To add a phone, add its file to this folder (see docs/ADDING-A-PHONE.md).
 import type { PhoneData } from "../../lib/types.ts";
 import p_galaxy_a17_5g from "./galaxy-a17-5g.ts";
+import p_galaxy_a27 from "./galaxy-a27.ts";
+import p_galaxy_a37 from "./galaxy-a37.ts";
 import p_galaxy_a57 from "./galaxy-a57.ts";
 import p_galaxy_s26_ultra from "./galaxy-s26-ultra.ts";
 import p_galaxy_s26 from "./galaxy-s26.ts";
@@ -23,6 +25,8 @@ import p_xiaomi_17_ultra from "./xiaomi-17-ultra.ts";
 /** Every phone on Basis, newest announcement first. */
 export const phones: PhoneData[] = [
   p_galaxy_a17_5g,
+  p_galaxy_a27,
+  p_galaxy_a37,
   p_galaxy_a57,
   p_galaxy_s26_ultra,
   p_galaxy_s26,
