@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { phones } from "../../lib/phones.ts";
+import { fullName, phones } from "../../lib/phones.ts";
+import { OG_IMAGES } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
   title: "Sources — every source Basis uses, by phone",
   description: "Every manufacturer page, review and lab test behind Basis's phone analysis, grouped by phone, with verification status.",
   alternates: { canonical: "/sources/" },
-  openGraph: { title: "Sources | Basis", description: "Every source behind every Basis figure.", url: "/sources/" },
+  openGraph: { title: "Sources | Basis", description: "Every source behind every Basis figure.", url: "/sources/", images: OG_IMAGES },
 };
 
 export default function Sources() {
@@ -25,7 +26,7 @@ export default function Sources() {
           <div className="source-group" id={p.identity.slug} key={p.identity.slug}>
             <h2>
               <a href={`/phones/${p.identity.slug}/`}>
-                {p.identity.brand} {p.identity.model}
+                {fullName(p)}
               </a>
             </h2>
             <div className="table-wrap" tabIndex={0} role="region" aria-label={`Sources for ${p.identity.model}`}>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { SITE } from "../../lib/site.ts";
+import { OG_IMAGES, SITE } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
   title: "About Basis",
   description: "Basis explains what smartphone hardware actually lets you do — for buyers who want an answer and enthusiasts who want to check the work.",
   alternates: { canonical: "/about/" },
-  openGraph: { title: "About | Basis", description: "Why Basis exists and how it works.", url: "/about/" },
+  openGraph: { title: "About | Basis", description: "Why Basis exists and how it works.", url: "/about/", images: OG_IMAGES },
 };
 
 export default function About() {

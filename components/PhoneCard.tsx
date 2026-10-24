@@ -1,4 +1,5 @@
 import type { PhoneData } from "../lib/types.ts";
+import { fullName } from "../lib/names.ts";
 import { GROUPS } from "../lib/rubrics.ts";
 import { assessmentLabel, scorePhone } from "../lib/scoring.ts";
 import { Meter } from "./Evidence.tsx";
@@ -7,7 +8,7 @@ import { PhoneIllustration } from "./PhoneIllustration.tsx";
 export function PhoneCard({ phone, compact = false }: { phone: PhoneData; compact?: boolean }) {
   const s = scorePhone(phone);
   return (
-    <a href={`/phones/${phone.identity.slug}/`} className="card lift" aria-label={`${phone.identity.brand} ${phone.identity.model} — open analysis`}>
+    <a href={`/phones/${phone.identity.slug}/`} className="card lift" aria-label={`${fullName(phone)} — open analysis`}>
       <PhoneIllustration phone={phone} size="small" />
       <p className="brandline">{phone.identity.brand}</p>
       <h3>{phone.identity.model}</h3>

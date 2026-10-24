@@ -1,4 +1,4 @@
-// Find My Phone. Transparent, no hidden model:
+// Find my phone. Transparent, no hidden model:
 //
 //   weight: Most important = 3, Important = 2, Nice to have = 1
 //   fit %  = Σ(weight × priority score) ÷ (10 × Σ weight)  × 100

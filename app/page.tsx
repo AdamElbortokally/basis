@@ -6,14 +6,14 @@ import { PhoneCard } from "../components/PhoneCard.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
 import { phones } from "../lib/phones.ts";
 import { scorePhone } from "../lib/scoring.ts";
-import { SITE } from "../lib/site.ts";
+import { OG_IMAGES, SITE } from "../lib/site.ts";
 
 export const metadata: Metadata = {
-  title: { absolute: "Basis — Technology, translated. What phone hardware actually lets you do" },
+  title: { absolute: "Basis — What phone specs actually change" },
   description:
     "Basis translates smartphone specs into what they change for you: spec → hardware → capability → real-world benefit, with computed scores and every source shown.",
   alternates: { canonical: "/" },
-  openGraph: { title: "Basis — Technology, translated.", description: "What smartphone hardware actually lets you do.", url: "/" },
+  openGraph: { title: "Basis — Technology, translated.", description: "What smartphone hardware actually lets you do.", url: "/", images: OG_IMAGES },
 };
 
 export default function Home() {
@@ -159,7 +159,7 @@ export default function Home() {
           <div className="method-grid">
             <article>
               <b>Computed, not typed</b>
-              <p>Every score is calculated from weighted factors with a fixed rubric. The formula is printed under each one.</p>
+              <p>Every score is calculated from weighted factors with a fixed rubric. Every phone page shows the formula behind each score.</p>
             </article>
             <article>
               <b>Claims are labelled</b>

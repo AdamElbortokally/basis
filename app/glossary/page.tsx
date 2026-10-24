@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { glossary } from "../../data/glossary.ts";
+import { OG_IMAGES } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
   title: "Glossary — smartphone terms, translated",
   description: "LTPO, OIS, periscope, vapor chamber, UFS, LPDDR, SoC, ISP, ProRes, HDR, OLED and more: short definitions and why each one matters to you.",
   alternates: { canonical: "/glossary/" },
-  openGraph: { title: "Glossary | Basis", description: "Smartphone terms with a definition and why you should care.", url: "/glossary/" },
+  openGraph: { title: "Glossary | Basis", description: "Smartphone terms with a definition and why you should care.", url: "/glossary/", images: OG_IMAGES },
 };
 
 export default function Glossary() {

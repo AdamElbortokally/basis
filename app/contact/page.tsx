@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { SITE } from "../../lib/site.ts";
+import { OG_IMAGES, SITE } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
   title: "Contact and corrections",
   description: "How to report an error or a better source to Basis.",
   alternates: { canonical: "/contact/" },
-  openGraph: { title: "Contact | Basis", description: "Report a correction or a better source.", url: "/contact/" },
+  openGraph: { title: "Contact | Basis", description: "Report a correction or a better source.", url: "/contact/", images: OG_IMAGES },
 };
 
 export default function Contact() {

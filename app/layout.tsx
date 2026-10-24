@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Header } from "../components/Header.tsx";
-import { FOOTER_NAV, SITE } from "../lib/site.ts";
+import { FOOTER_NAV, OG_IMAGES, SITE } from "../lib/site.ts";
 import "./reference.css";
 import "./globals.css";
 
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: "Basis — Technology, translated.", template: "%s | Basis" },
   description: "Basis explains what smartphone hardware actually lets you do — evidence-led, with every score's reasoning and sources visible.",
-  openGraph: { siteName: "Basis", type: "website", locale: "en_US" },
-  twitter: { card: "summary" },
+  openGraph: { siteName: "Basis", type: "website", locale: "en_US", images: OG_IMAGES },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#f5f3ed", width: "device-width", initialScale: 1 };

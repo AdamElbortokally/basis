@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Advisor } from "../../components/Advisor.tsx";
 import { phones } from "../../lib/phones.ts";
-import { SITE } from "../../lib/site.ts";
+import { OG_IMAGES, SITE } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
   title: "Ask Basis — a phone advisor that only uses the evidence",
   description: "Ask which phone fits you in plain words. Answers come only from Basis's published phones, computed scores and their evidence coverage.",
   alternates: { canonical: "/ask/" },
-  openGraph: { title: "Ask Basis | Basis", description: "A phone advisor grounded in Basis's own evidence.", url: "/ask/" },
+  openGraph: { title: "Ask Basis | Basis", description: "A phone advisor grounded in Basis's own evidence.", url: "/ask/", images: OG_IMAGES },
   // Kept out of search results until the advisor is switched on.
   robots: SITE.askBasis ? undefined : { index: false, follow: true },
 };
@@ -21,11 +21,11 @@ export default function AskPage() {
         <h1>Coming soon.</h1>
         <p className="lede">
           A phone advisor you can ask in plain words, answering only from Basis&rsquo;s own scores and evidence. Until it opens, describe
-          what you need in Find My Phone.
+          what you need in Find my phone.
         </p>
         <p>
           <a className="text-link" href="/find-my-phone/">
-            Go to Find My Phone <span>→</span>
+            Go to Find my phone <span>→</span>
           </a>
         </p>
       </section>
@@ -54,7 +54,7 @@ export default function AskPage() {
           </p>
           <p>
             <a className="text-link" href="/find-my-phone/">
-              Prefer to set priorities yourself? Find My Phone <span>→</span>
+              Prefer to set priorities yourself? Find my phone <span>→</span>
             </a>
           </p>
         </aside>

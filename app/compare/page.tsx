@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { LiveCompare } from "../../components/LiveCompare.tsx";
 import { allPairs, pairSlug, phones } from "../../lib/phones.ts";
+import { OG_IMAGES } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
   title: "Compare phones by what changes for you",
   description: "Question-by-question smartphone comparisons — photography, video, gaming, battery, productivity, travel and value — built from computed, sourced scores.",
   alternates: { canonical: "/compare/" },
-  openGraph: { title: "Compare phones | Basis", description: "Comparisons built around the questions buyers actually ask.", url: "/compare/" },
+  openGraph: { title: "Compare phones | Basis", description: "Comparisons built around the questions buyers actually ask.", url: "/compare/", images: OG_IMAGES },
 };
 
 export default function ComparePage() {

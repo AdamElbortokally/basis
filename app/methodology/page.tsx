@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { EvidenceLegend } from "../../components/Evidence.tsx";
 import { FACTORS, GROUPS } from "../../lib/rubrics.ts";
 import { PRIORITY_IDS } from "../../lib/types.ts";
+import { OG_IMAGES } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
   title: "Methodology — how Basis scores phones",
   description:
     "What Basis measures, how computed scores work, the evidence hierarchy, claims vs measurements, missing data, evidence coverage and why Basis doesn't rank raw specs.",
   alternates: { canonical: "/methodology/" },
-  openGraph: { title: "Methodology | Basis", description: "How Basis turns sourced evidence into inspectable scores.", url: "/methodology/" },
+  openGraph: { title: "Methodology | Basis", description: "How Basis turns sourced evidence into inspectable scores.", url: "/methodology/", images: OG_IMAGES },
 };
 
 export default function Methodology() {
@@ -33,7 +34,7 @@ export default function Methodology() {
               → best use case</b>.
             </p>
             <p>
-              Travel, AI and value are additional reads used by Find My Phone. They use the same method but are not full deep dives.
+              Travel, AI and value are additional reads used by Find my phone. They use the same method but are not full deep dives.
             </p>
           </div>
         </div>
@@ -139,11 +140,11 @@ export default function Methodology() {
             <p>
               Read the two numbers together: the score says how good the evidence looks; coverage says how much evidence there is. Because
               pending factors are dropped rather than guessed, a thinly evidenced score can look better than it is. So below 60% coverage a
-              score is marked <b>provisional</b>: it is still shown, but it is not used to rank phones in Find My Phone, to name a winner in
+              score is marked <b>provisional</b>: it is still shown, but it is not used to rank phones in Find my phone, to name a winner in
               a comparison, or to build the overall score. The overall score is only given when all five use cases reach 60%. When sources or regions disagree — battery capacity often differs between China and global
               models — both figures are shown and the note says which one is scored (for capacity, the lower one).
             </p>
-            <p>Find My Phone excludes priorities without enough evidence and says so, and ranks phones with complete evidence for your priorities ahead of phones without it.</p>
+            <p>Find my phone excludes priorities without enough evidence and says so, and ranks phones with complete evidence for your priorities ahead of phones without it.</p>
           </div>
         </div>
       </section>

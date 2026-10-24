@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { PhoneLibrary } from "../../components/PhoneLibrary.tsx";
 import { phones } from "../../lib/phones.ts";
+import { OG_IMAGES } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
   title: "Phone library — every phone Basis has analysed",
   description: "Browse researched smartphones by brand, price tier and best use case, with computed scores and evidence coverage for each.",
   alternates: { canonical: "/phones/" },
-  openGraph: { title: "Phone library | Basis", description: "Researched smartphones with computed scores and visible evidence coverage.", url: "/phones/" },
+  openGraph: { title: "Phone library | Basis", description: "Researched smartphones with computed scores and visible evidence coverage.", url: "/phones/", images: OG_IMAGES },
 };
 
 export default function PhonesPage() {

@@ -5,9 +5,9 @@ import { Matcher } from "../../../components/Matcher.tsx";
 import { PhoneIllustration } from "../../../components/PhoneIllustration.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../../../components/Scores.tsx";
 import { TermText } from "../../../components/Term.tsx";
-import { allPairs, formatDate, formatMonth, getPhone, pairSlug, phones } from "../../../lib/phones.ts";
+import { allPairs, formatDate, formatMonth, fullName, getPhone, pairSlug, phones } from "../../../lib/phones.ts";
 import { assessmentLabel, scorePhone } from "../../../lib/scoring.ts";
-import { SITE } from "../../../lib/site.ts";
+import { OG_IMAGES, SITE } from "../../../lib/site.ts";
 import { CATEGORY_IDS } from "../../../lib/types.ts";
 
 export const dynamicParams = false;
@@ -22,12 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPhone(slug);
   if (!p) return {};
   const title = `${p.identity.model} — what it actually lets you do`;
-  const description = `${p.verdict.headline} Evidence-led Basis analysis of the ${p.identity.brand} ${p.identity.model}: computed scores, sources and limits.`;
+  const description = `${p.verdict.headline} Evidence-led Basis analysis of the ${fullName(p)}: computed scores, sources and limits.`;
   return {
     title,
     description,
     alternates: { canonical: `/phones/${slug}/` },
-    openGraph: { title: `${title} | Basis`, description, url: `/phones/${slug}/`, type: "article" },
+    openGraph: { title: `${title} | Basis`, description, url: `/phones/${slug}/`, type: "article", images: OG_IMAGES },
   };
 }
 
@@ -47,7 +47,7 @@ export default async function PhonePage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${p.identity.brand} ${p.identity.model}`,
+    name: fullName(p),
     brand: { "@type": "Brand", name: p.identity.brand },
     category: "Smartphone",
     releaseDate: p.identity.released,
@@ -272,7 +272,7 @@ export default async function PhonePage({ params }: Props) {
           <div className="split-intro">
             <p className="eyebrow">Matcher-only reads</p>
             <h2 id="extra-title">Travel, AI and value.</h2>
-            <p>These feed Find My Phone. They use the same computed method and show their gaps.</p>
+            <p>These feed Find my phone. They use the same computed method and show their gaps.</p>
           </div>
           <div className="extra-groups">
             {(["travel", "ai", "value"] as const).map((id) => {

@@ -33,7 +33,7 @@ function FilterChips({ filters, onChange }: { filters: MatchFilters; onChange: (
 }
 
 /**
- * The one answer on Find My Phone. It is computed from the current priorities and filters,
+ * The one answer on Find my phone. It is computed from the current priorities and filters,
  * whether they came from the text box or the sliders, so it always reflects both.
  */
 export function AnswerCard({

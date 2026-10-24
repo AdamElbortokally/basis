@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ComparePicker } from "../../../components/ComparePicker.tsx";
 import { ComparisonView } from "../../../components/ComparisonView.tsx";
 import { allPairs, findPair, pairSlug, phones } from "../../../lib/phones.ts";
+import { OG_IMAGES } from "../../../lib/site.ts";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `/compare/${pair}/` },
-    openGraph: { title: `${title} | Basis`, description, url: `/compare/${pair}/` },
+    openGraph: { title: `${title} | Basis`, description, url: `/compare/${pair}/`, images: OG_IMAGES },
   };
 }
 

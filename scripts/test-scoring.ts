@@ -45,7 +45,7 @@ const capped = scoreGroup(
   {
     ...fixture,
     factors: {
-      "gpu-benchmark": { value: "3000", measure: 3000, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-01" },
+      "gpu-benchmark": { value: "750", measure: 750, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-01" },
       "sustained-performance": { value: "95%", measure: 95, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-01" },
     },
   } as unknown as PhoneData,

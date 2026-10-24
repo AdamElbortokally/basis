@@ -18,12 +18,15 @@ export const SITE = {
   askBasis: process.env.NEXT_PUBLIC_ASK_BASIS === "on",
 };
 
+/** Share preview used by every page. Pages that set their own openGraph must include it, or the image is dropped. */
+export const OG_IMAGES = [{ url: "/og.png", width: 1200, height: 630, alt: "Basis — Technology, translated. What phone specs actually change." }];
+
 const ASK = SITE.askBasis ? [{ href: "/ask/", label: "Ask Basis" }] : [];
 
 export const NAV = [
   { href: "/phones/", label: "Phones" },
   { href: "/compare/", label: "Compare" },
-  { href: "/find-my-phone/", label: "Find My Phone" },
+  { href: "/find-my-phone/", label: "Find my phone" },
   ...ASK,
   { href: "/methodology/", label: "Methodology" },
 ];
@@ -31,7 +34,7 @@ export const NAV = [
 export const FOOTER_NAV = [
   { href: "/phones/", label: "Phones" },
   { href: "/compare/", label: "Compare" },
-  { href: "/find-my-phone/", label: "Find My Phone" },
+  { href: "/find-my-phone/", label: "Find my phone" },
   ...ASK,
   { href: "/methodology/", label: "Methodology" },
   { href: "/glossary/", label: "Glossary" },

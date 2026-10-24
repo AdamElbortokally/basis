@@ -3,13 +3,14 @@ import { Matcher } from "../../components/Matcher.tsx";
 import { phones } from "../../lib/phones.ts";
 import { FACTORS, GROUPS } from "../../lib/rubrics.ts";
 import { PRIORITY_IDS } from "../../lib/types.ts";
+import { OG_IMAGES } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
-  title: "Find My Phone — match phones to your priorities",
+  title: "Find my phone — match phones to your priorities",
   description:
     "Weight photography, video, gaming, battery, productivity, travel, AI and value. Basis shows the best match, the % fit, the compromise and the formula.",
   alternates: { canonical: "/find-my-phone/" },
-  openGraph: { title: "Find My Phone | Basis", description: "A transparent phone matcher with a visible formula.", url: "/find-my-phone/" },
+  openGraph: { title: "Find my phone | Basis", description: "A transparent phone matcher with a visible formula.", url: "/find-my-phone/", images: OG_IMAGES },
 };
 
 export default function FindMyPhone() {

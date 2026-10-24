@@ -10,6 +10,8 @@ export const getPhone = (slug: string) => phones.find((p) => p.identity.slug ===
 
 export const phoneName = (p: PhoneData) => p.identity.model;
 
+export { fullName } from "./names.ts";
+
 import { pairSlugFor } from "./pairs.ts";
 export { pairSlugFor };
 

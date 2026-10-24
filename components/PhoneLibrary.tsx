@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { fullName } from "../lib/names.ts";
 import { PRICE_TIERS } from "../lib/tiers.ts";
 import { GROUPS } from "../lib/rubrics.ts";
 import { scorePhone } from "../lib/scoring.ts";
@@ -18,7 +19,7 @@ export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return phones.filter((p) => {
-      if (needle && !`${p.identity.brand} ${p.identity.model}`.toLowerCase().includes(needle)) return false;
+      if (needle && !fullName(p).toLowerCase().includes(needle)) return false;
       if (brand !== "all" && p.identity.brand !== brand) return false;
       if (tier !== "all" && !PRICE_TIERS.find((t) => t.id === tier)!.test(p.pricing.launchPriceUSD)) return false;
       if (best !== "all" && !scorePhone(p).topUseCases.includes(best as (typeof CATEGORY_IDS)[number])) return false;

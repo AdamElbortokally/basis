@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { fullName } from "../lib/names.ts";
 import type { PhoneData } from "../lib/types.ts";
 
 /** CSS-only device drawing. Never a photo; always labelled as illustrative. */
@@ -35,7 +36,7 @@ export function PhoneIllustration({ phone, size = "large" }: { phone: PhoneData;
       className={`device${size === "small" ? " small" : ""}`}
       style={style}
       role="img"
-      aria-label={`Illustrative rendering of the ${phone.identity.brand} ${phone.identity.model}`}
+      aria-label={`Illustrative rendering of the ${fullName(phone)}`}
     >
       {size === "small" ? (
         <>
