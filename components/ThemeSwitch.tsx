@@ -8,7 +8,7 @@ const OPTIONS: { id: ThemeChoice; label: string; title: string }[] = [
   ...THEMES.map((t) => ({ id: t.id, label: t.label, title: `${t.label} theme` })),
 ];
 
-/** Header swatches: Auto, Paper, Dark, Navy. The choice is remembered on this device. */
+/** Header swatches: Auto, Paper, Navy, Dark. The choice is remembered on this device. */
 export function ThemeSwitch() {
   // Unknown until mounted: the inline script in <head> already set the theme before paint.
   const [choice, setChoice] = useState<ThemeChoice | null>(null);
