@@ -75,12 +75,19 @@ export default function Methodology() {
             <h2>The evidence hierarchy</h2>
           </div>
           <div className="prose">
-            <p>Every figure carries one of five evidence types, always shown separately:</p>
+            <p>Every figure carries one of six evidence types, always shown separately:</p>
             <EvidenceLegend />
             <ul className="hierarchy">
               <li>
                 <b>Independent measurement</b>
                 <span>A third party tested the phone: battery runtime (GSMArena), benchmarks (Notebookcheck, GSMArena), camera tests (DXOMARK).</span>
+              </li>
+              <li>
+                <b>Independent report</b>
+                <span>
+                  A hardware detail the manufacturer does not print but a full independent review identifies in its own text — used only for the
+                  main camera&apos;s sensor size (for example, a review naming the exact sensor). Spec-database pages never count.
+                </span>
               </li>
               <li>
                 <b>Official specification</b>
@@ -200,7 +207,9 @@ export default function Methodology() {
           </table>
         </div>
         <p className="fine-print">
-          Value is price-based: it rates the US launch price only. Find it next to the other scores rather than as a verdict on its own. See
+          Value is price-based: it rates the launch price in US dollars. When a phone had no US launch, Basis uses the brand&apos;s own
+          official launch price in another currency (never a store price), converts it at a stated, dated rate and labels it
+          &ldquo;converted&rdquo;. Find Value next to the other scores rather than as a verdict on its own. See
           also the <a className="text-link" href="/sources/">full source list</a>.
         </p>
       </section>

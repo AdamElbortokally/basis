@@ -7,13 +7,18 @@ import { GROUPS } from "../lib/rubrics.ts";
 import type { MatchFilters, Selection } from "../lib/matcher.ts";
 import type { PhoneData, PriorityId } from "../lib/types.ts";
 
-const money = (n: number | null) => (n === null ? null : `$${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`);
+const usd = (n: number) => `$${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+/** "$549", or "about $399" when the USD figure is converted from a non-US launch price. */
+const money = (p: PhoneData) => {
+  const n = p.pricing.launchPriceUSD;
+  return n === null ? null : `${p.pricing.converted ? "about " : ""}${usd(n)}`;
+};
 const fullName = (p: PhoneData) => `${p.identity.model.startsWith(p.identity.brand) ? "" : `${p.identity.brand} `}${p.identity.model}`;
 
 /** Active filters as removable chips, so it's always clear why a phone isn't listed. */
 function FilterChips({ filters, onChange }: { filters: MatchFilters; onChange: (f: MatchFilters) => void }) {
   const chips: { label: string; drop: () => MatchFilters }[] = [];
-  if (filters.maxPriceUSD) chips.push({ label: `up to ${money(filters.maxPriceUSD)}`, drop: () => ({ ...filters, maxPriceUSD: undefined }) });
+  if (filters.maxPriceUSD) chips.push({ label: `up to ${usd(filters.maxPriceUSD)}`, drop: () => ({ ...filters, maxPriceUSD: undefined }) });
   if (filters.maxDisplayIn) chips.push({ label: `screen ≤ ${filters.maxDisplayIn}″`, drop: () => ({ ...filters, maxDisplayIn: undefined }) });
   if (filters.minDisplayIn) chips.push({ label: `screen ≥ ${filters.minDisplayIn}″`, drop: () => ({ ...filters, minDisplayIn: undefined }) });
   if (filters.maxWeightG) chips.push({ label: `≤ ${filters.maxWeightG} g`, drop: () => ({ ...filters, maxWeightG: undefined }) });
@@ -131,7 +136,7 @@ export function AnswerCard({
           ) : null}
           {stretch ? (
             <p className="need-stretch">
-              <b>Worth knowing:</b> stretching to {money(stretch.phone.pricing.launchPriceUSD)} gets you the{" "}
+              <b>Worth knowing:</b> stretching to {money(stretch.phone)} gets you the{" "}
               <a href={`/phones/${stretch.phone.identity.slug}/`}>{fullName(stretch.phone)}</a> at {stretch.fit}% fit.
             </p>
           ) : null}
@@ -146,7 +151,7 @@ export function AnswerCard({
                     <strong>{fullName(r.phone)}</strong>
                     <span>
                       {r.fit}% fit
-                      {money(r.phone.pricing.launchPriceUSD) ? ` · ${money(r.phone.pricing.launchPriceUSD)}` : ""}
+                      {money(r.phone) ? ` · ${money(r.phone)}` : ""}
                       {top ? ` · ${top.name} ${top.scoreText}` : ""}
                       {g.length ? ` · ${g.join(", ")} not measured` : ""}
                     </span>
@@ -177,7 +182,7 @@ export function AnswerCard({
               {closest.map((r, i) => (
                 <span key={r.phone.identity.slug}>
                   {i ? " or " : ""}
-                  <a href={`/phones/${r.phone.identity.slug}/`}>{fullName(r.phone)}</a> ({money(r.phone.pricing.launchPriceUSD)})
+                  <a href={`/phones/${r.phone.identity.slug}/`}>{fullName(r.phone)}</a> ({money(r.phone)})
                 </span>
               ))}
               .

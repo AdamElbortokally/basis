@@ -78,6 +78,8 @@ select:focus-visible{outline:3px solid var(--focus)}
 .badge.claim::before{background:transparent;border:1.5px solid currentColor;width:5px;height:5px}
 .badge.measured{color:var(--on-accent);background:var(--green);border-color:var(--green)}
 .badge.measured::before{background:var(--measured-dot)}
+.badge.reported{color:var(--green);border-color:var(--green)}
+.badge.reported::before{background:var(--green)}
 .badge.analysis{color:var(--analysis)}
 .badge.analysis::before{border-radius:0}
 .badge.pending{color:var(--warn);border-style:dashed}
