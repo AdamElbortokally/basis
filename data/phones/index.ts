@@ -29,6 +29,8 @@ import p_redmi_note_17_pro_max from "./redmi-note-17-pro-max.ts";
 import p_tecno_camon_50_ultra from "./tecno-camon-50-ultra.ts";
 import p_vivo_v70 from "./vivo-v70.ts";
 import p_xiaomi_17_ultra from "./xiaomi-17-ultra.ts";
+import p_xiaomi_17t_pro from "./xiaomi-17t-pro.ts";
+import p_xiaomi_17t from "./xiaomi-17t.ts";
 
 /** Every phone on Basis, newest announcement first. */
 export const phones: PhoneData[] = [
@@ -60,4 +62,6 @@ export const phones: PhoneData[] = [
   p_tecno_camon_50_ultra,
   p_vivo_v70,
   p_xiaomi_17_ultra,
+  p_xiaomi_17t_pro,
+  p_xiaomi_17t,
 ].sort((a, b) => b.identity.announced.localeCompare(a.identity.announced) || a.identity.model.localeCompare(b.identity.model));
