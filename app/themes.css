@@ -67,6 +67,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .swatch-light{background:#f5f3ed}.swatch-light::after{background:#184b3a}
 .swatch-dark{background:#121411}.swatch-dark::after{background:#8fc9a8}
 .swatch-navy{background:#0d1828}.swatch-navy::after{background:#9ccbf0}
+/* Auto: half Paper, half Dark, the usual "follow system" mark; set slightly apart from the fixed themes */
+.swatch-auto{background:linear-gradient(135deg,#f5f3ed 50%,#121411 50%);margin-right:4px}.swatch-auto::after{display:none}
 .swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--green)}
 .swatch:hover{border-color:var(--green)}
 .swatch:focus-visible{outline:3px solid var(--focus);outline-offset:3px}

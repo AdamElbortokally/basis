@@ -1,40 +1,49 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { THEMES, THEME_KEY, applyTheme, type Theme } from "../lib/theme.ts";
+import { DARK_QUERY, THEMES, applyTheme, readChoice, resolveTheme, saveChoice, type ThemeChoice } from "../lib/theme.ts";
 
-/** Three swatches in the header: Paper, Dark, Navy. The choice is remembered on this device. */
+const OPTIONS: { id: ThemeChoice; label: string; title: string }[] = [
+  { id: "auto", label: "Auto", title: "Auto theme: follows your device's light or dark setting" },
+  ...THEMES.map((t) => ({ id: t.id, label: t.label, title: `${t.label} theme` })),
+];
+
+/** Header swatches: Auto, Paper, Dark, Navy. The choice is remembered on this device. */
 export function ThemeSwitch() {
   // Unknown until mounted: the inline script in <head> already set the theme before paint.
-  const [theme, setTheme] = useState<Theme | null>(null);
+  const [choice, setChoice] = useState<ThemeChoice | null>(null);
+
   useEffect(() => {
-    const current = document.documentElement.dataset.theme as Theme | undefined;
-    const t = THEMES.some((x) => x.id === current) ? (current as Theme) : "light";
-    applyTheme(t);
-    setTheme(t);
+    setChoice(readChoice());
   }, []);
 
-  function choose(t: Theme) {
-    applyTheme(t);
-    setTheme(t);
-    try {
-      localStorage.setItem(THEME_KEY, t);
-    } catch {
-      // Storage blocked (private mode): the theme still applies for this page view.
-    }
+  // Apply the choice, and while on Auto keep following the device if its setting changes.
+  useEffect(() => {
+    if (choice === null) return;
+    applyTheme(resolveTheme(choice));
+    if (choice !== "auto" || !window.matchMedia) return;
+    const mq = window.matchMedia(DARK_QUERY);
+    const follow = () => applyTheme(resolveTheme("auto"));
+    mq.addEventListener("change", follow);
+    return () => mq.removeEventListener("change", follow);
+  }, [choice]);
+
+  function choose(c: ThemeChoice) {
+    saveChoice(c);
+    setChoice(c);
   }
 
   return (
     <div className="theme-switch" role="group" aria-label="Colour theme">
-      {THEMES.map((t) => (
+      {OPTIONS.map((o) => (
         <button
-          key={t.id}
+          key={o.id}
           type="button"
-          className={`swatch swatch-${t.id}`}
-          aria-pressed={theme === t.id}
-          aria-label={`${t.label} theme`}
-          title={`${t.label} theme`}
-          onClick={() => choose(t.id)}
+          className={`swatch swatch-${o.id}`}
+          aria-pressed={choice === o.id}
+          aria-label={o.label === "Auto" ? "Auto theme (follow device)" : `${o.label} theme`}
+          title={o.title}
+          onClick={() => choose(o.id)}
         />
       ))}
     </div>
