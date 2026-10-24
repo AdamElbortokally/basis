@@ -376,7 +376,7 @@ const phone: PhoneData = {
         benefit: "Stays cool",
         bestFor: "Casual gamers",
       },
-      scenarios: ["Casual and 2D games at 120Hz"],
+      scenarios: ["Casual and 2D games at 120Hz", "Long, light gaming sessions without heat build-up"],
       limitations: "861 in Wild Life Extreme is low; GSMArena found gaming battery life weak too.",
     },
     productivity: {
