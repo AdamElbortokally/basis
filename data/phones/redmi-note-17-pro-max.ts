@@ -12,11 +12,12 @@ const phone: PhoneData = {
     weight: "229.5 g",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
+    launchPriceUSD: 494,
+    display: "About $494 (8GB / 256GB) — converted from RM1,999, the official Malaysia launch price",
     note:
-      "Basis found no official US launch price. GSMArena's launch report (27 August 2026) says the phone starts \"at $500\". Xiaomi's Egypt, UAE and Saudi Arabia pages sell the phone but load prices dynamically, so Basis could not record them. GSMArena's price page shows later retail listings (e.g. €489, £399); these are store prices, not launch prices.",
-    sourceId: "gsmarena-launch-news",
+      "No US launch. Xiaomi Malaysia lists RM1,999 for the 8GB / 256GB model (recommended retail price at the Malaysian launch, 2 September 2026). Converted at 4.0455 MYR per US dollar (European Central Bank reference rate, 2026-09-02). Malaysia prices include local taxes (VAT or sales tax); US launch prices exclude sales tax, so this reads somewhat high next to US prices. The global 8GB/128GB base model had no Malaysian price. GSMArena separately reported a $500 global starting price.",
+    sourceId: "mi-my-n17-launch",
+    converted: { amount: 1999, currency: "MYR", perUSD: 4.0455, asOf: "2026-09-02" },
   },
   regional: {
     us: {
@@ -148,6 +149,15 @@ const phone: PhoneData = {
       url: "https://www.gsmarena.com/redmi_note_17_pro_max-review-2993p5.php",
       accessed: "2026-10",
       status: "verified",
+    },
+    {
+      id: "mi-my-n17-launch",
+      name: "Xiaomi Malaysia — REDMI Note 17 Series campaign terms (RRP)",
+      publisher: "Xiaomi",
+      url: "https://www.mi.com/my/support/terms/redmi-note-17-series-open-sale/",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Lists RRP RM1,999 (8+256) and RM2,299 (8+512) for the REDMI Note 17 Pro Max 5G, from 2 September 2026.",
     },
   ],
   factors: {
@@ -355,13 +365,13 @@ const phone: PhoneData = {
       note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
-      value: "No US launch price",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis found no official US listing. GSMArena reports a global starting price of $500, which Basis did not find on a Xiaomi page.",
+      value: "About $494 (8GB / 256GB, converted from RM1,999)",
+      measure: 494,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "mi-my-n17-launch",
+      date: "2026-09-02",
+      note: "Converted from the official Malaysia launch price at 4.0455 MYR/USD (ECB, 2026-09-02); includes local taxes.",
     },
   },
   useCases: {

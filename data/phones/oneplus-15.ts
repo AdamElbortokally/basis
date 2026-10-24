@@ -12,11 +12,11 @@ const phone: PhoneData = {
     weight: "211 g (GSMArena lists 215 g for some variants)",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
+    launchPriceUSD: 899.99,
+    display: "From $899.99 (12GB / 256GB)",
     note:
-      "US pricing as reported from the OnePlus website at US pre-order (4 December 2025): $899.99 for 12GB/256GB and $999.99 for 16GB/512GB. US sales were delayed from the 13 November 2025 global launch by FCC certification during the government shutdown. Europe launched at €950/€1,100 and the UK at £850/£980 (GSMArena launch-price report). Basis did not see the price on a OnePlus page directly; the figure comes from Notebookcheck's report citing the OnePlus website and matches GSMArena and Android Authority.",
-    sourceId: "notebookcheck-us-launch",
+      "OnePlus's North America launch press release (13 November 2025): \"OnePlus 15 (12 + 256GB) USD $899.99\" (Infinite Black only) and USD $999.99 for 16GB/512GB, \"subject to change in the U.S due to current market conditions\". US sales started later than the global launch. Europe launched at €950/€1,100 and the UK at £850/£980 (GSMArena launch-price report).",
+    sourceId: "oneplus-us-pr",
   },
   regional: {
     us: {
@@ -223,6 +223,15 @@ const phone: PhoneData = {
       status: "unavailable",
       note: "DXOMARK pages for the OnePlus 15 could not be retrieved by Basis, and no DXOMARK score was found in search results.",
     },
+    {
+      id: "oneplus-us-pr",
+      name: "OnePlus US — OnePlus launches the OnePlus 15 for North America (press release)",
+      publisher: "OnePlus",
+      url: "https://www.oneplus.com/us/press/press-release/oneplus-launches-the-oneplus-15--the-ultimate-performance-flagship-smartphone-for-north-america",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Dated 13 November 2025. Lists USD $899.99 (12+256GB) and $999.99 (16+512GB).",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -338,13 +347,13 @@ const phone: PhoneData = {
       date: "2026-10",
     },
     "base-storage": {
-      value: "256GB reported — not scored",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Base configuration 12GB/256GB is reported by Notebookcheck citing the OnePlus website, but Basis could not see it on a OnePlus page, so it is not scored; also listed in GSMArena's global and US pricing reports. OnePlus product pages Basis could read name UFS 4.1 but not capacities.",
+      value: "256 GB",
+      measure: 256,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "oneplus-us-pr",
+      date: "2025-11-13",
+      note: "OnePlus press release: \"OnePlus 15 (12 + 256GB)\" is the base model; 16GB/512GB is also sold. UFS 4.1.",
     },
     "software-support-years": {
       value: "Data pending",
@@ -433,13 +442,12 @@ const phone: PhoneData = {
       note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
-      value: "$899.99 reported — not scored",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "US launch price reported by Notebookcheck citing the OnePlus website, but not seen on a OnePlus page by Basis, so it is not scored; matches GSMArena's US sale report ($899.99 / $999.99).",
+      value: "$899.99 (12GB / 256GB)",
+      measure: 899.99,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "oneplus-us-pr",
+      date: "2025-11-13",
     },
   },
   useCases: {
