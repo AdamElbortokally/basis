@@ -13,7 +13,7 @@ export const SITE = {
    * Contact address for corrections and privacy requests. Leave null until a real inbox exists — never invent one.
    * The legal pages depend on it, so a production deploy fails while it is null (scripts/validate.ts).
    */
-  contactEmail: null as string | null,
+  contactEmail: "basisphonessupport@gmail.com" as string | null,
   /** Who runs Basis, as named on the legal pages. */
   operator: { name: "Adam Elbortokally", country: "Egypt" },
   /** Date the privacy policy, terms and cookie policy last changed (YYYY-MM-DD). Update it with any change to them. */
