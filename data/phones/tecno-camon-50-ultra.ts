@@ -110,6 +110,15 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
     },
+    {
+      id: "dxomark",
+      name: "DXOMARK — Tecno Camon 50 Ultra 5G camera test",
+      publisher: "DXOMARK",
+      url: "https://www.dxomark.com/tecno-camon-50-ultra-5g-camera-test/",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Published 3 March 2026: Camera 146 (photo 154), video 132.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -138,13 +147,13 @@ const phone: PhoneData = {
       date: "2026-03",
     },
     "independent-camera-score": {
-      value: "Not tested",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "No DXOMARK camera test for the Camon 50 Ultra found (October 2026).",
+      value: "DXOMARK Camera 146",
+      measure: 146,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "dxomark",
+      date: "2026-03-03",
+      note: "Photo sub-score 154.",
     },
     "max-4k-framerate": {
       value: "Not stated by Tecno",
@@ -165,13 +174,12 @@ const phone: PhoneData = {
       note: "Tecno's spec pages list no video formats.",
     },
     "independent-video-score": {
-      value: "Not tested",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "No DXOMARK test for the Camon 50 Ultra found (October 2026).",
+      value: "DXOMARK Camera video sub-score 132",
+      measure: 132,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "dxomark",
+      date: "2026-03-03",
     },
     "display-refresh-rate": {
       value: "144 Hz",
@@ -335,7 +343,7 @@ const phone: PhoneData = {
         bestFor: "Camera-focused buyers on a mid-range budget",
       },
       scenarios: ["Night photos at 1×", "Portraits at 3×", "Selfies with the 50MP front camera"],
-      limitations: "GSMArena rates telephoto photos and video as average, the ultra-wide is 8MP, and there is no independent camera score.",
+      limitations: "GSMArena rates telephoto photos and video as average, the ultra-wide is 8MP. DXOMARK scores the camera 146 overall (photo 154).",
     },
     video: {
       summary: "Tecno does not publish video specs for this phone.",
@@ -347,7 +355,7 @@ const phone: PhoneData = {
         bestFor: "Occasional video",
       },
       scenarios: ["Short family clips", "Social-media videos"],
-      limitations: "4K frame rate and formats are not stated by Tecno, and there is no independent video test.",
+      limitations: "4K frame rate and formats are not stated by Tecno. DXOMARK's video sub-score is 132 — weaker than its photos.",
     },
     gaming: {
       summary: "Modest graphics speed that GSMArena found never throttles.",
@@ -396,7 +404,7 @@ const phone: PhoneData = {
   weaknesses: [
     "Slow 45W charging (1:20h to full in GSMArena's test).",
     "Modest chip (Geekbench 6 multi-core 3,134; Wild Life Extreme 1,050).",
-    "Tecno publishes no SIM, video or IP details on its spec page.",
+    "Tecno publishes no SIM, video or IP details on its spec page; DXOMARK rates its video (132) well below its photos (154).",
     "Average telephoto quality (GSMArena).",
     "No software-update commitment found.",
   ],
