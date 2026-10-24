@@ -8,6 +8,7 @@ import p_galaxy_s26 from "./galaxy-s26.ts";
 import p_iphone_17_pro_max from "./iphone-17-pro-max.ts";
 import p_iphone_17_pro from "./iphone-17-pro.ts";
 import p_iphone_17e from "./iphone-17e.ts";
+import p_iphone_18_pro_max from "./iphone-18-pro-max.ts";
 import p_iphone_18_pro from "./iphone-18-pro.ts";
 import p_moto_g_2026 from "./moto-g-2026.ts";
 import p_nothing_phone_4a_pro from "./nothing-phone-4a-pro.ts";
@@ -15,6 +16,7 @@ import p_oneplus_15 from "./oneplus-15.ts";
 import p_pixel_10_pro_xl from "./pixel-10-pro-xl.ts";
 import p_pixel_10_pro from "./pixel-10-pro.ts";
 import p_pixel_10a from "./pixel-10a.ts";
+import p_pixel_11_pro_xl from "./pixel-11-pro-xl.ts";
 import p_pixel_11_pro from "./pixel-11-pro.ts";
 import p_xiaomi_17_ultra from "./xiaomi-17-ultra.ts";
 
@@ -27,6 +29,7 @@ export const phones: PhoneData[] = [
   p_iphone_17_pro_max,
   p_iphone_17_pro,
   p_iphone_17e,
+  p_iphone_18_pro_max,
   p_iphone_18_pro,
   p_moto_g_2026,
   p_nothing_phone_4a_pro,
@@ -34,6 +37,7 @@ export const phones: PhoneData[] = [
   p_pixel_10_pro_xl,
   p_pixel_10_pro,
   p_pixel_10a,
+  p_pixel_11_pro_xl,
   p_pixel_11_pro,
   p_xiaomi_17_ultra,
 ].sort((a, b) => b.identity.announced.localeCompare(a.identity.announced) || a.identity.model.localeCompare(b.identity.model));
