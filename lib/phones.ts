@@ -8,6 +8,27 @@ export { phones };
 
 export const getPhone = (slug: string) => phones.find((p) => p.identity.slug === slug);
 
+/**
+ * The phones with only what Find My Phone reads: names, prices, factor values and source status.
+ * Every page that embeds the matcher ships this list to the browser, so the full notes, specs and
+ * analysis would make each page grow with every phone added. Text fields left out are empty, not
+ * missing — if the matcher starts showing one, add it here.
+ */
+export const matcherPhones: PhoneData[] = phones.map((p) => ({
+  ...p,
+  pricing: { ...p.pricing, note: "" },
+  regional: {} as PhoneData["regional"],
+  specs: [],
+  sources: p.sources.map((s) => ({ id: s.id, name: "", publisher: "", url: null, accessed: "", status: s.status })),
+  factors: Object.fromEntries(
+    Object.entries(p.factors).map(([k, f]) => [k, { value: f.value, measure: f.measure, evidence: f.evidence, reportedBy: f.reportedBy, sourceId: f.sourceId, date: f.date }]),
+  ),
+  useCases: {} as PhoneData["useCases"],
+  strengths: [],
+  weaknesses: [],
+  verdict: { headline: "", bestFor: [], avoidIf: [], reasonToBuy: "", reasonNotTo: "", overlookedAdvantage: "", overlookedWeakness: "" },
+}));
+
 export const phoneName = (p: PhoneData) => p.identity.model;
 
 export { fullName } from "./names.ts";

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Matcher } from "../../components/Matcher.tsx";
-import { phones } from "../../lib/phones.ts";
+import { matcherPhones } from "../../lib/phones.ts";
 import { FACTORS, GROUPS } from "../../lib/rubrics.ts";
 import { PRIORITY_IDS } from "../../lib/types.ts";
 import { OG_IMAGES } from "../../lib/site.ts";
@@ -41,7 +41,7 @@ export default function FindMyPhone() {
             </p>
           </div>
           <div className="matcher-panel">
-            <Matcher phones={phones} />
+            <Matcher phones={matcherPhones} />
           </div>
         </div>
       </section>
