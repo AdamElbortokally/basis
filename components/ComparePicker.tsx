@@ -1,11 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { pairSlugFor } from "../lib/pairs.ts";
 
 type Option = { slug: string; name: string };
 
-/** Two phone selects. Shared by the live comparison and the "compare a different pair" form. */
+/** Two phone selects for the live comparison. */
 export function PhoneSelects({
   options,
   a,
@@ -52,43 +50,14 @@ export function PhoneSelects({
   );
 }
 
-/** URL of a comparison page, worked out from where we are now so it works on any host or sub-path. */
+/** Address of the live comparison for two phones, worked out from where we are now so it works on any host or sub-path. */
 export function compareHref(a: string, b: string) {
+  const query = `?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`;
   // During the static build there is no browser: use the plain site path.
-  if (typeof window === "undefined") return `/compare/${pairSlugFor(a, b)}/`;
+  if (typeof window === "undefined") return `/compare/${query}`;
   const path = window.location.pathname;
   const i = path.lastIndexOf("/compare/");
   const base = i >= 0 ? path.slice(0, i + "/compare/".length) : path.replace(/[^/]*$/, "") + "compare/";
   const portable = /\.html$/.test(path); // the single-folder "portable" build links to index.html files
-  return `${base}${pairSlugFor(a, b)}/${portable ? "index.html" : ""}`;
-}
-
-/** Used on a comparison page: choose two phones and go to their comparison. */
-export function ComparePicker({ options, a: a0, b: b0 }: { options: Option[]; a?: string; b?: string }) {
-  const [a, setA] = useState(a0 ?? options[0]?.slug ?? "");
-  const [b, setB] = useState(b0 ?? options[1]?.slug ?? "");
-  const same = a === b;
-  return (
-    <form
-      className="compare-picker"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (a && b && !same) window.location.assign(compareHref(a, b));
-      }}
-    >
-      <PhoneSelects
-        options={options}
-        a={a}
-        b={b}
-        onChange={(x, y) => {
-          setA(x);
-          setB(y);
-        }}
-      />
-      <button className="btn" type="submit" disabled={same}>
-        Compare
-      </button>
-      {same ? <p className="warnline picker-note">Choose two different phones.</p> : null}
-    </form>
-  );
+  return `${base}${portable ? "index.html" : ""}${query}`;
 }

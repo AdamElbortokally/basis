@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/compare/:pair/", "destination": "/compare/?pair=:pair", "permanent": true },
+    { "source": "/compare/:pair", "destination": "/compare/?pair=:pair", "permanent": true }
+  ]
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LiveCompare } from "../../components/LiveCompare.tsx";
-import { allPairs, pairSlug, phones } from "../../lib/phones.ts";
+import { phones } from "../../lib/phones.ts";
 import { OG_IMAGES } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
@@ -22,18 +22,7 @@ export default function ComparePage() {
         <p className="detail-label">Pick any two phones — the comparison updates as you choose</p>
       </section>
       <LiveCompare phones={phones} />
-      <section className="section section-shell" style={{ paddingBottom: 80 }}>
-        <p className="detail-label">All {allPairs().length} comparisons as pages</p>
-        <ul className="pair-list">
-          {allPairs().map(([a, b]) => (
-            <li key={pairSlug(a, b)}>
-              <a href={`/compare/${pairSlug(a, b)}/`}>
-                {a.identity.model} vs {b.identity.model} →
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div style={{ paddingBottom: 80 }} />
     </>
   );
 }
