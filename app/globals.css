@@ -1,6 +1,6 @@
 /* Extensions to the reference design (app/reference.css is the untouched base).
    Same tokens, same type, same 1px lines. Nothing here redesigns the base. */
-:root{--white:#fff;--soft:#e8ede7;--panel:#e8e9e1;--ease:cubic-bezier(.2,.6,.2,1)}
+:root{--serif:var(--font-serif),"IBM Plex Serif",Georgia,serif;--sans:var(--font-sans),"IBM Plex Sans",Arial,sans-serif;--white:#fff;--soft:#e8ede7;--panel:#e8e9e1;--ease:cubic-bezier(.2,.6,.2,1)}
 html{-webkit-text-size-adjust:100%}
 body{overflow-x:hidden}
 main{display:block}
@@ -103,6 +103,7 @@ select:focus-visible{outline:3px solid var(--focus)}
 /* Score display (phone hero strip) */
 .score-grid .score .tip-trigger{border-bottom:1px dotted var(--line)}
 .score .na{font:500 22px var(--serif);color:var(--muted)}
+.na{display:inline-block;min-width:24px;text-align:center}
 .overall{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 22px}
 .overall strong{font:500 46px/1 var(--serif);letter-spacing:-2px}
 .overall span{font-size:13px;color:var(--muted)}
@@ -261,6 +262,9 @@ tr.excluded td{color:var(--muted)}
 .site-footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
 .site-footer nav a:hover{color:var(--green)}
 .site-footer .disclaimer{max-width:640px;margin:24px 0 0;font-size:12px}
+.site-footer .foot-legal{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:18px;font-size:12px}
+.site-footer .foot-legal p{margin:0;max-width:640px}
+.site-footer .foot-legal nav a{text-decoration:underline;text-underline-offset:2px}
 .site-footer .tagline{font:400 15px var(--serif);color:var(--ink);margin:8px 0 0}
 
 /* Responsive */
@@ -406,14 +410,19 @@ strong.provisional{color:var(--muted);font-style:italic}
 @keyframes pulse{50%{opacity:.45}}
 .advisor .warnline{margin:0 24px 12px}
 .advisor-form{display:flex;gap:10px;border-top:1px solid var(--line);padding:14px}
-.advisor-form textarea{flex:1;resize:none;font:16px/1.4 var(--sans);border:1px solid var(--line);padding:10px 12px;background:var(--paper);color:var(--ink)}
+.advisor-form textarea{flex:1;min-width:0;resize:none;font:16px/1.4 var(--sans);border:1px solid var(--line);padding:10px 12px;background:var(--paper);color:var(--ink)}
 .advisor-form textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
 .advisor-form button{font:600 14px var(--sans);background:var(--green);color:var(--on-accent);border:0;padding:0 22px;cursor:pointer}
 .advisor-form button:disabled{opacity:.5;cursor:default}
+.advisor-consent{display:flex;gap:10px;align-items:flex-start;padding:0 14px 12px;font-size:13px;line-height:1.45}
+.advisor-consent input{width:24px;height:24px;margin:1px 0 0;flex:none;accent-color:var(--green);cursor:pointer}
+.advisor-consent label{cursor:pointer}
+.advisor-consent a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+.fine-print a{text-decoration:underline;text-underline-offset:2px}
 .advisor-note{font-size:12px;color:var(--muted);margin:0;padding:0 14px 14px}
 .advisor-reset{font:inherit;color:var(--green);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .ask-home{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
-@media (max-width:900px){.ask-shell,.ask-home{grid-template-columns:1fr;gap:32px}}
+@media (max-width:900px){.ask-shell,.ask-home{grid-template-columns:minmax(0,1fr);gap:32px}}
 @media (max-width:760px){.advisor-log{padding:16px}.advisor-q{max-width:92%}.advisor-a{max-width:100%}}
 .ask-title{font:500 48px/1.05 var(--serif);letter-spacing:-1.8px;margin:0 0 16px}
 .lede-muted{color:var(--muted);max-width:420px}

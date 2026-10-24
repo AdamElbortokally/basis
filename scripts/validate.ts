@@ -8,6 +8,7 @@ import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { rateFactor, scorePhone } from "../lib/scoring.ts";
 import { CATEGORY_IDS, EVIDENCE_TYPES, FACTOR_KEYS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
+import { SITE } from "../lib/site.ts";
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -26,6 +27,15 @@ const today = new Date().toISOString().slice(0, 10);
   if (siteUrl && !/^https:\/\/[^/]+/i.test(siteUrl))
     err("site", `NEXT_PUBLIC_SITE_URL is set to "${siteUrl}" — it must be an absolute https:// address`);
 }
+
+// The privacy policy and terms promise a working contact address. A production deploy without one fails,
+// so the live site keeps its previous version; local and preview builds only warn.
+if (!SITE.contactEmail) {
+  const msg = "SITE.contactEmail in lib/site.ts is empty — the privacy policy, terms and contact page need a real inbox";
+  if (process.env.VERCEL_ENV === "production") err("site", msg);
+  else warn("site", msg);
+} else if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(SITE.contactEmail)) err("site", `SITE.contactEmail "${SITE.contactEmail}" is not an email address`);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(SITE.legalUpdated) || SITE.legalUpdated > today) err("site", "SITE.legalUpdated must be a past YYYY-MM-DD date");
 
 // Registry sanity
 for (const [id, g] of Object.entries(GROUPS)) {

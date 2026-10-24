@@ -21,7 +21,10 @@ export default function PhonesPage() {
           evidence.
         </p>
       </section>
-      <section className="section-shell" style={{ paddingBottom: 80 }} aria-label="Phones">
+      <section className="section-shell" style={{ paddingBottom: 80 }} aria-labelledby="library-title">
+        <h2 id="library-title" className="visually-hidden">
+          All phones
+        </h2>
         <PhoneLibrary phones={phones} />
       </section>
     </>

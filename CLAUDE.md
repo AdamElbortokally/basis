@@ -85,6 +85,15 @@ See the table in `docs/ADDING-A-PHONE.md` for when to use each.
   - Needs the Supabase secret `GROQ_API_KEY`. Adam manages it himself.
   - Usage is capped at 120 questions per day and 10 per visitor per hour. Rate limits are stored in the `advisor_requests` table.
 
+## Legal pages (privacy, terms, cookies)
+
+- `app/privacy/`, `app/terms/` and `app/cookies/` describe exactly what the site does with data. **Any change to data handling must update them in the same PR**, and bump `SITE.legalUpdated` in `lib/site.ts`. That includes adding analytics, cookies, embeds, a new third-party service, storing Ask Basis questions, or changing rate-limit retention.
+- The site currently sets **no cookies** and has no analytics, and fonts are self-hosted via `next/font`. That is why there is no cookie banner. Adding any tracker means adding consent first.
+- Ask Basis sends nothing until the visitor ticks the consent box in `components/Advisor.tsx`. Keep it that way.
+- The advisor function deletes `advisor_requests` rows older than 24 hours. The privacy policy promises this.
+- `SITE.contactEmail` must be a real inbox. Production builds fail while it is `null`.
+- Don't write absolute claims about Ask Basis ("never wrong", "only ever uses…"). Say what it is *instructed* to do.
+
 ## Design direction
 
 - **Look:** premium, editorial, clean and fast.

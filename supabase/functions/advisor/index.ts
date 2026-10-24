@@ -121,6 +121,8 @@ async function rateLimited(hash: string) {
   if ((mine.count ?? 0) >= PER_CLIENT_PER_HOUR) return "You've asked a lot of questions this hour. Please try again later.";
   if ((all.count ?? 0) >= ALL_CLIENTS_PER_DAY) return "The advisor has reached its daily limit. Please try again tomorrow.";
   await db.from("advisor_requests").insert({ client_hash: hash });
+  // Records only exist for these limits, so nothing older than a day is kept (privacy policy: 24 hours).
+  await db.from("advisor_requests").delete().lt("created_at", dayAgo);
   return null;
 }
 
