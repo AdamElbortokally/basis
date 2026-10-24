@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Header } from "../components/Header.tsx";
 import { FOOTER_NAV, OG_IMAGES, SITE } from "../lib/site.ts";
+import { THEME_INIT } from "../lib/theme.ts";
 import "./reference.css";
 import "./globals.css";
+import "./themes.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -17,8 +19,10 @@ export const viewport: Viewport = { themeColor: "#f5f3ed", width: "device-width"
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Sets data-theme before first paint; see lib/theme.ts */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}

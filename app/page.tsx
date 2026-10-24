@@ -141,7 +141,7 @@ export default function Home() {
               recommendation model. Priorities without scored data are named, not guessed.
             </p>
             <p>
-              <a className="text-link" href="/find-my-phone/" style={{ color: "#d5e5bf", borderColor: "#71907e" }}>
+              <a className="text-link" href="/find-my-phone/" style={{ color: "var(--m-accent)", borderColor: "var(--m-line)" }}>
                 Open the full matcher <span>→</span>
               </a>
             </p>
