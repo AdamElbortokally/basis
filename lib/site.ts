@@ -12,7 +12,7 @@ export const SITE = {
   /** Contact address for corrections. Leave null until a real inbox exists — never invent one. */
   contactEmail: null as string | null,
   /**
-   * Ask Basis (the Claude-powered advisor) is only shown once the backend has an Anthropic API key.
+   * Ask Basis (the AI advisor) is only shown once the backend has a GROQ_API_KEY (Groq free tier, no card).
    * Turn it on by setting NEXT_PUBLIC_ASK_BASIS=on in Vercel → Settings → Environment Variables, then redeploy.
    */
   askBasis: process.env.NEXT_PUBLIC_ASK_BASIS === "on",

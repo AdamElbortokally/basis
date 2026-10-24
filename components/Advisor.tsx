@@ -149,7 +149,7 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
         </button>
       </form>
       <p className="advisor-note">
-        Answers are written by Claude from Basis&rsquo;s published data and can still be wrong. Check the phone page before buying.
+        Answers are written by an AI model from Basis&rsquo;s published data and can still be wrong. Check the phone page before buying.
         {turns.length ? (
           <>
             {" "}

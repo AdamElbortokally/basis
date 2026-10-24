@@ -45,12 +45,12 @@ export default function AskPage() {
         <aside className="ask-aside">
           <p className="detail-label">How it works</p>
           <ol>
-            <li>Your question goes to Claude together with Basis&rsquo;s published phone data.</li>
+            <li>Your question goes to an open AI model (run on Groq) together with Basis&rsquo;s published phone data.</li>
             <li>Scores are computed by the same code as the rest of the site, with their evidence coverage.</li>
             <li>It may only recommend phones Basis has analysed, and must name the compromise.</li>
           </ol>
           <p className="fine-print">
-            Questions are sent to the Basis backend and Anthropic to produce an answer. Don&rsquo;t include personal details.
+            Questions are sent to the Basis backend and Groq to produce an answer. Don&rsquo;t include personal details.
           </p>
           <p>
             <a className="text-link" href="/find-my-phone/">
