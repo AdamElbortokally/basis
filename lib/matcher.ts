@@ -128,6 +128,14 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
     const complete = chosen.length > 0 && lines.every((l) => l.score !== null || unscored.includes(l.id));
     return { phone, fit, dataCoverage: wAll ? Math.round((100 * wScored) / wAll) : 0, lines, formula, compromise, complete };
   });
-  const ranked = results.sort((a, b) => Number(b.complete) - Number(a.complete) || b.fit - a.fit || b.dataCoverage - a.dataCoverage);
+  // Complete phones first. Among phones missing evidence, the one with more of your priorities
+  // actually measured ranks first — otherwise a phone scored on one area could beat one scored on four.
+  const ranked = results.sort(
+    (a, b) =>
+      Number(b.complete) - Number(a.complete) ||
+      (a.complete ? 0 : b.dataCoverage - a.dataCoverage) ||
+      b.fit - a.fit ||
+      b.dataCoverage - a.dataCoverage,
+  );
   return { ranked, unscored, filteredOut };
 }

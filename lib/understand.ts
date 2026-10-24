@@ -293,10 +293,6 @@ export function understand(input: string): Understood {
     const i = notes.findIndex((n) => n.text.includes("→ Value:"));
     if (i >= 0) notes.splice(i, 1);
     notes.push({ kind: "info", text: "Price is no object → ranked on capability only" });
-    if (!Object.keys(selection).length) {
-      for (const id of ["photography", "video", "gaming", "battery", "productivity"] as PriorityId[]) selection[id] = 2;
-      notes.push({ kind: "priority", text: "No single use named → the best all-rounder: photos, video, gaming, battery and productivity weighted equally" });
-    }
   }
 
   // 4. Budget.
@@ -310,22 +306,21 @@ export function understand(input: string): Understood {
           ? `“${budget.original}” → US launch price up to $${budget.usd.toLocaleString("en-US")}`
           : `“${budget.original}” → about $${budget.usd.toLocaleString("en-US")} (${FX[budget.currency].label} at ${FX[budget.currency].perUSD}/$, ${FX[budget.currency].asOf}). Local shop prices are usually higher than US launch prices.`,
     });
-    if (!selection.value && !negated.has("value")) {
-      selection.value = 1;
-      notes.push({ kind: "priority", text: `A budget was given → Value: Nice to have` });
-    }
   }
 
   // 5. Brands: hard filters only when clearly asked; ecosystem hints are just noted.
   const only: string[] = [];
   const not: string[] = [];
+  // Accessories and computers say something about the person's ecosystem, not the phone they want.
+  const brandText = lower.replace(/\b(apple watch|apple tv|airpods?|macbook|imac|mac|ipad|galaxy (?:watch|buds|tab)|pixel (?:watch|buds))\b/g, " ");
   for (const [brand, words] of Object.entries(BRANDS)) {
     for (const w of words) {
-      if (new RegExp(`(?:no|not|avoid|without|hate|except|anything but|don't want(?: an?)?|dont want(?: an?)?|not an?)\\s+(?:an?\\s+)?${esc(w)}s?\\b`, "i").test(lower)) {
+      if (!wordRe(w).test(brandText) && !new RegExp(`\\b${esc(w)}s\\b`).test(brandText)) continue;
+      if (new RegExp(`(?:no|not|avoid|without|hate|except|anything but|don't want(?: an?)?|dont want(?: an?)?|not an?|other than|instead of)\\s+(?:an?\\s+|the\\s+)?${esc(w)}s?\\b`, "i").test(brandText)) {
         if (!not.includes(brand)) not.push(brand);
       } else if (
-        new RegExp(`(?:only|must be|has to be|prefer|want(?: an?)?|need(?: an?)?|looking for(?: an?)?)\\s+(?:an?\\s+)?${esc(w)}s?\\b|\\b${esc(w)}s?\\s+only\\b`, "i").test(lower) &&
-        !new RegExp(`(?:switch|switching|move|moving|coming|change|changing)\\s+(?:away\\s+)?from\\s+(?:an?\\s+|my\\s+)?${esc(w)}`, "i").test(lower)
+        !new RegExp(`(?:switch|switching|move|moving|coming|change|changing|upgrade|upgrading)\\s+(?:away\\s+)?from\\s+(?:an?\\s+|my\\s+)?${esc(w)}`, "i").test(brandText) &&
+        !new RegExp(`(?:i have|i've got|i own|my current|currently (?:on|using)|my old|my)\\s+(?:an?\\s+)?${esc(w)}`, "i").test(brandText)
       ) {
         if (!only.includes(brand)) only.push(brand);
       }
@@ -358,9 +353,24 @@ export function understand(input: string): Understood {
   if (/\b(galaxy watch|galaxy buds|galaxy tab)\b/.test(lower) && !ex.includes("samsung"))
     notes.push({ kind: "info", text: "You mentioned Samsung devices — Galaxy phones pair most smoothly with those." });
 
+  // No specific use named, but they did tell us something (budget, size, brand, "best phone"…):
+  // rank the best all-rounder within those limits, rather than ranking on price alone.
+  const ALL: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity"];
+  const namedUse = ALL.some((id) => selection[id]) || !!selection.travel || !!selection.ai;
+  const allRounderWords = /all[- ]?rounder|overall|best phone|good phone|best smartphone|a bit of everything|everything|balanced|best (?:iphone|samsung|galaxy|pixel|android)/.test(lower);
+  const toldUsSomething =
+    allRounderWords || noLimit || !!selection.value || !!filters.maxPriceUSD || filters.maxDisplayIn !== undefined || filters.minDisplayIn !== undefined ||
+    filters.maxWeightG !== undefined || only.length > 0 || not.length > 0;
+  let allRounder = false;
+  if (!namedUse && toldUsSomething) {
+    allRounder = true;
+    for (const id of ALL) if (!negated.has(id)) selection[id] = 2;
+    notes.push({ kind: "priority", text: "No single use named → the best all-rounder: photos, video, gaming, battery and productivity weighted equally" });
+  }
+
   const hasPriority = Object.keys(selection).length > 0;
   const ask: Understood["ask"] = [];
-  if (!hasPriority || (Object.keys(selection).length === 1 && selection.value)) ask.push("use");
+  if (!hasPriority || allRounder) ask.push("use");
   if (!filters.maxPriceUSD && !noLimit) ask.push("budget");
 
   const empty = !hasPriority && !filters.maxPriceUSD && !filters.brands?.length && !filters.excludeBrands?.length && filters.maxDisplayIn === undefined && filters.minDisplayIn === undefined;

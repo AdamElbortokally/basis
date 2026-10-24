@@ -6,6 +6,11 @@ type Case = [string, Record<string, number> | null, Record<string, unknown>?, ("
 const cases: Case[] = [
   ["I take a lot of photos of my kids and need the battery to last all day", { photography: 3, battery: 3 }],
   ["Mostly gaming, budget under $900, Android", { gaming: 3, value: 2 }, { maxPriceUSD: 900, excludeBrands: ["apple"] }, []],
+  // a budget or brand alone means "best all-rounder within that", never "cheapest"
+  ["best phone under $600", { photography: 2, video: 2, gaming: 2, battery: 2, productivity: 2 }, { maxPriceUSD: 600 }, ["use"]],
+  ["best iPhone", { photography: 2, video: 2, gaming: 2, battery: 2, productivity: 2 }, { brands: ["apple"] }],
+  ["Pixel or iPhone for photos", { photography: 2 }, { brands: ["apple", "google"] }],
+  ["I have an Apple Watch and need a good camera", { photography: 3 }, { brands: undefined }],
   ["best camera in low light but I don't care about games", { photography: 3 }],
   ["I film YouTube videos and sometimes play games, no iPhone", { video: 2, gaming: 1 }, { excludeBrands: ["apple"] }],
   ["iPhone only, great video", { video: 3 }, { brands: ["apple"] }],
@@ -15,16 +20,16 @@ const cases: Case[] = [
   ["I play PUBG every day and my phone overheats when gaming", { gaming: 3 }],
   // who it's for
   ["Compact phone for my mom", { battery: 2, productivity: 1, value: 1 }, { maxDisplayIn: 6.4 }],
-  ["phone for my dad, he can't read small text, under 15000 pounds", null, { minDisplayIn: 6.7, maxPriceUSD: 271 }],
+  ["phone for my dad, he can't read small text, under 15000 pounds", { battery: 2, productivity: 1, value: 1 }, { minDisplayIn: 6.7, maxPriceUSD: 271 }],
   ["student, budget 8k EGP", { productivity: 2, battery: 2, value: 2 }, { maxPriceUSD: 145 }],
   // currencies and Arabic
-  ["Best camera under 30,000 EGP", { photography: 3, value: 1 }, { maxPriceUSD: 543 }],
-  ["under 2000 riyals for photos", { photography: 2, value: 1 }, { maxPriceUSD: 533 }],
-  ["عايز موبايل كاميرا ممتازة وبطارية تحت ٢٠ ألف جنيه", { photography: 3, battery: 3, value: 1 }, { maxPriceUSD: 362 }],
+  ["Best camera under 30,000 EGP", { photography: 3 }, { maxPriceUSD: 543 }],
+  ["under 2000 riyals for photos", { photography: 2 }, { maxPriceUSD: 533 }],
+  ["عايز موبايل كاميرا ممتازة وبطارية تحت ٢٠ ألف جنيه", { photography: 3, battery: 3 }, { maxPriceUSD: 362 }],
   // intent
   ["Switching from iPhone, I film a lot of TikToks", { video: 3 }, { excludeBrands: ["apple"] }],
-  ["best phone money can buy", { photography: 2, video: 2, gaming: 2, battery: 2, productivity: 2 }, {}, []],
-  ["something light and small, I don't care about games", {}, { maxDisplayIn: 6.4, maxWeightG: 195 }, ["use", "budget"]],
+  ["best phone money can buy", { photography: 2, video: 2, gaming: 2, battery: 2, productivity: 2 }, {}, ["use"]],
+  ["something light and small, I don't care about games", { photography: 2, video: 2, battery: 2, productivity: 2 }, { maxDisplayIn: 6.4, maxWeightG: 195 }, ["use", "budget"]],
 ];
 for (const [text, sel, filters, ask] of cases) {
   const u = understand(text);

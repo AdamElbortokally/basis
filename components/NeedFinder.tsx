@@ -58,10 +58,11 @@ export function NeedFinder({ phones, onApply }: { phones: PhoneData[]; onApply: 
 
   const best = result?.ranked[0];
   const runners = result ? result.ranked.slice(1, 3) : [];
-  const weak = !!best && best.fit < 65;
+  const budgetSet = !!u.filters.maxPriceUSD;
+  const weak = !!best && best.complete && best.fit < 65;
   // If the best phone within budget is a weak fit, show what a moderate stretch would buy.
   const stretch =
-    best && weak && u.filters.maxPriceUSD
+    best && best.fit < 65 && u.filters.maxPriceUSD
       ? matchPhones(phones, u.selection, { ...u.filters, maxPriceUSD: Math.round(u.filters.maxPriceUSD * 1.6) }).ranked.find(
           (r) => r.complete && r.fit >= best.fit + 15 && (r.phone.pricing.launchPriceUSD ?? 0) > (u.filters.maxPriceUSD as number),
         )
@@ -134,13 +135,15 @@ export function NeedFinder({ phones, onApply }: { phones: PhoneData[]; onApply: 
         <div className="need-answer" aria-live="polite">
           {best ? (
             <article className="need-best">
-              <p className="result-label">{weak ? "Best within what you asked — but a weak fit" : "Your best fit on Basis"}</p>
+              <p className="result-label">
+                {budgetSet ? "Best on Basis within your budget" : weak ? "Best within what you asked — but a weak fit" : "Your best fit on Basis"}
+              </p>
               <h3>
                 <a href={`/phones/${best.phone.identity.slug}/`}>
                   {best.phone.identity.model.startsWith(best.phone.identity.brand) ? "" : `${best.phone.identity.brand} `}
                   {best.phone.identity.model}
                 </a>
-                <span className="fit">{best.fit}% fit</span>
+                <span className="fit">{best.complete ? `${best.fit}% fit` : `${best.fit}% fit on the ${best.dataCoverage}% that's measured`}</span>
               </h3>
               <p className="need-price">{best.phone.pricing.display}</p>
               <ul className="need-reasons">
