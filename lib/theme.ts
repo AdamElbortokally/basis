@@ -1,8 +1,8 @@
 /** Colour themes. Tokens live in app/themes.css; this file only names them and picks one on load. */
 export const THEMES = [
   { id: "light", label: "Paper", color: "#f5f3ed" },
-  { id: "dark", label: "Dark", color: "#121411" },
   { id: "navy", label: "Navy", color: "#0d1828" },
+  { id: "dark", label: "Dark", color: "#121411" },
 ] as const;
 
 export type Theme = (typeof THEMES)[number]["id"];
