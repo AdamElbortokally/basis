@@ -58,7 +58,7 @@ const phone: PhoneData = {
     { group: "Video", label: "Rear video", value: "4K at 60fps", sourceId: "vivo-sa-product" },
     { group: "Battery", label: "Capacity and charging", value: "6,500mAh typical; 90W FlashCharge; no wireless charging listed", sourceId: "vivo-sa-params" },
     { group: "Connectivity", label: "SIM (Egypt, Saudi Arabia)", value: "2 nano SIMs (eSIM supported)", sourceId: "vivo-eg-params" },
-    { group: "Software", label: "Updates", value: "6 years of security updates; no OS upgrade count published", sourceId: "vivo-sa-product" },
+    { group: "Software", label: "Updates", value: "Up to 4 OS generations and 6 years of security updates (Europe: 5 + 5)", sourceId: "vivo-sa-product" },
   ],
   sources: [
     {
@@ -76,7 +76,7 @@ const phone: PhoneData = {
       url: "https://www.vivo.com/sa/products/v70",
       accessed: "2026-10",
       status: "verified",
-      note: "States the 1/1.56\" main sensor, \"3x Optical Zoom\", \"4K 60 fps Video\", the VC cooling system and \"6 Years of Security Updates\".",
+      note: "States the 1/1.56\" main sensor, \"3x Optical Zoom\", \"4K 60 fps Video\", the VC cooling system and \"Up to 4 OS generations and 6 years of security updates\".",
     },
     {
       id: "vivo-eg-params",
@@ -244,13 +244,13 @@ const phone: PhoneData = {
       date: "2026-02",
     },
     "software-support-years": {
-      value: "No OS upgrade count published (6 years of security updates)",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "vivo's overview promises \"6 Years of Security Updates\" but no number of OS upgrades. Basis scores the period covered by both, so this is not scored.",
+      value: "Up to 4 OS generations and 6 years of security updates",
+      measure: 4,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "vivo-sa-product",
+      date: "2026-02",
+      note: "vivo Saudi Arabia: \"Up to 4 OS generations and 6 years of security updates.\" Europe gets 5 OS generations and 5 years of patches. Basis scores the period covered by both OS and security updates (4 years) for the Middle East model.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 4,095 points",
@@ -380,7 +380,7 @@ const phone: PhoneData = {
         bestFor: "Heavy multitaskers",
       },
       scenarios: ["Switching between many apps", "Editing photos on the phone"],
-      limitations: "vivo publishes security-update years but no OS upgrade count.",
+      limitations: "Up to 4 OS generations (6 years of security) is fewer than Samsung's six.",
     },
     battery: {
       summary: "Excellent endurance and fast 90W charging in a 7.4mm body.",
@@ -406,13 +406,13 @@ const phone: PhoneData = {
     "Heavy GPU throttling: 64.8% stability in GSMArena's stress test.",
     "No HDR or pro video features (GSMArena).",
     "Underwhelming 8MP ultra-wide.",
-    "No published OS upgrade count (6 years of security updates only).",
+    "Up to 4 OS generations — fewer than Samsung or Google flagships.",
     "No wireless charging listed.",
   ],
   verdict: {
     headline: "A slim, camera-first mid-ranger with long battery life — just not one for long gaming sessions.",
     bestFor: ["Portrait and selfie photographers", "Long days on one charge", "People who want eSIM in Egypt or Saudi Arabia"],
-    avoidIf: ["You play 3D games for long stretches", "You want pro video features", "You want a promised number of OS upgrades"],
+    avoidIf: ["You play 3D games for long stretches", "You want pro video features", "You want more than 4 years of OS upgrades"],
     reasonToBuy: "A stabilised 3× telephoto, outstanding selfies and 16:52h measured endurance in a 7.4mm body.",
     reasonNotTo: "The OPPO Reno16 and realme 16 Pro+ use the same chip and held their graphics performance far better under load.",
     overlookedAdvantage: "Egypt and Saudi Arabia get 12GB of RAM as standard.",
