@@ -20,6 +20,7 @@ import p_pixel_10_pro from "./pixel-10-pro.ts";
 import p_pixel_10a from "./pixel-10a.ts";
 import p_pixel_11_pro_xl from "./pixel-11-pro-xl.ts";
 import p_pixel_11_pro from "./pixel-11-pro.ts";
+import p_redmi_note_17_pro_max from "./redmi-note-17-pro-max.ts";
 import p_xiaomi_17_ultra from "./xiaomi-17-ultra.ts";
 
 /** Every phone on Basis, newest announcement first. */
@@ -43,5 +44,6 @@ export const phones: PhoneData[] = [
   p_pixel_10a,
   p_pixel_11_pro_xl,
   p_pixel_11_pro,
+  p_redmi_note_17_pro_max,
   p_xiaomi_17_ultra,
 ].sort((a, b) => b.identity.announced.localeCompare(a.identity.announced) || a.identity.model.localeCompare(b.identity.model));
