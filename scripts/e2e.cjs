@@ -165,21 +165,31 @@ const server = http.createServer((req, res) => {
   });
 
   await page.goto(base + "/find-my-phone/", { waitUntil: "networkidle" });
-  await t("describe-what-you-need box sets priorities and filters", async () => {
+  await t("describe box answers inline, in the visitor's words, as they type", async () => {
     await page.fill("#need-input", "Mostly gaming, budget under $900, Android");
-    await page.click(".need-box button[type=submit]");
-    const u = await page.locator(".understood").innerText();
-    if (!/Gaming: Most important/.test(u) || !/\$900/.test(u)) throw new Error("not understood: " + u);
-    const r = await page.locator(".match-result").innerText();
-    if (/iPhone/.test(r.split("Left out by your filters")[0])) throw new Error("iPhone shown despite Android");
-    if (!/Left out by your filters/.test(r)) throw new Error("filtered phones not explained");
-    await page.click(".need-box .linkish");
-    if (await page.locator(".filters-line").count()) throw new Error("filters not cleared");
+    await page.waitForSelector(".need-best h3", { timeout: 4000 });
+    const card = await page.locator(".need-best").innerText();
+    if (!/% fit/.test(card)) throw new Error("no fit in answer: " + card.slice(0, 120));
+    if (/iPhone/.test(card)) throw new Error("iPhone suggested despite Android");
+    if (!/You said “[^”]*gaming[^”]*”/.test(card)) throw new Error("answer doesn't use the visitor's words: " + card.slice(0, 200));
+    await page.evaluate(() => document.querySelector(".need-how")?.setAttribute("open", ""));
+    const how = await page.locator(".need-how").innerText();
+    if (!/\$900/.test(how) || !/Left out/.test(how)) throw new Error("reading/left-out not shown: " + how.slice(0, 200));
+  });
+  await t("describe box asks a follow-up and understands EGP", async () => {
+    await page.fill("#need-input", "my battery dies by 3pm");
+    await page.waitForSelector(".need-followup .chip", { timeout: 4000 });
+    if (!/budget/i.test(await page.locator(".need-followup").innerText())) throw new Error("no budget follow-up");
+    await page.click(".need-followup .chip >> text=Under 30,000 EGP");
+    await page.waitForTimeout(300);
+    await page.evaluate(() => document.querySelector(".need-how")?.setAttribute("open", ""));
+    const how = await page.locator(".need-how").innerText();
+    if (!/Egyptian pounds/.test(how)) throw new Error("EGP not converted: " + how.slice(0, 200));
   });
   await t("describe box handles nonsense politely", async () => {
     await page.fill("#need-input", "hello");
-    await page.click(".need-box button[type=submit]");
-    if (!(await page.locator("text=didn’t recognise").isVisible())) throw new Error("no help message");
+    await page.press("#need-input", "Enter");
+    if (!(await page.locator("text=Tell me a bit more").isVisible())) throw new Error("no follow-up for nonsense");
   });
 
   await page.setViewportSize({ width: 375, height: 800 });

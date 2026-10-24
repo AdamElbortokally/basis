@@ -49,7 +49,18 @@ export interface MatchFilters {
   brands?: string[];
   /** Never these brands (lower-case). */
   excludeBrands?: string[];
+  /** Screen size limits in inches, from the phone's listed display size. */
+  minDisplayIn?: number;
+  maxDisplayIn?: number;
+  /** Weight limit in grams, from the phone's listed weight (first figure). */
+  maxWeightG?: number;
 }
+
+/** First number in a listed size/weight string, e.g. "6.78-inch LTPO" → 6.78, "211 g (…)" → 211. */
+export const firstNumber = (s: string) => {
+  const m = s.match(/\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : null;
+};
 
 export interface FilteredOut {
   phone: PhoneData;
@@ -77,8 +88,16 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}) {
     const price = phone.pricing.launchPriceUSD;
     if (filters.brands?.length && !filters.brands.includes(brand)) filteredOut.push({ phone, reason: `not ${filters.brands.map(cap).join(" or ")}` });
     else if (filters.excludeBrands?.includes(brand)) filteredOut.push({ phone, reason: `you excluded ${phone.identity.brand}` });
+    else if (filters.maxPriceUSD != null && price === null)
+      filteredOut.push({ phone, reason: "no US launch price to check against your budget — compare local prices yourself" });
     else if (filters.maxPriceUSD != null && price !== null && price > filters.maxPriceUSD)
       filteredOut.push({ phone, reason: `launched at $${price.toLocaleString("en-US")}, over your $${filters.maxPriceUSD.toLocaleString("en-US")}` });
+    else if (filters.maxDisplayIn != null && (firstNumber(phone.identity.displaySize) ?? 0) > filters.maxDisplayIn)
+      filteredOut.push({ phone, reason: `${firstNumber(phone.identity.displaySize)}″ screen is bigger than you want` });
+    else if (filters.minDisplayIn != null && (firstNumber(phone.identity.displaySize) ?? 99) < filters.minDisplayIn)
+      filteredOut.push({ phone, reason: `${firstNumber(phone.identity.displaySize)}″ screen is smaller than you want` });
+    else if (filters.maxWeightG != null && (firstNumber(phone.identity.weight) ?? 0) > filters.maxWeightG)
+      filteredOut.push({ phone, reason: `${firstNumber(phone.identity.weight)} g is heavier than you want` });
     else kept.push(phone);
   }
   return { kept, filteredOut };
