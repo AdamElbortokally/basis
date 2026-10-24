@@ -12,11 +12,12 @@ const phone: PhoneData = {
     weight: "219 g",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
+    launchPriceUSD: 1071,
+    display: "About $1,071 (12GB / 256GB) — converted from £799, the official UK launch price",
     note:
-      "Basis found no official US launch price. Xiaomi's Egypt and Saudi Arabia pages sell the phone but load prices dynamically, so Basis could not record them. GSMArena's verdict calls it \"pricey at launch\"; its listings (e.g. £599 for 12GB/256GB) are store prices, not launch prices.",
-    sourceId: "gsmarena-review-verdict",
+      "No US launch. Xiaomi UK lists £799 for the 12GB / 256GB model (UK launch, 28 May 2026). Converted at 0.74602 GBP per US dollar (European Central Bank reference rate, 2026-05-28). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+    sourceId: "mi-uk-17t-launch",
+    converted: { amount: 799, currency: "GBP", perUSD: 0.74602, asOf: "2026-05-28" },
   },
   regional: {
     us: {
@@ -127,6 +128,15 @@ const phone: PhoneData = {
       url: "https://www.gsmarena.com/xiaomi_17t_pro-review-2965p6.php",
       accessed: "2026-10",
       status: "verified",
+    },
+    {
+      id: "mi-uk-17t-launch",
+      name: "Xiaomi UK — Xiaomi 17T Series first-sale terms (original prices)",
+      publisher: "Xiaomi",
+      url: "https://www.mi.com/uk/support/terms/xiaomi-17t-series-first-sale/",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Lists each model's \"product original price\" (£) for the 28 May 2026 UK launch.",
     },
   ],
   factors: {
@@ -333,13 +343,13 @@ const phone: PhoneData = {
       note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
-      value: "No US launch price",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis found no official US listing or a Xiaomi page with a launch price.",
+      value: "About $1,071 (12GB / 256GB, converted from £799)",
+      measure: 1071,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "mi-uk-17t-launch",
+      date: "2026-05-28",
+      note: "Converted from the official UK launch price at 0.74602 GBP/USD (ECB, 2026-05-28); includes VAT.",
     },
   },
   useCases: {
