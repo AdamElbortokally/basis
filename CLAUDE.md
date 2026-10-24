@@ -55,7 +55,7 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
 - **`data/phones/*.ts`:** one typed file per phone.
   - Files starting with `_` are unpublished drafts.
   - `index.ts` is generated, so don't edit it.
-  - There are currently 36 phones: flagships plus mid-range and budget models on sale in Egypt and Saudi Arabia (Samsung, Xiaomi/Redmi, Honor, OPPO, realme, Infinix, Tecno, vivo and others). Check the folder for the real list.
+  - There are currently 39 phones: flagships plus mid-range and budget models on sale in Egypt and Saudi Arabia (Samsung, Xiaomi/Redmi, Honor, OPPO, realme, Infinix, Tecno, vivo and others). Check the folder for the real list.
 - **`lib/rubrics.ts`:** every factor, rubric and weight. Priority groups are photography, video, gaming, productivity, battery, travel, ai and value.
 - **`lib/scoring.ts`:** the only place scores are computed.
 - **Evidence coverage:** scores with under 60% coverage (`MIN_COVERAGE`) are "provisional." They never rank and never win comparisons.
