@@ -4,7 +4,7 @@ const phone: PhoneData = {
   identity: {
     slug: "realme-16-pro-plus",
     brand: "realme",
-    model: "16 Pro+",
+    model: "realme 16 Pro+",
     announced: "2026-01-06",
     released: "2026-01-08",
     releaseSourceId: "gsmarena-specs",

@@ -4,7 +4,7 @@ const phone: PhoneData = {
   identity: {
     slug: "infinix-note-60-pro",
     brand: "Infinix",
-    model: "Note 60 Pro",
+    model: "Infinix Note 60 Pro",
     announced: "2026-02-18",
     released: "2026-03",
     releaseSourceId: "gsmarena-specs",

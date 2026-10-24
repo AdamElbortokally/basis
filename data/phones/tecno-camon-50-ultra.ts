@@ -4,7 +4,7 @@ const phone: PhoneData = {
   identity: {
     slug: "tecno-camon-50-ultra",
     brand: "Tecno",
-    model: "Camon 50 Ultra",
+    model: "Tecno Camon 50 Ultra",
     announced: "2026-03-02",
     released: "2026-03",
     releaseSourceId: "gsmarena-specs",

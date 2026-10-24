@@ -14,6 +14,10 @@ const cases: Case[] = [
   ["best camera in low light but I don't care about games", { photography: 3 }],
   ["I film YouTube videos and sometimes play games, no iPhone", { video: 2, gaming: 1 }, { excludeBrands: ["apple"] }],
   ["iPhone only, great video", { video: 3 }, { brands: ["apple"] }],
+  ["a Redmi or realme with a big battery", null, { brands: ["xiaomi", "realme"] }],
+  ["no Infinix or Tecno please", null, { excludeBrands: ["infinix", "tecno"] }],
+  ["no Samsung or Xiaomi please", null, { brands: undefined, excludeBrands: ["samsung", "xiaomi"] }],
+  ["no games, but a Samsung", null, { brands: ["samsung"] }],
   // problems, not keywords
   ["My battery dies by 3pm", { battery: 3 }, {}, ["budget"]],
   ["my current phone is laggy and the storage is always full", { productivity: 3 }],

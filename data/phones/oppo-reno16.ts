@@ -4,7 +4,7 @@ const phone: PhoneData = {
   identity: {
     slug: "oppo-reno16",
     brand: "OPPO",
-    model: "Reno16",
+    model: "OPPO Reno16",
     announced: "2026-06-25",
     released: "2026-07-09",
     releaseSourceId: "gsmarena-specs",

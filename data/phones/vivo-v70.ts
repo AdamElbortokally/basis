@@ -4,7 +4,7 @@ const phone: PhoneData = {
   identity: {
     slug: "vivo-v70",
     brand: "vivo",
-    model: "V70",
+    model: "vivo V70",
     announced: "2026-02-19",
     released: "2026-02-26",
     releaseSourceId: "gsmarena-specs",
