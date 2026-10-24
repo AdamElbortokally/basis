@@ -5,7 +5,7 @@ import { Matcher } from "../../../components/Matcher.tsx";
 import { PhoneIllustration } from "../../../components/PhoneIllustration.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../../../components/Scores.tsx";
 import { TermText } from "../../../components/Term.tsx";
-import { formatDate, formatMonth, fullName, getPhone, phones, priceTier } from "../../../lib/phones.ts";
+import { formatDate, formatMonth, fullName, getPhone, matcherPhones, phones, priceTier } from "../../../lib/phones.ts";
 import { assessmentLabel, scorePhone } from "../../../lib/scoring.ts";
 import { OG_IMAGES, SITE } from "../../../lib/site.ts";
 import { CATEGORY_IDS } from "../../../lib/types.ts";
@@ -171,7 +171,7 @@ export default async function PhonePage({ params }: Props) {
             </p>
           </div>
           <div className="matcher-panel">
-            <Matcher phones={phones} focusSlug={p.identity.slug} />
+            <Matcher phones={matcherPhones} focusSlug={p.identity.slug} />
           </div>
         </div>
       </section>

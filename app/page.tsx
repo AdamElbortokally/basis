@@ -4,7 +4,7 @@ import { ConsequenceCards } from "../components/ConsequenceCards.tsx";
 import { Matcher } from "../components/Matcher.tsx";
 import { PhoneCard } from "../components/PhoneCard.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
-import { phones } from "../lib/phones.ts";
+import { matcherPhones, phones } from "../lib/phones.ts";
 import { scorePhone } from "../lib/scoring.ts";
 import { OG_IMAGES, SITE } from "../lib/site.ts";
 
@@ -147,7 +147,7 @@ export default function Home() {
             </p>
           </div>
           <div className="matcher-panel">
-            <Matcher phones={phones} />
+            <Matcher phones={matcherPhones} />
           </div>
         </div>
       </section>
