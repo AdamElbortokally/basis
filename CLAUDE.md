@@ -1,0 +1,132 @@
+# Basis — Project Briefing for Claude Code
+
+> Read this at the start of every session. `README.md` and `docs/` hold the detailed rules; this file is the overview plus the things that aren't written down anywhere else.
+
+## What Basis is
+
+Basis is an evidence-led smartphone site that explains what specs **let a phone do**, not just what it has. Tagline: *Technology, translated.*
+
+> "Specs tell you what a device has. We explain what those things let you do."
+
+Every phone follows the chain **Spec → Hardware → Capability → Real-world benefit → Best use case**.
+
+It is **not** a GSMArena clone, and it is not in a race to have the biggest database. It must work for both phone novices and technical users.
+
+- **Owner:** Adam (GitHub `AdamElbortokally`), based in Egypt.
+- **Goal:** a real public site with no errors that stays current as phones release. Comparisons must work for any two phones.
+
+## Non-negotiable rules
+
+1. **Never invent** a spec, benchmark, battery test, temperature, price, release date, update promise or URL. Unverified data is **Data pending**.
+2. **Only released phones** go in. Leaks and announcements don't count, and the build enforces this.
+3. **Every source URL must be one actually opened** and confirmed to contain the figure.
+   - A figure found only in a spec database counts as Data pending, with the reported figure mentioned in `note`.
+4. **Scores are never typed by hand.** They are computed in `lib/scoring.ts` from the factors, using `lib/rubrics.ts`.
+5. **If a build check fails, fix the data, never the check.** Never weaken validation.
+6. **Never push to `main` directly.** Work on a branch and open a PR. Adam reviews and merges, and `main` auto-deploys to the live site.
+7. **Hosting must be reachable from Egypt without a VPN.**
+   - Netlify is blocked in Egypt, so don't use it.
+   - Vercel and GitHub Pages work.
+   - Test any new host from Egypt with the VPN off.
+8. **Ask Basis must stay free.** It runs on Groq's free tier, so don't introduce paid AI APIs.
+
+Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDATING.md`.
+
+## Stack and commands
+
+- **Framework:** Next.js 16 with React 19 and TypeScript, built as a **static export** to `out/`.
+- **Hosting:** Vercel at **basis-phones.vercel.app**. It auto-deploys from `main` on GitHub.
+- **Node:** 22.18 or newer, pinned in `.nvmrc`.
+
+| Command | What it does |
+|---|---|
+| `npm ci` / `npm install` | install dependencies |
+| `npm run dev` | local dev server |
+| `npm run build` | sync registry → validate → scoring tests → understand tests → export data → static build. **Must pass before any PR.** |
+| `npm run validate` | data checks only |
+| `npm run test:scoring` | scoring and matcher tests |
+| `npm run new-phone -- "Brand" "Model"` | creates a draft `data/phones/_slug.ts` |
+| `npm run serve` | serves `out/` on localhost:4173 |
+
+**Commit author** must be name `AdamElbortokally`, email `347063145+AdamElbortokally@users.noreply.github.com`. Vercel's free plan only deploys commits authored by the account owner.
+
+## Where things live
+
+- **`data/phones/*.ts`:** one typed file per phone.
+  - Files starting with `_` are unpublished drafts.
+  - `index.ts` is generated, so don't edit it.
+  - There are currently 18 phones, a mix of flagships and mid/budget models. Check the folder for the real list.
+- **`lib/rubrics.ts`:** every factor, rubric and weight. Priority groups are photography, video, gaming, productivity, battery, travel, ai and value.
+- **`lib/scoring.ts`:** the only place scores are computed.
+- **Evidence coverage:** scores with under 60% coverage (`MIN_COVERAGE`) are "provisional." They never rank and never win comparisons.
+- **`lib/matcher.ts`, `lib/compare.ts`:** Find My Phone and comparisons. `components/LiveCompare.tsx` handles picking any two phones on `/compare/`.
+- **`lib/understand.ts`:** the "describe what you need" box. It turns plain words into priorities and filters, with every step shown.
+- **`scripts/validate.ts`:** fails the build on missing sources, mislabelled evidence, unreleased phones, hand-typed scores, and similar problems.
+- **`app/`:** the pages. Home, phones, compare, find-my-phone, ask, methodology, glossary, sources, about, contact, sitemap and robots.
+- **`reference/Basis-launch-v1.html`:** Adam's original prototype. `app/reference.css` is the untouched design reference, and `app/globals.css` extends it.
+
+### Evidence types
+
+- Official specification
+- Manufacturer claim
+- Independent measurement
+- Basis analysis
+- Data pending
+
+See the table in `docs/ADDING-A-PHONE.md` for when to use each.
+
+## Ask Basis (AI advisor)
+
+- **Frontend:** `components/Advisor.tsx`, at the `/ask/` page. It is hidden unless `NEXT_PUBLIC_ASK_BASIS=on` is set in Vercel.
+- **Backend:** Supabase edge function `advisor` in project `kyerqqlwkusedouyhkex`. Source is in `supabase/functions/advisor/`.
+  - It reads the live site's `/data/phones.json`, which `scripts/export-data.ts` generates on every build.
+- **If you change scoring:** re-copy `lib/{rubrics,scoring,types}.ts` into the function's `_lib/` folder and redeploy the function. Otherwise the advisor's scores will drift from the site's.
+- **Model:** Groq free tier, with fallback models.
+  - Needs the Supabase secret `GROQ_API_KEY`. Adam manages it himself.
+  - Usage is capped at 120 questions per day and 10 per visitor per hour. Rate limits are stored in the `advisor_requests` table.
+
+## Design direction
+
+- **Look:** premium, editorial, clean and fast.
+- **Fonts:** IBM Plex Serif and IBM Plex Sans.
+- **Palette:** paper background (`#f5f3ed`) with deep green (`#184b3a`).
+- **Avoid** the generic AI-generated SaaS-dashboard look. Adam wants it to feel alive, not like a spreadsheet of specs.
+- Keep it responsive, accessible, performant and SEO-friendly, with data kept separate from presentation.
+
+## Accounts and access
+
+No passwords, API keys or tokens belong in this file or anywhere in the repo. Access comes from logins on Adam's computer.
+
+| Service | Account / identifier | How Claude Code gets access |
+|---|---|---|
+| **GitHub** | user `AdamElbortokally`, private repo `AdamElbortokally/basis` | Adam's own git login on this computer. For PRs: `gh auth login` (GitHub CLI). |
+| **Git commit identity** | name `AdamElbortokally`, email `347063145+AdamElbortokally@users.noreply.github.com` | Set with `git config user.name` / `git config user.email` in this repo. Check before the first commit of a session. |
+| **Vercel** | project serving `basis-phones.vercel.app`, Hobby (free) plan, connected to the GitHub repo | Not needed for normal work: merging to `main` deploys automatically. Environment variables, including `NEXT_PUBLIC_ASK_BASIS`, are changed by Adam in the Vercel dashboard. |
+| **Supabase** | project `kyerqqlwkusedouyhkex` (edge function `advisor`, table `advisor_requests`) | Supabase connector, which should show in `/mcp`. Secrets such as `GROQ_API_KEY` are set by Adam in Supabase → Edge Functions → Secrets. Never ask for, print or store them. |
+| **Groq** | free-tier account, key lives only in Supabase secrets | None needed. |
+
+If an action needs a login Claude Code doesn't have, stop and tell Adam which command to run (for example `gh auth login`). Never ask him to paste a password or key into the chat.
+
+## Automations (already running in the cloud — don't duplicate them)
+
+These are scheduled Claude tasks on Adam's account. They each clone this repo themselves.
+
+- **Weekly phone update** (Saturdays): adds newly released phones and new evidence, then opens a `weekly-update-YYYY-MM-DD` PR.
+- **Site health check** (every 3 days): builds, crawls the site, and opens a `health-fix-YYYY-MM-DD` PR for small, safe fixes.
+- **Improvement ideas** (every 3 days): a report of ideas only, with no code changes.
+
+When working locally, check for open PRs from these before starting overlapping work.
+
+## Roadmap (not yet built)
+
+- Price tracking (the Egypt and Saudi markets matter)
+- Upgrade advisor
+- Technology explainers
+- Launch analysis and news
+- Later: laptops, tablets, earbuds, watches and cameras, using the same framework
+
+## How to work with Adam
+
+- Act as product strategist, UX designer, researcher, architect and developer combined.
+- **Challenge weak ideas** instead of agreeing by default.
+- Work iteratively, and leave things easy to pick up in the next session.
