@@ -145,7 +145,18 @@ export function NeedFinder({ phones, onApply }: { phones: PhoneData[]; onApply: 
                 </a>
                 <span className="fit">{best.complete ? `${best.fit}% fit` : `${best.fit}% fit on the ${best.dataCoverage}% that's measured`}</span>
               </h3>
-              <p className="need-price">{best.phone.pricing.display}</p>
+              <p className="need-price">
+                {best.phone.pricing.display}
+                {result && result.ranked.length > 1
+                  ? ` · #1 of ${result.ranked.length} phones that match${budgetSet ? " your budget" : ""}`
+                  : ""}
+              </p>
+              {budgetSet && best.fit < 65 ? (
+                <p className="need-scale">
+                  Scores are measured against the best phones on the market, so a lower % at this price is normal — it&rsquo;s
+                  still the strongest option within your budget.
+                </p>
+              ) : null}
               <ul className="need-reasons">
                 {reasonsFor(best.phone, u.selection, u.triggers).map((r) => (
                   <li key={r.id} className={`tone-${r.tone}`}>
