@@ -191,9 +191,11 @@ const server = http.createServer((req, res) => {
     if (!/% fit/.test(card)) throw new Error("no fit in answer: " + card.slice(0, 120));
     if (/iPhone/.test(card)) throw new Error("iPhone suggested despite Android");
     if (!/You said “[^”]*gaming[^”]*”/.test(card)) throw new Error("answer doesn't use the visitor's words: " + card.slice(0, 200));
-    await page.evaluate(() => document.querySelector(".need-how")?.setAttribute("open", ""));
+    await page.evaluate(() => document.querySelectorAll(".need-how, .need-formula").forEach((d) => d.setAttribute("open", "")));
     const how = await page.locator(".need-how").innerText();
-    if (!/\$900/.test(how) || !/Left out/.test(how)) throw new Error("reading/left-out not shown: " + how.slice(0, 200));
+    if (!/\$900/.test(how)) throw new Error("reading not shown: " + how.slice(0, 200));
+    const formula = await page.locator(".need-formula").innerText();
+    if (!/Left out/.test(formula)) throw new Error("left-out list not shown: " + formula.slice(0, 200));
   });
   await t("describe box asks a follow-up and understands EGP", async () => {
     await page.fill("#need-input", "my battery dies by 3pm");
