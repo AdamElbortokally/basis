@@ -225,6 +225,15 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
     },
+    {
+      id: "samsung-uk-specs",
+      name: "Samsung UK — Galaxy S26 & S26+ specs",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/uk/smartphones/galaxy-s26/specs/",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Rendered spec page read in a browser.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -405,13 +414,13 @@ const phone: PhoneData = {
       note: "Measured on GSMArena's Exynos 2600 review unit. Snapdragon units not tested by Basis sources.",
     },
     "esim-support": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung's pages read by Basis do not state SIM options. GSMArena's spec database lists nano-SIM + eSIM (US), dual nano-SIM + eSIM (international) and dual nano-SIM only (China) — not scored.",
+      value: "Physical SIM and eSIM",
+      measure: "physical-and-esim",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-uk-specs",
+      date: "2026-10",
+      note: "Samsung UK spec page: Nano-SIM (4FF) and Embedded-SIM; slot type \"SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM\". Basis did not find a Samsung page listing a SIM-only variant in a major market.",
     },
     "satellite-messaging": {
       value: "Data pending",

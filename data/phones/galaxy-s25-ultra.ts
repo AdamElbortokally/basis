@@ -122,6 +122,15 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
     },
+    {
+      id: "samsung-uk-specs",
+      name: "Samsung UK — Galaxy S25 Ultra specs",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/uk/smartphones/galaxy-s25-ultra/specs/",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Rendered spec page read in a browser.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -298,13 +307,13 @@ const phone: PhoneData = {
       date: "2025-02",
     },
     "esim-support": {
-      value: "Not listed in Samsung's spec table",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung's launch release does not list SIM configuration. Not scored, consistent with the Galaxy S26 Ultra.",
+      value: "Physical SIM and eSIM",
+      measure: "physical-and-esim",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-uk-specs",
+      date: "2026-10",
+      note: "Samsung UK spec page: Nano-SIM (4FF) and Embedded-SIM; slot type \"SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM\". Basis did not find a Samsung page listing a SIM-only variant in a major market.",
     },
     "satellite-messaging": {
       value: "Carrier-dependent; not confirmed for this model",

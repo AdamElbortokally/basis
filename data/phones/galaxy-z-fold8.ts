@@ -127,6 +127,15 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
     },
+    {
+      id: "samsung-uk-specs",
+      name: "Samsung UK — Galaxy Z Fold8 specs",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/uk/smartphones/galaxy-z-fold8/specs/",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Rendered spec page read in a browser.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -306,13 +315,13 @@ const phone: PhoneData = {
       date: "2026-07",
     },
     "esim-support": {
-      value: "Not listed in Samsung's spec table",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung's spec table does not list SIM configuration; its Saudi page only notes that eSIM transfer availability varies by carrier. Not scored, consistent with the Galaxy S26 Ultra.",
+      value: "Physical SIM and eSIM",
+      measure: "physical-and-esim",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-uk-specs",
+      date: "2026-10",
+      note: "Samsung UK spec page: Nano-SIM (4FF) and Embedded-SIM; slot type \"SIM 1 + eSIM / Dual eSIM\". Basis did not find a Samsung page listing a SIM-only variant in a major market.",
     },
     "satellite-messaging": {
       value: "Not confirmed for this model",
