@@ -60,6 +60,8 @@ export function NeedFinder({
 
   const add = (extra: string) => update(text.trim() ? `${text.trim().replace(/[.,]$/, "")}, ${extra}` : extra, true);
   const asked = query.trim().length > 0;
+  // Once the sliders have been changed, "what will you use it for?" is answered; the budget question still applies.
+  const nextAsk = u.ask.filter((a) => !(adjusted && a === "use"))[0];
 
   return (
     <div className="need-box">
@@ -121,11 +123,11 @@ export function NeedFinder({
 
       {asked && !u.empty ? (
         <>
-          {u.ask.length && !adjusted ? (
+          {nextAsk ? (
             <div className="need-followup">
-              <p>{u.ask[0] === "budget" ? "What's your budget? It changes the answer a lot." : "What will you use it for most?"}</p>
+              <p>{nextAsk === "budget" ? "What's your budget? It changes the answer a lot." : "What will you use it for most?"}</p>
               <div className="chips">
-                {(u.ask[0] === "budget" ? BUDGETS : USES).map((c) => (
+                {(nextAsk === "budget" ? BUDGETS : USES).map((c) => (
                   <button key={c.label} type="button" className="chip" onClick={() => add(c.text)}>
                     {c.label}
                   </button>
