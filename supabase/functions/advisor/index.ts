@@ -11,10 +11,9 @@
 // the platform (used for rate limiting only).
 //
 // Groq's free tier allows roughly 8,000 tokens a minute and 200,000 a day per model, so the catalogue
-// sent with each question is kept lean (~4k tokens), the daily cap below is set to fit, and if one
+// sent with each question is one compact line per phone (~2k tokens), the daily cap below is set to fit, and if one
 // model hits its limit the next one in MODELS is tried.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { GROUPS } from "./_lib/rubrics.ts";
 import { scorePhone } from "./_lib/scoring.ts";
 import type { PhoneData, PriorityId } from "./_lib/types.ts";
 
@@ -24,7 +23,8 @@ const MAX_HISTORY = 6;
 const MAX_HISTORY_CHARS = 1500;
 const PER_CLIENT_PER_HOUR = 10;
 const ALL_CLIENTS_PER_DAY = 120;
-const MODELS = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b"];
+// Models are tried in order; each has its own free-tier allowance.
+const MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.1-8b-instant"];
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 const cors = {
@@ -39,27 +39,33 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
   auth: { persistSession: false },
 });
 
-/** Lean, computed view of one phone (kept small to fit the free tier). Scores come from the same code the site uses. */
+const AREAS: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity", "travel", "value"];
+const cut = (a: string[]) => a.slice(0, 2).map((x) => (x.length > 90 ? `${x.slice(0, 87)}…` : x)).join("; ");
+
+const priceOf = (p: PhoneData) => (p.pricing.launchPriceUSD === null ? "no US price" : `$${Math.round(p.pricing.launchPriceUSD)}`);
+
+/** One compact line per phone (kept small to fit the free tier). */
 function digest(p: PhoneData) {
   const s = scorePhone(p);
-  const scores: Record<string, string> = {};
-  for (const id of Object.keys(GROUPS) as PriorityId[]) {
-    const g = s.groups[id];
-    scores[id] = g.score === null ? "not scored" : g.provisional ? `provisional ${g.score.toFixed(1)} (${g.coverage}% evidence)` : `${g.score.toFixed(1)}${g.coverage < 100 ? ` (${g.coverage}% evidence)` : ""}`;
-  }
-  return {
-    slug: p.identity.slug,
-    name: `${p.identity.brand} ${p.identity.model}`,
-    price: p.pricing.launchPriceUSD === null ? "no US launch price" : `$${p.pricing.launchPriceUSD} US launch`,
-    screen: p.identity.displaySize,
-    released: p.identity.released,
-    overall: s.overall ?? `not given (${s.areasReady}/${s.areasTotal} areas have enough evidence)`,
-    scores,
-    bestFor: p.verdict.bestFor.slice(0, 2),
-    avoidIf: p.verdict.avoidIf.slice(0, 2),
-    strengths: p.strengths.slice(0, 2),
-    weaknesses: p.weaknesses.slice(0, 2),
-  };
+  const name = p.identity.model.startsWith(p.identity.brand) ? p.identity.model : `${p.identity.brand} ${p.identity.model}`;
+  return `[[${p.identity.slug}]] ${name} | ${priceOf(p)} | ${parseFloat(p.identity.displaySize)}in | overall ${s.overall ?? "n/a"} | best for: ${cut(p.verdict.bestFor)} | weaknesses: ${cut(p.weaknesses)}`;
+}
+
+/**
+ * Rankings are worked out here, not by the model: per area, only solid (non-provisional) scores,
+ * best first. Scores come from the same code the site uses.
+ */
+function rankings(phones: PhoneData[]) {
+  const scored = phones.map((p) => ({ p, s: scorePhone(p) }));
+  return AREAS.map((id) => {
+    const rows = scored
+      .filter(({ s }) => s.groups[id].confident !== null)
+      .sort((a, b) => (b.s.groups[id].confident as number) - (a.s.groups[id].confident as number));
+    const missing = scored.length - rows.length;
+    return `${id}: ${rows.map(({ p, s }) => `[[${p.identity.slug}]] ${(s.groups[id].confident as number).toFixed(1)} (${priceOf(p)})`).join(", ")}${
+      missing ? ` — ${missing} other phone${missing === 1 ? " has" : "s have"} too little evidence to rank` : ""
+    }`;
+  }).join("\n");
 }
 
 let cached: { at: number; system: string } | null = null;
@@ -68,23 +74,31 @@ async function systemPrompt(): Promise<string> {
   const res = await fetch(DATA_URL, { headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`Could not load ${DATA_URL}: ${res.status}`);
   const phones = ((await res.json()).phones as PhoneData[]).sort((a, b) => a.identity.slug.localeCompare(b.identity.slug));
-  const catalog = JSON.stringify(phones.map(digest));
-  const system = `You are the Basis advisor. Basis is an evidence-led phone analysis site whose motto is "Technology, translated": a specification is the starting point, not the outcome.
+  const catalog = phones.map(digest).join("\n");
+  const system = `You are the Basis phone advisor. Answer ONLY from the catalog and rankings below.
 
-Answer the visitor's phone-buying question using ONLY the Basis catalog below. Rules:
-- Recommend only phones in the catalog. If they ask about a phone that is not in it, say Basis hasn't analysed it yet; do not describe it from memory.
-- Every score is computed by Basis from sourced factors. Quote scores exactly as given, with their evidence coverage when it is below 100%. Never invent specs, prices, test results or release dates.
-- Scores are out of 10.
-- "not scored" means Basis has no verified evidence for that area. Say so instead of guessing (AI is not scored for any phone yet).
-- A "provisional" score rests on too little evidence. Never use it to rank phones or declare a winner; say the evidence is thin.
-- Prices are launch prices and vary by market and over time; say so when price matters to the answer.
-- Explain the practical consequence for the visitor (what changes for them), not just the spec.
-- Mention the main compromise of whatever you recommend.
-- Refer to a phone by writing its slug in double brackets, e.g. [[pixel-10-pro]]. The site turns that into a link with the phone's name, so don't also write the name next to it.
-- Keep answers short: a direct recommendation first, then at most a few short bullet points. Plain text and "- " bullets only, no headings or tables.
-- If the question is not about choosing or understanding phones, briefly say you can only help with phones Basis has analysed.
+Rules:
+- Recommend only phones in the catalog. Never describe phones from memory.
+- Use only facts written below. Never add specs, test results, prices or features that are not written there.
+- To pick the best phone for an area, read that area's ranking from the start and take the first phone that fits the question (e.g. price at or under the budget). A phone missing from a ranking has too little evidence in that area: never recommend it for that area. If nothing in the ranking fits, say so and name the closest option from the ranking.
+- Scores are out of 10 and are measured against the best phones on the market, so a cheaper phone scoring low is normal; still recommend the best one that fits.
+- "no US price" means Basis has no US launch price for it, so it can't be checked against a dollar budget. Prices are US launch prices; local prices differ.
+- Refer to a phone only by copying its [[link]] exactly, e.g. [[pixel-10-pro]]. The link shows the phone's name, so never write the name as well, and never write the word "link".
+- If asked about a phone that isn't in the catalog, say "Basis hasn't analysed the <that phone> yet" and offer the closest phone in the catalog.
+- If the question isn't about phones at all, say you can only help with phones Basis has analysed.
+- Format: one short sentence with the answer, then 2–4 lines starting with "- ", then one line starting "Trade-off:". Plain text only: no bold, no asterisks, no headings, no tables.
 
-Basis catalog (${phones.length} phones, JSON):
+Example answer:
+[[example-phone]] has the best measured battery life on Basis.
+- Battery 9.6/10, the highest score in the catalog.
+- Best for: long days away from a charger.
+- $799 US launch price.
+Trade-off: it runs hot under heavy gaming.
+
+Rankings (best first; solid scores only; price in brackets):
+${rankings(phones)}
+
+Catalog (${phones.length} phones: link | name | US launch price | screen | overall score | best for | weaknesses):
 ${catalog}`;
   cached = { at: Date.now(), system };
   return system;
@@ -149,7 +163,9 @@ Deno.serve(async (req) => {
   const messages = [{ role: "system", content: system }, ...history, { role: "user", content: question }];
 
   // Try each model in turn; a rate limit on one moves to the next.
-  for (const model of MODELS) {
+  const retried = new Set<string>();
+  for (let i = 0; i < MODELS.length; i++) {
+    const model = MODELS[i];
     try {
       const res = await fetch(GROQ_URL, {
         method: "POST",
@@ -158,11 +174,20 @@ Deno.serve(async (req) => {
           model,
           messages,
           temperature: 0.3,
-          max_completion_tokens: 700,
+          max_completion_tokens: 500,
           ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low", include_reasoning: false } : {}),
         }),
       });
-      if (res.status === 429 || res.status === 503) continue;
+      if (res.status === 429 || res.status === 503) {
+        // A per-minute limit usually clears within seconds: wait once if it's short, otherwise try the next model.
+        const wait = Number(res.headers.get("retry-after") ?? "0");
+        if (wait > 0 && wait <= 6 && !retried.has(model)) {
+          retried.add(model);
+          await new Promise((r) => setTimeout(r, wait * 1000));
+          i--;
+        }
+        continue;
+      }
       if (res.status === 401 || res.status === 403) {
         console.error("Groq rejected the key — is GROQ_API_KEY correct?");
         return json({ error: "The advisor isn't configured yet." }, 503);
@@ -172,7 +197,8 @@ Deno.serve(async (req) => {
         continue;
       }
       const data = await res.json();
-      const answer = String(data?.choices?.[0]?.message?.content ?? "").trim();
+      // Belt and braces: strip any markdown emphasis the model adds anyway.
+      const answer = String(data?.choices?.[0]?.message?.content ?? "").replace(/\*\*|__/g, "").replace(/^#+\s*/gm, "").trim();
       if (answer) return json({ answer });
     } catch (e) {
       console.error(model, e);
