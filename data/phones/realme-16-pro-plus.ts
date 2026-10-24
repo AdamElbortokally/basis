@@ -52,7 +52,7 @@ const phone: PhoneData = {
     { group: "Design", label: "Water and dust", value: "IP66/IP68/IP69/IP69K", sourceId: "realme-global-product" },
     { group: "Performance", label: "Chip", value: "Snapdragon 7 Gen 4 (Adreno 722)", sourceId: "realme-global-specs" },
     { group: "Performance", label: "Memory and storage", value: "8GB + 256GB, 12GB + 256GB or 12GB + 512GB (LPDDR5X, UFS 3.1); no microSD", sourceId: "realme-eg-specs" },
-    { group: "Camera", label: "Rear", value: "200MP main 1/1.56\" ƒ/1.8 with OIS, 50MP telephoto ƒ/2.8 with OIS, 8MP ultra-wide ƒ/2.2", sourceId: "realme-global-specs" },
+    { group: "Camera", label: "Rear", value: "200MP main 1/1.56\" ƒ/1.8 with OIS, 50MP 3.5× telephoto ƒ/2.8 with OIS, 8MP ultra-wide ƒ/2.2", sourceId: "realme-in-product" },
     { group: "Camera", label: "Front", value: "50MP ƒ/2.4", sourceId: "realme-global-specs" },
     { group: "Video", label: "Rear video", value: "4K at 60/30fps, 4K 24fps in Pro Video; 4K60 front", sourceId: "realme-global-specs" },
     { group: "Battery", label: "Capacity and charging", value: "7,000mAh typical (6,850mAh rated); 80W; no wireless charging listed", sourceId: "realme-eg-specs" },
@@ -66,7 +66,7 @@ const phone: PhoneData = {
       url: "https://www.realme.com/global/realme-16-pro-plus-5g/specs",
       accessed: "2026-10",
       status: "verified",
-      note: "eSIM: \"EU: Supported / Other: Unsupported\". Telephoto listed with FOV 30° but no optical zoom factor.",
+      note: "eSIM: \"EU: Supported / Other: Unsupported\". Telephoto listed with FOV 30°; the optical factor (3.5×) is on realme India's overview page.",
     },
     {
       id: "realme-global-product",
@@ -120,6 +120,14 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
     },
+    {
+      id: "realme-in-product",
+      name: "realme India — realme 16 Pro+ 5G overview",
+      publisher: "realme",
+      url: "https://www.realme.com/in/realme-16-pro-plus-5g",
+      accessed: "2026-10",
+      status: "verified",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -131,13 +139,13 @@ const phone: PhoneData = {
       date: "2026-01",
     },
     "telephoto-optical-zoom": {
-      value: "Telephoto present; optical zoom factor not stated by realme",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "realme lists a 50MP ƒ/2.8 telephoto with OIS (FOV 30°) and markets \"7× lossless zoom\", which is a crop figure. GSMArena's spec database lists 3.5× optical zoom — not a manufacturer figure, not scored.",
+      value: "3.5× telephoto",
+      measure: 3.5,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "realme-in-product",
+      date: "2026-01",
+      note: "realme India: \"3.5× Telephoto Camera\" (50MP ƒ/2.8 with OIS). Its \"7× lossless\" and \"120× super zoom\" are crops and digital zoom, not counted.",
     },
     "ultrawide-resolution": {
       value: "8 MP",
@@ -345,7 +353,7 @@ const phone: PhoneData = {
         bestFor: "Portrait and people photographers",
       },
       scenarios: ["Portraits with the telephoto", "Detailed daylight shots at 1× and 2×"],
-      limitations: "realme does not state the telephoto's optical zoom factor, the ultra-wide is 8MP, and there is no independent camera score.",
+      limitations: "The ultra-wide is only 8MP, and there is no independent camera score.",
     },
     video: {
       summary: "4K at 60fps on both cameras, but GSMArena found stabilisation weak.",
@@ -405,7 +413,7 @@ const phone: PhoneData = {
   ],
   weaknesses: [
     "No eSIM outside the EU, including Egypt.",
-    "Telephoto zoom factor not stated by realme.",
+    "Basic 8MP ultra-wide camera.",
     "Video stabilisation and ultra-wide video are weak (GSMArena).",
     "No written software-update commitment found.",
     "No wireless charging listed.",
