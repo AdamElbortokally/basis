@@ -28,6 +28,9 @@ assert.equal(t["software-support-years"], 5);
 assert.deepEqual(translate("hello there, nice phone"), [], "nothing invented from plain text");
 assert.deepEqual(translate(""), []);
 assert.equal(get("200MP 3x telephoto, 50MP ultra-wide")["ultrawide-resolution"], 50, "a telephoto MP is not read as the ultra-wide");
+assert.equal(get("rated 4,755mAh, typical 4,900mAh")["battery-capacity"], 4900, "typical capacity is used");
+assert.equal(get("100x Space Zoom, 10x optical quality zoom, 5x optical zoom")["telephoto-optical-zoom"], 5, "optical-quality crops are not optical zoom");
+assert.equal(get("10x optical zoom periscope")["telephoto-optical-zoom"], 10);
 assert.equal(get("1-inch type main sensor")["main-sensor-size"], 1);
 assert.deepEqual(findChips("Snapdragon® 8 Elite Gen 5 for Galaxy"), ["snapdragon 8 elite gen 5"]);
 assert.deepEqual(findChips("MediaTek Dimensity 9500 (3nm)"), ["dimensity 9500"]);
@@ -46,7 +49,7 @@ for (const p of phones) {
 for (const p of phones)
   for (const x of sameForLess(p, phones)) {
     assert.ok(x.saving >= MIN_SAVING, `${p.identity.slug}: match must be meaningfully cheaper`);
-    assert.ok(x.score >= x.ownScore - MARGIN, `${p.identity.slug} ${x.area}: match must score within the margin`);
+    assert.ok(Math.round((x.ownScore - x.score) * 10) < Math.round(MARGIN * 10), `${p.identity.slug} ${x.area}: match must score within the margin`);
     assert.equal(scorePhone(x.phone).groups[x.area].confident, x.score);
   }
 

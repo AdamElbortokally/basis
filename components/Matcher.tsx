@@ -249,7 +249,7 @@ export function Matcher({
               </p>
             ) : null}
             {!focus && filters.maxPriceUSD ? (
-              <p className="filtered-out">Phones without a US launch price can&rsquo;t be checked against a budget, so they stay in the list.</p>
+              <p className="filtered-out">Phones with no US launch price (and no tracked local price in your currency) can&rsquo;t be checked against a budget, so they are left out — check their local prices yourself.</p>
             ) : null}
             <p className="result-label" style={{ marginTop: 14 }}>
               Formula

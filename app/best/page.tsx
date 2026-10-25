@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { fullName, phones, PRICE_TIERS } from "../../lib/phones.ts";
+import { MARGIN, withinMargin } from "../../lib/compare.ts";
 import { GROUPS } from "../../lib/rubrics.ts";
 import { scorePhone } from "../../lib/scoring.ts";
 import { OG_IMAGES } from "../../lib/site.ts";
@@ -14,8 +15,6 @@ export const metadata: Metadata = {
   openGraph: { title: "Best by budget | Basis", description: "The best-scoring phones on Basis in each price range.", url: "/best/", images: OG_IMAGES },
 };
 
-// Same margin as comparisons: closer than this is too close to call.
-const MARGIN = 0.3;
 const price = (p: PhoneData) =>
   `${p.pricing.converted ? "about " : ""}$${Math.round(p.pricing.launchPriceUSD as number).toLocaleString("en-US")}`;
 
@@ -29,7 +28,7 @@ export default function BestPage() {
         .filter((r) => r.s.groups[id].confident !== null)
         .sort((a, b) => (b.s.groups[id].confident as number) - (a.s.groups[id].confident as number));
       const top = ranked[0];
-      const tied = top ? ranked.filter((r) => (top.s.groups[id].confident as number) - (r.s.groups[id].confident as number) < MARGIN) : [];
+      const tied = top ? ranked.filter((r) => withinMargin(top.s.groups[id].confident as number, r.s.groups[id].confident as number)) : [];
       return { id, tied, score: top?.s.groups[id].confident ?? null, unranked: rows.length - ranked.length };
     });
     return { tier: t, rows, overall, leaders, unscored: rows.length - overall.length };

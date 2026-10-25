@@ -41,11 +41,16 @@ export interface FxRate {
 /** A tracked price older than this is not shown: a stale "live" price is worse than none. */
 export const MAX_PRICE_AGE_DAYS = 21;
 
-const ageDays = (d: string, today = new Date()) => (today.getTime() - new Date(`${d}T00:00:00Z`).getTime()) / 86_400_000;
+/**
+ * Age is measured from the most recent price check, not the visitor's clock: a page built weeks ago must
+ * show the same prices in the browser as in its HTML. A store that keeps failing while others update ages out.
+ */
+const LATEST = PRICES.reduce((m, p) => (p.checked > m ? p.checked : m), "");
+const ageDays = (d: string, latest = LATEST) => (new Date(`${latest}T00:00:00Z`).getTime() - new Date(`${d}T00:00:00Z`).getTime()) / 86_400_000;
 
 /** Fresh tracked prices for a phone in one market, cheapest first. */
-export function localPrices(slug: string, market: Market, today = new Date()): LocalPrice[] {
-  return PRICES.filter((p) => p.slug === slug && p.market === market && ageDays(p.checked, today) <= MAX_PRICE_AGE_DAYS).sort(
+export function localPrices(slug: string, market: Market): LocalPrice[] {
+  return PRICES.filter((p) => p.slug === slug && p.market === market && ageDays(p.checked) <= MAX_PRICE_AGE_DAYS).sort(
     (a, b) => Number(b.inStock) - Number(a.inStock) || a.price - b.price,
   );
 }
@@ -69,12 +74,12 @@ export interface PriceView {
  * What to show for a phone in the visitor's currency: a tracked local price when there is a fresh one,
  * otherwise the US launch price converted at a dated rate and labelled as such.
  */
-export function priceView(p: Pick<PhoneData, "identity" | "pricing">, c: Currency, prices = PRICES, today = new Date()): PriceView {
+export function priceView(p: Pick<PhoneData, "identity" | "pricing">, c: Currency, prices = PRICES): PriceView {
   if (c === "USD")
     return { text: p.pricing.display, note: "", kind: p.pricing.launchPriceUSD === null ? "none" : "usd" };
   const market = MARKET_OF[c];
   const local = prices
-    .filter((x) => x.slug === p.identity.slug && x.market === market && ageDays(x.checked, today) <= MAX_PRICE_AGE_DAYS)
+    .filter((x) => x.slug === p.identity.slug && x.market === market && ageDays(x.checked) <= MAX_PRICE_AGE_DAYS)
     .sort((a, b) => Number(b.inStock) - Number(a.inStock) || a.price - b.price)[0];
   if (local)
     return {

@@ -2,12 +2,13 @@
 // Everything here is computed from factor evidence and lib/scoring.ts — nothing is typed by hand,
 // and a factor that isn't counted (pending, unverified) is never used.
 import { FACTORS, GROUPS } from "./rubrics.ts";
+import { MARGIN, withinMargin } from "./compare.ts";
 import { MIN_COVERAGE, scoreFactor, scorePhone } from "./scoring.ts";
 import type { CategoryId, FactorKey, PhoneData, PriorityId } from "./types.ts";
 import { CATEGORY_IDS } from "./types.ts";
 
 /** Same margin as comparisons: closer than this is too close to call. */
-export const MARGIN = 0.3;
+export { MARGIN };
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -82,7 +83,7 @@ export function sameForLess(p: PhoneData, all: PhoneData[]): Saving[] {
     const mine = own.groups[area].confident;
     if (mine === null) continue;
     const match = others
-      .filter(({ s }) => s.groups[area].confident !== null && (s.groups[area].confident as number) >= mine - MARGIN)
+      .filter(({ s }) => s.groups[area].confident !== null && ((s.groups[area].confident as number) >= mine || withinMargin(s.groups[area].confident as number, mine)))
       .sort((a, b) => (a.o.pricing.launchPriceUSD as number) - (b.o.pricing.launchPriceUSD as number))[0];
     if (match)
       out.push({
@@ -197,7 +198,7 @@ export function upgrade(from: PhoneData, to: PhoneData) {
   const areas: AreaChange[] = ids.map((id) => {
     const x = a.groups[id].confident;
     const y = b.groups[id].confident;
-    const tone: Tone = x === null || y === null ? "unknown" : Math.abs(y - x) < MARGIN ? "same" : y > x ? "gain" : "loss";
+    const tone: Tone = x === null || y === null ? "unknown" : withinMargin(x, y) ? "same" : y > x ? "gain" : "loss";
     return { id, name: GROUPS[id].name, from: x, to: y, tone };
   });
   const changes = factorChanges(from, to);

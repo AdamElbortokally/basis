@@ -46,8 +46,9 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
         </p>
         {c.sameClass ? null : (
           <p className="updated">
-            These two sit in different price ranges, so both are scored against the whole market here. Their own pages rate each one
-            against phones at a similar price, so the numbers there are different.
+            {c.unclassed
+              ? "At least one of these has no price or measured processor result to place it in a price range, so both are scored against the whole market here."
+              : "These two sit in different price ranges, so both are scored against the whole market here. Their own pages rate each one against phones at a similar price, so the numbers there are different."}
           </p>
         )}
         <p className="updated">Basis analysis updated {formatMonth(updated)}. Not live data.</p>

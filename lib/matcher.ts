@@ -8,6 +8,7 @@
 // guess — while still counting in the denominator. So a phone can't win by missing the data
 // for the area it would lose on, and one gap doesn't knock an otherwise strong phone out.
 
+import { localPrices, money } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
 import { MIN_COVERAGE, scorePhone } from "./scoring.ts";
 import type { GroupScore } from "./scoring.ts";
@@ -43,8 +44,13 @@ export interface MatchResult {
 }
 
 export interface MatchFilters {
-  /** Upper limit on US launch price. Phones without a US price are kept and flagged. */
+  /** Upper limit on US launch price. Phones without one are left out (with the reason) unless a local budget check applies. */
   maxPriceUSD?: number | null;
+  /**
+   * The budget as typed in pounds or riyals. Where Basis tracks a fresh official-store price in that market,
+   * the budget is checked against that real local price instead of the converted US launch price.
+   */
+  budgetLocal?: { amount: number; currency: "EGP" | "SAR" };
   /** Only these brands (lower-case). Empty/undefined = any. */
   brands?: string[];
   /** Never these brands (lower-case). */
@@ -88,19 +94,32 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}) {
     const price = phone.pricing.launchPriceUSD;
     if (filters.brands?.length && !filters.brands.includes(brand)) filteredOut.push({ phone, reason: `not ${filters.brands.map(cap).join(" or ")}` });
     else if (filters.excludeBrands?.includes(brand)) filteredOut.push({ phone, reason: `you excluded ${phone.identity.brand}` });
-    else if (filters.maxPriceUSD != null && price === null)
+    else if (filters.budgetLocal && local(phone, filters.budgetLocal.currency)) {
+      const lp = local(phone, filters.budgetLocal.currency)!;
+      if (lp.price > filters.budgetLocal.amount)
+        filteredOut.push({ phone, reason: `${money(lp.price, lp.currency)} at ${lp.store}, over your ${money(filters.budgetLocal.amount, filters.budgetLocal.currency)}` });
+      else if (!passesOther(phone, filters, filteredOut)) continue;
+      else kept.push(phone);
+    } else if (filters.maxPriceUSD != null && price === null)
       filteredOut.push({ phone, reason: "no US launch price to check against your budget — compare local prices yourself" });
     else if (filters.maxPriceUSD != null && price !== null && price > filters.maxPriceUSD)
       filteredOut.push({ phone, reason: `launched at $${price.toLocaleString("en-US")}, over your $${filters.maxPriceUSD.toLocaleString("en-US")}` });
-    else if (filters.maxDisplayIn != null && (firstNumber(phone.identity.displaySize) ?? 0) > filters.maxDisplayIn)
-      filteredOut.push({ phone, reason: `${firstNumber(phone.identity.displaySize)}″ screen is bigger than you want` });
-    else if (filters.minDisplayIn != null && (firstNumber(phone.identity.displaySize) ?? 99) < filters.minDisplayIn)
-      filteredOut.push({ phone, reason: `${firstNumber(phone.identity.displaySize)}″ screen is smaller than you want` });
-    else if (filters.maxWeightG != null && (firstNumber(phone.identity.weight) ?? 0) > filters.maxWeightG)
-      filteredOut.push({ phone, reason: `${firstNumber(phone.identity.weight)} g is heavier than you want` });
-    else kept.push(phone);
+    else if (passesOther(phone, filters, filteredOut)) kept.push(phone);
   }
   return { kept, filteredOut };
+}
+
+const local = (phone: PhoneData, currency: "EGP" | "SAR") => localPrices(phone.identity.slug, currency === "EGP" ? "EG" : "SA")[0];
+
+/** Size and weight limits. Records the reason and returns false when the phone is filtered out. */
+function passesOther(phone: PhoneData, filters: MatchFilters, filteredOut: FilteredOut[]) {
+  const size = firstNumber(phone.identity.displaySize);
+  const weight = firstNumber(phone.identity.weight);
+  if (filters.maxDisplayIn != null && (size ?? 0) > filters.maxDisplayIn) filteredOut.push({ phone, reason: `${size}″ screen is bigger than you want` });
+  else if (filters.minDisplayIn != null && (size ?? 99) < filters.minDisplayIn) filteredOut.push({ phone, reason: `${size}″ screen is smaller than you want` });
+  else if (filters.maxWeightG != null && (weight ?? 0) > filters.maxWeightG) filteredOut.push({ phone, reason: `${weight} g is heavier than you want` });
+  else return true;
+  return false;
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

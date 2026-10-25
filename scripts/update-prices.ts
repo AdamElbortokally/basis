@@ -13,9 +13,17 @@ import { MARKETS } from "../lib/prices.ts";
 const UA = "BasisPriceCheck/1.0 (+https://basis-phones.vercel.app/methodology/#prices)";
 const today = new Date().toISOString().slice(0, 10);
 
+class HttpError extends Error {
+  status: number;
+  constructor(status: number) {
+    super(`HTTP ${status}`);
+    this.status = status;
+  }
+}
+
 async function get(url: string) {
   const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml" }, signal: AbortSignal.timeout(25_000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) throw new HttpError(res.status);
   return res.text();
 }
 
@@ -43,8 +51,9 @@ async function allowed(url: string) {
           if (applies && value) rules.push({ allow: field.toLowerCase() === "allow", path: value });
         }
       }
-    } catch {
-      rules = [{ allow: false, path: "/" }]; // can't read robots.txt: don't fetch
+    } catch (e) {
+      // No robots.txt (4xx) means no restrictions; a server error or no answer means don't fetch.
+      rules = e instanceof HttpError && e.status >= 400 && e.status < 500 ? [] : [{ allow: false, path: "/" }];
     }
     robotsCache.set(u.host, rules);
   }

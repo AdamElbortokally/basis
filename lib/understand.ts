@@ -169,7 +169,7 @@ function findAny(clause: string, words: string[]): string | null {
 }
 
 /** Finds a budget in USD, EGP, SAR or AED. Returns the original wording and the USD equivalent. */
-export function parseBudget(input: string): { usd: number; original: string; currency: Currency } | null {
+export function parseBudget(input: string): { usd: number; amount: number; original: string; currency: Currency } | null {
   const t = normalise(input).replace(/(\d),(\d{3})/g, "$1$2");
   const cur = String.raw`(\$|usd|dollars?|egp|le|l\.e\.?|pounds?|gneh|genih|جنيه|ج\.?م|sar|riyals?|rials?|ريال|aed|dirhams?|درهم)`;
   const num = String.raw`(\d+(?:\.\d+)?)\s*(k|thousand|الف|ألف)?`;
@@ -193,7 +193,7 @@ export function parseBudget(input: string): { usd: number; original: string; cur
   else if (!curWord && n >= 6000) currency = "EGP"; // "under 25000" with no currency is almost certainly pounds
   const usd = currency === "USD" ? n : Math.round(n / FX[currency].perUSD);
   if (usd < 80 || usd > 5000) return null;
-  return { usd, original: m[0].trim(), currency };
+  return { usd, amount: n, original: m[0].trim(), currency };
 }
 
 const LABEL: Record<number, string> = { 1: "Nice to have", 2: "Important", 3: "Most important" };
@@ -306,6 +306,7 @@ export function understand(input: string): Understood {
   const budget = parseBudget(text);
   if (budget) {
     filters.maxPriceUSD = budget.usd;
+    if (budget.currency === "EGP" || budget.currency === "SAR") filters.budgetLocal = { amount: budget.amount, currency: budget.currency };
     notes.push({
       kind: "filter",
       text:

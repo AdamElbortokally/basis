@@ -226,7 +226,7 @@ export default async function PhonePage({ params }: Props) {
                   })}
                 </div>
                 <small>
-                  Read automatically from official brand stores on every site update; a price not re-confirmed within {MAX_PRICE_AGE_DAYS} days is hidden. Exchange rates by{" "}
+                  Read automatically from official brand stores on every site update; a store price not re-confirmed within {MAX_PRICE_AGE_DAYS} days of the latest check is hidden. Exchange rates by{" "}
                   <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">
                     ExchangeRate-API
                   </a>

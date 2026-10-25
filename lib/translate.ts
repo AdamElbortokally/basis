@@ -50,7 +50,7 @@ export function translate(text: string): Found[] {
 
   // Optical zoom: "5x optical", "3.5× periscope", "telephoto ... 3x".
   const zooms = [
-    ...all(/(\d(?:\.\d)?)\s*[x×]\s*(?:optical|periscope|telephoto|tele\b)/gi, t),
+    ...all(/(?<![\d.])(\d{1,2}(?:\.\d)?)\s*[x×]\s*(?:optical(?!\s*quality)|periscope|telephoto|tele\b)/gi, t),
     ...all(/(?:periscope|telephoto)[^.;\n]{0,40}?(\d(?:\.\d)?)\s*[x×]/gi, t),
   ]
     .map((m) => ({ v: Number(m[1]), s: m[0] }))
@@ -123,8 +123,16 @@ export function translate(text: string): Found[] {
     .map((m) => ({ v: toNum(m[1]), s: m[0] }))
     .filter((x) => x.v >= 1500 && x.v <= 12000);
   if (mah.length) {
-    const b = mah.sort((a, c) => a.v - c.v)[0];
-    out.push({ key: "battery-capacity", measure: b.v, shown: `${b.v.toLocaleString("en-US")}mAh`, source: b.s, assumption: mah.length > 1 ? "Several capacities listed; the lowest is used, as on Basis phone pages." : undefined });
+    // Basis scores the typical (rated-average) capacity; with no label, the lowest figure listed.
+    const typical = all(/typical[^.;\n\d]{0,20}?(\d[\d,]{2,5})\s*mAh|(\d[\d,]{2,5})\s*mAh\s*\(?typical/gi, t).map((m) => toNum(m[1] ?? m[2]))[0];
+    const b = typical ? mah.find((x) => x.v === typical) ?? mah[0] : mah.sort((a, c) => a.v - c.v)[0];
+    out.push({
+      key: "battery-capacity",
+      measure: b.v,
+      shown: `${b.v.toLocaleString("en-US")}mAh`,
+      source: b.s,
+      assumption: mah.length > 1 ? (typical ? "Several capacities listed; the typical figure is used, as on Basis phone pages." : "Several capacities listed; the lowest is used.") : undefined,
+    });
   }
 
   // Charging: wireless first so its wattage isn't read as wired.

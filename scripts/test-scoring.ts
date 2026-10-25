@@ -4,7 +4,7 @@ import { phones } from "../data/phones/index.ts";
 import { FACTORS } from "../lib/rubrics.ts";
 import { MIN_COVERAGE, classOf, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
 import { matchPhones } from "../lib/matcher.ts";
-import { compare } from "../lib/compare.ts";
+import { compare, withinMargin } from "../lib/compare.ts";
 import { allPairs, pairSlug } from "../lib/phones.ts";
 import { CATEGORY_IDS, PRIORITY_IDS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -139,5 +139,14 @@ for (const [a, b] of allPairs()) {
   if (classOf(a) !== classOf(b) || classOf(a) === null) assert.equal(r.sa.inClass || r.sb.inClass, false, `${pairSlug(a, b)}: cross-class pair must use the market scale`);
 }
 console.log("✓ price classes: only the 10/10 mark moves; cross-class comparisons use the full-market scale");
+
+// 8. The margin is exact: a 0.3 lead names a winner, a 0.2 lead is a tie (scores have one decimal; no float drift).
+assert.equal(withinMargin(7.0, 6.7), false, "7.0 vs 6.7 is a 0.3 lead, not a tie");
+assert.equal(withinMargin(6.9, 6.7), true);
+for (const [a, b] of allPairs())
+  for (const q of compare(a, b).questions)
+    if (q.a.confident !== null && q.b.confident !== null && Math.round(Math.abs(q.a.confident - q.b.confident) * 10) >= 3)
+      assert.notEqual(q.winner, "tie", `${pairSlug(a, b)} ${q.id}: a lead of 0.3 or more must name a winner`);
+console.log("✓ margin: leads of 0.3 or more always name a winner");
 
 console.log("\nAll scoring tests passed.");
