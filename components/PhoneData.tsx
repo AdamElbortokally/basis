@@ -11,8 +11,18 @@ import { UpgradeCheck } from "./UpgradeCheck.tsx";
 // so pages stay small as phones are added and the browser downloads the list once per visit.
 let shared: Promise<PhoneData[]> | null = null;
 
+/**
+ * The site root, worked out from where the page's own scripts load (/_next/… normally, …/nx/… in the
+ * portable build), so the data file is found on any host or sub-path.
+ */
+function dataUrl() {
+  const script = [...document.querySelectorAll<HTMLScriptElement>("script[src]")].find((s) => /\/(_next|nx)\//.test(s.src));
+  const root = script ? `${script.src.split(/\/(?:_next|nx)\//)[0]}/` : `${location.origin}/`;
+  return `${root}data/matcher.json`;
+}
+
 function load() {
-  shared ??= fetch("/data/matcher.json")
+  shared ??= fetch(dataUrl())
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json() as Promise<{ phones: PhoneData[] }>;

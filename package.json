@@ -6,7 +6,7 @@
   "scripts": {
     "validate": "node --experimental-strip-types --no-warnings scripts/validate.ts",
     "test:scoring": "node --experimental-strip-types --no-warnings scripts/test-scoring.ts",
-    "dev": "npm run sync && next dev",
+    "dev": "npm run sync && npm run export-data && next dev",
     "build": "npm run prices && npm run sync && npm run validate && npm run test:scoring && npm run test:understand && npm run test:insights && npm run export-data && next build",
     "serve": "npx --yes serve out -l 4173",
     "build:portable": "npm run build && node scripts/make-portable.mjs out out-portable",
