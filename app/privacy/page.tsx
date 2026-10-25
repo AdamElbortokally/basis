@@ -168,7 +168,7 @@ export default function Privacy() {
           </p>
 
           <h2>Children</h2>
-          <p>Basis is not aimed at children. If you are under 15, ask a parent or guardian before using Ask Basis.</p>
+          <p>Basis is not aimed at children. If you are under 18, ask a parent or guardian before using Ask Basis.</p>
 
           <h2>Security</h2>
           <p>The whole site uses an encrypted (HTTPS) connection. The best protection is collecting as little as possible, which is how Basis is built.</p>
