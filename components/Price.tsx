@@ -8,18 +8,18 @@ import type { PhoneData } from "../lib/types.ts";
  * A phone's price in the visitor's currency: a tracked official-store price when Basis has a fresh one,
  * otherwise the US launch price converted and labelled as converted. The static page shows dollars.
  */
-export function Price({ phone, withNote = true }: { phone: Pick<PhoneData, "identity" | "pricing">; withNote?: boolean }) {
+export function Price({ phone, withNote = true, inline = false }: { phone: Pick<PhoneData, "identity" | "pricing">; withNote?: boolean; inline?: boolean }) {
   const c = useCurrency();
   const v = priceView(phone, c);
   return (
-    <span className={`price-view price-${v.kind}`}>
+    <span className={`price-view price-${v.kind}`} title={inline && v.note ? v.note : undefined}>
       {v.text}
       {v.drop ? (
         <b className="price-drop" title={`Was ${money(v.drop.was, c)} before ${v.drop.since}`}>
           ↓ {money(v.drop.was - v.drop.now, c)}
         </b>
       ) : null}
-      {!withNote && v.kind === "converted" ? <small>converted from US price</small> : null}
+      {!withNote && !inline && v.kind === "converted" ? <small>converted from US price</small> : null}
       {withNote && v.note ? (
         <small>
           {v.href ? (

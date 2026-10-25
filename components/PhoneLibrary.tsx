@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { fullName } from "../lib/names.ts";
 import { PRICE_TIERS } from "../lib/tiers.ts";
+import { useCurrency } from "../lib/currency.ts";
+import { tierLabel } from "../lib/prices.ts";
 import { GROUPS } from "../lib/rubrics.ts";
 import { scorePhone } from "../lib/scoring.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -10,6 +12,7 @@ import { CATEGORY_IDS } from "../lib/types.ts";
 import { PhoneCard } from "./PhoneCard.tsx";
 
 export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
+  const currency = useCurrency();
   const [q, setQ] = useState("");
   const [brand, setBrand] = useState("all");
   const [tier, setTier] = useState("all");
@@ -49,7 +52,7 @@ export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
             <option value="all">Any price</option>
             {PRICE_TIERS.map((t) => (
               <option key={t.id} value={t.id}>
-                {t.label}
+                {tierLabel(t, currency)}
               </option>
             ))}
           </select>

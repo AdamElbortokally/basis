@@ -141,7 +141,7 @@ export function AnswerCard({
           ) : null}
           {stretch ? (
             <p className="need-stretch">
-              <b>Worth knowing:</b> stretching to {money(stretch.phone)} gets you the{" "}
+              <b>Worth knowing:</b> stretching to <Price phone={stretch.phone} withNote={false} inline /> gets you the{" "}
               <a href={`/phones/${stretch.phone.identity.slug}/`}>{fullName(stretch.phone)}</a> at {stretch.fit}% fit.
             </p>
           ) : null}
@@ -156,7 +156,12 @@ export function AnswerCard({
                     <strong>{fullName(r.phone)}</strong>
                     <span>
                       {r.fit}% fit
-                      {money(r.phone) ? ` · ${money(r.phone)}` : ""}
+                      {money(r.phone) ? (
+                        <>
+                          {" · "}
+                          <Price phone={r.phone} withNote={false} inline />
+                        </>
+                      ) : null}
                       {top ? ` · ${top.name} ${top.scoreText}` : ""}
                       {g.length ? ` · ${g.join(", ")} not measured` : ""}
                     </span>
@@ -187,7 +192,7 @@ export function AnswerCard({
               {closest.map((r, i) => (
                 <span key={r.phone.identity.slug}>
                   {i ? " or " : ""}
-                  <a href={`/phones/${r.phone.identity.slug}/`}>{fullName(r.phone)}</a> ({money(r.phone)})
+                  <a href={`/phones/${r.phone.identity.slug}/`}>{fullName(r.phone)}</a> (<Price phone={r.phone} withNote={false} inline />)
                 </span>
               ))}
               .

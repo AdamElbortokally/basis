@@ -6,6 +6,7 @@ import { PhoneIllustration } from "../../../components/PhoneIllustration.tsx";
 import { Price } from "../../../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../../../components/Scores.tsx";
 import { TermText } from "../../../components/Term.tsx";
+import { Usd } from "../../../components/Usd.tsx";
 import { WatchPrice } from "../../../components/WatchPrice.tsx";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../../../lib/phones.ts";
 import { sameForLess, supportOf } from "../../../lib/insights.ts";
@@ -266,9 +267,12 @@ export default async function PhonePage({ params }: Props) {
                     <p className="value-big">About {support.until}</p>
                     <p>
                       {support.years} years of updates promised in writing, counted from release.
-                      {support.perYear !== null
-                        ? ` At its launch price that is ${support.converted ? "about " : ""}$${support.perYear.toLocaleString("en-US")} for each supported year.`
-                        : ""}
+                      {support.perYear !== null ? (
+                        <>
+                          {" "}
+                          At its launch price that is <Usd amount={support.perYear} about={support.converted} /> for each supported year.
+                        </>
+                      ) : null}
                     </p>
                   </>
                 ) : (
@@ -282,8 +286,7 @@ export default async function PhonePage({ params }: Props) {
                     {savings.map((x) => (
                       <li key={x.area}>
                         <b>{USE_NAMES[x.area]}:</b> the <a href={`/phones/${x.phone.identity.slug}/`}>{fullName(x.phone)}</a> scores{" "}
-                        {x.score.toFixed(1)} vs {x.ownScore.toFixed(1)} and launched {x.phone.pricing.converted || p.pricing.converted ? "about " : ""}$
-                        {x.saving.toLocaleString("en-US")} cheaper.
+                        {x.score.toFixed(1)} vs {x.ownScore.toFixed(1)} and launched <Usd amount={x.saving} about={!!(x.phone.pricing.converted || p.pricing.converted)} /> cheaper.
                       </li>
                     ))}
                   </ul>

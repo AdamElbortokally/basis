@@ -105,6 +105,39 @@ export function money(n: number, c: Currency) {
   return c === "USD" ? `$${Math.round(n).toLocaleString("en-US")}` : `${Math.round(n).toLocaleString("en-US")} ${c}`;
 }
 
+/** Rounds to three significant figures, for range edges (22,113 → 22,100). */
+const nice = (n: number) => {
+  const step = 10 ** Math.max(0, Math.floor(Math.log10(Math.abs(n))) - 2);
+  return Math.round(n / step) * step;
+};
+
+/**
+ * A US-dollar figure in the visitor's currency: "$549" in dollars, otherwise "≈ 30,350 EGP" converted at
+ * the dated rate. Used where Basis's figure is a US launch price (ranges, savings, price gaps), which has
+ * no local equivalent. `about` marks a USD figure that is itself converted from a non-US launch price.
+ */
+export function usdIn(usd: number, c: Currency, opts: { about?: boolean; round?: boolean } = {}) {
+  const rate = c === "USD" ? null : rateFor(c);
+  if (!rate) return `${opts.about ? "about " : ""}${money(usd, "USD")}`;
+  const v = usd * rate.perUSD;
+  return `≈ ${money(opts.round ? nice(v) : v, c)}`;
+}
+
+/** Why a converted figure is approximate, for a tooltip; empty in dollars. */
+export function usdNote(c: Currency) {
+  const rate = c === "USD" ? null : rateFor(c);
+  return rate ? `US launch price converted at ${rate.perUSD} ${c}/USD (${rate.asOf}); not a local price` : "";
+}
+
+/** A price range's name in the visitor's currency, e.g. "Under ≈ 22,100 EGP". */
+export function tierLabel(t: { label: string; min: number | null; max: number | null }, c: Currency) {
+  if (c === "USD" || !rateFor(c) || (t.min === null && t.max === null)) return t.label;
+  const at = (n: number) => usdIn(n, c, { round: true }).replace(/^≈ /, "");
+  if (t.min === null) return `Under ≈ ${at(t.max as number)}`;
+  if (t.max === null) return `≈ ${at(t.min)} and up`;
+  return `≈ ${at(t.min)} – ${at(t.max)}`;
+}
+
 export interface PriceView {
   /** Main text, e.g. "53,550 EGP". */
   text: string;

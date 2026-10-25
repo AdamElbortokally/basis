@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { supportOf, upgrade } from "../lib/insights.ts";
+import { useCurrency } from "../lib/currency.ts";
 import { fullName } from "../lib/names.ts";
+import { usdIn } from "../lib/prices.ts";
 import type { PhoneData } from "../lib/types.ts";
 
-const usd = (n: number) => `$${Math.abs(n).toLocaleString("en-US")}`;
 const VERDICT = { gain: "Better", loss: "Worse", same: "About the same", unknown: "Not enough evidence" } as const;
 
 /**
@@ -14,6 +15,8 @@ const VERDICT = { gain: "Better", loss: "Worse", same: "About the same", unknown
  * come only from factors both phones have counted evidence for.
  */
 export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
+  const currency = useCurrency();
+  const usd = (n: number) => usdIn(Math.abs(n), currency);
   const options = useMemo(() => [...phones].sort((a, b) => fullName(a).localeCompare(fullName(b))), [phones]);
   const [from, setFrom] = useState(options.find((p) => p.identity.slug === "iphone-17-pro")?.identity.slug ?? options[0]?.identity.slug ?? "");
   const [to, setTo] = useState(options.find((p) => p.identity.slug === "iphone-18-pro")?.identity.slug ?? options[1]?.identity.slug ?? "");
