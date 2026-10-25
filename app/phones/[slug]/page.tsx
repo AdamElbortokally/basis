@@ -6,6 +6,7 @@ import { PhoneIllustration } from "../../../components/PhoneIllustration.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../../../components/Scores.tsx";
 import { TermText } from "../../../components/Term.tsx";
 import { formatDate, formatMonth, fullName, getPhone, matcherPhones, phones, priceTier } from "../../../lib/phones.ts";
+import { sameForLess, supportOf } from "../../../lib/insights.ts";
 import { assessmentLabel, scorePhone } from "../../../lib/scoring.ts";
 import { OG_IMAGES, SITE } from "../../../lib/site.ts";
 import { CATEGORY_IDS } from "../../../lib/types.ts";
@@ -45,6 +46,8 @@ export default async function PhonePage({ params }: Props) {
   const releaseSrc = p.sources.find((x) => x.id === p.identity.releaseSourceId);
   // Suggested comparisons: phones in the same price band. Any other phone is one pick away on /compare/.
   const rivals = phones.filter((o) => o !== p && priceTier(o) === priceTier(p)).slice(0, 8);
+  const support = supportOf(p);
+  const savings = sameForLess(p, phones);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -119,6 +122,10 @@ export default async function PhonePage({ params }: Props) {
               <a className="text-link" href="#fit">
                 Match it to your priorities <span>↓</span>
               </a>
+              <span style={{ display: "inline-block", width: 24 }} />
+              <a className="text-link" href={`/upgrade/?from=${p.identity.slug}`}>
+                Own one? See what an upgrade changes <span>→</span>
+              </a>
             </p>
           </div>
           <PhoneIllustration phone={p} />
@@ -169,6 +176,56 @@ export default async function PhonePage({ params }: Props) {
         </div>
         <ScoreGrid groups={cats} />
       </section>
+
+      {support || savings.length ? (
+        <section className="section section-shell" aria-labelledby="value-title">
+          <div className="split">
+            <div>
+              <p className="eyebrow">Long-term value</p>
+              <h2 id="value-title">How long it lasts, and what it costs to match.</h2>
+            </div>
+            <div className="value-grid">
+              <article>
+                <p className="detail-label">Supported until</p>
+                {support ? (
+                  <>
+                    <p className="value-big">About {support.until}</p>
+                    <p>
+                      {support.years} years of updates promised in writing, counted from release.
+                      {support.perYear !== null
+                        ? ` At its launch price that is ${support.converted ? "about " : ""}$${support.perYear.toLocaleString("en-US")} for each supported year.`
+                        : ""}
+                    </p>
+                  </>
+                ) : (
+                  <p>{p.identity.brand} has no written update period for this phone on the pages Basis read, so Basis can&rsquo;t say how long it will be supported.</p>
+                )}
+              </article>
+              <article>
+                <p className="detail-label">Same for less</p>
+                {savings.length ? (
+                  <ul className="same-less">
+                    {savings.map((x) => (
+                      <li key={x.area}>
+                        <b>{USE_NAMES[x.area]}:</b> the <a href={`/phones/${x.phone.identity.slug}/`}>{fullName(x.phone)}</a> scores{" "}
+                        {x.score.toFixed(1)} vs {x.ownScore.toFixed(1)} and launched {x.phone.pricing.converted || p.pricing.converted ? "about " : ""}$
+                        {x.saving.toLocaleString("en-US")} cheaper.
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>
+                    {p.pricing.launchPriceUSD === null
+                      ? "Basis has no launch price for this phone, so it can't look for cheaper equals."
+                      : "No cheaper phone on Basis matches it in any area it is scored in."}
+                  </p>
+                )}
+                <small>Full-market scores, like comparisons. A phone only counts as a match within 0.3 points.</small>
+              </article>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section id="fit" className="matcher" aria-labelledby="fit-title">
         <div className="matcher-inner section-shell">
