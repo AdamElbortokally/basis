@@ -10,9 +10,10 @@
 // (Supabase → Edge Functions → Secrets). SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by
 // the platform (used for rate limiting only).
 //
-// Groq's free tier allows roughly 8,000 tokens a minute and 200,000 a day per model, so the catalogue
-// sent with each question is one compact line per phone (~2k tokens), the daily cap below is set to fit, and if one
-// model hits its limit the next one in MODELS is tried.
+// Groq's free tier allows roughly 8,000 tokens a minute per model, and a single request (prompt plus the
+// answer allowance) must fit inside that. So the prompt is kept compact: one short line per phone, and per
+// area only the top phones in each price range (enough to answer budget questions). MAX_PROMPT_CHARS is a
+// hard guard as the catalogue grows; if one model hits its limit the next one in MODELS is tried.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { scorePhone } from "./_lib/scoring.ts";
 import type { PhoneData, PriorityId } from "./_lib/types.ts";
@@ -21,10 +22,23 @@ const DATA_URL = Deno.env.get("BASIS_DATA_URL") || "https://basis-phones.vercel.
 const MAX_QUESTION = 600;
 const MAX_HISTORY = 6;
 const MAX_HISTORY_CHARS = 1500;
+// All history together, so a long conversation can't push a request past the free tier's limit.
+const MAX_HISTORY_TOTAL = 3000;
 const PER_CLIENT_PER_HOUR = 10;
 const ALL_CLIENTS_PER_DAY = 120;
 // Models are tried in order; each has its own free-tier allowance.
-const MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "llama-3.1-8b-instant"];
+const MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+// About 3.5 characters per token: keeps the system prompt under about 5,700 tokens, leaving room for
+// the question, history and the answer inside the 8,000-token request limit.
+const MAX_PROMPT_CHARS = 20_000;
+const TOP_PER_RANGE = 4;
+const RANGES: [string, (n: number | null) => boolean][] = [
+  ["under $400", (n) => n !== null && n < 400],
+  ["$400-799", (n) => n !== null && n >= 400 && n < 800],
+  ["$800-1099", (n) => n !== null && n >= 800 && n < 1100],
+  ["$1100+", (n) => n !== null && n >= 1100],
+  ["no price", (n) => n === null],
+];
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 const cors = {
@@ -40,7 +54,8 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 });
 
 const AREAS: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity", "travel", "value"];
-const cut = (a: string[]) => a.slice(0, 2).map((x) => (x.length > 90 ? `${x.slice(0, 87)}…` : x)).join("; ");
+const SHORT: Record<string, string> = { photography: "photo", video: "video", gaming: "gaming", battery: "battery", productivity: "work", travel: "travel", value: "value" };
+const cut = (a: string[], n: number, len: number) => a.slice(0, n).map((x) => (x.length > len ? `${x.slice(0, len - 1)}…` : x)).join("; ");
 
 const priceOf = (p: PhoneData) =>
   p.pricing.launchPriceUSD === null
@@ -50,15 +65,17 @@ const priceOf = (p: PhoneData) =>
       : `$${Math.round(p.pricing.launchPriceUSD)}`;
 
 /** One compact line per phone (kept small to fit the free tier). */
-function digest(p: PhoneData) {
+function digest(p: PhoneData, detail: number) {
   const s = scorePhone(p);
   const name = p.identity.model.startsWith(p.identity.brand) ? p.identity.model : `${p.identity.brand} ${p.identity.model}`;
-  return `[[${p.identity.slug}]] ${name} | ${priceOf(p)} | ${parseFloat(p.identity.displaySize)}in | overall ${s.overall ?? "n/a"} | best for: ${cut(p.verdict.bestFor)} | weaknesses: ${cut(p.weaknesses)}`;
+  const extra = detail ? ` | best for: ${cut(p.verdict.bestFor, 1, detail)} | weakness: ${cut(p.weaknesses, 1, detail)}` : "";
+  const areas = AREAS.map((id) => `${SHORT[id]} ${s.groups[id].confident?.toFixed(1) ?? "n/a"}`).join(", ");
+  return `[[${p.identity.slug}]] ${name} | ${priceOf(p)} | ${parseFloat(p.identity.displaySize)}in | overall ${s.overall ?? "n/a"} | ${areas}${extra}`;
 }
 
 /**
- * Rankings are worked out here, not by the model: per area, only solid (non-provisional) scores,
- * best first. Scores come from the same code the site uses.
+ * Rankings are worked out here, not by the model: per area and price range, the top phones by solid
+ * (non-provisional) score, best first. Scores come from the same code the site uses.
  */
 function rankings(phones: PhoneData[]) {
   const scored = phones.map((p) => ({ p, s: scorePhone(p) }));
@@ -66,10 +83,11 @@ function rankings(phones: PhoneData[]) {
     const rows = scored
       .filter(({ s }) => s.groups[id].confident !== null)
       .sort((a, b) => (b.s.groups[id].confident as number) - (a.s.groups[id].confident as number));
-    const missing = scored.length - rows.length;
-    return `${id}: ${rows.map(({ p, s }) => `[[${p.identity.slug}]] ${(s.groups[id].confident as number).toFixed(1)} (${priceOf(p)})`).join(", ")}${
-      missing ? ` — ${missing} other phone${missing === 1 ? " has" : "s have"} too little evidence to rank` : ""
-    }`;
+    const parts = RANGES.map(([label, test]) => {
+      const top = rows.filter(({ p }) => test(p.pricing.launchPriceUSD)).slice(0, TOP_PER_RANGE);
+      return top.length ? `${label}: ${top.map(({ p, s }) => `[[${p.identity.slug}]] ${(s.groups[id].confident as number).toFixed(1)}`).join(", ")}` : "";
+    }).filter(Boolean);
+    return `${id} — ${parts.join(" | ")}`;
   }).join("\n");
 }
 
@@ -79,13 +97,25 @@ async function systemPrompt(): Promise<string> {
   const res = await fetch(DATA_URL, { headers: { accept: "application/json" } });
   if (!res.ok) throw new Error(`Could not load ${DATA_URL}: ${res.status}`);
   const phones = ((await res.json()).phones as PhoneData[]).sort((a, b) => a.identity.slug.localeCompare(b.identity.slug));
-  const catalog = phones.map(digest).join("\n");
-  const system = `You are the Basis phone advisor. Answer ONLY from the catalog and rankings below.
+  // Shorten the per-phone notes, then drop them, if the catalogue outgrows the request limit.
+  let system = "";
+  for (const detail of [60, 40, 0]) {
+    system = build(phones, phones.map((p) => digest(p, detail)).join("\n"));
+    if (system.length <= MAX_PROMPT_CHARS) break;
+  }
+  if (system.length > MAX_PROMPT_CHARS) console.error(`System prompt is ${system.length} characters, over ${MAX_PROMPT_CHARS}.`);
+  cached = { at: Date.now(), system };
+  return system;
+}
+
+function build(phones: PhoneData[], catalog: string) {
+  return `You are the Basis phone advisor. Answer ONLY from the catalog and rankings below.
 
 Rules:
 - Recommend only phones in the catalog. Never describe phones from memory.
 - Use only facts written below. Never add specs, test results, prices or features that are not written there.
-- To pick the best phone for an area, read that area's ranking from the start and take the first phone that fits the question (e.g. price at or under the budget). A phone missing from a ranking has too little evidence in that area: never recommend it for that area. If nothing in the ranking fits, say so and name the closest option from the ranking.
+- Rankings list, for each area, the top phones in each launch-price range, best first. To pick the best phone for an area, use the range that fits the question's budget (or the best across ranges if there is no budget). A phone missing from a ranking has too little evidence in that area or is not among the top in its range: never recommend it for that area. If nothing fits, say so and name the closest option from the rankings.
+- Each catalog line gives the phone's own area scores (photo, video, gaming, battery, work, travel, value); "n/a" means too little evidence to score that area, so say it is not measured rather than calling it weak. Use these to answer questions about a specific phone.
 - Scores are out of 10 and are measured against the best phones on the market, so a cheaper phone scoring low is normal; still recommend the best one that fits.
 - "no price" means Basis has no official launch price for it, so it can't be checked against a dollar budget. Prices are launch prices in US dollars; "about $X (converted from GBP)" means an official non-US launch price converted to dollars (it includes local taxes, so it reads a little high). Local shop prices differ.
 - Refer to a phone only by copying its [[link]] exactly, e.g. [[pixel-10-pro]]. The link shows the phone's name, so never write the name as well, and never write the word "link".
@@ -100,13 +130,11 @@ Example answer:
 - $799 US launch price.
 Trade-off: it runs hot under heavy gaming.
 
-Rankings (best first; solid scores only; price in brackets):
+Rankings (best first within each launch-price range; solid scores only):
 ${rankings(phones)}
 
-Catalog (${phones.length} phones: link | name | launch price | screen | overall score | best for | weaknesses):
+Catalog (${phones.length} phones: link | name | launch price | screen | overall score | area scores | best for | weakness):
 ${catalog}`;
-  cached = { at: Date.now(), system };
-  return system;
 }
 
 async function clientHash(req: Request) {
@@ -149,6 +177,7 @@ Deno.serve(async (req) => {
       !!m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.length > 0)
     .slice(-MAX_HISTORY)
     .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_HISTORY_CHARS) }));
+  while (history.reduce((n, m) => n + m.content.length, 0) > MAX_HISTORY_TOTAL) history.shift();
   while (history.length && history[0].role !== "user") history.shift();
 
   const key = Deno.env.get("GROQ_API_KEY");
