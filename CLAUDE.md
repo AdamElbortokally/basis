@@ -58,6 +58,7 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
   - There are currently 39 phones: flagships plus mid-range and budget models on sale in Egypt and Saudi Arabia (Samsung, Xiaomi/Redmi, Honor, OPPO, realme, Infinix, Tecno, vivo and others). Check the folder for the real list.
 - **`lib/rubrics.ts`:** every factor, rubric and weight. Priority groups are photography, video, gaming, productivity, battery, travel, ai and value.
 - **`lib/scoring.ts`:** the only place scores are computed.
+- **Price classes:** phone pages and cards score each phone against its own price class (`scorePhone(p, "class")`, anchors in each rubric's `classBest`, class from `classOf`). Comparisons across classes, Find My Phone and Ask Basis use the full-market scale. Classes are never shown as labels.
 - **Evidence coverage:** scores with under 60% coverage (`MIN_COVERAGE`) are "provisional." They never rank and never win comparisons.
 - **`lib/matcher.ts`, `lib/compare.ts`:** Find My Phone and comparisons. `components/LiveCompare.tsx` handles picking any two phones on `/compare/`.
 - **`lib/understand.ts`:** the "describe what you need" box. It turns plain words into priorities and filters, with every step shown.

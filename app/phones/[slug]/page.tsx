@@ -37,7 +37,8 @@ export default async function PhonePage({ params }: Props) {
   const { slug } = await params;
   const p = getPhone(slug);
   if (!p) notFound();
-  const s = scorePhone(p);
+  // Scored against phones at a similar price; comparisons and Find my phone use the full-market scale.
+  const s = scorePhone(p, "class");
   const cats = CATEGORY_IDS.map((c) => s.groups[c]);
   const top = s.topUseCases[0] ?? "photography";
   const topChain = p.useCases[top].chain;
@@ -101,6 +102,15 @@ export default async function PhonePage({ params }: Props) {
                 Overall Basis read · {assessmentLabel(s.overall, s)}
                 <br />
                 Mean of the five use-case scores, given only when each has at least 60% evidence
+                {s.inClass ? (
+                  <>
+                    <br />
+                    Rated against phones at a similar price.{" "}
+                    <a className="text-link" href="/methodology/#price-classes">
+                      How
+                    </a>
+                  </>
+                ) : null}
               </span>
             </div>
             <Meter value={s.coverage} label="Overall evidence coverage" />

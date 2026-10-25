@@ -43,6 +43,12 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
           Answered one question at a time from computed scores. A winner is only named when the gap is at least 0.3 points and both phones
           have at least 60% of the evidence in.
         </p>
+        {c.sameClass ? null : (
+          <p className="updated">
+            These two sit in different price ranges, so both are scored against the whole market here. Their own pages rate each one
+            against phones at a similar price, so the numbers there are different.
+          </p>
+        )}
         <p className="updated">Basis analysis updated {formatMonth(updated)}. Not live data.</p>
       </section>
 

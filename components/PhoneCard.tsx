@@ -6,7 +6,7 @@ import { Meter } from "./Evidence.tsx";
 import { PhoneIllustration } from "./PhoneIllustration.tsx";
 
 export function PhoneCard({ phone, compact = false }: { phone: PhoneData; compact?: boolean }) {
-  const s = scorePhone(phone);
+  const s = scorePhone(phone, "class");
   return (
     <a href={`/phones/${phone.identity.slug}/`} className="card lift" aria-label={`${fullName(phone)} — open analysis`}>
       <PhoneIllustration phone={phone} size="small" />

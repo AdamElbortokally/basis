@@ -1,6 +1,6 @@
 // Generates the question-by-question comparison from computed scores. No hand-written verdicts.
 import { GROUPS } from "./rubrics.ts";
-import { MIN_COVERAGE, scorePhone } from "./scoring.ts";
+import { MIN_COVERAGE, classOf, scorePhone } from "./scoring.ts";
 import type { GroupScore, ScoredFactor } from "./scoring.ts";
 import type { PhoneData, PriorityId } from "./types.ts";
 
@@ -42,8 +42,12 @@ function edgesFor(a: GroupScore, b: GroupScore): FactorEdge[] {
 }
 
 export function compare(pa: PhoneData, pb: PhoneData) {
-  const sa = scorePhone(pa);
-  const sb = scorePhone(pb);
+  // Two phones from the same price class are compared on that class's scale (the numbers on their
+  // own pages); phones from different classes, or with no class, on the full-market scale.
+  const sameClass = classOf(pa) !== null && classOf(pa) === classOf(pb);
+  const scale = sameClass ? "class" : "market";
+  const sa = scorePhone(pa, scale);
+  const sb = scorePhone(pb, scale);
   const nameA = pa.identity.model;
   const nameB = pb.identity.model;
   const ids: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity", "travel", "value", "ai"];
@@ -117,5 +121,5 @@ export function compare(pa: PhoneData, pb: PhoneData) {
         ? ` At launch, the ${priceA < priceB ? nameA : nameB} was about $${Math.round(Math.abs(priceA - priceB))} cheaper (at least one price is converted from a non-US launch price).`
         : ` At US launch, the ${priceA < priceB ? nameA : nameB} was $${Math.round(Math.abs(priceA - priceB))} cheaper.`;
 
-  return { sa, sb, questions, chooseA, chooseB, tradeoff };
+  return { sa, sb, questions, chooseA, chooseB, tradeoff, sameClass };
 }

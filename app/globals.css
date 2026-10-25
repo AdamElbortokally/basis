@@ -305,8 +305,14 @@ tr.excluded td{color:var(--muted)}
   .pair-list{grid-template-columns:1fr}
   .compare-picker{grid-template-columns:1fr}
   .compare-picker .vs{display:none}
-  .seg button{padding:7px 6px;font-size:10px}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1 1 auto;padding:7px 6px;font-size:11px}
   .prio-row{grid-template-columns:1fr}
+  /* Chain arrows sit in the gap under each label instead of on top of it */
+  .hero-chain{gap:20px}
+  .hero-chain li:not(:last-child):after{left:0;top:auto;bottom:-17px;line-height:1}
+  .reasoning ol{gap:18px}
+  .reasoning li:not(:last-child):after{left:0;top:auto;bottom:-16px;line-height:1}
   .section{padding-top:40px;padding-bottom:40px}
 }
 /* Long unbroken strings (band lists, model codes) must wrap instead of widening the page */
@@ -425,7 +431,7 @@ strong.provisional{color:var(--muted);font-style:italic}
 .advisor-reset{font:inherit;color:var(--green);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .ask-home{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
 @media (max-width:900px){.ask-shell,.ask-home{grid-template-columns:minmax(0,1fr);gap:32px}}
-@media (max-width:760px){.advisor-log{padding:16px}.advisor-q{max-width:92%}.advisor-a{max-width:100%}}
+@media (max-width:760px){.advisor-log{padding:16px}.advisor-q{max-width:92%}.advisor-a{max-width:100%}.advisor-form{flex-direction:column}.advisor-form button{padding:13px 22px}}
 .ask-title{font:500 48px/1.05 var(--serif);letter-spacing:-1.8px;margin:0 0 16px}
 .lede-muted{color:var(--muted);max-width:420px}
 

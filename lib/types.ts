@@ -32,6 +32,14 @@ export const PRIORITY_IDS = [
 ] as const;
 export type PriorityId = (typeof PRIORITY_IDS)[number];
 
+/**
+ * Price classes. A phone's page scores it against phones of its own class, so a good budget phone
+ * isn't marked down for not being a flagship. Never shown as a label. Comparisons across classes use
+ * the full-market scale. See classOf in lib/scoring.ts.
+ */
+export const CLASS_IDS = ["budget", "mid", "lower-flagship", "flagship"] as const;
+export type ClassId = (typeof CLASS_IDS)[number];
+
 export const FACTOR_KEYS = [
   "main-sensor-size",
   "telephoto-optical-zoom",

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS } from "../lib/rubrics.ts";
-import { MIN_COVERAGE, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import { MIN_COVERAGE, classOf, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
 import { matchPhones } from "../lib/matcher.ts";
 import { compare } from "../lib/compare.ts";
 import { allPairs, pairSlug } from "../lib/phones.ts";
@@ -118,5 +118,26 @@ const slugs = allPairs().map(([a, b]) => pairSlug(a, b));
 assert.equal(new Set(slugs).size, (phones.length * (phones.length - 1)) / 2);
 for (const [a, b] of allPairs()) assert.ok(a.identity.slug < b.identity.slug, "pair order is alphabetical");
 console.log(`✓ ${slugs.length} comparison pairs, every pair once, stable URLs`);
+
+// 7. Price classes: only the 10/10 mark moves, and only for lower classes.
+assert.equal(rateFactor(FACTORS["max-4k-framerate"], 60, "mid"), 10, "4K60 tops the mid class");
+assert.equal(rateFactor(FACTORS["max-4k-framerate"], 60), 5, "4K60 is half marks on the market scale");
+assert.equal(rateFactor(FACTORS["max-4k-framerate"], 60, "flagship"), 5, "flagship class is the market scale");
+assert.equal(rateFactor(FACTORS["pro-video-formats"], "none", "budget"), 3, "feature levels never move");
+for (const p of phones) {
+  const m = scorePhone(p);
+  const c = scorePhone(p, "class");
+  for (const id of PRIORITY_IDS) {
+    assert.equal(c.groups[id].coverage, m.groups[id].coverage, `${p.identity.slug} ${id}: class scale never changes coverage`);
+    if (m.groups[id].score !== null) assert.ok((c.groups[id].score as number) >= (m.groups[id].score as number), `${p.identity.slug} ${id}: class score below market score`);
+  }
+  if (classOf(p) === "flagship" || classOf(p) === null) assert.deepEqual(c.overall, m.overall, `${p.identity.slug}: flagship/unclassed overall unchanged`);
+  if (p.pricing.launchPriceUSD === null) assert.ok(classOf(p) === null || p.factors["cpu-benchmark"]?.measure != null, `${p.identity.slug}: unpriced class needs a measured CPU`);
+}
+for (const [a, b] of allPairs()) {
+  const r = compare(a, b);
+  if (classOf(a) !== classOf(b) || classOf(a) === null) assert.equal(r.sa.inClass || r.sb.inClass, false, `${pairSlug(a, b)}: cross-class pair must use the market scale`);
+}
+console.log("✓ price classes: only the 10/10 mark moves; cross-class comparisons use the full-market scale");
 
 console.log("\nAll scoring tests passed.");

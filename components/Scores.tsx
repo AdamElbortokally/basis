@@ -53,6 +53,7 @@ export function CalcPanel({ group }: { group: GroupScore }) {
         {group.factors.map((f) => (
           <li key={f.key}>
             <b>{f.definition.name}</b> ({f.weight}%): {f.definition.rubricNote}
+            {f.classNote ? ` ${f.classNote}` : ""}
           </li>
         ))}
       </ul>
