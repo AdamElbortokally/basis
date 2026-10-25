@@ -24,6 +24,7 @@ That's all. The registry (`data/phones/index.ts`) is regenerated before every bu
 | `Official specification` | The manufacturer's spec sheet / product page states it as a fact (sensor size, mAh, Hz, RAM, price). | `manufacturer` |
 | `Manufacturer claim` | The manufacturer asserts a performance or feature benefit (e.g. "vapor chamber", "up to X hours", update promises from press releases). | `manufacturer` |
 | `Independent measurement` | A third party measured it (GSMArena battery test, Notebookcheck 3DMark/Geekbench, DXOMARK). Source publisher must not be the brand. | `independent` |
+| `Independent report` | **Only for `main-sensor-size`.** The manufacturer doesn't print the sensor size, but a full independent review (GSMArena, Notebookcheck review text — not a spec-database page) names the sensor and its size. | `independent` |
 | `Basis analysis` | Basis's own interpretation. Rarely used in factors. | `basis` |
 | `Data pending` | Not available or not verifiable. `measure: null`, `sourceId: null`, `date: null`. Use `note` to say why (e.g. "Apple does not publish capacity; GSMArena lists 4,252mAh from regulatory filings — not scored"). | `none` |
 
@@ -56,7 +57,7 @@ A figure that only appears in a third-party **spec database** (not the manufactu
 | `esim-support` | `"physical-only"` / `"esim-only"` / `"physical-and-esim"` — score the most restrictive major-market model, note the others |
 | `satellite-messaging` | `"none"` / `"emergency-only"` / `"messaging"` |
 | `ai-benchmark` | always `Data pending` for now |
-| `launch-price-usd` | USD number; must equal `pricing.launchPriceUSD` |
+| `launch-price-usd` | USD number; must equal `pricing.launchPriceUSD`. If there was no US launch, use the brand's official launch price in another currency (press release or official launch page — never a store price), convert it, fill `pricing.converted` (`amount`, `currency`, `perUSD`, `asOf`) and say "converted" in `pricing.display` and the factor `value`. The build checks the arithmetic. |
 
 ## Writing the analysis text
 

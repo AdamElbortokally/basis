@@ -246,10 +246,10 @@ export const GROUPS: Record<PriorityId, GroupDefinition> = {
     name: "Photography",
     question: "Which takes better photos?",
     factors: [
-      { key: "main-sensor-size", weight: 20 },
-      { key: "telephoto-optical-zoom", weight: 20 },
-      { key: "ultrawide-resolution", weight: 10 },
-      { key: "independent-camera-score", weight: 50 },
+      { key: "main-sensor-size", weight: 25 },
+      { key: "telephoto-optical-zoom", weight: 25 },
+      { key: "ultrawide-resolution", weight: 15 },
+      { key: "independent-camera-score", weight: 35 },
     ],
   },
   video: {
@@ -257,9 +257,9 @@ export const GROUPS: Record<PriorityId, GroupDefinition> = {
     name: "Video",
     question: "Which is the better video camera?",
     factors: [
-      { key: "max-4k-framerate", weight: 25 },
-      { key: "pro-video-formats", weight: 25 },
-      { key: "independent-video-score", weight: 50 },
+      { key: "max-4k-framerate", weight: 35 },
+      { key: "pro-video-formats", weight: 30 },
+      { key: "independent-video-score", weight: 35 },
     ],
   },
   gaming: {

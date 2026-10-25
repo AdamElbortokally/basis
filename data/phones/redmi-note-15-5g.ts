@@ -12,11 +12,12 @@ const phone: PhoneData = {
     weight: "178 g",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
+    launchPriceUSD: 334,
+    display: "About $334 (8GB / 256GB) — converted from £249, the official UK launch price",
     note:
-      "Basis found no official US launch price. Xiaomi's Egypt and Saudi Arabia pages sell the phone but load prices dynamically, so Basis could not record them.",
-    sourceId: "mi-global-specs",
+      "No US launch. Xiaomi UK lists £249 for the 8GB / 256GB model (UK launch, 15 January 2026). Converted at 0.74621 GBP per US dollar (European Central Bank reference rate, 2026-01-15). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices. The UK's cheapest version is 8GB/256GB; the global 6GB/128GB base model had no UK price.",
+    sourceId: "mi-uk-n15-launch",
+    converted: { amount: 249, currency: "GBP", perUSD: 0.74621, asOf: "2026-01-15" },
   },
   regional: {
     us: {
@@ -126,6 +127,15 @@ const phone: PhoneData = {
       url: "https://www.gsmarena.com/redmi_note_15_5g-review-2927p6.php",
       accessed: "2026-10",
       status: "verified",
+    },
+    {
+      id: "mi-uk-n15-launch",
+      name: "Xiaomi UK — REDMI Note 15 Series first-sale terms (original prices)",
+      publisher: "Xiaomi",
+      url: "https://www.mi.com/uk/support/terms/redmi-note-15-series-first-sale/",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Lists each model's \"product original price\" (£) alongside early-bird prices for the 15 January 2026 UK launch.",
     },
   ],
   factors: {
@@ -333,13 +343,13 @@ const phone: PhoneData = {
       note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
-      value: "No US launch price",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis found no official US listing or a Xiaomi page with a launch price.",
+      value: "About $334 (8GB / 256GB, converted from £249)",
+      measure: 334,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "mi-uk-n15-launch",
+      date: "2026-01-15",
+      note: "Converted from the official UK launch price at 0.74621 GBP/USD (ECB, 2026-01-15); includes VAT.",
     },
   },
   useCases: {

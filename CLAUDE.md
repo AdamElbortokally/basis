@@ -70,6 +70,7 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
 - Official specification
 - Manufacturer claim
 - Independent measurement
+- Independent report (main camera sensor size named in a full review only)
 - Basis analysis
 - Data pending
 

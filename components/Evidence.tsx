@@ -5,6 +5,7 @@ const CLASS: Record<EvidenceType, string> = {
   "Official specification": "official",
   "Manufacturer claim": "claim",
   "Independent measurement": "measured",
+  "Independent report": "reported",
   "Basis analysis": "analysis",
   "Data pending": "pending",
 };

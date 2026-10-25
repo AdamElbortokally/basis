@@ -92,6 +92,15 @@ function checkPhone(p: PhoneData) {
     const lp = p.factors["launch-price-usd"];
     if (!lp || lp.measure !== p.pricing.launchPriceUSD) err(id, "factors.launch-price-usd must match pricing.launchPriceUSD");
   }
+  const cv = p.pricing.converted;
+  if (cv) {
+    if (p.pricing.launchPriceUSD === null) err(id, "pricing.converted needs launchPriceUSD");
+    else if (Math.abs(Math.round(cv.amount / cv.perUSD) - p.pricing.launchPriceUSD) > 1)
+      err(id, `pricing.converted: ${cv.amount} ${cv.currency} at ${cv.perUSD}/USD is $${Math.round(cv.amount / cv.perUSD)}, not $${p.pricing.launchPriceUSD}`);
+    if (!/convert/i.test(p.pricing.display)) err(id, 'pricing.display must say the price is converted');
+    if (!DATE.test(cv.asOf)) err(id, "pricing.converted.asOf must be YYYY-MM or YYYY-MM-DD");
+    if (!/convert/i.test(p.factors["launch-price-usd"]?.value ?? "")) err(id, "factors.launch-price-usd value must say the price is converted");
+  }
   needSource(p.pricing.sourceId, "pricing");
 
   // regional
@@ -115,7 +124,7 @@ function checkPhone(p: PhoneData) {
     if (!filled(f.value)) err(id, `${where} has no display value`);
     const expected =
       f.evidence === "Official specification" || f.evidence === "Manufacturer claim" ? "manufacturer"
-      : f.evidence === "Independent measurement" ? "independent"
+      : f.evidence === "Independent measurement" || f.evidence === "Independent report" ? "independent"
       : f.evidence === "Basis analysis" ? "basis" : "none";
     if (f.reportedBy !== expected) err(id, `${where}: evidence "${f.evidence}" must have reportedBy "${expected}", got "${f.reportedBy}"`);
     if (f.evidence === "Data pending") {
@@ -125,7 +134,9 @@ function checkPhone(p: PhoneData) {
       needSource(f.sourceId, where);
       if (!f.date || !DATE.test(f.date)) err(id, `${where} needs a date (YYYY-MM or YYYY-MM-DD)`);
       if (rateFactor(FACTORS[key as keyof typeof FACTORS], f.measure) === null) err(id, `${where} measure ${JSON.stringify(f.measure)} cannot be rated by its rubric`);
-      if (f.evidence === "Independent measurement") {
+      if (f.evidence === "Independent report" && key !== "main-sensor-size")
+        err(id, `${where}: "Independent report" is only allowed for main-sensor-size (a sensor named in a full review)`);
+      if (f.evidence === "Independent measurement" || f.evidence === "Independent report") {
         const src = p.sources.find((s) => s.id === f.sourceId);
         if (src && src.publisher.toLowerCase().includes(p.identity.brand.toLowerCase()))
           err(id, `${where} is labelled independent but its source is published by ${p.identity.brand}`);

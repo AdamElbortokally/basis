@@ -112,7 +112,10 @@ export function compare(pa: PhoneData, pb: PhoneData) {
   const priceA = pa.pricing.launchPriceUSD;
   const priceB = pb.pricing.launchPriceUSD;
   if (priceA !== null && priceB !== null && priceA !== priceB)
-    tradeoff += ` At US launch, the ${priceA < priceB ? nameA : nameB} was $${Math.abs(priceA - priceB)} cheaper.`;
+    tradeoff +=
+      pa.pricing.converted || pb.pricing.converted
+        ? ` At launch, the ${priceA < priceB ? nameA : nameB} was about $${Math.round(Math.abs(priceA - priceB))} cheaper (at least one price is converted from a non-US launch price).`
+        : ` At US launch, the ${priceA < priceB ? nameA : nameB} was $${Math.round(Math.abs(priceA - priceB))} cheaper.`;
 
   return { sa, sb, questions, chooseA, chooseB, tradeoff };
 }

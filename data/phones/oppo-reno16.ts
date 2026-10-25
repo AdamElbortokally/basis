@@ -12,11 +12,12 @@ const phone: PhoneData = {
     weight: "182 g",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
+    launchPriceUSD: 941,
+    display: "About $941 (8GB / 512GB) — converted from £699, OPPO UK's official list price (September 2026)",
     note:
-      "Basis found no official US launch price or an OPPO page showing a price. GSMArena's verdict calls the phone \"too expensive at launch\"; its price listings (e.g. €659 or £599 for 8GB/256GB) are store prices, not launch prices.",
-    sourceId: "gsmarena-review-verdict",
+      "No US launch. OPPO UK lists £699 for the 8GB / 512GB model (OPPO UK's list price as of 16 September 2026; Basis found no earlier UK launch price). Converted at 0.74317 GBP per US dollar (European Central Bank reference rate, 2026-09-16). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+    sourceId: "oppo-uk-guide",
+    converted: { amount: 699, currency: "GBP", perUSD: 0.74317, asOf: "2026-09-16" },
   },
   regional: {
     us: {
@@ -139,6 +140,15 @@ const phone: PhoneData = {
       url: "https://www.gsmarena.com/oppo_reno16-review-2976p6.php",
       accessed: "2026-10",
       status: "verified",
+    },
+    {
+      id: "oppo-uk-guide",
+      name: "OPPO UK — Reno16 series buying guide (best Android phones under £500)",
+      publisher: "OPPO",
+      url: "https://www.oppo.com/uk/articles/reno16-series/best-android-phones-under-500/",
+      accessed: "2026-10",
+      status: "verified",
+      note: "\"The approved 16 September price baseline ... The standard Reno16 5G is £699 (8GB RAM + 512GB storage), and Reno16 Pro 5G is £899.\"",
     },
   ],
   factors: {
@@ -348,13 +358,13 @@ const phone: PhoneData = {
       note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
-      value: "No US launch price",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis found no official US listing or an OPPO page with a launch price.",
+      value: "About $941 (8GB / 512GB, converted from £699)",
+      measure: 941,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "oppo-uk-guide",
+      date: "2026-09-16",
+      note: "Converted from OPPO UK's official list price (16 September 2026) at 0.74317 GBP/USD (ECB, 2026-09-16); includes VAT.",
     },
   },
   useCases: {

@@ -12,11 +12,12 @@ const phone: PhoneData = {
     weight: "200 g",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
+    launchPriceUSD: 1226,
+    display: "About $1,226 (UK base model) — converted from £899.99, the official UK launch price",
     note:
-      "Basis found no official US launch price. Honor's launch news says the HONOR 600 Series went on sale in Malaysia from 30 April 2026 but gives a starting price only for the series. Basis did not record a local price for Egypt or Saudi Arabia.",
-    sourceId: "honor-launch-news",
+      "No US launch. Honor UK lists £899.99 for the UK base model model (UK release, 6 May 2026). Converted at 0.73431 GBP per US dollar (European Central Bank reference rate, 2026-05-06). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+    sourceId: "honor-uk-guide",
+    converted: { amount: 899.99, currency: "GBP", perUSD: 0.73431, asOf: "2026-05-06" },
   },
   regional: {
     us: {
@@ -147,6 +148,15 @@ const phone: PhoneData = {
       url: "https://www.gsmarena.com/honor_600_pro-review-2960p6.php",
       accessed: "2026-10",
       status: "verified",
+    },
+    {
+      id: "honor-uk-guide",
+      name: "HONOR UK — HONOR 600 Series explained (buying guide)",
+      publisher: "Honor",
+      url: "https://www.honor.com/uk/shop/buying-guide/introducing-honor-600-series/",
+      accessed: "2026-10",
+      status: "verified",
+      note: "\"The HONOR 600 is priced at £549.99, while the HONOR 600 Pro is priced at £899.99.\" UK release 6 May 2026.",
     },
   ],
   factors: {
@@ -355,13 +365,13 @@ const phone: PhoneData = {
       note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
-      value: "No US launch price",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis found no official US listing or an Honor page with a launch price for the Pro.",
+      value: "About $1,226 (UK base model, converted from £899.99)",
+      measure: 1226,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "honor-uk-guide",
+      date: "2026-05-06",
+      note: "Converted from the official UK launch price at 0.73431 GBP/USD (ECB, 2026-05-06); includes VAT.",
     },
   },
   useCases: {

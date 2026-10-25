@@ -121,6 +121,14 @@ const phone: PhoneData = {
       status: "verified",
       note: "Published 5 March 2026.",
     },
+    {
+      id: "notebookcheck-review",
+      name: "Notebookcheck — Google Pixel 10a review",
+      publisher: "Notebookcheck",
+      url: "https://www.notebookcheck.net/Google-Pixel-10a-review-The-best-mid-range-smartphone-of-2026.1328484.0.html",
+      accessed: "2026-10",
+      status: "verified",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -209,13 +217,13 @@ const phone: PhoneData = {
       note: "Lowest stress-test run 1,934.",
     },
     "sustained-performance": {
-      value: "Not precisely measured — GSMArena says CPU and GPU throttle to \"about 70%\"",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena gives no stability percentage. Its lowest/highest Wild Life Extreme runs (1,934 / 2,683) imply about 72%, but that is a Basis calculation, so it is not scored.",
+      value: "68.7% GPU stress-test stability (Notebookcheck)",
+      measure: 68.7,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2026-06-25",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart lists the Pixel 10a at 68.7% stability.",
     },
     "display-size": {
       value: "6.3 inches",
@@ -364,7 +372,7 @@ const phone: PhoneData = {
         bestFor: "Casual gamers",
       },
       scenarios: ["Puzzle, card and casual games", "Short sessions of lighter 3D titles"],
-      limitations: "2,683 points is modest, and GSMArena reports throttling to about 70% under stress (not scored, no exact figure).",
+      limitations: "2,683 points is modest, and Notebookcheck measured 68.7% stability in the Wild Life Extreme stress test, so it slows down in long gaming sessions.",
     },
     productivity: {
       summary: "Seven years of updates is unusually long for a $499 phone, but 8GB RAM and a slow CPU limit heavy multitasking.",

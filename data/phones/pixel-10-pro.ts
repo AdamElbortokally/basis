@@ -274,13 +274,13 @@ const phone: PhoneData = {
       note: "GSMArena chart \"Wild Life Extreme (Highest)\"; lowest run 2,394. GSMArena does not label it unlimited/offscreen. Notebookcheck's Pixel 10 Pro review page did not show a readable 3DMark figure when checked.",
     },
     "sustained-performance": {
-      value: "Not precisely measured — GSMArena reports \"70+ percent\" stability",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena's updated review says the Pixel 10 Pro \"recorded a 70+ percent stability rating\" in the 3DMark Wild Life stress test, without an exact figure, so it is not scored. Notebookcheck measured 95.1% for the Pixel 10 Pro XL (larger body) — not transferred.",
+      value: "88.7% GPU stress-test stability (Notebookcheck)",
+      measure: 88.7,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2025-10-02",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart lists the Pixel 10 Pro at 88.7% stability.",
     },
     "display-size": {
       value: "6.3 inches",
@@ -449,7 +449,7 @@ const phone: PhoneData = {
         "Shorter sessions of heavier 3D games at reduced settings",
       ],
       limitations:
-        "3,400 points in Wild Life Extreme is low for a flagship. GSMArena reports \"70+ percent\" stress-test stability but no exact figure, so sustained performance is not yet scored. Google does not list a vapor chamber on its spec pages, and Notebookcheck notes falling frame rates and no ray tracing.",
+        "3,400 points in Wild Life Extreme is low for a flagship. Notebookcheck measured 88.7% stability in the Wild Life Extreme stress test, so performance holds up well in long sessions. Google does not list a vapor chamber on its spec pages, and Notebookcheck notes falling frame rates and no ray tracing.",
     },
     productivity: {
       summary: "16GB RAM and seven years of updates make it a long-lived work phone, though CPU performance is mid-pack.",

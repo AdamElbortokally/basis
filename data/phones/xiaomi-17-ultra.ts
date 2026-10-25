@@ -12,10 +12,12 @@ const phone: PhoneData = {
     weight: "218.4 g (Black, White); 219 g (Starlit Green) — global model",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
-    note: "Basis found no official US launch price. China launch (December 25, 2025): about 7,000 yuan for the base model, 7,500 yuan for 16GB/512GB and 8,500 yuan for 1TB, per Notebookcheck's launch report. Global launch in Barcelona (February 28, 2026): €1,499 (512GB) and €1,699 (1TB), per TechCabal's launch report. Basis could not open a Xiaomi page showing either price. GSMArena's price page shows later retail listings (e.g. Amazon DE €1,249.90, Amazon UK £1,099, Amazon US $1,232.73 for 16GB/512GB); these are store prices, not launch prices.",
-    sourceId: "techcabal-global-launch",
+    launchPriceUSD: 1750,
+    display: "About $1,750 (16GB / 512GB) — converted from £1,299, the official UK launch price",
+    note:
+      "No US launch. Xiaomi UK lists £1,299 for the 16GB / 512GB model (UK launch, 28 February 2026). Converted at 0.74231 GBP per US dollar (European Central Bank reference rate, 2026-02-27). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices. Rate from 27 February 2026, the last ECB reference day before the Saturday launch.",
+    sourceId: "mi-uk-17-launch",
+    converted: { amount: 1299, currency: "GBP", perUSD: 0.74231, asOf: "2026-02-27" },
   },
   regional: {
     us: {
@@ -215,6 +217,15 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
       note: "Spec database: lists 6,800mAh only, emergency SOS via satellite and a $1,200 MSRP. Not used for scoring.",
+    },
+    {
+      id: "mi-uk-17-launch",
+      name: "Xiaomi UK — Xiaomi 17 Series first-sale terms (original prices)",
+      publisher: "Xiaomi",
+      url: "https://www.mi.com/uk/support/terms/xiaomi-17-series-first-sale/",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Lists each model's \"product original price\" (£) for the 28 February 2026 UK launch.",
     },
   ],
   factors: {
@@ -424,13 +435,13 @@ const phone: PhoneData = {
       note: "Basis has not yet adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
-      value: "No US launch price",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis found no official US launch. Reported launch prices: €1,499 (512GB) in Europe per TechCabal; about 7,000 yuan (base) in China per Notebookcheck. PhoneArena's spec database lists a $1,200 MSRP, which Basis did not find on a Xiaomi page.",
+      value: "About $1,750 (16GB / 512GB, converted from £1,299)",
+      measure: 1750,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "mi-uk-17-launch",
+      date: "2026-02-28",
+      note: "Converted from the official UK launch price at 0.74231 GBP/USD (ECB, 2026-02-27); includes VAT.",
     },
   },
   useCases: {

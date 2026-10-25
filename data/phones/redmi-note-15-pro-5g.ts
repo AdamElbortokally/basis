@@ -12,11 +12,12 @@ const phone: PhoneData = {
     weight: "210 g",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
+    launchPriceUSD: 468,
+    display: "About $468 (8GB / 256GB) — converted from £349, the official UK launch price",
     note:
-      "Basis found no official US launch price. Xiaomi's Egypt and Saudi Arabia pages sell the phone but load prices dynamically, so Basis could not record them. GSMArena's verdict lists \"Expensive at launch\" as a con.",
-    sourceId: "gsmarena-review-verdict",
+      "No US launch. Xiaomi UK lists £349 for the 8GB / 256GB model (UK launch, 15 January 2026). Converted at 0.74621 GBP per US dollar (European Central Bank reference rate, 2026-01-15). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+    sourceId: "mi-uk-n15-launch",
+    converted: { amount: 349, currency: "GBP", perUSD: 0.74621, asOf: "2026-01-15" },
   },
   regional: {
     us: {
@@ -127,6 +128,23 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
     },
+    {
+      id: "notebookcheck-review",
+      name: "Notebookcheck — Xiaomi Redmi Note 15 Pro 5G smartphone review",
+      publisher: "Notebookcheck",
+      url: "https://www.notebookcheck.net/Xiaomi-Redmi-Note-15-Pro-5G-Smartphone-Review-Near-bezel-less-mid-range-phone-with-IP68-rating-and-30-hour-battery-life.1212512.0.html",
+      accessed: "2026-10",
+      status: "verified",
+    },
+    {
+      id: "mi-uk-n15-launch",
+      name: "Xiaomi UK — REDMI Note 15 Series first-sale terms (original prices)",
+      publisher: "Xiaomi",
+      url: "https://www.mi.com/uk/support/terms/redmi-note-15-series-first-sale/",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Lists each model's \"product original price\" (£) alongside early-bird prices for the 15 January 2026 UK launch.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -215,13 +233,13 @@ const phone: PhoneData = {
       note: "Lowest run 964.",
     },
     "sustained-performance": {
-      value: "Practically no loss reported (no exact GPU figure)",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena reports \"practically no loss in long-term performance\" and a CPU test throttled to 83%, but publishes no GPU stability percentage, so this is not scored.",
+      value: "99.6% GPU stress-test stability (Notebookcheck)",
+      measure: 99.6,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2026-01-29",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart lists the Redmi Note 15 Pro 5G at 99.6% stability. High stability here reflects a modest peak, not high performance.",
     },
     "display-size": {
       value: "6.83 inches",
@@ -331,13 +349,13 @@ const phone: PhoneData = {
       note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
-      value: "No US launch price",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis found no official US listing or a Xiaomi page with a launch price.",
+      value: "About $468 (8GB / 256GB, converted from £349)",
+      measure: 468,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "mi-uk-n15-launch",
+      date: "2026-01-15",
+      note: "Converted from the official UK launch price at 0.74621 GBP/USD (ECB, 2026-01-15); includes VAT.",
     },
   },
   useCases: {

@@ -6,6 +6,7 @@ export const EVIDENCE_TYPES = [
   "Official specification",
   "Manufacturer claim",
   "Independent measurement",
+  "Independent report",
   "Basis analysis",
   "Data pending",
 ] as const;
@@ -148,6 +149,18 @@ export interface PhoneData {
     launchPriceUSD: number | null;
     /** e.g. "From $1,099 (256GB)" or "Price varies by market". */
     display: string;
+    /**
+     * Set when launchPriceUSD is converted from an official non-US launch price.
+     * launchPriceUSD must equal round(amount / perUSD); display must say it is converted.
+     */
+    converted?: {
+      amount: number;
+      currency: string;
+      /** Units of `currency` per US dollar. */
+      perUSD: number;
+      /** When the rate was taken, "YYYY-MM" or "YYYY-MM-DD". */
+      asOf: string;
+    };
     note: string;
     sourceId: string | null;
   };
