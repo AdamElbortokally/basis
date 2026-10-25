@@ -3,6 +3,7 @@ import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { phones } from "../data/phones/index.ts";
+import { FEATURED_PAIRS } from "../data/featured-pairs.ts";
 import { glossary } from "../data/glossary.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { rateFactor, scorePhone } from "../lib/scoring.ts";
@@ -184,6 +185,19 @@ for (const p of phones) checkPhone(p);
 for (const p of phones) {
   const text = JSON.stringify(p);
   if (/\bTODO\b|YYYY-MM/.test(text)) err(p.identity.slug, "still contains TODO or placeholder dates — finish it or keep it as a _draft file");
+}
+
+// Featured comparisons (/vs/ pages): real phones, two different ones, each pair once.
+{
+  const slugs = new Set(phones.map((p) => p.identity.slug));
+  const seen = new Set<string>();
+  for (const [a, b] of FEATURED_PAIRS) {
+    for (const s of [a, b]) if (!slugs.has(s)) err("featured-pairs", `unknown phone ${s}`);
+    if (a === b) err("featured-pairs", `${a} paired with itself`);
+    const key = [a, b].sort().join("-vs-");
+    if (seen.has(key)) err("featured-pairs", `${key} listed twice`);
+    seen.add(key);
+  }
 }
 
 // Local prices: official stores only, right currency for the market, real dates, known phones.

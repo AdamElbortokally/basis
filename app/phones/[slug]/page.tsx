@@ -6,10 +6,10 @@ import { PhoneIllustration } from "../../../components/PhoneIllustration.tsx";
 import { Price } from "../../../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../../../components/Scores.tsx";
 import { TermText } from "../../../components/Term.tsx";
-import { formatDate, formatMonth, fullName, getPhone, phones, priceTier } from "../../../lib/phones.ts";
+import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../../../lib/phones.ts";
 import { sameForLess, supportOf } from "../../../lib/insights.ts";
 import { MARKETS, MAX_PRICE_AGE_DAYS, localPrices, money, rateFor } from "../../../lib/prices.ts";
-import { assessmentLabel, scorePhone } from "../../../lib/scoring.ts";
+import { assessmentLabel, classOf, scorePhone } from "../../../lib/scoring.ts";
 import { OG_IMAGES, SITE } from "../../../lib/site.ts";
 import { CATEGORY_IDS } from "../../../lib/types.ts";
 
@@ -46,8 +46,15 @@ export default async function PhonePage({ params }: Props) {
   const top = s.topUseCases[0] ?? "photography";
   const topChain = p.useCases[top].chain;
   const releaseSrc = p.sources.find((x) => x.id === p.identity.releaseSourceId);
-  // Suggested comparisons: phones in the same price band. Any other phone is one pick away on /compare/.
-  const rivals = phones.filter((o) => o !== p && priceTier(o) === priceTier(p)).slice(0, 8);
+  // Suggested comparisons: the curated pairs first (they have their own pages), then the same-format phones in
+  // the same price class, closest price first. Any other phone is one pick away on /compare/.
+  const fold = (x: typeof p) => /fold|flip/i.test(x.identity.slug);
+  const featured = featuredPairs().flatMap(([x, y]) => (x === p ? [y] : y === p ? [x] : []));
+  const price = (x: typeof p) => x.pricing.launchPriceUSD ?? Infinity;
+  const sameClass = classOf(p) === null ? [] : phones
+    .filter((o) => o !== p && !featured.includes(o) && classOf(o) === classOf(p) && fold(o) === fold(p))
+    .sort((x, y) => Math.abs(price(x) - price(p)) - Math.abs(price(y) - price(p)) || price(x) - price(y));
+  const rivals = [...featured, ...sameClass].slice(0, 8);
   const support = supportOf(p);
   const savings = sameForLess(p, phones);
 
@@ -584,11 +591,11 @@ export default async function PhonePage({ params }: Props) {
         <div>
           {rivals.length ? (
             <>
-              <p className="detail-label">Same price band</p>
+              <p className="detail-label">Suggested comparisons</p>
               <ul className="pair-list">
                 {rivals.map((other) => (
                   <li key={other.identity.slug}>
-                    <a href={`/compare/?a=${p.identity.slug}&b=${other.identity.slug}`}>
+                    <a href={compareUrl(p, other)}>
                       {p.identity.model} vs {other.identity.model} →
                     </a>
                   </li>

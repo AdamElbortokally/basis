@@ -1,5 +1,5 @@
 // The full question-by-question comparison of two phones. Pure render (no hooks),
-// so it is used both by the static /compare/a-vs-b/ pages (good for search engines)
+// so it is used both by the static /vs/a-vs-b/ pages (data/featured-pairs.ts) (good for search engines)
 // and by the live picker on /compare/, which renders it in the browser.
 import { Badge, Meter } from "./Evidence.tsx";
 import { PhoneIllustration } from "./PhoneIllustration.tsx";
