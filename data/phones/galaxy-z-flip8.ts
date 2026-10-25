@@ -218,13 +218,13 @@ const phone: PhoneData = {
       note: "Lowest run 2,607.",
     },
     "sustained-performance": {
-      value: "About 65% GPU loss reported (no exact figure)",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena: \"about 65% performance loss after the first 3-5 mins\" on the GPU and more than 50% on the CPU, but no readable 3DMark stability percentage is published, so this is not scored.",
+      value: "37.7% GPU stress-test stability",
+      measure: 37.7,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-review-performance",
+      date: "2026-08-14",
+      note: "3DMark Wild Life Extreme Stress Test screenshot in GSMArena's review (SM-F776B): best loop 6,916, lowest loop 2,607, stability 37.7%.",
     },
     "display-size": {
       value: "6.9 inches (main, unfolded)",
@@ -375,7 +375,7 @@ const phone: PhoneData = {
         bestFor: "Casual gamers",
       },
       scenarios: ["Short sessions of 3D games", "Casual games"],
-      limitations: "GSMArena: \"Heavy thermal throttling prevents the chipset from showing its best performance\" — about 65% GPU loss.",
+      limitations: "GSMArena: \"Heavy thermal throttling prevents the chipset from showing its best performance\" — it kept only 37.7% of its peak in the Wild Life Extreme stress test.",
     },
     productivity: {
       summary: "A full-size 6.9-inch screen that folds in half, with seven years of updates.",
@@ -410,7 +410,7 @@ const phone: PhoneData = {
     "15W wireless charging and Wireless PowerShare.",
   ],
   weaknesses: [
-    "Heavy throttling: about 65% GPU loss within minutes (GSMArena).",
+    "Heavy throttling: 37.7% stress-test stability (GSMArena).",
     "No telephoto camera.",
     "Slow 25W charging: 79 minutes to full.",
     "Only IP48 dust protection.",
