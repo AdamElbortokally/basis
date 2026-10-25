@@ -1,7 +1,7 @@
 "use client";
 
 import { useCurrency } from "../lib/currency.ts";
-import { priceView } from "../lib/prices.ts";
+import { money, priceView } from "../lib/prices.ts";
 import type { PhoneData } from "../lib/types.ts";
 
 /**
@@ -14,6 +14,11 @@ export function Price({ phone, withNote = true }: { phone: Pick<PhoneData, "iden
   return (
     <span className={`price-view price-${v.kind}`}>
       {v.text}
+      {v.drop ? (
+        <b className="price-drop" title={`Was ${money(v.drop.was, c)} before ${v.drop.since}`}>
+          ↓ {money(v.drop.was - v.drop.now, c)}
+        </b>
+      ) : null}
       {!withNote && v.kind === "converted" ? <small>converted from US price</small> : null}
       {withNote && v.note ? (
         <small>

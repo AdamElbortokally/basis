@@ -53,6 +53,17 @@ export default function Cookies() {
                   </td>
                   <td>Until you clear this site&rsquo;s data in your browser</td>
                 </tr>
+                <tr>
+                  <td>
+                    <code>basis-watch</code>
+                  </td>
+                  <td>Local storage (not a cookie)</td>
+                  <td>
+                    The prices you chose to watch (phone, store, storage size, price and date), so Basis can show a banner when one drops. Saved only
+                    when you press &ldquo;Watch this price&rdquo;, removed when you stop watching, and never sent to Basis or anyone else.
+                  </td>
+                  <td>Until you stop watching or clear this site&rsquo;s data in your browser</td>
+                </tr>
               </tbody>
             </table>
           </div>
