@@ -120,11 +120,10 @@ export default async function PhonePage({ params }: Props) {
             </div>
             <Meter value={s.coverage} label="Overall evidence coverage" />
             <p className="updated">Basis analysis updated {formatMonth(p.analysisUpdated)}. Figures are not live and may change with new testing.</p>
-            <p style={{ marginTop: 18 }}>
+            <p className="hero-links">
               <a className="text-link" href="#fit">
                 Match it to your priorities <span>↓</span>
               </a>
-              <span style={{ display: "inline-block", width: 24 }} />
               <a className="text-link" href={`/upgrade/?from=${p.identity.slug}`}>
                 Own one? See what an upgrade changes <span>→</span>
               </a>
