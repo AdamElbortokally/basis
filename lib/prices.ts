@@ -93,7 +93,7 @@ export function priceView(p: Pick<PhoneData, "identity" | "pricing">, c: Currenc
   if (usd !== null && rate)
     return {
       text: `≈ ${money(usd * rate.perUSD, c)}`,
-      note: `US launch price converted at ${rate.perUSD} ${c}/USD (${rate.asOf}); not a ${MARKETS[market].name} price`,
+      note: `US launch price converted at ${rate.perUSD} ${c}/USD (${rate.asOf}); not a local price in ${MARKETS[market].name}`,
       kind: "converted",
     };
   return { text: `No ${MARKETS[market].name} price yet`, note: "", kind: "none" };

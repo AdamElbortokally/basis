@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EvidenceLegend, Meter } from "../../../components/Evidence.tsx";
-import { Matcher } from "../../../components/Matcher.tsx";
+import { MatcherLoader } from "../../../components/PhoneData.tsx";
 import { PhoneIllustration } from "../../../components/PhoneIllustration.tsx";
 import { Price } from "../../../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../../../components/Scores.tsx";
 import { TermText } from "../../../components/Term.tsx";
-import { formatDate, formatMonth, fullName, getPhone, matcherPhones, phones, priceTier } from "../../../lib/phones.ts";
+import { formatDate, formatMonth, fullName, getPhone, phones, priceTier } from "../../../lib/phones.ts";
 import { sameForLess, supportOf } from "../../../lib/insights.ts";
 import { MARKETS, MAX_PRICE_AGE_DAYS, localPrices, money, rateFor } from "../../../lib/prices.ts";
 import { assessmentLabel, scorePhone } from "../../../lib/scoring.ts";
@@ -285,7 +285,7 @@ export default async function PhonePage({ params }: Props) {
             </p>
           </div>
           <div className="matcher-panel">
-            <Matcher phones={matcherPhones} focusSlug={p.identity.slug} />
+            <MatcherLoader focusSlug={p.identity.slug} />
           </div>
         </div>
       </section>

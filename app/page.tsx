@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Advisor } from "../components/Advisor.tsx";
 import { ConsequenceCards } from "../components/ConsequenceCards.tsx";
-import { Matcher } from "../components/Matcher.tsx";
+import { MatcherLoader } from "../components/PhoneData.tsx";
 import { PhoneCard } from "../components/PhoneCard.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
-import { matcherPhones, phones } from "../lib/phones.ts";
+import { phones } from "../lib/phones.ts";
 import { scorePhone } from "../lib/scoring.ts";
 import { OG_IMAGES, SITE } from "../lib/site.ts";
 
@@ -172,7 +172,7 @@ export default function Home() {
             </p>
           </div>
           <div className="matcher-panel">
-            <Matcher phones={matcherPhones} />
+            <MatcherLoader />
           </div>
         </div>
       </section>

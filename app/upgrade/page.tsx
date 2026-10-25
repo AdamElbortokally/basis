@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { UpgradeCheck } from "../../components/UpgradeCheck.tsx";
-import { matcherPhones } from "../../lib/phones.ts";
+import { UpgradeLoader } from "../../components/PhoneData.tsx";
 import { OG_IMAGES } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
@@ -23,7 +22,7 @@ export default function UpgradePage() {
         </p>
       </section>
       <section className="section-shell" style={{ paddingBottom: 80 }}>
-        <UpgradeCheck phones={matcherPhones} />
+        <UpgradeLoader />
       </section>
     </>
   );
