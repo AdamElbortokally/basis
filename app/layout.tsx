@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   description: "Basis explains what smartphone hardware actually lets you do — evidence-led, with every score's reasoning and sources visible.",
   openGraph: { siteName: "Basis", type: "website", locale: "en_US", images: OG_IMAGES },
   twitter: { card: "summary_large_image" },
+  // Google Search Console ownership check (a public token, not a secret). Remove it only if the
+  // property is deleted in Search Console; it must stay for the site to remain verified.
+  verification: { google: "aOIeP2i9YgjjCAA17W9nh3iiHBj1oh7mGeK1Gd___AM" },
 };
 
 export const viewport: Viewport = { themeColor: "#f5f3ed", width: "device-width", initialScale: 1 };
