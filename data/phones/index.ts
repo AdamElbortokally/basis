@@ -7,6 +7,7 @@ import p_galaxy_a27 from "./galaxy-a27.ts";
 import p_galaxy_a37 from "./galaxy-a37.ts";
 import p_galaxy_a57 from "./galaxy-a57.ts";
 import p_galaxy_s25_ultra from "./galaxy-s25-ultra.ts";
+import p_galaxy_s26_plus from "./galaxy-s26-plus.ts";
 import p_galaxy_s26_ultra from "./galaxy-s26-ultra.ts";
 import p_galaxy_s26 from "./galaxy-s26.ts";
 import p_galaxy_z_flip8 from "./galaxy-z-flip8.ts";
@@ -49,6 +50,7 @@ export const phones: PhoneData[] = [
   p_galaxy_a37,
   p_galaxy_a57,
   p_galaxy_s25_ultra,
+  p_galaxy_s26_plus,
   p_galaxy_s26_ultra,
   p_galaxy_s26,
   p_galaxy_z_flip8,
