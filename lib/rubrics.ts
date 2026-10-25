@@ -2,7 +2,7 @@
 // score on one page means the same thing on every other page. Adding a phone
 // never touches this file; changing a rubric changes every phone at once.
 
-import type { FactorKey, PriorityId } from "./types.ts";
+import type { ClassId, FactorKey, PriorityId } from "./types.ts";
 
 export type Rubric =
   | {
@@ -12,6 +12,11 @@ export type Rubric =
       /** Value that rates 10/10. Can be lower than `worst` when less is better (price). */
       best: number;
       unit: string;
+      /**
+       * Value that rates 10/10 when a phone is scored against its own price class, where that differs
+       * from `best`. Roughly what the strongest phones in each class reach. `worst` never changes.
+       */
+      classBest?: Partial<Record<ClassId, number>>;
     }
   | {
       kind: "levels";
@@ -37,35 +42,35 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "main-sensor-size",
     name: "Main camera sensor size",
     meaning: "A larger sensor collects more light per shot, which helps in dim scenes and gives natural background blur.",
-    rubric: { kind: "numeric", worst: 0.33, best: 1.0, unit: "inch-type (1/x\" as a decimal)" },
+    rubric: { kind: "numeric", worst: 0.33, best: 1.0, unit: "inch-type (1/x\" as a decimal)", classBest: { budget: 0.6, mid: 0.714, "lower-flagship": 0.8 } },
     rubricNote: "1/3-inch type (0.33), typical of budget phones, rates 0; 1-inch type (1.00) rates 10; linear in between.",
   }),
   "telephoto-optical-zoom": d({
     key: "telephoto-optical-zoom",
     name: "Longest native optical zoom",
     meaning: "The longest lens that zooms optically, before digital cropping.",
-    rubric: { kind: "numeric", worst: 1, best: 5, unit: "× relative to the main camera" },
+    rubric: { kind: "numeric", worst: 1, best: 5, unit: "× relative to the main camera", classBest: { budget: 3, mid: 3.5 } },
     rubricNote: "No telephoto (1×) rates 0; 3× rates 5; 5× native or longer rates 10; linear in between. Cropped 'optical-quality' zoom is not counted.",
   }),
   "ultrawide-resolution": d({
     key: "ultrawide-resolution",
     name: "Ultra-wide camera resolution",
     meaning: "Resolution of the widest rear camera, which affects detail in landscapes, interiors and macro shots.",
-    rubric: { kind: "numeric", worst: 0, best: 50, unit: "MP" },
+    rubric: { kind: "numeric", worst: 0, best: 50, unit: "MP", classBest: { budget: 8, mid: 13 } },
     rubricNote: "No ultra-wide rates 0; 12MP rates 2.4; 50MP rates 10; linear in between.",
   }),
   "independent-camera-score": d({
     key: "independent-camera-score",
     name: "Independent camera test",
     meaning: "An overall camera score from an independent lab test (DXOMARK Camera).",
-    rubric: { kind: "numeric", worst: 80, best: 170, unit: "DXOMARK Camera points" },
+    rubric: { kind: "numeric", worst: 80, best: 170, unit: "DXOMARK Camera points", classBest: { budget: 120, mid: 140, "lower-flagship": 165 } },
     rubricNote: "80 points (entry-level phones) rates 0; 170 points rates 10; linear in between.",
   }),
   "max-4k-framerate": d({
     key: "max-4k-framerate",
     name: "Highest 4K frame rate",
     meaning: "The fastest frame rate available at 4K, which decides how much smooth slow motion you can capture at full detail.",
-    rubric: { kind: "numeric", worst: 0, best: 120, unit: "fps at 4K" },
+    rubric: { kind: "numeric", worst: 0, best: 120, unit: "fps at 4K", classBest: { budget: 30, mid: 60 } },
     rubricNote: "No 4K rates 0; 4K at 30fps rates 2.5; 4K at 60fps rates 5; 4K at 120fps rates 10; linear in between.",
   }),
   "pro-video-formats": d({
@@ -86,14 +91,14 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "independent-video-score",
     name: "Independent video test",
     meaning: "The video sub-score from an independent lab test (DXOMARK Camera video).",
-    rubric: { kind: "numeric", worst: 80, best: 175, unit: "DXOMARK video points" },
+    rubric: { kind: "numeric", worst: 80, best: 175, unit: "DXOMARK video points", classBest: { budget: 120, mid: 140, "lower-flagship": 170 } },
     rubricNote: "80 points (entry-level phones) rates 0; 175 points rates 10; linear in between.",
   }),
   "display-refresh-rate": d({
     key: "display-refresh-rate",
     name: "Maximum display refresh rate",
     meaning: "How many times per second the screen can redraw, which affects how smooth games and scrolling look.",
-    rubric: { kind: "numeric", worst: 60, best: 144, unit: "Hz" },
+    rubric: { kind: "numeric", worst: 60, best: 144, unit: "Hz", classBest: { budget: 120, mid: 120 } },
     rubricNote: "60Hz rates 0; 144Hz rates 10; linear in between.",
   }),
   "cooling-design": d({
@@ -113,7 +118,7 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "gpu-benchmark",
     name: "Graphics benchmark",
     meaning: "Peak graphics performance in 3DMark Wild Life Extreme (unlimited), an independent cross-platform test.",
-    rubric: { kind: "numeric", worst: 0, best: 7500, unit: "3DMark Wild Life Extreme points" },
+    rubric: { kind: "numeric", worst: 0, best: 7500, unit: "3DMark Wild Life Extreme points", classBest: { budget: 1000, mid: 3000, "lower-flagship": 7000 } },
     rubricNote: "0 points rates 0; 7,500 points rates 10; linear in between, so budget chips score in proportion to their measured speed.",
   }),
   "sustained-performance": d({
@@ -136,14 +141,14 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "ram",
     name: "Memory (RAM)",
     meaning: "Working memory for keeping apps open and running on-device features.",
-    rubric: { kind: "numeric", worst: 4, best: 16, unit: "GB (base model)" },
+    rubric: { kind: "numeric", worst: 4, best: 16, unit: "GB (base model)", classBest: { budget: 8, mid: 12 } },
     rubricNote: "4GB rates 0; 8GB rates 3.3; 16GB rates 10; linear in between. Base configuration.",
   }),
   "base-storage": d({
     key: "base-storage",
     name: "Base storage",
     meaning: "Storage in the cheapest configuration.",
-    rubric: { kind: "numeric", worst: 64, best: 512, unit: "GB" },
+    rubric: { kind: "numeric", worst: 64, best: 512, unit: "GB", classBest: { budget: 128, mid: 256 } },
     rubricNote: "64GB rates 0; 512GB rates 10; linear in between.",
   }),
   "software-support-years": d({
@@ -157,7 +162,7 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "cpu-benchmark",
     name: "Processor benchmark",
     meaning: "Multi-core processor performance in Geekbench 6, an independent cross-platform test.",
-    rubric: { kind: "numeric", worst: 1000, best: 11000, unit: "Geekbench 6 multi-core points" },
+    rubric: { kind: "numeric", worst: 1000, best: 11000, unit: "Geekbench 6 multi-core points", classBest: { budget: 3000, mid: 5000, "lower-flagship": 10500 } },
     rubricNote: "1,000 points rates 0; 11,000 points rates 10; linear in between.",
   }),
   "battery-capacity": d({
@@ -178,7 +183,7 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "wireless-charging",
     name: "Maximum wireless charging",
     meaning: "Peak wireless charging power the manufacturer lists.",
-    rubric: { kind: "numeric", worst: 0, best: 50, unit: "W" },
+    rubric: { kind: "numeric", worst: 0, best: 50, unit: "W", classBest: { budget: 15, mid: 15 } },
     rubricNote: "No wireless charging rates 0; 50W or more rates 10; linear in between.",
   }),
   "independent-endurance": d({

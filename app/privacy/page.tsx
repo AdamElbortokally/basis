@@ -48,6 +48,13 @@ export default function Privacy() {
             next page uses it. It never leaves your device. The <a className="text-link" href="/cookies/">cookie policy</a> has the details.
           </p>
 
+          <h3>Your currency</h3>
+          <p>
+            If you choose to see prices in Saudi riyals or Egyptian pounds, your browser saves that choice on your device (local storage, named{" "}
+            <code>basis-currency</code>). It never leaves your device. Prices and exchange rates are built into the pages by Basis ahead of time, so
+            showing them does not contact any store or exchange-rate service from your browser.
+          </p>
+
           {ask ? (
             <>
               <h3>Ask Basis (the AI advisor)</h3>

@@ -1,8 +1,9 @@
 // The full question-by-question comparison of two phones. Pure render (no hooks),
-// so it is used both by the static /compare/a-vs-b/ pages (good for search engines)
+// so it is used both by the static /vs/a-vs-b/ pages (data/featured-pairs.ts) (good for search engines)
 // and by the live picker on /compare/, which renders it in the browser.
 import { Badge, Meter } from "./Evidence.tsx";
 import { PhoneIllustration } from "./PhoneIllustration.tsx";
+import { Price } from "./Price.tsx";
 import { compare } from "../lib/compare.ts";
 import { formatMonth } from "../lib/phones.ts";
 import { FACTORS } from "../lib/rubrics.ts";
@@ -43,6 +44,13 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
           Answered one question at a time from computed scores. A winner is only named when the gap is at least 0.3 points and both phones
           have at least 60% of the evidence in.
         </p>
+        {c.sameClass ? null : (
+          <p className="updated">
+            {c.unclassed
+              ? "At least one of these has no price or measured processor result to place it in a price range, so both are scored against the whole market here."
+              : "These two sit in different price ranges, so both are scored against the whole market here. Their own pages rate each one against phones at a similar price, so the numbers there are different."}
+          </p>
+        )}
         <p className="updated">Basis analysis updated {formatMonth(updated)}. Not live data.</p>
       </section>
 
@@ -56,7 +64,9 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
                 <h2 style={{ font: "500 30px/1 var(--serif)", letterSpacing: "-1px", margin: "6px 0" }}>
                   <a href={`/phones/${p.identity.slug}/`}>{p.identity.model}</a>
                 </h2>
-                <p>{p.pricing.display}</p>
+                <p>
+                  <Price phone={p} />
+                </p>
                 <p className="big">
                   {s.overall?.toFixed(1) ?? "—"}{" "}
                   <small style={{ fontSize: 13, color: "var(--muted)" }}>

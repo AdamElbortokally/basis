@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EvidenceLegend } from "../../components/Evidence.tsx";
 import { FACTORS, GROUPS } from "../../lib/rubrics.ts";
+import { CLASS_CPU_FLOORS, CLASS_PRICE_LIMITS } from "../../lib/scoring.ts";
 import { PRIORITY_IDS } from "../../lib/types.ts";
 import { OG_IMAGES } from "../../lib/site.ts";
 
@@ -11,6 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/methodology/" },
   openGraph: { title: "Methodology | Basis", description: "How Basis turns sourced evidence into inspectable scores.", url: "/methodology/", images: OG_IMAGES },
 };
+
+const CLASS_LABELS: Record<string, string> = { budget: "under $400", mid: "$400–799", "lower-flagship": "$800–1,099" };
 
 export default function Methodology() {
   return (
@@ -63,6 +66,36 @@ export default function Methodology() {
             <p>
               The overall read on a phone page is the plain mean of its five use-case scores. Every score on the site opens a &ldquo;How
               this score was calculated&rdquo; panel with the actual numbers.
+            </p>
+            <h3 id="prices">Local prices and currencies</h3>
+            <p>
+              Choose SAR or EGP in the header to see prices for Saudi Arabia or Egypt. Basis shows a local price only when it comes from the
+              brand&rsquo;s own official store: every time the site updates (at least daily), it reads the price that store page publishes in its
+              structured product data, for the cheapest in-stock configuration, and records the date. It only reads pages the store&rsquo;s
+              robots.txt allows, and never shops, marketplaces or forums. A price that hasn&rsquo;t been re-confirmed for three weeks is hidden.
+            </p>
+            <p>
+              Where no official local price is tracked, Basis converts the US launch price at a dated exchange rate (from ExchangeRate-API) and says
+              so. That is a conversion, not a local price: taxes and import costs mean shop prices can be quite different. Prices never affect any
+              score except Value, which always uses the launch price.
+            </p>
+            <h3 id="price-classes">Scored against phones at a similar price</h3>
+            <p>
+              A $300 phone shouldn&rsquo;t read as a failure because it isn&rsquo;t a $1,300 flagship. So a phone&rsquo;s own page rates it
+              against phones in its price class: under ${CLASS_PRICE_LIMITS[0][1]}, ${CLASS_PRICE_LIMITS[0][1]}–$
+              {CLASS_PRICE_LIMITS[1][1] - 1}, ${CLASS_PRICE_LIMITS[1][1]}–${(CLASS_PRICE_LIMITS[2][1] - 1).toLocaleString("en-US")}, and $
+              {CLASS_PRICE_LIMITS[2][1].toLocaleString("en-US")} and up, by launch price. A phone with no official price is placed by its
+              measured Geekbench 6 multi-core score, next to priced phones with similar chips (
+              {CLASS_CPU_FLOORS.map(([, f]) => f.toLocaleString("en-US")).join(", ")} points are the lower edges of the top three classes).
+            </p>
+            <p>
+              Within a class, the same factors and weights apply. Only the 10/10 mark moves for hardware that is out of reach at that price:
+              for example, 4K at 60fps rates 10 for a mid-range phone, where 120fps is needed at the top. Where the mark moves, the
+              calculation panel says so. Nothing else changes, and a missing feature still rates as missing.
+            </p>
+            <p>
+              Comparisons of two phones from different classes, and Find my phone, use the full-market scale, because they rank phones
+              against each other. That is why a phone can read 6/10 on its own page and lower next to a flagship.
             </p>
           </div>
         </div>
@@ -199,7 +232,19 @@ export default function Methodology() {
                       <small>{FACTORS[f.key].meaning}</small>
                     </td>
                     <td className="num">{f.weight}%</td>
-                    <td>{FACTORS[f.key].rubricNote}</td>
+                    <td>
+                      {FACTORS[f.key].rubricNote}
+                      {(() => {
+                        const r = FACTORS[f.key].rubric;
+                        const cb = r.kind === "numeric" ? r.classBest : undefined;
+                        return cb ? (
+                          <small>
+                            10/10 mark in lower price classes:{" "}
+                            {(Object.entries(cb) as [string, number][]).map(([k, v]) => `${CLASS_LABELS[k]} ${v.toLocaleString("en-US")}`).join(" · ")}
+                          </small>
+                        ) : null;
+                      })()}
+                    </td>
                   </tr>
                 )),
               )}

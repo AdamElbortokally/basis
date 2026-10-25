@@ -13,10 +13,15 @@
 // A factor counts as evidenced when its evidence type is not "Data pending",
 // it has a measure, and its source is verified. Everything else is excluded
 // from the score and lowers coverage instead of being guessed.
+//
+// Scale: by default every phone is rated against the whole market. scorePhone(p, "class")
+// rates it against its own price class instead (see classOf): numeric factors use the
+// rubric's classBest as the 10/10 mark. Phone pages use the class scale; anything that
+// ranks or compares phones from different classes uses the market scale.
 
 import { FACTORS, GROUPS } from "./rubrics.ts";
 import type { FactorDefinition } from "./rubrics.ts";
-import type { CategoryId, FactorEntry, FactorKey, PhoneData, PriorityId, Source } from "./types.ts";
+import type { CategoryId, ClassId, FactorEntry, FactorKey, PhoneData, PriorityId, Source } from "./types.ts";
 import { CATEGORY_IDS } from "./types.ts";
 
 export interface ScoredFactor {
@@ -29,6 +34,8 @@ export interface ScoredFactor {
   counted: boolean;
   /** Why the factor is excluded, when it is. */
   exclusion: string | null;
+  /** Set when the phone is rated against its price class and that moves this factor's 10/10 mark. */
+  classNote: string | null;
 }
 
 export interface GroupScore {
@@ -53,12 +60,19 @@ export const MIN_COVERAGE = 60;
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const clamp = (n: number) => Math.min(10, Math.max(0, n));
 
-export function rateFactor(def: FactorDefinition, measure: number | string | null): number | null {
+/** The value that rates 10/10 for this factor on the given scale (null = full market). */
+export function bestFor(def: FactorDefinition, cls: ClassId | null = null): number | null {
+  const r = def.rubric;
+  return r.kind === "numeric" ? ((cls && r.classBest?.[cls]) ?? r.best) : null;
+}
+
+export function rateFactor(def: FactorDefinition, measure: number | string | null, cls: ClassId | null = null): number | null {
   if (measure === null) return null;
   const r = def.rubric;
   if (r.kind === "numeric") {
     if (typeof measure !== "number" || !Number.isFinite(measure)) return null;
-    return round1(clamp((10 * (measure - r.worst)) / (r.best - r.worst)));
+    const best = bestFor(def, cls) as number;
+    return round1(clamp((10 * (measure - r.worst)) / (best - r.worst)));
   }
   if (typeof measure !== "string") return null;
   const level = r.levels[measure];
@@ -70,7 +84,7 @@ export function findSource(phone: PhoneData, id: string | null): Source | null {
   return phone.sources.find((s) => s.id === id) ?? null;
 }
 
-export function scoreFactor(phone: PhoneData, key: FactorKey, weight: number): ScoredFactor {
+export function scoreFactor(phone: PhoneData, key: FactorKey, weight: number, cls: ClassId | null = null): ScoredFactor {
   const definition = FACTORS[key];
   const entry = phone.factors[key] ?? null;
   const source = entry ? findSource(phone, entry.sourceId) : null;
@@ -81,15 +95,20 @@ export function scoreFactor(phone: PhoneData, key: FactorKey, weight: number): S
   else if (!source) exclusion = "No source attached.";
   else if (source.status !== "verified") exclusion = "Source could not be verified.";
   else {
-    rating = rateFactor(definition, entry.measure);
+    rating = rateFactor(definition, entry.measure, cls);
     if (rating === null) exclusion = "Value could not be rated by the rubric.";
   }
-  return { key, definition, weight, entry, source, rating, counted: exclusion === null, exclusion };
+  const best = bestFor(definition, cls);
+  const classNote =
+    cls && best !== null && definition.rubric.kind === "numeric" && best !== definition.rubric.best
+      ? `Against phones at a similar price, ${best.toLocaleString("en-US")} rates 10 instead.`
+      : null;
+  return { key, definition, weight, entry, source, rating, counted: exclusion === null, exclusion, classNote };
 }
 
-export function scoreGroup(phone: PhoneData, id: PriorityId): GroupScore {
+export function scoreGroup(phone: PhoneData, id: PriorityId, cls: ClassId | null = null): GroupScore {
   const group = GROUPS[id];
-  const factors = group.factors.map((f) => scoreFactor(phone, f.key, f.weight));
+  const factors = group.factors.map((f) => scoreFactor(phone, f.key, f.weight, cls));
   for (const f of factors) {
     const cap = f.definition.cappedBy ? factors.find((o) => o.key === f.definition.cappedBy) : undefined;
     if (f.counted && cap?.counted && (f.rating as number) > (cap.rating as number)) f.rating = cap.rating;
@@ -118,9 +137,31 @@ export function scoreGroup(phone: PhoneData, id: PriorityId): GroupScore {
   return { id, name: group.name, score, coverage, provisional, confident: provisional ? null : score, factors, formula, explanation };
 }
 
-export function scorePhone(phone: PhoneData) {
+/** Upper price bound (USD, exclusive) of each class but the last. */
+export const CLASS_PRICE_LIMITS: [ClassId, number][] = [["budget", 400], ["mid", 800], ["lower-flagship", 1100]];
+/** For phones without an official price: Geekbench 6 multi-core lower bound of each class above budget. */
+export const CLASS_CPU_FLOORS: [ClassId, number][] = [["flagship", 10000], ["lower-flagship", 6000], ["mid", 3000]];
+
+/**
+ * A phone's price class: by launch price when there is one (converted prices included), otherwise by its
+ * measured Geekbench 6 multi-core score, which places it next to priced phones with similar chips.
+ * null when neither is known; such a phone is scored on the full-market scale everywhere.
+ */
+export function classOf(phone: PhoneData): ClassId | null {
+  const price = phone.pricing.launchPriceUSD;
+  if (price !== null) return CLASS_PRICE_LIMITS.find(([, limit]) => price < limit)?.[0] ?? "flagship";
+  const cpu = scoreFactor(phone, "cpu-benchmark", 1);
+  if (!cpu.counted || typeof cpu.entry?.measure !== "number") return null;
+  const gb = cpu.entry.measure;
+  return CLASS_CPU_FLOORS.find(([, floor]) => gb >= floor)?.[0] ?? "budget";
+}
+
+export type Scale = "market" | "class";
+
+export function scorePhone(phone: PhoneData, scale: Scale = "market") {
+  const cls = scale === "class" ? classOf(phone) : null;
   const groups = Object.fromEntries(
-    (Object.keys(GROUPS) as PriorityId[]).map((id) => [id, scoreGroup(phone, id)]),
+    (Object.keys(GROUPS) as PriorityId[]).map((id) => [id, scoreGroup(phone, id, cls)]),
   ) as Record<PriorityId, GroupScore>;
   const cats = CATEGORY_IDS.map((id) => groups[id]);
   const ready = cats.filter((g) => g.confident !== null);
@@ -132,7 +173,7 @@ export function scorePhone(phone: PhoneData) {
     .sort((a, b) => (b.confident as number) - (a.confident as number) || b.coverage - a.coverage)
     .slice(0, 3)
     .map((g) => g.id as CategoryId);
-  return { groups, overall, coverage, topUseCases, areasReady: ready.length, areasTotal: cats.length };
+  return { groups, overall, coverage, topUseCases, areasReady: ready.length, areasTotal: cats.length, inClass: cls !== null };
 }
 
 export type PhoneScore = ReturnType<typeof scorePhone>;

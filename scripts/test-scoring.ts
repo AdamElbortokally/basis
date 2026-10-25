@@ -2,9 +2,9 @@
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS } from "../lib/rubrics.ts";
-import { MIN_COVERAGE, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import { MIN_COVERAGE, classOf, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
 import { matchPhones } from "../lib/matcher.ts";
-import { compare } from "../lib/compare.ts";
+import { compare, withinMargin } from "../lib/compare.ts";
 import { allPairs, pairSlug } from "../lib/phones.ts";
 import { CATEGORY_IDS, PRIORITY_IDS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -118,5 +118,35 @@ const slugs = allPairs().map(([a, b]) => pairSlug(a, b));
 assert.equal(new Set(slugs).size, (phones.length * (phones.length - 1)) / 2);
 for (const [a, b] of allPairs()) assert.ok(a.identity.slug < b.identity.slug, "pair order is alphabetical");
 console.log(`✓ ${slugs.length} comparison pairs, every pair once, stable URLs`);
+
+// 7. Price classes: only the 10/10 mark moves, and only for lower classes.
+assert.equal(rateFactor(FACTORS["max-4k-framerate"], 60, "mid"), 10, "4K60 tops the mid class");
+assert.equal(rateFactor(FACTORS["max-4k-framerate"], 60), 5, "4K60 is half marks on the market scale");
+assert.equal(rateFactor(FACTORS["max-4k-framerate"], 60, "flagship"), 5, "flagship class is the market scale");
+assert.equal(rateFactor(FACTORS["pro-video-formats"], "none", "budget"), 3, "feature levels never move");
+for (const p of phones) {
+  const m = scorePhone(p);
+  const c = scorePhone(p, "class");
+  for (const id of PRIORITY_IDS) {
+    assert.equal(c.groups[id].coverage, m.groups[id].coverage, `${p.identity.slug} ${id}: class scale never changes coverage`);
+    if (m.groups[id].score !== null) assert.ok((c.groups[id].score as number) >= (m.groups[id].score as number), `${p.identity.slug} ${id}: class score below market score`);
+  }
+  if (classOf(p) === "flagship" || classOf(p) === null) assert.deepEqual(c.overall, m.overall, `${p.identity.slug}: flagship/unclassed overall unchanged`);
+  if (p.pricing.launchPriceUSD === null) assert.ok(classOf(p) === null || p.factors["cpu-benchmark"]?.measure != null, `${p.identity.slug}: unpriced class needs a measured CPU`);
+}
+for (const [a, b] of allPairs()) {
+  const r = compare(a, b);
+  if (classOf(a) !== classOf(b) || classOf(a) === null) assert.equal(r.sa.inClass || r.sb.inClass, false, `${pairSlug(a, b)}: cross-class pair must use the market scale`);
+}
+console.log("✓ price classes: only the 10/10 mark moves; cross-class comparisons use the full-market scale");
+
+// 8. The margin is exact: a 0.3 lead names a winner, a 0.2 lead is a tie (scores have one decimal; no float drift).
+assert.equal(withinMargin(7.0, 6.7), false, "7.0 vs 6.7 is a 0.3 lead, not a tie");
+assert.equal(withinMargin(6.9, 6.7), true);
+for (const [a, b] of allPairs())
+  for (const q of compare(a, b).questions)
+    if (q.a.confident !== null && q.b.confident !== null && Math.round(Math.abs(q.a.confident - q.b.confident) * 10) >= 3)
+      assert.notEqual(q.winner, "tie", `${pairSlug(a, b)} ${q.id}: a lead of 0.3 or more must name a winner`);
+console.log("✓ margin: leads of 0.3 or more always name a winner");
 
 console.log("\nAll scoring tests passed.");

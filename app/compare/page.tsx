@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FeaturedPairs } from "../../components/FeaturedPairs.tsx";
 import { LiveCompare } from "../../components/LiveCompare.tsx";
 import { phones } from "../../lib/phones.ts";
 import { OG_IMAGES } from "../../lib/site.ts";
@@ -22,7 +23,11 @@ export default function ComparePage() {
         <p className="detail-label">Pick any two phones — the comparison updates as you choose</p>
       </section>
       <LiveCompare phones={phones} />
-      <div style={{ paddingBottom: 80 }} />
+      <section className="section section-shell" aria-labelledby="popular-title" style={{ paddingBottom: 80 }}>
+        <p className="eyebrow">Popular comparisons</p>
+        <h2 id="popular-title">The pairs buyers weigh up most.</h2>
+        <FeaturedPairs />
+      </section>
     </>
   );
 }

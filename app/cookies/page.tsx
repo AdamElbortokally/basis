@@ -4,7 +4,7 @@ import { OG_IMAGES } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
   title: "Cookie policy",
-  description: "Basis sets no cookies and uses no trackers. The only thing saved on your device is your colour theme, and only if you choose one.",
+  description: "Basis sets no cookies and uses no trackers. The only things saved on your device are your colour theme and currency, and only if you choose them.",
   alternates: { canonical: "/cookies/" },
   openGraph: { title: "Cookie policy | Basis", description: "No cookies, no trackers.", url: "/cookies/", images: OG_IMAGES },
 };
@@ -15,7 +15,7 @@ export default function Cookies() {
       <LegalHead
         eyebrow="Cookie policy"
         title="No cookies. No trackers."
-        lede="Basis sets no cookies. The only thing it saves on your device is your colour theme, and only if you choose one."
+        lede="Basis sets no cookies. The only things it saves on your device are your colour theme and display currency, and only if you choose them."
       />
       <section className="section section-shell">
         <div className="prose">
@@ -42,6 +42,17 @@ export default function Cookies() {
                   </td>
                   <td>Until you clear this site&rsquo;s data in your browser</td>
                 </tr>
+                <tr>
+                  <td>
+                    <code>basis-currency</code>
+                  </td>
+                  <td>Local storage (not a cookie)</td>
+                  <td>
+                    Remembers the currency you picked for prices (SAR or EGP). It is saved only when you pick one, removed when you go back to USD, and
+                    never sent to Basis or anyone else.
+                  </td>
+                  <td>Until you clear this site&rsquo;s data in your browser</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -58,14 +69,14 @@ export default function Cookies() {
           <h2>Why there is no cookie banner</h2>
           <p>
             Privacy laws such as the EU&rsquo;s ePrivacy rules require consent before storing information on your device, except where it is
-            strictly necessary for something you asked for. Remembering a theme you chose yourself is exactly that. Since Basis uses nothing else,
+            strictly necessary for something you asked for. Remembering a theme or currency you chose yourself is exactly that. Since Basis uses nothing else,
             there is nothing to consent to and no banner to dismiss.
           </p>
 
           <h2>Removing it</h2>
           <p>
-            Choose Auto in the header to go back to following your device, or clear this site&rsquo;s data in your browser settings to delete the
-            saved choice entirely.
+            Choose Auto (theme) or USD (currency) in the header to remove the saved choice, or clear this site&rsquo;s data in your browser
+            settings to delete both.
           </p>
 
           <h2>Changes</h2>

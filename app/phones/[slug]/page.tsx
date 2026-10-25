@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EvidenceLegend, Meter } from "../../../components/Evidence.tsx";
-import { Matcher } from "../../../components/Matcher.tsx";
+import { MatcherLoader } from "../../../components/PhoneData.tsx";
 import { PhoneIllustration } from "../../../components/PhoneIllustration.tsx";
+import { Price } from "../../../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../../../components/Scores.tsx";
 import { TermText } from "../../../components/Term.tsx";
-import { formatDate, formatMonth, fullName, getPhone, matcherPhones, phones, priceTier } from "../../../lib/phones.ts";
-import { assessmentLabel, scorePhone } from "../../../lib/scoring.ts";
+import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../../../lib/phones.ts";
+import { sameForLess, supportOf } from "../../../lib/insights.ts";
+import { MARKETS, MAX_PRICE_AGE_DAYS, localPrices, money, rateFor } from "../../../lib/prices.ts";
+import { assessmentLabel, classOf, scorePhone } from "../../../lib/scoring.ts";
 import { OG_IMAGES, SITE } from "../../../lib/site.ts";
 import { CATEGORY_IDS } from "../../../lib/types.ts";
 
@@ -37,13 +40,23 @@ export default async function PhonePage({ params }: Props) {
   const { slug } = await params;
   const p = getPhone(slug);
   if (!p) notFound();
-  const s = scorePhone(p);
+  // Scored against phones at a similar price; comparisons and Find my phone use the full-market scale.
+  const s = scorePhone(p, "class");
   const cats = CATEGORY_IDS.map((c) => s.groups[c]);
   const top = s.topUseCases[0] ?? "photography";
   const topChain = p.useCases[top].chain;
   const releaseSrc = p.sources.find((x) => x.id === p.identity.releaseSourceId);
-  // Suggested comparisons: phones in the same price band. Any other phone is one pick away on /compare/.
-  const rivals = phones.filter((o) => o !== p && priceTier(o) === priceTier(p)).slice(0, 8);
+  // Suggested comparisons: the curated pairs first (they have their own pages), then the same-format phones in
+  // the same price class, closest price first. Any other phone is one pick away on /compare/.
+  const fold = (x: typeof p) => /fold|flip/i.test(x.identity.slug);
+  const featured = featuredPairs().flatMap(([x, y]) => (x === p ? [y] : y === p ? [x] : []));
+  const price = (x: typeof p) => x.pricing.launchPriceUSD ?? Infinity;
+  const sameClass = classOf(p) === null ? [] : phones
+    .filter((o) => o !== p && !featured.includes(o) && classOf(o) === classOf(p) && fold(o) === fold(p))
+    .sort((x, y) => Math.abs(price(x) - price(p)) - Math.abs(price(y) - price(p)) || price(x) - price(y));
+  const rivals = [...featured, ...sameClass].slice(0, 8);
+  const support = supportOf(p);
+  const savings = sameForLess(p, phones);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -73,7 +86,7 @@ export default async function PhonePage({ params }: Props) {
             <p className="brand">{p.identity.brand}</p>
             <h1 id="phone-title">{p.identity.model}</h1>
             <p className="meta">
-              {p.pricing.display} · Released {formatDate(p.identity.released)}
+              <Price phone={p} withNote={false} /> · Released {formatDate(p.identity.released)}
               {releaseSrc?.url ? (
                 <>
                   {" "}
@@ -89,11 +102,15 @@ export default async function PhonePage({ params }: Props) {
               <li>
                 <b>Best for:</b>
               </li>
-              {s.topUseCases.map((c) => (
-                <li key={c}>
-                  {USE_NAMES[c]} · {s.groups[c].confident?.toFixed(1)}
-                </li>
-              ))}
+              {s.topUseCases.length ? (
+                s.topUseCases.map((c) => (
+                  <li key={c}>
+                    {USE_NAMES[c]} · {s.groups[c].confident?.toFixed(1)}
+                  </li>
+                ))
+              ) : (
+                <li>Not enough evidence yet</li>
+              )}
             </ul>
             <div className="overall">
               <strong>{s.overall?.toFixed(1) ?? "—"}</strong>
@@ -101,13 +118,25 @@ export default async function PhonePage({ params }: Props) {
                 Overall Basis read · {assessmentLabel(s.overall, s)}
                 <br />
                 Mean of the five use-case scores, given only when each has at least 60% evidence
+                {s.inClass ? (
+                  <>
+                    <br />
+                    Rated against phones at a similar price.{" "}
+                    <a className="text-link" href="/methodology/#price-classes">
+                      How
+                    </a>
+                  </>
+                ) : null}
               </span>
             </div>
             <Meter value={s.coverage} label="Overall evidence coverage" />
             <p className="updated">Basis analysis updated {formatMonth(p.analysisUpdated)}. Figures are not live and may change with new testing.</p>
-            <p style={{ marginTop: 18 }}>
+            <p className="hero-links">
               <a className="text-link" href="#fit">
                 Match it to your priorities <span>↓</span>
+              </a>
+              <a className="text-link" href={`/upgrade/?from=${p.identity.slug}`}>
+                Own one? See what an upgrade changes <span>→</span>
               </a>
             </p>
           </div>
@@ -160,6 +189,102 @@ export default async function PhonePage({ params }: Props) {
         <ScoreGrid groups={cats} />
       </section>
 
+      <section className="section section-shell" aria-labelledby="value-title">
+          <div className="split">
+            <div>
+              <p className="eyebrow">Long-term value</p>
+              <h2 id="value-title">What it costs, how long it lasts, and what matches it for less.</h2>
+            </div>
+            <div className="value-grid">
+              <article className="value-wide">
+                <p className="detail-label" id="prices">Prices in Egypt and Saudi Arabia</p>
+                <div className="local-prices">
+                  {(["EG", "SA"] as const).map((m) => {
+                    const list = localPrices(p.identity.slug, m);
+                    const cur = MARKETS[m].currency;
+                    const rate = rateFor(cur);
+                    return (
+                      <div key={m}>
+                        <b>{MARKETS[m].name}</b>
+                        {list.length ? (
+                          list.map((x) => (
+                            <p key={x.url}>
+                              <span className="value-big">{money(x.price, cur)}</span>
+                              <small>
+                                {x.variant}
+                                {x.inStock ? "" : ", out of stock"} at{" "}
+                                <a href={x.url} target="_blank" rel="noopener noreferrer">
+                                  {x.store}
+                                </a>{" "}
+                                · checked {formatDate(x.checked)}
+                              </small>
+                            </p>
+                          ))
+                        ) : (
+                          <p>
+                            No official-store price tracked yet.
+                            {p.pricing.launchPriceUSD !== null && rate ? (
+                              <small>
+                                The US launch price converts to about {money(p.pricing.launchPriceUSD * rate.perUSD, cur)} at {rate.perUSD} {cur}/USD (
+                                {formatDate(rate.asOf)}) — a conversion, not a local price; local prices can differ a lot because of taxes and import costs.
+                              </small>
+                            ) : null}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+                <small>
+                  Read automatically from official brand stores on every site update; a store price not re-confirmed within {MAX_PRICE_AGE_DAYS} days of the latest check is hidden. Exchange rates by{" "}
+                  <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">
+                    ExchangeRate-API
+                  </a>
+                  .{" "}
+                  <a href="/methodology/#prices">How prices are tracked</a>
+                </small>
+              </article>
+              <article>
+                <p className="detail-label">Supported until</p>
+                {support ? (
+                  <>
+                    <p className="value-big">About {support.until}</p>
+                    <p>
+                      {support.years} years of updates promised in writing, counted from release.
+                      {support.perYear !== null
+                        ? ` At its launch price that is ${support.converted ? "about " : ""}$${support.perYear.toLocaleString("en-US")} for each supported year.`
+                        : ""}
+                    </p>
+                  </>
+                ) : (
+                  <p>{p.identity.brand} has no written update period for this phone on the pages Basis read, so Basis can&rsquo;t say how long it will be supported.</p>
+                )}
+              </article>
+              <article>
+                <p className="detail-label">Same for less</p>
+                {savings.length ? (
+                  <ul className="same-less">
+                    {savings.map((x) => (
+                      <li key={x.area}>
+                        <b>{USE_NAMES[x.area]}:</b> the <a href={`/phones/${x.phone.identity.slug}/`}>{fullName(x.phone)}</a> scores{" "}
+                        {x.score.toFixed(1)} vs {x.ownScore.toFixed(1)} and launched {x.phone.pricing.converted || p.pricing.converted ? "about " : ""}$
+                        {x.saving.toLocaleString("en-US")} cheaper.
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>
+                    {p.pricing.launchPriceUSD === null
+                      ? "Basis has no launch price for this phone, so it can't look for cheaper equals."
+                      : "No cheaper phone on Basis matches it in any area it is scored in."}
+                  </p>
+                )}
+                <small>Full-market scores, like comparisons. A phone only counts as a match within 0.3 points.</small>
+              </article>
+            </div>
+          </div>
+        </section>
+
       <section id="fit" className="matcher" aria-labelledby="fit-title">
         <div className="matcher-inner section-shell">
           <div className="matcher-intro">
@@ -171,7 +296,7 @@ export default async function PhonePage({ params }: Props) {
             </p>
           </div>
           <div className="matcher-panel">
-            <Matcher phones={matcherPhones} focusSlug={p.identity.slug} />
+            <MatcherLoader focusSlug={p.identity.slug} />
           </div>
         </div>
       </section>
@@ -466,11 +591,11 @@ export default async function PhonePage({ params }: Props) {
         <div>
           {rivals.length ? (
             <>
-              <p className="detail-label">Same price band</p>
+              <p className="detail-label">Suggested comparisons</p>
               <ul className="pair-list">
                 {rivals.map((other) => (
                   <li key={other.identity.slug}>
-                    <a href={`/compare/?a=${p.identity.slug}&b=${other.identity.slug}`}>
+                    <a href={compareUrl(p, other)}>
                       {p.identity.model} vs {other.identity.model} →
                     </a>
                   </li>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Advisor } from "../components/Advisor.tsx";
 import { ConsequenceCards } from "../components/ConsequenceCards.tsx";
-import { Matcher } from "../components/Matcher.tsx";
+import { MatcherLoader } from "../components/PhoneData.tsx";
 import { PhoneCard } from "../components/PhoneCard.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
-import { matcherPhones, phones } from "../lib/phones.ts";
+import { phones } from "../lib/phones.ts";
 import { scorePhone } from "../lib/scoring.ts";
 import { OG_IMAGES, SITE } from "../lib/site.ts";
 
@@ -90,6 +90,31 @@ export default function Home() {
         <ConsequenceCards />
       </section>
 
+      <section className="section section-shell" aria-labelledby="tools-title">
+        <div className="section-heading" style={{ marginBottom: 32 }}>
+          <p className="eyebrow">Ways to decide</p>
+          <h2 id="tools-title">Tools that start from you, not the spec sheet.</h2>
+        </div>
+        <div className="tools-grid">
+          <a className="tool lift" href="/upgrade/">
+            <b>Upgrade check</b>
+            <span>Pick the phone you have and the one you&rsquo;re eyeing. See what you&rsquo;d gain and what you&rsquo;d give up.</span>
+          </a>
+          <a className="tool lift" href="/translate/">
+            <b>Spec translator</b>
+            <span>Paste any phone&rsquo;s spec sheet — even one Basis hasn&rsquo;t reviewed — and see what each figure means.</span>
+          </a>
+          <a className="tool lift" href="/best/">
+            <b>Best by budget</b>
+            <span>The strongest phone at each price, computed from evidence, with ties called as ties.</span>
+          </a>
+          <a className="tool lift" href="/evidence/">
+            <b>Evidence ledger</b>
+            <span>What Basis has measured, what is only claimed, and which tests are still missing.</span>
+          </a>
+        </div>
+      </section>
+
       <section className="section section-shell" aria-labelledby="featured-title">
         <div className="section-heading" style={{ marginBottom: 32 }}>
           <p className="eyebrow">Featured phones</p>
@@ -147,7 +172,7 @@ export default function Home() {
             </p>
           </div>
           <div className="matcher-panel">
-            <Matcher phones={matcherPhones} />
+            <MatcherLoader />
           </div>
         </div>
       </section>

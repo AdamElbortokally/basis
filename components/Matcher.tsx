@@ -83,7 +83,7 @@ export function Matcher({
   const chosen = PRIORITY_IDS.filter((id) => (sel[id] ?? 0) > 0);
   const focus = focusSlug ? phones.find((p) => p.identity.slug === focusSlug) : undefined;
   const { ranked, unscored, filteredOut } = useMemo(() => matchPhones(phones, sel, focus ? {} : filters), [phones, sel, filters, focus]);
-  const focusScores = useMemo(() => (focus ? scorePhone(focus) : null), [focus]);
+  const focusScores = useMemo(() => (focus ? scorePhone(focus, "class") : null), [focus]);
   const lead = focus ? ranked.find((r) => r.phone.identity.slug === focusSlug) : ranked[0];
   const others = ranked.filter((r) => r !== lead).slice(0, 3);
   const hasScoredSelection = chosen.length > 0 && !!lead && lead.dataCoverage > 0;
@@ -249,7 +249,7 @@ export function Matcher({
               </p>
             ) : null}
             {!focus && filters.maxPriceUSD ? (
-              <p className="filtered-out">Phones without a US launch price can&rsquo;t be checked against a budget, so they stay in the list.</p>
+              <p className="filtered-out">Phones with no US launch price (and no tracked local price in your currency) can&rsquo;t be checked against a budget, so they are left out — check their local prices yourself.</p>
             ) : null}
             <p className="result-label" style={{ marginTop: 14 }}>
               Formula

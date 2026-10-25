@@ -7,6 +7,8 @@ import p_galaxy_a27 from "./galaxy-a27.ts";
 import p_galaxy_a37 from "./galaxy-a37.ts";
 import p_galaxy_a57 from "./galaxy-a57.ts";
 import p_galaxy_s25_ultra from "./galaxy-s25-ultra.ts";
+import p_galaxy_s26_fe from "./galaxy-s26-fe.ts";
+import p_galaxy_s26_plus from "./galaxy-s26-plus.ts";
 import p_galaxy_s26_ultra from "./galaxy-s26-ultra.ts";
 import p_galaxy_s26 from "./galaxy-s26.ts";
 import p_galaxy_z_flip8 from "./galaxy-z-flip8.ts";
@@ -22,13 +24,17 @@ import p_iphone_18_pro from "./iphone-18-pro.ts";
 import p_moto_g_2026 from "./moto-g-2026.ts";
 import p_nothing_phone_4a_pro from "./nothing-phone-4a-pro.ts";
 import p_oneplus_15 from "./oneplus-15.ts";
+import p_oppo_find_x10_pro_max from "./oppo-find-x10-pro-max.ts";
+import p_oppo_find_x10 from "./oppo-find-x10.ts";
 import p_oppo_reno16_pro from "./oppo-reno16-pro.ts";
 import p_oppo_reno16 from "./oppo-reno16.ts";
 import p_pixel_10_pro_xl from "./pixel-10-pro-xl.ts";
 import p_pixel_10_pro from "./pixel-10-pro.ts";
 import p_pixel_10a from "./pixel-10a.ts";
+import p_pixel_11_pro_fold from "./pixel-11-pro-fold.ts";
 import p_pixel_11_pro_xl from "./pixel-11-pro-xl.ts";
 import p_pixel_11_pro from "./pixel-11-pro.ts";
+import p_pixel_11 from "./pixel-11.ts";
 import p_realme_16_pro_plus from "./realme-16-pro-plus.ts";
 import p_redmi_note_15_5g from "./redmi-note-15-5g.ts";
 import p_redmi_note_15_pro_5g from "./redmi-note-15-pro-5g.ts";
@@ -49,6 +55,8 @@ export const phones: PhoneData[] = [
   p_galaxy_a37,
   p_galaxy_a57,
   p_galaxy_s25_ultra,
+  p_galaxy_s26_fe,
+  p_galaxy_s26_plus,
   p_galaxy_s26_ultra,
   p_galaxy_s26,
   p_galaxy_z_flip8,
@@ -64,13 +72,17 @@ export const phones: PhoneData[] = [
   p_moto_g_2026,
   p_nothing_phone_4a_pro,
   p_oneplus_15,
+  p_oppo_find_x10_pro_max,
+  p_oppo_find_x10,
   p_oppo_reno16_pro,
   p_oppo_reno16,
   p_pixel_10_pro_xl,
   p_pixel_10_pro,
   p_pixel_10a,
+  p_pixel_11_pro_fold,
   p_pixel_11_pro_xl,
   p_pixel_11_pro,
+  p_pixel_11,
   p_realme_16_pro_plus,
   p_redmi_note_15_5g,
   p_redmi_note_15_pro_5g,

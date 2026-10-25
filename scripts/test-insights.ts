@@ -1,0 +1,73 @@
+// Tests for the spec translator and the derived reads (support, same for less, upgrade, evidence ledger).
+import assert from "node:assert/strict";
+import { phones } from "../data/phones/index.ts";
+import { counted, factorChanges, MARGIN, MIN_SAVING, sameForLess, supportOf, unlocks, upgrade } from "../lib/insights.ts";
+import { scorePhone } from "../lib/scoring.ts";
+import { findChips, translate } from "../lib/translate.ts";
+import { CATEGORY_IDS } from "../lib/types.ts";
+
+// 1. Translator reads only what is there.
+const get = (text: string) => Object.fromEntries(translate(text).map((f) => [f.key, f.measure]));
+const t = get(
+  '6.78" AMOLED, 1–120Hz. 200MP main 1/1.3-inch, 1/1.56" telephoto with 3x optical zoom, 50MP ultra-wide. 4K 120fps, 10-bit Log. 12GB + 512GB. 7,000mAh, 80W wired, 50W wireless. Nano-SIM + eSIM. 5 years of OS updates.',
+);
+assert.equal(t["main-sensor-size"], 0.769, "largest sensor is the main one");
+assert.equal(t["telephoto-optical-zoom"], 3);
+assert.equal(t["ultrawide-resolution"], 50);
+assert.equal(t["max-4k-framerate"], 120);
+assert.equal(t["pro-video-formats"], "log");
+assert.equal(t["display-refresh-rate"], 120);
+assert.equal(t["display-size"], 6.78);
+assert.equal(t.ram, 12);
+assert.equal(t["base-storage"], 512);
+assert.equal(t["battery-capacity"], 7000);
+assert.equal(t["wired-charging"], 80, "wireless wattage is not read as wired");
+assert.equal(t["wireless-charging"], 50);
+assert.equal(t["esim-support"], "physical-and-esim");
+assert.equal(t["software-support-years"], 5);
+assert.deepEqual(translate("hello there, nice phone"), [], "nothing invented from plain text");
+assert.deepEqual(translate(""), []);
+assert.equal(get("200MP 3x telephoto, 50MP ultra-wide")["ultrawide-resolution"], 50, "a telephoto MP is not read as the ultra-wide");
+assert.equal(get("rated 4,755mAh, typical 4,900mAh")["battery-capacity"], 4900, "typical capacity is used");
+assert.equal(get("100x Space Zoom, 10x optical quality zoom, 5x optical zoom")["telephoto-optical-zoom"], 5, "optical-quality crops are not optical zoom");
+assert.equal(get("10x optical zoom periscope")["telephoto-optical-zoom"], 10);
+assert.equal(get("1-inch type main sensor")["main-sensor-size"], 1);
+assert.deepEqual(findChips("Snapdragon® 8 Elite Gen 5 for Galaxy"), ["snapdragon 8 elite gen 5"]);
+assert.deepEqual(findChips("MediaTek Dimensity 9500 (3nm)"), ["dimensity 9500"]);
+assert.ok(translate("x".repeat(20000)).length === 0, "long junk is safe");
+console.log("✓ spec translator: reads listed figures, invents none");
+
+// 2. Support: only from a counted written promise.
+for (const p of phones) {
+  const s = supportOf(p);
+  const years = counted(p, "software-support-years");
+  if (years === null) assert.equal(s, null, `${p.identity.slug}: no support without a counted promise`);
+  else assert.equal(s!.untilYear, Number(p.identity.released.slice(0, 4)) + (years as number));
+}
+
+// 3. Same for less: always cheaper, never more than the margin below, and never on provisional scores.
+for (const p of phones)
+  for (const x of sameForLess(p, phones)) {
+    assert.ok(x.saving >= MIN_SAVING, `${p.identity.slug}: match must be meaningfully cheaper`);
+    assert.ok(Math.round((x.ownScore - x.score) * 10) < Math.round(MARGIN * 10), `${p.identity.slug} ${x.area}: match must score within the margin`);
+    assert.equal(scorePhone(x.phone).groups[x.area].confident, x.score);
+  }
+
+// 4. Upgrade: symmetric and evidence-only.
+const [a, b] = [phones[0], phones[1]];
+const ab = upgrade(a, b);
+const ba = upgrade(b, a);
+for (const id of CATEGORY_IDS) {
+  const x = ab.areas.find((r) => r.id === id)!;
+  const y = ba.areas.find((r) => r.id === id)!;
+  const flip = { gain: "loss", loss: "gain", same: "same", unknown: "unknown" } as const;
+  assert.equal(y.tone, flip[x.tone], `upgrade ${id} must be symmetric`);
+}
+assert.equal(factorChanges(a, b).length, factorChanges(b, a).length, "factor changes are symmetric");
+assert.equal(upgrade(a, a).gains.length + upgrade(a, a).losses.length, 0, "a phone vs itself changes nothing");
+console.log("✓ upgrade check, support and same-for-less use counted evidence only");
+
+// 5. Evidence ledger: unlocking never claims a phone that already has an overall score.
+for (const u of unlocks(phones))
+  for (const name of u.overall) assert.equal(scorePhone(phones.find((p) => p.identity.model === name)!).overall, null);
+console.log("✓ evidence ledger: unlock maths only counts phones still missing an overall score");

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PhoneLibrary } from "../../components/PhoneLibrary.tsx";
-import { phones } from "../../lib/phones.ts";
+import { matcherPhones } from "../../lib/phones.ts";
 import { OG_IMAGES } from "../../lib/site.ts";
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default function PhonesPage() {
         <h2 id="library-title" className="visually-hidden">
           All phones
         </h2>
-        <PhoneLibrary phones={phones} />
+        <PhoneLibrary phones={matcherPhones} />
       </section>
     </>
   );

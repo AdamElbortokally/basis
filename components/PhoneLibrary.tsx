@@ -22,7 +22,7 @@ export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
       if (needle && !fullName(p).toLowerCase().includes(needle)) return false;
       if (brand !== "all" && p.identity.brand !== brand) return false;
       if (tier !== "all" && !PRICE_TIERS.find((t) => t.id === tier)!.test(p.pricing.launchPriceUSD)) return false;
-      if (best !== "all" && !scorePhone(p).topUseCases.includes(best as (typeof CATEGORY_IDS)[number])) return false;
+      if (best !== "all" && !scorePhone(p, "class").topUseCases.includes(best as (typeof CATEGORY_IDS)[number])) return false;
       return true;
     });
   }, [phones, q, brand, tier, best]);

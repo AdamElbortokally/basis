@@ -55,11 +55,14 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
 - **`data/phones/*.ts`:** one typed file per phone.
   - Files starting with `_` are unpublished drafts.
   - `index.ts` is generated, so don't edit it.
-  - There are currently 39 phones: flagships plus mid-range and budget models on sale in Egypt and Saudi Arabia (Samsung, Xiaomi/Redmi, Honor, OPPO, realme, Infinix, Tecno, vivo and others). Check the folder for the real list.
+  - There are currently 45 phones: flagships plus mid-range and budget models on sale in Egypt and Saudi Arabia (Samsung, Xiaomi/Redmi, Honor, OPPO, realme, Infinix, Tecno, vivo and others). Check the folder for the real list.
 - **`lib/rubrics.ts`:** every factor, rubric and weight. Priority groups are photography, video, gaming, productivity, battery, travel, ai and value.
 - **`lib/scoring.ts`:** the only place scores are computed.
+- **Price classes:** phone pages and cards score each phone against its own price class (`scorePhone(p, "class")`, anchors in each rubric's `classBest`, class from `classOf`). Comparisons across classes, Find My Phone and Ask Basis use the full-market scale. Classes are never shown as labels.
+- **Local prices & currencies:** `data/price-sources.ts` lists official-store pages (official brand stores only; validated). Every build runs `npm run prices` (`scripts/update-fx.ts`, `scripts/update-prices.ts`), which rewrites the dated snapshots `data/fx.ts` and `data/prices.ts` and keeps the last good figure on failure. `.github/workflows/daily-prices.yml` triggers a daily Vercel rebuild once Adam adds the `VERCEL_DEPLOY_HOOK` secret. The header currency picker (USD/SAR/EGP) is saved in local storage (`basis-currency`), listed on the cookie and privacy pages.
 - **Evidence coverage:** scores with under 60% coverage (`MIN_COVERAGE`) are "provisional." They never rank and never win comparisons.
 - **`lib/matcher.ts`, `lib/compare.ts`:** Find My Phone and comparisons. `components/LiveCompare.tsx` handles picking any two phones on `/compare/`.
+- **`data/featured-pairs.ts`:** a curated list (~35) of comparisons pre-built as indexable pages at `/vs/<a>-vs-<b>/` (slugs alphabetical), listed in the sitemap, on `/compare/` and on phone pages. Keep it curated: pre-building every pair grows with the square of the phone count. They live under `/vs/` because `vercel.json` redirects old `/compare/<pair>/` addresses to the live picker.
 - **`lib/understand.ts`:** the "describe what you need" box. It turns plain words into priorities and filters, with every step shown.
 - **`scripts/validate.ts`:** fails the build on missing sources, mislabelled evidence, unreleased phones, hand-typed scores, and similar problems.
 - **`app/`:** the pages. Home, phones, compare, find-my-phone, ask, methodology, glossary, sources, about, contact, sitemap and robots.

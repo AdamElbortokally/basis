@@ -33,11 +33,24 @@ export const phoneName = (p: PhoneData) => p.identity.model;
 
 export { fullName } from "./names.ts";
 
+import { FEATURED_PAIRS } from "../data/featured-pairs.ts";
 import { pairSlugFor } from "./pairs.ts";
 export { pairSlugFor };
+const FEATURED_SLUGS = new Set(FEATURED_PAIRS.map(([a, b]) => pairSlugFor(a, b)));
 
 export function pairSlug(a: PhoneData, b: PhoneData) {
   return pairSlugFor(a.identity.slug, b.identity.slug);
+}
+
+/** The curated pairs that have their own /vs/ page, each ordered alphabetically by slug (matching its URL). */
+export function featuredPairs(): [PhoneData, PhoneData][] {
+  return FEATURED_PAIRS.map((pair) => [...pair].sort().map((s) => getPhone(s)!) as [PhoneData, PhoneData]);
+}
+
+/** Where a comparison of these two lives: its own page if it is featured, otherwise the live picker. */
+export function compareUrl(a: PhoneData, b: PhoneData) {
+  const slug = pairSlug(a, b);
+  return FEATURED_SLUGS.has(slug) ? `/vs/${slug}/` : `/compare/?a=${a.identity.slug}&b=${b.identity.slug}`;
 }
 
 /** Every unordered pair once, each ordered alphabetically by slug (matching its URL). */

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV } from "../lib/site.ts";
+import { CurrencySwitch } from "./CurrencySwitch.tsx";
 import { ThemeSwitch } from "./ThemeSwitch.tsx";
 
 export function Header() {
@@ -25,6 +26,7 @@ export function Header() {
         ))}
       </nav>
       <div className="header-tools">
+        <CurrencySwitch />
         <ThemeSwitch />
         <button
           className="menu-button"

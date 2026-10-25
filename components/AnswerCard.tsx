@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { reasonsFor } from "../lib/explain.ts";
 import { matchPhones } from "../lib/matcher.ts";
 import { GROUPS } from "../lib/rubrics.ts";
+import { Price } from "./Price.tsx";
 import type { MatchFilters, Selection } from "../lib/matcher.ts";
 import type { PhoneData, PriorityId } from "../lib/types.ts";
 
@@ -18,7 +19,11 @@ const fullName = (p: PhoneData) => `${p.identity.model.startsWith(p.identity.bra
 /** Active filters as removable chips, so it's always clear why a phone isn't listed. */
 function FilterChips({ filters, onChange }: { filters: MatchFilters; onChange: (f: MatchFilters) => void }) {
   const chips: { label: string; drop: () => MatchFilters }[] = [];
-  if (filters.maxPriceUSD) chips.push({ label: `up to ${usd(filters.maxPriceUSD)}`, drop: () => ({ ...filters, maxPriceUSD: undefined }) });
+  if (filters.maxPriceUSD)
+    chips.push({
+      label: filters.budgetLocal ? `up to ${filters.budgetLocal.amount.toLocaleString("en-US")} ${filters.budgetLocal.currency}` : `up to ${usd(filters.maxPriceUSD)}`,
+      drop: () => ({ ...filters, maxPriceUSD: undefined, budgetLocal: undefined }),
+    });
   if (filters.maxDisplayIn) chips.push({ label: `screen ≤ ${filters.maxDisplayIn}″`, drop: () => ({ ...filters, maxDisplayIn: undefined }) });
   if (filters.minDisplayIn) chips.push({ label: `screen ≥ ${filters.minDisplayIn}″`, drop: () => ({ ...filters, minDisplayIn: undefined }) });
   if (filters.maxWeightG) chips.push({ label: `≤ ${filters.maxWeightG} g`, drop: () => ({ ...filters, maxWeightG: undefined }) });
@@ -75,13 +80,13 @@ export function AnswerCard({
   const lowFit = !!best && best.fit < 65;
   const stretch =
     best && lowFit && filters.maxPriceUSD
-      ? matchPhones(phones, selection, { ...filters, maxPriceUSD: Math.round(filters.maxPriceUSD * 1.6) }).ranked.find(
+      ? matchPhones(phones, selection, { ...filters, maxPriceUSD: Math.round(filters.maxPriceUSD * 1.6), budgetLocal: filters.budgetLocal && { ...filters.budgetLocal, amount: Math.round(filters.budgetLocal.amount * 1.6) } }).ranked.find(
           (r) => r.fit >= best.fit + 15 && (r.phone.pricing.launchPriceUSD ?? 0) > (filters.maxPriceUSD as number),
         )
       : undefined;
   const closest =
     !best && filters.maxPriceUSD
-      ? matchPhones(phones, selection, { ...filters, maxPriceUSD: undefined }).ranked
+      ? matchPhones(phones, selection, { ...filters, maxPriceUSD: undefined, budgetLocal: undefined }).ranked
           .filter((r) => r.phone.pricing.launchPriceUSD !== null)
           .sort((a, b) => (a.phone.pricing.launchPriceUSD as number) - (b.phone.pricing.launchPriceUSD as number))
           .slice(0, 2)
@@ -100,7 +105,7 @@ export function AnswerCard({
             <span className="fit">{best.fit}% fit</span>
           </h3>
           <p className="need-price">
-            {best.phone.pricing.display}
+            <Price phone={best.phone} />
             {result.ranked.length > 1 ? ` · #1 of ${result.ranked.length} phones${hasFilters ? " that match" : ""}` : ""}
           </p>
           {gaps(best).length ? (

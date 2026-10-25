@@ -3,12 +3,17 @@ import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { phones } from "../data/phones/index.ts";
+import { FEATURED_PAIRS } from "../data/featured-pairs.ts";
 import { glossary } from "../data/glossary.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { rateFactor, scorePhone } from "../lib/scoring.ts";
 import { CATEGORY_IDS, EVIDENCE_TYPES, FACTOR_KEYS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
 import { SITE } from "../lib/site.ts";
+import { FX } from "../data/fx.ts";
+import { PRICES } from "../data/prices.ts";
+import { PRICE_SOURCES } from "../data/price-sources.ts";
+import { MARKETS } from "../lib/prices.ts";
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -180,6 +185,40 @@ for (const p of phones) checkPhone(p);
 for (const p of phones) {
   const text = JSON.stringify(p);
   if (/\bTODO\b|YYYY-MM/.test(text)) err(p.identity.slug, "still contains TODO or placeholder dates — finish it or keep it as a _draft file");
+}
+
+// Featured comparisons (/vs/ pages): real phones, two different ones, each pair once.
+{
+  const slugs = new Set(phones.map((p) => p.identity.slug));
+  const seen = new Set<string>();
+  for (const [a, b] of FEATURED_PAIRS) {
+    for (const s of [a, b]) if (!slugs.has(s)) err("featured-pairs", `unknown phone ${s}`);
+    if (a === b) err("featured-pairs", `${a} paired with itself`);
+    const key = [a, b].sort().join("-vs-");
+    if (seen.has(key)) err("featured-pairs", `${key} listed twice`);
+    seen.add(key);
+  }
+}
+
+// Local prices: official stores only, right currency for the market, real dates, known phones.
+{
+  const slugs = new Set(phones.map((p) => p.identity.slug));
+  const OFFICIAL = /^https:\/\/(www\.)?samsung\.com\//; // extend only with official brand stores
+  for (const src of PRICE_SOURCES) {
+    if (!slugs.has(src.slug)) err("prices", `price source for unknown phone ${src.slug}`);
+    if (!OFFICIAL.test(src.url)) err("prices", `${src.url} is not an approved official brand store`);
+  }
+  for (const x of PRICES) {
+    if (!slugs.has(x.slug)) err("prices", `price for unknown phone ${x.slug}`);
+    if (!PRICE_SOURCES.some((s) => s.url === x.url && s.slug === x.slug && s.market === x.market)) err("prices", `${x.slug} ${x.market}: price from a page not in data/price-sources.ts`);
+    if (x.currency !== MARKETS[x.market].currency) err("prices", `${x.slug} ${x.market}: currency ${x.currency} does not match the market`);
+    if (!(x.price > 0)) err("prices", `${x.slug} ${x.market}: price must be positive`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(x.checked) || x.checked > today) err("prices", `${x.slug} ${x.market}: bad check date ${x.checked}`);
+  }
+  for (const [c, r] of Object.entries(FX)) {
+    if (!r || !(r.perUSD > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(r.asOf) || !/^https:\/\//.test(r.url)) err("fx", `${c}: incomplete rate`);
+    else if (c === "SAR" && Math.abs(r.perUSD - 3.75) > 0.05) err("fx", `SAR ${r.perUSD} is far from the 3.75 peg`);
+  }
 }
 
 // glossary

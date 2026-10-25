@@ -1,10 +1,15 @@
 // Generates the question-by-question comparison from computed scores. No hand-written verdicts.
 import { GROUPS } from "./rubrics.ts";
-import { MIN_COVERAGE, scorePhone } from "./scoring.ts";
+import { MIN_COVERAGE, classOf, scorePhone } from "./scoring.ts";
 import type { GroupScore, ScoredFactor } from "./scoring.ts";
 import type { PhoneData, PriorityId } from "./types.ts";
 
-const MARGIN = 0.3;
+export const MARGIN = 0.3;
+/**
+ * True when two scores are closer than the margin. Scores carry one decimal, so compare in tenths:
+ * plain subtraction makes 7.0 - 6.7 = 0.2999…, which would wrongly call an exact 0.3 lead a tie.
+ */
+export const withinMargin = (a: number, b: number) => Math.round(Math.abs(a - b) * 10) < Math.round(MARGIN * 10);
 
 export interface FactorEdge {
   name: string;
@@ -42,8 +47,12 @@ function edgesFor(a: GroupScore, b: GroupScore): FactorEdge[] {
 }
 
 export function compare(pa: PhoneData, pb: PhoneData) {
-  const sa = scorePhone(pa);
-  const sb = scorePhone(pb);
+  // Two phones from the same price class are compared on that class's scale (the numbers on their
+  // own pages); phones from different classes, or with no class, on the full-market scale.
+  const sameClass = classOf(pa) !== null && classOf(pa) === classOf(pb);
+  const scale = sameClass ? "class" : "market";
+  const sa = scorePhone(pa, scale);
+  const sb = scorePhone(pb, scale);
   const nameA = pa.identity.model;
   const nameB = pb.identity.model;
   const ids: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity", "travel", "value", "ai"];
@@ -72,7 +81,7 @@ export function compare(pa: PhoneData, pb: PhoneData) {
       verdict = `Not enough evidence to call this: Basis needs at least ${MIN_COVERAGE}% for both phones, and ${thin.join(" and ")} ${
         thin.length === 1 ? "falls" : "fall"
       } short. Provisional numbers are shown below for reference only.`;
-    } else if (Math.abs(ca - cb) < MARGIN) {
+    } else if (withinMargin(ca, cb)) {
       winner = "tie";
       verdict = `Too close to call: ${ca.toFixed(1)} vs ${cb.toFixed(1)} is inside Basis's ${MARGIN}-point margin.`;
     } else {
@@ -117,5 +126,5 @@ export function compare(pa: PhoneData, pb: PhoneData) {
         ? ` At launch, the ${priceA < priceB ? nameA : nameB} was about $${Math.round(Math.abs(priceA - priceB))} cheaper (at least one price is converted from a non-US launch price).`
         : ` At US launch, the ${priceA < priceB ? nameA : nameB} was $${Math.round(Math.abs(priceA - priceB))} cheaper.`;
 
-  return { sa, sb, questions, chooseA, chooseB, tradeoff };
+  return { sa, sb, questions, chooseA, chooseB, tradeoff, sameClass, unclassed: classOf(pa) === null || classOf(pb) === null };
 }
