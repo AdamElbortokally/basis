@@ -1,5 +1,5 @@
 // Data validation. Runs before every build (`npm run build`) and fails it on any error.
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { phones } from "../data/phones/index.ts";
@@ -12,6 +12,8 @@ import type { PhoneData } from "../lib/types.ts";
 import { SITE } from "../lib/site.ts";
 import { FX } from "../data/fx.ts";
 import { PRICES } from "../data/prices.ts";
+import { PRICE_HISTORY } from "../data/price-history.ts";
+import { OFFICIAL_STORE } from "../lib/offers.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { MARKETS } from "../lib/prices.ts";
 
@@ -203,10 +205,19 @@ for (const p of phones) {
 // Local prices: official stores only, right currency for the market, real dates, known phones.
 {
   const slugs = new Set(phones.map((p) => p.identity.slug));
-  const OFFICIAL = /^https:\/\/(www\.)?samsung\.com\//; // extend only with official brand stores
   for (const src of PRICE_SOURCES) {
     if (!slugs.has(src.slug)) err("prices", `price source for unknown phone ${src.slug}`);
-    if (!OFFICIAL.test(src.url)) err("prices", `${src.url} is not an approved official brand store`);
+    if (!OFFICIAL_STORE.test(src.url)) err("prices", `${src.url} is not an approved official brand store`);
+  }
+  // The Supabase prices function must read stores exactly as the build does.
+  const shared = readFileSync(join(here, "..", "lib", "offers.ts"), "utf8");
+  if (readFileSync(join(here, "..", "supabase", "functions", "prices", "_lib", "offers.ts"), "utf8") !== shared)
+    err("prices", "supabase/functions/prices/_lib/offers.ts differs from lib/offers.ts — copy it and redeploy the prices function");
+  for (const x of PRICE_HISTORY) {
+    if (!slugs.has(x.slug)) err("price-history", `reading for unknown phone ${x.slug}`);
+    if (!OFFICIAL_STORE.test(x.url)) err("price-history", `${x.url} is not an approved official brand store`);
+    if (x.currency !== MARKETS[x.market]?.currency) err("price-history", `${x.slug} ${x.market}: currency ${x.currency} does not match the market`);
+    if (!(x.price > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(x.checked) || x.checked > today) err("price-history", `${x.slug} ${x.market} ${x.checked}: bad reading`);
   }
   for (const x of PRICES) {
     if (!slugs.has(x.slug)) err("prices", `price for unknown phone ${x.slug}`);

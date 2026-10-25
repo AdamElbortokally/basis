@@ -6,9 +6,11 @@ import { PhoneIllustration } from "../../../components/PhoneIllustration.tsx";
 import { Price } from "../../../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../../../components/Scores.tsx";
 import { TermText } from "../../../components/Term.tsx";
+import { Usd } from "../../../components/Usd.tsx";
+import { WatchPrice } from "../../../components/WatchPrice.tsx";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../../../lib/phones.ts";
 import { sameForLess, supportOf } from "../../../lib/insights.ts";
-import { MARKETS, MAX_PRICE_AGE_DAYS, localPrices, money, rateFor } from "../../../lib/prices.ts";
+import { MARKETS, MAX_PRICE_AGE_DAYS, localPrices, money, priceDrop, priceSeries, rateFor } from "../../../lib/prices.ts";
 import { assessmentLabel, classOf, scorePhone } from "../../../lib/scoring.ts";
 import { OG_IMAGES, SITE } from "../../../lib/site.ts";
 import { CATEGORY_IDS } from "../../../lib/types.ts";
@@ -207,19 +209,33 @@ export default async function PhonePage({ params }: Props) {
                       <div key={m}>
                         <b>{MARKETS[m].name}</b>
                         {list.length ? (
-                          list.map((x) => (
-                            <p key={x.url}>
-                              <span className="value-big">{money(x.price, cur)}</span>
-                              <small>
-                                {x.variant}
-                                {x.inStock ? "" : ", out of stock"} at{" "}
-                                <a href={x.url} target="_blank" rel="noopener noreferrer">
-                                  {x.store}
-                                </a>{" "}
-                                · checked {formatDate(x.checked)}
-                              </small>
-                            </p>
-                          ))
+                          list.map((x) => {
+                            const drop = priceDrop(x);
+                            const series = priceSeries(x);
+                            return (
+                              <div className="local-price" key={`${x.url}|${x.variant}`}>
+                                <span className="value-big">{money(x.price, cur)}</span>
+                                {drop ? (
+                                  <span className="price-drop">
+                                    ↓ {money(drop.was - drop.now, cur)} since {formatDate(drop.since)}
+                                    {drop.lowest ? " · lowest Basis has tracked" : ""}
+                                  </span>
+                                ) : null}
+                                <small>
+                                  {x.variant}
+                                  {x.inStock ? "" : ", out of stock"} at{" "}
+                                  <a href={x.url} target="_blank" rel="noopener noreferrer">
+                                    {x.store}
+                                  </a>{" "}
+                                  · checked {formatDate(x.checked)}
+                                  {series.length > 1
+                                    ? ` · tracked since ${formatDate(series[0].checked)}: low ${money(Math.min(...series.map((h) => h.price)), cur)}, high ${money(Math.max(...series.map((h) => h.price)), cur)}`
+                                    : ""}
+                                </small>
+                                <WatchPrice price={x} name={p.identity.model} />
+                              </div>
+                            );
+                          })
                         ) : (
                           <p>
                             No official-store price tracked yet.
@@ -236,7 +252,7 @@ export default async function PhonePage({ params }: Props) {
                   })}
                 </div>
                 <small>
-                  Read automatically from official brand stores on every site update; a store price not re-confirmed within {MAX_PRICE_AGE_DAYS} days of the latest check is hidden. Exchange rates by{" "}
+                  Read automatically from official brand stores every day; a store price not re-confirmed within {MAX_PRICE_AGE_DAYS} days of the latest check is hidden. &ldquo;Watch this price&rdquo; is remembered on this device only, and Basis shows a banner here when it drops. Exchange rates by{" "}
                   <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">
                     ExchangeRate-API
                   </a>
@@ -251,9 +267,12 @@ export default async function PhonePage({ params }: Props) {
                     <p className="value-big">About {support.until}</p>
                     <p>
                       {support.years} years of updates promised in writing, counted from release.
-                      {support.perYear !== null
-                        ? ` At its launch price that is ${support.converted ? "about " : ""}$${support.perYear.toLocaleString("en-US")} for each supported year.`
-                        : ""}
+                      {support.perYear !== null ? (
+                        <>
+                          {" "}
+                          At its launch price that is <Usd amount={support.perYear} about={support.converted} /> for each supported year.
+                        </>
+                      ) : null}
                     </p>
                   </>
                 ) : (
@@ -267,8 +286,7 @@ export default async function PhonePage({ params }: Props) {
                     {savings.map((x) => (
                       <li key={x.area}>
                         <b>{USE_NAMES[x.area]}:</b> the <a href={`/phones/${x.phone.identity.slug}/`}>{fullName(x.phone)}</a> scores{" "}
-                        {x.score.toFixed(1)} vs {x.ownScore.toFixed(1)} and launched {x.phone.pricing.converted || p.pricing.converted ? "about " : ""}$
-                        {x.saving.toLocaleString("en-US")} cheaper.
+                        {x.score.toFixed(1)} vs {x.ownScore.toFixed(1)} and launched <Usd amount={x.saving} about={!!(x.phone.pricing.converted || p.pricing.converted)} /> cheaper.
                       </li>
                     ))}
                   </ul>

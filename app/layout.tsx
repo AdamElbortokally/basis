@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 import { Header } from "../components/Header.tsx";
+import { PriceAlerts } from "../components/PriceAlerts.tsx";
 import { FOOTER_NAV, LEGAL_NAV, OG_IMAGES, SITE } from "../lib/site.ts";
 import { THEME_INIT } from "../lib/theme.ts";
 import "./reference.css";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <Header />
+        <PriceAlerts />
         <main id="main">{children}</main>
         <footer className="site-footer">
           <div className="foot-top">

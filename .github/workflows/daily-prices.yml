@@ -1,5 +1,6 @@
-# Rebuilds the live site once a day so local prices and exchange rates stay current.
-# The build itself reads the official store pages (scripts/update-prices.ts); this only triggers it.
+# Once a day: records official-store prices into the price history (Supabase `prices` function, which
+# reads the store pages itself), then rebuilds the live site so prices, drops and exchange rates stay current.
+# The build reads the store pages too (scripts/update-prices.ts); this only triggers the two.
 #
 # Setup (one time, done by Adam — never paste the URL anywhere else):
 #   1. Vercel → Project → Settings → Git → Deploy Hooks → create a hook for the `main` branch.
@@ -18,6 +19,9 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
+      - name: Record today's prices in the price history
+        run: |
+          curl -fsS -X POST https://kyerqqlwkusedouyhkex.supabase.co/functions/v1/prices || echo "Price history not updated today; the site keeps the last readings."
       - name: Trigger a Vercel production build
         env:
           HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}

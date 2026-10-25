@@ -5,6 +5,8 @@ import { counted, factorChanges, MARGIN, MIN_SAVING, sameForLess, supportOf, unl
 import { scorePhone } from "../lib/scoring.ts";
 import { findChips, translate } from "../lib/translate.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
+import { PRICES } from "../data/prices.ts";
+import { DROP_SHOW_DAYS, priceDrop } from "../lib/prices.ts";
 
 // 1. Translator reads only what is there.
 const get = (text: string) => Object.fromEntries(translate(text).map((f) => [f.key, f.measure]));
@@ -71,3 +73,23 @@ console.log("✓ upgrade check, support and same-for-less use counted evidence o
 for (const u of unlocks(phones))
   for (const name of u.overall) assert.equal(scorePhone(phones.find((p) => p.identity.model === name)!).overall, null);
 console.log("✓ evidence ledger: unlock maths only counts phones still missing an overall score");
+
+// 6. Price drops: same configuration at the same store only, recent only, rises never flagged.
+{
+  const latest = PRICES.reduce((m, p) => (p.checked > m ? p.checked : m), "");
+  const day = (n: number) => new Date(new Date(`${latest}T00:00:00Z`).getTime() - n * 86_400_000).toISOString().slice(0, 10);
+  const base = { slug: "galaxy-s26-ultra", market: "EG" as const, store: "Samsung Egypt", url: "https://www.samsung.com/eg/x/", currency: "EGP" as const, inStock: true };
+  const now = { ...base, variant: "256 GB | 12 GB", price: 72490, checked: latest };
+  const hist = [
+    { ...base, variant: "256 GB | 12 GB", price: 76490, checked: day(9) },
+    { ...base, variant: "256 GB | 12 GB", price: 76490, checked: day(4) },
+    { ...base, variant: "256 GB | 12 GB", price: 72490, checked: day(3) },
+    { ...base, variant: "512 GB | 12 GB", price: 60000, checked: day(3) },
+  ];
+  assert.deepEqual(priceDrop(now, hist), { was: 76490, now: 72490, since: day(3), lowest: true }, "drop measured from the previous different price");
+  assert.equal(priceDrop({ ...now, price: 80000 }, hist), null, "a rise is not a drop");
+  assert.equal(priceDrop({ ...now, variant: "1 TB | 16 GB" }, hist), null, "another configuration is never compared");
+  assert.equal(priceDrop(now, hist.map((h) => ({ ...h, checked: h.price === 72490 ? day(DROP_SHOW_DAYS + 2) : day(DROP_SHOW_DAYS + 5) }))), null, "old drops stop being flagged");
+  assert.equal(priceDrop(now, []), null, "no history, no drop");
+  console.log("✓ price drops: same configuration and store only, recent only, never on a rise");
+}

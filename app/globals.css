@@ -113,6 +113,16 @@ select:focus-visible{outline:3px solid var(--focus)}
 .currency-switch select{font:600 12px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:14px;padding:4px 8px;cursor:pointer;height:28px}
 .currency-switch select:hover{border-color:var(--green)}
 @media (max-width:760px){.local-prices{grid-template-columns:1fr}.currency-switch select{padding:3px 4px;font-size:11px}}
+.local-price{margin:4px 0 14px}
+.local-price .value-big{display:inline-block;margin-right:8px}
+.price-drop{display:inline-block;font:600 12px/1.4 var(--sans);color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.local-price .price-drop{margin-left:0}
+.watch-btn{margin-top:6px;font:500 12px var(--sans);color:var(--green);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.watch-btn:hover,.watch-btn.on{border-color:var(--green)}
+.price-alerts{background:color-mix(in srgb,var(--green) 10%,var(--paper,#f5f3ed));border-bottom:1px solid var(--line);padding:10px 16px;font-size:14px}
+.price-alerts p{max-width:1180px;margin:4px auto}
+.price-alerts a{color:var(--green);border-bottom:1px solid var(--underline)}
+.price-alerts button{margin-left:8px;font:500 12px var(--sans);background:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer;color:inherit}
 .value-big{font:500 30px/1.1 var(--serif);letter-spacing:-1px;margin:4px 0 8px}
 .value-grid p{font-size:15px}
 .value-grid small{display:block;font-size:12px;color:var(--muted);margin-top:8px}

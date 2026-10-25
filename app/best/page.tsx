@@ -4,8 +4,9 @@ import { MARGIN, withinMargin } from "../../lib/compare.ts";
 import { GROUPS } from "../../lib/rubrics.ts";
 import { scorePhone } from "../../lib/scoring.ts";
 import { OG_IMAGES } from "../../lib/site.ts";
+import { Price } from "../../components/Price.tsx";
+import { CurrencyNote, TierLabel } from "../../components/Usd.tsx";
 import { CATEGORY_IDS } from "../../lib/types.ts";
-import type { PhoneData } from "../../lib/types.ts";
 
 export const metadata: Metadata = {
   title: "Best phones by budget — computed, not curated",
@@ -14,9 +15,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/best/" },
   openGraph: { title: "Best by budget | Basis", description: "The best-scoring phones on Basis in each price range.", url: "/best/", images: OG_IMAGES },
 };
-
-const price = (p: PhoneData) =>
-  `${p.pricing.converted ? "about " : ""}$${Math.round(p.pricing.launchPriceUSD as number).toLocaleString("en-US")}`;
 
 export default function BestPage() {
   // Every priced phone in a range shares a price class, so ranking them on the class scale is like for like.
@@ -44,13 +42,16 @@ export default function BestPage() {
           Computed, not curated. Within each price range, phones are ranked by their Basis scores, which rate each phone against others at a
           similar price. A pick only counts when it has at least 60% of the evidence in, and anything within {MARGIN} points is called a tie.
         </p>
+        <CurrencyNote />
       </section>
 
       {ranges.map(({ tier, rows, overall, leaders, unscored }) => (
         <section className="section section-shell" key={tier.id} aria-labelledby={`range-${tier.id}`}>
           <div className="split">
             <div>
-              <h2 id={`range-${tier.id}`}>{tier.label}</h2>
+              <h2 id={`range-${tier.id}`}>
+                <TierLabel tier={{ label: tier.label, min: tier.min, max: tier.max }} />
+              </h2>
               <p className="best-count">
                 {rows.length} phone{rows.length === 1 ? "" : "s"} on Basis
               </p>
@@ -63,7 +64,7 @@ export default function BestPage() {
                       <span className="best-rank">{i + 1}</span>
                       <a href={`/phones/${p.identity.slug}/`}>{fullName(p)}</a>
                       <span className="best-meta">
-                        {(s.overall as number).toFixed(1)} overall · {price(p)}
+                        {(s.overall as number).toFixed(1)} overall · <Price phone={p} withNote={false} inline />
                       </span>
                     </li>
                   ))}
@@ -108,8 +109,8 @@ export default function BestPage() {
 
       <section className="section section-shell">
         <p className="fine-print" style={{ maxWidth: 720 }}>
-          Prices are launch prices in US dollars; &ldquo;about&rdquo; marks an official non-US launch price converted to dollars. Local
-          prices differ. {unpriced.length} phone{unpriced.length === 1 ? " has" : "s have"} no official launch price Basis could verify (
+          Price ranges follow US launch prices; &ldquo;about&rdquo; marks an official non-US launch price converted to dollars. In SAR or
+          EGP, a phone shows its official local store price when Basis tracks one, otherwise its launch price converted and marked &asymp;. {unpriced.length} phone{unpriced.length === 1 ? " has" : "s have"} no official launch price Basis could verify (
           {unpriced.map(fullName).join(", ")}), so {unpriced.length === 1 ? "it isn't" : "they aren't"} placed in a price range here. To weigh
           phones across price ranges, use <a className="text-link" href="/find-my-phone/">Find my phone</a> or{" "}
           <a className="text-link" href="/compare/">Compare</a>, which use the full-market scale.

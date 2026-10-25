@@ -55,6 +55,14 @@ export default function Privacy() {
             showing them does not contact any store or exchange-rate service from your browser.
           </p>
 
+          <h3>Prices you watch</h3>
+          <p>
+            If you press &ldquo;Watch this price&rdquo; on a phone, your browser saves that phone, store, storage size and price on your device (local
+            storage, named <code>basis-watch</code>). Basis compares it with the prices built into the page and shows a banner if the price has
+            dropped. Nothing is sent to Basis or anyone else, there is no account or email, and you can stop watching at any time. The daily price
+            history Basis keeps is store prices only; it contains nothing about visitors.
+          </p>
+
           {ask ? (
             <>
               <h3>Ask Basis (the AI advisor)</h3>
