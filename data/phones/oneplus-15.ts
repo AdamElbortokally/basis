@@ -232,16 +232,25 @@ const phone: PhoneData = {
       status: "verified",
       note: "Dated 13 November 2025. Lists USD $899.99 (12+256GB) and $999.99 (16+512GB).",
     },
+    {
+      id: "gsmarena-review-camera",
+      name: "GSMArena — OnePlus 15 review: camera",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/oneplus_15-review-2898p5.php",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Wide (main): 50MP Sony IMX906, f/1.8, 1/1.56\", 23mm, 1.0µm, PDAF, OIS.",
+    },
   ],
   factors: {
     "main-sensor-size": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "OnePlus pages do not state the main sensor size. GSMArena's spec sheet and Android Authority list a 1/1.56-inch sensor (Sony IMX906) — not scored because it is not on a manufacturer page.",
+      value: "1/1.56-inch type",
+      measure: 0.641,
+      evidence: "Independent report",
+      reportedBy: "independent",
+      sourceId: "gsmarena-review-camera",
+      date: "2026-10",
+      note: "GSMArena's camera page names the main sensor as a 50MP Sony IMX906, 1/1.56\". Read 25 October 2026. OnePlus does not publish the sensor size.",
     },
     "telephoto-optical-zoom": {
       value: "3.5× optical (periscope)",
@@ -467,7 +476,7 @@ const phone: PhoneData = {
         "Portraits at a natural telephoto distance.",
       ],
       limitations:
-        "OnePlus does not state the main sensor size on its pages, and no DXOMARK result is available, so overall photo quality is not independently measured on Basis. The 7× zoom OnePlus advertises is a crop, not optical.",
+        "GSMArena's review names a 1/1.56-inch Sony IMX906 main sensor (OnePlus doesn't state the size), but no DXOMARK result is available, so overall photo quality is not independently measured on Basis. The 7× zoom OnePlus advertises is a crop, not optical.",
     },
     video: {
       summary:

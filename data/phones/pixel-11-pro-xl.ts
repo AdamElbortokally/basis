@@ -116,6 +116,24 @@ const phone: PhoneData = {
       status: "verified",
       note: "Review dated 2026-09-23. Its Geekbench 6 and 3DMark charts list GSMArena's own Pixel 11 Pro XL results (256GB/12GB unit): Geekbench 6 multi-core 7,535; Wild Life Extreme 3,420.",
     },
+    {
+      id: "gsmarena-specs",
+      name: "GSMArena — Google Pixel 11 Pro XL full specifications",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/google_pixel_11_pro_xl_5g-14800.php",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Tests section: Active use score 16:45h; GeekBench 7535 (v6); 3DMark 3420 (Wild Life Extreme).",
+    },
+    {
+      id: "gsmarena-review-performance",
+      name: "GSMArena — Google Pixel 11 Pro XL review: performance",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/google_pixel_11_pro_xl-review-2994p4.php",
+      accessed: "2026-10",
+      status: "verified",
+      note: "Updated 5 Sept 2026 after new runs. Wild Life Extreme Stress Test screenshot: best loop 3,420, lowest 2,443, stability 71.4%.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -205,13 +223,13 @@ const phone: PhoneData = {
       note: "Taken from the comparison chart in GSMArena's iPhone 18 Pro Max review, labelled 'Wild Life Extreme (Highest)'. GSMArena's own Pixel 11 Pro XL review could not be opened from Basis's network.",
     },
     "sustained-performance": {
-      value: "Not yet measured by a Basis source",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "No 3DMark Wild Life Extreme Stress Test stability % for the Pro XL could be confirmed (checked 2026-10). HotHardware's 62.5% is from the non-Extreme Wild Life Stress Test and is not scored.",
+      value: "71.4% GPU stress-test stability",
+      measure: 71.4,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-review-performance",
+      date: "2026-09-05",
+      note: "3DMark Wild Life Extreme Stress Test screenshot in GSMArena's review (Pixel 11 Pro XL): best loop 3,420, lowest loop 2,443, stability 71.4%. GSMArena re-ran the test after early units throttled more; this is the updated result.",
     },
     "display-size": {
       value: "6.8 inches",
@@ -283,13 +301,13 @@ const phone: PhoneData = {
       date: "2026-08",
     },
     "independent-endurance": {
-      value: "Not yet measured by a Basis source",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena's Active Use test could not be opened (checked 2026-10).",
+      value: "GSMArena Active Use Score: 16:45h",
+      measure: 16.75,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-specs",
+      date: "2026-10",
+      note: "Figure from the Tests section of GSMArena's spec page (checked 25 October 2026); the date is when Basis read it.",
     },
     "esim-support": {
       value: "US: eSIM only (dual eSIM)",
@@ -363,7 +381,7 @@ const phone: PhoneData = {
         bestFor: "Casual gamers who value a large display",
       },
       scenarios: ["Casual and mid-weight games on a large screen", "Games that benefit from a 120Hz display"],
-      limitations: "Graphics performance is among the lowest of phones at this price on Basis (only the Pixel 10 Pro XL measured lower), and stress-test stability is still pending; the vapor chamber is a manufacturer claim.",
+      limitations: "Graphics performance is among the lowest of phones at this price on Basis (only the Pixel 10 Pro XL measured lower), though it kept 71.4% in GSMArena's updated stress test; the vapor chamber is a manufacturer claim.",
     },
     productivity: {
       summary: "A 6.8-inch screen, 256GB base storage and seven years of updates.",
@@ -378,7 +396,7 @@ const phone: PhoneData = {
       limitations: "Geekbench 6 multi-core is 7,535 (GSMArena), behind Snapdragon and Apple flagships. Base RAM is 12GB; 16GB needs the 512GB model.",
     },
     battery: {
-      summary: "A 5,115 mAh battery with 45W wired and 25W magnetic wireless charging; endurance not yet independently measured.",
+      summary: "A 5,115 mAh battery with 45W wired and 25W magnetic wireless charging; GSMArena measured an Active Use Score of 16:45h.",
       chain: {
         spec: "5,115 mAh typical, 45W wired, 25W Qi2.2",
         hardware: "Large battery in a 6.8-inch body",
@@ -387,7 +405,7 @@ const phone: PhoneData = {
         bestFor: "People who want quick charging and a big battery",
       },
       scenarios: ["A quick top-up before heading out", "Charging on a 25W magnetic stand"],
-      limitations: "No independent endurance test in Basis yet, and no charger in the box.",
+      limitations: "No charger in the box.",
     },
   },
   strengths: [

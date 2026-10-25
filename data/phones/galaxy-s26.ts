@@ -273,13 +273,13 @@ const phone: PhoneData = {
       variants: [{ label: "DXOMARK overview text", value: "147", sourceId: "dxomark" }],
     },
     "max-4k-framerate": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung's base-model video specs were not on the pages Basis could read. GSMArena's spec database lists 4K at 30/60fps — not scored.",
+      value: "4K at up to 120fps (slow motion)",
+      measure: 120,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-uk-specs",
+      date: "2026-10",
+      note: "Samsung UK spec table (Galaxy S26 selected): Video Recording Resolution UHD 8K@30fps; Slow Motion \"240fps @FHD, 120fps @FHD, 120fps @UHD\". UHD is 4K, so 4K is available at up to 120fps in slow motion.",
     },
     "pro-video-formats": {
       value: "Data pending",
@@ -325,13 +325,13 @@ const phone: PhoneData = {
       note: "GSMArena's own test of an Exynos 2600 unit; the same 7,230 figure appears in the tests section of GSMArena's spec page. Snapdragon 8 Elite Gen 5 (US/China) units were not tested by Basis sources. Notebookcheck's 3DMark results could not be read by Basis.",
     },
     "sustained-performance": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "No 3DMark Wild Life Extreme Stress Test stability % was readable in Basis sources. GSMArena reports 'more than 50%' performance loss in its GPU stress test (Exynos unit), and Notebookcheck's table of contents notes 'significant performance dips under sustained load' — not scored.",
+      value: "49.4% GPU stress-test stability",
+      measure: 49.4,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-review-performance",
+      date: "2026-03-06",
+      note: "3DMark Wild Life Extreme Stress Test screenshot in GSMArena's review (SM-S942B, Exynos 2600): best loop 7,230, lowest loop 3,570, stability 49.4%. Snapdragon units were not measured in Basis sources.",
     },
     "display-size": {
       value: "6.3 inches",
@@ -481,7 +481,7 @@ const phone: PhoneData = {
       },
       scenarios: ["Recording kids' events and trips", "Short clips for social media"],
       limitations:
-        "Maximum 4K frame rate and pro formats are Data pending: Samsung's base-model video specs were not confirmed, and APV is limited to the S26 Ultra.",
+        "Samsung lists 4K at up to 120fps in slow motion; pro formats are Data pending, and APV is limited to the S26 Ultra.",
     },
     gaming: {
       summary:
@@ -495,7 +495,7 @@ const phone: PhoneData = {
       },
       scenarios: ["A 15-minute match of a demanding 3D game", "Lighter games at 120Hz"],
       limitations:
-        "Stress-test stability % is Data pending; GSMArena reports more than 50% GPU loss in its stress test. Snapdragon (US/China) units were not independently measured in Basis sources.",
+        "It kept 49.4% of its graphics performance in GSMArena's stress test (Exynos unit). Snapdragon (US/China) units were not independently measured in Basis sources.",
     },
     productivity: {
       summary:
