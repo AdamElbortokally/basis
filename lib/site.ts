@@ -32,6 +32,7 @@ const ASK = SITE.askBasis ? [{ href: "/ask/", label: "Ask Basis" }] : [];
 
 export const NAV = [
   { href: "/phones/", label: "Phones" },
+  { href: "/best/", label: "Best by budget" },
   { href: "/compare/", label: "Compare" },
   { href: "/find-my-phone/", label: "Find my phone" },
   ...ASK,
@@ -40,6 +41,7 @@ export const NAV = [
 
 export const FOOTER_NAV = [
   { href: "/phones/", label: "Phones" },
+  { href: "/best/", label: "Best by budget" },
   { href: "/compare/", label: "Compare" },
   { href: "/find-my-phone/", label: "Find my phone" },
   ...ASK,
