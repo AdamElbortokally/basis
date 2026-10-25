@@ -95,11 +95,15 @@ export default async function PhonePage({ params }: Props) {
               <li>
                 <b>Best for:</b>
               </li>
-              {s.topUseCases.map((c) => (
-                <li key={c}>
-                  {USE_NAMES[c]} · {s.groups[c].confident?.toFixed(1)}
-                </li>
-              ))}
+              {s.topUseCases.length ? (
+                s.topUseCases.map((c) => (
+                  <li key={c}>
+                    {USE_NAMES[c]} · {s.groups[c].confident?.toFixed(1)}
+                  </li>
+                ))
+              ) : (
+                <li>Not enough evidence yet</li>
+              )}
             </ul>
             <div className="overall">
               <strong>{s.overall?.toFixed(1) ?? "—"}</strong>
