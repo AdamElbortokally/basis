@@ -88,6 +88,18 @@ select:focus-visible{outline:3px solid var(--focus)}
 /* Long-term value on phone pages */
 .value-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .value-grid article{border-top:1px solid var(--line);padding-top:12px}
+.value-wide{grid-column:1/-1}
+.local-prices{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:6px 0 10px}
+.local-prices b{display:block;font:500 18px var(--serif)}
+.local-prices p{margin:4px 0 8px}
+.local-prices small,.value-wide>small{display:block;font-size:12px;color:var(--muted)}
+.local-prices a,.value-wide>small a{color:var(--green);border-bottom:1px solid var(--underline)}
+/* Prices in the visitor's currency */
+.price-view small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.price-view small a{color:inherit;border-bottom:1px solid var(--underline)}
+.currency-switch select{font:600 12px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:14px;padding:4px 8px;cursor:pointer;height:28px}
+.currency-switch select:hover{border-color:var(--green)}
+@media (max-width:760px){.local-prices{grid-template-columns:1fr}.currency-switch select{padding:3px 4px;font-size:11px}}
 .value-big{font:500 30px/1.1 var(--serif);letter-spacing:-1px;margin:4px 0 8px}
 .value-grid p{font-size:15px}
 .value-grid small{display:block;font-size:12px;color:var(--muted);margin-top:8px}

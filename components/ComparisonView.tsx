@@ -3,6 +3,7 @@
 // and by the live picker on /compare/, which renders it in the browser.
 import { Badge, Meter } from "./Evidence.tsx";
 import { PhoneIllustration } from "./PhoneIllustration.tsx";
+import { Price } from "./Price.tsx";
 import { compare } from "../lib/compare.ts";
 import { formatMonth } from "../lib/phones.ts";
 import { FACTORS } from "../lib/rubrics.ts";
@@ -62,7 +63,9 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
                 <h2 style={{ font: "500 30px/1 var(--serif)", letterSpacing: "-1px", margin: "6px 0" }}>
                   <a href={`/phones/${p.identity.slug}/`}>{p.identity.model}</a>
                 </h2>
-                <p>{p.pricing.display}</p>
+                <p>
+                  <Price phone={p} />
+                </p>
                 <p className="big">
                   {s.overall?.toFixed(1) ?? "—"}{" "}
                   <small style={{ fontSize: 13, color: "var(--muted)" }}>

@@ -4,6 +4,7 @@ import { GROUPS } from "../lib/rubrics.ts";
 import { assessmentLabel, scorePhone } from "../lib/scoring.ts";
 import { Meter } from "./Evidence.tsx";
 import { PhoneIllustration } from "./PhoneIllustration.tsx";
+import { Price } from "./Price.tsx";
 
 export function PhoneCard({ phone, compact = false }: { phone: PhoneData; compact?: boolean }) {
   const s = scorePhone(phone, "class");
@@ -12,7 +13,9 @@ export function PhoneCard({ phone, compact = false }: { phone: PhoneData; compac
       <PhoneIllustration phone={phone} size="small" />
       <p className="brandline">{phone.identity.brand}</p>
       <h3>{phone.identity.model}</h3>
-      <p className="price">{phone.pricing.display}</p>
+      <p className="price">
+        <Price phone={phone} withNote={false} />
+      </p>
       {!compact ? (
         <p className="assess">
           <b>{s.overall?.toFixed(1) ?? "—"}</b> overall · {assessmentLabel(s.overall, s)}

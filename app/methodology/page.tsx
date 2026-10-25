@@ -67,6 +67,18 @@ export default function Methodology() {
               The overall read on a phone page is the plain mean of its five use-case scores. Every score on the site opens a &ldquo;How
               this score was calculated&rdquo; panel with the actual numbers.
             </p>
+            <h3 id="prices">Local prices and currencies</h3>
+            <p>
+              Choose SAR or EGP in the header to see prices for Saudi Arabia or Egypt. Basis shows a local price only when it comes from the
+              brand&rsquo;s own official store: every time the site updates (at least daily), it reads the price that store page publishes in its
+              structured product data, for the cheapest in-stock configuration, and records the date. It only reads pages the store&rsquo;s
+              robots.txt allows, and never shops, marketplaces or forums. A price that hasn&rsquo;t been re-confirmed for three weeks is hidden.
+            </p>
+            <p>
+              Where no official local price is tracked, Basis converts the US launch price at a dated exchange rate (from ExchangeRate-API) and says
+              so. That is a conversion, not a local price: taxes and import costs mean shop prices can be quite different. Prices never affect any
+              score except Value, which always uses the launch price.
+            </p>
             <h3 id="price-classes">Scored against phones at a similar price</h3>
             <p>
               A $300 phone shouldn&rsquo;t read as a failure because it isn&rsquo;t a $1,300 flagship. So a phone&rsquo;s own page rates it

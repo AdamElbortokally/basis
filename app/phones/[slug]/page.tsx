@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import { EvidenceLegend, Meter } from "../../../components/Evidence.tsx";
 import { Matcher } from "../../../components/Matcher.tsx";
 import { PhoneIllustration } from "../../../components/PhoneIllustration.tsx";
+import { Price } from "../../../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../../../components/Scores.tsx";
 import { TermText } from "../../../components/Term.tsx";
 import { formatDate, formatMonth, fullName, getPhone, matcherPhones, phones, priceTier } from "../../../lib/phones.ts";
 import { sameForLess, supportOf } from "../../../lib/insights.ts";
+import { MARKETS, MAX_PRICE_AGE_DAYS, localPrices, money, rateFor } from "../../../lib/prices.ts";
 import { assessmentLabel, scorePhone } from "../../../lib/scoring.ts";
 import { OG_IMAGES, SITE } from "../../../lib/site.ts";
 import { CATEGORY_IDS } from "../../../lib/types.ts";
@@ -77,7 +79,7 @@ export default async function PhonePage({ params }: Props) {
             <p className="brand">{p.identity.brand}</p>
             <h1 id="phone-title">{p.identity.model}</h1>
             <p className="meta">
-              {p.pricing.display} · Released {formatDate(p.identity.released)}
+              <Price phone={p} withNote={false} /> · Released {formatDate(p.identity.released)}
               {releaseSrc?.url ? (
                 <>
                   {" "}
@@ -177,14 +179,61 @@ export default async function PhonePage({ params }: Props) {
         <ScoreGrid groups={cats} />
       </section>
 
-      {support || savings.length ? (
-        <section className="section section-shell" aria-labelledby="value-title">
+      <section className="section section-shell" aria-labelledby="value-title">
           <div className="split">
             <div>
               <p className="eyebrow">Long-term value</p>
-              <h2 id="value-title">How long it lasts, and what it costs to match.</h2>
+              <h2 id="value-title">What it costs, how long it lasts, and what matches it for less.</h2>
             </div>
             <div className="value-grid">
+              <article className="value-wide">
+                <p className="detail-label" id="prices">Prices in Egypt and Saudi Arabia</p>
+                <div className="local-prices">
+                  {(["EG", "SA"] as const).map((m) => {
+                    const list = localPrices(p.identity.slug, m);
+                    const cur = MARKETS[m].currency;
+                    const rate = rateFor(cur);
+                    return (
+                      <div key={m}>
+                        <b>{MARKETS[m].name}</b>
+                        {list.length ? (
+                          list.map((x) => (
+                            <p key={x.url}>
+                              <span className="value-big">{money(x.price, cur)}</span>
+                              <small>
+                                {x.variant}
+                                {x.inStock ? "" : ", out of stock"} at{" "}
+                                <a href={x.url} target="_blank" rel="noopener noreferrer">
+                                  {x.store}
+                                </a>{" "}
+                                · checked {formatDate(x.checked)}
+                              </small>
+                            </p>
+                          ))
+                        ) : (
+                          <p>
+                            No official-store price tracked yet.
+                            {p.pricing.launchPriceUSD !== null && rate ? (
+                              <small>
+                                The US launch price converts to about {money(p.pricing.launchPriceUSD * rate.perUSD, cur)} at {rate.perUSD} {cur}/USD (
+                                {formatDate(rate.asOf)}) — a conversion, not a local price; local prices can differ a lot because of taxes and import costs.
+                              </small>
+                            ) : null}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+                <small>
+                  Read automatically from official brand stores on every site update; a price not re-confirmed within {MAX_PRICE_AGE_DAYS} days is hidden. Exchange rates by{" "}
+                  <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">
+                    ExchangeRate-API
+                  </a>
+                  .{" "}
+                  <a href="/methodology/#prices">How prices are tracked</a>
+                </small>
+              </article>
               <article>
                 <p className="detail-label">Supported until</p>
                 {support ? (
@@ -225,7 +274,6 @@ export default async function PhonePage({ params }: Props) {
             </div>
           </div>
         </section>
-      ) : null}
 
       <section id="fit" className="matcher" aria-labelledby="fit-title">
         <div className="matcher-inner section-shell">

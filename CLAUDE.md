@@ -59,6 +59,7 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
 - **`lib/rubrics.ts`:** every factor, rubric and weight. Priority groups are photography, video, gaming, productivity, battery, travel, ai and value.
 - **`lib/scoring.ts`:** the only place scores are computed.
 - **Price classes:** phone pages and cards score each phone against its own price class (`scorePhone(p, "class")`, anchors in each rubric's `classBest`, class from `classOf`). Comparisons across classes, Find My Phone and Ask Basis use the full-market scale. Classes are never shown as labels.
+- **Local prices & currencies:** `data/price-sources.ts` lists official-store pages (official brand stores only; validated). Every build runs `npm run prices` (`scripts/update-fx.ts`, `scripts/update-prices.ts`), which rewrites the dated snapshots `data/fx.ts` and `data/prices.ts` and keeps the last good figure on failure. `.github/workflows/daily-prices.yml` triggers a daily Vercel rebuild once Adam adds the `VERCEL_DEPLOY_HOOK` secret. The header currency picker (USD/SAR/EGP) is saved in local storage (`basis-currency`), listed on the cookie and privacy pages.
 - **Evidence coverage:** scores with under 60% coverage (`MIN_COVERAGE`) are "provisional." They never rank and never win comparisons.
 - **`lib/matcher.ts`, `lib/compare.ts`:** Find My Phone and comparisons. `components/LiveCompare.tsx` handles picking any two phones on `/compare/`.
 - **`lib/understand.ts`:** the "describe what you need" box. It turns plain words into priorities and filters, with every step shown.

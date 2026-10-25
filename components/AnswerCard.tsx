@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { reasonsFor } from "../lib/explain.ts";
 import { matchPhones } from "../lib/matcher.ts";
 import { GROUPS } from "../lib/rubrics.ts";
+import { Price } from "./Price.tsx";
 import type { MatchFilters, Selection } from "../lib/matcher.ts";
 import type { PhoneData, PriorityId } from "../lib/types.ts";
 
@@ -100,7 +101,7 @@ export function AnswerCard({
             <span className="fit">{best.fit}% fit</span>
           </h3>
           <p className="need-price">
-            {best.phone.pricing.display}
+            <Price phone={best.phone} />
             {result.ranked.length > 1 ? ` · #1 of ${result.ranked.length} phones${hasFilters ? " that match" : ""}` : ""}
           </p>
           {gaps(best).length ? (
