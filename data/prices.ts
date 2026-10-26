@@ -11,7 +11,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -22,29 +22,29 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-fe",
     "market": "EG",
     "store": "Samsung Egypt",
     "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
-    "price": 40400,
+    "price": 41620,
     "currency": "EGP",
     "variant": "256 GB | 8 GB",
-    "inStock": false,
-    "checked": "2026-10-25"
+    "inStock": true,
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-fe",
     "market": "EG",
     "store": "Samsung Egypt",
     "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
-    "price": 50600,
+    "price": 52100,
     "currency": "EGP",
     "variant": "512 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -55,7 +55,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -66,7 +66,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -77,7 +77,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26",
@@ -88,7 +88,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26",
@@ -99,7 +99,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -110,7 +110,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -121,7 +121,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -132,7 +132,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "128 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -143,7 +143,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -154,40 +154,40 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-ultra",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26-ultra/buy/",
-    "price": 5899,
+    "price": 4599,
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-ultra",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26-ultra/buy/",
-    "price": 6699,
+    "price": 5099,
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s26-ultra",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26-ultra/buy/",
-    "price": 8299,
+    "price": 6299,
     "currency": "SAR",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -198,7 +198,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256GB | 12GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -209,7 +209,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512GB | 12GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -220,7 +220,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1TB | 12GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -231,7 +231,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -242,7 +242,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -253,7 +253,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-z-flip8",
@@ -264,7 +264,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   },
   {
     "slug": "galaxy-z-flip8",
@@ -275,6 +275,6 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-25"
+    "checked": "2026-10-26"
   }
 ];

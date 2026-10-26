@@ -1,83 +1,97 @@
-import type { GroupScore } from "../lib/scoring.ts";
+import { t, type Locale } from "../lib/i18n.ts";
+import { classNote, exclusion, explanation, factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
+import { MIN_COVERAGE, type GroupScore } from "../lib/scoring.ts";
 import { formatDate } from "../lib/phones.ts";
 import { Badge, Meter } from "./Evidence.tsx";
 import { Tip } from "./Tip.tsx";
 
-export function ScoreNumber({ group, align }: { group: GroupScore; align?: "left" | "right" }) {
+export function ScoreNumber({ group, locale, align }: { group: GroupScore; locale: Locale; align?: "left" | "right" }) {
+  const name = groupName(locale, group.id);
   return (
     <Tip
       label={group.score === null ? <span className="na">—</span> : <strong className={group.provisional ? "provisional" : undefined}>{group.score.toFixed(1)}</strong>}
-      title={`${group.name} score`}
+      title={t(locale, "{name} score", { name })}
       plain
       align={align}
-      ariaLabel={`${group.name}: ${group.score === null ? "not scored" : `${group.score.toFixed(1)} out of 10${group.provisional ? ", provisional" : ""}`}. Explain this score`}
+      ariaLabel={t(locale, "{name}: {value}. Explain this score", {
+        name,
+        value:
+          group.score === null
+            ? t(locale, "not scored")
+            : t(locale, group.provisional ? "{s} out of 10, provisional" : "{s} out of 10", { s: group.score.toFixed(1) }),
+      })}
     >
-      {group.explanation}
+      {explanation(locale, group, MIN_COVERAGE)}
     </Tip>
   );
 }
 
-export function ScoreGrid({ groups }: { groups: GroupScore[] }) {
+export function ScoreGrid({ groups, locale }: { groups: GroupScore[]; locale: Locale }) {
   return (
     <div className="score-grid">
       {groups.map((g, i) => (
         <article className="score" key={g.id}>
-          <span>{g.name}</span>
-          <ScoreNumber group={g} align={i >= groups.length - 2 ? "right" : "left"} />
-          <small>{g.score === null ? "not scored yet" : g.provisional ? "/10 · provisional" : "/10 · computed"}</small>
+          <span>{groupName(locale, g.id)}</span>
+          <ScoreNumber group={g} locale={locale} align={i >= groups.length - 2 ? (locale === "ar" ? "left" : "right") : locale === "ar" ? "right" : "left"} />
+          <small>{g.score === null ? t(locale, "not scored yet") : g.provisional ? t(locale, "/10 · provisional") : t(locale, "/10 · computed")}</small>
           <div className="bar" aria-hidden="true">
             <i className={g.provisional ? "provisional" : undefined} style={{ width: `${(g.score ?? 0) * 10}%` }} />
           </div>
-          <em>Evidence coverage: {g.coverage}%</em>
+          <em>{t(locale, "Evidence coverage: {c}%", { c: g.coverage })}</em>
         </article>
       ))}
     </div>
   );
 }
 
-export function CalcPanel({ group }: { group: GroupScore }) {
+export function CalcPanel({ group, locale }: { group: GroupScore; locale: Locale }) {
   const excluded = group.factors.filter((f) => !f.counted);
   return (
     <div className="calc">
-      <p className="detail-label">How this score was calculated</p>
+      <p className="detail-label">{t(locale, "How this score was calculated")}</p>
       <p>
-        Score = Σ(weight × factor rating) ÷ Σ(weights of evidenced factors). Each factor rating comes from a fixed rubric shared by
-        every phone; pending factors are left out of the score and lower evidence coverage instead.
+        {t(
+          locale,
+          "Score = Σ(weight × factor rating) ÷ Σ(weights of evidenced factors). Each factor rating comes from a fixed rubric shared by every phone; pending factors are left out of the score and lower evidence coverage instead.",
+        )}
       </p>
-      <code>{group.formula}</code>
+      <code dir="ltr">{locale === "en" || group.score !== null ? group.formula : t(locale, group.formula)}</code>
       <p>
-        Evidence coverage = evidenced weight ÷ total weight = {group.factors.filter((f) => f.counted).reduce((s, f) => s + f.weight, 0)} ÷{" "}
-        {group.factors.reduce((s, f) => s + f.weight, 0)} = <b>{group.coverage}%</b>
+        {t(locale, "Evidence coverage = evidenced weight ÷ total weight =")}{" "}
+        <span dir="ltr">
+          {group.factors.filter((f) => f.counted).reduce((s, f) => s + f.weight, 0)} ÷ {group.factors.reduce((s, f) => s + f.weight, 0)} ={" "}
+          <b>{group.coverage}%</b>
+        </span>
       </p>
       <ul>
         {group.factors.map((f) => (
           <li key={f.key}>
-            <b>{f.definition.name}</b> ({f.weight}%): {f.definition.rubricNote}
-            {f.classNote ? ` ${f.classNote}` : ""}
+            <b>{factorName(locale, f.key)}</b> ({f.weight}%): {rubricNote(locale, f.key)}
+            {f.classNote ? ` ${classNote(locale, f.classNote)}` : ""}
           </li>
         ))}
       </ul>
       {excluded.length ? (
         <p className="warnline">
-          Excluded: {excluded.map((f) => `${f.definition.name} — ${f.exclusion}`).join(" · ")}
+          {t(locale, "Excluded:")} {excluded.map((f) => `${factorName(locale, f.key)} — ${exclusion(locale, f.exclusion)}`).join(" · ")}
         </p>
       ) : null}
     </div>
   );
 }
 
-export function EvidenceTable({ group }: { group: GroupScore }) {
+export function EvidenceTable({ group, locale }: { group: GroupScore; locale: Locale }) {
   return (
-    <div className="table-wrap" tabIndex={0} role="region" aria-label={`${group.name} evidence table`}>
+    <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "{name} evidence table", { name: groupName(locale, group.id) })}>
       <table>
         <thead>
           <tr>
-            <th scope="col">Factor</th>
-            <th scope="col">Weight</th>
-            <th scope="col">Value</th>
-            <th scope="col">Rating</th>
-            <th scope="col">Evidence</th>
-            <th scope="col">Source</th>
+            <th scope="col">{t(locale, "Factor")}</th>
+            <th scope="col">{t(locale, "Weight")}</th>
+            <th scope="col">{t(locale, "Value")}</th>
+            <th scope="col">{t(locale, "Rating")}</th>
+            <th scope="col">{t(locale, "Evidence")}</th>
+            <th scope="col">{t(locale, "Source")}</th>
           </tr>
         </thead>
         <tbody>
@@ -86,12 +100,12 @@ export function EvidenceTable({ group }: { group: GroupScore }) {
             return (
               <tr key={f.key} className={f.counted ? "" : "excluded"}>
                 <td>
-                  {f.definition.name}
-                  <small>{f.definition.meaning}</small>
+                  {factorName(locale, f.key)}
+                  <small>{factorMeaning(locale, f.key)}</small>
                 </td>
                 <td className="num">{f.weight}%</td>
                 <td>
-                  {e ? e.value : "Not entered"}
+                  {e ? e.value : t(locale, "Not entered")}
                   {e?.variants?.map((v) => (
                     <span className="variant" key={v.label}>
                       {v.label}: {v.value}
@@ -101,10 +115,16 @@ export function EvidenceTable({ group }: { group: GroupScore }) {
                 </td>
                 <td className="num">{f.rating === null ? "—" : <span className="rating">{f.rating.toFixed(1)}</span>}</td>
                 <td>
-                  <Badge type={f.counted ? e!.evidence : "Data pending"} />
-                  {e && !f.counted && e.evidence !== "Data pending" ? <small>{f.exclusion}</small> : null}
+                  <Badge type={f.counted ? e!.evidence : "Data pending"} locale={locale} />
+                  {e && !f.counted && e.evidence !== "Data pending" ? <small>{exclusion(locale, f.exclusion)}</small> : null}
                   {e && f.counted ? (
-                    <small>{e.reportedBy === "manufacturer" ? "Manufacturer-reported" : e.reportedBy === "independent" ? "Independently measured" : "Basis"}</small>
+                    <small>
+                      {e.reportedBy === "manufacturer"
+                        ? t(locale, "Manufacturer-reported")
+                        : e.reportedBy === "independent"
+                          ? t(locale, "Independently measured")
+                          : "Basis"}
+                    </small>
                   ) : null}
                 </td>
                 <td>
@@ -116,10 +136,10 @@ export function EvidenceTable({ group }: { group: GroupScore }) {
                         </a>
                       ) : (
                         <span>
-                          {f.source.name} <span className="status-unavail">(unavailable)</span>
+                          {f.source.name} <span className="status-unavail">({t(locale, "unavailable")})</span>
                         </span>
                       )}
-                      <small>{formatDate(e?.date ?? null)}</small>
+                      <small>{formatDate(e?.date ?? null, locale)}</small>
                     </>
                   ) : (
                     "—"
@@ -134,6 +154,6 @@ export function EvidenceTable({ group }: { group: GroupScore }) {
   );
 }
 
-export function GroupMeter({ group, dark }: { group: GroupScore; dark?: boolean }) {
-  return <Meter value={group.coverage} dark={dark} />;
+export function GroupMeter({ group, locale, dark }: { group: GroupScore; locale: Locale; dark?: boolean }) {
+  return <Meter value={group.coverage} locale={locale} dark={dark} />;
 }

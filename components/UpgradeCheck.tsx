@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { supportOf, upgrade } from "../lib/insights.ts";
 import { useCurrency } from "../lib/currency.ts";
+import { arrow, href, t } from "../lib/i18n.ts";
+import { useLocale } from "../lib/locale.tsx";
 import { fullName } from "../lib/names.ts";
 import { usdIn } from "../lib/prices.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -16,7 +18,8 @@ const VERDICT = { gain: "Better", loss: "Worse", same: "About the same", unknown
  */
 export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
   const currency = useCurrency();
-  const usd = (n: number) => usdIn(Math.abs(n), currency);
+  const locale = useLocale();
+  const usd = (n: number) => usdIn(Math.abs(n), currency, {}, locale);
   const options = useMemo(() => [...phones].sort((a, b) => fullName(a).localeCompare(fullName(b))), [phones]);
   const [from, setFrom] = useState(options.find((p) => p.identity.slug === "iphone-17-pro")?.identity.slug ?? options[0]?.identity.slug ?? "");
   const [to, setTo] = useState(options.find((p) => p.identity.slug === "iphone-18-pro")?.identity.slug ?? options[1]?.identity.slug ?? "");
@@ -25,19 +28,19 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
     const q = new URLSearchParams(window.location.search);
     const known = (s: string | null): s is string => !!s && options.some((p) => p.identity.slug === s);
     const f = q.get("from");
-    const t = q.get("to");
+    const target = q.get("to");
     if (known(f)) setFrom(f);
-    if (known(t)) setTo(t);
+    if (known(target)) setTo(target);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const choose = (f: string, t: string) => {
+  const choose = (f: string, target: string) => {
     setFrom(f);
-    setTo(t);
+    setTo(target);
     try {
       const url = new URL(window.location.href);
       url.searchParams.set("from", f);
-      url.searchParams.set("to", t);
+      url.searchParams.set("to", target);
       window.history.replaceState(null, "", url);
     } catch {
       /* address bar update is a convenience only */
@@ -46,16 +49,16 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
 
   const a = options.find((p) => p.identity.slug === from);
   const b = options.find((p) => p.identity.slug === to);
-  const r = a && b && a !== b ? upgrade(a, b) : null;
-  const sa = a ? supportOf(a) : null;
-  const sb = b ? supportOf(b) : null;
+  const r = a && b && a !== b ? upgrade(a, b, locale) : null;
+  const sa = a ? supportOf(a, locale) : null;
+  const sb = b ? supportOf(b, locale) : null;
   const count = (tone: string) => r?.areas.filter((x) => x.tone === tone).length ?? 0;
 
   return (
     <div className="upgrade">
       <div className="compare-picker live">
         <label>
-          The phone you have
+          {t(locale, "The phone you have")}
           <select value={from} onChange={(e) => choose(e.target.value, to)}>
             {options.map((p) => (
               <option key={p.identity.slug} value={p.identity.slug}>
@@ -64,11 +67,11 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
             ))}
           </select>
         </label>
-        <button type="button" className="vs swap" onClick={() => choose(to, from)} aria-label="Swap the two phones" title="Swap">
-          → ⇄
+        <button type="button" className="vs swap" onClick={() => choose(to, from)} aria-label={t(locale, "Swap the two phones")} title={t(locale, "Swap")}>
+          {arrow(locale)} ⇄
         </button>
         <label>
-          The phone you&rsquo;re considering
+          {t(locale, "The phone you're considering")}
           <select value={to} onChange={(e) => choose(from, e.target.value)}>
             {options.map((p) => (
               <option key={p.identity.slug} value={p.identity.slug}>
@@ -80,19 +83,29 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
       </div>
 
       {!r || !a || !b ? (
-        <p className="warnline">Choose two different phones.</p>
+        <p className="warnline">{t(locale, "Choose two different phones.")}</p>
       ) : (
         <div className="upgrade-result" aria-live="polite">
-          <p className="result-label">Moving from the {a.identity.model} to the {b.identity.model}</p>
+          <p className="result-label">{t(locale, "Moving from the {a} to the {b}", { a: a.identity.model, b: b.identity.model })}</p>
           <h3 className="upgrade-headline">
-            {count("gain")} better · {count("loss")} worse · {count("same")} about the same
-            {count("unknown") ? ` · ${count("unknown")} not enough evidence` : ""}
+            {t(locale, "{g} better · {l} worse · {s} about the same", { g: count("gain"), l: count("loss"), s: count("same") })}
+            {count("unknown") ? ` · ${t(locale, "{n} not enough evidence", { n: count("unknown") })}` : ""}
           </h3>
           {r.priceGap !== null ? (
             <p className="upgrade-price">
               {r.priceGap === 0
-                ? "Same launch price."
-                : `${r.priceGap > 0 ? `${usd(r.priceGap)} more` : `${usd(r.priceGap)} less`} at launch${r.priceConverted ? " (at least one price is converted from a non-US launch price)" : ""}.`}
+                ? t(locale, "Same launch price.")
+                : t(
+                    locale,
+                    r.priceGap > 0
+                      ? r.priceConverted
+                        ? "{price} more at launch (at least one price is converted from a non-US launch price)."
+                        : "{price} more at launch."
+                      : r.priceConverted
+                        ? "{price} less at launch (at least one price is converted from a non-US launch price)."
+                        : "{price} less at launch.",
+                    { price: usd(r.priceGap) },
+                  )}
             </p>
           ) : null}
 
@@ -100,9 +113,9 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
             {r.areas.map((x) => (
               <li key={x.id} className={`tone-${x.tone}`}>
                 <b>{x.name}</b>
-                <span>{VERDICT[x.tone]}</span>
+                <span>{t(locale, VERDICT[x.tone])}</span>
                 <small>
-                  {x.from?.toFixed(1) ?? "—"} → {x.to?.toFixed(1) ?? "—"}
+                  {x.from?.toFixed(1) ?? "—"} {arrow(locale)} {x.to?.toFixed(1) ?? "—"}
                 </small>
               </li>
             ))}
@@ -110,7 +123,7 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
 
           <div className="upgrade-lists">
             <div>
-              <p className="detail-label">What you gain</p>
+              <p className="detail-label">{t(locale, "What you gain")}</p>
               {r.gains.length ? (
                 <ul>
                   {r.gains.map((c) => (
@@ -118,11 +131,11 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
                   ))}
                 </ul>
               ) : (
-                <p className="best-none">No measured or listed gains on the factors both phones have evidence for.</p>
+                <p className="best-none">{t(locale, "No measured or listed gains on the factors both phones have evidence for.")}</p>
               )}
             </div>
             <div>
-              <p className="detail-label warn">What you give up</p>
+              <p className="detail-label warn">{t(locale, "What you give up")}</p>
               {r.losses.length ? (
                 <ul>
                   {r.losses.map((c) => (
@@ -130,20 +143,32 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
                   ))}
                 </ul>
               ) : (
-                <p className="best-none">Nothing measurable gets worse on the factors both phones have evidence for.</p>
+                <p className="best-none">{t(locale, "Nothing measurable gets worse on the factors both phones have evidence for.")}</p>
               )}
             </div>
           </div>
 
           <p className="upgrade-support">
-            <b>Updates:</b> {sa ? `the ${a.identity.model} is promised updates until about ${sa.until}` : `the ${a.identity.model} has no written update promise on Basis`}
-            ; {sb ? `the ${b.identity.model} until about ${sb.until}` : `the ${b.identity.model} has no written update promise on Basis`}.
+            <b>{t(locale, "Updates:")}</b>{" "}
+            {sa
+              ? t(locale, "the {phone} is promised updates until about {date}", { phone: a.identity.model, date: sa.until })
+              : t(locale, "the {phone} has no written update promise on Basis", { phone: a.identity.model })}
+            {locale === "ar" ? "؛ " : "; "}
+            {sb
+              ? t(locale, "the {phone} until about {date}", { phone: b.identity.model, date: sb.until })
+              : t(locale, "the {phone} has no written update promise on Basis", { phone: b.identity.model })}
+            .
           </p>
           <p className="fine-print">
-            Area verdicts use the full-market scale and the same 0.3-point margin as comparisons. Specific changes only list factors where
-            both phones have verified evidence, so something missing here may simply not be measured yet.{" "}
-            <a className="text-link" href={`/compare/?a=${encodeURIComponent(a.identity.slug)}&b=${encodeURIComponent(b.identity.slug)}`}>
-              Full comparison <span>→</span>
+            {t(
+              locale,
+              "Area verdicts use the full-market scale and the same 0.3-point margin as comparisons. Specific changes only list factors where both phones have verified evidence, so something missing here may simply not be measured yet.",
+            )}{" "}
+            <a
+              className="text-link"
+              href={`${href(locale, "/compare/")}?a=${encodeURIComponent(a.identity.slug)}&b=${encodeURIComponent(b.identity.slug)}`}
+            >
+              {t(locale, "Full comparison")} <span>{arrow(locale)}</span>
             </a>
           </p>
         </div>

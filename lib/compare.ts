@@ -1,4 +1,5 @@
 // Generates the question-by-question comparison from computed scores. No hand-written verdicts.
+import { t, type Locale } from "./i18n.ts";
 import { GROUPS } from "./rubrics.ts";
 import { MIN_COVERAGE, classOf, scorePhone } from "./scoring.ts";
 import type { GroupScore, ScoredFactor } from "./scoring.ts";
@@ -29,14 +30,14 @@ export interface QuestionResult {
   gaps: string[];
 }
 
-function edgesFor(a: GroupScore, b: GroupScore): FactorEdge[] {
+function edgesFor(a: GroupScore, b: GroupScore, locale: Locale): FactorEdge[] {
   const out: (FactorEdge & { size: number })[] = [];
   a.factors.forEach((fa: ScoredFactor, i) => {
     const fb = b.factors[i];
     if (!fa.counted || !fb.counted) return;
     const diff = fa.weight * ((fa.rating as number) - (fb.rating as number));
     out.push({
-      name: fa.definition.name,
+      name: t(locale, fa.definition.name),
       a: fa.entry!.value,
       b: fb.entry!.value,
       edge: Math.abs(fa.rating! - fb.rating!) < 0.5 ? "even" : diff > 0 ? "a" : "b",
@@ -46,7 +47,10 @@ function edgesFor(a: GroupScore, b: GroupScore): FactorEdge[] {
   return out.sort((x, y) => y.size - x.size).map(({ size: _s, ...e }) => e);
 }
 
-export function compare(pa: PhoneData, pb: PhoneData) {
+export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
+  const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
+  const low = (s: string) => (locale === "en" ? s.toLowerCase() : s);
+  const and = T(" and ");
   // Two phones from the same price class are compared on that class's scale (the numbers on their
   // own pages); phones from different classes, or with no class, on the full-market scale.
   const sameClass = classOf(pa) !== null && classOf(pa) === classOf(pb);
@@ -60,10 +64,10 @@ export function compare(pa: PhoneData, pb: PhoneData) {
   const questions: QuestionResult[] = ids.map((id) => {
     const a = sa.groups[id];
     const b = sb.groups[id];
-    const edges = edgesFor(a, b);
+    const edges = edgesFor(a, b, locale);
     const gaps = [
-      ...a.factors.filter((f) => !f.counted).map((f) => `${f.definition.name} is pending for the ${nameA}`),
-      ...b.factors.filter((f) => !f.counted).map((f) => `${f.definition.name} is pending for the ${nameB}`),
+      ...a.factors.filter((f) => !f.counted).map((f) => T("{factor} is pending for the {phone}", { factor: T(f.definition.name), phone: nameA })),
+      ...b.factors.filter((f) => !f.counted).map((f) => T("{factor} is pending for the {phone}", { factor: T(f.definition.name), phone: nameB })),
     ];
     let winner: QuestionResult["winner"];
     let verdict: string;
@@ -71,35 +75,51 @@ export function compare(pa: PhoneData, pb: PhoneData) {
     const cb = b.confident;
     if (a.score === null && b.score === null) {
       winner = "unknown";
-      verdict = "Neither phone has scored evidence here yet, so Basis won't call it.";
+      verdict = T("Neither phone has scored evidence here yet, so Basis won't call it.");
     } else if (ca === null || cb === null) {
       winner = "unknown";
+      const ev = (g: GroupScore) => (g.score === null ? T("no evidence") : T("{c}% evidence", { c: g.coverage }));
       const thin = [
-        ...(ca === null ? [`the ${nameA} (${a.score === null ? "no evidence" : `${a.coverage}% evidence`})`] : []),
-        ...(cb === null ? [`the ${nameB} (${b.score === null ? "no evidence" : `${b.coverage}% evidence`})`] : []),
+        ...(ca === null ? [T("the {phone} ({ev})", { phone: nameA, ev: ev(a) })] : []),
+        ...(cb === null ? [T("the {phone} ({ev})", { phone: nameB, ev: ev(b) })] : []),
       ];
-      verdict = `Not enough evidence to call this: Basis needs at least ${MIN_COVERAGE}% for both phones, and ${thin.join(" and ")} ${
-        thin.length === 1 ? "falls" : "fall"
-      } short. Provisional numbers are shown below for reference only.`;
+      verdict = T(
+        thin.length === 1
+          ? "Not enough evidence to call this: Basis needs at least {min}% for both phones, and {who} falls short. Provisional numbers are shown below for reference only."
+          : "Not enough evidence to call this: Basis needs at least {min}% for both phones, and {who} fall short. Provisional numbers are shown below for reference only.",
+        { min: MIN_COVERAGE, who: thin.join(and) },
+      );
     } else if (withinMargin(ca, cb)) {
       winner = "tie";
-      verdict = `Too close to call: ${ca.toFixed(1)} vs ${cb.toFixed(1)} is inside Basis's ${MARGIN}-point margin.`;
+      verdict = T("Too close to call: {a} vs {b} is inside Basis's {m}-point margin.", { a: ca.toFixed(1), b: cb.toFixed(1), m: String(MARGIN) });
     } else {
       winner = ca > cb ? "a" : "b";
       const w = winner === "a" ? nameA : nameB;
       const lead = edges.find((e) => e.edge === winner);
-      verdict = `The ${w} leads ${Math.max(ca, cb).toFixed(1)} to ${Math.min(ca, cb).toFixed(1)}${
-        lead ? `, mainly on ${lead.name.toLowerCase()} (${winner === "a" ? lead.a : lead.b} vs ${winner === "a" ? lead.b : lead.a})` : ""
-      }.`;
+      const hi = Math.max(ca, cb).toFixed(1);
+      const lo = Math.min(ca, cb).toFixed(1);
+      verdict = lead
+        ? T("The {phone} leads {hi} to {lo}, mainly on {factor} ({x} vs {y}).", {
+            phone: w,
+            hi,
+            lo,
+            factor: low(lead.name),
+            x: winner === "a" ? lead.a : lead.b,
+            y: winner === "a" ? lead.b : lead.a,
+          })
+        : T("The {phone} leads {hi} to {lo}.", { phone: w, hi, lo });
     }
-    return { id, question: GROUPS[id].question, a, b, winner, verdict, edges, gaps };
+    return { id, question: T(GROUPS[id].question), a, b, winner, verdict, edges, gaps };
   });
 
   const winsA = questions.filter((q) => q.winner === "a");
   const winsB = questions.filter((q) => q.winner === "b");
   const describe = (q: QuestionResult, side: "a" | "b") => {
     const e = q.edges.find((x) => x.edge === side);
-    return `${GROUPS[q.id].name.toLowerCase()} matters most${e ? ` — ${e.name.toLowerCase()}: ${side === "a" ? e.a : e.b}` : ""}`;
+    const area = low(T(GROUPS[q.id].name));
+    return e
+      ? T("{area} matters most — {factor}: {value}", { area, factor: low(e.name), value: side === "a" ? e.a : e.b })
+      : T("{area} matters most", { area });
   };
   const chooseA = winsA.map((q) => describe(q, "a"));
   const chooseB = winsB.map((q) => describe(q, "b"));
@@ -112,19 +132,28 @@ export function compare(pa: PhoneData, pb: PhoneData) {
   const bb = biggest(winsB);
   let tradeoff: string;
   if (ba && bb)
-    tradeoff = `The ${nameA}'s biggest edge is ${GROUPS[ba.id].name.toLowerCase()}; the ${nameB}'s is ${GROUPS[bb.id].name.toLowerCase()}. Decide which of those you use more.`;
+    tradeoff = T("The {a}'s biggest edge is {x}; the {b}'s is {y}. Decide which of those you use more.", {
+      a: nameA,
+      x: low(T(GROUPS[ba.id].name)),
+      b: nameB,
+      y: low(T(GROUPS[bb.id].name)),
+    });
   else if (ba || bb) {
     const w = ba ? nameA : nameB;
     const l = ba ? nameB : nameA;
-    tradeoff = `On scored evidence the ${w} wins every area that could be called. The ${l} remains worth considering if price, size or ecosystem decide it for you.`;
-  } else tradeoff = "No area separates these two clearly on current evidence. Price, size and ecosystem will decide it.";
+    tradeoff = T("On scored evidence the {w} wins every area that could be called. The {l} remains worth considering if price, size or ecosystem decide it for you.", { w, l });
+  } else tradeoff = T("No area separates these two clearly on current evidence. Price, size and ecosystem will decide it.");
   const priceA = pa.pricing.launchPriceUSD;
   const priceB = pb.pricing.launchPriceUSD;
   if (priceA !== null && priceB !== null && priceA !== priceB)
     tradeoff +=
       pa.pricing.converted || pb.pricing.converted
-        ? ` At launch, the ${priceA < priceB ? nameA : nameB} was about $${Math.round(Math.abs(priceA - priceB))} cheaper (at least one price is converted from a non-US launch price).`
-        : ` At US launch, the ${priceA < priceB ? nameA : nameB} was $${Math.round(Math.abs(priceA - priceB))} cheaper.`;
+        ? " " +
+          T("At launch, the {phone} was about ${diff} cheaper (at least one price is converted from a non-US launch price).", {
+            phone: priceA < priceB ? nameA : nameB,
+            diff: Math.round(Math.abs(priceA - priceB)),
+          })
+        : " " + T("At US launch, the {phone} was ${diff} cheaper.", { phone: priceA < priceB ? nameA : nameB, diff: Math.round(Math.abs(priceA - priceB)) });
 
   return { sa, sb, questions, chooseA, chooseB, tradeoff, sameClass, unclassed: classOf(pa) === null || classOf(pb) === null };
 }

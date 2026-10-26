@@ -1,5 +1,6 @@
 import type { Locale } from "./i18n.ts";
 import { phones } from "../data/phones/index.ts";
+import { localizePhone } from "./localize.ts";
 import type { PhoneData } from "./types.ts";
 import { PRICE_TIERS } from "./tiers.ts";
 
@@ -15,7 +16,15 @@ export const getPhone = (slug: string) => phones.find((p) => p.identity.slug ===
  * analysis would make each page grow with every phone added. Text fields left out are empty, not
  * missing — if the matcher starts showing one, add it here.
  */
-export const matcherPhones: PhoneData[] = phones.map((p) => ({
+export const matcherPhones: PhoneData[] = phones.map(slim);
+
+/** The slim list in a language; Arabic carries the translated sizes, prices and factor values. */
+export function matcherPhonesFor(locale: Locale): PhoneData[] {
+  return locale === "en" ? matcherPhones : phones.map((p) => slim(localizePhone(p, locale)));
+}
+
+function slim(p: PhoneData): PhoneData {
+  return {
   ...p,
   pricing: { ...p.pricing, note: "" },
   regional: {} as PhoneData["regional"],
@@ -28,7 +37,8 @@ export const matcherPhones: PhoneData[] = phones.map((p) => ({
   strengths: [],
   weaknesses: [],
   verdict: { headline: "", bestFor: [], avoidIf: [], reasonToBuy: "", reasonNotTo: "", overlookedAdvantage: "", overlookedWeakness: "" },
-}));
+};
+}
 
 export const phoneName = (p: PhoneData) => p.identity.model;
 

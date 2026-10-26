@@ -1,0 +1,669 @@
+import { notFound } from "next/navigation";
+import { EvidenceLegend, Meter } from "../components/Evidence.tsx";
+import { MatcherLoader } from "../components/PhoneData.tsx";
+import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
+import { Price } from "../components/Price.tsx";
+import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/Scores.tsx";
+import { TermText } from "../components/Term.tsx";
+import { Usd } from "../components/Usd.tsx";
+import { WatchPrice } from "../components/WatchPrice.tsx";
+import { arrow, href, t, type Locale } from "../lib/i18n.ts";
+import { sameForLess, supportOf } from "../lib/insights.ts";
+import { assessment, explanation, groupName } from "../lib/labels.ts";
+import { localizePhone } from "../lib/localize.ts";
+import { rawMeta } from "../lib/meta.ts";
+import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
+import { MARKETS, MAX_PRICE_AGE_DAYS, localPrices, money, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
+import { rich } from "../lib/rich.tsx";
+import { MIN_COVERAGE, classOf, scorePhone } from "../lib/scoring.ts";
+import { SITE } from "../lib/site.ts";
+import { CATEGORY_IDS } from "../lib/types.ts";
+
+export const phoneParams = () => phones.map((p) => ({ slug: p.identity.slug }));
+
+export function phoneMeta(locale: Locale, slug: string) {
+  const base = getPhone(slug);
+  if (!base) return {};
+  const p = localizePhone(base, locale);
+  const title = t(locale, "{model} — what it actually lets you do", { model: p.identity.model });
+  const description = `${p.verdict.headline} ${t(locale, "Evidence-led Basis analysis of the {name}: computed scores, sources and limits.", { name: fullName(p) })}`;
+  return rawMeta(locale, `/phones/${slug}/`, title, description);
+}
+
+export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
+  const base = getPhone(slug);
+  if (!base) notFound();
+  const p = localizePhone(base, locale);
+  const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
+  const a = arrow(locale);
+  const localUrl = (u: string) => (u.startsWith("/compare/") ? `${href(locale, "/compare/")}${u.slice("/compare/".length)}` : href(locale, u));
+  // Scored against phones at a similar price; comparisons and Find my phone use the full-market scale.
+  const s = scorePhone(p, "class");
+  const cats = CATEGORY_IDS.map((c) => s.groups[c]);
+  const top = s.topUseCases[0] ?? "photography";
+  const topChain = p.useCases[top].chain;
+  const releaseSrc = p.sources.find((x) => x.id === p.identity.releaseSourceId);
+  // Suggested comparisons: the curated pairs first (they have their own pages), then the same-format phones in
+  // the same price class, closest price first. Any other phone is one pick away on /compare/.
+  const fold = (x: typeof p) => /fold|flip/i.test(x.identity.slug);
+  const featured = featuredPairs().flatMap(([x, y]) => (x === base ? [y] : y === base ? [x] : []));
+  const price = (x: typeof p) => x.pricing.launchPriceUSD ?? Infinity;
+  const sameClass =
+    classOf(base) === null
+      ? []
+      : phones
+          .filter((o) => o !== base && !featured.includes(o) && classOf(o) === classOf(base) && fold(o) === fold(base))
+          .sort((x, y) => Math.abs(price(x) - price(base)) - Math.abs(price(y) - price(base)) || price(x) - price(y));
+  const rivals = [...featured, ...sameClass].slice(0, 8);
+  const support = supportOf(p, locale);
+  const savings = sameForLess(base, phones);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: fullName(p),
+    brand: { "@type": "Brand", name: p.identity.brand },
+    category: "Smartphone",
+    releaseDate: p.identity.released,
+    description: p.verdict.headline,
+    url: `${SITE.url}${href(locale, `/phones/${p.identity.slug}/`)}`,
+    inLanguage: locale,
+    subjectOf: {
+      "@type": "WebPage",
+      name: T("Basis analysis of the {model}", { model: p.identity.model }),
+      dateModified: p.analysisUpdated,
+      publisher: { "@type": "Organization", name: "Basis" },
+    },
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      <section className="hero section-shell" aria-labelledby="phone-title">
+        <p className="eyebrow">{T("Phone intelligence, not spec sheets")}</p>
+        <div className="hero-layout">
+          <div className="hero-copy">
+            <p className="brand">{p.identity.brand}</p>
+            <h1 id="phone-title">{p.identity.model}</h1>
+            <p className="meta">
+              <Price phone={p} withNote={false} /> · {T("Released {date}", { date: formatDate(p.identity.released, locale) })}
+              {releaseSrc?.url ? (
+                <>
+                  {" "}
+                  ·{" "}
+                  <a className="text-link" href={releaseSrc.url} target="_blank" rel="noopener noreferrer">
+                    {T("source")}
+                  </a>
+                </>
+              ) : null}
+            </p>
+            <p className="verdict">{p.verdict.headline}</p>
+            <ul className="tags" aria-label={T("Best for")}>
+              <li>
+                <b>{T("Best for:")}</b>
+              </li>
+              {s.topUseCases.length ? (
+                s.topUseCases.map((c) => (
+                  <li key={c}>
+                    {groupName(locale, c)} · {s.groups[c].confident?.toFixed(1)}
+                  </li>
+                ))
+              ) : (
+                <li>{T("Not enough evidence yet")}</li>
+              )}
+            </ul>
+            <div className="overall">
+              <strong>{s.overall?.toFixed(1) ?? "—"}</strong>
+              <span>
+                {T("Overall Basis read")} · {assessment(locale, s.overall, s)}
+                <br />
+                {T("Mean of the five use-case scores, given only when each has at least 60% evidence")}
+                {s.inClass ? (
+                  <>
+                    <br />
+                    {T("Rated against phones at a similar price.")}{" "}
+                    <a className="text-link" href={href(locale, "/methodology/#price-classes")}>
+                      {T("How")}
+                    </a>
+                  </>
+                ) : null}
+              </span>
+            </div>
+            <Meter value={s.coverage} label="Overall evidence coverage" locale={locale} />
+            <p className="updated">
+              {T("Basis analysis updated {date}. Figures are not live and may change with new testing.", { date: formatMonth(p.analysisUpdated, locale) })}
+            </p>
+            <p className="hero-links">
+              <a className="text-link" href="#fit">
+                {T("Match it to your priorities")} <span>↓</span>
+              </a>
+              <a className="text-link" href={`${href(locale, "/upgrade/")}?from=${p.identity.slug}`}>
+                {T("Own one? See what an upgrade changes")} <span>{a}</span>
+              </a>
+            </p>
+          </div>
+          <PhoneIllustration phone={p} locale={locale} />
+        </div>
+      </section>
+
+      <section className="basis-moment section-shell" aria-labelledby="chain-title">
+        <div>
+          <p className="eyebrow">
+            {T("The Basis chain")} · {groupName(locale, top)}
+          </p>
+          <h2 id="chain-title">{T("What the hardware means in practice.")}</h2>
+        </div>
+        <Chain locale={locale} chain={topChain} className="hero-chain" />
+      </section>
+
+      <section className="score-strip section-shell" aria-labelledby="score-heading">
+        <div>
+          <p className="eyebrow">{T("Basis read")}</p>
+          <h2 id="score-heading">{T("Five computed scores.")}</h2>
+          <p className="fine-print">
+            {T(
+              "Each score is computed from the evidenced factors in its table below. Tap a score for a one-line explanation. Evidence coverage shows how much of the score's weight has verified evidence.",
+            )}
+          </p>
+        </div>
+        <ScoreGrid groups={cats} locale={locale} />
+      </section>
+
+      <section className="section section-shell" aria-labelledby="value-title">
+          <div className="split">
+            <div>
+              <p className="eyebrow">{T("Long-term value")}</p>
+              <h2 id="value-title">{T("What it costs, how long it lasts, and what matches it for less.")}</h2>
+            </div>
+            <div className="value-grid">
+              <article className="value-wide">
+                <p className="detail-label" id="prices">
+                  {T("Prices in Egypt and Saudi Arabia")}
+                </p>
+                <div className="local-prices">
+                  {(["EG", "SA"] as const).map((m) => {
+                    const list = localPrices(p.identity.slug, m);
+                    const cur = MARKETS[m].currency;
+                    const rate = rateFor(cur);
+                    return (
+                      <div key={m}>
+                        <b>{T(MARKETS[m].name)}</b>
+                        {list.length ? (
+                          list.map((x) => {
+                            const drop = priceDrop(x);
+                            const series = priceSeries(x);
+                            return (
+                              <div className="local-price" key={`${x.url}|${x.variant}`}>
+                                <span className="value-big">{money(x.price, cur, locale)}</span>
+                                {drop ? (
+                                  <span className="price-drop">
+                                    ↓ {T("{saving} since {date}", { saving: money(drop.was - drop.now, cur, locale), date: formatDate(drop.since, locale) })}
+                                    {drop.lowest ? ` · ${T("lowest Basis has tracked")}` : ""}
+                                  </span>
+                                ) : null}
+                                <small>
+                                  {rich(locale, x.inStock ? "{variant} at {store}" : "{variant}, out of stock at {store}", {
+                                    variant: x.variant,
+                                    store: (
+                                      <a href={x.url} target="_blank" rel="noopener noreferrer">
+                                        {T(x.store)}
+                                      </a>
+                                    ),
+                                  })}{" "}
+                                  · {T("checked {date}", { date: formatDate(x.checked, locale) })}
+                                  {series.length > 1
+                                    ? ` · ${T("tracked since {date}: low {low}, high {high}", {
+                                        date: formatDate(series[0].checked, locale),
+                                        low: money(Math.min(...series.map((h) => h.price)), cur, locale),
+                                        high: money(Math.max(...series.map((h) => h.price)), cur, locale),
+                                      })}`
+                                    : ""}
+                                </small>
+                                <WatchPrice price={x} name={p.identity.model} />
+                              </div>
+                            );
+                          })
+                        ) : (
+                          <p>
+                            {T("No official-store price tracked yet.")}
+                            {p.pricing.launchPriceUSD !== null && rate ? (
+                              <small>
+                                {T(
+                                  "The US launch price converts to about {price} at {rate} {cur}/USD ({date}) — a conversion, not a local price; local prices can differ a lot because of taxes and import costs.",
+                                  {
+                                    price: money(p.pricing.launchPriceUSD * rate.perUSD, cur, locale),
+                                    rate: String(rate.perUSD),
+                                    cur,
+                                    date: formatDate(rate.asOf, locale),
+                                  },
+                                )}
+                              </small>
+                            ) : null}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+                <small>
+                  {rich(
+                    locale,
+                    "Read automatically from official brand stores every day; a store price not re-confirmed within {days} days of the latest check is hidden. “Watch this price” is remembered on this device only, and Basis shows a banner here when it drops. Exchange rates by {fx}.",
+                    {
+                      days: String(MAX_PRICE_AGE_DAYS),
+                      fx: (
+                        <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">
+                          ExchangeRate-API
+                        </a>
+                      ),
+                    },
+                  )}{" "}
+                  <a href={href(locale, "/methodology/#prices")}>{T("How prices are tracked")}</a>
+                </small>
+              </article>
+              <article>
+                <p className="detail-label">{T("Supported until")}</p>
+                {support ? (
+                  <>
+                    <p className="value-big">{T("About {date}", { date: support.until })}</p>
+                    <p>
+                      {T("{n} years of updates promised in writing, counted from release.", { n: support.years })}
+                      {support.perYear !== null ? (
+                        <>
+                          {" "}
+                          {rich(locale, "At its launch price that is {price} for each supported year.", {
+                            price: <Usd amount={support.perYear} about={support.converted} />,
+                          })}
+                        </>
+                      ) : null}
+                    </p>
+                  </>
+                ) : (
+                  <p>
+                    {T("{brand} has no written update period for this phone on the pages Basis read, so Basis can't say how long it will be supported.", {
+                      brand: p.identity.brand,
+                    })}
+                  </p>
+                )}
+              </article>
+              <article>
+                <p className="detail-label">{T("Same for less")}</p>
+                {savings.length ? (
+                  <ul className="same-less">
+                    {savings.map((x) => (
+                      <li key={x.area}>
+                        <b>{groupName(locale, x.area)}:</b>{" "}
+                        {rich(locale, "the {phone} scores {a} vs {b} and launched {saving} cheaper.", {
+                          phone: <a href={href(locale, `/phones/${x.phone.identity.slug}/`)}>{fullName(x.phone)}</a>,
+                          a: x.score.toFixed(1),
+                          b: x.ownScore.toFixed(1),
+                          saving: <Usd amount={x.saving} about={!!(x.phone.pricing.converted || p.pricing.converted)} />,
+                        })}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>
+                    {p.pricing.launchPriceUSD === null
+                      ? T("Basis has no launch price for this phone, so it can't look for cheaper equals.")
+                      : T("No cheaper phone on Basis matches it in any area it is scored in.")}
+                  </p>
+                )}
+                <small>{T("Full-market scores, like comparisons. A phone only counts as a match within 0.3 points.")}</small>
+              </article>
+            </div>
+          </div>
+        </section>
+
+      <section id="fit" className="matcher" aria-labelledby="fit-title">
+        <div className="matcher-inner section-shell">
+          <div className="matcher-intro">
+            <p className="eyebrow">{T("Your fit")}</p>
+            <h2 id="fit-title">{T("Does it fit what you'll actually do?")}</h2>
+            <p>
+              {T("Set your priorities. Your fit is the weighted average of this phone's computed scores for them — the formula is shown under the result.")}
+            </p>
+          </div>
+          <div className="matcher-panel">
+            <MatcherLoader focusSlug={p.identity.slug} />
+          </div>
+        </div>
+      </section>
+
+      <section className="deep-dives section-shell" aria-labelledby="deep-dives-title">
+        <div className="section-heading">
+          <p className="eyebrow">{T("The practical read")}</p>
+          <h2 id="deep-dives-title">{T("What the hardware gives you.")}</h2>
+          <p>{T("Specifications are only the starting point. Each section makes the reasoning, evidence and limits visible.")}</p>
+          <EvidenceLegend locale={locale} />
+        </div>
+        {cats.map((g, i) => {
+          const u = p.useCases[g.id as keyof typeof p.useCases];
+          return (
+            <article className="use-case" id={g.id} key={g.id}>
+              <div className="use-index">
+                0{i + 1}
+                <span>
+                  <ScoreNumber group={g} locale={locale} />
+                  <small>{g.score === null ? T("not scored") : g.provisional ? T("/10 provisional") : T("/10 computed")}</small>
+                </span>
+                <em>{T("{c}% evidence", { c: g.coverage })}</em>
+              </div>
+              <div className="use-body">
+                <h3>{groupName(locale, g.id)}</h3>
+                <p className="lead">
+                  <TermText text={u.summary} locale={locale} />
+                </p>
+                <div className="detail-grid">
+                  <div>
+                    <p className="detail-label">{T("What it can actually do")}</p>
+                    <p>
+                      {u.chain.capability}. {u.chain.benefit}.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="detail-label">{T("Best scenarios")}</p>
+                    <ul>
+                      {u.scenarios.map((sc) => (
+                        <li key={sc}>{sc}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                <div className="reasoning">
+                  <p className="detail-label">{T("The Basis chain")}</p>
+                  <Chain locale={locale} chain={u.chain} />
+                </div>
+                <p className="limitations">
+                  <b>{T("Where this stops being true")}</b>
+                  <TermText text={u.limitations} locale={locale} />
+                </p>
+                <details>
+                  <summary>
+                    {T("Evidence & scoring")} <span aria-hidden="true">+</span>
+                  </summary>
+                  <div className="evidence">
+                    <p>
+                      {rich(locale, "{b} of weighted factors have verified evidence. Manufacturer claims are labelled as claims and never shown as measurements.", {
+                        b: <b>{T("Evidence coverage: {c}%", { c: g.coverage })}</b>,
+                      })}
+                    </p>
+                    <EvidenceTable group={g} locale={locale} />
+                    <CalcPanel group={g} locale={locale} />
+                  </div>
+                </details>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+
+      <section className="section section-shell" aria-labelledby="extra-title">
+        <div className="split">
+          <div className="split-intro">
+            <p className="eyebrow">{T("Matcher-only reads")}</p>
+            <h2 id="extra-title">{T("Travel, AI and value.")}</h2>
+            <p>{T("These feed Find my phone. They use the same computed method and show their gaps.")}</p>
+          </div>
+          <div className="extra-groups">
+            {(["travel", "ai", "value"] as const).map((id) => {
+              const g = s.groups[id];
+              return (
+                <article key={id}>
+                  <p className="detail-label">{groupName(locale, g.id)}</p>
+                  <h3>
+                    <ScoreNumber group={g} locale={locale} /> {g.score !== null ? <small style={{ fontSize: 13 }}>/10</small> : null}
+                  </h3>
+                  <p>{explanation(locale, g, MIN_COVERAGE)}</p>
+                  <Meter value={g.coverage} locale={locale} />
+                  <details>
+                    <summary>
+                      {T("Evidence & scoring")} <span aria-hidden="true">+</span>
+                    </summary>
+                    <EvidenceTable group={g} locale={locale} />
+                    <CalcPanel group={g} locale={locale} />
+                  </details>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell" aria-labelledby="sw-title">
+        <h2 id="sw-title" className="visually-hidden">
+          {T("Strengths and limitations")}
+        </h2>
+        <div className="sw-grid">
+          <div>
+            <p className="section-kicker">{T("Strengths")}</p>
+            <h3>{T("Where it earns its place.")}</h3>
+            <ul>
+              {p.strengths.map((x) => (
+                <li key={x}>
+                  <TermText text={x} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lim">
+            <p className="section-kicker" style={{ color: "var(--warn)" }}>
+              {T("Limitations")}
+            </p>
+            <h3>{T("Where it falls short.")}</h3>
+            <ul>
+              {p.weaknesses.map((x) => (
+                <li key={x}>
+                  <TermText text={x} locale={locale} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell" aria-labelledby="verdict-title">
+        <div className="split">
+          <div>
+            <p className="eyebrow">{T("Basis verdict")}</p>
+            <h2 id="verdict-title">{T("The short answer.")}</h2>
+          </div>
+          <div className="verdict-grid">
+            <article>
+              <h3>{T("Best for")}</h3>
+              <ul>
+                {p.verdict.bestFor.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </article>
+            <article className="warn">
+              <h3>{T("Avoid if")}</h3>
+              <ul>
+                {p.verdict.avoidIf.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </article>
+            <article>
+              <h3>{T("Reason to buy")}</h3>
+              <p>{p.verdict.reasonToBuy}</p>
+            </article>
+            <article className="warn">
+              <h3>{T("Reason not to")}</h3>
+              <p>{p.verdict.reasonNotTo}</p>
+            </article>
+            <article>
+              <h3>{T("Biggest overlooked advantage")}</h3>
+              <p>{p.verdict.overlookedAdvantage}</p>
+            </article>
+            <article className="warn">
+              <h3>{T("Biggest overlooked weakness")}</h3>
+              <p>{p.verdict.overlookedWeakness}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell" aria-labelledby="specs-title">
+        <div className="split">
+          <div className="split-intro">
+            <p className="eyebrow">{T("Full specifications")}</p>
+            <h2 id="specs-title">{T("The raw inputs.")}</h2>
+            <p>
+              {T("Every row links to where it came from.")} {p.pricing.note}
+            </p>
+          </div>
+          <div className="table-wrap" tabIndex={0} role="region" aria-label={T("Full specifications")}>
+            <table className="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">{T("Specification")}</th>
+                  <th scope="col">{T("Value")}</th>
+                  <th scope="col">{T("Source")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {p.specs.map((row, i) => {
+                  const src = p.sources.find((x) => x.id === row.sourceId);
+                  const newGroup = i === 0 || p.specs[i - 1].group !== row.group;
+                  return (
+                    <SpecRows key={`${row.group}-${row.label}-${i}`} group={newGroup ? T(row.group) : null}>
+                      <tr>
+                        <td>{T(row.label)}</td>
+                        <td>
+                          <TermText text={row.value} locale={locale} />
+                        </td>
+                        <td>
+                          {src?.url && src.status === "verified" ? (
+                            <a href={src.url} target="_blank" rel="noopener noreferrer">
+                              {src.publisher}
+                            </a>
+                          ) : src ? (
+                            <span className="status-unavail">
+                              {src.publisher} ({T("unavailable")})
+                            </span>
+                          ) : (
+                            "—"
+                          )}
+                        </td>
+                      </tr>
+                    </SpecRows>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-shell" aria-labelledby="regions-title">
+        <div className="section-heading" style={{ marginBottom: 28 }}>
+          <p className="eyebrow">{T("Regional notes")}</p>
+          <h2 id="regions-title">{T("What changes where you buy it.")}</h2>
+          <p>{T("SIM configuration, bands, charging and availability differ by market. Check the exact model before buying or travelling.")}</p>
+        </div>
+        <div className="region-grid">
+          {(
+            [
+              ["us", "United States"],
+              ["europe", "Europe"],
+              ["middleEast", "Middle East"],
+              ["asia", "Asia"],
+            ] as const
+          ).map(([k, label]) => {
+            const r = p.regional[k];
+            return (
+              <article key={k}>
+                <h3>{T(label)}</h3>
+                <dl>
+                  <dt>{T("SIM")}</dt>
+                  <dd>{r.sim}</dd>
+                  <dt>{T("Bands")}</dt>
+                  <dd>{r.bands}</dd>
+                  <dt>{T("Charging")}</dt>
+                  <dd>{r.charging}</dd>
+                  <dt>{T("Availability")}</dt>
+                  <dd>{r.availability}</dd>
+                </dl>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="compare section-shell" aria-labelledby="cmp-title">
+        <div>
+          <p className="eyebrow">{T("Comparison")}</p>
+          <h2 id="cmp-title">{T("Compare by what changes for you.")}</h2>
+        </div>
+        <div>
+          {rivals.length ? (
+            <>
+              <p className="detail-label">{T("Suggested comparisons")}</p>
+              <ul className="pair-list">
+                {rivals.map((other) => (
+                  <li key={other.identity.slug}>
+                    <a href={localUrl(compareUrl(base, other))}>
+                      {T("{a} vs {b}", { a: p.identity.model, b: other.identity.model })} {a}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+          <p>
+            <a className="text-link" href={`${href(locale, "/compare/")}?a=${p.identity.slug}`}>
+              {T("Compare with any other phone")} <span>{a}</span>
+            </a>
+          </p>
+          <p className="fine-print">
+            {rich(locale, "All {n} sources for this phone are listed on the {page}.", {
+              n: String(p.sources.length),
+              page: (
+                <a className="text-link" href={href(locale, `/sources/#${p.identity.slug}`)}>
+                  {T("sources page")}
+                </a>
+              ),
+            })}
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function SpecRows({ group, children }: { group: string | null; children: React.ReactNode }) {
+  return (
+    <>
+      {group ? (
+        <tr className="spec-group">
+          <td colSpan={3}>{group}</td>
+        </tr>
+      ) : null}
+      {children}
+    </>
+  );
+}
+
+const CHAIN_STEPS = [
+  ["spec", "Specification"],
+  ["hardware", "Hardware"],
+  ["capability", "Capability"],
+  ["benefit", "Real-world benefit"],
+  ["bestFor", "Best use case"],
+] as const;
+
+function Chain({ locale, chain, className }: { locale: Locale; chain: Record<(typeof CHAIN_STEPS)[number][0], string>; className?: string }) {
+  return (
+    <ol className={className}>
+      {CHAIN_STEPS.map(([k, label]) => (
+        <li key={k}>
+          <b>{t(locale, label)}</b>
+          <span>{k === "spec" || k === "hardware" ? <TermText text={chain[k]} locale={locale} /> : chain[k]}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}

@@ -1,6 +1,8 @@
 // Derived reads used by the Upgrade check, phone pages and the Evidence ledger.
 // Everything here is computed from factor evidence and lib/scoring.ts — nothing is typed by hand,
 // and a factor that isn't counted (pending, unverified) is never used.
+import { t, type Locale } from "./i18n.ts";
+import { formatMonth } from "./phones.ts";
 import { FACTORS, GROUPS } from "./rubrics.ts";
 import { MARGIN, withinMargin } from "./compare.ts";
 import { MIN_COVERAGE, scoreFactor, scorePhone } from "./scoring.ts";
@@ -9,8 +11,6 @@ import { CATEGORY_IDS } from "./types.ts";
 
 /** Same margin as comparisons: closer than this is too close to call. */
 export { MARGIN };
-
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 /** A factor's measure, only when it counts toward scores (verified source, not pending). */
 export function counted(p: PhoneData, key: FactorKey): number | string | null {
@@ -39,7 +39,7 @@ export interface Support {
  * When the written update promise runs out, counted from the release month (brands count from launch,
  * so this is approximate to within weeks), and what each supported year costs at the launch price.
  */
-export function supportOf(p: PhoneData): Support | null {
+export function supportOf(p: PhoneData, locale: Locale = "en"): Support | null {
   const years = num(p, "software-support-years");
   if (years === null) return null;
   const [y, m] = p.identity.released.split("-").map(Number);
@@ -47,7 +47,7 @@ export function supportOf(p: PhoneData): Support | null {
   const price = p.pricing.launchPriceUSD;
   return {
     years,
-    until: `${MONTHS[m - 1]} ${untilYear}`,
+    until: formatMonth(`${untilYear}-${String(m).padStart(2, "0")}`, locale),
     untilYear,
     perYear: price === null ? null : Math.round(price / years),
     converted: !!p.pricing.converted,
@@ -116,8 +116,10 @@ export interface Change {
 }
 
 const pct = (a: number, b: number) => Math.round((100 * (b - a)) / a);
-const sensor = (x: number) => (x >= 0.995 ? "1-inch" : `1/${(1 / x).toFixed(2).replace(/\.?0+$/, "")}-inch`);
-const hm = (h: number) => `${Math.floor(h)}h ${String(Math.round((h % 1) * 60)).padStart(2, "0")}m`;
+const sensor = (x: number, locale: Locale) =>
+  x >= 0.995 ? t(locale, "1-inch") : t(locale, "1/{n}-inch", { n: (1 / x).toFixed(2).replace(/\.?0+$/, "") });
+const hm = (h: number, locale: Locale) =>
+  t(locale, "{h}h {m}m", { h: String(Math.floor(h)), m: String(Math.round((h % 1) * 60)).padStart(2, "0") });
 const LEVEL_ORDER: Partial<Record<FactorKey, string[]>> = {
   "pro-video-formats": ["none", "log", "log-and-raw"],
   "esim-support": ["physical-only", "esim-only", "physical-and-esim"],
@@ -126,7 +128,9 @@ const LEVEL_ORDER: Partial<Record<FactorKey, string[]>> = {
 };
 
 /** Concrete, plain-language differences between two phones, from counted factors only. Biggest first within gains and losses. */
-export function factorChanges(from: PhoneData, to: PhoneData): Change[] {
+export function factorChanges(from: PhoneData, to: PhoneData, locale: Locale = "en"): Change[] {
+  const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
+  const S = String;
   const out: (Change & { size: number })[] = [];
   const both = (k: FactorKey) => {
     const a = num(from, k);
@@ -138,47 +142,103 @@ export function factorChanges(from: PhoneData, to: PhoneData): Change[] {
   let v = both("main-sensor-size");
   if (v && Math.abs(v[1] / v[0] - 1) >= 0.05) {
     const area = pct(v[0] ** 2, v[1] ** 2);
-    add("main-sensor-size", area > 0, `Main camera sensor ${sensor(v[0])} → ${sensor(v[1])}: about ${Math.abs(area)}% ${area > 0 ? "more" : "less"} light-gathering area.`, Math.abs(area));
+    add(
+      "main-sensor-size",
+      area > 0,
+      T(area > 0 ? "Main camera sensor {a} → {b}: about {p}% more light-gathering area." : "Main camera sensor {a} → {b}: about {p}% less light-gathering area.", {
+        a: sensor(v[0], locale),
+        b: sensor(v[1], locale),
+        p: S(Math.abs(area)),
+      }),
+      Math.abs(area),
+    );
   }
   v = both("telephoto-optical-zoom");
   if (v && v[0] !== v[1]) {
     const text =
-      v[0] <= 1 ? `Gains a ${v[1]}× optical telephoto (none before).` : v[1] <= 1 ? `Loses its ${v[0]}× optical telephoto.` : `Longest optical zoom ${v[0]}× → ${v[1]}×.`;
+      v[0] <= 1
+        ? T("Gains a {x}× optical telephoto (none before).", { x: S(v[1]) })
+        : v[1] <= 1
+          ? T("Loses its {x}× optical telephoto.", { x: S(v[0]) })
+          : T("Longest optical zoom {a}× → {b}×.", { a: S(v[0]), b: S(v[1]) });
     add("telephoto-optical-zoom", v[1] > v[0], text, 60 * Math.abs(v[1] - v[0]));
   }
   v = both("ultrawide-resolution");
-  if (v && v[0] !== v[1]) add("ultrawide-resolution", v[1] > v[0], v[0] === 0 ? `Gains a ${v[1]}MP ultra-wide.` : v[1] === 0 ? "Loses its ultra-wide camera." : `Ultra-wide ${v[0]}MP → ${v[1]}MP.`, Math.abs(v[1] - v[0]));
+  if (v && v[0] !== v[1])
+    add(
+      "ultrawide-resolution",
+      v[1] > v[0],
+      v[0] === 0 ? T("Gains a {x}MP ultra-wide.", { x: S(v[1]) }) : v[1] === 0 ? T("Loses its ultra-wide camera.") : T("Ultra-wide {a}MP → {b}MP.", { a: S(v[0]), b: S(v[1]) }),
+      Math.abs(v[1] - v[0]),
+    );
   v = both("max-4k-framerate");
-  if (v && v[0] !== v[1]) add("max-4k-framerate", v[1] > v[0], `Highest 4K frame rate ${v[0]}fps → ${v[1]}fps${v[1] >= 120 ? " (smooth 4K slow motion)" : ""}.`, Math.abs(v[1] - v[0]));
+  if (v && v[0] !== v[1])
+    add(
+      "max-4k-framerate",
+      v[1] > v[0],
+      T(v[1] >= 120 ? "Highest 4K frame rate {a}fps → {b}fps (smooth 4K slow motion)." : "Highest 4K frame rate {a}fps → {b}fps.", { a: S(v[0]), b: S(v[1]) }),
+      Math.abs(v[1] - v[0]),
+    );
   v = both("display-refresh-rate");
-  if (v && v[0] !== v[1]) add("display-refresh-rate", v[1] > v[0], `Screen refresh ${v[0]}Hz → ${v[1]}Hz.`, Math.abs(v[1] - v[0]) / 2);
+  if (v && v[0] !== v[1]) add("display-refresh-rate", v[1] > v[0], T("Screen refresh {a}Hz → {b}Hz.", { a: S(v[0]), b: S(v[1]) }), Math.abs(v[1] - v[0]) / 2);
   v = both("gpu-benchmark");
   if (v && Math.abs(pct(v[0], v[1])) >= 10)
-    add("gpu-benchmark", v[1] > v[0], `Graphics ${Math.abs(pct(v[0], v[1]))}% ${v[1] > v[0] ? "faster" : "slower"} in 3DMark Wild Life Extreme (${v[0].toLocaleString("en-US")} → ${v[1].toLocaleString("en-US")}).`, Math.abs(pct(v[0], v[1])));
+    add(
+      "gpu-benchmark",
+      v[1] > v[0],
+      T(v[1] > v[0] ? "Graphics {p}% faster in 3DMark Wild Life Extreme ({a} → {b})." : "Graphics {p}% slower in 3DMark Wild Life Extreme ({a} → {b}).", {
+        p: S(Math.abs(pct(v[0], v[1]))),
+        a: v[0],
+        b: v[1],
+      }),
+      Math.abs(pct(v[0], v[1])),
+    );
   v = both("sustained-performance");
-  if (v && Math.abs(v[1] - v[0]) >= 8) add("sustained-performance", v[1] > v[0], `Keeps ${v[1]}% of its graphics peak under a long stress test, vs ${v[0]}%.`, Math.abs(v[1] - v[0]));
+  if (v && Math.abs(v[1] - v[0]) >= 8)
+    add("sustained-performance", v[1] > v[0], T("Keeps {b}% of its graphics peak under a long stress test, vs {a}%.", { a: S(v[0]), b: S(v[1]) }), Math.abs(v[1] - v[0]));
   v = both("cpu-benchmark");
   if (v && Math.abs(pct(v[0], v[1])) >= 10)
-    add("cpu-benchmark", v[1] > v[0], `Processor ${Math.abs(pct(v[0], v[1]))}% ${v[1] > v[0] ? "faster" : "slower"} in Geekbench 6 multi-core.`, Math.abs(pct(v[0], v[1])));
+    add(
+      "cpu-benchmark",
+      v[1] > v[0],
+      T(v[1] > v[0] ? "Processor {p}% faster in Geekbench 6 multi-core." : "Processor {p}% slower in Geekbench 6 multi-core.", { p: S(Math.abs(pct(v[0], v[1]))) }),
+      Math.abs(pct(v[0], v[1])),
+    );
   v = both("display-size");
-  if (v && Math.abs(v[1] - v[0]) >= 0.15) add("display-size", v[1] > v[0], `Screen ${v[0]}″ → ${v[1]}″.`, 20 * Math.abs(v[1] - v[0]));
+  if (v && Math.abs(v[1] - v[0]) >= 0.15) add("display-size", v[1] > v[0], T("Screen {a}″ → {b}″.", { a: S(v[0]), b: S(v[1]) }), 20 * Math.abs(v[1] - v[0]));
   v = both("ram");
-  if (v && v[0] !== v[1]) add("ram", v[1] > v[0], `RAM ${v[0]}GB → ${v[1]}GB.`, 3 * Math.abs(v[1] - v[0]));
+  if (v && v[0] !== v[1]) add("ram", v[1] > v[0], T("RAM {a}GB → {b}GB.", { a: S(v[0]), b: S(v[1]) }), 3 * Math.abs(v[1] - v[0]));
   v = both("base-storage");
-  if (v && v[0] !== v[1]) add("base-storage", v[1] > v[0], `Base storage ${v[0]}GB → ${v[1]}GB.`, Math.abs(v[1] - v[0]) / 8);
-  const sa = supportOf(from);
-  const sb = supportOf(to);
+  if (v && v[0] !== v[1]) add("base-storage", v[1] > v[0], T("Base storage {a}GB → {b}GB.", { a: S(v[0]), b: S(v[1]) }), Math.abs(v[1] - v[0]) / 8);
+  const sa = supportOf(from, locale);
+  const sb = supportOf(to, locale);
   if (sa && sb && sa.untilYear !== sb.untilYear)
-    add("software-support-years", sb.untilYear > sa.untilYear, `Updates promised until about ${sb.until}, vs ${sa.until}.`, 15 * Math.abs(sb.untilYear - sa.untilYear));
+    add("software-support-years", sb.untilYear > sa.untilYear, T("Updates promised until about {b}, vs {a}.", { a: sa.until, b: sb.until }), 15 * Math.abs(sb.untilYear - sa.untilYear));
   v = both("independent-endurance");
   if (v && Math.abs(v[1] - v[0]) >= 0.5)
-    add("independent-endurance", v[1] > v[0], `About ${hm(Math.abs(v[1] - v[0]))} ${v[1] > v[0] ? "more" : "less"} in GSMArena's Active Use battery test (${hm(v[0])} → ${hm(v[1])}).`, 25 * Math.abs(v[1] - v[0]));
+    add(
+      "independent-endurance",
+      v[1] > v[0],
+      T(v[1] > v[0] ? "About {d} more in GSMArena's Active Use battery test ({a} → {b})." : "About {d} less in GSMArena's Active Use battery test ({a} → {b}).", {
+        d: hm(Math.abs(v[1] - v[0]), locale),
+        a: hm(v[0], locale),
+        b: hm(v[1], locale),
+      }),
+      25 * Math.abs(v[1] - v[0]),
+    );
   v = both("battery-capacity");
-  if (v && Math.abs(pct(v[0], v[1])) >= 5) add("battery-capacity", v[1] > v[0], `Battery ${v[0].toLocaleString("en-US")} → ${v[1].toLocaleString("en-US")}mAh.`, Math.abs(pct(v[0], v[1])) / 2);
+  if (v && Math.abs(pct(v[0], v[1])) >= 5) add("battery-capacity", v[1] > v[0], T("Battery {a} → {b}mAh.", { a: v[0], b: v[1] }), Math.abs(pct(v[0], v[1])) / 2);
   v = both("wired-charging");
-  if (v && v[0] !== v[1]) add("wired-charging", v[1] > v[0], `Wired charging ${v[0]}W → ${v[1]}W.`, Math.abs(v[1] - v[0]) / 2);
+  if (v && v[0] !== v[1]) add("wired-charging", v[1] > v[0], T("Wired charging {a}W → {b}W.", { a: S(v[0]), b: S(v[1]) }), Math.abs(v[1] - v[0]) / 2);
   v = both("wireless-charging");
-  if (v && v[0] !== v[1]) add("wireless-charging", v[1] > v[0], v[0] === 0 ? `Gains ${v[1]}W wireless charging.` : v[1] === 0 ? "Loses wireless charging." : `Wireless charging ${v[0]}W → ${v[1]}W.`, Math.abs(v[1] - v[0]) / 2);
+  if (v && v[0] !== v[1])
+    add(
+      "wireless-charging",
+      v[1] > v[0],
+      v[0] === 0 ? T("Gains {x}W wireless charging.", { x: S(v[1]) }) : v[1] === 0 ? T("Loses wireless charging.") : T("Wireless charging {a}W → {b}W.", { a: S(v[0]), b: S(v[1]) }),
+      Math.abs(v[1] - v[0]) / 2,
+    );
+  const low = (x: string) => (locale === "en" ? x.toLowerCase() : x);
   for (const k of Object.keys(LEVEL_ORDER) as FactorKey[]) {
     const a = counted(from, k);
     const b = counted(to, k);
@@ -186,12 +246,17 @@ export function factorChanges(from: PhoneData, to: PhoneData): Change[] {
     if (typeof a !== "string" || typeof b !== "string" || a === b) continue;
     const def = FACTORS[k].rubric;
     if (def.kind !== "levels") continue;
-    add(k, order.indexOf(b) > order.indexOf(a), `${FACTORS[k].name}: ${def.levels[a].label.toLowerCase()} → ${def.levels[b].label.toLowerCase()}.`, 10 * Math.abs(order.indexOf(b) - order.indexOf(a)));
+    add(
+      k,
+      order.indexOf(b) > order.indexOf(a),
+      `${T(FACTORS[k].name)}: ${low(T(def.levels[a].label))} → ${low(T(def.levels[b].label))}.`,
+      10 * Math.abs(order.indexOf(b) - order.indexOf(a)),
+    );
   }
   return out.sort((x, y) => y.size - x.size).map(({ size: _s, ...c }) => c);
 }
 
-export function upgrade(from: PhoneData, to: PhoneData) {
+export function upgrade(from: PhoneData, to: PhoneData, locale: Locale = "en") {
   const a = scorePhone(from);
   const b = scorePhone(to);
   const ids: PriorityId[] = [...CATEGORY_IDS, "travel"];
@@ -199,9 +264,9 @@ export function upgrade(from: PhoneData, to: PhoneData) {
     const x = a.groups[id].confident;
     const y = b.groups[id].confident;
     const tone: Tone = x === null || y === null ? "unknown" : withinMargin(x, y) ? "same" : y > x ? "gain" : "loss";
-    return { id, name: GROUPS[id].name, from: x, to: y, tone };
+    return { id, name: t(locale, GROUPS[id].name), from: x, to: y, tone };
   });
-  const changes = factorChanges(from, to);
+  const changes = factorChanges(from, to, locale);
   const pa = from.pricing.launchPriceUSD;
   const pb = to.pricing.launchPriceUSD;
   return {

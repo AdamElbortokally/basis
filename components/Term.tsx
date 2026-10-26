@@ -1,16 +1,17 @@
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 import { glossaryById } from "../data/glossary.ts";
+import { href, t, type Locale } from "../lib/i18n.ts";
 import { Tip } from "./Tip.tsx";
 
-export function Term({ id, children }: { id: string; children?: ReactNode }) {
+export function Term({ id, locale, children }: { id: string; locale: Locale; children?: ReactNode }) {
   const g = glossaryById[id];
   if (!g) return <>{children}</>;
   return (
-    <Tip label={children ?? g.term} title={g.full ? `${g.term} — ${g.full}` : g.term}>
-      {g.definition} <em>Why you care:</em> {g.whyYouCare}
+    <Tip label={children ?? g.term} title={g.full ? `${g.term} — ${t(locale, g.full)}` : g.term}>
+      {t(locale, g.definition)} <em>{t(locale, "Why you care:")}</em> {t(locale, g.whyYouCare)}
       <br />
-      <a href={`/glossary/#${g.id}`}>Open in glossary</a>
+      <a href={href(locale, `/glossary/#${g.id}`)}>{t(locale, "Open in glossary")}</a>
     </Tip>
   );
 }
@@ -21,6 +22,8 @@ const PATTERNS: [RegExp, string][] = [
   [/\bOIS\b/, "ois"],
   [/\bperiscope\b/i, "periscope"],
   [/\bvapou?r[- ]chamber\b/i, "vapor-chamber"],
+  [/غرفة تبخير|غرفة بخار/, "vapor-chamber"],
+  [/تيليفوتو بيريسكوبي|عدسة بيريسكوب|بيريسكوب/, "periscope"],
   [/\bUFS(?: ?\d(?:\.\d)?)?\b/, "ufs"],
   [/\bLPDDR\w*\b/, "lpddr"],
   [/\bSoC\b/, "soc"],
@@ -33,7 +36,7 @@ const PATTERNS: [RegExp, string][] = [
 ];
 
 /** Renders text with the first occurrence of each glossary term as a tooltip. */
-export function TermText({ text }: { text: string }) {
+export function TermText({ text, locale }: { text: string; locale: Locale }) {
   type Hit = { start: number; end: number; id: string };
   const hits: Hit[] = [];
   for (const [re, id] of PATTERNS) {
@@ -48,7 +51,7 @@ export function TermText({ text }: { text: string }) {
   hits.forEach((h, i) => {
     out.push(<Fragment key={`t${i}`}>{text.slice(pos, h.start)}</Fragment>);
     out.push(
-      <Term key={`g${i}`} id={h.id}>
+      <Term key={`g${i}`} id={h.id} locale={locale}>
         {text.slice(h.start, h.end)}
       </Term>,
     );

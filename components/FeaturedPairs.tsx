@@ -1,7 +1,8 @@
+import { arrow, href, t, type Locale } from "../lib/i18n.ts";
 import { featuredPairs, pairSlug } from "../lib/phones.ts";
 
 /** Links to the pre-built /vs/ comparison pages, optionally only those involving some phones. */
-export function FeaturedPairs({ only, skip }: { only?: string[]; skip?: string }) {
+export function FeaturedPairs({ locale, only, skip }: { locale: Locale; only?: string[]; skip?: string }) {
   const list = featuredPairs().filter(
     ([a, b]) => pairSlug(a, b) !== skip && (!only || only.includes(a.identity.slug) || only.includes(b.identity.slug)),
   );
@@ -10,8 +11,8 @@ export function FeaturedPairs({ only, skip }: { only?: string[]; skip?: string }
     <ul className="pair-list">
       {list.map(([a, b]) => (
         <li key={pairSlug(a, b)}>
-          <a href={`/vs/${pairSlug(a, b)}/`}>
-            {a.identity.model} vs {b.identity.model} →
+          <a href={href(locale, `/vs/${pairSlug(a, b)}/`)}>
+            {t(locale, "{a} vs {b}", { a: a.identity.model, b: b.identity.model })} {arrow(locale)}
           </a>
         </li>
       ))}

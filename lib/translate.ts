@@ -25,10 +25,61 @@ export const normChip = (s: string) =>
   s.replace(/®|™/g, "").replace(/\s+/g, " ").replace(/gen\s*(\d)/i, "gen $1").trim().toLowerCase();
 
 export function findChips(text: string): string[] {
-  return [...new Set(all(CHIP_RE, text.replace(/®|™/g, "")).map((m) => normChip(m[1])))];
+  return [...new Set(all(CHIP_RE, arabicToSpec(text).replace(/®|™/g, "")).map((m) => normChip(m[1])))];
 }
 
-export function translate(text: string): Found[] {
+/**
+ * Arabic spec sheets ("5000 مللي أمبير"، "120 هرتز"، "شحن سلكي 45 واط") read as their English equivalents,
+ * so the same rules apply. Arabic-Indic digits become Western digits. Only units and fixed spec words
+ * are mapped; no figure is added or changed.
+ */
+export function arabicToSpec(text: string): string {
+  if (!/[\u0600-\u06FF]/.test(text)) return text;
+  const pairs: [RegExp, string][] = [
+    [/[٠-٩]/g, ""],
+    [/٫/g, "."],
+    [/٬/g, ","],
+    // Units only right after a number, so they can't match inside other words ("وات" in "سنوات").
+    [/(\d)\s*(?:مل+ي|ملل?ي)\s*[أا]م?بير(?:\s*\/?\s*ساعة)?/g, "$1mAh"],
+    [/(\d)\s*(?:هيرتز|هرتز)/g, "$1Hz"],
+    [/(\d)\s*(?:ميجا\s*بكسل|ميغا\s*بكسل|ميجابكسل|ميغابكسل)/g, "$1MP"],
+    [/(\d)\s*(?:جيجا\s*بايت|غيغا\s*بايت|جيجابايت|جيجا)/g, "$1GB"],
+    [/(\d)\s*(?:تيرا\s*بايت|تيرابايت)/g, "$1TB"],
+    [/(\d(?:[.,]\d+)?)\s*(?:بوصة|إنش|انش|بوصه)/g, '$1"'],
+    [/(\d)\s*(?:واط|وات)(?![\u0621-\u064A])/g, "$1W"],
+    [/إطار(?:ات)?\s*(?:في|\/)\s*الثانية|إطار\/ث|fps/g, "fps"],
+    [/شحن\s*لا\s*سلكي|الشحن\s*اللاسلكي|شحن\s*لاسلكي/g, "wireless charging"],
+    [/شحن\s*سلكي|الشحن\s*السلكي|شحن\s*سريع/g, "wired charging"],
+    [/تقريب\s*بصري|زووم\s*بصري|زوم\s*بصري/g, "optical zoom"],
+    [/(?:عدسة|كاميرا)?\s*(?:فائقة|واسعة)\s*(?:الاتساع|الزاوية|جدًا|جدا)|(?:عدسة|كاميرا|زاوية)\s*واسعة|ألترا\s*وايد|الترا\s*وايد/g, "ultra-wide"],
+    [/ذاكرة\s*(?:الوصول\s*)?العشوائية|ذاكرة\s*عشوائية|رام/g, "RAM"],
+    [/سعة\s*(?:ال)?تخزين|ذاكرة\s*داخلية|تخزين/g, "storage"],
+    [/(\d+)\s*(?:سنوات|سنين|أعوام)\s*(?:من\s*)?(?:تحديثات|التحديثات)(?:\s*(?:نظام|أندرويد|النظام))?/g, "$1 years of OS updates"],
+    [/شريحة\s*(?:إلكترونية|الكترونية|مدمجة)|إي\s*سيم|اي\s*سيم/g, "eSIM"],
+    [/شريحة\s*(?:نانو|فعلية)|نانو\s*سيم/g, "Nano-SIM"],
+    [/الأقمار\s*الصناعية|القمر\s*الصناعي|عبر\s*الأقمار\s*الصناعية/g, "satellite"],
+    [/حركة\s*بطيئة/g, "slow motion"],
+    [/\bLog\s*(?:بدقة|ب)?\s*10\s*بت/gi, "10-bit Log"],
+    [/(?:فيديو|تصوير)\s*(?:بصيغة\s*)?(?:لوج|Log)/gi, "Log video"],
+    [/لوج|سجل\s*لوج/g, "Log"],
+    [/الكاميرا\s*الرئيسية|الرئيسية/g, "main"],
+    [/عدسة\s*تقريب|تيليفوتو|تليفوتو/g, "telephoto"],
+    [/شاشة/g, "display"],
+    [/بطارية/g, "battery"],
+  ];
+  let out = text.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+  for (const [re, to] of pairs.slice(1)) out = out.replace(re, to);
+  // Arabic puts the label first ("RAM 12GB", "ultra-wide 50MP"); English sheets put it last.
+  out = out
+    .replace(/\bRAM\s*(\d{1,2})\s*GB/g, "$1GB RAM")
+    .replace(/\bstorage\s*(\d{2,4})\s*(GB|TB)/g, "$1$2 storage")
+    .replace(/\bultra-wide\s*(\d{1,3})\s*MP/g, "$1MP ultra-wide")
+    .replace(/\btelephoto\s*(\d{1,3})\s*MP\s*(\d(?:\.\d)?)\s*x/gi, "$1MP $2x telephoto");
+  return out.replace(/،/g, ",").replace(/؛/g, ";");
+}
+
+export function translate(input: string): Found[] {
+  const text = arabicToSpec(input);
   const t = text.replace(/[″”“]/g, '"').replace(/®|™/g, "").slice(0, 5000);
   const out: Found[] = [];
 

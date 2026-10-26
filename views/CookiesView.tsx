@@ -1,0 +1,113 @@
+import { ContactLine, LegalHead, TranslationNote } from "../components/Legal.tsx";
+import { t, type Locale } from "../lib/i18n.ts";
+import { pageMeta } from "../lib/meta.ts";
+import { rich } from "../lib/rich.tsx";
+
+export const cookiesMeta = (locale: Locale) =>
+  pageMeta(locale, "/cookies/", {
+    title: "Cookie policy",
+    description:
+      "Basis sets no cookies and uses no trackers. The only things saved on your device are your colour theme and currency, and only if you choose them.",
+    ogTitle: "Cookie policy | Basis",
+    ogDescription: "No cookies, no trackers.",
+  });
+
+const ROWS: [string, string, string][] = [
+  [
+    "basis-theme",
+    "Remembers the colour theme you picked (Auto, Paper, Navy or Dark). It is saved only when you pick one, and it is never sent to Basis or anyone else.",
+    "Until you clear this site's data in your browser",
+  ],
+  [
+    "basis-currency",
+    "Remembers the currency you picked for prices (SAR or EGP). It is saved only when you pick one, removed when you go back to USD, and never sent to Basis or anyone else.",
+    "Until you clear this site's data in your browser",
+  ],
+  [
+    "basis-watch",
+    "The prices you chose to watch (phone, store, storage size, price and date), so Basis can show a banner when one drops. Saved only when you press “Watch this price”, removed when you stop watching, and never sent to Basis or anyone else.",
+    "Until you stop watching or clear this site's data in your browser",
+  ],
+];
+
+const NOT_USED = [
+  "No cookies of any kind, from Basis or anyone else",
+  "No analytics or visitor statistics",
+  "No advertising, retargeting or social-media pixels",
+  "No embedded videos, maps, social posts or other third-party widgets",
+  "No third-party fonts: fonts are served from Basis itself",
+];
+
+export function CookiesView({ locale }: { locale: Locale }) {
+  const T = (en: string) => t(locale, en);
+  return (
+    <>
+      <LegalHead
+        locale={locale}
+        eyebrow={T("Cookie policy")}
+        title={T("No cookies. No trackers.")}
+        lede={T("Basis sets no cookies. The only things it saves on your device are your colour theme and display currency, and only if you choose them.")}
+      />
+      <section className="section section-shell">
+        <div className="prose">
+          <TranslationNote locale={locale} path="/cookies/" />
+          <h2>{T("What is stored on your device")}</h2>
+          <div className="table-wrap" tabIndex={0} role="region" aria-label={T("Storage used by Basis")}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{T("Name")}</th>
+                  <th scope="col">{T("Type")}</th>
+                  <th scope="col">{T("Purpose")}</th>
+                  <th scope="col">{T("Kept for")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ROWS.map(([name, purpose, kept]) => (
+                  <tr key={name}>
+                    <td>
+                      <code>{name}</code>
+                    </td>
+                    <td>{T("Local storage (not a cookie)")}</td>
+                    <td>{T(purpose)}</td>
+                    <td>{T(kept)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2>{T("What Basis does not use")}</h2>
+          <ul>
+            {NOT_USED.map((x) => (
+              <li key={x}>{T(x)}</li>
+            ))}
+          </ul>
+
+          <h2>{T("Why there is no cookie banner")}</h2>
+          <p>
+            {T(
+              "Privacy laws such as the EU's ePrivacy rules require consent before storing information on your device, except where it is strictly necessary for something you asked for. Remembering a theme or currency you chose yourself is exactly that. Since Basis uses nothing else, there is nothing to consent to and no banner to dismiss.",
+            )}
+          </p>
+
+          <h2>{T("Removing it")}</h2>
+          <p>
+            {T(
+              "Choose Auto (theme) or USD (currency) in the header to remove the saved choice, or clear this site's data in your browser settings to delete both.",
+            )}
+          </p>
+
+          <h2>{T("Changes")}</h2>
+          <p>
+            {rich(
+              locale,
+              "If Basis ever adds cookies or analytics, this page will be updated first, and anything that needs consent will ask for it before it is used. Questions: {contact}.",
+              { contact: <ContactLine locale={locale} /> },
+            )}
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
