@@ -10,7 +10,7 @@ import { WatchPrice } from "../components/WatchPrice.tsx";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { sameForLess, supportOf } from "../lib/insights.ts";
 import { assessment, explanation, groupName } from "../lib/labels.ts";
-import { hasArabic, localizePhone } from "../lib/localize.ts";
+import { fullyArabic, localizePhone } from "../lib/localize.ts";
 import { rawMeta } from "../lib/meta.ts";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
 import { MARKETS, MAX_PRICE_AGE_DAYS, localPrices, money, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
@@ -98,9 +98,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 </>
               ) : null}
             </p>
-            {locale === "ar" && !hasArabic(p.identity.slug) ? (
+            {locale === "ar" && !fullyArabic(base) ? (
               <p className="updated" lang="ar">
-                {T("This phone's write-up hasn't been translated yet, so it is shown in English. Scores, specifications and prices are the same in both languages.")}
+                {T("Parts of this phone's write-up haven't been translated yet and are shown in English. Scores, specifications and prices are the same in both languages.")}
               </p>
             ) : null}
             <p className="verdict">{p.verdict.headline}</p>

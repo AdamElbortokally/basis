@@ -1,4 +1,95 @@
 // Arabic phone write-ups, one file per phone (see lib/localize.ts). Add each new file here.
 import type { PhoneTextAr } from "../../lib/localize.ts";
+import { text as galaxyA07 } from "./galaxy-a07.ts";
+import { text as galaxyA175g } from "./galaxy-a17-5g.ts";
+import { text as galaxyA27 } from "./galaxy-a27.ts";
+import { text as galaxyA37 } from "./galaxy-a37.ts";
+import { text as galaxyA57 } from "./galaxy-a57.ts";
+import { text as galaxyS25Ultra } from "./galaxy-s25-ultra.ts";
+import { text as galaxyS26 } from "./galaxy-s26.ts";
+import { text as galaxyS26Fe } from "./galaxy-s26-fe.ts";
+import { text as galaxyS26Plus } from "./galaxy-s26-plus.ts";
+import { text as galaxyS26Ultra } from "./galaxy-s26-ultra.ts";
+import { text as galaxyZFlip8 } from "./galaxy-z-flip8.ts";
+import { text as galaxyZFold8 } from "./galaxy-z-fold8.ts";
+import { text as honor600 } from "./honor-600.ts";
+import { text as honor600Pro } from "./honor-600-pro.ts";
+import { text as infinixNote60Pro } from "./infinix-note-60-pro.ts";
+import { text as iphone17Pro } from "./iphone-17-pro.ts";
+import { text as iphone17ProMax } from "./iphone-17-pro-max.ts";
+import { text as iphone17e } from "./iphone-17e.ts";
+import { text as iphone18Pro } from "./iphone-18-pro.ts";
+import { text as iphone18ProMax } from "./iphone-18-pro-max.ts";
+import { text as motoG2026 } from "./moto-g-2026.ts";
+import { text as nothingPhone4aPro } from "./nothing-phone-4a-pro.ts";
+import { text as oneplus15 } from "./oneplus-15.ts";
+import { text as oppoFindX10 } from "./oppo-find-x10.ts";
+import { text as oppoFindX10ProMax } from "./oppo-find-x10-pro-max.ts";
+import { text as oppoReno16 } from "./oppo-reno16.ts";
+import { text as oppoReno16Pro } from "./oppo-reno16-pro.ts";
+import { text as pixel10Pro } from "./pixel-10-pro.ts";
+import { text as pixel10ProXl } from "./pixel-10-pro-xl.ts";
+import { text as pixel10a } from "./pixel-10a.ts";
+import { text as pixel11 } from "./pixel-11.ts";
+import { text as pixel11Pro } from "./pixel-11-pro.ts";
+import { text as pixel11ProFold } from "./pixel-11-pro-fold.ts";
+import { text as pixel11ProXl } from "./pixel-11-pro-xl.ts";
+import { text as realme16ProPlus } from "./realme-16-pro-plus.ts";
+import { text as redmiNote155g } from "./redmi-note-15-5g.ts";
+import { text as redmiNote15Pro5g } from "./redmi-note-15-pro-5g.ts";
+import { text as redmiNote15ProPlus } from "./redmi-note-15-pro-plus.ts";
+import { text as redmiNote17ProMax } from "./redmi-note-17-pro-max.ts";
+import { text as tecnoCamon50Ultra } from "./tecno-camon-50-ultra.ts";
+import { text as vivoV70 } from "./vivo-v70.ts";
+import { text as vivoV70Fe } from "./vivo-v70-fe.ts";
+import { text as xiaomi17Ultra } from "./xiaomi-17-ultra.ts";
+import { text as xiaomi17t } from "./xiaomi-17t.ts";
+import { text as xiaomi17tPro } from "./xiaomi-17t-pro.ts";
 
-export const PHONES_AR: Record<string, PhoneTextAr> = {};
+export const PHONES_AR: Record<string, PhoneTextAr> = {
+  "galaxy-a07": galaxyA07,
+  "galaxy-a17-5g": galaxyA175g,
+  "galaxy-a27": galaxyA27,
+  "galaxy-a37": galaxyA37,
+  "galaxy-a57": galaxyA57,
+  "galaxy-s25-ultra": galaxyS25Ultra,
+  "galaxy-s26": galaxyS26,
+  "galaxy-s26-fe": galaxyS26Fe,
+  "galaxy-s26-plus": galaxyS26Plus,
+  "galaxy-s26-ultra": galaxyS26Ultra,
+  "galaxy-z-flip8": galaxyZFlip8,
+  "galaxy-z-fold8": galaxyZFold8,
+  "honor-600": honor600,
+  "honor-600-pro": honor600Pro,
+  "infinix-note-60-pro": infinixNote60Pro,
+  "iphone-17-pro": iphone17Pro,
+  "iphone-17-pro-max": iphone17ProMax,
+  "iphone-17e": iphone17e,
+  "iphone-18-pro": iphone18Pro,
+  "iphone-18-pro-max": iphone18ProMax,
+  "moto-g-2026": motoG2026,
+  "nothing-phone-4a-pro": nothingPhone4aPro,
+  "oneplus-15": oneplus15,
+  "oppo-find-x10": oppoFindX10,
+  "oppo-find-x10-pro-max": oppoFindX10ProMax,
+  "oppo-reno16": oppoReno16,
+  "oppo-reno16-pro": oppoReno16Pro,
+  "pixel-10-pro": pixel10Pro,
+  "pixel-10-pro-xl": pixel10ProXl,
+  "pixel-10a": pixel10a,
+  "pixel-11": pixel11,
+  "pixel-11-pro": pixel11Pro,
+  "pixel-11-pro-fold": pixel11ProFold,
+  "pixel-11-pro-xl": pixel11ProXl,
+  "realme-16-pro-plus": realme16ProPlus,
+  "redmi-note-15-5g": redmiNote155g,
+  "redmi-note-15-pro-5g": redmiNote15Pro5g,
+  "redmi-note-15-pro-plus": redmiNote15ProPlus,
+  "redmi-note-17-pro-max": redmiNote17ProMax,
+  "tecno-camon-50-ultra": tecnoCamon50Ultra,
+  "vivo-v70": vivoV70,
+  "vivo-v70-fe": vivoV70Fe,
+  "xiaomi-17-ultra": xiaomi17Ultra,
+  "xiaomi-17t": xiaomi17t,
+  "xiaomi-17t-pro": xiaomi17tPro,
+};

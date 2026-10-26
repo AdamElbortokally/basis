@@ -62,6 +62,10 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
 - **`data/featured-pairs.ts`:** a curated list (~35) of comparisons pre-built as indexable pages at `/vs/<a>-vs-<b>/` (slugs alphabetical), listed in the sitemap, on `/compare/` and on phone pages. Keep it curated: pre-building every pair grows with the square of the phone count. They live under `/vs/` because `vercel.json` redirects old `/compare/<pair>/` addresses to the live picker.
 - **`lib/understand.ts`:** the "describe what you need" box. It turns plain words into priorities and filters, with every step shown.
 - **`scripts/validate.ts`:** fails the build on missing sources, mislabelled evidence, unreleased phones, hand-typed scores, and similar problems.
+- **Arabic (`/ar/`):** every page exists in English and Arabic (RTL). Pages are shared views in `views/`, rendered by thin routes in `app/(en)/` and `app/(ar)/ar/` (two root layouts).
+  - UI strings: `t(locale, "English")` looks up `lib/i18n-ar.ts`, keyed by the English text; `msg()` marks constants. Phone write-ups: `data/phones-ar/<slug>.ts`, applied by `lib/localize.ts`.
+  - `scripts/check-i18n.ts` (in `npm run validate`) fails if a translation changes a number or a UI string has no Arabic; untranslated phone sentences are a warning. New phones and edited sentences need Arabic in the same PR.
+  - Ask Basis is instructed to answer in the question's language.
 - **`reference/Basis-launch-v1.html`:** Adam's original prototype. `app/reference.css` is the untouched design reference, and `app/globals.css` extends it.
 
 ### Evidence types

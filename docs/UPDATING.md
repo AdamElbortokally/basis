@@ -21,6 +21,7 @@ run npm run build (all checks must pass)   + summary of sources
 
 - A phone is only added once it has actually been **released**, never from leaks or announcements alone (the build enforces this).
 - Anything that can't be sourced stays "Data pending" and shows as such on the site.
+- Every new phone, and every English sentence that changed, also needs its Arabic in `data/phones-ar/` (see `ADDING-A-PHONE.md`). The build warns about untranslated sentences.
 - You review the pull request and merge it. You can switch to auto-merge later if you trust the results, but reviewing a few first is wise.
 
 ## Doing it by hand
