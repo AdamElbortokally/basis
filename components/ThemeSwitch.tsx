@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { t } from "../lib/i18n.ts";
+import { msg, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { DARK_QUERY, THEMES, applyTheme, readChoice, resolveTheme, saveChoice, type ThemeChoice } from "../lib/theme.ts";
 
 const OPTIONS: { id: ThemeChoice; label: string; title: string }[] = [
-  { id: "auto", label: "Auto", title: "Auto theme: follows your device's light or dark setting" },
+  { id: "auto", label: msg("Auto"), title: msg("Auto theme: follows your device's light or dark setting") },
   ...THEMES.map((t) => ({ id: t.id, label: t.label, title: `${t.label} theme` })),
 ];
 

@@ -27,6 +27,12 @@ export function t(locale: Locale, en: string, vars?: Vars): string {
   return fill(locale === "ar" ? (AR[en] ?? en) : en, vars);
 }
 
+/**
+ * Marks an English string kept in a list or constant as translatable, so scripts/i18n-keys.ts finds it
+ * and the build checks it has Arabic. Returns the string unchanged; translate it with t() where shown.
+ */
+export const msg = (en: string) => en;
+
 /** Whether an Arabic translation exists for this English string. */
 export const hasAr = (en: string) => en in AR;
 

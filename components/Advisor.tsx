@@ -3,17 +3,17 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { BACKEND, advisorEndpoint } from "../lib/backend.ts";
-import { href, t, type Locale } from "../lib/i18n.ts";
+import { href, msg, t, type Locale } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { rich } from "../lib/rich.tsx";
 
 type Turn = { role: "user" | "assistant"; content: string };
 
 const STARTERS = [
-  "Best camera phone under $1,000?",
-  "Which phone lasts longest on a charge?",
-  "I travel a lot. What should I look at?",
-  "Pixel or iPhone for someone who mostly shoots video?",
+  msg("Best camera phone under $1,000?"),
+  msg("Which phone lasts longest on a charge?"),
+  msg("I travel a lot. What should I look at?"),
+  msg("Pixel or iPhone for someone who mostly shoots video?"),
 ];
 
 /** Turns [[slug]] into a link and "- " lines into a list. Everything else stays plain text. */

@@ -4,25 +4,25 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { MatchFilters, Selection } from "../lib/matcher.ts";
 import type { PriorityId } from "../lib/types.ts";
-import { t } from "../lib/i18n.ts";
+import { msg, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { EXAMPLES, EXAMPLES_AR, understand } from "../lib/understand.ts";
 
 // `text` is what the chip adds to the box, in words lib/understand.ts recognises in each language.
 const BUDGETS = [
-  { label: "Under $300", text: "under $300", ar: "تحت 300 دولار" },
-  { label: "Under $600", text: "under $600", ar: "تحت 600 دولار" },
-  { label: "Under $1,000", text: "under $1000", ar: "تحت 1000 دولار" },
-  { label: "Under 30,000 EGP", text: "under 30000 EGP", ar: "تحت 30000 جنيه" },
-  { label: "No limit", text: "no limit", ar: "مفيش ميزانية" },
+  { label: msg("Under $300"), text: "under $300", ar: "تحت 300 دولار" },
+  { label: msg("Under $600"), text: "under $600", ar: "تحت 600 دولار" },
+  { label: msg("Under $1,000"), text: "under $1000", ar: "تحت 1000 دولار" },
+  { label: msg("Under 30,000 EGP"), text: "under 30000 EGP", ar: "تحت 30000 جنيه" },
+  { label: msg("No limit"), text: "no limit", ar: "مفيش ميزانية" },
 ];
 const USES = [
-  { label: "Photos", text: "mostly photos", ar: "تصوير بالذات" },
-  { label: "Battery life", text: "battery has to last", ar: "البطارية لازم تعيش" },
-  { label: "Gaming", text: "mostly gaming", ar: "ألعاب بالذات" },
-  { label: "Work or school", text: "for work and study", ar: "للشغل والدراسة" },
-  { label: "Video", text: "I film a lot of video", ar: "بصور فيديو كتير" },
-  { label: "Travel", text: "I travel a lot", ar: "بسافر كتير" },
+  { label: msg("Photos"), text: "mostly photos", ar: "تصوير بالذات" },
+  { label: msg("Battery life"), text: "battery has to last", ar: "البطارية لازم تعيش" },
+  { label: msg("Gaming"), text: "mostly gaming", ar: "ألعاب بالذات" },
+  { label: msg("Work or school"), text: "for work and study", ar: "للشغل والدراسة" },
+  { label: msg("Video"), text: "I film a lot of video", ar: "بصور فيديو كتير" },
+  { label: msg("Travel"), text: "I travel a lot", ar: "بسافر كتير" },
 ];
 
 /**

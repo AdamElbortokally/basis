@@ -3,13 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { supportOf, upgrade } from "../lib/insights.ts";
 import { useCurrency } from "../lib/currency.ts";
-import { arrow, href, t } from "../lib/i18n.ts";
+import { arrow, href, msg, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { fullName } from "../lib/names.ts";
 import { usdIn } from "../lib/prices.ts";
 import type { PhoneData } from "../lib/types.ts";
 
-const VERDICT = { gain: "Better", loss: "Worse", same: "About the same", unknown: "Not enough evidence" } as const;
+const VERDICT = { gain: msg("Better"), loss: msg("Worse"), same: msg("About the same"), unknown: msg("Not enough evidence") } as const;
 
 /**
  * "I have X, I'm looking at Y: what actually changes?" Framed from the phone you own, so every line is a

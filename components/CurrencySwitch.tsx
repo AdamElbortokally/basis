@@ -1,11 +1,11 @@
 "use client";
 
 import { saveCurrency, useCurrency } from "../lib/currency.ts";
-import { t } from "../lib/i18n.ts";
+import { msg, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { CURRENCIES, type Currency } from "../lib/prices.ts";
 
-const LABELS: Record<Currency, string> = { USD: "US dollars", SAR: "Saudi riyals", EGP: "Egyptian pounds" };
+const LABELS: Record<Currency, string> = { USD: msg("US dollars"), SAR: msg("Saudi riyals"), EGP: msg("Egyptian pounds") };
 
 /** Header currency picker. Prices switch to local store prices where Basis tracks them. */
 export function CurrencySwitch() {

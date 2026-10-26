@@ -3,7 +3,7 @@ import { ConsequenceCards } from "../components/ConsequenceCards.tsx";
 import { MatcherLoader } from "../components/PhoneData.tsx";
 import { PhoneCard } from "../components/PhoneCard.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
-import { arrow, href, t, type Locale } from "../lib/i18n.ts";
+import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { localizePhone } from "../lib/localize.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { phones } from "../lib/phones.ts";
@@ -21,24 +21,24 @@ export const homeMeta = (locale: Locale) =>
   });
 
 const CHAIN = [
-  ["Specification", "What the manufacturer lists"],
-  ["Hardware", "The component or system that delivers it"],
-  ["Capability", "What that hardware can actually do"],
-  ["Real-world benefit", "What changes for an owner"],
-  ["Best use case", "Who should care, and who shouldn't"],
+  [msg("Specification"), msg("What the manufacturer lists")],
+  [msg("Hardware"), msg("The component or system that delivers it")],
+  [msg("Capability"), msg("What that hardware can actually do")],
+  [msg("Real-world benefit"), msg("What changes for an owner")],
+  [msg("Best use case"), msg("Who should care, and who shouldn't")],
 ];
 
 const TOOLS = [
-  ["/upgrade/", "Upgrade check", "Pick the phone you have and the one you're eyeing. See what you'd gain and what you'd give up."],
-  ["/translate/", "Spec translator", "Paste any phone's spec sheet — even one Basis hasn't reviewed — and see what each figure means."],
-  ["/best/", "Best by budget", "The strongest phone at each price, computed from evidence, with ties called as ties."],
-  ["/evidence/", "Evidence ledger", "What Basis has measured, what is only claimed, and which tests are still missing."],
+  ["/upgrade/", msg("Upgrade check"), msg("Pick the phone you have and the one you're eyeing. See what you'd gain and what you'd give up.")],
+  ["/translate/", msg("Spec translator"), msg("Paste any phone's spec sheet — even one Basis hasn't reviewed — and see what each figure means.")],
+  ["/best/", msg("Best by budget"), msg("The strongest phone at each price, computed from evidence, with ties called as ties.")],
+  ["/evidence/", msg("Evidence ledger"), msg("What Basis has measured, what is only claimed, and which tests are still missing.")],
 ];
 
 const METHOD = [
-  ["Computed, not typed", "Every score is calculated from weighted factors with a fixed rubric. Every phone page shows the formula behind each score."],
-  ["Claims are labelled", "Official specifications, manufacturer claims, independent measurements and Basis analysis are always shown separately."],
-  ["Gaps stay visible", "A missing test stays “Data pending”. It is excluded from the score and lowers evidence coverage instead."],
+  [msg("Computed, not typed"), msg("Every score is calculated from weighted factors with a fixed rubric. Every phone page shows the formula behind each score.")],
+  [msg("Claims are labelled"), msg("Official specifications, manufacturer claims, independent measurements and Basis analysis are always shown separately.")],
+  [msg("Gaps stay visible"), msg("A missing test stays “Data pending”. It is excluded from the score and lowers evidence coverage instead.")],
 ];
 
 export function HomeView({ locale }: { locale: Locale }) {

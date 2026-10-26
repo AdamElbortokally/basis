@@ -7,10 +7,10 @@ import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/
 import { TermText } from "../components/Term.tsx";
 import { Usd } from "../components/Usd.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
-import { arrow, href, t, type Locale } from "../lib/i18n.ts";
+import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { sameForLess, supportOf } from "../lib/insights.ts";
 import { assessment, explanation, groupName } from "../lib/labels.ts";
-import { localizePhone } from "../lib/localize.ts";
+import { hasArabic, localizePhone } from "../lib/localize.ts";
 import { rawMeta } from "../lib/meta.ts";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
 import { MARKETS, MAX_PRICE_AGE_DAYS, localPrices, money, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
@@ -98,6 +98,11 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 </>
               ) : null}
             </p>
+            {locale === "ar" && !hasArabic(p.identity.slug) ? (
+              <p className="updated" lang="ar">
+                {T("This phone's write-up hasn't been translated yet, so it is shown in English. Scores, specifications and prices are the same in both languages.")}
+              </p>
+            ) : null}
             <p className="verdict">{p.verdict.headline}</p>
             <ul className="tags" aria-label={T("Best for")}>
               <li>
@@ -130,7 +135,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 ) : null}
               </span>
             </div>
-            <Meter value={s.coverage} label="Overall evidence coverage" locale={locale} />
+            <Meter value={s.coverage} label={msg("Overall evidence coverage")} locale={locale} />
             <p className="updated">
               {T("Basis analysis updated {date}. Figures are not live and may change with new testing.", { date: formatMonth(p.analysisUpdated, locale) })}
             </p>
@@ -567,10 +572,10 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         <div className="region-grid">
           {(
             [
-              ["us", "United States"],
-              ["europe", "Europe"],
-              ["middleEast", "Middle East"],
-              ["asia", "Asia"],
+              ["us", msg("United States")],
+              ["europe", msg("Europe")],
+              ["middleEast", msg("Middle East")],
+              ["asia", msg("Asia")],
             ] as const
           ).map(([k, label]) => {
             const r = p.regional[k];
@@ -648,11 +653,11 @@ function SpecRows({ group, children }: { group: string | null; children: React.R
 }
 
 const CHAIN_STEPS = [
-  ["spec", "Specification"],
-  ["hardware", "Hardware"],
-  ["capability", "Capability"],
-  ["benefit", "Real-world benefit"],
-  ["bestFor", "Best use case"],
+  ["spec", msg("Specification")],
+  ["hardware", msg("Hardware")],
+  ["capability", msg("Capability")],
+  ["benefit", msg("Real-world benefit")],
+  ["bestFor", msg("Best use case")],
 ] as const;
 
 function Chain({ locale, chain, className }: { locale: Locale; chain: Record<(typeof CHAIN_STEPS)[number][0], string>; className?: string }) {

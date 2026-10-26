@@ -114,8 +114,12 @@ function shown(locale: Locale, key: FactorKey, measure: number | string, fallbac
       return t(locale, "{n}W wired", { n });
     case "software-support-years":
       return t(locale, "{n} years of updates", { n });
+    case "base-storage": {
+      const m = /^(\d+)(GB|TB) storage$/.exec(fallback);
+      return m ? t(locale, /T/.test(m[2]) ? "{n}TB storage" : "{n}GB storage", { n: m[1] }) : fallback;
+    }
     default:
-      return t(locale, fallback.replace(/^(\d+)(GB|TB) storage$/, "{n}$2 storage"), { n: fallback.match(/^\d+/)?.[0] ?? "" });
+      return fallback;
   }
 }
 

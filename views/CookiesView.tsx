@@ -1,5 +1,5 @@
 import { ContactLine, LegalHead, TranslationNote } from "../components/Legal.tsx";
-import { t, type Locale } from "../lib/i18n.ts";
+import { msg, t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { rich } from "../lib/rich.tsx";
 
@@ -15,27 +15,27 @@ export const cookiesMeta = (locale: Locale) =>
 const ROWS: [string, string, string][] = [
   [
     "basis-theme",
-    "Remembers the colour theme you picked (Auto, Paper, Navy or Dark). It is saved only when you pick one, and it is never sent to Basis or anyone else.",
-    "Until you clear this site's data in your browser",
+    msg("Remembers the colour theme you picked (Auto, Paper, Navy or Dark). It is saved only when you pick one, and it is never sent to Basis or anyone else."),
+    msg("Until you clear this site's data in your browser"),
   ],
   [
     "basis-currency",
-    "Remembers the currency you picked for prices (SAR or EGP). It is saved only when you pick one, removed when you go back to USD, and never sent to Basis or anyone else.",
-    "Until you clear this site's data in your browser",
+    msg("Remembers the currency you picked for prices (SAR or EGP). It is saved only when you pick one, removed when you go back to USD, and never sent to Basis or anyone else."),
+    msg("Until you clear this site's data in your browser"),
   ],
   [
     "basis-watch",
-    "The prices you chose to watch (phone, store, storage size, price and date), so Basis can show a banner when one drops. Saved only when you press “Watch this price”, removed when you stop watching, and never sent to Basis or anyone else.",
-    "Until you stop watching or clear this site's data in your browser",
+    msg("The prices you chose to watch (phone, store, storage size, price and date), so Basis can show a banner when one drops. Saved only when you press “Watch this price”, removed when you stop watching, and never sent to Basis or anyone else."),
+    msg("Until you stop watching or clear this site's data in your browser"),
   ],
 ];
 
 const NOT_USED = [
-  "No cookies of any kind, from Basis or anyone else",
-  "No analytics or visitor statistics",
-  "No advertising, retargeting or social-media pixels",
-  "No embedded videos, maps, social posts or other third-party widgets",
-  "No third-party fonts: fonts are served from Basis itself",
+  msg("No cookies of any kind, from Basis or anyone else"),
+  msg("No analytics or visitor statistics"),
+  msg("No advertising, retargeting or social-media pixels"),
+  msg("No embedded videos, maps, social posts or other third-party widgets"),
+  msg("No third-party fonts: fonts are served from Basis itself"),
 ];
 
 export function CookiesView({ locale }: { locale: Locale }) {

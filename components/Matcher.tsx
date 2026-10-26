@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { href, t } from "../lib/i18n.ts";
+import { href, msg, t } from "../lib/i18n.ts";
 import { groupName } from "../lib/labels.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { matchPhones } from "../lib/matcher.ts";
@@ -14,21 +14,21 @@ import type { PhoneData, PriorityId } from "../lib/types.ts";
 import { PRIORITY_IDS } from "../lib/types.ts";
 
 const OPTIONS = [
-  { value: 0, label: "Off" },
-  { value: 1, label: "Nice to have" },
-  { value: 2, label: "Important" },
-  { value: 3, label: "Most important" },
+  { value: 0, label: msg("Off") },
+  { value: 1, label: msg("Nice to have") },
+  { value: 2, label: msg("Important") },
+  { value: 3, label: msg("Most important") },
 ];
 
 const HINTS: Record<PriorityId, string> = {
-  photography: "Stills, zoom, low light",
-  video: "Frame rates, log/RAW, video tests",
-  gaming: "Graphics, sustained performance",
-  battery: "Measured endurance, charging",
-  productivity: "Screen, memory, updates, speed",
-  travel: "SIM flexibility, satellite, endurance",
-  ai: "Independent on-device AI testing",
-  value: "US launch price",
+  photography: msg("Stills, zoom, low light"),
+  video: msg("Frame rates, log/RAW, video tests"),
+  gaming: msg("Graphics, sustained performance"),
+  battery: msg("Measured endurance, charging"),
+  productivity: msg("Screen, memory, updates, speed"),
+  travel: msg("SIM flexibility, satellite, endurance"),
+  ai: msg("Independent on-device AI testing"),
+  value: msg("US launch price"),
 };
 
 function Segmented({ id, value, onChange }: { id: PriorityId; value: number; onChange: (v: number) => void }) {

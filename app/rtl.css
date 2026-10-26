@@ -176,3 +176,12 @@
   text-align: right;
   unicode-bidi: plaintext;
 }
+
+/* Off-screen to the right in RTL: overflow to the left would be scrollable and shift the page. */
+[dir="rtl"] .skip-link {
+  left: auto;
+  right: -9999px;
+}
+[dir="rtl"] .skip-link:focus {
+  right: 12px;
+}

@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   env: { NEXT_PUBLIC_SITE_URL: siteUrl },
+  // A 404 frame for addresses outside both the English and Arabic layouts (app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

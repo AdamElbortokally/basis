@@ -1,5 +1,5 @@
 import { Meter } from "../components/Evidence.tsx";
-import { href, t, type Locale } from "../lib/i18n.ts";
+import { href, msg, t, type Locale } from "../lib/i18n.ts";
 import { factorName, groupName } from "../lib/labels.ts";
 import { unlocks } from "../lib/insights.ts";
 import { pageMeta } from "../lib/meta.ts";
@@ -118,7 +118,7 @@ export function EvidenceView({ locale }: { locale: Locale }) {
                   <dt>{groupName(locale, id)}</dt>
                   <dd>
                     {t(locale, "{ready} of {n}", { ready, n: phones.length })}
-                    <Meter value={Math.round((100 * ready) / phones.length)} label="Phones scored" locale={locale} />
+                    <Meter value={Math.round((100 * ready) / phones.length)} label={msg("Phones scored")} locale={locale} />
                   </dd>
                 </div>
               ))}

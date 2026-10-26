@@ -1,5 +1,5 @@
 import { ContactLine, LegalHead, TranslationNote, operator } from "../components/Legal.tsx";
-import { href, t, type Locale } from "../lib/i18n.ts";
+import { href, msg, t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { rich } from "../lib/rich.tsx";
 import { SITE } from "../lib/site.ts";
@@ -40,7 +40,7 @@ export function TermsView({ locale }: { locale: Locale }) {
               {rich(
                 locale,
                 "Basis is free general information about smartphones. Its scores are Basis's own analysis, computed from sourced figures by the published {methodology}. They are opinions about fit, not facts about a phone.",
-                { methodology: link("/methodology/", "methodology") },
+                { methodology: link("/methodology/", msg("methodology")) },
               )}
             </li>
             <li>
@@ -75,7 +75,7 @@ export function TermsView({ locale }: { locale: Locale }) {
                     "Don't use it to break the law, harass anyone, send personal information about other people, try to get around its limits or instructions, or send automated traffic.",
                   )}
                 </li>
-                <li>{rich(locale, "What happens to your questions is explained in the {policy}.", { policy: link("/privacy/", "privacy policy") })}</li>
+                <li>{rich(locale, "What happens to your questions is explained in the {policy}.", { policy: link("/privacy/", msg("privacy policy")) })}</li>
               </ul>
             </>
           ) : null}
@@ -99,7 +99,7 @@ export function TermsView({ locale }: { locale: Locale }) {
             {rich(
               locale,
               "The text, design, scores and code of Basis belong to {name}. You are welcome to quote short parts with a link back to the page. Specifications and test results are facts reported by their sources, and every source is credited on the {sources}.",
-              { name: SITE.operator.name, sources: link("/sources/", "sources page") },
+              { name: SITE.operator.name, sources: link("/sources/", msg("sources page")) },
             )}
           </p>
 
@@ -118,7 +118,7 @@ export function TermsView({ locale }: { locale: Locale }) {
             {rich(
               locale,
               "If something is wrong, tell us via the {contact} with a link to better evidence. Verified corrections update the figure, its source and the score.",
-              { contact: link("/contact/", "contact page") },
+              { contact: link("/contact/", msg("contact page")) },
             )}
           </p>
 

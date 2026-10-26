@@ -1,5 +1,6 @@
 // Spec translator: reads pasted spec-sheet text and finds the figures Basis knows how to interpret.
 // It only reports what it finds in the text — it never fills in a spec that isn't there.
+import { msg } from "./i18n.ts";
 import type { FactorKey } from "./types.ts";
 
 export interface Found {
@@ -95,7 +96,7 @@ export function translate(input: string): Found[] {
       measure: Math.round(best.v * 1000) / 1000,
       shown: best.v >= 0.995 ? "1-inch type" : `1/${(1 / best.v).toFixed(2).replace(/\.?0+$/, "")}-inch type`,
       source: best.s.trim(),
-      assumption: sensors.length > 1 ? "Several sensor sizes listed; the largest is assumed to be the main camera." : undefined,
+      assumption: sensors.length > 1 ? msg("Several sensor sizes listed; the largest is assumed to be the main camera.") : undefined,
     });
   }
 
@@ -124,7 +125,7 @@ export function translate(input: string): Found[] {
     .filter((x) => [24, 25, 30, 48, 50, 60, 100, 120].includes(x.v));
   if (k4.length) {
     const k = k4.sort((a, b) => b.v - a.v)[0];
-    out.push({ key: "max-4k-framerate", measure: k.v, shown: `4K at ${k.v}fps`, source: k.s.trim(), assumption: /slo|slow/i.test(k.s) ? "This may be a slow-motion mode, which Basis does not count." : undefined });
+    out.push({ key: "max-4k-framerate", measure: k.v, shown: `4K at ${k.v}fps`, source: k.s.trim(), assumption: /slo|slow/i.test(k.s) ? msg("This may be a slow-motion mode, which Basis does not count.") : undefined });
   }
 
   // Pro video formats.
@@ -154,7 +155,7 @@ export function translate(input: string): Found[] {
     .filter((x) => x.v >= 5 && x.v <= 8.5);
   if (sizes.length) {
     const d = sizes.sort((a, b) => b.v - a.v)[0];
-    out.push({ key: "display-size", measure: d.v, shown: `${d.v}-inch screen`, source: d.s.trim(), assumption: sizes.length > 1 ? "Several screen sizes listed; the largest is used." : undefined });
+    out.push({ key: "display-size", measure: d.v, shown: `${d.v}-inch screen`, source: d.s.trim(), assumption: sizes.length > 1 ? msg("Several screen sizes listed; the largest is used.") : undefined });
   }
 
   // RAM and storage: "12GB + 256GB", "12 GB RAM", "512GB storage".
@@ -182,7 +183,7 @@ export function translate(input: string): Found[] {
       measure: b.v,
       shown: `${b.v.toLocaleString("en-US")}mAh`,
       source: b.s,
-      assumption: mah.length > 1 ? (typical ? "Several capacities listed; the typical figure is used, as on Basis phone pages." : "Several capacities listed; the lowest is used.") : undefined,
+      assumption: mah.length > 1 ? (typical ? msg("Several capacities listed; the typical figure is used, as on Basis phone pages.") : msg("Several capacities listed; the lowest is used.")) : undefined,
     });
   }
 
@@ -195,7 +196,7 @@ export function translate(input: string): Found[] {
     .filter((x) => x.v >= 10 && x.v <= 240);
   if (wired.length && /charg|wired|vooc|flashcharge|hypercharge|supercharge|usb|pd\b/i.test(t)) {
     const w = wired.sort((a, b) => b.v - a.v)[0];
-    out.push({ key: "wired-charging", measure: w.v, shown: `${w.v}W wired`, source: w.s, assumption: "Read as the wired charging maximum; check it isn't a speaker or adapter rating." });
+    out.push({ key: "wired-charging", measure: w.v, shown: `${w.v}W wired`, source: w.s, assumption: msg("Read as the wired charging maximum; check it isn't a speaker or adapter rating.") });
   }
 
   // Update promise.
@@ -203,7 +204,7 @@ export function translate(input: string): Found[] {
     /(\d)\s+(?:generations\s+of\s+)?(?:OS|Android)\s+(?:upgrades|updates)/i.exec(t);
   if (up) {
     const v = Number(up[1]);
-    if (v >= 1 && v <= 10) out.push({ key: "software-support-years", measure: v, shown: `${v} years of updates`, source: up[0], assumption: /generation/i.test(up[0]) ? "Counted as years; check the brand's wording." : undefined });
+    if (v >= 1 && v <= 10) out.push({ key: "software-support-years", measure: v, shown: `${v} years of updates`, source: up[0], assumption: /generation/i.test(up[0]) ? msg("Counted as years; check the brand's wording.") : undefined });
   }
 
   // SIM and satellite.

@@ -1,5 +1,5 @@
 import { EvidenceLegend } from "../components/Evidence.tsx";
-import { href, t, type Locale } from "../lib/i18n.ts";
+import { href, msg, t, type Locale } from "../lib/i18n.ts";
 import { factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { DROP_SHOW_DAYS } from "../lib/prices.ts";
@@ -17,21 +17,21 @@ export const methodologyMeta = (locale: Locale) =>
     ogDescription: "How Basis turns sourced evidence into inspectable scores.",
   });
 
-const CLASS_LABELS: Record<string, string> = { budget: "under $400", mid: "$400–799", "lower-flagship": "$800–1,099" };
+const CLASS_LABELS: Record<string, string> = { budget: msg("under $400"), mid: msg("$400–799"), "lower-flagship": msg("$800–1,099") };
 
 const HIERARCHY: [string, string][] = [
-  ["Independent measurement", "A third party tested the phone: battery runtime (GSMArena), benchmarks (Notebookcheck, GSMArena), camera tests (DXOMARK)."],
+  [msg("Independent measurement"), msg("A third party tested the phone: battery runtime (GSMArena), benchmarks (Notebookcheck, GSMArena), camera tests (DXOMARK).")],
   [
-    "Independent report",
-    "A hardware detail the manufacturer does not print but a full independent review identifies in its own text — used only for the main camera's sensor size (for example, a review naming the exact sensor). Spec-database pages never count.",
+    msg("Independent report"),
+    msg("A hardware detail the manufacturer does not print but a full independent review identifies in its own text — used only for the main camera's sensor size (for example, a review naming the exact sensor). Spec-database pages never count."),
   ],
-  ["Official specification", "A fact the manufacturer lists on its spec sheet: sensor size, refresh rate, capacity, price."],
+  [msg("Official specification"), msg("A fact the manufacturer lists on its spec sheet: sensor size, refresh rate, capacity, price.")],
   [
-    "Manufacturer claim",
-    "A benefit or feature the manufacturer asserts but that has not been independently tested here, such as a cooling design or an update promise.",
+    msg("Manufacturer claim"),
+    msg("A benefit or feature the manufacturer asserts but that has not been independently tested here, such as a cooling design or an update promise."),
   ],
-  ["Basis analysis", "Our interpretation: the reasoning chains, verdicts and the rubrics themselves."],
-  ["Data pending", "Not published, not tested, or not verifiable. Excluded from scores."],
+  [msg("Basis analysis"), msg("Our interpretation: the reasoning chains, verdicts and the rubrics themselves.")],
+  [msg("Data pending"), msg("Not published, not tested, or not verifiable. Excluded from scores.")],
 ];
 
 function Step({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
