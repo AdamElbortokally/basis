@@ -1,3 +1,4 @@
+import type { Locale } from "./i18n.ts";
 import { phones } from "../data/phones/index.ts";
 import type { PhoneData } from "./types.ts";
 import { PRICE_TIERS } from "./tiers.ts";
@@ -64,14 +65,18 @@ export function allPairs(): [PhoneData, PhoneData][] {
 export const priceTier = (p: PhoneData) => PRICE_TIERS.find((t) => t.test(p.pricing.launchPriceUSD))!.id;
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+// Egyptian/Levantine month names are the most widely read across Basis's Arabic audience (Egypt, Saudi Arabia).
+const MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 
-export function formatMonth(ym: string) {
+export function formatMonth(ym: string, locale: Locale = "en") {
   const [y, m] = ym.split("-");
-  return `${MONTHS[Number(m) - 1]} ${y}`;
+  return `${(locale === "ar" ? MONTHS_AR : MONTHS)[Number(m) - 1]} ${y}`;
 }
 
-export function formatDate(d: string | null) {
+export function formatDate(d: string | null, locale: Locale = "en") {
   if (!d) return "—";
   const [y, m, day] = d.split("-");
-  return day ? `${Number(day)} ${MONTHS[Number(m) - 1]} ${y}` : `${MONTHS[Number(m) - 1]} ${y}`;
+  if (!m) return y;
+  const month = (locale === "ar" ? MONTHS_AR : MONTHS)[Number(m) - 1];
+  return day ? `${Number(day)} ${month} ${y}` : `${month} ${y}`;
 }

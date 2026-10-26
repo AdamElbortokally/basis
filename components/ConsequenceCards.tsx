@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { t } from "../lib/i18n.ts";
+import { useLocale } from "../lib/locale.tsx";
 
 // General explanations (Basis analysis). No phone-specific facts live here.
 const CARDS = [
@@ -50,35 +52,36 @@ const CARDS = [
 
 export function ConsequenceCards() {
   const [open, setOpen] = useState<number | null>(0);
+  const locale = useLocale();
   return (
     <div className="consequence-grid">
       {CARDS.map((c, i) => {
         const isOpen = open === i;
         return (
           <article className="cq" key={c.spec}>
-            <p className="kicker">Specification</p>
+            <p className="kicker">{t(locale, "Specification")}</p>
             <button type="button" aria-expanded={isOpen} aria-controls={`cq-${i}`} onClick={() => setOpen(isOpen ? null : i)}>
               <span className="spec">
-                {c.spec}
+                {t(locale, c.spec)}
                 <span aria-hidden="true">{isOpen ? "−" : "+"}</span>
               </span>
             </button>
             <div id={`cq-${i}`} hidden={!isOpen} className="fade-in">
               <ol>
                 <li>
-                  <b>Hardware</b>
-                  {c.hardware}
+                  <b>{t(locale, "Hardware")}</b>
+                  {t(locale, c.hardware)}
                 </li>
                 <li>
-                  <b>Capability</b>
-                  {c.capability}
+                  <b>{t(locale, "Capability")}</b>
+                  {t(locale, c.capability)}
                 </li>
                 <li>
-                  <b>Real-world benefit</b>
-                  {c.benefit}
+                  <b>{t(locale, "Real-world benefit")}</b>
+                  {t(locale, c.benefit)}
                 </li>
               </ol>
-              <p className="caveat">{c.caveat}</p>
+              <p className="caveat">{t(locale, c.caveat)}</p>
             </div>
           </article>
         );

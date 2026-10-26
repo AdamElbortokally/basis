@@ -7,6 +7,7 @@
 // is for ("for my mom"), size/weight wishes, brands, and budgets in USD, EGP or SAR.
 // The output only sets the matcher's inputs; ranking still uses the published formula.
 
+import { t, type Locale } from "./i18n.ts";
 import type { MatchFilters, Selection } from "./matcher.ts";
 import type { PriorityId } from "./types.ts";
 
@@ -24,7 +25,7 @@ export interface Understood {
   /** The visitor's own words that set each priority — used to explain results back to them. */
   triggers: Partial<Record<PriorityId, string>>;
   /** Human-readable trace of what was understood and why. */
-  notes: { kind: "priority" | "filter" | "info"; text: string }[];
+  notes: { kind: "priority" | "filter" | "info"; text: string; tag?: string }[];
   /** Follow-up questions worth asking, most useful first. */
   ask: ("use" | "budget")[];
   /** True when nothing usable was recognised. */
@@ -36,34 +37,41 @@ const KEYWORDS: Record<PriorityId, string[]> = {
   photography: [
     "photo", "photos", "photography", "photographer", "picture", "pictures", "pics", "camera", "cameras", "selfie", "selfies",
     "zoom", "portrait", "portraits", "night shots", "night photos", "low light", "instagram", "landscape", "landscapes",
-    "concert", "concerts", "my kids", "my baby", "pets", "my dog", "my cat", "food pics", "تصوير", "صور", "كاميرا",
+    "concert", "concerts", "my kids", "my baby", "pets", "my dog", "my cat", "food pics", "تصوير", "صور", "صورة", "كاميرا", "كاميرة",
+    "سيلفي", "زووم", "تقريب", "بورتريه", "تصوير ليلي", "انستجرام", "إنستجرام", "ولادي", "أولادي", "اولادي", "عيالي", "أطفالي", "اطفالي",
   ],
   video: [
     "video", "videos", "vlog", "vlogging", "vlogger", "filming", "film", "youtube", "youtuber", "tiktok", "reels", "content creator",
     "content creation", "influencer", "record", "recording", "cinematic", "slow motion", "stabilisation", "stabilization", "فيديو",
+    "فيديوهات", "فلوج", "فلوجات", "يوتيوب", "تيك توك", "تيكتوك", "ريلز", "صانع محتوى", "صناعة محتوى", "مونتاج", "سلو موشن",
   ],
   gaming: [
     "game", "games", "gaming", "gamer", "play games", "playing games", "pubg", "fortnite", "genshin", "call of duty", "cod", "free fire",
-    "fps", "esports", "emulator", "emulators", "fifa", "ea fc", "ألعاب", "العاب", "جيمنج", "ببجي",
+    "fps", "esports", "emulator", "emulators", "fifa", "ea fc", "ألعاب", "العاب", "جيمنج", "ببجي", "لعب", "بلعب", "فورتنايت",
+    "فري فاير", "كول اوف ديوتي", "فيفا", "جيمر",
   ],
   battery: [
     "battery", "batteries", "battery life", "all day", "all-day", "two days", "2 days", "lasts long", "last long", "long lasting",
-    "endurance", "charging", "charge", "charger", "fast charging", "بطارية", "شحن",
+    "endurance", "charging", "charge", "charger", "fast charging", "بطارية", "بطاريه", "شحن", "شاحن", "طول اليوم", "يومين",
+    "شحن سريع",
   ],
   productivity: [
     "work", "working", "productivity", "office", "email", "emails", "documents", "docs", "spreadsheets", "excel", "multitask",
     "multitasking", "business", "school", "university", "college", "study", "studying", "student", "notes", "meetings",
     "updates", "long term", "long-term", "for years", "keep it for years", "last for years", "future proof", "future-proof",
-    "storage", "شغل", "دراسة", "جامعة", "طالب",
+    "storage", "شغل", "عمل", "دراسة", "دراسه", "جامعة", "جامعه", "طالب", "مذاكرة", "ايميل", "إيميل", "مستندات", "اكسل", "مدرسة",
+    "تحديثات", "لسنين", "مساحة", "مساحه", "تخزين",
   ],
   travel: [
     "travel", "traveling", "travelling", "traveller", "traveler", "trip", "trips", "abroad", "esim", "e-sim", "dual sim",
-    "two sims", "2 sims", "satellite", "hiking", "camping", "off grid", "off-grid", "roaming", "flights", "سفر",
+    "two sims", "2 sims", "satellite", "hiking", "camping", "off grid", "off-grid", "roaming", "flights", "سفر", "بسافر", "أسافر",
+    "رحلات", "شريحتين", "شريحة", "قمر صناعي", "تجوال",
   ],
-  ai: ["ai", "artificial intelligence", "gemini", "galaxy ai", "apple intelligence", "chatgpt", "on-device ai", "ذكاء اصطناعي"],
+  ai: ["ai", "artificial intelligence", "gemini", "galaxy ai", "apple intelligence", "chatgpt", "on-device ai", "ذكاء اصطناعي", "الذكاء الاصطناعي"],
   value: [
     "value", "cheap", "cheaper", "cheapest", "budget", "affordable", "price", "worth it", "bang for buck",
-    "bang for the buck", "not too expensive", "inexpensive", "best value", "good price", "سعر", "رخيص",
+    "bang for the buck", "not too expensive", "inexpensive", "best value", "good price", "سعر", "رخيص", "أرخص", "ارخص",
+    "اقتصادي", "يستاهل", "سعره كويس",
   ],
 };
 
@@ -74,70 +82,76 @@ const PAINS: { id: PriorityId; phrases: string[] }[] = [
     phrases: [
       "dies", "dying", "runs out", "run out", "charge twice", "charging all the time", "always charging", "constantly charging",
       "low battery", "power bank", "powerbank", "doesn't last", "doesnt last", "won't last", "bad battery", "battery drains",
-      "drains fast", "يفصل", "البطارية بتخلص",
+      "drains fast", "يفصل", "بيفصل", "بتفصل", "البطارية بتخلص", "بتخلص", "بشحن كتير", "باور بانك", "البطارية ضعيفة", "بطاريته ضعيفة",
     ],
   },
   {
     id: "photography",
     phrases: [
       "blurry", "dark photos", "photos are dark", "pictures are dark", "grainy", "noisy photos", "can't zoom", "cant zoom",
-      "bad camera", "camera is bad", "camera sucks", "photos look bad", "washed out",
+      "bad camera", "camera is bad", "camera sucks", "photos look bad", "washed out", "الصور وحشة", "الكاميرا وحشة",
+      "الصور ضلمة", "الصور مش واضحة", "مهزوزة",
     ],
   },
-  { id: "gaming", phrases: ["lags in games", "frame drops", "fps drops", "overheats when gaming", "gets hot gaming", "stutters"] },
+  { id: "gaming", phrases: ["lags in games", "frame drops", "fps drops", "overheats when gaming", "gets hot gaming", "stutters", "بيهنج في الألعاب", "بيسخن", "بيقطع في اللعب"] },
   {
     id: "productivity",
-    phrases: ["laggy", "slow", "freezes", "storage full", "out of storage", "no space", "runs out of space", "stopped getting updates", "no more updates"],
+    phrases: [
+      "laggy", "slow", "freezes", "storage full", "out of storage", "no space", "runs out of space", "stopped getting updates", "no more updates",
+      "بطيء", "بطئ", "بيهنج", "تقيل في الاستخدام", "المساحة خلصت", "مفيش مساحة", "مبقاش بيجيله تحديثات",
+    ],
   },
   { id: "travel", phrases: ["no signal abroad", "roaming is expensive", "need a local sim", "swap sims"] },
 ];
 
 /** Who the phone is for → sensible starting priorities. Each is shown to the visitor and can be changed. */
 const PERSONAS: { words: string[]; label: string; set: Partial<Record<PriorityId, number>>; size?: "big" | "compact" }[] = [
-  { words: ["student", "students", "for school", "for uni", "for university", "طالب"], label: "student", set: { productivity: 2, battery: 2, value: 2 } },
-  { words: ["i'm a mom", "im a mom", "i'm a dad", "im a dad", "as a parent", "my kids", "my children", "my baby", "family photos", "family pictures"], label: "family photos", set: { photography: 2, battery: 2 } },
+  { words: ["student", "students", "for school", "for uni", "for university", "طالب", "طالبة", "للجامعة", "للمدرسة"], label: "student", set: { productivity: 2, battery: 2, value: 2 } },
+  { words: ["i'm a mom", "im a mom", "i'm a dad", "im a dad", "as a parent", "my kids", "my children", "my baby", "family photos", "family pictures", "ولادي", "أولادي", "اولادي", "أطفالي", "اطفالي", "عيالي"], label: "family photos", set: { photography: 2, battery: 2 } },
   {
-    words: ["for my mom", "for my mum", "for my dad", "for my mother", "for my father", "grandma", "grandpa", "grandmother", "grandfather", "elderly", "older person", "senior", "my parents", "لأمي", "لأبويا", "لوالدي"],
+    words: ["for my mom", "for my mum", "for my dad", "for my mother", "for my father", "grandma", "grandpa", "grandmother", "grandfather", "elderly", "older person", "senior", "my parents", "لأمي", "لامي", "لأبويا", "لابويا", "لوالدي", "لوالدتي", "لجدتي", "لجدي", "كبير في السن"],
     label: "someone older",
     set: { battery: 2, productivity: 1, value: 1 },
     size: "big",
   },
-  { words: ["content creator", "influencer", "youtuber", "tiktoker", "vlogger", "creator"], label: "content creator", set: { video: 3, photography: 2 } },
-  { words: ["gamer", "competitive", "esports"], label: "gamer", set: { gaming: 3, battery: 1 } },
-  { words: ["business", "executive", "manager", "work phone", "for work", "meetings"], label: "work", set: { productivity: 3, battery: 2 } },
-  { words: ["traveller", "traveler", "travel a lot", "digital nomad", "frequent flyer"], label: "frequent traveller", set: { travel: 3, battery: 2 } },
-  { words: ["photographer", "photography enthusiast"], label: "photographer", set: { photography: 3 } },
-  { words: ["kid", "child", "teenager", "teen", "for my son", "for my daughter", "first phone", "لابني", "لبنتي"], label: "a young person's first phone", set: { value: 2, battery: 2 } },
+  { words: ["content creator", "influencer", "youtuber", "tiktoker", "vlogger", "creator", "صانع محتوى", "يوتيوبر", "بلوجر", "انفلونسر"], label: "content creator", set: { video: 3, photography: 2 } },
+  { words: ["gamer", "competitive", "esports", "جيمر"], label: "gamer", set: { gaming: 3, battery: 1 } },
+  { words: ["business", "executive", "manager", "work phone", "for work", "meetings", "للشغل", "رجل أعمال", "اجتماعات"], label: "work", set: { productivity: 3, battery: 2 } },
+  { words: ["traveller", "traveler", "travel a lot", "digital nomad", "frequent flyer", "بسافر كتير", "كثير السفر"], label: "frequent traveller", set: { travel: 3, battery: 2 } },
+  { words: ["photographer", "photography enthusiast", "مصور"], label: "photographer", set: { photography: 3 } },
+  { words: ["kid", "child", "teenager", "teen", "for my son", "for my daughter", "first phone", "لابني", "لبنتي", "لابنتي", "أول موبايل", "اول موبايل", "مراهق"], label: "a young person's first phone", set: { value: 2, battery: 2 } },
 ];
 
 const STRONG = [
   "most", "mostly", "mainly", "main", "really", "very", "a lot", "lots", "always", "every day", "everyday", "daily", "must",
   "need", "needs", "top priority", "priority", "important", "best", "serious", "heavy", "heavily", "love", "obsessed",
-  "professional", "constantly", "all the time", "great", "amazing", "excellent", "جدا", "أهم", "مهم", "ممتاز", "ممتازة", "قوي", "قوية",
+  "professional", "constantly", "all the time", "great", "amazing", "excellent", "جدا", "جداً", "أهم", "اهم", "مهم", "ممتاز", "ممتازة", "قوي", "قوية",
+  "أساسي", "اساسي", "لازم", "أحسن", "احسن", "أفضل", "افضل", "دايما", "دايمًا", "كل يوم", "كتير", "أوي", "اوي", "بالذات",
 ];
 const WEAK = [
   "sometimes", "occasionally", "a bit", "a little", "bit of", "some", "casual", "casually", "light use", "light gaming", "nice to have",
-  "not much", "rarely", "maybe", "bonus", "decent", "okay", "ok", "احيانا", "أحيانا",
+  "not much", "rarely", "maybe", "bonus", "decent", "okay", "ok", "احيانا", "أحيانا", "أحيانًا", "شوية", "شويه", "مش كتير", "عادي",
 ];
 const NEGATIVE = [
   "don't care", "dont care", "do not care", "not important", "never", "no need", "don't need", "dont need", "don't play",
-  "dont play", "not into", "not a gamer", "not interested", "doesn't matter", "doesnt matter", "مش مهم",
+  "dont play", "not into", "not a gamer", "not interested", "doesn't matter", "doesnt matter", "مش مهم", "مش فارق", "مش فارقة",
+  "مش بلعب", "مابلعبش", "مش مهتم", "لا يهمني", "مش محتاج", "ملوش لازمة",
 ];
 
 const BRANDS: Record<string, string[]> = {
-  apple: ["apple", "iphone", "ios"],
-  samsung: ["samsung", "galaxy"],
-  google: ["google", "pixel"],
-  oneplus: ["oneplus", "one plus"],
-  xiaomi: ["xiaomi", "redmi", "poco"],
-  motorola: ["motorola", "moto"],
-  nothing: ["nothing phone"],
-  honor: ["honor"],
-  oppo: ["oppo"],
-  realme: ["realme"],
-  infinix: ["infinix"],
-  tecno: ["tecno"],
-  vivo: ["vivo"],
+  apple: ["apple", "iphone", "ios", "ايفون", "آيفون", "أيفون", "ابل", "آبل", "أبل"],
+  samsung: ["samsung", "galaxy", "سامسونج", "سامسونغ", "جالاكسي", "جلاكسي"],
+  google: ["google", "pixel", "جوجل", "بكسل", "بيكسل"],
+  oneplus: ["oneplus", "one plus", "ون بلس", "وان بلس"],
+  xiaomi: ["xiaomi", "redmi", "poco", "شاومي", "شياومي", "ريدمي", "بوكو"],
+  motorola: ["motorola", "moto", "موتورولا", "موتو"],
+  nothing: ["nothing phone", "نثنج"],
+  honor: ["honor", "هونر", "هونور"],
+  oppo: ["oppo", "اوبو", "أوبو"],
+  realme: ["realme", "ريلمي"],
+  infinix: ["infinix", "انفينكس", "إنفينكس"],
+  tecno: ["tecno", "تكنو", "تيكنو"],
+  vivo: ["vivo", "فيفو"],
 };
 const BRAND_NAME: Record<string, string> = {
   apple: "Apple", samsung: "Samsung", google: "Google", oneplus: "OnePlus", xiaomi: "Xiaomi", motorola: "Motorola", nothing: "Nothing",
@@ -145,9 +159,10 @@ const BRAND_NAME: Record<string, string> = {
 };
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-// Arabic words often carry a joined "و" (and) or "ال" (the) prefix, so those are allowed before a match.
+// Arabic words often carry joined prefixes: "و"/"ف" (and), "ب"/"ل"/"ك" (with/for/like) and "ال" (the),
+// as in "وبالكاميرا" or "للتصوير", so those are allowed before a match.
 const wordRe = (w: string) =>
-  new RegExp(`(^|[^\\p{L}\\p{N}])${/[؀-ۿ]/.test(w) ? "(?:و|ال|وال)?" : ""}${esc(w)}(?=$|[^\\p{L}\\p{N}])`, "iu");
+  new RegExp(`(^|[^\\p{L}\\p{N}])${/[؀-ۿ]/.test(w) ? "(?:[وف])?(?:[بلك])?(?:ال|ل)?" : ""}${esc(w)}(?=$|[^\\p{L}\\p{N}])`, "iu");
 
 const normalise = (text: string) =>
   text
@@ -158,7 +173,7 @@ const normalise = (text: string) =>
 /** Split into clauses so "great camera but I don't care about games" treats each part separately. */
 function clauses(text: string): string[] {
   return normalise(text)
-    .split(/[.;!?\n،]+|,(?!\d{3})|\bbut\b|\balso\b|\band\b|\bplus\b|\bwhile\b|\bthough\b|\bلكن\b|\bو\b/u)
+    .split(/[.;!?\n،؛]+|,(?!\d{3})|\bbut\b|\balso\b|\band\b|\bplus\b|\bwhile\b|\bthough\b|(?<=^|\s)(?:لكن|بس|كمان|و)(?=\s|$)/u)
     .map((c) => c.trim())
     .filter(Boolean);
 }
@@ -171,9 +186,9 @@ function findAny(clause: string, words: string[]): string | null {
 /** Finds a budget in USD, EGP, SAR or AED. Returns the original wording and the USD equivalent. */
 export function parseBudget(input: string): { usd: number; amount: number; original: string; currency: Currency } | null {
   const t = normalise(input).replace(/(\d),(\d{3})/g, "$1$2");
-  const cur = String.raw`(\$|usd|dollars?|egp|le|l\.e\.?|pounds?|gneh|genih|جنيه|ج\.?م|sar|riyals?|rials?|ريال|aed|dirhams?|درهم)`;
-  const num = String.raw`(\d+(?:\.\d+)?)\s*(k|thousand|الف|ألف)?`;
-  const lead = String.raw`(?:under|below|less than|max(?:imum)?|up to|no more than|within|budget(?: of| is)?|around|about|<|تحت|أقل من|اقل من|حدود|ميزانية)`;
+  const cur = String.raw`(\$|usd|dollars?|دولار|egp|le|l\.e\.?|pounds?|gneh|genih|جنيه|ج\.?م|sar|riyals?|rials?|ريال|ر\.س|aed|dirhams?|درهم)`;
+  const num = String.raw`(\d+(?:\.\d+)?)\s*(k|thousand|الف|ألف|آلاف|الاف)?`;
+  const lead = String.raw`(?:under|below|less than|max(?:imum)?|up to|no more than|within|budget(?: of| is)?|around|about|<|تحت|أقل من|اقل من|في حدود|حدود|ميزانيتي|ميزانية|لحد|بحد أقصى|مش أكتر من|مش اكتر من)`;
   const m =
     t.match(new RegExp(String.raw`${lead}\s*${cur}?\s*${num}\s*${cur}?`)) ||
     t.match(new RegExp(String.raw`${cur}\s*${num}`)) ||
@@ -184,11 +199,11 @@ export function parseBudget(input: string): { usd: number; amount: number; origi
   const numIdx = parts.findIndex((x) => /^\d/.test(x));
   if (numIdx < 0) return null;
   let n = Number(parts[numIdx]);
-  if (parts[numIdx + 1] && /^(k|thousand|الف|ألف)$/.test(parts[numIdx + 1])) n *= 1000;
-  const curWord = parts.find((x) => !/^\d/.test(x) && !/^(k|thousand|الف|ألف)$/.test(x)) ?? "";
+  if (parts[numIdx + 1] && /^(k|thousand|الف|ألف|آلاف|الاف)$/.test(parts[numIdx + 1])) n *= 1000;
+  const curWord = parts.find((x) => !/^\d/.test(x) && !/^(k|thousand|الف|ألف|آلاف|الاف)$/.test(x)) ?? "";
   let currency: Currency = "USD";
   if (/egp|^le$|l\.e|pound|gneh|genih|جنيه|ج/.test(curWord)) currency = "EGP";
-  else if (/sar|riyal|rial|ريال/.test(curWord)) currency = "SAR";
+  else if (/sar|riyal|rial|ريال|ر\.س/.test(curWord)) currency = "SAR";
   else if (/aed|dirham|درهم/.test(curWord)) currency = "AED";
   else if (!curWord && n >= 6000) currency = "EGP"; // "under 25000" with no currency is almost certainly pounds
   const usd = currency === "USD" ? n : Math.round(n / FX[currency].perUSD);
@@ -202,7 +217,11 @@ export const PRIORITY_NAMES: Record<PriorityId, string> = {
   travel: "Travel", ai: "AI", value: "Value",
 };
 
-export function understand(input: string): Understood {
+/** Quotation marks around the visitor's words, in the page's language. */
+const q = (locale: Locale, w: string) => (locale === "ar" ? `«${w}»` : `“${w}”`);
+
+export function understand(input: string, locale: Locale = "en"): Understood {
+  const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
   const text = input.trim().slice(0, 500);
   const selection: Selection = {};
   const filters: MatchFilters = {};
@@ -217,7 +236,7 @@ export function understand(input: string): Understood {
     if (negated.has(id) || (selection[id] ?? 0) >= weight) return;
     selection[id] = weight;
     triggers[id] = trigger;
-    why[id] = `${reason} → ${PRIORITY_NAMES[id]}: ${LABEL[weight]}`;
+    why[id] = `${reason} → ${T(PRIORITY_NAMES[id])}: ${T(LABEL[weight])}`;
   };
 
   // 1. Who it's for (sets a starting point; anything stated explicitly below can raise it).
@@ -226,17 +245,17 @@ export function understand(input: string): Understood {
     const hit = findAny(lower, p.words);
     if (!hit) continue;
     personas.push(p.label);
-    for (const [id, w] of Object.entries(p.set) as [PriorityId, number][]) raise(id, w, hit, `“${hit}” (${p.label})`);
+    for (const [id, w] of Object.entries(p.set) as [PriorityId, number][]) raise(id, w, hit, `${q(locale, hit)} (${T(p.label)})`);
     if (p.size === "big" && filters.minDisplayIn === undefined && filters.maxDisplayIn === undefined) {
       filters.minDisplayIn = 6.5;
-      notes.push({ kind: "filter", text: `“${hit}” → a bigger, easier-to-read screen (6.5″ or more)` });
+      notes.push({ kind: "filter", text: `${q(locale, hit)} → ${T("a bigger, easier-to-read screen (6.5″ or more)")}`, tag: "bigger" });
     }
   }
 
   // 2. Uses and problems, clause by clause so negations stay local.
   // Quote the visitor's own phrase back to them when it's short enough to read at a glance.
   const quote = (clause: string, hit: string) => {
-    const c = clause.replace(/^(i|i'm|im|my|and|also|but)\s+/, "").trim();
+    const c = clause.replace(/^(i|i'm|im|my|and|also|but|أنا|انا)\s+/, "").trim();
     return c.length <= 42 ? c : hit;
   };
   for (const clause of clauses(text)) {
@@ -245,61 +264,71 @@ export function understand(input: string): Understood {
       const hit = findAny(clause, pain.phrases);
       // "slow" on its own is only a productivity complaint when no game is mentioned in the same clause.
       if (!hit || neg) continue;
-      if (pain.id === "productivity" && findAny(clause, KEYWORDS.gaming)) raise("gaming", 3, quote(clause, hit), `“${hit}”`);
-      else raise(pain.id, 3, quote(clause, hit), `“${hit}” (a problem you want fixed)`);
+      if (pain.id === "productivity" && findAny(clause, KEYWORDS.gaming)) raise("gaming", 3, quote(clause, hit), q(locale, hit));
+      else raise(pain.id, 3, quote(clause, hit), `${q(locale, hit)} (${T("a problem you want fixed")})`);
     }
     for (const id of Object.keys(KEYWORDS) as PriorityId[]) {
       const hit = findAny(clause, KEYWORDS[id]);
       if (!hit) continue;
+      // In Arabic "صور"/"تصوير" means shooting either photos or video ("بصور تيك توك" = I film TikToks),
+      // so it only counts as photography when no video word shares the clause.
+      if (id === "photography" && /^(صور|تصوير)$/.test(hit) && findAny(clause, KEYWORDS.video)) continue;
       if (neg) {
         negated.add(id);
         delete selection[id];
         delete triggers[id];
-        why[id] = `“${hit}” with “${neg}” → ${PRIORITY_NAMES[id]} left off`;
+        why[id] = T("{hit} with {neg} → {name} left off", { hit: q(locale, hit), neg: q(locale, neg), name: T(PRIORITY_NAMES[id]) });
         continue;
       }
       const strong = findAny(clause, STRONG);
       const weak = findAny(clause, WEAK);
       const weight = id === "value" && /cheapest|أرخص|ارخص/.test(clause) ? 3 : weak && !strong ? 1 : strong ? 3 : 2;
-      raise(id, weight, quote(clause, hit), `“${hit}”${weight === 3 && strong ? ` + “${strong}”` : weight === 1 ? ` + “${weak}”` : ""}`);
+      raise(id, weight, quote(clause, hit), `${q(locale, hit)}${weight === 3 && strong ? ` + ${q(locale, strong)}` : weight === 1 ? ` + ${q(locale, weak!)}` : ""}`);
     }
   }
   for (const id of Object.keys(why) as PriorityId[]) notes.push({ kind: negated.has(id) ? "info" : "priority", text: why[id]! });
 
   // 3. Size and weight. Trouble reading means a bigger screen, even though it mentions "small".
-  const readability = findAny(lower, ["small text", "small font", "small letters", "can't read", "cant read", "can't see", "cant see", "poor eyesight", "bad eyesight", "reading glasses", "bigger text", "bigger font"]);
+  const readability = findAny(lower, [
+    "small text", "small font", "small letters", "can't read", "cant read", "can't see", "cant see", "poor eyesight", "bad eyesight", "reading glasses",
+    "bigger text", "bigger font", "الخط صغير", "مش بشوف", "نظري ضعيف", "نظره ضعيف", "نظر ضعيف", "خط كبير",
+  ]);
   if (readability) {
     filters.minDisplayIn = 6.7;
-    if (!notes.some((n) => n.text.includes("bigger, easier-to-read"))) notes.push({ kind: "filter", text: `“${readability}” → a big, easy-to-read screen (6.7″ or more)` });
-    else {
-      const i = notes.findIndex((n) => n.text.includes("bigger, easier-to-read"));
-      notes[i] = { kind: "filter", text: `“${readability}” → a big, easy-to-read screen (6.7″ or more)` };
-    }
+    const note = { kind: "filter" as const, text: `${q(locale, readability)} → ${T("a big, easy-to-read screen (6.7″ or more)")}`, tag: "bigger" };
+    const i = notes.findIndex((n) => n.tag === "bigger");
+    if (i < 0) notes.push(note);
+    else notes[i] = note;
   }
-  const compact = findAny(lower, ["small", "compact", "one hand", "one-hand", "one handed", "one-handed", "small hands", "fits in my pocket", "pocketable", "mini", "صغير"]);
-  const big = findAny(lower, ["big screen", "bigger screen", "large screen", "large display", "big display", "huge screen", "plus size", "شاشة كبيرة"]);
-  if (compact && !readability && !/small budget/.test(lower)) {
+  const compact = findAny(lower, [
+    "small", "compact", "one hand", "one-hand", "one handed", "one-handed", "small hands", "fits in my pocket", "pocketable", "mini", "صغير", "صغيرة",
+    "حجم صغير", "بإيد واحدة", "بايد واحدة", "بإيد واحده", "بايد واحده",
+  ]);
+  const big = findAny(lower, ["big screen", "bigger screen", "large screen", "large display", "big display", "huge screen", "plus size", "شاشة كبيرة", "شاشه كبيره", "شاشة كبيره"]);
+  if (compact && !readability && !/small budget|ميزانية صغيرة|ميزانيه صغيره/.test(lower)) {
     delete filters.minDisplayIn;
     filters.maxDisplayIn = 6.4;
-    notes.push({ kind: "filter", text: `“${compact}” → screens up to 6.4″` });
+    notes.push({ kind: "filter", text: `${q(locale, compact)} → ${T("screens up to 6.4″")}` });
   } else if (big && !readability) {
     filters.minDisplayIn = 6.7;
-    notes.push({ kind: "filter", text: `“${big}” → screens 6.7″ or bigger` });
+    notes.push({ kind: "filter", text: `${q(locale, big)} → ${T("screens 6.7″ or bigger")}` });
   }
-  const light = findAny(lower, ["light", "lightweight", "not heavy", "too heavy", "heavy phones", "خفيف"]);
-  if (light && !/light use|low light|light gaming/.test(lower)) {
+  const light = findAny(lower, ["light", "lightweight", "not heavy", "too heavy", "heavy phones", "خفيف", "خفيفة", "مش تقيل"]);
+  if (light && !/light use|low light|light gaming|استخدام خفيف|ألعاب خفيفة|العاب خفيفة/.test(lower)) {
     filters.maxWeightG = 195;
-    notes.push({ kind: "filter", text: `“${light}” → 195 g or lighter` });
+    notes.push({ kind: "filter", text: `${q(locale, light)} → ${T("195 g or lighter")}` });
   }
 
   // "Best money can buy" means price is no object.
-  const noLimit = /no limit|no budget|money is no object|any price|money can buy|price doesn'?t matter|regardless of price|flagship|مش فارق السعر/.test(lower);
+  const noLimit =
+    /no limit|no budget|money is no object|any price|money can buy|price doesn'?t matter|regardless of price|flagship|مش فارق السعر|السعر مش فارق|مفيش ميزانية|بدون ميزانية|أي سعر|اي سعر|مهما كان السعر|فلاجشيب|فلاجشب|بلا حدود/.test(lower);
   if (noLimit) {
     delete selection.value;
     delete triggers.value;
-    const i = notes.findIndex((n) => n.text.includes("→ Value:"));
+    delete why.value;
+    const i = notes.findIndex((n) => n.text.includes(`→ ${T(PRIORITY_NAMES.value)}:`));
     if (i >= 0) notes.splice(i, 1);
-    notes.push({ kind: "info", text: "Price is no object → ranked on capability only" });
+    notes.push({ kind: "info", text: T("Price is no object → ranked on capability only") });
   }
 
   // 4. Budget.
@@ -311,8 +340,11 @@ export function understand(input: string): Understood {
       kind: "filter",
       text:
         budget.currency === "USD"
-          ? `“${budget.original}” → US launch price up to $${budget.usd.toLocaleString("en-US")}`
-          : `“${budget.original}” → about $${budget.usd.toLocaleString("en-US")} (${FX[budget.currency].label} at ${FX[budget.currency].perUSD}/$, ${FX[budget.currency].asOf}). Local shop prices are usually higher than US launch prices.`,
+          ? `${q(locale, budget.original)} → ${T("US launch price up to ${usd}", { usd: budget.usd })}`
+          : `${q(locale, budget.original)} → ${T(
+              "about ${usd} ({currency} at {rate}/$, {asOf}). Local shop prices are usually higher than US launch prices.",
+              { usd: budget.usd, currency: T(FX[budget.currency].label), rate: String(FX[budget.currency].perUSD), asOf: T(FX[budget.currency].asOf) },
+            )}`,
     });
   }
 
@@ -324,9 +356,18 @@ export function understand(input: string): Understood {
   // "no Samsung or Xiaomi": a negation carries through a list made only of brand names.
   const anyBrand = Object.values(BRANDS).flat().map(esc).join("|");
   const listedBefore = `(?:(?:${anyBrand})s?\\s*(?:,|\\bor\\b|\\band\\b|\\bnor\\b)\\s*(?:an?\\s+|the\\s+)?)*`;
+  // Arabic equivalents: "مش عايز سامسونج", "من غير آيفون", "جاي من آيفون", "معايا سامسونج".
+  const AR_NOT = String.raw`(?:مش عايز|مش عاوز|مش عايزة|مش عاوزة|من غير|بدون|ماعدا|غير|مش)\s+(?:ال)?`;
+  const AR_FROM = String.raw`(?:جاي من|جاية من|هغير من|بغير من|عايز أغير من|عايز اغير من|بدل|سايب)\s+(?:ال)?`;
+  const AR_OWN = String.raw`(?:معايا|عندي|موبايلي|تليفوني)\s+(?:ال)?`;
   for (const [brand, words] of Object.entries(BRANDS)) {
     for (const w of words) {
       if (!wordRe(w).test(brandText) && !new RegExp(`\\b${esc(w)}s\\b`).test(brandText)) continue;
+      if (new RegExp(`${AR_NOT}${esc(w)}`, "u").test(brandText)) {
+        if (!not.includes(brand)) not.push(brand);
+        continue;
+      }
+      if (new RegExp(`${AR_FROM}${esc(w)}|${AR_OWN}${esc(w)}`, "u").test(brandText)) continue;
       if (new RegExp(`(?:no|not|avoid|without|hate|except|anything but|don't want(?: an?)?|dont want(?: an?)?|not an?|other than|instead of)\\s+(?:an?\\s+|the\\s+)?${listedBefore}${esc(w)}s?\\b`, "i").test(brandText)) {
         if (!not.includes(brand)) not.push(brand);
       } else if (
@@ -338,37 +379,48 @@ export function understand(input: string): Understood {
     }
   }
   const leaving = Object.entries(BRANDS).find(([, words]) =>
-    words.some((w) => new RegExp(`(?:switch|switching|move|moving|change|changing)\\s+(?:away\\s+)?from\\s+(?:an?\\s+|my\\s+)?${esc(w)}`, "i").test(lower)),
+    words.some(
+      (w) =>
+        new RegExp(`(?:switch|switching|move|moving|change|changing)\\s+(?:away\\s+)?from\\s+(?:an?\\s+|my\\s+)?${esc(w)}`, "i").test(lower) ||
+        new RegExp(`${AR_FROM}${esc(w)}`, "u").test(lower),
+    ),
   );
+  let brandNoted = false;
   if (leaving && !only.length) {
     not.push(leaving[0]);
-    notes.push({ kind: "filter", text: `Switching away from ${BRAND_NAME[leaving[0]]} → ${BRAND_NAME[leaving[0]]} left out` });
+    notes.push({ kind: "filter", text: T("Switching away from {brand} → {brand} left out", { brand: BRAND_NAME[leaving[0]] }) });
+    brandNoted = true;
   }
-  if (/\bandroid\b|أندرويد|اندرويد/i.test(lower) && !/\b(no|not|avoid|without|hate)\s+android\b/i.test(lower) && !only.includes("apple")) {
+  const noAndroid = /\b(no|not|avoid|without|hate)\s+android\b|(?:مش عايز|من غير|بدون)\s+(?:ال)?[أا]ندرويد/iu.test(lower);
+  if (/\bandroid\b|أندرويد|اندرويد/iu.test(lower) && !noAndroid && !only.includes("apple")) {
     if (!not.includes("apple")) not.push("apple");
-    notes.push({ kind: "filter", text: "“Android” → iPhones left out" });
+    notes.push({ kind: "filter", text: `${q(locale, locale === "ar" ? "أندرويد" : "Android")} → ${T("iPhones left out")}` });
+    brandNoted = true;
   }
-  if (/\b(no|not|avoid|without|hate)\s+android\b/i.test(lower) && !only.includes("apple")) only.push("apple");
+  if (noAndroid && !only.includes("apple")) only.push("apple");
+  const or = T(" or ");
   if (only.length) {
     filters.brands = only.filter((b) => !not.includes(b));
-    notes.push({ kind: "filter", text: `Brand → only ${filters.brands.map((b) => BRAND_NAME[b]).join(" or ")}` });
+    notes.push({ kind: "filter", text: T("Brand → only {brands}", { brands: filters.brands.map((b) => BRAND_NAME[b]).join(or) }) });
   }
   const ex = not.filter((b) => !only.includes(b));
   if (ex.length) {
     filters.excludeBrands = ex;
-    const already = notes.some((n) => n.kind === "filter" && (n.text.startsWith("“Android”") || n.text.startsWith("Switching away")));
-    if (!already) notes.push({ kind: "filter", text: `Brand → leave out ${ex.map((b) => BRAND_NAME[b]).join(", ")}` });
+    if (!brandNoted) notes.push({ kind: "filter", text: T("Brand → leave out {brands}", { brands: ex.map((b) => BRAND_NAME[b]).join(locale === "ar" ? "، " : ", ") }) });
   }
-  if (/\b(mac|macbook|apple watch|airpods|ipad)\b/.test(lower) && !ex.includes("apple"))
-    notes.push({ kind: "info", text: "You mentioned Apple devices — iPhones work best with those, so keep that in mind when comparing." });
-  if (/\b(galaxy watch|galaxy buds|galaxy tab)\b/.test(lower) && !ex.includes("samsung"))
-    notes.push({ kind: "info", text: "You mentioned Samsung devices — Galaxy phones pair most smoothly with those." });
+  if (/\b(mac|macbook|apple watch|airpods|ipad)\b|ماك ?بوك|ايربودز|إيربودز|آيباد|ايباد|ساعة ابل|ساعة آبل/u.test(lower) && !ex.includes("apple"))
+    notes.push({ kind: "info", text: T("You mentioned Apple devices — iPhones work best with those, so keep that in mind when comparing.") });
+  if (/\b(galaxy watch|galaxy buds|galaxy tab)\b|جالاكسي (?:واتش|بادز|تاب)/u.test(lower) && !ex.includes("samsung"))
+    notes.push({ kind: "info", text: T("You mentioned Samsung devices — Galaxy phones pair most smoothly with those.") });
 
   // No specific use named, but they did tell us something (budget, size, brand, "best phone"…):
   // rank the best all-rounder within those limits, rather than ranking on price alone.
   const ALL: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity"];
   const namedUse = ALL.some((id) => selection[id]) || !!selection.travel || !!selection.ai;
-  const allRounderWords = /all[- ]?rounder|overall|best phone|good phone|best smartphone|a bit of everything|everything|balanced|best (?:iphone|samsung|galaxy|pixel|android)/.test(lower);
+  const allRounderWords =
+    /all[- ]?rounder|overall|best phone|good phone|best smartphone|a bit of everything|everything|balanced|best (?:iphone|samsung|galaxy|pixel|android)|أحسن موبايل|احسن موبايل|أفضل موبايل|افضل موبايل|أفضل هاتف|افضل هاتف|موبايل كويس|كويس في كل حاجة|متكامل|شامل/u.test(
+      lower,
+    );
   const toldUsSomething =
     allRounderWords || noLimit || !!selection.value || !!filters.maxPriceUSD || filters.maxDisplayIn !== undefined || filters.minDisplayIn !== undefined ||
     filters.maxWeightG !== undefined || only.length > 0 || not.length > 0;
@@ -376,7 +428,7 @@ export function understand(input: string): Understood {
   if (!namedUse && toldUsSomething) {
     allRounder = true;
     for (const id of ALL) if (!negated.has(id)) selection[id] = 2;
-    notes.push({ kind: "priority", text: "No single use named → the best all-rounder: photos, video, gaming, battery and productivity weighted equally" });
+    notes.push({ kind: "priority", text: T("No single use named → the best all-rounder: photos, video, gaming, battery and productivity weighted equally") });
   }
 
   const hasPriority = Object.keys(selection).length > 0;
@@ -387,6 +439,14 @@ export function understand(input: string): Understood {
   const empty = !hasPriority && !filters.maxPriceUSD && !filters.brands?.length && !filters.excludeBrands?.length && filters.maxDisplayIn === undefined && filters.minDisplayIn === undefined;
   return { selection, filters, triggers, notes, ask, empty };
 }
+
+export const EXAMPLES_AR = [
+  "البطارية بتخلص قبل العصر",
+  "أحسن كاميرا تحت 30 ألف جنيه",
+  "موبايل صغير لأمي",
+  "ألعاب، أندرويد، تحت 600 دولار",
+  "جاي من آيفون وبصور تيك توك كتير",
+];
 
 export const EXAMPLES = [
   "My battery dies by 3pm",

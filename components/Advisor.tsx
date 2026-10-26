@@ -3,6 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { BACKEND, advisorEndpoint } from "../lib/backend.ts";
+import { href, t, type Locale } from "../lib/i18n.ts";
+import { useLocale } from "../lib/locale.tsx";
+import { rich } from "../lib/rich.tsx";
 
 type Turn = { role: "user" | "assistant"; content: string };
 
@@ -14,14 +17,14 @@ const STARTERS = [
 ];
 
 /** Turns [[slug]] into a link and "- " lines into a list. Everything else stays plain text. */
-function renderAnswer(text: string, names: Record<string, string>) {
+function renderAnswer(text: string, names: Record<string, string>, locale: Locale) {
   const inline = (line: string, key: string): ReactNode[] =>
     line.split(/(\[\[[a-z0-9-]+\]\])/g).map((part, i) => {
       const m = part.match(/^\[\[([a-z0-9-]+)\]\]$/);
       if (!m) return part;
       const name = names[m[1]];
       return name ? (
-        <a key={`${key}-${i}`} href={`/phones/${m[1]}/`}>
+        <a key={`${key}-${i}`} href={href(locale, `/phones/${m[1]}/`)}>
           {name}
         </a>
       ) : (
@@ -47,6 +50,7 @@ function renderAnswer(text: string, names: Record<string, string>) {
 }
 
 export function Advisor({ names, compact = false }: { names: Record<string, string>; compact?: boolean }) {
+  const locale = useLocale();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -66,7 +70,7 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
     // Nothing leaves the browser until the visitor has agreed (privacy policy, "Ask Basis").
     if (!consent) {
       setDraft(q);
-      setError("Please tick the box below first to agree to how your question is handled.");
+      setError(t(locale, "Please tick the box below first to agree to how your question is handled."));
       consentRef.current?.focus();
       return;
     }
@@ -82,12 +86,12 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
         body: JSON.stringify({ question: q, history }),
       });
       const body = (await res.json().catch(() => ({}))) as { answer?: string; error?: string };
-      if (!res.ok || !body.answer) throw new Error(body.error || "The advisor is unavailable right now.");
-      setTurns((t) => [...t, { role: "assistant", content: body.answer! }]);
+      if (!res.ok || !body.answer) throw new Error(t(locale, body.error || "The advisor is unavailable right now."));
+      setTurns((prev) => [...prev, { role: "assistant", content: body.answer! }]);
     } catch (e) {
       setTurns(history);
       setDraft(q);
-      setError(e instanceof TypeError ? "Couldn't reach the advisor. Check your connection and try again." : (e as Error).message);
+      setError(e instanceof TypeError ? t(locale, "Couldn't reach the advisor. Check your connection and try again.") : (e as Error).message);
     } finally {
       setBusy(false);
     }
@@ -103,31 +107,31 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
       <div className="advisor-log" ref={logRef} aria-live="polite">
         {turns.length === 0 ? (
           <div className="advisor-empty">
-            <p>Ask in plain words. Ask Basis is an AI assistant, instructed to answer only from the phones and scores published on Basis.</p>
+            <p>{t(locale, "Ask in plain words. Ask Basis is an AI assistant, instructed to answer only from the phones and scores published on Basis.")}</p>
             <div className="advisor-starters">
               {STARTERS.map((s) => (
-                <button key={s} type="button" onClick={() => void ask(s)} disabled={busy}>
-                  {s}
+                <button key={s} type="button" onClick={() => void ask(t(locale, s))} disabled={busy}>
+                  {t(locale, s)}
                 </button>
               ))}
             </div>
           </div>
         ) : (
-          turns.map((t, i) =>
-            t.role === "user" ? (
+          turns.map((turn, i) =>
+            turn.role === "user" ? (
               <p key={i} className="advisor-q">
-                {t.content}
+                {turn.content}
               </p>
             ) : (
               <div key={i} className="advisor-a">
-                {renderAnswer(t.content, names)}
+                {renderAnswer(turn.content, names, locale)}
               </div>
             ),
           )
         )}
         {busy ? (
           <p className="advisor-thinking" role="status">
-            Checking the evidence…
+            {t(locale, "Checking the evidence…")}
           </p>
         ) : null}
       </div>
@@ -138,14 +142,14 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
       ) : null}
       <form className="advisor-form" onSubmit={onSubmit}>
         <label className="visually-hidden" htmlFor="advisor-input">
-          Ask Basis about phones
+          {t(locale, "Ask Basis about phones")}
         </label>
         <textarea
           id="advisor-input"
           rows={2}
           maxLength={600}
           value={draft}
-          placeholder="e.g. Best phone under $600 for photos and battery?"
+          placeholder={t(locale, "e.g. Best phone under $600 for photos and battery?")}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
@@ -155,7 +159,7 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
           }}
         />
         <button type="submit" disabled={busy || !draft.trim()}>
-          Send question
+          {t(locale, "Send question")}
         </button>
       </form>
       <div className="advisor-consent">
@@ -170,18 +174,20 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
           }}
         />
         <label htmlFor={consentId}>
-          I agree that my question is sent to Groq, Inc. in the United States so its AI model can write the answer, as described in the{" "}
-          <a href="/privacy/">privacy policy</a>. I won&rsquo;t include personal details, and I&rsquo;m 15 or older or have a parent&rsquo;s
-          permission.
+          {rich(
+            locale,
+            "I agree that my question is sent to Groq, Inc. in the United States so its AI model can write the answer, as described in the {policy}. I won't include personal details, and I'm 18 or older or have a parent's permission.",
+            { policy: <a href={href(locale, "/privacy/")}>{t(locale, "privacy policy")}</a> },
+          )}
         </label>
       </div>
       <p className="advisor-note">
-        Answers are written by an AI model from Basis&rsquo;s published data and can still be wrong. Check the phone page before buying.
+        {t(locale, "Answers are written by an AI model from Basis's published data and can still be wrong. Check the phone page before buying.")}
         {turns.length ? (
           <>
             {" "}
             <button type="button" className="advisor-reset" onClick={() => setTurns([])} disabled={busy}>
-              Start over
+              {t(locale, "Start over")}
             </button>
           </>
         ) : null}

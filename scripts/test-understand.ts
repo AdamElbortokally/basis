@@ -1,6 +1,6 @@
 // Tests for the plain-language "describe what you need" parser.
 import assert from "node:assert/strict";
-import { EXAMPLES, parseBudget, understand } from "../lib/understand.ts";
+import { EXAMPLES, EXAMPLES_AR, parseBudget, understand } from "../lib/understand.ts";
 
 type Case = [string, Record<string, number> | null, Record<string, unknown>?, ("use" | "budget")[]?];
 const cases: Case[] = [
@@ -48,4 +48,26 @@ assert.equal(understand("hello there").empty, true);
 assert.equal(understand("x".repeat(5000)).empty, true, "long junk input is safe");
 assert.equal(understand("I have a Pro Max").filters.minDisplayIn, undefined, "'Pro Max' is not a big-screen request");
 for (const ex of EXAMPLES) assert.equal(understand(ex).empty, false, `example must be understood: ${ex}`);
-console.log(`✓ plain-language parser: ${cases.length} sentences + ${EXAMPLES.length} examples understood as expected`);
+
+// Arabic (Egyptian and standard), on the Arabic site.
+const arCases: Case[] = [
+  ["البطارية بتخلص قبل العصر", { battery: 3 }, {}, ["budget"]],
+  ["أحسن كاميرا تحت 30 ألف جنيه", { photography: 3 }, { maxPriceUSD: 543, budgetLocal: { amount: 30000, currency: "EGP" } }],
+  ["موبايل صغير لأمي", { battery: 2, productivity: 1, value: 1 }, { maxDisplayIn: 6.4 }],
+  ["ألعاب، أندرويد، تحت 600 دولار", { gaming: 2 }, { maxPriceUSD: 600, excludeBrands: ["apple"] }],
+  ["جاي من آيفون وبصور تيك توك كتير", { video: 3 }, { excludeBrands: ["apple"], brands: undefined }],
+  ["مش عايز سامسونج، بلعب ببجي كل يوم", { gaming: 3 }, { excludeBrands: ["samsung"], brands: undefined }],
+  ["عايز آيفون للتصوير", { photography: 2 }, { brands: ["apple"] }],
+  ["تصوير بس مش مهم الألعاب، في حدود 2000 ريال", { photography: 2 }, { maxPriceUSD: 533, budgetLocal: { amount: 2000, currency: "SAR" } }],
+  ["أحسن موبايل مهما كان السعر", { photography: 2, video: 2, gaming: 2, battery: 2, productivity: 2 }, {}, ["use"]],
+  ["طالب، ميزانيتي 8 آلاف جنيه", { productivity: 2, battery: 2, value: 2 }, { maxPriceUSD: 145 }],
+];
+for (const [text, sel, filters, ask] of arCases) {
+  const u = understand(text, "ar");
+  if (sel) assert.deepEqual(u.selection, sel, `selection for: ${text}`);
+  if (filters) for (const [k, v] of Object.entries(filters)) assert.deepEqual((u.filters as Record<string, unknown>)[k], v, `${k} for: ${text}`);
+  if (ask) assert.deepEqual(u.ask, ask, `follow-up for: ${text}`);
+  assert.ok(u.notes.length > 0, `explains itself for: ${text}`);
+}
+for (const ex of EXAMPLES_AR) assert.equal(understand(ex, "ar").empty, false, `Arabic example must be understood: ${ex}`);
+console.log(`✓ plain-language parser: ${cases.length} sentences + ${EXAMPLES.length} examples, ${arCases.length} Arabic sentences + ${EXAMPLES_AR.length} Arabic examples`);
