@@ -1,9 +1,10 @@
 // Local prices (Egypt, Saudi Arabia) and display currencies.
 //
 // Prices come from official brand stores only: scripts/update-prices.ts reads the structured price data
-// (schema.org Offer) each store page publishes, on every build, for the pages listed in
-// data/price-sources.ts. Exchange rates come from scripts/update-fx.ts. Both write dated snapshots
-// (data/prices.ts, data/fx.ts); if a check fails, the last good figure is kept with its date.
+// each store publishes (schema.org Offer data, or the store's own product data its page embeds or loads;
+// readers in lib/offers.ts), on every build, for the pages listed in data/price-sources.ts. Exchange
+// rates come from scripts/update-fx.ts. Both write dated snapshots (data/prices.ts, data/fx.ts); if a
+// check fails, the last good figure is kept with its date.
 // Price history (data/price-history.ts) comes from the Supabase `prices` function, which reads the same
 // store pages once a day and keeps every reading; it is what price drops are measured against.
 // Visitors' browsers never contact a store, a rate provider or Supabase for prices.
