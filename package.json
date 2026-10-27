@@ -14,7 +14,7 @@
     "prices": "node --experimental-strip-types --no-warnings scripts/update-fx.ts && node --experimental-strip-types --no-warnings scripts/update-prices.ts",
     "test:insights": "node --experimental-strip-types --no-warnings scripts/test-insights.ts",
     "test:tested": "node --experimental-strip-types --no-warnings scripts/test-tested.ts",
-    "test:advisor": "node --experimental-strip-types --no-warnings scripts/test-advisor-prompt.ts",
+    "test:advisor": "node --experimental-strip-types --no-warnings scripts/test-advisor-prompt.ts && tsc -p supabase/typecheck/tsconfig.json",
     "test:understand": "node --experimental-strip-types --no-warnings scripts/test-understand.ts",
     "sync": "node scripts/sync-registry.mjs",
     "new-phone": "node scripts/new-phone.mjs",

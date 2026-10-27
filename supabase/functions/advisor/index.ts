@@ -10,23 +10,17 @@
 // (Supabase → Edge Functions → Secrets). SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by
 // the platform (used for rate limiting only).
 //
-// Groq's free tier allows roughly 8,000 tokens a minute per model, and a single request (prompt plus the
-// answer allowance) must fit inside that. So the prompt is kept compact: one short line per phone, and per
-// area only the top phones in each price range (enough to answer budget questions). The prompts are built in
-// prompt.ts, in English or, for an Arabic question, in Arabic; each has a hard size guard as the catalogue
-// grows. If one model hits its limit the next one in MODELS is tried.
+// Groq's free tier allows roughly 8,000 tokens a minute per model, and a single request must fit inside that.
+// prompt.ts builds the compact prompts (English, or Arabic labels for an Arabic question) and caps the
+// question and history so the largest possible request fits; scripts/test-advisor-prompt.ts checks it on
+// every build. If one model hits its limit the next one in MODELS is tried.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import type { PhoneData } from "./_lib/types.ts";
-import { type ArabicText, isArabic, type Lang, systemPrompt } from "./prompt.ts";
+import { ANSWER_TOKENS, type ArabicText, isArabic, type Lang, questionError, systemPrompt, trimHistory } from "./prompt.ts";
 
 const DATA_URL = Deno.env.get("BASIS_DATA_URL") || "https://basis-phones.vercel.app/data/phones.json";
 // The Arabic notes for the Arabic prompt, published beside phones.json (scripts/export-data.ts).
 const AR_DATA_URL = DATA_URL.replace(/phones\.json$/, "phones-ar.json");
-const MAX_QUESTION = 600;
-const MAX_HISTORY = 6;
-const MAX_HISTORY_CHARS = 1500;
-// All history together, so a long conversation can't push a request past the free tier's limit.
-const MAX_HISTORY_TOTAL = 3000;
 const PER_CLIENT_PER_HOUR = 10;
 const ALL_CLIENTS_PER_DAY = 120;
 // Models are tried in order; each has its own free-tier allowance.
@@ -65,8 +59,8 @@ async function systemPromptFor(lang: Lang): Promise<string> {
   }
   const hit = cached.system[lang];
   if (hit) return hit;
-  const { system, fits } = systemPrompt(cached.phones, lang, cached.ar);
-  if (!fits) console.error(`The ${lang} system prompt (${system.length} characters) is over its limit.`);
+  const { system, fits, tokens } = systemPrompt(cached.phones, lang, cached.ar);
+  if (!fits) console.error(`The ${lang} system prompt (about ${tokens} tokens) is over its budget.`);
   cached.system[lang] = system;
   return system;
 }
@@ -104,15 +98,9 @@ Deno.serve(async (req) => {
     return json({ error: "Send JSON." }, 400);
   }
   const question = typeof body.question === "string" ? body.question.trim() : "";
-  if (!question) return json({ error: "Ask a question." }, 400);
-  if (question.length > MAX_QUESTION) return json({ error: `Keep questions under ${MAX_QUESTION} characters.` }, 400);
-  const history = (Array.isArray(body.history) ? body.history : [])
-    .filter((m): m is { role: "user" | "assistant"; content: string } =>
-      !!m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.length > 0)
-    .slice(-MAX_HISTORY)
-    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_HISTORY_CHARS) }));
-  while (history.reduce((n, m) => n + m.content.length, 0) > MAX_HISTORY_TOTAL) history.shift();
-  while (history.length && history[0].role !== "user") history.shift();
+  const invalid = questionError(question);
+  if (invalid) return json({ error: invalid }, 400);
+  const history = trimHistory(body.history);
 
   const key = Deno.env.get("GROQ_API_KEY");
   if (!key) {
@@ -144,7 +132,7 @@ Deno.serve(async (req) => {
           model,
           messages,
           temperature: 0.3,
-          max_completion_tokens: 500,
+          max_completion_tokens: ANSWER_TOKENS,
           ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low", include_reasoning: false } : {}),
         }),
       });
