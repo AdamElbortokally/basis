@@ -138,7 +138,7 @@ export interface Illustration {
   camera: "island-3" | "island-wide" | "bar" | "circle" | "corner-square";
   screen: [string, string, string];
   /** Rear lenses drawn (default 3). Illustrative only. */
-  lenses?: 1 | 2 | 3;
+  lenses?: 1 | 2 | 3 | 4;
 }
 
 export interface PhoneData {

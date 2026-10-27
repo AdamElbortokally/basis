@@ -511,6 +511,7 @@ const phone: PhoneData = {
     back: "#4B4868",
     backAccent: "#3A3854",
     camera: "corner-square",
+    lenses: 4,
     screen: ["#1E1B3A", "#4A3F7A", "#A99BD8"],
   },
 };

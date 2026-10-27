@@ -443,6 +443,7 @@ const phone: PhoneData = {
     back: "#AFC3DC",
     backAccent: "#8297B2",
     camera: "island-3",
+    lenses: 2,
     screen: ["#101622", "#3D5A80", "#C9D8EC"],
   },
 };

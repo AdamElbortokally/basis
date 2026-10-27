@@ -431,6 +431,7 @@ const phone: PhoneData = {
     back: "#B7B2AA",
     backAccent: "#6E6A64",
     camera: "island-wide",
+    lenses: 2,
     screen: ["#14161C", "#4A5A6E", "#D0D8E2"],
   },
 };
