@@ -44,6 +44,7 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
 | `npm run validate` | data checks only |
 | `npm run test:scoring` | scoring and matcher tests |
 | `npm run new-phone -- "Brand" "Model"` | creates a draft `data/phones/_slug.ts` |
+| `npm run changelog` | logs score and evidence changes for `/changes/`; run after any data or rubric change |
 
 **Commit author** must be name `AdamElbortokally`, email `347063145+AdamElbortokally@users.noreply.github.com`. Vercel's free plan only deploys commits authored by the account owner.
 
@@ -60,6 +61,7 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
 - **Evidence coverage:** scores with under 60% coverage (`MIN_COVERAGE`) are "provisional." They never rank and never win comparisons.
 - **`lib/matcher.ts`, `lib/compare.ts`:** Find My Phone and comparisons. `components/LiveCompare.tsx` handles picking any two phones on `/compare/`.
 - **`data/featured-pairs.ts`:** a curated list (~35) of comparisons pre-built as indexable pages at `/vs/<a>-vs-<b>/` (slugs alphabetical), listed in the sitemap, on `/compare/` and on phone pages. Keep it curated: pre-building every pair grows with the square of the phone count. They live under `/vs/` because `vercel.json` redirects old `/compare/<pair>/` addresses to the live picker.
+- **What changed (`/changes/`, RSS `/changes/feed.xml`):** a dated log of every score and evidence change. After editing phone data or rubrics, run `npm run changelog` (`scripts/changelog.ts` diffs the computed scores against `data/changelog-snapshot.json` and appends to `data/changelog.ts`) and commit both; the build fails while the snapshot is stale. Diff logic is in `lib/changelog.ts`; phone pages link their latest entry.
 - **`lib/understand.ts`:** the "describe what you need" box. It turns plain words into priorities and filters, with every step shown.
 - **`scripts/validate.ts`:** fails the build on missing sources, mislabelled evidence, unreleased phones, hand-typed scores, and similar problems.
 - **Arabic (`/ar/`):** every page exists in English and Arabic (RTL). Pages are shared views in `views/`, rendered by thin routes in `app/(en)/` and `app/(ar)/ar/` (two root layouts).

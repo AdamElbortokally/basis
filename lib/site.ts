@@ -17,7 +17,7 @@ export const SITE = {
   /** Who runs Basis, as named on the legal pages. */
   operator: { name: "Adam Elbortokally", country: "Egypt" },
   /** Date the privacy policy, terms and cookie policy last changed (YYYY-MM-DD). Update it with any change to them. */
-  legalUpdated: "2026-10-26",
+  legalUpdated: "2026-10-27",
   /**
    * Ask Basis (the AI advisor) is only shown once the backend has a GROQ_API_KEY (Groq free tier, no card).
    * Turn it on by setting NEXT_PUBLIC_ASK_BASIS=on in Vercel → Settings → Environment Variables, then redeploy.
@@ -25,8 +25,12 @@ export const SITE = {
   askBasis: process.env.NEXT_PUBLIC_ASK_BASIS === "on",
 };
 
-/** Share preview used by every page. Pages that set their own openGraph must include it, or the image is dropped. */
-export const OG_IMAGES = [{ url: "/og.png", width: 1200, height: 630, alt: "Basis — Technology, translated. What phone specs actually change." }];
+/**
+ * A share preview (Open Graph / Twitter image), drawn at build time by lib/share-card.tsx: the site card at
+ * /og.png (/ar/og.png), or a phone's or comparison's own card.png. Pages that set their own openGraph must
+ * include one, or the image is dropped.
+ */
+export const shareImages = (url: string, alt: string) => [{ url, width: 1200, height: 630, alt, type: "image/png" }];
 
 const ASK = SITE.askBasis ? [{ href: "/ask/", label: "Ask Basis" }] : [];
 
@@ -36,6 +40,7 @@ export const NAV = [
   { href: "/compare/", label: "Compare" },
   { href: "/find-my-phone/", label: "Find my phone" },
   ...ASK,
+  { href: "/learn/", label: "Learn" },
   { href: "/methodology/", label: "Methodology" },
 ];
 
@@ -48,7 +53,9 @@ export const FOOTER_NAV = [
   { href: "/upgrade/", label: "Upgrade check" },
   { href: "/translate/", label: "Spec translator" },
   { href: "/evidence/", label: "Evidence ledger" },
+  { href: "/changes/", label: "What changed" },
   { href: "/methodology/", label: "Methodology" },
+  { href: "/learn/", label: "Learn" },
   { href: "/glossary/", label: "Glossary" },
   { href: "/about/", label: "About" },
   { href: "/sources/", label: "Sources" },

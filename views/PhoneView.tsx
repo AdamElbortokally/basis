@@ -7,13 +7,16 @@ import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/
 import { TermText } from "../components/Term.tsx";
 import { Usd } from "../components/Usd.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
+import { WatchTests } from "../components/WatchTests.tsx";
+import { pendingTests } from "../lib/evidence-file.ts";
+import { entrySummary, latestChange } from "../lib/changelog-text.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { sameForLess, supportOf } from "../lib/insights.ts";
 import { assessment, explanation, groupName } from "../lib/labels.ts";
 import { fullyArabic, localizePhone } from "../lib/localize.ts";
 import { rawMeta } from "../lib/meta.ts";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
-import { MARKETS, MAX_PRICE_AGE_DAYS, localPrices, money, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
+import { MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
 import { rich } from "../lib/rich.tsx";
 import { MIN_COVERAGE, classOf, scorePhone } from "../lib/scoring.ts";
 import { SITE } from "../lib/site.ts";
@@ -27,7 +30,8 @@ export function phoneMeta(locale: Locale, slug: string) {
   const p = localizePhone(base, locale);
   const title = t(locale, "{model} — what it actually lets you do", { model: p.identity.model });
   const description = `${p.verdict.headline} ${t(locale, "Evidence-led Basis analysis of the {name}: computed scores, sources and limits.", { name: fullName(p) })}`;
-  return rawMeta(locale, `/phones/${slug}/`, title, description);
+  const alt = t(locale, "{name}: Basis scores and launch price", { name: fullName(p) });
+  return rawMeta(locale, `/phones/${slug}/`, title, description, { url: `/phones/${slug}/card.png`, alt });
 }
 
 export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
@@ -57,6 +61,8 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
   const rivals = [...featured, ...sameClass].slice(0, 8);
   const support = supportOf(p, locale);
   const savings = sameForLess(base, phones);
+  const waiting = pendingTests(base);
+  const change = latestChange(p.identity.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -139,6 +145,14 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             <p className="updated">
               {T("Basis analysis updated {date}. Figures are not live and may change with new testing.", { date: formatMonth(p.analysisUpdated, locale) })}
             </p>
+            {change ? (
+              <p className="updated">
+                {T("Latest change ({date}):", { date: formatDate(change.entry.date, locale) })}{" "}
+                <a className="text-link" href={`${href(locale, "/changes/")}#${change.id}`}>
+                  {entrySummary(locale, change.entry)}
+                </a>
+              </p>
+            ) : null}
             <p className="hero-links">
               <a className="text-link" href="#fit">
                 {T("Match it to your priorities")} <span>↓</span>
@@ -173,6 +187,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           </p>
         </div>
         <ScoreGrid groups={cats} locale={locale} />
+        {waiting.length ? <WatchTests slug={base.identity.slug} tests={waiting} /> : null}
       </section>
 
       <section className="section section-shell" aria-labelledby="value-title">
@@ -194,6 +209,22 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                     return (
                       <div key={m}>
                         <b>{T(MARKETS[m].name)}</b>
+                        {(() => {
+                          // Availability comes only from the official store pages Basis checks, never from notes.
+                          const listing = officialListing(p.identity.slug, m);
+                          const text = listingText(p, m, locale, (d) => formatDate(d, locale));
+                          return (
+                            <small className={`listing-line${listing ? " listed" : ""}`}>
+                              {listing ? (
+                                <a href={listing.url} target="_blank" rel="noopener noreferrer">
+                                  {text}
+                                </a>
+                              ) : (
+                                text
+                              )}
+                            </small>
+                          );
+                        })()}
                         {list.length ? (
                           list.map((x) => {
                             const drop = priceDrop(x);
@@ -345,6 +376,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
         {cats.map((g, i) => {
           const u = p.useCases[g.id as keyof typeof p.useCases];
+          const groupWaiting = pendingTests(base, g.factors.map((f) => f.key));
           return (
             <article className="use-case" id={g.id} key={g.id}>
               <div className="use-index">
@@ -384,6 +416,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                   <b>{T("Where this stops being true")}</b>
                   <TermText text={u.limitations} locale={locale} />
                 </p>
+                {groupWaiting.length ? <WatchTests slug={base.identity.slug} tests={groupWaiting} /> : null}
                 <details>
                   <summary>
                     {T("Evidence & scoring")} <span aria-hidden="true">+</span>

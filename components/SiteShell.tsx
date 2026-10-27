@@ -5,6 +5,7 @@ import { FOOTER_NAV, LEGAL_NAV, SITE } from "../lib/site.ts";
 import { THEME_INIT } from "../lib/theme.ts";
 import { Header } from "./Header.tsx";
 import { PriceAlerts } from "./PriceAlerts.tsx";
+import { TestAlerts } from "./TestAlerts.tsx";
 
 /** The document frame shared by the English and Arabic root layouts. */
 export function SiteShell({ locale, fontClass, children }: { locale: Locale; fontClass: string; children: ReactNode }) {
@@ -22,6 +23,7 @@ export function SiteShell({ locale, fontClass, children }: { locale: Locale; fon
           </a>
           <Header />
           <PriceAlerts />
+          <TestAlerts />
           <main id="main">{children}</main>
           <footer className="site-footer">
             <div className="foot-top">

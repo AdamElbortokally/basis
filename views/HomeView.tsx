@@ -100,6 +100,11 @@ export function HomeView({ locale }: { locale: Locale }) {
           <p>{t(locale, "Each card follows one common specification through to its practical effect, and says where the effect stops being reliable.")}</p>
         </div>
         <ConsequenceCards />
+        <p style={{ marginTop: 28 }}>
+          <a className="text-link" href={href(locale, "/learn/")}>
+            {t(locale, "Read the full explainers, with every phone on Basis measured")} <span aria-hidden="true">{arrow(locale)}</span>
+          </a>
+        </p>
       </section>
 
       <section className="section section-shell" aria-labelledby="tools-title">

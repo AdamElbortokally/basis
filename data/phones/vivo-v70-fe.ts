@@ -426,6 +426,7 @@ const phone: PhoneData = {
     back: "#8EAFD6",
     backAccent: "#6A8DB8",
     camera: "circle",
+    lenses: 2,
     screen: ["#0E1626", "#3A5C8E", "#C8DAF0"],
   },
 };

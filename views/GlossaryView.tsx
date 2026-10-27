@@ -1,5 +1,7 @@
+import { explainersForTerm } from "../data/explainers.ts";
 import { glossary } from "../data/glossary.ts";
-import { t, type Locale } from "../lib/i18n.ts";
+import { arrow, href, t, type Locale } from "../lib/i18n.ts";
+import { xt } from "../lib/learn.ts";
 import { pageMeta } from "../lib/meta.ts";
 
 export const glossaryMeta = (locale: Locale) =>
@@ -34,6 +36,19 @@ export function GlossaryView({ locale }: { locale: Locale }) {
                 <b>{t(locale, "Why you care")}</b>
                 {t(locale, g.whyYouCare)}
               </p>
+              {explainersForTerm(g.id).length ? (
+                <p className="learn-see">
+                  <b>{t(locale, "Explained in depth")}</b>
+                  {explainersForTerm(g.id).map((e, i) => (
+                    <span key={e.slug}>
+                      {i ? " · " : ""}
+                      <a href={href(locale, `/learn/${e.slug}/`)}>
+                        {xt(locale, e.title)} <span aria-hidden="true">{arrow(locale)}</span>
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              ) : null}
             </article>
           ))}
         </div>

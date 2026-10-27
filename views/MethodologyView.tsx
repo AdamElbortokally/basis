@@ -1,11 +1,12 @@
 import { EvidenceLegend } from "../components/Evidence.tsx";
+import { LearnMore } from "../components/Scores.tsx";
 import { href, msg, t, type Locale } from "../lib/i18n.ts";
 import { factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { DROP_SHOW_DAYS } from "../lib/prices.ts";
 import { rich } from "../lib/rich.tsx";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
-import { CLASS_CPU_FLOORS, CLASS_PRICE_LIMITS } from "../lib/scoring.ts";
+import { CLASS_CPU_FLOORS, CLASS_PRICE_LIMITS, MIN_COVERAGE } from "../lib/scoring.ts";
 import { PRIORITY_IDS } from "../lib/types.ts";
 
 export const methodologyMeta = (locale: Locale) =>
@@ -105,6 +106,27 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         <p>
           {T(
             "Where no official local price is tracked, Basis converts the US launch price at a dated exchange rate (from ExchangeRate-API) and says so. That is a conversion, not a local price: taxes and import costs mean shop prices can be quite different. Prices never affect any score except Value, which always uses the launch price.",
+          )}
+        </p>
+        <p>
+          {T(
+            "A phone page says “Listed on the official [brand] store in Egypt” (or Saudi Arabia) only when Basis checks that brand's own store page for the phone there, with the date of the last price read. Otherwise it says Basis has not found an official listing, which doesn't mean the phone isn't sold there: many phones reach shops through distributors and carriers, and Basis only reads official brand stores. Find my phone can be limited to listed phones.",
+          )}
+        </p>
+        <h3 id="local-value">{T("Value at local prices")}</h3>
+        <p>
+          {rich(
+            locale,
+            "Best by budget also ranks phones by {formula}. The price is the cheapest configuration in stock on the brand's official store in that country, from the dated price check above; the overall score is the full-market one, so phones from different price ranges are measured on the same scale, and it leaves out the Value area, so the price isn't counted twice. A phone needs a current official price and a full overall score (every use case at {min}% evidence or more) to be ranked.",
+            {
+              formula: <b>{T("overall score ÷ (price ÷ 10,000 EGP), or ÷ (price ÷ 1,000 SAR)")}</b>,
+              min: String(MIN_COVERAGE),
+            },
+          )}
+        </p>
+        <p>
+          {T(
+            "Its limits: the ratio rewards cheapness in a straight line, so a phone with half the score at a third of the price comes first — more points per pound, not a better phone. It only covers brands whose official store Basis reads, not shops or carriers, so it is not the whole market. The listed store price is used; trade-in, bank and installment offers are not. Egypt and Saudi Arabia use different amounts and taxes, so their figures can't be compared with each other. The ranking is not a score and changes no score.",
           )}
         </p>
         <h3 id="price-classes">{T("Scored against phones at a similar price")}</h3>
@@ -213,6 +235,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
                     <td>
                       {factorName(locale, f.key)}
                       <small>{factorMeaning(locale, f.key)}</small>
+                      <LearnMore k={f.key} locale={locale} />
                     </td>
                     <td className="num">{f.weight}%</td>
                     <td>

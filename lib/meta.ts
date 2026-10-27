@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { href, t, type Locale } from "./i18n.ts";
-import { OG_IMAGES } from "./site.ts";
+import { href, msg, t, type Locale } from "./i18n.ts";
+import { shareImages } from "./site.ts";
+
+/** The site's share card in the page's language (/og.png, /ar/og.png). */
+export const siteShare = (locale: Locale) =>
+  shareImages(href(locale, "/og.png"), t(locale, msg("Basis — Technology, translated. What phone specs actually change.")));
 
 /**
  * Page metadata in either language: canonical address, the hreflang pair (so search engines show the
@@ -23,17 +27,30 @@ export function pageMeta(
       url: href(locale, path),
       type: o.type ?? "website",
       locale: locale === "ar" ? "ar_EG" : "en_US",
-      images: OG_IMAGES,
+      images: siteShare(locale),
     },
+    twitter: { card: "summary_large_image", images: siteShare(locale) },
   };
 }
 
-/** Same, for pages whose title and description are already in the page's language (phones, comparisons). */
-export function rawMeta(locale: Locale, path: string, title: string, description: string, type: "website" | "article" = "article"): Metadata {
+/**
+ * Same, for pages whose title and description are already in the page's language (phones, comparisons),
+ * with the page's own share card: `card.url` is its English path, `card.alt` already translated.
+ */
+export function rawMeta(
+  locale: Locale,
+  path: string,
+  title: string,
+  description: string,
+  card: { url: string; alt: string },
+  type: "website" | "article" = "article",
+): Metadata {
+  const images = shareImages(href(locale, card.url), card.alt);
   return {
     title,
     description,
     alternates: { canonical: href(locale, path), languages: { en: path, ar: href("ar", path), "x-default": path } },
-    openGraph: { title: `${title} | Basis`, description, url: href(locale, path), type, locale: locale === "ar" ? "ar_EG" : "en_US", images: OG_IMAGES },
+    openGraph: { title: `${title} | Basis`, description, url: href(locale, path), type, locale: locale === "ar" ? "ar_EG" : "en_US", images },
+    twitter: { card: "summary_large_image", images },
   };
 }

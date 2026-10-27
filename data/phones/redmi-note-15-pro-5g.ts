@@ -449,6 +449,7 @@ const phone: PhoneData = {
     back: "#2C3036",
     backAccent: "#454A52",
     camera: "island-wide",
+    lenses: 2,
     screen: ["#10141A", "#3E5670", "#C3D3E2"],
   },
 };

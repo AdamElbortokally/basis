@@ -15,6 +15,7 @@ import { PRICE_TIERS } from "../lib/tiers.ts";
 import { EVIDENCE_TYPES } from "../lib/types.ts";
 import { FX as PARSER_FX, PRIORITY_NAMES } from "../lib/understand.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
+import { CHANGELOG } from "../data/changelog.ts";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const DIRS = ["components", "views", "lib", "app"];
@@ -87,6 +88,8 @@ export function dataKeys(): Set<string> {
   for (const v of Object.values(PRIORITY_NAMES)) add(v);
   for (const v of Object.values(PARSER_FX)) [v.label, v.asOf].forEach(add);
   for (const p of phones) for (const r of p.specs) [r.group, r.label].forEach(add);
+  // Notes on method changes in the "What changed" log.
+  for (const e of CHANGELOG) if (e.type === "method") add(e.note);
   // Reasons lib/scoring.ts attaches to excluded factors, and its empty-score formula.
   ["No entry for this phone.", "Data pending.", "No source attached.", "Source could not be verified.", "Value could not be rated by the rubric.", "No evidenced factors yet, so no score."].forEach(add);
   // Errors the Ask Basis function can return (shown to the visitor).

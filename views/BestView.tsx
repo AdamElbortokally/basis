@@ -5,7 +5,8 @@ import { href, t, type Locale } from "../lib/i18n.ts";
 import { groupName } from "../lib/labels.ts";
 import { localizePhone } from "../lib/localize.ts";
 import { pageMeta } from "../lib/meta.ts";
-import { fullName, phones, PRICE_TIERS } from "../lib/phones.ts";
+import { formatDate, fullName, phones, PRICE_TIERS } from "../lib/phones.ts";
+import { MARKETS, localValue, money, officialListing } from "../lib/prices.ts";
 import { rich } from "../lib/rich.tsx";
 import { scorePhone } from "../lib/scoring.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
@@ -37,6 +38,8 @@ export function BestView({ locale }: { locale: Locale }) {
     return { tier, rows, overall, leaders, unscored: rows.length - overall.length };
   });
   const unpriced = phones.filter((p) => p.pricing.launchPriceUSD === null);
+  // Value at local prices: computed in lib/scoring.ts (localValueRanking) from fresh official-store prices.
+  const local = (["EG", "SA"] as const).map((m) => ({ m, ...localValue(phones, m) }));
 
   return (
     <>
@@ -118,6 +121,75 @@ export function BestView({ locale }: { locale: Locale }) {
           </div>
         </section>
       ))}
+
+      <section className="section section-shell" id="local-value" aria-labelledby="local-value-title">
+        <div className="split">
+          <div>
+            <p className="eyebrow">{t(locale, "Value at local prices")}</p>
+            <h2 id="local-value-title">{t(locale, "Most score for your pound or riyal.")}</h2>
+            <p className="best-count">
+              {t(
+                locale,
+                "Each phone's overall score per 10,000 EGP or 1,000 SAR of its current price on the brand's official store, using its cheapest configuration in stock. Only phones with a full overall score and a current official price are ranked.",
+              )}
+            </p>
+          </div>
+          <div className="local-value">
+            {local.map(({ m, currency, unit, ranked, unscored }) => (
+              <div key={m}>
+                <h3>{t(locale, MARKETS[m].name)}</h3>
+                {ranked.length ? (
+                  <ol className="best-overall">
+                    {ranked.map((r, i) => (
+                      <li key={r.phone.identity.slug}>
+                        <span className="best-rank">{i + 1}</span>
+                        <span>
+                          {link(r.phone.identity.slug, fullName(localizePhone(r.phone, locale)))}
+                          <small className="local-value-why">
+                            {t(locale, "{score} overall at {price}", { score: r.overall.toFixed(1), price: money(r.offer.price, currency, locale) })} ·{" "}
+                            {r.offer.variant} ·{" "}
+                            <a href={r.offer.url} target="_blank" rel="noopener noreferrer">
+                              {t(locale, r.offer.store)}
+                            </a>{" "}
+                            · {t(locale, "checked {date}", { date: formatDate(r.offer.checked, locale) })}
+                          </small>
+                        </span>
+                        <span className="best-meta">
+                          <b className="local-value-points">{r.points.toFixed(2)}</b>
+                          {t(locale, "points per {amount}", { amount: money(unit, currency, locale) })}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <p className="best-none">{t(locale, "No phone has both a full overall score and a current official price here yet.")}</p>
+                )}
+                {unscored.length ? (
+                  <p className="best-none">
+                    {t(locale, "Priced but not ranked, because the overall score is still pending: {list}.", {
+                      list: unscored.map((u) => `${fullName(localizePhone(u.phone, locale))} (${money(u.offer.price, currency, locale)})`).join(sep),
+                    })}
+                  </p>
+                ) : null}
+              </div>
+            ))}
+            <p className="fine-print">
+              {rich(
+                locale,
+                "Read this next to the score, not instead of it: a cheaper phone with a lower score can top this list, because the ratio is per pound or riyal. It only covers phones whose official brand store Basis reads (so far: {brands}), not shops or carriers; trade-in and bank offers aren't counted; and the two countries aren't comparable with each other. {how}",
+                {
+                  brands: [...new Set(phones.filter((p) => officialListing(p.identity.slug, "EG") || officialListing(p.identity.slug, "SA")).map((p) => p.identity.brand))].join(sep),
+                  how: (
+                    <a className="text-link" href={href(locale, "/methodology/#local-value")}>
+                      {t(locale, "How this is calculated")}
+                    </a>
+                  ),
+                },
+              )}
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="section section-shell">
         <p className="fine-print" style={{ maxWidth: 720 }}>

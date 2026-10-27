@@ -433,6 +433,7 @@ const phone: PhoneData = {
     back: "#3B4049",
     backAccent: "#2A2E35",
     camera: "corner-square",
+    lenses: 4,
     screen: ["#0E1218", "#3A4A62", "#C8D2E2"],
   },
 };
