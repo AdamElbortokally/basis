@@ -2,13 +2,24 @@
 // Supabase `prices` function (daily price history), which keeps a byte-identical copy in its _lib/
 // folder; scripts/validate.ts fails the build if the two drift.
 //
-// Rules: robots.txt is checked for every host; one request per page; only the schema.org Offer data a
-// page publishes is read, never prices scraped from page text.
+// Rules: robots.txt is checked for every host, and its Crawl-delay kept; one request per page or store
+// data call; only the structured product data a store publishes is read (schema.org Offer data, or the
+// store's own product data that its page embeds or loads), never prices scraped from page text. Each
+// store's reader is below, picked by host in storePrices().
 
 export const UA = "BasisPriceCheck/1.0 (+https://basis-phones.vercel.app/methodology/#prices)";
 
-/** Official brand stores Basis may read. Extend only with official brand stores. */
-export const OFFICIAL_STORE = /^https:\/\/(www\.)?samsung\.com\//;
+/**
+ * Official brand stores Basis may read, keyed by the brand as phone files write it (identity.brand).
+ * A page for a phone must be on that phone's own brand's store. Extend only with official brand stores.
+ */
+export const OFFICIAL_STORES: Record<string, RegExp> = {
+  Samsung: /^https:\/\/www\.samsung\.com\//,
+  Apple: /^https:\/\/www\.apple\.com\//,
+  Honor: /^https:\/\/www\.honor\.com\//,
+  OPPO: /^https:\/\/www\.oppo\.com\//,
+};
+export const OFFICIAL_STORE = new RegExp(Object.values(OFFICIAL_STORES).map((r) => `(?:${r.source})`).join("|"));
 
 export class HttpError extends Error {
   status: number;
@@ -18,8 +29,36 @@ export class HttpError extends Error {
   }
 }
 
-export async function get(url: string) {
-  const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml" }, signal: AbortSignal.timeout(25_000) });
+/** Longest Crawl-delay Basis waits for; a host asking for more is not read. */
+const MAX_CRAWL_DELAY_S = 60;
+const crawlDelay = new Map<string, number>();
+const lastHit = new Map<string, number>();
+const queue = new Map<string, Promise<void>>();
+/** Waits until this host's Crawl-delay has passed since our last request to it. */
+function turn(host: string) {
+  const mine = (queue.get(host) ?? Promise.resolve()).then(async () => {
+    const wait = (lastHit.get(host) ?? -Infinity) + (crawlDelay.get(host) ?? 0) * 1000 - Date.now();
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    lastHit.set(host, Date.now());
+  });
+  queue.set(host, mine);
+  return mine;
+}
+
+/** A page (HTML), or with `json` a store's data service: GET, or POST with a JSON `body`. */
+export async function get(url: string, init: { json?: boolean; body?: unknown } = {}) {
+  const host = new URL(url).host;
+  if ((crawlDelay.get(host) ?? 0) > MAX_CRAWL_DELAY_S) throw new Error(`robots.txt asks for a ${crawlDelay.get(host)} s crawl delay`);
+  await turn(host);
+  const res = await fetch(url, {
+    headers: {
+      "User-Agent": UA,
+      Accept: init.json ? "application/json" : "text/html,application/xhtml+xml",
+      ...(init.body !== undefined ? { "Content-Type": "application/json" } : {}),
+    },
+    ...(init.body !== undefined ? { method: "POST", body: JSON.stringify(init.body) } : {}),
+    signal: AbortSignal.timeout(25_000),
+  });
   if (!res.ok) throw new HttpError(res.status);
   return res.text();
 }
@@ -36,7 +75,7 @@ export async function allowed(url: string) {
       let inAgents = false;
       for (const raw of txt.split(/\r?\n/)) {
         const line = raw.replace(/#.*/, "").trim();
-        const m = /^(user-agent|allow|disallow)\s*:\s*(.*)$/i.exec(line);
+        const m = /^(user-agent|allow|disallow|crawl-delay)\s*:\s*(.*)$/i.exec(line);
         if (!m) continue;
         const [, field, value] = m;
         if (field.toLowerCase() === "user-agent") {
@@ -45,7 +84,8 @@ export async function allowed(url: string) {
           if (value === "*" || /basispricecheck/i.test(value)) applies = true;
         } else {
           inAgents = false;
-          if (applies && value) rules.push({ allow: field.toLowerCase() === "allow", path: value });
+          if (applies && field.toLowerCase() === "crawl-delay") crawlDelay.set(u.host, Math.max(crawlDelay.get(u.host) ?? 0, Number(value) || 0));
+          else if (applies && value) rules.push({ allow: field.toLowerCase() === "allow", path: value });
         }
       }
     } catch (e) {
@@ -65,6 +105,7 @@ export interface Offer {
   price: number;
   currency: string;
   inStock: boolean;
+  sku?: string;
 }
 
 export function offers(html: string): Offer[] {
@@ -85,7 +126,13 @@ export function offers(html: string): Offer[] {
         const f = off as Record<string, unknown>;
         const price = Number(String(f?.price ?? "").replace(/,/g, ""));
         if (f && price > 0 && typeof f.priceCurrency === "string")
-          out.push({ name: own, price, currency: f.priceCurrency, inStock: /InStock|LimitedAvailability|PreOrder/i.test(String(f.availability ?? "")) });
+          out.push({
+            name: own,
+            price,
+            currency: f.priceCurrency,
+            inStock: /InStock|LimitedAvailability|PreOrder/i.test(String(f.availability ?? "")),
+            ...(typeof f.sku === "string" ? { sku: f.sku } : {}),
+          });
       }
       for (const v of Object.values(o)) if (v && typeof v === "object") walk(v, own);
     };
@@ -111,14 +158,169 @@ export interface VariantPrice {
  */
 export function variantPrices(html: string, match: string, currency: string): VariantPrice[] {
   const re = new RegExp(`^${esc(match)}\\s+(\\d+\\s*(?:GB|TB))\\s*[|｜]?\\s*(\\d+\\s*GB)?`, "i");
-  const best = new Map<string, VariantPrice>();
+  const found: VariantPrice[] = [];
   for (const o of offers(html)) {
     const m = re.exec(clean(o.name));
     if (!m || o.currency !== currency) continue;
-    const variant = [m[1], m[2]].filter(Boolean).join(" | ").replace(/\s+/g, " ");
-    const prev = best.get(variant);
-    if (!prev || Number(o.inStock) > Number(prev.inStock) || (o.inStock === prev.inStock && o.price < prev.price))
-      best.set(variant, { variant, price: o.price, inStock: o.inStock });
+    found.push({ variant: [m[1], m[2]].filter(Boolean).join(" | ").replace(/\s+/g, " "), price: o.price, inStock: o.inStock });
+  }
+  return keepBest(found);
+}
+
+/** One figure per configuration (colours share one): the in-stock, then lowest, price; cheapest first. */
+function keepBest(all: VariantPrice[]): VariantPrice[] {
+  const best = new Map<string, VariantPrice>();
+  for (const v of all) {
+    const prev = best.get(v.variant);
+    if (!prev || Number(v.inStock) > Number(prev.inStock) || (v.inStock === prev.inStock && v.price < prev.price)) best.set(v.variant, v);
   }
   return [...best.values()].sort((a, b) => a.price - b.price);
+}
+
+const size = (n: string, unit: string) => `${Number(n)} ${unit.toUpperCase()}`;
+
+/**
+ * "HONOR 600 12GB+512GB Black", "Reno16 5G 8GB + 256GB Pop White" → "512 GB | 12 GB" (storage | RAM,
+ * as the other stores' entries read). The model name must be followed directly by the memory, so
+ * "HONOR 600" never matches "HONOR 600 Pro 12GB+512GB".
+ */
+function ramStorage(name: string, match: string): string | null {
+  const m = new RegExp(`^${esc(match)}\\s+(\\d+)\\s*GB\\s*\\+\\s*(\\d+)\\s*(GB|TB)\\b`, "i").exec(clean(name));
+  return m ? `${size(m[2], m[3])} | ${size(m[1], "GB")}` : null;
+}
+
+/** The JSON value (object) that starts right after `marker` in a page, or undefined. */
+function jsonAfter(html: string, marker: string): unknown {
+  const at = html.indexOf(marker);
+  if (at < 0) return undefined;
+  const start = html.indexOf("{", at + marker.length);
+  if (start < 0 || html.slice(at + marker.length, start).trim()) return undefined;
+  let depth = 0;
+  let inString = false;
+  for (let i = start; i < html.length; i++) {
+    const c = html[i];
+    if (inString) {
+      if (c === "\\") i++;
+      else if (c === '"') inString = false;
+    } else if (c === '"') inString = true;
+    else if (c === "{" || c === "[") depth++;
+    else if ((c === "}" || c === "]") && --depth === 0) {
+      try {
+        return JSON.parse(html.slice(start, i + 1));
+      } catch {
+        return undefined;
+      }
+    }
+  }
+  return undefined;
+}
+
+type Json = Record<string, unknown>;
+const obj = (x: unknown): Json => (x && typeof x === "object" ? (x as Json) : {});
+const list = (x: unknown): Json[] => (Array.isArray(x) ? x.map(obj) : []);
+
+/**
+ * Apple Store buy pages (apple.com/sa-en/shop/buy-iphone/…). The page's schema.org data only gives a
+ * low–high range, so the per-configuration figures come from the product data the page embeds
+ * (PRODUCT_SELECTION_BOOTSTRAP): every part with its model family, storage and price. One page can sell
+ * two models (iPhone 18 Pro and Pro Max); `match` "iPhone 18 Pro" is family "iphone18pro". Apple doesn't
+ * publish stock per configuration: a part offered to order (not "coming soon") counts as in stock.
+ */
+export function applePrices(html: string, match: string, currency: string): VariantPrice[] {
+  const data = obj(jsonAfter(html, "productSelectionData:"));
+  const prices = obj(obj(data.displayValues).prices);
+  const family = match.toLowerCase().replace(/\s+/g, "");
+  const found: VariantPrice[] = [];
+  for (const p of list(data.products)) {
+    const cap = /^(\d+)(gb|tb)$/i.exec(String(p.dimensionCapacity ?? ""));
+    const pr = obj(prices[String(p.fullPrice)]);
+    const price = Number(obj(pr.currentPrice).raw_amount);
+    if (p.familyType !== family || !cap || p.isCarrierDevice || pr.priceCurrency !== currency || !(price > 0)) continue;
+    found.push({ variant: size(cap[1], cap[2]), price, inStock: !p.comingSoon && !p.getReady });
+  }
+  return keepBest(found);
+}
+
+/**
+ * HONOR store buy pages (honor.com/sa-en/phones/…/buy/). Price and stock are the page's schema.org
+ * Offers, one per colour SKU; the Offer has no memory size, so the SKU's full name ("HONOR 600 Pro
+ * 12GB+512GB Black Dual Card") comes from the store's product data service the page itself calls, with
+ * the product id the page carries.
+ */
+const HONOR_PRODUCT_API = "https://selfservice-sg.hihonor.com/ccpcmd/services/dispatch/secured/CCPC/EN/eCommerce/queryPrdDisplayDetailInfo/1000";
+async function honorPrices(url: string, html: string, match: string, currency: string, fetchOnce: FetchOnce): Promise<VariantPrice[]> {
+  const id = /id="productId"[^>]*>\s*(\d+)\s*</.exec(html)?.[1];
+  const site = /^\/([a-z]{2}-[a-z]{2})\//.exec(new URL(url).pathname)?.[1];
+  if (!id || !site) throw new Error("no HONOR product id on the page");
+  const api = `${HONOR_PRODUCT_API}?productId=${id}&siteCode=${site.toUpperCase()}`;
+  const res = obj(JSON.parse(await fetchOnce(api, { json: true })));
+  if (String(res.resultCode) !== "0") throw new Error(`HONOR product data: result ${res.resultCode}`);
+  const names = new Map(list(obj(res.data).sbomList).map((s) => [String(s.sbomCode), String(s.name ?? "")]));
+  const found: VariantPrice[] = [];
+  for (const o of offers(html)) {
+    const variant = o.sku && names.has(o.sku) ? ramStorage(names.get(o.sku)!, match) : null;
+    if (variant && o.currency === currency) found.push({ variant, price: o.price, inStock: o.inStock });
+  }
+  return keepBest(found);
+}
+
+/**
+ * OPPO store product pages (oppo.com/sa-en/product/…P.P1100991). The page renders prices in the
+ * browser from the store's product data service, so that one call is read instead of the page: SKU
+ * names with memory, the price the store currently charges (nowPrice; trade-in, coupon and member
+ * prices are separate fields and not used) and stock.
+ */
+const OPPO_PRODUCT_API = "https://opsg-gateway-sg.oppo.com/v2/api/rest/mall/product/detail/fetch";
+async function oppoPrices(url: string, match: string, currency: string, fetchOnce: FetchOnce): Promise<VariantPrice[]> {
+  const u = new URL(url);
+  const productCode = /\.P\.(P\d+)$/.exec(u.pathname)?.[1];
+  const storeViewCode = /^\/([a-z]{2}(?:-[a-z]{2})?)\//.exec(u.pathname)?.[1];
+  if (!productCode || !storeViewCode) throw new Error("not an OPPO store product page");
+  // The service answers in the store's own currency, which it doesn't name: Saudi stores sell in SAR.
+  if (({ sa: "SAR", eg: "EGP" } as Record<string, string>)[storeViewCode.slice(0, 2)] !== currency) return [];
+  const res = obj(JSON.parse(await fetchOnce(OPPO_PRODUCT_API, { json: true, body: { productCode, storeViewCode } })));
+  if (res.success !== true) throw new Error("OPPO product data: no success");
+  const data = obj(res.data);
+  const prices = obj(data.prices);
+  const found: VariantPrice[] = [];
+  for (const p of list(data.products)) {
+    const variant = ramStorage(String(p.name ?? ""), match);
+    const pr = obj(prices[String(p.skuCode)]);
+    const price = Number(pr.nowPrice);
+    if (!variant || p.productCode !== productCode || !(price > 0) || Number(pr.nowDepositPrice) > 0) continue;
+    found.push({ variant, price, inStock: Number(p.skuStatus) === 1 && Number(p.stockStatus) === 1 });
+  }
+  return keepBest(found);
+}
+
+type FetchOnce = (url: string, init?: { json?: boolean; body?: unknown }) => Promise<string>;
+
+/**
+ * Prices for one source (a store page and the model name as the store writes it), in the wanted
+ * currency, from the reader for that store's host. `cache` holds each request's promise so a page or
+ * data call shared by several phones is made once per run. Throws when the page can't be read.
+ */
+export async function storePrices(url: string, match: string, currency: string, cache: Map<string, Promise<string>>): Promise<VariantPrice[]> {
+  if (!OFFICIAL_STORE.test(url)) throw new Error("not an approved official brand store");
+  const fetchOnce: FetchOnce = (target, init = {}) => {
+    const key = init.body === undefined ? target : `${target} ${JSON.stringify(init.body)}`;
+    if (!cache.has(key))
+      cache.set(
+        key,
+        (async () => {
+          if (!(await allowed(target))) throw new Error(`robots.txt disallows ${new URL(target).host}${new URL(target).pathname}`);
+          return get(target, init);
+        })(),
+      );
+    return cache.get(key)!;
+  };
+  const host = new URL(url).host;
+  if (host === "www.samsung.com") return variantPrices(await fetchOnce(url), match, currency);
+  if (host === "www.apple.com") return applePrices(await fetchOnce(url), match, currency);
+  if (host === "www.honor.com") return honorPrices(url, await fetchOnce(url), match, currency, fetchOnce);
+  if (host === "www.oppo.com") {
+    if (!(await allowed(url))) throw new Error("robots.txt disallows this page");
+    return oppoPrices(url, match, currency, fetchOnce);
+  }
+  throw new Error(`no price reader for ${host}`);
 }

@@ -4,12 +4,13 @@
 // fails it: a page that can't be read keeps its last good figures (with their old date), lib/prices.ts
 // stops showing figures older than MAX_PRICE_AGE_DAYS, and a failed history fetch keeps the last history.
 //
-// Store rules (robots.txt, schema.org Offer data only) live in lib/offers.ts, shared with the function.
+// Store rules (robots.txt, structured product data only) and each store's reader live in lib/offers.ts,
+// shared with the function.
 import { writeFileSync } from "node:fs";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { PRICES } from "../data/prices.ts";
 import { PRICE_HISTORY } from "../data/price-history.ts";
-import { allowed, get, variantPrices } from "../lib/offers.ts";
+import { storePrices } from "../lib/offers.ts";
 import type { LocalPrice } from "../lib/prices.ts";
 import { HISTORY_URL, MARKETS } from "../lib/prices.ts";
 
@@ -21,10 +22,8 @@ let ok = 0;
 for (const src of PRICE_SOURCES) {
   const previous = PRICES.filter((p) => p.slug === src.slug && p.market === src.market && p.url === src.url);
   try {
-    if (!(await allowed(src.url))) throw new Error("robots.txt disallows this page");
-    if (!pages.has(src.url)) pages.set(src.url, get(src.url));
     const want = MARKETS[src.market].currency;
-    const found = variantPrices(await pages.get(src.url)!, src.match, want);
+    const found = await storePrices(src.url, src.match, want, pages);
     if (!found.length) throw new Error(`no ${want} offers for "${src.match}"`);
     for (const v of found)
       next.push({ slug: src.slug, market: src.market, store: src.store, url: src.url, price: v.price, currency: want, variant: v.variant, inStock: v.inStock, checked: today });

@@ -11,7 +11,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -22,7 +22,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -33,7 +33,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -44,7 +44,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -55,7 +55,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -66,7 +66,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -77,7 +77,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26",
@@ -88,7 +88,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26",
@@ -99,7 +99,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -110,7 +110,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -121,7 +121,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -132,7 +132,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "128 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -143,7 +143,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -154,7 +154,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -165,7 +165,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -176,7 +176,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -187,7 +187,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -198,7 +198,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256GB | 12GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -209,7 +209,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512GB | 12GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -220,7 +220,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1TB | 12GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -231,7 +231,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -242,7 +242,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -253,7 +253,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-z-flip8",
@@ -264,7 +264,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
   },
   {
     "slug": "galaxy-z-flip8",
@@ -275,6 +275,182 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-26"
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "iphone-18-pro",
+    "market": "SA",
+    "store": "Apple Saudi Arabia",
+    "url": "https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro",
+    "price": 5699,
+    "currency": "SAR",
+    "variant": "256 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "iphone-18-pro",
+    "market": "SA",
+    "store": "Apple Saudi Arabia",
+    "url": "https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro",
+    "price": 6699,
+    "currency": "SAR",
+    "variant": "512 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "iphone-18-pro",
+    "market": "SA",
+    "store": "Apple Saudi Arabia",
+    "url": "https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro",
+    "price": 8699,
+    "currency": "SAR",
+    "variant": "1 TB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "iphone-18-pro",
+    "market": "SA",
+    "store": "Apple Saudi Arabia",
+    "url": "https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro",
+    "price": 11699,
+    "currency": "SAR",
+    "variant": "2 TB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "iphone-18-pro-max",
+    "market": "SA",
+    "store": "Apple Saudi Arabia",
+    "url": "https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro",
+    "price": 6099,
+    "currency": "SAR",
+    "variant": "256 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "iphone-18-pro-max",
+    "market": "SA",
+    "store": "Apple Saudi Arabia",
+    "url": "https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro",
+    "price": 7099,
+    "currency": "SAR",
+    "variant": "512 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "iphone-18-pro-max",
+    "market": "SA",
+    "store": "Apple Saudi Arabia",
+    "url": "https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro",
+    "price": 9099,
+    "currency": "SAR",
+    "variant": "1 TB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "iphone-18-pro-max",
+    "market": "SA",
+    "store": "Apple Saudi Arabia",
+    "url": "https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro",
+    "price": 12099,
+    "currency": "SAR",
+    "variant": "2 TB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "iphone-17e",
+    "market": "SA",
+    "store": "Apple Saudi Arabia",
+    "url": "https://www.apple.com/sa-en/shop/buy-iphone/iphone-17e",
+    "price": 3299,
+    "currency": "SAR",
+    "variant": "256 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "iphone-17e",
+    "market": "SA",
+    "store": "Apple Saudi Arabia",
+    "url": "https://www.apple.com/sa-en/shop/buy-iphone/iphone-17e",
+    "price": 4299,
+    "currency": "SAR",
+    "variant": "512 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "honor-600-pro",
+    "market": "SA",
+    "store": "Honor Saudi Arabia",
+    "url": "https://www.honor.com/sa-en/phones/honor-600-pro/buy/",
+    "price": 2999,
+    "currency": "SAR",
+    "variant": "512 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "honor-600",
+    "market": "SA",
+    "store": "Honor Saudi Arabia",
+    "url": "https://www.honor.com/sa-en/phones/honor-600/buy/",
+    "price": 1899,
+    "currency": "SAR",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "honor-600",
+    "market": "SA",
+    "store": "Honor Saudi Arabia",
+    "url": "https://www.honor.com/sa-en/phones/honor-600/buy/",
+    "price": 2299,
+    "currency": "SAR",
+    "variant": "256 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "oppo-reno16",
+    "market": "SA",
+    "store": "OPPO Saudi Arabia",
+    "url": "https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991",
+    "price": 2499,
+    "currency": "SAR",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "oppo-reno16",
+    "market": "SA",
+    "store": "OPPO Saudi Arabia",
+    "url": "https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991",
+    "price": 2799,
+    "currency": "SAR",
+    "variant": "256 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
+  },
+  {
+    "slug": "oppo-reno16-pro",
+    "market": "SA",
+    "store": "OPPO Saudi Arabia",
+    "url": "https://www.oppo.com/sa-en/product/reno16-pro.P.P1100992",
+    "price": 3499,
+    "currency": "SAR",
+    "variant": "512 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-10-27"
   }
 ];

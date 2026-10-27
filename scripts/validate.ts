@@ -14,7 +14,7 @@ import { SITE } from "../lib/site.ts";
 import { FX } from "../data/fx.ts";
 import { PRICES } from "../data/prices.ts";
 import { PRICE_HISTORY } from "../data/price-history.ts";
-import { OFFICIAL_STORE } from "../lib/offers.ts";
+import { OFFICIAL_STORES } from "../lib/offers.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { MARKETS } from "../lib/prices.ts";
 
@@ -203,12 +203,18 @@ for (const p of phones) {
   }
 }
 
-// Local prices: official stores only, right currency for the market, real dates, known phones.
+// Local prices: official stores only — the phone's own brand's store — right currency for the market,
+// real dates, known phones.
 {
   const slugs = new Set(phones.map((p) => p.identity.slug));
+  const brandOf = new Map(phones.map((p) => [p.identity.slug, p.identity.brand]));
+  /** The page must be on the official store of the phone's own brand (an apple.com page can't price an Honor). */
+  const ownStore = (slug: string, url: string) => OFFICIAL_STORES[brandOf.get(slug) ?? ""]?.test(url) ?? false;
   for (const src of PRICE_SOURCES) {
     if (!slugs.has(src.slug)) err("prices", `price source for unknown phone ${src.slug}`);
-    if (!OFFICIAL_STORE.test(src.url)) err("prices", `${src.url} is not an approved official brand store`);
+    if (!ownStore(src.slug, src.url)) err("prices", `${src.url} is not an approved official ${brandOf.get(src.slug) ?? ""} store`);
+    if (!MARKETS[src.market]) err("prices", `${src.slug}: unknown market ${src.market}`);
+    if (!src.match.trim() || !src.store.trim()) err("prices", `${src.slug} ${src.market}: price source needs a store name and a model name`);
   }
   // The Supabase prices function must read stores exactly as the build does.
   const shared = readFileSync(join(here, "..", "lib", "offers.ts"), "utf8");
@@ -216,13 +222,14 @@ for (const p of phones) {
     err("prices", "supabase/functions/prices/_lib/offers.ts differs from lib/offers.ts — copy it and redeploy the prices function");
   for (const x of PRICE_HISTORY) {
     if (!slugs.has(x.slug)) err("price-history", `reading for unknown phone ${x.slug}`);
-    if (!OFFICIAL_STORE.test(x.url)) err("price-history", `${x.url} is not an approved official brand store`);
+    if (!ownStore(x.slug, x.url)) err("price-history", `${x.url} is not an approved official ${brandOf.get(x.slug) ?? ""} store`);
     if (x.currency !== MARKETS[x.market]?.currency) err("price-history", `${x.slug} ${x.market}: currency ${x.currency} does not match the market`);
     if (!(x.price > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(x.checked) || x.checked > today) err("price-history", `${x.slug} ${x.market} ${x.checked}: bad reading`);
   }
   for (const x of PRICES) {
     if (!slugs.has(x.slug)) err("prices", `price for unknown phone ${x.slug}`);
     if (!PRICE_SOURCES.some((s) => s.url === x.url && s.slug === x.slug && s.market === x.market)) err("prices", `${x.slug} ${x.market}: price from a page not in data/price-sources.ts`);
+    if (!ownStore(x.slug, x.url)) err("prices", `${x.url} is not an approved official ${brandOf.get(x.slug) ?? ""} store`);
     if (x.currency !== MARKETS[x.market].currency) err("prices", `${x.slug} ${x.market}: currency ${x.currency} does not match the market`);
     if (!(x.price > 0)) err("prices", `${x.slug} ${x.market}: price must be positive`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(x.checked) || x.checked > today) err("prices", `${x.slug} ${x.market}: bad check date ${x.checked}`);
