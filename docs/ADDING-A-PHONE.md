@@ -4,7 +4,7 @@ Adding a phone is a data-only task:
 
 1. `npm run new-phone -- "Samsung" "Galaxy S27 Ultra"` creates a draft, `data/phones/_galaxy-s27-ultra.ts`, with every factor set to Data pending. Drafts (files starting with `_`) are never published.
 2. Fill it in from sources (rules below). Leave anything you can't source as Data pending.
-3. Rename it without the underscore (`galaxy-s27-ultra.ts`) and run `npm run build`.
+3. Rename it without the underscore (`galaxy-s27-ultra.ts`), run `npm run changelog` (logs the new phone on `/changes/`; see `UPDATING.md`), then `npm run build`.
 
 That's all. The registry (`data/phones/index.ts`) is regenerated before every build, so the phone page, the library, a comparison with every other phone, Find My Phone and the sitemap all appear automatically. The build refuses a phone that still has `TODO`, a placeholder date, a missing source or an unreleased date.
 

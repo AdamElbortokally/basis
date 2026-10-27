@@ -53,6 +53,7 @@ export const FOOTER_NAV = [
   { href: "/upgrade/", label: "Upgrade check" },
   { href: "/translate/", label: "Spec translator" },
   { href: "/evidence/", label: "Evidence ledger" },
+  { href: "/changes/", label: "What changed" },
   { href: "/methodology/", label: "Methodology" },
   { href: "/learn/", label: "Learn" },
   { href: "/glossary/", label: "Glossary" },

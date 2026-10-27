@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { href } from "../lib/i18n.ts";
 import { explainers } from "../data/explainers.ts";
+import { CHANGELOG } from "../data/changelog.ts";
 import { featuredPairs, pairSlug, phones } from "../lib/phones.ts";
 import { SITE } from "../lib/site.ts";
 
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPaths.flatMap((p) => both(`/${p}`)),
     ...explainers.flatMap((e) => both(`/learn/${e.slug}/`)),
+    ...both("/changes/", CHANGELOG.at(-1)?.date),
     ...phones.flatMap((p) => both(`/phones/${p.identity.slug}/`, `${p.analysisUpdated}-01`)),
     ...featuredPairs().flatMap(([a, b]) => both(`/vs/${pairSlug(a, b)}/`, `${[a.analysisUpdated, b.analysisUpdated].sort().reverse()[0]}-01`)),
   ];
