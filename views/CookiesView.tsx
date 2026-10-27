@@ -7,7 +7,7 @@ export const cookiesMeta = (locale: Locale) =>
   pageMeta(locale, "/cookies/", {
     title: "Cookie policy",
     description:
-      "Basis sets no cookies and uses no trackers. The only things saved on your device are your colour theme and currency, and only if you choose them.",
+      "Basis sets no cookies and uses no trackers. The only things saved on your device are choices you make: your colour theme and currency, and any prices or tests you ask it to watch.",
     ogTitle: "Cookie policy | Basis",
     ogDescription: "No cookies, no trackers.",
   });
@@ -28,6 +28,11 @@ const ROWS: [string, string, string][] = [
     msg("The prices you chose to watch (phone, store, storage size, price and date), so Basis can show a banner when one drops. Saved only when you press “Watch this price”, removed when you stop watching, and never sent to Basis or anyone else."),
     msg("Until you stop watching or clear this site's data in your browser"),
   ],
+  [
+    "basis-evidence-watch",
+    msg("The independent tests you asked to hear about (phone, which pending tests, and the date you asked), so Basis can show a banner once a result is published. Saved only when you press “Tell me when it's tested”, removed when you dismiss the result or stop watching, and never sent to Basis or anyone else."),
+    msg("Until you stop watching or clear this site's data in your browser"),
+  ],
 ];
 
 const NOT_USED = [
@@ -46,7 +51,7 @@ export function CookiesView({ locale }: { locale: Locale }) {
         locale={locale}
         eyebrow={T("Cookie policy")}
         title={T("No cookies. No trackers.")}
-        lede={T("Basis sets no cookies. The only things it saves on your device are your colour theme and display currency, and only if you choose them.")}
+        lede={T("Basis sets no cookies. The only things it saves on your device are choices you make: your colour theme, display currency, and any prices or tests you ask it to watch.")}
       />
       <section className="section section-shell">
         <div className="prose">
@@ -87,14 +92,14 @@ export function CookiesView({ locale }: { locale: Locale }) {
           <h2>{T("Why there is no cookie banner")}</h2>
           <p>
             {T(
-              "Privacy laws such as the EU's ePrivacy rules require consent before storing information on your device, except where it is strictly necessary for something you asked for. Remembering a theme or currency you chose yourself is exactly that. Since Basis uses nothing else, there is nothing to consent to and no banner to dismiss.",
+              "Privacy laws such as the EU's ePrivacy rules require consent before storing information on your device, except where it is strictly necessary for something you asked for. Remembering a theme or currency you chose yourself, or a price or test you asked to watch, is exactly that. Since Basis uses nothing else, there is nothing to consent to and no banner to dismiss.",
             )}
           </p>
 
           <h2>{T("Removing it")}</h2>
           <p>
             {T(
-              "Choose Auto (theme) or USD (currency) in the header to remove the saved choice, or clear this site's data in your browser settings to delete both.",
+              "Choose Auto (theme) or USD (currency) in the header to remove the saved choice. Press “Stop watching” on a banner, or the watch button again, to remove a watched price or test. Clearing this site's data in your browser settings deletes all of it.",
             )}
           </p>
 
