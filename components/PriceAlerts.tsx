@@ -1,5 +1,8 @@
 "use client";
 
+import { href, t } from "../lib/i18n.ts";
+import { useLocale } from "../lib/locale.tsx";
+import { rich } from "../lib/rich.tsx";
 import { MARKETS, PRICES_FRESH, money } from "../lib/prices.ts";
 import { rebase, unwatch, useWatches, watchKey } from "../lib/watch.ts";
 
@@ -8,6 +11,7 @@ import { rebase, unwatch, useWatches, watchKey } from "../lib/watch.ts";
  * Everything happens in the browser against the prices built into the page; nothing is sent anywhere.
  */
 export function PriceAlerts() {
+  const locale = useLocale();
   const watches = useWatches();
   const drops = watches.flatMap((w) => {
     const now = PRICES_FRESH.find((x) => watchKey(x) === watchKey(w));
@@ -15,23 +19,34 @@ export function PriceAlerts() {
   });
   if (!drops.length) return null;
   return (
-    <aside className="price-alerts" aria-label="Price drops on phones you watch" role="status">
+    <aside className="price-alerts" aria-label={t(locale, "Price drops on phones you watch")} role="status">
       {drops.map(({ w, now }) => {
         const cur = MARKETS[w.market].currency;
         const key = watchKey(w);
         return (
           <p key={key}>
-            <b>↓ Price drop:</b>{" "}
-            <a href={`/phones/${w.slug}/#prices`}>
-              {w.name} {w.variant.split(" | ")[0]}
-            </a>{" "}
-            is now {money(now.price, cur)} at {now.store}, down {money(w.price - now.price, cur)} from {money(w.price, cur)} when you started
-            watching (checked {now.checked}).{" "}
+            <b>{t(locale, "↓ Price drop:")}</b>{" "}
+            {rich(
+              locale,
+              "{phone} is now {price} at {store}, down {saving} from {was} when you started watching (checked {date}).",
+              {
+                phone: (
+                  <a href={href(locale, `/phones/${w.slug}/#prices`)}>
+                    {w.name} {w.variant.split(" | ")[0]}
+                  </a>
+                ),
+                price: money(now.price, cur, locale),
+                store: t(locale, now.store),
+                saving: money(w.price - now.price, cur, locale),
+                was: money(w.price, cur, locale),
+                date: now.checked,
+              },
+            )}{" "}
             <button type="button" onClick={() => rebase(key, now.price, now.checked)}>
-              Got it
+              {t(locale, "Got it")}
             </button>
             <button type="button" onClick={() => unwatch(key)}>
-              Stop watching
+              {t(locale, "Stop watching")}
             </button>
           </p>
         );

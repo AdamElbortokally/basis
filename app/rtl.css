@@ -1,0 +1,187 @@
+/* Right-to-left overrides for the Arabic pages (loaded only by app/(ar)/layout.tsx).
+   The base styles are written left-to-right; this mirrors the parts that depend on direction. */
+
+/* Arabic is a joined script: letter-spacing breaks the joins, and the tight Latin line-heights clip
+   Arabic ascenders and dots. */
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] .verdict,
+[dir="rtl"] .lead,
+[dir="rtl"] .philosophy {
+  line-height: 1.35;
+}
+[dir="rtl"] .hero h1,
+[dir="rtl"] .page-head h1 {
+  line-height: 1.2;
+}
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .section-kicker,
+[dir="rtl"] .detail-label,
+[dir="rtl"] .result-label,
+[dir="rtl"] .kicker {
+  text-transform: none;
+  font-size: 12px;
+}
+
+/* Lists and tables */
+[dir="rtl"] ul,
+[dir="rtl"] ol {
+  padding-right: 18px;
+  padding-left: 0;
+}
+[dir="rtl"] .hero-chain,
+[dir="rtl"] .reasoning ol,
+[dir="rtl"] .tags,
+[dir="rtl"] .pair-list,
+[dir="rtl"] .hierarchy,
+[dir="rtl"] .runners,
+[dir="rtl"] .best-overall,
+[dir="rtl"] .reasons,
+[dir="rtl"] .need-reasons,
+[dir="rtl"] .upgrade-areas,
+[dir="rtl"] .card ul,
+[dir="rtl"] .translator-out,
+[dir="rtl"] .cq ol {
+  padding-right: 0;
+}
+[dir="rtl"] th {
+  text-align: right;
+}
+[dir="rtl"] td.num,
+[dir="rtl"] th.num {
+  direction: ltr;
+  text-align: right;
+}
+
+/* The chain arrows point the reading way. */
+[dir="rtl"] .hero-chain li,
+[dir="rtl"] .reasoning li {
+  padding-right: 0;
+  padding-left: 14px;
+}
+[dir="rtl"] .hero-chain li:not(:last-child):after {
+  content: "←";
+  right: auto;
+  left: -3px;
+}
+[dir="rtl"] .reasoning li:not(:last-child):after {
+  right: auto;
+  left: -3px;
+}
+@media (max-width: 760px) {
+  [dir="rtl"] .hero-chain li:not(:last-child):after,
+  [dir="rtl"] .reasoning li:not(:last-child):after {
+    content: "↓";
+    left: auto;
+    right: 0;
+  }
+}
+
+/* Small mirrored details */
+[dir="rtl"] .best-meta {
+  text-align: left;
+}
+@media (max-width: 760px) {
+  [dir="rtl"] .best-meta {
+    text-align: right;
+  }
+}
+[dir="rtl"] .tr-head em {
+  margin-left: 0;
+  margin-right: auto;
+}
+[dir="rtl"] .local-price .value-big {
+  margin-right: 0;
+  margin-left: 8px;
+}
+[dir="rtl"] .price-drop {
+  margin-left: 0;
+  margin-right: 6px;
+}
+[dir="rtl"] .local-price .price-drop {
+  margin-right: 0;
+}
+[dir="rtl"] .price-alerts button {
+  margin-left: 0;
+  margin-right: 8px;
+}
+[dir="rtl"] .tip-pop {
+  left: auto;
+  right: 0;
+}
+[dir="rtl"] .tip.right .tip-pop {
+  right: auto;
+  left: 0;
+}
+[dir="rtl"] .seg button {
+  border-left: 0;
+  border-right: 1px solid var(--m-line);
+}
+[dir="rtl"] .seg button:first-child {
+  border-right: 0;
+}
+[dir="rtl"] .cq ol li {
+  padding: 0 18px 12px 0;
+  border-left: 0;
+  border-right: 1px solid var(--line);
+  margin-left: 0;
+  margin-right: 4px;
+}
+[dir="rtl"] .cq ol li::before {
+  left: auto;
+  right: -4px;
+}
+[dir="rtl"] .duel article {
+  border-left: 0;
+  border-right: 2px solid var(--line);
+  padding-left: 0;
+  padding-right: 16px;
+}
+[dir="rtl"] .chip,
+[dir="rtl"] .advisor-starters button {
+  text-align: right;
+}
+[dir="rtl"] .chip.static {
+  margin-right: 0;
+  margin-left: 4px;
+}
+[dir="rtl"] .need-reasons li {
+  padding-left: 0;
+  padding-right: 18px;
+}
+[dir="rtl"] .need-reasons li::before {
+  left: auto;
+  right: 0;
+}
+[dir="rtl"] .fine-tune summary span {
+  margin-left: 0;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 12px;
+}
+
+/* Things that stay left-to-right inside Arabic text: the phone drawings, formulas and code. */
+[dir="rtl"] .device,
+[dir="rtl"] code,
+[dir="rtl"] .formula,
+[dir="rtl"] .calc code {
+  direction: ltr;
+}
+[dir="rtl"] .formula,
+[dir="rtl"] .calc code {
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+
+/* Off-screen to the right in RTL: overflow to the left would be scrollable and shift the page. */
+[dir="rtl"] .skip-link {
+  left: auto;
+  right: -9999px;
+}
+[dir="rtl"] .skip-link:focus {
+  right: 12px;
+}

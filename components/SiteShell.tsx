@@ -1,0 +1,64 @@
+import type { ReactNode } from "react";
+import { LOCALE_META, href, t, type Locale } from "../lib/i18n.ts";
+import { LocaleProvider } from "../lib/locale.tsx";
+import { FOOTER_NAV, LEGAL_NAV, SITE } from "../lib/site.ts";
+import { THEME_INIT } from "../lib/theme.ts";
+import { Header } from "./Header.tsx";
+import { PriceAlerts } from "./PriceAlerts.tsx";
+
+/** The document frame shared by the English and Arabic root layouts. */
+export function SiteShell({ locale, fontClass, children }: { locale: Locale; fontClass: string; children: ReactNode }) {
+  const meta = LOCALE_META[locale];
+  return (
+    <html lang={meta.lang} dir={meta.dir} className={fontClass} suppressHydrationWarning>
+      <head>
+        {/* Sets data-theme before first paint; see lib/theme.ts */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
+      <body>
+        <LocaleProvider locale={locale}>
+          <a className="skip-link" href="#main">
+            {t(locale, "Skip to content")}
+          </a>
+          <Header />
+          <PriceAlerts />
+          <main id="main">{children}</main>
+          <footer className="site-footer">
+            <div className="foot-top">
+              <div>
+                <a className="logo" href={href(locale, "/")}>
+                  Basis<span>.</span>
+                </a>
+                <p className="tagline">{t(locale, SITE.tagline)}</p>
+              </div>
+              <nav aria-label={t(locale, "Footer navigation")}>
+                {FOOTER_NAV.map((n) => (
+                  <a key={n.href} href={href(locale, n.href)}>
+                    {t(locale, n.label)}
+                  </a>
+                ))}
+              </nav>
+            </div>
+            <p className="disclaimer">{t(locale, SITE.disclaimer)}</p>
+            <div className="foot-legal">
+              <p>
+                {t(locale, "© {year} {name}. Basis is run from {country} and is not affiliated with any phone maker or seller. Phone and brand names belong to their owners.", {
+                  year: String(new Date().getFullYear()),
+                  name: SITE.operator.name,
+                  country: t(locale, SITE.operator.country),
+                })}
+              </p>
+              <nav aria-label={t(locale, "Legal")}>
+                {LEGAL_NAV.map((n) => (
+                  <a key={n.href} href={href(locale, n.href)}>
+                    {t(locale, n.label)}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </footer>
+        </LocaleProvider>
+      </body>
+    </html>
+  );
+}

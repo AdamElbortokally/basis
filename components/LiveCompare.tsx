@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { arrow, t } from "../lib/i18n.ts";
+import { useLocale } from "../lib/locale.tsx";
 import type { PhoneData } from "../lib/types.ts";
 import { ComparisonView } from "./ComparisonView.tsx";
 import { PhoneSelects, compareHref } from "./ComparePicker.tsx";
@@ -11,6 +13,7 @@ import { PhoneSelects, compareHref } from "./ComparePicker.tsx";
  * Every phone in the registry is available automatically — nothing to pre-build.
  */
 export function LiveCompare({ phones }: { phones: PhoneData[] }) {
+  const locale = useLocale();
   const options = phones.map((p) => ({ slug: p.identity.slug, name: p.identity.model }));
   const [a, setA] = useState(options[0]?.slug ?? "");
   const [b, setB] = useState(options[1]?.slug ?? "");
@@ -54,13 +57,13 @@ export function LiveCompare({ phones }: { phones: PhoneData[] }) {
         </div>
       </div>
       {a === b ? (
-        <p className="section-shell warnline">Choose two different phones to compare.</p>
+        <p className="section-shell warnline">{t(locale, "Choose two different phones to compare.")}</p>
       ) : pa && pb ? (
         <div className="live-compare">
-          <ComparisonView a={pa} b={pb} headingLevel={2} />
+          <ComparisonView a={pa} b={pb} headingLevel={2} locale={locale} />
           <p className="section-shell permalink">
-            <a className="text-link" href={compareHref(a, b)}>
-              Link to this comparison <span>→</span>
+            <a className="text-link" href={compareHref(a, b, locale)}>
+              {t(locale, "Link to this comparison")} <span>{arrow(locale)}</span>
             </a>
           </p>
         </div>

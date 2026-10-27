@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
+import { t, type Locale } from "../lib/i18n.ts";
 import { fullName } from "../lib/names.ts";
 import type { PhoneData } from "../lib/types.ts";
 
 /** CSS-only device drawing. Never a photo; always labelled as illustrative. */
-export function PhoneIllustration({ phone, size = "large" }: { phone: PhoneData; size?: "large" | "small" }) {
+export function PhoneIllustration({ phone, locale, size = "large" }: { phone: PhoneData; locale: Locale; size?: "large" | "small" }) {
   const il = phone.illustration;
   const style = {
     "--frame": il.frame,
@@ -36,22 +37,20 @@ export function PhoneIllustration({ phone, size = "large" }: { phone: PhoneData;
       className={`device${size === "small" ? " small" : ""}`}
       style={style}
       role="img"
-      aria-label={`Illustrative rendering of the ${fullName(phone)}`}
+      aria-label={t(locale, "Illustrative rendering of the {name}", { name: fullName(phone) })}
     >
       {size === "small" ? (
         <>
           <div className="stage">{inner}</div>
-          <span className="device-label">Illustrative rendering</span>
+          <span className="device-label">{t(locale, "Illustrative rendering")}</span>
         </>
       ) : (
         <>
           <div className="stage-lg">{inner}</div>
           {/* Caption sits below the drawing so it can never overlap it. */}
           <p className="device-caption">
-            <span className="device-label-lg">Illustrative rendering</span>
-            <span>
-              {phone.identity.model} · {phone.identity.displaySize} display
-            </span>
+            <span className="device-label-lg">{t(locale, "Illustrative rendering")}</span>
+            <span>{t(locale, "{model} · {size} display", { model: phone.identity.model, size: phone.identity.displaySize })}</span>
           </p>
         </>
       )}

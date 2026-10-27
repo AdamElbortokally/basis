@@ -8,6 +8,7 @@
 // store pages once a day and keeps every reading; it is what price drops are measured against.
 // Visitors' browsers never contact a store, a rate provider or Supabase for prices.
 import { FX } from "../data/fx.ts";
+import { t, type Locale } from "./i18n.ts";
 import { PRICE_HISTORY } from "../data/price-history.ts";
 import { PRICES } from "../data/prices.ts";
 import type { PhoneData } from "./types.ts";
@@ -101,8 +102,13 @@ export const PRICES_FRESH: LocalPrice[] = PRICES.filter((p) => ageDays(p.checked
 
 export const rateFor = (c: Exclude<Currency, "USD">): FxRate | null => FX[c] ?? null;
 
-export function money(n: number, c: Currency) {
-  return c === "USD" ? `$${Math.round(n).toLocaleString("en-US")}` : `${Math.round(n).toLocaleString("en-US")} ${c}`;
+const CURRENCY_AR: Record<Exclude<Currency, "USD">, string> = { EGP: "جنيه", SAR: "ريال" };
+
+/** "$549", "76,490 EGP"; in Arabic "76,490 جنيه" (digits stay Western so figures can be checked). */
+export function money(n: number, c: Currency, locale: Locale = "en") {
+  const v = Math.round(n).toLocaleString("en-US");
+  if (c === "USD") return `$${v}`;
+  return `${v} ${locale === "ar" ? CURRENCY_AR[c] : c}`;
 }
 
 /** Rounds to three significant figures, for range edges (22,113 → 22,100). */
@@ -116,26 +122,26 @@ const nice = (n: number) => {
  * the dated rate. Used where Basis's figure is a US launch price (ranges, savings, price gaps), which has
  * no local equivalent. `about` marks a USD figure that is itself converted from a non-US launch price.
  */
-export function usdIn(usd: number, c: Currency, opts: { about?: boolean; round?: boolean } = {}) {
+export function usdIn(usd: number, c: Currency, opts: { about?: boolean; round?: boolean } = {}, locale: Locale = "en") {
   const rate = c === "USD" ? null : rateFor(c);
-  if (!rate) return `${opts.about ? "about " : ""}${money(usd, "USD")}`;
+  if (!rate) return opts.about ? t(locale, "about {price}", { price: money(usd, "USD") }) : money(usd, "USD");
   const v = usd * rate.perUSD;
-  return `≈ ${money(opts.round ? nice(v) : v, c)}`;
+  return `≈ ${money(opts.round ? nice(v) : v, c, locale)}`;
 }
 
 /** Why a converted figure is approximate, for a tooltip; empty in dollars. */
-export function usdNote(c: Currency) {
+export function usdNote(c: Currency, locale: Locale = "en") {
   const rate = c === "USD" ? null : rateFor(c);
-  return rate ? `US launch price converted at ${rate.perUSD} ${c}/USD (${rate.asOf}); not a local price` : "";
+  return rate ? t(locale, "US launch price converted at {rate} {c}/USD ({asOf}); not a local price", { rate: String(rate.perUSD), c, asOf: rate.asOf }) : "";
 }
 
 /** A price range's name in the visitor's currency, e.g. "Under ≈ 22,100 EGP". */
-export function tierLabel(t: { label: string; min: number | null; max: number | null }, c: Currency) {
-  if (c === "USD" || !rateFor(c) || (t.min === null && t.max === null)) return t.label;
-  const at = (n: number) => usdIn(n, c, { round: true }).replace(/^≈ /, "");
-  if (t.min === null) return `Under ≈ ${at(t.max as number)}`;
-  if (t.max === null) return `≈ ${at(t.min)} and up`;
-  return `≈ ${at(t.min)} – ${at(t.max)}`;
+export function tierLabel(tier: { label: string; min: number | null; max: number | null }, c: Currency, locale: Locale = "en") {
+  if (c === "USD" || !rateFor(c) || (tier.min === null && tier.max === null)) return t(locale, tier.label);
+  const at = (n: number) => usdIn(n, c, { round: true }, locale).replace(/^≈ /, "");
+  if (tier.min === null) return t(locale, "Under ≈ {price}", { price: at(tier.max as number) });
+  if (tier.max === null) return t(locale, "≈ {price} and up", { price: at(tier.min) });
+  return `≈ ${at(tier.min)} – ${at(tier.max)}`;
 }
 
 export interface PriceView {
@@ -152,7 +158,7 @@ export interface PriceView {
  * What to show for a phone in the visitor's currency: a tracked local price when there is a fresh one,
  * otherwise the US launch price converted at a dated rate and labelled as such.
  */
-export function priceView(p: Pick<PhoneData, "identity" | "pricing">, c: Currency, prices = PRICES): PriceView {
+export function priceView(p: Pick<PhoneData, "identity" | "pricing">, c: Currency, prices = PRICES, locale: Locale = "en"): PriceView {
   if (c === "USD")
     return { text: p.pricing.display, note: "", kind: p.pricing.launchPriceUSD === null ? "none" : "usd" };
   const market = MARKET_OF[c];
@@ -161,8 +167,8 @@ export function priceView(p: Pick<PhoneData, "identity" | "pricing">, c: Currenc
     .sort((a, b) => Number(b.inStock) - Number(a.inStock) || a.price - b.price)[0];
   if (local)
     return {
-      text: `From ${money(local.price, c)}`,
-      note: `${local.store}, ${local.variant}${local.inStock ? "" : ", out of stock"} · checked ${local.checked}`,
+      text: t(locale, "From {price}", { price: money(local.price, c, locale) }),
+      note: `${t(locale, local.store)}, ${local.variant}${local.inStock ? "" : t(locale, ", out of stock")} · ${t(locale, "checked {date}", { date: local.checked })}`,
       kind: "local",
       href: local.url,
       drop: priceDrop(local),
@@ -171,9 +177,14 @@ export function priceView(p: Pick<PhoneData, "identity" | "pricing">, c: Currenc
   const usd = p.pricing.launchPriceUSD;
   if (usd !== null && rate)
     return {
-      text: `≈ ${money(usd * rate.perUSD, c)}`,
-      note: `US launch price converted at ${rate.perUSD} ${c}/USD (${rate.asOf}); not a local price in ${MARKETS[market].name}`,
+      text: `≈ ${money(usd * rate.perUSD, c, locale)}`,
+      note: t(locale, "US launch price converted at {rate} {c}/USD ({asOf}); not a local price in {country}", {
+        rate: String(rate.perUSD),
+        c,
+        asOf: rate.asOf,
+        country: t(locale, MARKETS[market].name),
+      }),
       kind: "converted",
     };
-  return { text: `No ${MARKETS[market].name} price yet`, note: "", kind: "none" };
+  return { text: t(locale, "No {country} price yet", { country: t(locale, MARKETS[market].name) }), note: "", kind: "none" };
 }

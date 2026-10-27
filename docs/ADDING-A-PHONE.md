@@ -62,3 +62,15 @@ A figure that only appears in a third-party **spec database** (not the manufactu
 ## Writing the analysis text
 
 `useCases`, `strengths`, `weaknesses` and `verdict` are Basis analysis. They may only restate or reason from facts that appear in this file's specs/factors. If a test is pending, say so ("long-session thermals are not yet independently measured") rather than implying a result.
+
+## Arabic text (`data/phones-ar/<slug>.ts`)
+
+The site is also published in Arabic under `/ar/`. Each phone has an Arabic file that maps every English sentence of its write-up (specs values, factor values and notes, regional notes, pricing text, use cases, strengths, weaknesses, verdict) to Arabic, keyed by the exact English text. Scores, measures, sources and dates always come from the English file, so a translation can never change a score.
+
+- Add `data/phones-ar/<slug>.ts` for every new phone and register it in `data/phones-ar/index.ts`.
+- When you edit an English sentence, its old translation stops matching, and the Arabic page shows the new English until you add the Arabic. Translate edited sentences in the same PR.
+- Keep every number exactly as in the English, in Western digits (0–9). `scripts/check-i18n.ts` (part of `npm run validate`) fails the build when a translation changes or drops a figure.
+- Missing translations are a build **warning** that names the phone and how many sentences are untranslated. Don't leave them for long: the Arabic page then shows a "parts of this write-up are in English" notice.
+- Keep brand, product, chip, test and store names in Latin script (Galaxy S26, Snapdragon, GSMArena, Wild Life Extreme). Keep units such as mAh, W, Hz, GB, MP and fps; write inches as بوصة and grams as غ.
+
+New UI text in code goes through `t(locale, "English")` (or `msg("English")` for constants) and needs an entry in `lib/i18n-ar.ts`; `node --experimental-strip-types scripts/i18n-keys.ts --list` lists what is missing.

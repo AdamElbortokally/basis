@@ -1,5 +1,6 @@
 // Spec translator: reads pasted spec-sheet text and finds the figures Basis knows how to interpret.
 // It only reports what it finds in the text — it never fills in a spec that isn't there.
+import { msg } from "./i18n.ts";
 import type { FactorKey } from "./types.ts";
 
 export interface Found {
@@ -25,10 +26,61 @@ export const normChip = (s: string) =>
   s.replace(/®|™/g, "").replace(/\s+/g, " ").replace(/gen\s*(\d)/i, "gen $1").trim().toLowerCase();
 
 export function findChips(text: string): string[] {
-  return [...new Set(all(CHIP_RE, text.replace(/®|™/g, "")).map((m) => normChip(m[1])))];
+  return [...new Set(all(CHIP_RE, arabicToSpec(text).replace(/®|™/g, "")).map((m) => normChip(m[1])))];
 }
 
-export function translate(text: string): Found[] {
+/**
+ * Arabic spec sheets ("5000 مللي أمبير"، "120 هرتز"، "شحن سلكي 45 واط") read as their English equivalents,
+ * so the same rules apply. Arabic-Indic digits become Western digits. Only units and fixed spec words
+ * are mapped; no figure is added or changed.
+ */
+export function arabicToSpec(text: string): string {
+  if (!/[\u0600-\u06FF]/.test(text)) return text;
+  const pairs: [RegExp, string][] = [
+    [/[٠-٩]/g, ""],
+    [/٫/g, "."],
+    [/٬/g, ","],
+    // Units only right after a number, so they can't match inside other words ("وات" in "سنوات").
+    [/(\d)\s*(?:مل+ي|ملل?ي)\s*[أا]م?بير(?:\s*\/?\s*ساعة)?/g, "$1mAh"],
+    [/(\d)\s*(?:هيرتز|هرتز)/g, "$1Hz"],
+    [/(\d)\s*(?:ميجا\s*بكسل|ميغا\s*بكسل|ميجابكسل|ميغابكسل)/g, "$1MP"],
+    [/(\d)\s*(?:جيجا\s*بايت|غيغا\s*بايت|جيجابايت|جيجا)/g, "$1GB"],
+    [/(\d)\s*(?:تيرا\s*بايت|تيرابايت)/g, "$1TB"],
+    [/(\d(?:[.,]\d+)?)\s*(?:بوصة|إنش|انش|بوصه)/g, '$1"'],
+    [/(\d)\s*(?:واط|وات)(?![\u0621-\u064A])/g, "$1W"],
+    [/إطار(?:ات)?\s*(?:في|\/)\s*الثانية|إطار\/ث|fps/g, "fps"],
+    [/شحن\s*لا\s*سلكي|الشحن\s*اللاسلكي|شحن\s*لاسلكي/g, "wireless charging"],
+    [/شحن\s*سلكي|الشحن\s*السلكي|شحن\s*سريع/g, "wired charging"],
+    [/تقريب\s*بصري|زووم\s*بصري|زوم\s*بصري/g, "optical zoom"],
+    [/(?:عدسة|كاميرا)?\s*(?:فائقة|واسعة)\s*(?:الاتساع|الزاوية|جدًا|جدا)|(?:عدسة|كاميرا|زاوية)\s*واسعة|ألترا\s*وايد|الترا\s*وايد/g, "ultra-wide"],
+    [/ذاكرة\s*(?:الوصول\s*)?العشوائية|ذاكرة\s*عشوائية|رام/g, "RAM"],
+    [/سعة\s*(?:ال)?تخزين|ذاكرة\s*داخلية|تخزين/g, "storage"],
+    [/(\d+)\s*(?:سنوات|سنين|أعوام)\s*(?:من\s*)?(?:تحديثات|التحديثات)(?:\s*(?:نظام|أندرويد|النظام))?/g, "$1 years of OS updates"],
+    [/شريحة\s*(?:إلكترونية|الكترونية|مدمجة)|إي\s*سيم|اي\s*سيم/g, "eSIM"],
+    [/شريحة\s*(?:نانو|فعلية)|نانو\s*سيم/g, "Nano-SIM"],
+    [/الأقمار\s*الصناعية|القمر\s*الصناعي|عبر\s*الأقمار\s*الصناعية/g, "satellite"],
+    [/حركة\s*بطيئة/g, "slow motion"],
+    [/\bLog\s*(?:بدقة|ب)?\s*10\s*بت/gi, "10-bit Log"],
+    [/(?:فيديو|تصوير)\s*(?:بصيغة\s*)?(?:لوج|Log)/gi, "Log video"],
+    [/لوج|سجل\s*لوج/g, "Log"],
+    [/الكاميرا\s*الرئيسية|الرئيسية/g, "main"],
+    [/عدسة\s*تقريب|تيليفوتو|تليفوتو/g, "telephoto"],
+    [/شاشة/g, "display"],
+    [/بطارية/g, "battery"],
+  ];
+  let out = text.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+  for (const [re, to] of pairs.slice(1)) out = out.replace(re, to);
+  // Arabic puts the label first ("RAM 12GB", "ultra-wide 50MP"); English sheets put it last.
+  out = out
+    .replace(/\bRAM\s*(\d{1,2})\s*GB/g, "$1GB RAM")
+    .replace(/\bstorage\s*(\d{2,4})\s*(GB|TB)/g, "$1$2 storage")
+    .replace(/\bultra-wide\s*(\d{1,3})\s*MP/g, "$1MP ultra-wide")
+    .replace(/\btelephoto\s*(\d{1,3})\s*MP\s*(\d(?:\.\d)?)\s*x/gi, "$1MP $2x telephoto");
+  return out.replace(/،/g, ",").replace(/؛/g, ";");
+}
+
+export function translate(input: string): Found[] {
+  const text = arabicToSpec(input);
   const t = text.replace(/[″”“]/g, '"').replace(/®|™/g, "").slice(0, 5000);
   const out: Found[] = [];
 
@@ -44,7 +96,7 @@ export function translate(text: string): Found[] {
       measure: Math.round(best.v * 1000) / 1000,
       shown: best.v >= 0.995 ? "1-inch type" : `1/${(1 / best.v).toFixed(2).replace(/\.?0+$/, "")}-inch type`,
       source: best.s.trim(),
-      assumption: sensors.length > 1 ? "Several sensor sizes listed; the largest is assumed to be the main camera." : undefined,
+      assumption: sensors.length > 1 ? msg("Several sensor sizes listed; the largest is assumed to be the main camera.") : undefined,
     });
   }
 
@@ -73,7 +125,7 @@ export function translate(text: string): Found[] {
     .filter((x) => [24, 25, 30, 48, 50, 60, 100, 120].includes(x.v));
   if (k4.length) {
     const k = k4.sort((a, b) => b.v - a.v)[0];
-    out.push({ key: "max-4k-framerate", measure: k.v, shown: `4K at ${k.v}fps`, source: k.s.trim(), assumption: /slo|slow/i.test(k.s) ? "This may be a slow-motion mode, which Basis does not count." : undefined });
+    out.push({ key: "max-4k-framerate", measure: k.v, shown: `4K at ${k.v}fps`, source: k.s.trim(), assumption: /slo|slow/i.test(k.s) ? msg("This may be a slow-motion mode, which Basis does not count.") : undefined });
   }
 
   // Pro video formats.
@@ -103,7 +155,7 @@ export function translate(text: string): Found[] {
     .filter((x) => x.v >= 5 && x.v <= 8.5);
   if (sizes.length) {
     const d = sizes.sort((a, b) => b.v - a.v)[0];
-    out.push({ key: "display-size", measure: d.v, shown: `${d.v}-inch screen`, source: d.s.trim(), assumption: sizes.length > 1 ? "Several screen sizes listed; the largest is used." : undefined });
+    out.push({ key: "display-size", measure: d.v, shown: `${d.v}-inch screen`, source: d.s.trim(), assumption: sizes.length > 1 ? msg("Several screen sizes listed; the largest is used.") : undefined });
   }
 
   // RAM and storage: "12GB + 256GB", "12 GB RAM", "512GB storage".
@@ -131,7 +183,7 @@ export function translate(text: string): Found[] {
       measure: b.v,
       shown: `${b.v.toLocaleString("en-US")}mAh`,
       source: b.s,
-      assumption: mah.length > 1 ? (typical ? "Several capacities listed; the typical figure is used, as on Basis phone pages." : "Several capacities listed; the lowest is used.") : undefined,
+      assumption: mah.length > 1 ? (typical ? msg("Several capacities listed; the typical figure is used, as on Basis phone pages.") : msg("Several capacities listed; the lowest is used.")) : undefined,
     });
   }
 
@@ -144,7 +196,7 @@ export function translate(text: string): Found[] {
     .filter((x) => x.v >= 10 && x.v <= 240);
   if (wired.length && /charg|wired|vooc|flashcharge|hypercharge|supercharge|usb|pd\b/i.test(t)) {
     const w = wired.sort((a, b) => b.v - a.v)[0];
-    out.push({ key: "wired-charging", measure: w.v, shown: `${w.v}W wired`, source: w.s, assumption: "Read as the wired charging maximum; check it isn't a speaker or adapter rating." });
+    out.push({ key: "wired-charging", measure: w.v, shown: `${w.v}W wired`, source: w.s, assumption: msg("Read as the wired charging maximum; check it isn't a speaker or adapter rating.") });
   }
 
   // Update promise.
@@ -152,7 +204,7 @@ export function translate(text: string): Found[] {
     /(\d)\s+(?:generations\s+of\s+)?(?:OS|Android)\s+(?:upgrades|updates)/i.exec(t);
   if (up) {
     const v = Number(up[1]);
-    if (v >= 1 && v <= 10) out.push({ key: "software-support-years", measure: v, shown: `${v} years of updates`, source: up[0], assumption: /generation/i.test(up[0]) ? "Counted as years; check the brand's wording." : undefined });
+    if (v >= 1 && v <= 10) out.push({ key: "software-support-years", measure: v, shown: `${v} years of updates`, source: up[0], assumption: /generation/i.test(up[0]) ? msg("Counted as years; check the brand's wording.") : undefined });
   }
 
   // SIM and satellite.

@@ -1,6 +1,9 @@
 "use client";
 
 import { useCurrency } from "../lib/currency.ts";
+import { t } from "../lib/i18n.ts";
+import { useLocale } from "../lib/locale.tsx";
+import { PRICES } from "../data/prices.ts";
 import { money, priceView } from "../lib/prices.ts";
 import type { PhoneData } from "../lib/types.ts";
 
@@ -10,16 +13,17 @@ import type { PhoneData } from "../lib/types.ts";
  */
 export function Price({ phone, withNote = true, inline = false }: { phone: Pick<PhoneData, "identity" | "pricing">; withNote?: boolean; inline?: boolean }) {
   const c = useCurrency();
-  const v = priceView(phone, c);
+  const locale = useLocale();
+  const v = priceView(phone, c, PRICES, locale);
   return (
     <span className={`price-view price-${v.kind}`} title={inline && v.note ? v.note : undefined}>
       {v.text}
       {v.drop ? (
-        <b className="price-drop" title={`Was ${money(v.drop.was, c)} before ${v.drop.since}`}>
-          ↓ {money(v.drop.was - v.drop.now, c)}
+        <b className="price-drop" title={t(locale, "Was {price} before {date}", { price: money(v.drop.was, c, locale), date: v.drop.since })}>
+          ↓ {money(v.drop.was - v.drop.now, c, locale)}
         </b>
       ) : null}
-      {!withNote && !inline && v.kind === "converted" ? <small>converted from US price</small> : null}
+      {!withNote && !inline && v.kind === "converted" ? <small>{t(locale, "converted from US price")}</small> : null}
       {withNote && v.note ? (
         <small>
           {v.href ? (

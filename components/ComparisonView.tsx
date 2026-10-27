@@ -5,8 +5,9 @@ import { Badge, Meter } from "./Evidence.tsx";
 import { PhoneIllustration } from "./PhoneIllustration.tsx";
 import { Price } from "./Price.tsx";
 import { compare } from "../lib/compare.ts";
+import { href, t, type Locale } from "../lib/i18n.ts";
+import { factorName } from "../lib/labels.ts";
 import { formatMonth } from "../lib/phones.ts";
-import { FACTORS } from "../lib/rubrics.ts";
 import { FACTOR_KEYS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
 
@@ -26,8 +27,9 @@ function specUnion(a: PhoneData, b: PhoneData) {
   return rows;
 }
 
-export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: PhoneData; headingLevel?: 1 | 2 }) {
-  const c = compare(a, b);
+/** `a` and `b` must already be in the page's language (lib/localize.ts). */
+export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneData; b: PhoneData; locale: Locale; headingLevel?: 1 | 2 }) {
+  const c = compare(a, b, locale);
   const A = a.identity.model;
   const B = b.identity.model;
   const updated = [a.analysisUpdated, b.analysisUpdated].sort().reverse()[0];
@@ -36,33 +38,32 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
   return (
     <>
       <section className="page-head section-shell">
-        <p className="eyebrow">Comparison</p>
+        <p className="eyebrow">{t(locale, "Comparison")}</p>
         <H className="cmp-title">
-          {A} <span className="vs">vs</span> {B}
+          {A} <span className="vs">{t(locale, "vs")}</span> {B}
         </H>
         <p className="lede">
-          Answered one question at a time from computed scores. A winner is only named when the gap is at least 0.3 points and both phones
-          have at least 60% of the evidence in.
+          {t(locale, "Answered one question at a time from computed scores. A winner is only named when the gap is at least 0.3 points and both phones have at least 60% of the evidence in.")}
         </p>
         {c.sameClass ? null : (
           <p className="updated">
             {c.unclassed
-              ? "At least one of these has no price or measured processor result to place it in a price range, so both are scored against the whole market here."
-              : "These two sit in different price ranges, so both are scored against the whole market here. Their own pages rate each one against phones at a similar price, so the numbers there are different."}
+              ? t(locale, "At least one of these has no price or measured processor result to place it in a price range, so both are scored against the whole market here.")
+              : t(locale, "These two sit in different price ranges, so both are scored against the whole market here. Their own pages rate each one against phones at a similar price, so the numbers there are different.")}
           </p>
         )}
-        <p className="updated">Basis analysis updated {formatMonth(updated)}. Not live data.</p>
+        <p className="updated">{t(locale, "Basis analysis updated {date}. Not live data.", { date: formatMonth(updated, locale) })}</p>
       </section>
 
-      <section className="section-shell" aria-label="The two phones">
+      <section className="section-shell" aria-label={t(locale, "The two phones")}>
         <div className="duel">
           {[a, b].map((p, i) => {
             const s = i === 0 ? c.sa : c.sb;
             return (
               <article key={p.identity.slug}>
-                <PhoneIllustration phone={p} size="small" />
+                <PhoneIllustration phone={p} locale={locale} size="small" />
                 <h2 style={{ font: "500 30px/1 var(--serif)", letterSpacing: "-1px", margin: "6px 0" }}>
-                  <a href={`/phones/${p.identity.slug}/`}>{p.identity.model}</a>
+                  <a href={href(locale, `/phones/${p.identity.slug}/`)}>{p.identity.model}</a>
                 </h2>
                 <p>
                   <Price phone={p} />
@@ -70,10 +71,12 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
                 <p className="big">
                   {s.overall?.toFixed(1) ?? "—"}{" "}
                   <small style={{ fontSize: 13, color: "var(--muted)" }}>
-                    {s.overall === null ? `overall pending (${s.areasReady} of ${s.areasTotal} areas have enough evidence)` : "overall"}
+                    {s.overall === null
+                      ? t(locale, "overall pending ({ready} of {total} areas have enough evidence)", { ready: s.areasReady, total: s.areasTotal })
+                      : t(locale, "overall")}
                   </small>
                 </p>
-                <Meter value={s.coverage} />
+                <Meter value={s.coverage} locale={locale} />
               </article>
             );
           })}
@@ -82,14 +85,20 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
 
       <section className="section section-shell" aria-labelledby="questions-title" style={{ marginTop: 40 }}>
         <h2 id="questions-title" className="visually-hidden">
-          Question by question
+          {t(locale, "Question by question")}
         </h2>
         {c.questions.map((q) => (
           <article className="q" key={q.id}>
             <div>
               <h3>{q.question}</h3>
               <p className={`winner${q.winner === "tie" || q.winner === "unknown" ? " tie" : ""}`}>
-                {q.winner === "a" ? `${A} wins` : q.winner === "b" ? `${B} wins` : q.winner === "tie" ? "Too close to call" : "Not enough evidence"}
+                {q.winner === "a"
+                  ? t(locale, "{phone} wins", { phone: A })
+                  : q.winner === "b"
+                    ? t(locale, "{phone} wins", { phone: B })
+                    : q.winner === "tie"
+                      ? t(locale, "Too close to call")
+                      : t(locale, "Not enough evidence")}
               </p>
             </div>
             <div>
@@ -105,19 +114,19 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
                       <h4>{name}</h4>
                       <p className={`big${g.provisional ? " provisional" : ""}`}>
                         {g.score?.toFixed(1) ?? "—"}
-                        {g.provisional ? <small> provisional</small> : null}
+                        {g.provisional ? <small> {t(locale, "provisional")}</small> : null}
                       </p>
-                      <Meter value={g.coverage} />
+                      <Meter value={g.coverage} locale={locale} />
                       {why.length || behind.length ? (
                         <ul>
                           {why.map((e) => (
                             <li key={e.name}>
-                              Ahead on {e.name.toLowerCase()}: {side === "a" ? e.a : e.b}
+                              {t(locale, "Ahead on {factor}:", { factor: locale === "en" ? e.name.toLowerCase() : e.name })} {side === "a" ? e.a : e.b}
                             </li>
                           ))}
                           {behind.map((e) => (
                             <li key={e.name}>
-                              Behind on {e.name.toLowerCase()}: {side === "a" ? e.a : e.b}
+                              {t(locale, "Behind on {factor}:", { factor: locale === "en" ? e.name.toLowerCase() : e.name })} {side === "a" ? e.a : e.b}
                             </li>
                           ))}
                         </ul>
@@ -126,7 +135,7 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
                   );
                 })}
               </div>
-              {q.gaps.length ? <p className="warnline">Pending: {q.gaps.join(" · ")}.</p> : null}
+              {q.gaps.length ? <p className="warnline">{t(locale, "Pending: {gaps}.", { gaps: q.gaps.join(" · ") })}</p> : null}
             </div>
           </article>
         ))}
@@ -134,11 +143,11 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
 
       <section className="section section-shell" aria-labelledby="choose-title">
         <h2 id="choose-title" className="visually-hidden">
-          Which to choose
+          {t(locale, "Which to choose")}
         </h2>
         <div className="choose">
           <article>
-            <h3>Choose the {A} if</h3>
+            <h3>{t(locale, "Choose the {phone} if", { phone: A })}</h3>
             <ul>
               {c.chooseA.map((x) => (
                 <li key={x}>{x}</li>
@@ -146,7 +155,7 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
             </ul>
           </article>
           <article>
-            <h3>Choose the {B} if</h3>
+            <h3>{t(locale, "Choose the {phone} if", { phone: B })}</h3>
             <ul>
               {c.chooseB.map((x) => (
                 <li key={x}>{x}</li>
@@ -154,7 +163,7 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
             </ul>
           </article>
           <article>
-            <h3>The main tradeoff</h3>
+            <h3>{t(locale, "The main tradeoff")}</h3>
             <p>{c.tradeoff}</p>
           </article>
         </div>
@@ -162,14 +171,14 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
 
       <section className="section section-shell" aria-labelledby="factors-title">
         <div className="section-heading" style={{ marginBottom: 24 }}>
-          <p className="eyebrow">Evidence side by side</p>
-          <h2 id="factors-title">Every scored factor.</h2>
+          <p className="eyebrow">{t(locale, "Evidence side by side")}</p>
+          <h2 id="factors-title">{t(locale, "Every scored factor.")}</h2>
         </div>
-        <div className="table-wrap" tabIndex={0} role="region" aria-label="Factor comparison">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Factor comparison")}>
           <table>
             <thead>
               <tr>
-                <th scope="col">Factor</th>
+                <th scope="col">{t(locale, "Factor")}</th>
                 <th scope="col">{A}</th>
                 <th scope="col">{B}</th>
               </tr>
@@ -180,12 +189,12 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
                 const fb = b.factors[k];
                 return (
                   <tr key={k}>
-                    <td>{FACTORS[k].name}</td>
+                    <td>{factorName(locale, k)}</td>
                     {[fa, fb].map((f, i) => (
                       <td key={i}>
-                        {f ? f.value : "Not entered"}
+                        {f ? f.value : t(locale, "Not entered")}
                         <small>
-                          <Badge type={f?.evidence ?? "Data pending"} />
+                          <Badge type={f?.evidence ?? "Data pending"} locale={locale} />
                         </small>
                       </td>
                     ))}
@@ -199,15 +208,15 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
 
       <section className="section section-shell" aria-labelledby="specs-title">
         <div className="section-heading" style={{ marginBottom: 24 }}>
-          <p className="eyebrow">Full specifications</p>
-          <h2 id="specs-title">The raw inputs.</h2>
-          <p>Sources for each row are on the individual phone pages.</p>
+          <p className="eyebrow">{t(locale, "Full specifications")}</p>
+          <h2 id="specs-title">{t(locale, "The raw inputs.")}</h2>
+          <p>{t(locale, "Sources for each row are on the individual phone pages.")}</p>
         </div>
-        <div className="table-wrap" tabIndex={0} role="region" aria-label="Full specification comparison">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Full specification comparison")}>
           <table className="spec-table">
             <thead>
               <tr>
-                <th scope="col">Specification</th>
+                <th scope="col">{t(locale, "Specification")}</th>
                 <th scope="col">{A}</th>
                 <th scope="col">{B}</th>
               </tr>
@@ -216,8 +225,8 @@ export function ComparisonView({ a, b, headingLevel = 1 }: { a: PhoneData; b: Ph
               {specUnion(a, b).map((r, i) => (
                 <tr key={i}>
                   <td>
-                    {r.label}
-                    <small>{r.group}</small>
+                    {t(locale, r.label)}
+                    <small>{t(locale, r.group)}</small>
                   </td>
                   <td>{r.a}</td>
                   <td>{r.b}</td>

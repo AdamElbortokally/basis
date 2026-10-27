@@ -5,14 +5,18 @@ import { fullName } from "../lib/names.ts";
 import { PRICE_TIERS } from "../lib/tiers.ts";
 import { useCurrency } from "../lib/currency.ts";
 import { tierLabel } from "../lib/prices.ts";
-import { GROUPS } from "../lib/rubrics.ts";
+import { t } from "../lib/i18n.ts";
+import { groupName } from "../lib/labels.ts";
+import { useLocale } from "../lib/locale.tsx";
 import { scorePhone } from "../lib/scoring.ts";
 import type { PhoneData } from "../lib/types.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
-import { PhoneCard } from "./PhoneCard.tsx";
+import { PhoneCardView } from "./PhoneCardView.tsx";
 
+/** `phones` must already be in the page's language (lib/phones.ts matcherPhonesFor). */
 export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
   const currency = useCurrency();
+  const locale = useLocale();
   const [q, setQ] = useState("");
   const [brand, setBrand] = useState("all");
   const [tier, setTier] = useState("all");
@@ -24,7 +28,7 @@ export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
     return phones.filter((p) => {
       if (needle && !fullName(p).toLowerCase().includes(needle)) return false;
       if (brand !== "all" && p.identity.brand !== brand) return false;
-      if (tier !== "all" && !PRICE_TIERS.find((t) => t.id === tier)!.test(p.pricing.launchPriceUSD)) return false;
+      if (tier !== "all" && !PRICE_TIERS.find((x) => x.id === tier)!.test(p.pricing.launchPriceUSD)) return false;
       if (best !== "all" && !scorePhone(p, "class").topUseCases.includes(best as (typeof CATEGORY_IDS)[number])) return false;
       return true;
     });
@@ -34,52 +38,52 @@ export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
     <>
       <div className="filters" role="search">
         <label>
-          Search
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Model or brand" />
+          {t(locale, "Search")}
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t(locale, "Model or brand")} />
         </label>
         <label>
-          Brand
+          {t(locale, "Brand")}
           <select value={brand} onChange={(e) => setBrand(e.target.value)}>
-            <option value="all">All brands</option>
+            <option value="all">{t(locale, "All brands")}</option>
             {brands.map((b) => (
               <option key={b}>{b}</option>
             ))}
           </select>
         </label>
         <label>
-          Price tier
+          {t(locale, "Price tier")}
           <select value={tier} onChange={(e) => setTier(e.target.value)}>
-            <option value="all">Any price</option>
-            {PRICE_TIERS.map((t) => (
-              <option key={t.id} value={t.id}>
-                {tierLabel(t, currency)}
+            <option value="all">{t(locale, "Any price")}</option>
+            {PRICE_TIERS.map((x) => (
+              <option key={x.id} value={x.id}>
+                {tierLabel(x, currency, locale)}
               </option>
             ))}
           </select>
         </label>
         <label>
-          Best for
+          {t(locale, "Best for")}
           <select value={best} onChange={(e) => setBest(e.target.value)}>
-            <option value="all">Any use</option>
+            <option value="all">{t(locale, "Any use")}</option>
             {CATEGORY_IDS.map((c) => (
               <option key={c} value={c}>
-                {GROUPS[c].name}
+                {groupName(locale, c)}
               </option>
             ))}
           </select>
         </label>
       </div>
       <p className="count" aria-live="polite">
-        Showing {list.length} of {phones.length} phones. "Best for" uses each phone's top three computed use-case scores.
+        {t(locale, "Showing {n} of {total} phones. \"Best for\" uses each phone's top three computed use-case scores.", { n: list.length, total: phones.length })}
       </p>
       {list.length ? (
         <div className="card-grid">
           {list.map((p) => (
-            <PhoneCard key={p.identity.slug} phone={p} />
+            <PhoneCardView key={p.identity.slug} phone={p} locale={locale} />
           ))}
         </div>
       ) : (
-        <p className="empty">No phones match these filters. Clear a filter to see more.</p>
+        <p className="empty">{t(locale, "No phones match these filters. Clear a filter to see more.")}</p>
       )}
     </>
   );

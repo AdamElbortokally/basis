@@ -40,13 +40,10 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
 
 | Command | What it does |
 |---|---|
-| `npm ci` / `npm install` | install dependencies |
-| `npm run dev` | local dev server |
 | `npm run build` | sync registry → validate → scoring tests → understand tests → export data → static build. **Must pass before any PR.** |
 | `npm run validate` | data checks only |
 | `npm run test:scoring` | scoring and matcher tests |
 | `npm run new-phone -- "Brand" "Model"` | creates a draft `data/phones/_slug.ts` |
-| `npm run serve` | serves `out/` on localhost:4173 |
 
 **Commit author** must be name `AdamElbortokally`, email `347063145+AdamElbortokally@users.noreply.github.com`. Vercel's free plan only deploys commits authored by the account owner.
 
@@ -65,7 +62,10 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
 - **`data/featured-pairs.ts`:** a curated list (~35) of comparisons pre-built as indexable pages at `/vs/<a>-vs-<b>/` (slugs alphabetical), listed in the sitemap, on `/compare/` and on phone pages. Keep it curated: pre-building every pair grows with the square of the phone count. They live under `/vs/` because `vercel.json` redirects old `/compare/<pair>/` addresses to the live picker.
 - **`lib/understand.ts`:** the "describe what you need" box. It turns plain words into priorities and filters, with every step shown.
 - **`scripts/validate.ts`:** fails the build on missing sources, mislabelled evidence, unreleased phones, hand-typed scores, and similar problems.
-- **`app/`:** the pages. Home, phones, compare, find-my-phone, ask, methodology, glossary, sources, about, contact, sitemap and robots.
+- **Arabic (`/ar/`):** every page exists in English and Arabic (RTL). Pages are shared views in `views/`, rendered by thin routes in `app/(en)/` and `app/(ar)/ar/` (two root layouts).
+  - UI strings: `t(locale, "English")` looks up `lib/i18n-ar.ts`, keyed by the English text; `msg()` marks constants. Phone write-ups: `data/phones-ar/<slug>.ts`, applied by `lib/localize.ts`.
+  - `scripts/check-i18n.ts` (in `npm run validate`) fails if a translation changes a number or a UI string has no Arabic; untranslated phone sentences are a warning. New phones and edited sentences need Arabic in the same PR.
+  - Ask Basis is instructed to answer in the question's language.
 - **`reference/Basis-launch-v1.html`:** Adam's original prototype. `app/reference.css` is the untouched design reference, and `app/globals.css` extends it.
 
 ### Evidence types
@@ -132,8 +132,6 @@ When working locally, check for open PRs from these before starting overlapping 
 
 ## Roadmap (not yet built)
 
-- Price tracking (the Egypt and Saudi markets matter)
-- Upgrade advisor
 - Technology explainers
 - Launch analysis and news
 - Later: laptops, tablets, earbuds, watches and cameras, using the same framework

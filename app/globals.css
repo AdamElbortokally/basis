@@ -607,3 +607,7 @@ strong.provisional{color:var(--muted);font-style:italic}
 .light .fine-tune summary{color:var(--ink)}
 .light .fine-tune summary span{color:var(--muted)}
 .fine-tune summary span{transform:none !important}
+/* Header language link (English ⇄ العربية) */
+.lang-switch{font-size:13px;font-weight:600;color:var(--green);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.lang-switch:hover{border-color:var(--green)}
+[lang="ar"].lang-switch{font-family:"IBM Plex Sans Arabic",var(--sans)}

@@ -37,6 +37,21 @@ assert.equal(get("1-inch type main sensor")["main-sensor-size"], 1);
 assert.deepEqual(findChips("Snapdragon® 8 Elite Gen 5 for Galaxy"), ["snapdragon 8 elite gen 5"]);
 assert.deepEqual(findChips("MediaTek Dimensity 9500 (3nm)"), ["dimensity 9500"]);
 assert.ok(translate("x".repeat(20000)).length === 0, "long junk is safe");
+{
+  // Arabic spec sheets read the same way, and units can't match inside words ("وات" in "سنوات").
+  const ar = get("شاشة 6.7 بوصة 120 هرتز، بطارية ٥٠٠٠ مللي أمبير، شحن سلكي 45 واط، شحن لاسلكي 15 واط، 12 جيجابايت رام، 256 جيجابايت تخزين، 7 سنوات من التحديثات، عدسة تقريب 5x");
+  assert.deepEqual(ar, {
+    "display-size": 6.7,
+    "display-refresh-rate": 120,
+    "battery-capacity": 5000,
+    "wired-charging": 45,
+    "wireless-charging": 15,
+    ram: 12,
+    "base-storage": 256,
+    "software-support-years": 7,
+    "telephoto-optical-zoom": 5,
+  });
+}
 console.log("✓ spec translator: reads listed figures, invents none");
 
 // 2. Support: only from a counted written promise.

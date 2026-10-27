@@ -1,0 +1,253 @@
+import { EvidenceLegend } from "../components/Evidence.tsx";
+import { href, msg, t, type Locale } from "../lib/i18n.ts";
+import { factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
+import { pageMeta } from "../lib/meta.ts";
+import { DROP_SHOW_DAYS } from "../lib/prices.ts";
+import { rich } from "../lib/rich.tsx";
+import { FACTORS, GROUPS } from "../lib/rubrics.ts";
+import { CLASS_CPU_FLOORS, CLASS_PRICE_LIMITS } from "../lib/scoring.ts";
+import { PRIORITY_IDS } from "../lib/types.ts";
+
+export const methodologyMeta = (locale: Locale) =>
+  pageMeta(locale, "/methodology/", {
+    title: "Methodology — how Basis scores phones",
+    description:
+      "What Basis measures, how computed scores work, the evidence hierarchy, claims vs measurements, missing data, evidence coverage and why Basis doesn't rank raw specs.",
+    ogTitle: "Methodology | Basis",
+    ogDescription: "How Basis turns sourced evidence into inspectable scores.",
+  });
+
+const CLASS_LABELS: Record<string, string> = { budget: msg("under $400"), mid: msg("$400–799"), "lower-flagship": msg("$800–1,099") };
+
+const HIERARCHY: [string, string][] = [
+  [msg("Independent measurement"), msg("A third party tested the phone: battery runtime (GSMArena), benchmarks (Notebookcheck, GSMArena), camera tests (DXOMARK).")],
+  [
+    msg("Independent report"),
+    msg("A hardware detail the manufacturer does not print but a full independent review identifies in its own text — used only for the main camera's sensor size (for example, a review naming the exact sensor). Spec-database pages never count."),
+  ],
+  [msg("Official specification"), msg("A fact the manufacturer lists on its spec sheet: sensor size, refresh rate, capacity, price.")],
+  [
+    msg("Manufacturer claim"),
+    msg("A benefit or feature the manufacturer asserts but that has not been independently tested here, such as a cooling design or an update promise."),
+  ],
+  [msg("Basis analysis"), msg("Our interpretation: the reasoning chains, verdicts and the rubrics themselves.")],
+  [msg("Data pending"), msg("Not published, not tested, or not verifiable. Excluded from scores.")],
+];
+
+function Step({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
+  return (
+    <section className="section section-shell">
+      <div className="split">
+        <div>
+          <p className="eyebrow">{n}</p>
+          <h2>{title}</h2>
+        </div>
+        <div className="prose">{children}</div>
+      </div>
+    </section>
+  );
+}
+
+export function MethodologyView({ locale }: { locale: Locale }) {
+  const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
+  const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+  return (
+    <>
+      <section className="page-head section-shell">
+        <p className="eyebrow">{T("Methodology")}</p>
+        <h1>{T("Scores should be inspectable.")}</h1>
+        <p className="lede">{T("A specification is not the outcome. It is the starting point of the analysis. This page explains every step from a source to a score.")}</p>
+      </section>
+
+      <Step n="01" title={T("What Basis measures")}>
+        <p>
+          {rich(
+            locale,
+            "Basis starts with a use case — photography, video, gaming, productivity, battery — and asks what hardware enables it and what that changes for an owner. Every phone page follows the same chain: {chain}.",
+            { chain: <b>{T("specification → hardware → capability → real-world benefit → best use case")}</b> },
+          )}
+        </p>
+        <p>{T("Travel, AI and value are additional reads used by Find my phone. They use the same method but are not full deep dives.")}</p>
+      </Step>
+
+      <Step n="02" title={T("How scores work")}>
+        <p>{T("Scores are computed, never typed. Three steps:")}</p>
+        <ol>
+          <li>
+            {rich(locale, "{b} A fixed rubric turns a sourced value into a 0–10 rating. The same rubric applies to every phone, so a rating means the same thing everywhere.", {
+              b: <b>{T("Rate each factor.")}</b>,
+            })}
+          </li>
+          <li>
+            {rich(locale, "{b} Category score = Σ(weight × rating) ÷ Σ(weights of evidenced factors).", { b: <b>{T("Weight and average.")}</b> })}
+          </li>
+          <li>
+            {rich(locale, "{b} Evidence coverage = evidenced weight ÷ total weight. It sits next to every score.", { b: <b>{T("Report coverage.")}</b> })}
+          </li>
+        </ol>
+        <p>
+          {T(
+            "The overall read on a phone page is the plain mean of its five use-case scores. Every score on the site opens a “How this score was calculated” panel with the actual numbers.",
+          )}
+        </p>
+        <h3 id="prices">{T("Local prices and currencies")}</h3>
+        <p>
+          {T(
+            "Choose SAR or EGP in the header to see prices for Saudi Arabia or Egypt. Basis shows a local price only when it comes from the brand's own official store: every time the site updates (at least daily), it reads the price that store page publishes in its structured product data for each configuration (256 GB, 512 GB…), and records the date. It only reads pages the store's robots.txt allows, and never shops, marketplaces or forums. A price that hasn't been re-confirmed for three weeks is hidden.",
+          )}
+        </p>
+        <p>
+          {T(
+            "Once a day the same pages are also read into a price history, one reading per configuration per store. A price drop is marked (“↓ 4,000 EGP”) only when the same configuration at the same store is cheaper than its previous recorded price, for {days} days after the drop, so a cheaper storage size coming back in stock is never called a drop. “Watch this price” on a phone page saves that price on your device, and Basis shows a banner on your next visit if it has fallen.",
+            { days: DROP_SHOW_DAYS },
+          )}
+        </p>
+        <p>
+          {T(
+            "Where no official local price is tracked, Basis converts the US launch price at a dated exchange rate (from ExchangeRate-API) and says so. That is a conversion, not a local price: taxes and import costs mean shop prices can be quite different. Prices never affect any score except Value, which always uses the launch price.",
+          )}
+        </p>
+        <h3 id="price-classes">{T("Scored against phones at a similar price")}</h3>
+        <p>
+          {T(
+            "A $300 phone shouldn't read as a failure because it isn't a $1,300 flagship. So a phone's own page rates it against phones in its price class: under {a}, {a}–{b}, {c}–{d}, and {e} and up, by launch price. A phone with no official price is placed by its measured Geekbench 6 multi-core score, next to priced phones with similar chips ({floors} points are the lower edges of the top three classes).",
+            {
+              a: usd(CLASS_PRICE_LIMITS[0][1]),
+              b: usd(CLASS_PRICE_LIMITS[1][1] - 1),
+              c: usd(CLASS_PRICE_LIMITS[1][1]),
+              d: usd(CLASS_PRICE_LIMITS[2][1] - 1),
+              e: usd(CLASS_PRICE_LIMITS[2][1]),
+              floors: CLASS_CPU_FLOORS.map(([, f]) => f.toLocaleString("en-US")).join(locale === "ar" ? "، " : ", "),
+            },
+          )}
+        </p>
+        <p>
+          {T(
+            "Within a class, the same factors and weights apply. Only the 10/10 mark moves for hardware that is out of reach at that price: for example, 4K at 60fps rates 10 for a mid-range phone, where 120fps is needed at the top. Where the mark moves, the calculation panel says so. Nothing else changes, and a missing feature still rates as missing.",
+          )}
+        </p>
+        <p>
+          {T(
+            "Comparisons of two phones from different classes, and Find my phone, use the full-market scale, because they rank phones against each other. That is why a phone can read 6/10 on its own page and lower next to a flagship.",
+          )}
+        </p>
+      </Step>
+
+      <Step n="03" title={T("The evidence hierarchy")}>
+        <p>{T("Every figure carries one of six evidence types, always shown separately:")}</p>
+        <EvidenceLegend locale={locale} />
+        <ul className="hierarchy">
+          {HIERARCHY.map(([b, s]) => (
+            <li key={b}>
+              <b>{T(b)}</b>
+              <span>{T(s)}</span>
+            </li>
+          ))}
+        </ul>
+      </Step>
+
+      <Step n="04" title={T("Claims vs measurements")}>
+        <p>
+          {T(
+            "A manufacturer claim is never displayed as a measurement. “Up to 40% better sustained performance” is a claim; a 3DMark stress-test stability figure from a reviewer is a measurement. Validation fails the build if a figure labelled independent comes from the manufacturer itself.",
+          )}
+        </p>
+        <p>
+          {T(
+            "Figures that appear only in third-party spec databases — for example a battery capacity a manufacturer does not publish — are neither official nor measured. Basis shows them in a note and leaves the factor pending.",
+          )}
+        </p>
+        <p>{T("Marketing terms such as “optical-quality” zoom describe crops of a sensor. Basis scores native optical zoom only.")}</p>
+      </Step>
+
+      <Step n="05" title={T("Missing data and evidence coverage")}>
+        <p>
+          {T(
+            "A missing test stays “Data pending”. It is removed from the score and lowers evidence coverage instead of being filled with an estimate. A factor whose source link could not be verified is treated the same way.",
+          )}
+        </p>
+        <p>
+          {rich(
+            locale,
+            "Read the two numbers together: the score says how good the evidence looks; coverage says how much evidence there is. Because pending factors are dropped rather than guessed, a thinly evidenced score can look better than it is. So below 60% coverage a score is marked {provisional}: it is still shown, but it is not used to rank phones in Find my phone, to name a winner in a comparison, or to build the overall score. The overall score is only given when all five use cases reach 60%. When sources or regions disagree — battery capacity often differs between China and global models — both figures are shown and the note says which one is scored (for capacity, the lower one).",
+            { provisional: <b>{T("provisional")}</b> },
+          )}
+        </p>
+        <p>
+          {T(
+            "Find my phone excludes priorities without enough evidence and says so, and ranks phones with complete evidence for your priorities ahead of phones without it.",
+          )}
+        </p>
+      </Step>
+
+      <Step n="06" title={T("Why Basis doesn't rank raw specs")}>
+        <p>
+          {T(
+            "A bigger number is not always a better phone. A larger battery can last less than a smaller one in a more efficient phone; a vapor chamber can still throttle; a 200MP sensor can produce worse photos than a 50MP one. That is why measured outcomes — endurance, sustained performance, camera tests — carry the largest weights, and specs carry less.",
+          )}
+        </p>
+        <p>{T("Basis does not publish a single ranked list. It answers what a phone lets you do, and for whom.")}</p>
+      </Step>
+
+      <section className="section section-shell" aria-labelledby="rubrics-title">
+        <div className="section-heading" style={{ marginBottom: 24 }}>
+          <p className="eyebrow">{T("07 · The rubrics")}</p>
+          <h2 id="rubrics-title">{T("Every weight and threshold.")}</h2>
+          <p>{T("These are Basis analysis choices. They are published so you can disagree with them precisely.")}</p>
+        </div>
+        <div className="table-wrap" tabIndex={0} role="region" aria-label={T("Rubrics and weights")}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{T("Priority")}</th>
+                <th scope="col">{T("Factor")}</th>
+                <th scope="col">{T("Weight")}</th>
+                <th scope="col">{T("Rubric")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRIORITY_IDS.flatMap((id) =>
+                GROUPS[id].factors.map((f, i) => (
+                  <tr key={`${id}-${f.key}`}>
+                    <td>{i === 0 ? groupName(locale, id) : ""}</td>
+                    <td>
+                      {factorName(locale, f.key)}
+                      <small>{factorMeaning(locale, f.key)}</small>
+                    </td>
+                    <td className="num">{f.weight}%</td>
+                    <td>
+                      {rubricNote(locale, f.key)}
+                      {(() => {
+                        const r = FACTORS[f.key].rubric;
+                        const cb = r.kind === "numeric" ? r.classBest : undefined;
+                        return cb ? (
+                          <small>
+                            {T("10/10 mark in lower price classes:")}{" "}
+                            {(Object.entries(cb) as [string, number][]).map(([k, v]) => `${T(CLASS_LABELS[k])} ${v.toLocaleString("en-US")}`).join(" · ")}
+                          </small>
+                        ) : null;
+                      })()}
+                    </td>
+                  </tr>
+                )),
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p className="fine-print">
+          {rich(
+            locale,
+            "Value is price-based: it rates the launch price in US dollars. When a phone had no US launch, Basis uses the brand's own official launch price in another currency (never a store price), converts it at a stated, dated rate and labels it “converted”. Find Value next to the other scores rather than as a verdict on its own. See also the {sources}.",
+            {
+              sources: (
+                <a className="text-link" href={href(locale, "/sources/")}>
+                  {T("full source list")}
+                </a>
+              ),
+            },
+          )}
+        </p>
+      </section>
+    </>
+  );
+}

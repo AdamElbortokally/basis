@@ -8,6 +8,7 @@
 // guess — while still counting in the denominator. So a phone can't win by missing the data
 // for the area it would lose on, and one gap doesn't knock an otherwise strong phone out.
 
+import { t, type Locale } from "./i18n.ts";
 import { localPrices, money } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
 import { MIN_COVERAGE, scorePhone } from "./scoring.ts";
@@ -73,38 +74,56 @@ export interface FilteredOut {
   reason: string;
 }
 
-function reasonFor(group: GroupScore): string {
-  if (group.score === null) return `${group.name} has no scored evidence for this phone yet.`;
+function reasonFor(group: GroupScore, locale: Locale): string {
+  const lower = (s: string) => (locale === "en" ? s.toLowerCase() : s);
+  if (group.score === null) return t(locale, "{name} has no scored evidence for this phone yet.", { name: t(locale, group.name) });
   if (group.provisional)
-    return `only ${group.coverage}% of the evidence is in (Basis needs ${MIN_COVERAGE}%), so the provisional ${group.score.toFixed(1)} is left out of the fit.`;
+    return t(locale, "only {c}% of the evidence is in (Basis needs {min}%), so the provisional {score} is left out of the fit.", {
+      c: group.coverage,
+      min: MIN_COVERAGE,
+      score: group.score.toFixed(1),
+    });
   const best = group.factors
     .filter((f) => f.counted)
     .sort((a, b) => b.weight * (b.rating as number) - a.weight * (a.rating as number))[0];
-  const pending = group.factors.filter((f) => !f.counted).map((f) => f.definition.name.toLowerCase());
-  return `${group.score.toFixed(1)}/10, led by ${best.definition.name.toLowerCase()} (${best.entry?.value})${
-    pending.length ? `; ${pending.join(", ")} still pending` : ""
-  }.`;
+  const pending = group.factors.filter((f) => !f.counted).map((f) => lower(t(locale, f.definition.name)));
+  const led = t(locale, "{score}/10, led by {factor} ({value})", {
+    score: group.score.toFixed(1),
+    factor: lower(t(locale, best.definition.name)),
+    value: best.entry?.value ?? "",
+  });
+  return pending.length ? t(locale, "{led}; {pending} still pending.", { led, pending: pending.join(locale === "ar" ? "، " : ", ") }) : `${led}.`;
 }
 
-export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}) {
+export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}, locale: Locale = "en") {
   const kept: PhoneData[] = [];
   const filteredOut: FilteredOut[] = [];
   for (const phone of phones) {
     const brand = phone.identity.brand.toLowerCase();
     const price = phone.pricing.launchPriceUSD;
-    if (filters.brands?.length && !filters.brands.includes(brand)) filteredOut.push({ phone, reason: `not ${filters.brands.map(cap).join(" or ")}` });
-    else if (filters.excludeBrands?.includes(brand)) filteredOut.push({ phone, reason: `you excluded ${phone.identity.brand}` });
+    if (filters.brands?.length && !filters.brands.includes(brand)) filteredOut.push({ phone, reason: t(locale, "not {brands}", { brands: filters.brands.map(cap).join(t(locale, " or ")) }) });
+    else if (filters.excludeBrands?.includes(brand)) filteredOut.push({ phone, reason: t(locale, "you excluded {brand}", { brand: phone.identity.brand }) });
     else if (filters.budgetLocal && local(phone, filters.budgetLocal.currency)) {
       const lp = local(phone, filters.budgetLocal.currency)!;
       if (lp.price > filters.budgetLocal.amount)
-        filteredOut.push({ phone, reason: `${money(lp.price, lp.currency)} at ${lp.store}, over your ${money(filters.budgetLocal.amount, filters.budgetLocal.currency)}` });
-      else if (!passesOther(phone, filters, filteredOut)) continue;
+        filteredOut.push({
+          phone,
+          reason: t(locale, "{price} at {store}, over your {budget}", {
+            price: money(lp.price, lp.currency),
+            store: t(locale, lp.store),
+            budget: money(filters.budgetLocal.amount, filters.budgetLocal.currency),
+          }),
+        });
+      else if (!passesOther(phone, filters, filteredOut, locale)) continue;
       else kept.push(phone);
     } else if (filters.maxPriceUSD != null && price === null)
-      filteredOut.push({ phone, reason: "no US launch price to check against your budget — compare local prices yourself" });
+      filteredOut.push({ phone, reason: t(locale, "no US launch price to check against your budget — compare local prices yourself") });
     else if (filters.maxPriceUSD != null && price !== null && price > filters.maxPriceUSD)
-      filteredOut.push({ phone, reason: `launched at $${price.toLocaleString("en-US")}, over your $${filters.maxPriceUSD.toLocaleString("en-US")}` });
-    else if (passesOther(phone, filters, filteredOut)) kept.push(phone);
+      filteredOut.push({
+        phone,
+        reason: t(locale, "launched at ${price}, over your ${budget}", { price: price.toLocaleString("en-US"), budget: filters.maxPriceUSD.toLocaleString("en-US") }),
+      });
+    else if (passesOther(phone, filters, filteredOut, locale)) kept.push(phone);
   }
   return { kept, filteredOut };
 }
@@ -112,20 +131,20 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}) {
 const local = (phone: PhoneData, currency: "EGP" | "SAR") => localPrices(phone.identity.slug, currency === "EGP" ? "EG" : "SA")[0];
 
 /** Size and weight limits. Records the reason and returns false when the phone is filtered out. */
-function passesOther(phone: PhoneData, filters: MatchFilters, filteredOut: FilteredOut[]) {
+function passesOther(phone: PhoneData, filters: MatchFilters, filteredOut: FilteredOut[], locale: Locale) {
   const size = firstNumber(phone.identity.displaySize);
   const weight = firstNumber(phone.identity.weight);
-  if (filters.maxDisplayIn != null && (size ?? 0) > filters.maxDisplayIn) filteredOut.push({ phone, reason: `${size}″ screen is bigger than you want` });
-  else if (filters.minDisplayIn != null && (size ?? 99) < filters.minDisplayIn) filteredOut.push({ phone, reason: `${size}″ screen is smaller than you want` });
-  else if (filters.maxWeightG != null && (weight ?? 0) > filters.maxWeightG) filteredOut.push({ phone, reason: `${weight} g is heavier than you want` });
+  if (filters.maxDisplayIn != null && (size ?? 0) > filters.maxDisplayIn) filteredOut.push({ phone, reason: t(locale, "{size}″ screen is bigger than you want", { size: String(size) }) });
+  else if (filters.minDisplayIn != null && (size ?? 99) < filters.minDisplayIn) filteredOut.push({ phone, reason: t(locale, "{size}″ screen is smaller than you want", { size: String(size) }) });
+  else if (filters.maxWeightG != null && (weight ?? 0) > filters.maxWeightG) filteredOut.push({ phone, reason: t(locale, "{weight} g is heavier than you want", { weight: String(weight) }) });
   else return true;
   return false;
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export function matchPhones(allPhones: PhoneData[], selection: Selection, filters: MatchFilters = {}) {
-  const { kept: phones, filteredOut } = applyFilters(allPhones, filters);
+export function matchPhones(allPhones: PhoneData[], selection: Selection, filters: MatchFilters = {}, locale: Locale = "en") {
+  const { kept: phones, filteredOut } = applyFilters(allPhones, filters, locale);
   const chosen = (Object.entries(selection) as [PriorityId, number][]).filter(([, w]) => w > 0);
   // Priorities no phone (in the current filter) can be scored on yet.
   const unscored = chosen.map(([id]) => id).filter((id) => phones.every((p) => scorePhone(p).groups[id].confident === null));
@@ -133,7 +152,7 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
     const s = scorePhone(phone);
     const lines: PriorityLine[] = chosen.map(([id, weight]) => {
       const g = s.groups[id];
-      return { id, name: GROUPS[id].name, weight, score: g.confident, coverage: g.coverage, reason: reasonFor(g) };
+      return { id, name: t(locale, GROUPS[id].name), weight, score: g.confident, coverage: g.coverage, reason: reasonFor(g, locale) };
     });
     const scored = lines.filter((l) => l.score !== null);
     // Priorities that no phone can be scored on (e.g. AI today) are left out for everyone.
@@ -145,8 +164,8 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
     const wAll = lines.reduce((t, l) => t + l.weight, 0);
     const fit = wCounted ? Math.round((100 * scored.reduce((t, l) => t + l.weight * (l.score as number), 0)) / (10 * wCounted)) : 0;
     const formula = counted.length
-      ? `(${counted.map((l) => `${l.weight} × ${l.score === null ? "0 [not measured]" : (l.score as number).toFixed(1)}`).join(" + ")}) ÷ (10 × ${wCounted}) = ${fit}%`
-      : "No selected priority has scored data for any phone yet.";
+      ? `(${counted.map((l) => `${l.weight} × ${l.score === null ? `0 [${t(locale, "not measured")}]` : (l.score as number).toFixed(1)}`).join(" + ")}) ÷ (10 × ${wCounted}) = ${fit}%`
+      : t(locale, "No selected priority has scored data for any phone yet.");
     const compromise = [...scored].sort((a, b) => (a.score as number) - (b.score as number) || a.coverage - b.coverage)[0] ?? null;
     // Complete = confident on every selected priority that any phone can be scored on.
     const complete = chosen.length > 0 && lines.every((l) => l.score !== null || unscored.includes(l.id));

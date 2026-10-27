@@ -3,14 +3,14 @@ import type { FxRate } from "../lib/prices.ts";
 
 export const FX: Partial<Record<"EGP" | "SAR", FxRate>> = {
   "EGP": {
-    "perUSD": 55.2818,
-    "asOf": "2026-10-25",
+    "perUSD": 55.6767,
+    "asOf": "2026-10-26",
     "source": "ExchangeRate-API (open access)",
     "url": "https://www.exchangerate-api.com"
   },
   "SAR": {
     "perUSD": 3.75,
-    "asOf": "2026-10-25",
+    "asOf": "2026-10-26",
     "source": "ExchangeRate-API (open access)",
     "url": "https://www.exchangerate-api.com"
   }

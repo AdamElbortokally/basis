@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { phones } from "../data/phones/index.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
-import { matcherPhones } from "../lib/phones.ts";
+import { matcherPhones, matcherPhonesFor } from "../lib/phones.ts";
 
 const out = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "data", "phones.json");
 mkdirSync(dirname(out), { recursive: true });
@@ -14,6 +14,8 @@ writeFileSync(out, JSON.stringify({ generated: new Date().toISOString(), phones 
 // The slim list the interactive tools (Find My Phone, Upgrade check) load once and the browser caches,
 // instead of every page embedding its own copy.
 writeFileSync(join(dirname(out), "matcher.json"), JSON.stringify({ phones: matcherPhones }));
+// The same slim list with Arabic text (factor values, sizes) for the Arabic pages' tools.
+writeFileSync(join(dirname(out), "matcher-ar.json"), JSON.stringify({ phones: matcherPhonesFor("ar") }));
 // The official store pages the Supabase `prices` function reads each day for the price history.
 writeFileSync(join(dirname(out), "price-sources.json"), JSON.stringify({ sources: PRICE_SOURCES }));
 console.log(`Exported ${phones.length} phones to public/data/phones.json and matcher.json, ${PRICE_SOURCES.length} price sources`);

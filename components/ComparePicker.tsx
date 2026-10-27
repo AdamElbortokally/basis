@@ -1,5 +1,7 @@
 "use client";
 
+import { href, t, type Locale } from "../lib/i18n.ts";
+import { useLocale } from "../lib/locale.tsx";
 
 type Option = { slug: string; name: string };
 
@@ -15,10 +17,11 @@ export function PhoneSelects({
   b: string;
   onChange: (a: string, b: string) => void;
 }) {
+  const locale = useLocale();
   return (
     <>
       <label>
-        First phone
+        {t(locale, "First phone")}
         <select value={a} onChange={(e) => onChange(e.target.value, b)}>
           {options.map((o) => (
             <option key={o.slug} value={o.slug}>
@@ -31,13 +34,13 @@ export function PhoneSelects({
         type="button"
         className="vs swap"
         onClick={() => onChange(b, a)}
-        aria-label="Swap the two phones"
-        title="Swap"
+        aria-label={t(locale, "Swap the two phones")}
+        title={t(locale, "Swap")}
       >
-        vs ⇄
+        {t(locale, "vs")} ⇄
       </button>
       <label>
-        Second phone
+        {t(locale, "Second phone")}
         <select value={b} onChange={(e) => onChange(a, e.target.value)}>
           {options.map((o) => (
             <option key={o.slug} value={o.slug}>
@@ -51,10 +54,10 @@ export function PhoneSelects({
 }
 
 /** Address of the live comparison for two phones, worked out from where we are now so it works on any host or sub-path. */
-export function compareHref(a: string, b: string) {
+export function compareHref(a: string, b: string, locale: Locale = "en") {
   const query = `?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`;
   // During the static build there is no browser: use the plain site path.
-  if (typeof window === "undefined") return `/compare/${query}`;
+  if (typeof window === "undefined") return `${href(locale, "/compare/")}${query}`;
   const path = window.location.pathname;
   const i = path.lastIndexOf("/compare/");
   const base = i >= 0 ? path.slice(0, i + "/compare/".length) : path.replace(/[^/]*$/, "") + "compare/";
