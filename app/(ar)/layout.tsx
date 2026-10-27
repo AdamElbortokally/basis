@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Noto_Naskh_Arabic } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteShell } from "../../components/SiteShell.tsx";
-import { OG_IMAGES, SITE } from "../../lib/site.ts";
+import { siteShare } from "../../lib/meta.ts";
+import { SITE } from "../../lib/site.ts";
 import "../reference.css";
 import "../globals.css";
 import "../themes.css";
@@ -17,8 +18,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: "Basis — التقنية بلغة واضحة", template: "%s | Basis" },
   description: "يشرح Basis ما تتيحه لك مواصفات الهاتف فعلًا، بالأدلة، مع إظهار منطق كل درجة ومصادرها.",
-  openGraph: { siteName: "Basis", type: "website", locale: "ar_EG", images: OG_IMAGES },
-  twitter: { card: "summary_large_image" },
+  openGraph: { siteName: "Basis", type: "website", locale: "ar_EG", images: siteShare("ar") },
+  twitter: { card: "summary_large_image", images: siteShare("ar") },
   verification: { google: "aOIeP2i9YgjjCAA17W9nh3iiHBj1oh7mGeK1Gd___AM" },
 };
 

@@ -25,8 +25,12 @@ export const SITE = {
   askBasis: process.env.NEXT_PUBLIC_ASK_BASIS === "on",
 };
 
-/** Share preview used by every page. Pages that set their own openGraph must include it, or the image is dropped. */
-export const OG_IMAGES = [{ url: "/og.png", width: 1200, height: 630, alt: "Basis — Technology, translated. What phone specs actually change." }];
+/**
+ * A share preview (Open Graph / Twitter image), drawn at build time by lib/share-card.tsx: the site card at
+ * /og.png (/ar/og.png), or a phone's or comparison's own card.png. Pages that set their own openGraph must
+ * include one, or the image is dropped.
+ */
+export const shareImages = (url: string, alt: string) => [{ url, width: 1200, height: 630, alt, type: "image/png" }];
 
 const ASK = SITE.askBasis ? [{ href: "/ask/", label: "Ask Basis" }] : [];
 

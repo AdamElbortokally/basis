@@ -30,7 +30,8 @@ export function vsMeta(locale: Locale, pair: string) {
   const title = t(locale, "{a} vs {b}: which is better for you?", { a: a.identity.model, b: b.identity.model });
   const full = `${summary(a, b, locale)} ${t(locale, "Question-by-question Basis comparison from computed, sourced scores.")}`;
   const description = full.length > 300 ? `${full.slice(0, 297).replace(/\s+\S*$/, "")}…` : full;
-  return rawMeta(locale, `/vs/${pair}/`, title, description);
+  const alt = t(locale, "{a} vs {b}: Basis scores side by side", { a: a.identity.model, b: b.identity.model });
+  return rawMeta(locale, `/vs/${pair}/`, title, description, { url: `/vs/${pair}/card.png`, alt });
 }
 
 export function VsView({ locale, pair }: { locale: Locale; pair: string }) {
