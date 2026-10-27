@@ -11,6 +11,8 @@ import { FX } from "../data/fx.ts";
 import { t, type Locale } from "./i18n.ts";
 import { PRICE_HISTORY } from "../data/price-history.ts";
 import { PRICES } from "../data/prices.ts";
+import { PRICE_SOURCES, type PriceSource } from "../data/price-sources.ts";
+import { LOCAL_VALUE_UNIT, localValueRanking } from "./scoring.ts";
 import type { PhoneData } from "./types.ts";
 
 export const MARKETS = { EG: { name: "Egypt", currency: "EGP" }, SA: { name: "Saudi Arabia", currency: "SAR" } } as const;
@@ -99,6 +101,43 @@ export function priceDrop(x: LocalPrice, history = PRICE_HISTORY): PriceDrop | n
 
 /** Every configuration with a fresh tracked price (what alerts for watched prices compare against). */
 export const PRICES_FRESH: LocalPrice[] = PRICES.filter((p) => ageDays(p.checked) <= MAX_PRICE_AGE_DAYS);
+
+/** A phone's official-store page in one market, as listed in data/price-sources.ts. */
+export interface OfficialListing {
+  market: Market;
+  store: string;
+  url: string;
+  /** Most recent day a price was read from that page (any age), or null if none has been read yet. */
+  checked: string | null;
+}
+
+/**
+ * Whether Basis has an official brand-store page for this phone in this market: only from
+ * data/price-sources.ts (never from free-text notes), even when there is no current price. null means
+ * Basis has not found one, which is not the same as the phone not being sold there.
+ */
+export function officialListing(slug: string, market: Market, sources: PriceSource[] = PRICE_SOURCES, prices: LocalPrice[] = PRICES): OfficialListing | null {
+  const source = sources.find((s) => s.slug === slug && s.market === market);
+  if (!source) return null;
+  const checked = prices.filter((p) => p.slug === slug && p.market === market).reduce<string | null>((m, p) => (m === null || p.checked > m ? p.checked : m), null);
+  return { market, store: source.store, url: source.url, checked };
+}
+
+/** The availability line for a phone page: careful wording, never "not sold in". */
+export function listingText(p: Pick<PhoneData, "identity">, market: Market, locale: Locale = "en", date: (d: string) => string = (d) => d): string {
+  const l = officialListing(p.identity.slug, market);
+  const country = t(locale, MARKETS[market].name);
+  if (!l) return t(locale, "Basis has not found an official listing in {country}.", { country });
+  return l.checked
+    ? t(locale, "Listed on the official {brand} store in {country} (checked {date}).", { brand: p.identity.brand, country, date: date(l.checked) })
+    : t(locale, "Listed on the official {brand} store in {country}.", { brand: p.identity.brand, country });
+}
+
+/** Value at local prices for one market: fresh official prices only (see localValueRanking in lib/scoring.ts). */
+export function localValue(phones: PhoneData[], market: Market, prices: LocalPrice[] = PRICES_FRESH) {
+  const currency = MARKETS[market].currency;
+  return { currency, unit: LOCAL_VALUE_UNIT[currency], ...localValueRanking(phones, prices.filter((p) => p.market === market), LOCAL_VALUE_UNIT[currency]) };
+}
 
 export const rateFor = (c: Exclude<Currency, "USD">): FxRate | null => FX[c] ?? null;
 

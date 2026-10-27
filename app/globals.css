@@ -60,6 +60,17 @@ select:focus-visible{outline:3px solid var(--focus)}
 .best-leaders dd a{border-bottom:1px solid var(--underline)}
 .best-leaders small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
 @media (max-width:760px){.best-overall li{grid-template-columns:30px minmax(0,1fr)}.best-meta{grid-column:2;text-align:left}}
+/* Value at local prices (Best by budget) */
+.local-value{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px}
+.local-value>div>h3{font:500 20px var(--serif);margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--green)}
+.local-value>.fine-print{grid-column:1/-1;margin:4px 0 0}
+.local-value .best-overall a{font-size:19px}
+.local-value-why{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.local-value .local-value-why a{font:inherit;letter-spacing:0;color:var(--green);border-bottom:1px solid var(--underline)}
+.local-value-points{display:block;font:500 24px/1 var(--serif);color:var(--green);margin-bottom:3px}
+@media (max-width:760px){.local-value{grid-template-columns:1fr}}
+.listing-line{display:block;font-size:12px;color:var(--muted);margin:2px 0 6px}
+.listing-line.listed::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-inline-end:6px;vertical-align:1px}
 /* Tools on the home page */
 .tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .tool{display:block;border:1px solid var(--line);padding:22px;background:var(--white)}
