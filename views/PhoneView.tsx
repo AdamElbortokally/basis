@@ -27,7 +27,8 @@ export function phoneMeta(locale: Locale, slug: string) {
   const p = localizePhone(base, locale);
   const title = t(locale, "{model} — what it actually lets you do", { model: p.identity.model });
   const description = `${p.verdict.headline} ${t(locale, "Evidence-led Basis analysis of the {name}: computed scores, sources and limits.", { name: fullName(p) })}`;
-  return rawMeta(locale, `/phones/${slug}/`, title, description);
+  const alt = t(locale, "{name}: Basis scores and launch price", { name: fullName(p) });
+  return rawMeta(locale, `/phones/${slug}/`, title, description, { url: `/phones/${slug}/card.png`, alt });
 }
 
 export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {

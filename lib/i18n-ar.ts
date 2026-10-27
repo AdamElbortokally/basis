@@ -1183,4 +1183,12 @@ export const AR: Record<string, string> = {
   "≈ {price} and up": "≈ {price} فأكثر",
   "≤ {n} g": "≤ {n} غرام",
   "✓ Watching this price": "✓ تتم مراقبة هذا السعر",
+  "Basis comparison": "مقارنة Basis",
+  "Basis — Technology, translated. What phone specs actually change.": "Basis — التقنية، بلغة واضحة. ما الذي تغيّره مواصفات الهاتف فعلًا.",
+  "Computed scores. Sources on every page.": "درجات محسوبة. والمصادر في كل صفحة.",
+  "Highlighted: the clear winner in that area. — means not enough evidence yet.": "المظلَّل: الفائز الواضح في هذا المجال. و— تعني أن الأدلة غير كافية بعد.",
+  "Pending": "معلّق",
+  "What phone specs actually change — with every score’s sources shown.": "ما الذي تغيّره مواصفات الهاتف فعلًا — مع إظهار مصادر كل درجة.",
+  "{a} vs {b}: Basis scores side by side": "{a} مقابل {b}: درجات Basis جنبًا إلى جنب",
+  "{name}: Basis scores and launch price": "{name}: درجات Basis وسعر الإطلاق",
 };

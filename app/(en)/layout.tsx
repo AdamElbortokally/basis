@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteShell } from "../../components/SiteShell.tsx";
-import { OG_IMAGES, SITE } from "../../lib/site.ts";
+import { siteShare } from "../../lib/meta.ts";
+import { SITE } from "../../lib/site.ts";
 import "../reference.css";
 import "../globals.css";
 import "../themes.css";
@@ -15,8 +16,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: "Basis — Technology, translated.", template: "%s | Basis" },
   description: "Basis explains what smartphone hardware actually lets you do — evidence-led, with every score's reasoning and sources visible.",
-  openGraph: { siteName: "Basis", type: "website", locale: "en_US", images: OG_IMAGES },
-  twitter: { card: "summary_large_image" },
+  openGraph: { siteName: "Basis", type: "website", locale: "en_US", images: siteShare("en") },
+  twitter: { card: "summary_large_image", images: siteShare("en") },
   // Google Search Console ownership check (a public token, not a secret). Remove it only if the
   // property is deleted in Search Console; it must stay for the site to remain verified.
   verification: { google: "aOIeP2i9YgjjCAA17W9nh3iiHBj1oh7mGeK1Gd___AM" },
