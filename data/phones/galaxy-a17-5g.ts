@@ -402,7 +402,7 @@ const phone: PhoneData = {
     frame: "#3B4A63",
     back: "#4F6B95",
     backAccent: "#2E4262",
-    camera: "island-3",
+    camera: "pill-vertical",
     screen: ["#101A2B", "#3A5F99", "#B8CDEB"],
   },
 };

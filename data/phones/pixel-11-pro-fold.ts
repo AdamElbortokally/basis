@@ -486,7 +486,7 @@ const phone: PhoneData = {
     frame: "#5A5E4A",
     back: "#6E7258",
     backAccent: "#3A3D30",
-    camera: "bar",
+    camera: "island-3",
     screen: ["#1E2A1F", "#5E7A4E", "#C9D8B0"],
   },
 };

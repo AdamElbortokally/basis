@@ -413,7 +413,7 @@ const phone: PhoneData = {
     frame: "#2B3346",
     back: "#2F3A55",
     backAccent: "#1B2233",
-    camera: "island-3",
+    camera: "pill-vertical",
     screen: ["#0F1B33", "#3E5C9A", "#A9BFEA"],
   },
 };

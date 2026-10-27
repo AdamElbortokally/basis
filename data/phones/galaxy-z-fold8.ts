@@ -440,7 +440,7 @@ const phone: PhoneData = {
     frame: "#3A3C42",
     back: "#2B2D33",
     backAccent: "#45484F",
-    camera: "island-3",
+    camera: "pill-vertical",
     screen: ["#101218", "#3C4A66", "#C7D2E6"],
     lenses: 2,
   },

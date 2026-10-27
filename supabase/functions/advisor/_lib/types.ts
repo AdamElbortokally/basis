@@ -135,7 +135,7 @@ export interface Illustration {
   frame: string;
   back: string;
   backAccent: string;
-  camera: "island-3" | "island-wide" | "bar" | "circle" | "corner-square";
+  camera: "island-3" | "island-wide" | "bar" | "circle" | "corner-square" | "pill-vertical" | "pill-horizontal";
   screen: [string, string, string];
   /** Rear lenses drawn (default 3). Illustrative only. */
   lenses?: 1 | 2 | 3 | 4;
