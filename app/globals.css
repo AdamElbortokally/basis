@@ -611,3 +611,70 @@ strong.provisional{color:var(--muted);font-style:italic}
 .lang-switch{font-size:13px;font-weight:600;color:var(--green);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .lang-switch:hover{border-color:var(--green)}
 [lang="ar"].lang-switch{font-family:"IBM Plex Sans Arabic",var(--sans)}
+
+/* Learn: technology explainers (/learn/). Logical properties so the Arabic pages mirror without overrides. */
+.learn-index-chain{margin-top:36px;max-width:900px}
+.learn-card{display:flex;flex-direction:column;gap:6px}
+.learn-card>span{flex:1}
+.learn-card small{font-size:12px;color:var(--green);font-weight:600;margin-top:10px}
+.page-head .learn-title{font-size:clamp(40px,5.2vw,76px);letter-spacing:-2.5px;line-height:.98;max-width:1000px}
+.learn-h2{font:500 34px/1.08 var(--serif);letter-spacing:-1.3px;margin:0}
+.learn-chain{margin:0 0 18px}
+.learn-chain li{font-size:14px;line-height:1.45}
+.learn-limits{border-bottom:0;max-width:820px;font-size:15px}
+.learn-prose p:first-child{font:400 21px/1.42 var(--serif);color:var(--ink)}
+.learn-deep{margin-top:28px;background:var(--surface-2);border-inline-start:3px solid var(--green);padding:18px 22px;max-width:720px}
+.learn-deep ul{margin:0;padding-inline-start:18px;padding-inline-end:0}
+.learn-deep li{font-size:14px;margin:0 0 8px}
+.learn-rubric{border-top:1px solid var(--line);padding:16px 0;max-width:720px}
+.learn-rubric h3{font:500 22px/1.2 var(--serif);margin:0 0 6px}
+.learn-rubric p{font-size:14px;margin:6px 0}
+.learn-rubric b{color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+.learn-weights{display:flex;flex-wrap:wrap;gap:6px}
+.learn-weights span{font-size:12px;border:1px solid var(--line);padding:3px 8px;border-radius:999px}
+.learn-measured{display:grid;gap:44px}
+.learn-factor{border-top:1px solid var(--line);padding-top:18px}
+.learn-factor h3{font:500 28px/1.1 var(--serif);letter-spacing:-.8px;margin:0 0 6px}
+.learn-count{font-size:13px;color:var(--muted);margin:0 0 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.learn-mix{display:inline-flex;flex-wrap:wrap;gap:10px}
+.learn-mix>span{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+.learn-hist{margin:0 0 22px;max-width:760px}
+.learn-bars{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:2px;height:96px;align-items:end;border-bottom:1px solid var(--line)}
+.learn-bars span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.learn-bars i{display:block;width:100%;max-width:22px;background:var(--green);border-radius:4px 4px 0 0}
+.learn-bars em{font-style:normal;font-size:10px;color:var(--muted);margin-bottom:2px}
+.learn-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.learn-hist figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.learn-ends{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.learn-phones{list-style:none;margin:0;padding:0}
+.learn-phones li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;border-top:1px solid var(--line);padding:10px 0}
+.learn-phones a{font:500 17px/1.25 var(--serif);color:var(--ink)}
+.learn-phones a:hover{color:var(--green)}
+.learn-value{grid-column:1;font-size:13px;color:var(--body2)}
+.learn-meta{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.learn-rating{font:500 20px var(--serif);color:var(--green)}
+.learn-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.learn-levels>div{border-top:3px solid var(--line);padding-top:10px}
+.learn-levels>div:first-child{border-color:var(--green)}
+.learn-level-head{display:flex;justify-content:space-between;gap:10px;margin:0}
+.learn-level-head b{font:500 17px/1.25 var(--serif)}
+.learn-level-head span{color:var(--green);font-weight:600;font-size:14px;white-space:nowrap}
+.learn-level-count{font:500 30px var(--serif);margin:6px 0 4px}
+.learn-level-names{font-size:13px;color:var(--body2);margin:0}
+.learn-level-names a,.learn-pending a,.learn-see a{color:var(--green);border-bottom:1px solid var(--underline)}
+.learn-pending{font-size:13px;color:var(--muted);margin:18px 0 0;line-height:1.8}
+.learn-related{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.learn-chips{list-style:none;margin:0;padding:0}
+.learn-chips .chip{display:inline-block;border-color:var(--line);color:var(--ink)}
+.learn-chips .chip:hover{border-color:var(--green);color:var(--green)}
+.learn-next{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.learn-more{display:inline-block;margin-top:5px;font-size:11px;font-weight:600;color:var(--green);border-bottom:1px solid var(--underline)}
+td .learn-more{text-decoration:none}
+.learn-see{font-size:14px}
+.learn-see b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--green);margin-bottom:2px}
+@media (max-width:760px){
+  .learn-ends,.learn-related,.learn-levels{grid-template-columns:1fr}
+  .learn-bars{height:72px}
+  .learn-bars em{font-size:9px}
+  .learn-h2{font-size:28px}
+}

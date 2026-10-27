@@ -3,6 +3,8 @@
 //   - every translation keeps the English placeholders ({n}, {phone}…) and exactly the same numbers;
 //   - every phone write-up in data/phones-ar keeps the same numbers as the English sentence it translates.
 // A translation must never change a figure, so numbers are compared as written (commas ignored).
+import { explainers, explainerTexts } from "../data/explainers.ts";
+import { EXPLAINERS_AR } from "../data/explainers-ar.ts";
 import { phones } from "../data/phones/index.ts";
 import { PHONES_AR } from "../data/phones-ar/index.ts";
 import { AR } from "../lib/i18n-ar.ts";
@@ -52,6 +54,20 @@ for (const p of phones) {
 }
 for (const slug of Object.keys(PHONES_AR)) if (!phones.some((p) => p.identity.slug === slug)) problems.push(`data/phones-ar/${slug}.ts: no such phone`);
 
+// 3. Explainers (/learn/): fixed editorial text, so every sentence must have Arabic with the same figures.
+const explainerEn = new Set<string>();
+for (const e of explainers)
+  for (const [where, en] of explainerTexts(e)) {
+    explainerEn.add(en);
+    const tr = EXPLAINERS_AR[en];
+    if (tr === undefined) problems.push(`missing Arabic for explainer ${where}: ${JSON.stringify(en.slice(0, 80))}`);
+    else {
+      if (!tr.trim()) problems.push(`explainer ${where}: empty translation`);
+      sameFigures(en, tr, `explainer ${where}`);
+    }
+  }
+for (const en of Object.keys(EXPLAINERS_AR)) if (!explainerEn.has(en)) problems.push(`data/explainers-ar.ts: stale translation (no such English sentence): ${JSON.stringify(en.slice(0, 80))}`);
+
 if (problems.length) {
   console.error(`✗ Arabic: ${problems.length} problem(s)`);
   for (const x of problems.slice(0, 60)) console.error(`  ${x}`);
@@ -61,4 +77,4 @@ if (problems.length) {
 // A new phone or an edited sentence (weekly update) may arrive before its translation: the Arabic page
 // shows that English text with a notice, so this is a warning, not a failure.
 if (incomplete.length) console.warn(`! Arabic write-up sentences not translated yet: ${incomplete.join(", ")}`);
-console.log(`✓ Arabic: ${keys.length} UI strings and ${phoneFields} phone-text fields translated with matching figures`);
+console.log(`✓ Arabic: ${keys.length} UI strings and ${phoneFields} phone-text fields and ${explainerEn.size} explainer sentences translated with matching figures`);

@@ -1,7 +1,9 @@
-import { t, type Locale } from "../lib/i18n.ts";
+import { explainerForFactor } from "../data/explainers.ts";
+import { arrow, href, t, type Locale } from "../lib/i18n.ts";
 import { classNote, exclusion, explanation, factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
 import { MIN_COVERAGE, type GroupScore } from "../lib/scoring.ts";
 import { formatDate } from "../lib/phones.ts";
+import type { FactorKey } from "../lib/types.ts";
 import { Badge, Meter } from "./Evidence.tsx";
 import { Tip } from "./Tip.tsx";
 
@@ -102,6 +104,7 @@ export function EvidenceTable({ group, locale }: { group: GroupScore; locale: Lo
                 <td>
                   {factorName(locale, f.key)}
                   <small>{factorMeaning(locale, f.key)}</small>
+                  <LearnMore k={f.key} locale={locale} />
                 </td>
                 <td className="num">{f.weight}%</td>
                 <td>
@@ -156,4 +159,15 @@ export function EvidenceTable({ group, locale }: { group: GroupScore; locale: Lo
 
 export function GroupMeter({ group, locale, dark }: { group: GroupScore; locale: Locale; dark?: boolean }) {
   return <Meter value={group.coverage} locale={locale} dark={dark} />;
+}
+
+/** A small link from a factor to the explainer that covers it (/learn/<topic>/), when there is one. */
+export function LearnMore({ k, locale }: { k: FactorKey; locale: Locale }) {
+  const e = explainerForFactor(k);
+  if (!e) return null;
+  return (
+    <a className="learn-more" href={href(locale, `/learn/${e.slug}/`)}>
+      {t(locale, "Learn more")} <span aria-hidden="true">{arrow(locale)}</span>
+    </a>
+  );
 }

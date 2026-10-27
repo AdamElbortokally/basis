@@ -1,4 +1,5 @@
 import { EvidenceLegend } from "../components/Evidence.tsx";
+import { LearnMore } from "../components/Scores.tsx";
 import { href, msg, t, type Locale } from "../lib/i18n.ts";
 import { factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
 import { pageMeta } from "../lib/meta.ts";
@@ -213,6 +214,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
                     <td>
                       {factorName(locale, f.key)}
                       <small>{factorMeaning(locale, f.key)}</small>
+                      <LearnMore k={f.key} locale={locale} />
                     </td>
                     <td className="num">{f.weight}%</td>
                     <td>

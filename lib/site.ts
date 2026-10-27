@@ -36,6 +36,7 @@ export const NAV = [
   { href: "/compare/", label: "Compare" },
   { href: "/find-my-phone/", label: "Find my phone" },
   ...ASK,
+  { href: "/learn/", label: "Learn" },
   { href: "/methodology/", label: "Methodology" },
 ];
 
@@ -49,6 +50,7 @@ export const FOOTER_NAV = [
   { href: "/translate/", label: "Spec translator" },
   { href: "/evidence/", label: "Evidence ledger" },
   { href: "/methodology/", label: "Methodology" },
+  { href: "/learn/", label: "Learn" },
   { href: "/glossary/", label: "Glossary" },
   { href: "/about/", label: "About" },
   { href: "/sources/", label: "Sources" },
