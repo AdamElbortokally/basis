@@ -90,6 +90,15 @@ export function PrivacyView({ locale }: { locale: Locale }) {
             )}
           </p>
 
+          <h3>{T("Tests you watch")}</h3>
+          <p>
+            {rich(
+              locale,
+              "If you press “Tell me when it's tested” on a phone, your browser saves that phone, the independent tests it is still waiting for and the date you pressed it, on your device (local storage, named {name}). While you watch something, pages download a public list of published test results from Basis ({file}) and compare it with your list on your device. That download is an ordinary file request, the same for every visitor, and carries nothing about what you watch. Nothing is sent to Basis or anyone else and there is no account or email. Pressing “Got it” on a result, “Stop watching”, or the button again removes it; when nothing is left, the saved entry is deleted.",
+              { name: code("basis-evidence-watch"), file: code("/data/evidence.json") },
+            )}
+          </p>
+
           <h3>{T("Your language")}</h3>
           <p>{T("Basis is available in English and Arabic. The language is part of the page address (/ar/ for Arabic); nothing is saved to remember it.")}</p>
 

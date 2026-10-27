@@ -5,6 +5,7 @@ import type { Selection } from "../lib/matcher.ts";
 import type { PhoneData } from "../lib/types.ts";
 import { t, type Locale } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { dataUrl } from "../lib/data-url.ts";
 import { Matcher } from "./Matcher.tsx";
 import { UpgradeCheck } from "./UpgradeCheck.tsx";
 
@@ -14,18 +15,8 @@ import { UpgradeCheck } from "./UpgradeCheck.tsx";
 // One list per language: the Arabic file carries the translated factor values the tools quote.
 const shared: Partial<Record<Locale, Promise<PhoneData[]> | null>> = {};
 
-/**
- * The site root, worked out from where the page's own scripts load (/_next/… normally, …/nx/… in the
- * portable build), so the data file is found on any host or sub-path.
- */
-function dataUrl(locale: Locale) {
-  const script = [...document.querySelectorAll<HTMLScriptElement>("script[src]")].find((s) => /\/(_next|nx)\//.test(s.src));
-  const root = script ? `${script.src.split(/\/(?:_next|nx)\//)[0]}/` : `${location.origin}/`;
-  return `${root}data/${locale === "ar" ? "matcher-ar" : "matcher"}.json`;
-}
-
 function load(locale: Locale) {
-  shared[locale] ??= fetch(dataUrl(locale))
+  shared[locale] ??= fetch(dataUrl(locale === "ar" ? "matcher-ar.json" : "matcher.json"))
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json() as Promise<{ phones: PhoneData[] }>;

@@ -7,6 +7,8 @@ import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/
 import { TermText } from "../components/Term.tsx";
 import { Usd } from "../components/Usd.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
+import { WatchTests } from "../components/WatchTests.tsx";
+import { pendingTests } from "../lib/evidence-file.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { sameForLess, supportOf } from "../lib/insights.ts";
 import { assessment, explanation, groupName } from "../lib/labels.ts";
@@ -57,6 +59,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
   const rivals = [...featured, ...sameClass].slice(0, 8);
   const support = supportOf(p, locale);
   const savings = sameForLess(base, phones);
+  const waiting = pendingTests(base);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -173,6 +176,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           </p>
         </div>
         <ScoreGrid groups={cats} locale={locale} />
+        {waiting.length ? <WatchTests slug={base.identity.slug} tests={waiting} /> : null}
       </section>
 
       <section className="section section-shell" aria-labelledby="value-title">
@@ -345,6 +349,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
         {cats.map((g, i) => {
           const u = p.useCases[g.id as keyof typeof p.useCases];
+          const groupWaiting = pendingTests(base, g.factors.map((f) => f.key));
           return (
             <article className="use-case" id={g.id} key={g.id}>
               <div className="use-index">
@@ -384,6 +389,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                   <b>{T("Where this stops being true")}</b>
                   <TermText text={u.limitations} locale={locale} />
                 </p>
+                {groupWaiting.length ? <WatchTests slug={base.identity.slug} tests={groupWaiting} /> : null}
                 <details>
                   <summary>
                     {T("Evidence & scoring")} <span aria-hidden="true">+</span>
