@@ -3,7 +3,7 @@ import { Badge } from "../components/Evidence.tsx";
 import { TermText } from "../components/Term.tsx";
 import { explainerBySlug, explainers, type Explainer } from "../data/explainers.ts";
 import { glossaryById } from "../data/glossary.ts";
-import { arrow, href, t, type Locale } from "../lib/i18n.ts";
+import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
 import { factorWeights, standings, xt, type Standing } from "../lib/learn.ts";
 import { rawMeta } from "../lib/meta.ts";
@@ -18,7 +18,10 @@ export const explainerParams = () => explainers.map((e) => ({ topic: e.slug }));
 export function explainerMeta(locale: Locale, slug: string) {
   const e = explainerBySlug[slug];
   if (!e) return {};
-  return rawMeta(locale, `/learn/${slug}/`, xt(locale, e.headline), xt(locale, e.summary));
+  return rawMeta(locale, `/learn/${slug}/`, xt(locale, e.headline), xt(locale, e.summary), {
+    url: "/og.png",
+    alt: t(locale, msg("Basis — Technology, translated. What phone specs actually change.")),
+  });
 }
 
 /** How many phones to show at each end of a factor's list. */
