@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { href } from "../lib/i18n.ts";
+import { explainers } from "../data/explainers.ts";
 import { featuredPairs, pairSlug, phones } from "../lib/phones.ts";
 import { SITE } from "../lib/site.ts";
 
@@ -15,9 +16,10 @@ function both(path: string, lastModified?: string): MetadataRoute.Sitemap {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "phones/", "best/", "compare/", "upgrade/", "translate/", "evidence/", "find-my-phone/", ...(SITE.askBasis ? ["ask/"] : []), "methodology/", "glossary/", "sources/", "about/", "contact/", "privacy/", "terms/", "cookies/"];
+  const staticPaths = ["", "phones/", "best/", "compare/", "upgrade/", "translate/", "evidence/", "find-my-phone/", ...(SITE.askBasis ? ["ask/"] : []), "methodology/", "learn/", "glossary/", "sources/", "about/", "contact/", "privacy/", "terms/", "cookies/"];
   return [
     ...staticPaths.flatMap((p) => both(`/${p}`)),
+    ...explainers.flatMap((e) => both(`/learn/${e.slug}/`)),
     ...phones.flatMap((p) => both(`/phones/${p.identity.slug}/`, `${p.analysisUpdated}-01`)),
     ...featuredPairs().flatMap(([a, b]) => both(`/vs/${pairSlug(a, b)}/`, `${[a.analysisUpdated, b.analysisUpdated].sort().reverse()[0]}-01`)),
   ];

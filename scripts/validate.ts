@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { phones } from "../data/phones/index.ts";
 import { FEATURED_PAIRS } from "../data/featured-pairs.ts";
-import { glossary } from "../data/glossary.ts";
+import { explainers, explainerTexts } from "../data/explainers.ts";
+import { glossary, glossaryById } from "../data/glossary.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { rateFactor, scorePhone } from "../lib/scoring.ts";
 import { CATEGORY_IDS, EVIDENCE_TYPES, FACTOR_KEYS } from "../lib/types.ts";
@@ -235,6 +236,28 @@ for (const p of phones) {
 // glossary
 for (const g of glossary) {
   if (!filled(g.term) || !filled(g.definition) || !filled(g.whyYouCare)) err("glossary", `entry ${g.id} incomplete`);
+}
+
+// explainers (/learn/): every link must resolve, and each factor is explained on exactly one page
+{
+  const slugs = new Set<string>();
+  const covered = new Map<string, string>();
+  for (const e of explainers) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.slug)) err("explainers", `${e.slug}: slug must be lowercase words joined by hyphens`);
+    if (slugs.has(e.slug)) err("explainers", `${e.slug}: duplicate slug`);
+    slugs.add(e.slug);
+    if (!(e.group in GROUPS)) err("explainers", `${e.slug}: unknown group ${e.group}`);
+    if (!e.factors.length) err("explainers", `${e.slug}: no factors`);
+    for (const k of e.factors) {
+      if (!(k in FACTORS)) err("explainers", `${e.slug}: unknown factor ${k}`);
+      else if (covered.has(k)) err("explainers", `${e.slug}: factor ${k} is already explained by ${covered.get(k)}`);
+      else covered.set(k, e.slug);
+    }
+    for (const id of e.glossary) if (!glossaryById[id]) err("explainers", `${e.slug}: unknown glossary term ${id}`);
+    for (const [where, s] of explainerTexts(e)) if (!filled(s)) err("explainers", `${where} is empty`);
+    if (!e.plain.length || !e.enthusiast.length) err("explainers", `${e.slug}: needs plain and enthusiast text`);
+  }
+  for (const e of explainers) for (const r of e.related) if (!slugs.has(r) || r === e.slug) err("explainers", `${e.slug}: bad related explainer ${r}`);
 }
 
 for (const w of warnings) console.log(w);
