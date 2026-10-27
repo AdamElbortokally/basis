@@ -1,7 +1,8 @@
 // Scoring tests: rubric math on a synthetic fixture, then a run over real phones.
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
-import { FACTORS } from "../lib/rubrics.ts";
+import { FACTORS, GROUPS } from "../lib/rubrics.ts";
+import { diffStates, statesOf } from "../lib/changelog.ts";
 import { MIN_COVERAGE, classOf, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
 import { matchPhones } from "../lib/matcher.ts";
 import { compare, withinMargin } from "../lib/compare.ts";
@@ -148,5 +149,27 @@ for (const [a, b] of allPairs())
     if (q.a.confident !== null && q.b.confident !== null && Math.round(Math.abs(q.a.confident - q.b.confident) * 10) >= 3)
       assert.notEqual(q.winner, "tie", `${pairSlug(a, b)} ${q.id}: a lead of 0.3 or more must name a winner`);
 console.log("✓ margin: leads of 0.3 or more always name a winner");
+
+// 9. Changelog: new evidence is logged as evidence, a rubric change as a method change, nothing else moves.
+{
+  const before = statesOf(phones);
+  assert.deepEqual(diffStates(before, statesOf(phones), "2026-01-01"), [], "no change, no entries");
+  const p = phones.find((x) => x.factors["independent-camera-score"]?.evidence === "Data pending")!;
+  const withTest = { ...p, factors: { ...p.factors, "independent-camera-score": { ...p.factors["display-size"]!, measure: 140 } } };
+  const ev = diffStates(before, statesOf(phones.map((x) => (x === p ? withTest : x))), "2026-01-01");
+  assert.equal(ev.length, 1);
+  assert.ok(ev[0].type === "evidence" && ev[0].phone === p.identity.slug && ev[0].factors[0].key === "independent-camera-score" && ev[0].factors[0].to === 140);
+  const w = GROUPS.photography.factors[0];
+  const saved = w.weight;
+  w.weight = saved + 20;
+  try {
+    const m = diffStates(before, statesOf(phones), "2026-01-01");
+    assert.ok(m.length === 1 && m[0].type === "method" && m[0].phones.length > 0, "a weight change is one method entry");
+    assert.ok(m[0].type === "method" && m[0].phones.every((x) => x.scores.some((s) => s.field === "photography" || s.field === "overall" || s.field === "coverage")));
+  } finally {
+    w.weight = saved;
+  }
+}
+console.log("✓ changelog: evidence and method changes are told apart");
 
 console.log("\nAll scoring tests passed.");

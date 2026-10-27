@@ -22,8 +22,19 @@ run npm run build (all checks must pass)   + summary of sources
 - A phone is only added once it has actually been **released**, never from leaks or announcements alone (the build enforces this).
 - Anything that can't be sourced stays "Data pending" and shows as such on the site.
 - Every new phone, and every English sentence that changed, also needs its Arabic in `data/phones-ar/` (see `ADDING-A-PHONE.md`). The build warns about untranslated sentences.
+- Every change that moves a score is logged on the public **What changed** page (`/changes/`, RSS at `/changes/feed.xml`). See below.
 - You review the pull request and merge it. You can switch to auto-merge later if you trust the results, but reviewing a few first is wise.
+
+## The "What changed" log
+
+Scores move whenever evidence or the method changes, so every move is logged with its date and reason.
+
+- **When:** after changing anything in `data/phones/` or `lib/rubrics.ts` / `lib/scoring.ts`, run `npm run changelog` before `npm run build`, and commit `data/changelog.ts` and `data/changelog-snapshot.json` in the same PR. The build fails while the snapshot doesn't match the computed scores (`scripts/check-changelog.ts`, part of `npm run validate`), so a score can't change silently. The weekly update runs it once per PR, after the research is done.
+- **What it does:** `scripts/changelog.ts` compares every phone's computed scores and counted evidence with the snapshot and appends dated entries: *new phone*, *new evidence* / *evidence update* (which factors moved, and what that did to each area, the overall score and coverage), *removed*, and *method change* when scores moved without any change in evidence. When evidence and method change together, the old evidence is re-scored with the new method first, so each entry shows only its own part. It reads only the files in the repo, never the git history, so it works anywhere. The Vercel build doesn't run it.
+- **Method changes:** the script prints a warning when it finds one. Describe it in plain English in that entry's `note` in `data/changelog.ts` (or pass `--note "…"`), and add the Arabic to `lib/i18n-ar.ts`; the build checks the translation.
+- **Options:** `--date YYYY-MM-DD` (default: today, UTC). Entries are append-only; never edit the figures in them.
+- **History:** entries up to 25 October 2026 were rebuilt from the git history by `scripts/changelog-backfill.ts` (one-off; needs the full history). Its evidence entries are re-scored on the current rubric; its method entries use each version's own scoring code just before and after the change.
 
 ## Doing it by hand
 
-`npm run new-phone -- "Brand" "Model"`, fill it in, rename, build. See `ADDING-A-PHONE.md`.
+`npm run new-phone -- "Brand" "Model"`, fill it in, rename, `npm run changelog`, build. See `ADDING-A-PHONE.md`.

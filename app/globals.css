@@ -611,3 +611,30 @@ strong.provisional{color:var(--muted);font-style:italic}
 .lang-switch{font-size:13px;font-weight:600;color:var(--green);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .lang-switch:hover{border-color:var(--green)}
 [lang="ar"].lang-switch{font-family:"IBM Plex Sans Arabic",var(--sans)}
+/* What changed (/changes/): a dated log, one day per block */
+.change-day{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;border-top:1px solid var(--line);padding:32px 0}
+.change-day h2{font:500 28px/1.1 var(--serif);letter-spacing:-1px;margin:0;position:sticky;top:88px;align-self:start}
+.change-day h2 small{display:block;font:12px var(--sans);letter-spacing:0;color:var(--muted);margin-top:8px}
+.change-list{display:grid;gap:0}
+.change{border-top:1px solid var(--line);padding:16px 0 18px;scroll-margin-top:84px}
+.change:first-child{border-top:0;padding-top:0}
+.change:target{background:var(--tint);box-shadow:0 0 0 12px var(--tint)}
+.change-type{margin:0 0 4px;text-transform:uppercase;letter-spacing:1.1px;font-size:10px;font-weight:700;color:var(--green)}
+.change-method .change-type{color:var(--warn)}
+.change h3{font:500 21px/1.25 var(--serif);margin:0}
+.change h3 a:hover{color:var(--green)}
+.change-note{font:400 17px/1.45 var(--serif);max-width:720px;margin:8px 0 0}
+.change-fine{font-size:12px;color:var(--muted);margin:6px 0 0}
+.change-factors{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.change-factors li{padding:2px 0}
+.change-scores{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.change-scores li.move-up{color:var(--green)}
+.change-scores li.move-down{color:var(--warn)}
+.change details{margin-top:10px;border-bottom:0;border-top:1px solid var(--line)}
+.change summary{padding:10px 0;font-size:13px}
+.change-phones{list-style:none;padding:0;margin:0 0 6px}
+.change-phones li{border-top:1px solid var(--line);padding:10px 0}
+.change-phones b{font-weight:600;font-size:14px}
+.change-phones a:hover{color:var(--green)}
+.change-phones .change-scores{margin-top:4px}
+@media(max-width:760px){.change-day{grid-template-columns:1fr;gap:16px;padding:26px 0}.change-day h2{position:static;font-size:24px}}

@@ -7,6 +7,7 @@ import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/
 import { TermText } from "../components/Term.tsx";
 import { Usd } from "../components/Usd.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
+import { entrySummary, latestChange } from "../lib/changelog-text.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { sameForLess, supportOf } from "../lib/insights.ts";
 import { assessment, explanation, groupName } from "../lib/labels.ts";
@@ -57,6 +58,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
   const rivals = [...featured, ...sameClass].slice(0, 8);
   const support = supportOf(p, locale);
   const savings = sameForLess(base, phones);
+  const change = latestChange(p.identity.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -139,6 +141,14 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             <p className="updated">
               {T("Basis analysis updated {date}. Figures are not live and may change with new testing.", { date: formatMonth(p.analysisUpdated, locale) })}
             </p>
+            {change ? (
+              <p className="updated">
+                {T("Latest change ({date}):", { date: formatDate(change.entry.date, locale) })}{" "}
+                <a className="text-link" href={`${href(locale, "/changes/")}#${change.id}`}>
+                  {entrySummary(locale, change.entry)}
+                </a>
+              </p>
+            ) : null}
             <p className="hero-links">
               <a className="text-link" href="#fit">
                 {T("Match it to your priorities")} <span>↓</span>

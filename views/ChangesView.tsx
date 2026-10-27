@@ -1,0 +1,134 @@
+import { CHANGELOG } from "../data/changelog.ts";
+import type { ChangeEntry, ScoreMove } from "../lib/changelog.ts";
+import { changesNewestFirst, direction, entryTitle, factorMoveText, scoreMoveText, scoreValueText, typeLabel } from "../lib/changelog-text.ts";
+import { href, t, type Locale } from "../lib/i18n.ts";
+import { pageMeta } from "../lib/meta.ts";
+import { formatDate, getPhone } from "../lib/phones.ts";
+
+export const changesMeta = (locale: Locale) => {
+  const m = pageMeta(locale, "/changes/", {
+    title: "What changed — every score and evidence change on Basis",
+    description: "A dated public log of every Basis score that moved, and why: new phones, new test results, corrected evidence and changes to the scoring method.",
+    ogTitle: "What changed | Basis",
+    ogDescription: "Every score that moved on Basis, and why.",
+  });
+  return { ...m, alternates: { ...m.alternates, types: { "application/rss+xml": href(locale, "/changes/feed.xml") } } };
+};
+
+function Moves({ locale, scores, startOnly }: { locale: Locale; scores: ScoreMove[]; startOnly?: boolean }) {
+  if (!scores.length) return null;
+  return (
+    <ul className="change-scores">
+      {scores.map((s) => (
+        <li key={s.field} className={startOnly ? "" : `move-${direction(s)}`}>
+          {startOnly ? scoreValueText(locale, s) : scoreMoveText(locale, s)}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function PhoneLink({ locale, slug, name }: { locale: Locale; slug: string; name: string }) {
+  return getPhone(slug) ? <a href={href(locale, `/phones/${slug}/`)}>{name}</a> : <>{name}</>;
+}
+
+function Entry({ locale, e, id }: { locale: Locale; e: ChangeEntry; id: string }) {
+  return (
+    <article className={`change change-${e.type}`} id={id}>
+      <p className="change-type">{typeLabel(locale, e)}</p>
+      {e.type === "method" ? (
+        <>
+          <h3>{entryTitle(locale, e)}</h3>
+          {e.note ? <p className="change-note">{t(locale, e.note)}</p> : null}
+          {e.atTheTime ? <p className="change-fine">{t(locale, "Scores in this entry are as the method gave them just before and just after the change.")}</p> : null}
+          <details>
+            <summary>
+              {e.phones.length === 1 ? t(locale, "{n} phone's scores moved", { n: 1 }) : t(locale, "{n} phones' scores moved", { n: e.phones.length })} <span aria-hidden="true">+</span>
+            </summary>
+            <ul className="change-phones">
+              {e.phones.map((p) => (
+                <li key={p.phone}>
+                  <b>
+                    <PhoneLink locale={locale} slug={p.phone} name={p.name} />
+                  </b>
+                  <Moves locale={locale} scores={p.scores} />
+                </li>
+              ))}
+            </ul>
+          </details>
+        </>
+      ) : (
+        <>
+          <h3>
+            <PhoneLink locale={locale} slug={e.phone} name={entryTitle(locale, e)} />
+          </h3>
+          {e.type === "evidence" && e.factors.length ? (
+            <ul className="change-factors">
+              {e.factors.map((f) => (
+                <li key={f.key}>{factorMoveText(locale, f)}</li>
+              ))}
+            </ul>
+          ) : null}
+          {e.type === "evidence" && !e.factors.length ? <p className="change-fine">{t(locale, "No factor changed; the launch price, which sets the phones it is rated against, did.")}</p> : null}
+          {e.type !== "removed" ? <Moves locale={locale} scores={e.scores} startOnly={e.type === "added"} /> : null}
+        </>
+      )}
+    </article>
+  );
+}
+
+export function ChangesView({ locale }: { locale: Locale }) {
+  const list = changesNewestFirst();
+  const days: { date: string; items: typeof list }[] = [];
+  for (const item of list) {
+    const day = days.at(-1);
+    if (day?.date === item.entry.date) day.items.push(item);
+    else days.push({ date: item.entry.date, items: [item] });
+  }
+  const backfilled = CHANGELOG.filter((e) => e.commit);
+  const backfillEnd = backfilled.at(-1)?.date ?? null;
+  return (
+    <>
+      <section className="page-head section-shell">
+        <p className="eyebrow">{t(locale, "What changed")}</p>
+        <h1>{t(locale, "Every score that moved, and why.")}</h1>
+        <p className="lede">
+          {t(
+            locale,
+            "Scores on Basis change when new evidence arrives, when a figure is corrected and when the method changes. Each change is logged here, newest first, with the scores as each phone's own page shows them.",
+          )}
+        </p>
+        <p className="updated">
+          {t(locale, "{n} changes logged.", { n: CHANGELOG.length })}{" "}
+          <a className="text-link" href={href(locale, "/changes/feed.xml")}>
+            {t(locale, "Follow by RSS")}
+          </a>
+        </p>
+        {backfillEnd ? (
+          <p className="updated">
+            {t(
+              locale,
+              "Changes up to {date} were reconstructed from Basis's edit history. Their evidence entries are re-scored with the current method, so they match today's pages; method entries show the scores just before and after each change.",
+              { date: formatDate(backfillEnd, locale) },
+            )}
+          </p>
+        ) : null}
+      </section>
+      <section className="section-shell changes" style={{ paddingBottom: 80 }}>
+        {days.map((d) => (
+          <section className="change-day" key={d.date} id={d.date} aria-labelledby={`h-${d.date}`}>
+            <h2 id={`h-${d.date}`}>
+              <time dateTime={d.date}>{formatDate(d.date, locale)}</time>
+              <small>{d.items.length === 1 ? t(locale, "{n} change", { n: 1 }) : t(locale, "{n} changes", { n: d.items.length })}</small>
+            </h2>
+            <div className="change-list">
+              {d.items.map(({ entry, id }) => (
+                <Entry key={id} locale={locale} e={entry} id={id} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </section>
+    </>
+  );
+}
