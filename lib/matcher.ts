@@ -9,7 +9,7 @@
 // for the area it would lose on, and one gap doesn't knock an otherwise strong phone out.
 
 import { t, type Locale } from "./i18n.ts";
-import { localPrices, money } from "./prices.ts";
+import { MARKETS, localPrices, money, officialListing, type Market } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
 import { MIN_COVERAGE, scorePhone } from "./scoring.ts";
 import type { GroupScore } from "./scoring.ts";
@@ -61,6 +61,8 @@ export interface MatchFilters {
   maxDisplayIn?: number;
   /** Weight limit in grams, from the phone's listed weight (first figure). */
   maxWeightG?: number;
+  /** Only phones with an official brand-store page Basis tracks in this market (data/price-sources.ts). */
+  officialIn?: Market;
 }
 
 /** First number in a listed size/weight string, e.g. "6.78-inch LTPO" → 6.78, "211 g (…)" → 211. */
@@ -103,6 +105,8 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}, lo
     const price = phone.pricing.launchPriceUSD;
     if (filters.brands?.length && !filters.brands.includes(brand)) filteredOut.push({ phone, reason: t(locale, "not {brands}", { brands: filters.brands.map(cap).join(t(locale, " or ")) }) });
     else if (filters.excludeBrands?.includes(brand)) filteredOut.push({ phone, reason: t(locale, "you excluded {brand}", { brand: phone.identity.brand }) });
+    else if (filters.officialIn && !officialListing(phone.identity.slug, filters.officialIn))
+      filteredOut.push({ phone, reason: t(locale, "no official listing found in {country}", { country: t(locale, MARKETS[filters.officialIn].name) }) });
     else if (filters.budgetLocal && local(phone, filters.budgetLocal.currency)) {
       const lp = local(phone, filters.budgetLocal.currency)!;
       if (lp.price > filters.budgetLocal.amount)

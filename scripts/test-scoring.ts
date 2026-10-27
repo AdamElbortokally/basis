@@ -2,7 +2,10 @@
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS } from "../lib/rubrics.ts";
-import { MIN_COVERAGE, classOf, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import { LOCAL_VALUE_UNIT, MIN_COVERAGE, classOf, localValueRanking, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import type { LocalOffer } from "../lib/scoring.ts";
+import { PRICES_FRESH, officialListing } from "../lib/prices.ts";
+import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { matchPhones } from "../lib/matcher.ts";
 import { compare, withinMargin } from "../lib/compare.ts";
 import { allPairs, pairSlug } from "../lib/phones.ts";
@@ -148,5 +151,58 @@ for (const [a, b] of allPairs())
     if (q.a.confident !== null && q.b.confident !== null && Math.round(Math.abs(q.a.confident - q.b.confident) * 10) >= 3)
       assert.notEqual(q.winner, "tie", `${pairSlug(a, b)} ${q.id}: a lead of 0.3 or more must name a winner`);
 console.log("✓ margin: leads of 0.3 or more always name a winner");
+
+// 9. Value at local prices: overall points per fixed amount, cheapest in-stock configuration, solid scores only.
+{
+  const solid = phones.filter((p) => scorePhone(p).overall !== null);
+  const pending = phones.find((p) => scorePhone(p).overall === null);
+  assert.ok(solid.length >= 2 && pending, "need two phones with an overall score and one without");
+  const [a, b] = solid;
+  const offer = (slug: string, price: number, inStock = true, variant = "256 GB") =>
+    ({ slug, price, currency: "EGP", store: "Store", url: "https://example.com", variant, inStock, checked: "2026-10-01" }) as LocalOffer;
+  const offers = [
+    offer(a.identity.slug, 50_000, true, "512 GB"),
+    offer(a.identity.slug, 40_000), // cheapest in stock: the one used
+    offer(a.identity.slug, 20_000, false), // cheaper but out of stock: ignored
+    offer(b.identity.slug, 10_000, false), // only out of stock: left out
+    offer(pending!.identity.slug, 5_000), // priced but no overall score: never ranked
+  ];
+  const r = localValueRanking([a, b, pending!], offers, 10_000);
+  assert.equal(r.ranked.length, 1, "only the phone with a solid overall score and an in-stock price ranks");
+  assert.equal(r.ranked[0].offer.price, 40_000, "uses the cheapest in-stock configuration");
+  const oa = scorePhone(a).overall as number;
+  assert.equal(r.ranked[0].points, Math.round((100 * oa * 10_000) / 40_000) / 100, "points = overall ÷ (price ÷ unit)");
+  assert.deepEqual(r.unscored.map((u) => u.phone.identity.slug), [pending!.identity.slug], "an unscored priced phone is listed, not ranked");
+  // Halving the price doubles the points; order follows points.
+  const r2 = localValueRanking([a, b], [offer(a.identity.slug, 40_000), offer(b.identity.slug, 20_000)], 10_000);
+  for (let i = 1; i < r2.ranked.length; i++) assert.ok(r2.ranked[i - 1].points >= r2.ranked[i].points, "ranking follows points");
+  const ob = scorePhone(b).overall as number;
+  assert.equal(r2.ranked.find((x) => x.phone === b)?.points, Math.round((100 * ob * 10_000) / 20_000) / 100);
+  // Real data: every ranked phone has a solid overall score and a real in-stock price.
+  for (const unit of Object.keys(LOCAL_VALUE_UNIT)) {
+    const real = localValueRanking(phones, PRICES_FRESH.filter((p) => p.currency === unit), LOCAL_VALUE_UNIT[unit]);
+    for (const x of real.ranked) assert.ok(x.overall === scorePhone(x.phone).overall && x.offer.inStock && x.offer.currency === unit, `${x.phone.identity.slug}: local value row`);
+    for (const x of real.unscored) assert.equal(scorePhone(x.phone).overall, null);
+    console.log(`✓ value at local prices (${unit}): ${real.ranked.map((x) => `${x.phone.identity.slug} ${x.points}`).join(", ") || "none ranked"}`);
+  }
+}
+
+// 10. Official listings come only from the price-source list, with or without a current price.
+{
+  const src = PRICE_SOURCES[0];
+  assert.ok(officialListing(src.slug, src.market), "a phone with a price source is listed");
+  assert.equal(officialListing(src.slug, src.market, [src], [])?.checked, null, "listed even before any price is read");
+  assert.equal(officialListing(src.slug, src.market, [], []), null, "no price source, no listing");
+  for (const p of phones)
+    for (const m of ["EG", "SA"] as const)
+      assert.equal(officialListing(p.identity.slug, m) !== null, PRICE_SOURCES.some((s) => s.slug === p.identity.slug && s.market === m), `${p.identity.slug} ${m}: listing follows price sources`);
+  for (const m of ["EG", "SA"] as const) {
+    const res = matchPhones(phones, { photography: 3 }, { officialIn: m });
+    assert.ok(res.ranked.length > 0, `${m}: some phone is listed`);
+    for (const r of res.ranked) assert.ok(officialListing(r.phone.identity.slug, m), `${m}: ${r.phone.identity.slug} kept without a listing`);
+    assert.equal(res.ranked.length + res.filteredOut.length, phones.length);
+  }
+  console.log(`✓ official listings: ${PRICE_SOURCES.length} store pages, derived only from data/price-sources.ts; Find my phone filter keeps only listed phones`);
+}
 
 console.log("\nAll scoring tests passed.");

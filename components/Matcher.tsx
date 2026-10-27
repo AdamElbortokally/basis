@@ -6,6 +6,7 @@ import { href, msg, t } from "../lib/i18n.ts";
 import { groupName } from "../lib/labels.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { matchPhones } from "../lib/matcher.ts";
+import type { Market } from "../lib/prices.ts";
 import type { MatchFilters, Selection } from "../lib/matcher.ts";
 import { AnswerCard } from "./AnswerCard.tsx";
 import { NeedFinder } from "./NeedFinder.tsx";
@@ -20,6 +21,14 @@ const OPTIONS = [
   { value: 3, label: msg("Most important") },
 ];
 
+// Where the phone must have an official brand-store page Basis tracks. Separate from the header currency,
+// which only changes how prices are shown: switching to EGP should never silently hide phones.
+const MARKET_OPTIONS: { value: number; label: string; market?: Market }[] = [
+  { value: 0, label: msg("Anywhere") },
+  { value: 1, label: msg("Egypt"), market: "EG" },
+  { value: 2, label: msg("Saudi Arabia"), market: "SA" },
+];
+
 const HINTS: Record<PriorityId, string> = {
   photography: msg("Stills, zoom, low light"),
   video: msg("Frame rates, log/RAW, video tests"),
@@ -31,24 +40,34 @@ const HINTS: Record<PriorityId, string> = {
   value: msg("US launch price"),
 };
 
-function Segmented({ id, value, onChange }: { id: PriorityId; value: number; onChange: (v: number) => void }) {
+function Segmented({
+  label,
+  value,
+  onChange,
+  options = OPTIONS,
+}: {
+  label: string;
+  value: number;
+  onChange: (v: number) => void;
+  options?: { value: number; label: string }[];
+}) {
   const locale = useLocale();
   const rtl = locale === "ar";
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const onKey = (e: KeyboardEvent, i: number) => {
     let next = -1;
     // Right-to-left: the next option is to the left.
-    if (e.key === (rtl ? "ArrowLeft" : "ArrowRight") || e.key === "ArrowDown") next = (i + 1) % OPTIONS.length;
-    if (e.key === (rtl ? "ArrowRight" : "ArrowLeft") || e.key === "ArrowUp") next = (i - 1 + OPTIONS.length) % OPTIONS.length;
+    if (e.key === (rtl ? "ArrowLeft" : "ArrowRight") || e.key === "ArrowDown") next = (i + 1) % options.length;
+    if (e.key === (rtl ? "ArrowRight" : "ArrowLeft") || e.key === "ArrowUp") next = (i - 1 + options.length) % options.length;
     if (next >= 0) {
       e.preventDefault();
-      onChange(OPTIONS[next].value);
+      onChange(options[next].value);
       refs.current[next]?.focus();
     }
   };
   return (
-    <div className="seg" role="radiogroup" aria-label={t(locale, "Importance of {name}", { name: groupName(locale, id) })}>
-      {OPTIONS.map((o, i) => (
+    <div className="seg" role="radiogroup" aria-label={label}>
+      {options.map((o, i) => (
         <button
           key={o.value}
           ref={(el) => {
@@ -83,6 +102,9 @@ export function Matcher({
   const locale = useLocale();
   const [sel, setSel] = useState<Selection>(initial);
   const [filters, setFilters] = useState<MatchFilters>({});
+  const [officialIn, setOfficialIn] = useState<Market | undefined>(undefined);
+  // The text box and sliders replace `filters` wholesale; the store-listing choice is its own control and survives that.
+  const answerFilters = useMemo(() => (officialIn ? { ...filters, officialIn } : filters), [filters, officialIn]);
   const [triggers, setTriggers] = useState<Partial<Record<PriorityId, string>>>({});
   const [tuneOpen, setTuneOpen] = useState(false);
   const [adjusted, setAdjusted] = useState(false);
@@ -111,7 +133,7 @@ export function Matcher({
               </small>
             </span>
             <Segmented
-              id={id}
+              label={t(locale, "Importance of {name}", { name: groupName(locale, id) })}
               value={sel[id] ?? 0}
               onChange={(v) => {
                 setSel((s) => ({ ...s, [id]: v }));
@@ -144,7 +166,28 @@ export function Matcher({
             </summary>
             {sliders}
           </details>
-          <AnswerCard phones={phones} selection={sel} filters={filters} triggers={triggers} onFiltersChange={setFilters} />
+          <div className="prio-row official-row">
+            <span className="name">
+              {t(locale, "Listed on an official brand store in")}
+              <small>{t(locale, "From the official store pages Basis checks for prices. Not being listed here doesn't mean a phone isn't sold there.")}</small>
+            </span>
+            <Segmented
+              label={t(locale, "Listed on an official brand store in")}
+              options={MARKET_OPTIONS}
+              value={MARKET_OPTIONS.find((o) => o.market === officialIn)?.value ?? 0}
+              onChange={(v) => setOfficialIn(MARKET_OPTIONS.find((o) => o.value === v)?.market)}
+            />
+          </div>
+          <AnswerCard
+            phones={phones}
+            selection={sel}
+            filters={answerFilters}
+            triggers={triggers}
+            onFiltersChange={({ officialIn: market, ...rest }) => {
+              setFilters(rest);
+              setOfficialIn(market);
+            }}
+          />
         </NeedFinder>
       </div>
     );

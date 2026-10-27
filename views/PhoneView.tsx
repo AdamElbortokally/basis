@@ -15,7 +15,7 @@ import { assessment, explanation, groupName } from "../lib/labels.ts";
 import { fullyArabic, localizePhone } from "../lib/localize.ts";
 import { rawMeta } from "../lib/meta.ts";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
-import { MARKETS, MAX_PRICE_AGE_DAYS, localPrices, money, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
+import { MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
 import { rich } from "../lib/rich.tsx";
 import { MIN_COVERAGE, classOf, scorePhone } from "../lib/scoring.ts";
 import { SITE } from "../lib/site.ts";
@@ -198,6 +198,22 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                     return (
                       <div key={m}>
                         <b>{T(MARKETS[m].name)}</b>
+                        {(() => {
+                          // Availability comes only from the official store pages Basis checks, never from notes.
+                          const listing = officialListing(p.identity.slug, m);
+                          const text = listingText(p, m, locale, (d) => formatDate(d, locale));
+                          return (
+                            <small className={`listing-line${listing ? " listed" : ""}`}>
+                              {listing ? (
+                                <a href={listing.url} target="_blank" rel="noopener noreferrer">
+                                  {text}
+                                </a>
+                              ) : (
+                                text
+                              )}
+                            </small>
+                          );
+                        })()}
                         {list.length ? (
                           list.map((x) => {
                             const drop = priceDrop(x);

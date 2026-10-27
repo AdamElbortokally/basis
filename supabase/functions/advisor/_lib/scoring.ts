@@ -186,3 +186,56 @@ export function assessmentLabel(score: number | null, ready?: { areasReady: numb
   if (score >= 5) return "Mixed on evidence so far";
   return "Limited on evidence so far";
 }
+
+// Value at local prices: the full-market overall score per fixed amount of a market's currency, at the
+// phone's current official-store price. Pure: the caller passes the dated prices (lib/prices.ts decides
+// which are fresh); this file reads no price data itself. The overall score leaves out the Value group,
+// so the launch price is not counted twice.
+
+/** A price read from an official store, in the shape lib/prices.ts keeps (structural, so this file stays self-contained). */
+export interface LocalOffer {
+  slug: string;
+  price: number;
+  currency: string;
+  store: string;
+  url: string;
+  variant: string;
+  inStock: boolean;
+  checked: string;
+}
+
+/** Points are counted per this much of each currency: 10,000 EGP and 1,000 SAR are each a few hundred dollars. */
+export const LOCAL_VALUE_UNIT: Record<string, number> = { EGP: 10_000, SAR: 1_000 };
+
+export interface LocalValueRow {
+  phone: PhoneData;
+  /** Full-market overall score (every use case has solid evidence). */
+  overall: number;
+  /** The cheapest configuration in stock: the one the ranking uses. */
+  offer: LocalOffer;
+  /** overall ÷ (price ÷ unit), to two decimals. */
+  points: number;
+  unit: number;
+}
+
+/**
+ * Ranks phones by overall score per `unit` of local currency at their cheapest in-stock official price.
+ * Only phones with a solid full-market overall score rank; phones with a current price but no overall
+ * score are returned separately (never ranked), and phones with only out-of-stock listings are left out.
+ * Ties on points go to the higher overall score, then the lower price.
+ */
+export function localValueRanking(phones: PhoneData[], offers: LocalOffer[], unit: number) {
+  const ranked: LocalValueRow[] = [];
+  const unscored: { phone: PhoneData; offer: LocalOffer }[] = [];
+  for (const phone of phones) {
+    const offer = offers
+      .filter((o) => o.slug === phone.identity.slug && o.inStock && o.price > 0)
+      .sort((a, b) => a.price - b.price)[0];
+    if (!offer) continue;
+    const overall = scorePhone(phone, "market").overall;
+    if (overall === null) unscored.push({ phone, offer });
+    else ranked.push({ phone, overall, offer, unit, points: Math.round((100 * overall * unit) / offer.price) / 100 });
+  }
+  ranked.sort((a, b) => b.points - a.points || b.overall - a.overall || a.offer.price - b.offer.price);
+  return { ranked, unscored };
+}
