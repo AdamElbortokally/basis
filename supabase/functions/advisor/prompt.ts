@@ -19,29 +19,33 @@ export type Message = { role: "user" | "assistant"; content: string };
 export const REQUEST_LIMIT = 8_000;
 export const ANSWER_TOKENS = 500;
 export const MAX_QUESTION = 600;
-// A 600-character Arabic question is about 360 by the estimate below (200 real).
+// A 600-character Arabic question is about 340 by the estimate below (about 180 real).
 export const MAX_QUESTION_TOKENS = 360;
 export const MAX_HISTORY = 6;
 export const MAX_HISTORY_CHARS = 1500;
 // All history together, so a long conversation can't push a request past the limit. Counted in tokens,
-// since Arabic costs more per character than English.
+// since Arabic costs more per character than English. Enough for the last question and answer (an Arabic
+// pair of a few lines is about 250); each extra phone costs the Arabic prompt about 80, so lowering this
+// buys catalogue room.
 export const MAX_HISTORY_TOKENS = 500;
 // The chat format's own tokens: gpt-oss's built-in system header (about 50: date, reasoning level, channels)
 // and a few markers around each message (about 4), with room to spare.
 export const FORMAT_TOKENS = 100 + (MAX_HISTORY + 2) * 6;
-// On top of the estimate's own slack (about 15% over the real count for these prompts).
+// On top of the estimate's own slack (about 28% over the real count for these prompts in total).
 export const MARGIN_TOKENS = 150;
 /** The most a system prompt may cost, so the largest possible request still fits. */
 export const PROMPT_BUDGET = REQUEST_LIMIT - ANSWER_TOKENS - MAX_QUESTION_TOKENS - MAX_HISTORY_TOKENS - FORMAT_TOKENS - MARGIN_TOKENS;
 
 const ARABIC = /\p{Script=Arabic}/u;
 /**
- * A conservative token count: Latin letters at 3 characters a token, digits, spaces and punctuation at 1.5,
- * Arabic letters at 1.8, anything else (emoji, other scripts) a whole token each. Calibrated on o200k (the
- * gpt-oss tokenizer) over these prompts' rules, rankings, catalog lines and notes in both languages: it
- * came out above the real count for every one of 207 pieces, by at least 7%.
+ * A conservative token count, by runs: a Latin word at 3.5 letters a token, digits at 3, ASCII punctuation at
+ * 2, an Arabic word at (letters + 1.5) / 2.5, and anything else (emoji, other scripts) a token per UTF-16 unit.
+ * Calibrated on o200k (the gpt-oss tokenizer) over 292 pieces of these prompts (rules, example, every
+ * ranking and catalog line, every note, both languages): never below the real count, about 28% over in total.
+ * Text built to defeat it (one Arabic letter repeated hundreds of times) can still be undercounted; that only
+ * fails the sender's own request.
  */
-export const RATES = { latin: 3.5, arabic: 2.2, punct: 2 };
+export const RATES = { latin: 3.5, arabic: 2.5, arabicPad: 1.5, punct: 2 };
 export const estimateTokens = (s: string) => {
   let n = 0;
   // Runs of Latin letters, digits, basic Arabic letters, spaces, ASCII punctuation; else one character.
@@ -54,7 +58,7 @@ export const estimateTokens = (s: string) => {
     else if (ARABIC.test(run)) {
       // Arabic presentation forms (never typed normally) cost up to 3 tokens each.
       const forms = [...run].filter((ch) => ch.charCodeAt(0) >= 0xfb50).length;
-      n += Math.ceil((run.length - forms) / RATES.arabic) + 3 * forms;
+      n += Math.ceil((run.length - forms + RATES.arabicPad) / RATES.arabic) + 3 * forms;
     } else n += run.length; // emoji (two UTF-16 units), other scripts
   }
   return n;
@@ -73,9 +77,30 @@ export function trimHistory(raw: unknown): Message[] {
     .filter((m): m is Message => !!m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.length > 0)
     .slice(-MAX_HISTORY)
     .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_HISTORY_CHARS) }));
-  while (history.reduce((n, m) => n + estimateTokens(m.content), 0) > MAX_HISTORY_TOKENS) history.shift();
+  const cost = () => history.reduce((n, m) => n + estimateTokens(m.content), 0);
+  while (history.length > 2 && cost() > MAX_HISTORY_TOKENS) history.shift();
   while (history.length && history[0].role !== "user") history.shift();
-  return history;
+  // The latest question and answer alone can still be over (a long answer): keep both, shortening the
+  // answer first, so a follow-up never loses its context entirely.
+  for (const m of [...history].reverse()) {
+    const over = cost() - MAX_HISTORY_TOKENS;
+    if (over <= 0) break;
+    m.content = shorten(m.content, estimateTokens(m.content) - over);
+  }
+  const kept = history.filter((m) => m.content);
+  return kept[0]?.role === "user" ? kept : kept.slice(1);
+}
+
+/** The longest start of `s` within `tokens` estimated tokens. */
+function shorten(s: string, tokens: number) {
+  let lo = 0;
+  let hi = s.length;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (estimateTokens(s.slice(0, mid)) <= tokens) lo = mid;
+    else hi = mid - 1;
+  }
+  return s.slice(0, lo);
 }
 
 // ---- The prompts.
@@ -195,12 +220,12 @@ function example(lang: Lang, d: Detail) {
 - Battery 9.6/10, the highest score in the catalog.
 ${d.bestFor ? "- Best for: long days away from a charger." : "- Travel 8.1/10."}
 - $799 US launch price.
-${d.weaknesses.size ? "Trade-off: it runs hot under heavy gaming." : "Trade-off: the catalog lists no weakness for it."}`;
+${d.weaknesses.size ? "Trade-off: it runs hot under heavy gaming." : "Trade-off: its weaknesses aren't listed here; see its page on Basis."}`;
   return `[[example-phone]] يملك أفضل عمر بطارية مقيس في Basis.
 - بطارية 9.6/10، أعلى تقييم في الكتالوج.
 ${d.bestFor ? "- الأفضل لـ: الأيام الطويلة بعيدًا عن الشاحن." : "- سفر 8.1/10."}
 - سعر الإطلاق في الولايات المتحدة $799.
-${d.weaknesses.size ? "المقابل: يسخن تحت ضغط الألعاب الثقيلة." : "المقابل: لا يذكر الكتالوج نقطة ضعف له."}`;
+${d.weaknesses.size ? "المقابل: يسخن تحت ضغط الألعاب الثقيلة." : "المقابل: نقاط ضعفه غير مذكورة هنا؛ راجع صفحته على Basis."}`;
 }
 
 function build(phones: PhoneData[], rankingLines: string, catalog: string, lang: Lang, d: Detail) {
@@ -221,7 +246,7 @@ Rules:
 - Prices are US launch prices in dollars. ${q(L.noPrice)}: no official launch price, so it can't be checked against a budget. ${q(`${L.about} $X (${L.from} GBP)`)}: an official non-US price converted, including local taxes. Local shop prices differ.
 - Name a phone only by copying its [[link]] exactly, e.g. [[pixel-10-pro]]; the link shows the name, so don't write the name or the word "link".
 - For a phone not in the catalog, say Basis hasn't analysed it yet and offer the closest catalog phone. For questions not about phones, say you only help with phones Basis has analysed.
-- Format: one short answer sentence, 2–4 lines starting "- ", then one line starting ${q(L.tradeOff)} that restates the phone's listed weakness (or says the catalog lists none). Never state a weakness the catalog doesn't. Plain text: no bold, asterisks, headings or tables.
+- Format: one short answer sentence, 2–4 lines starting "- ", then one line starting ${q(L.tradeOff)} that restates the phone's listed weakness (if its line shows none, say its weaknesses aren't listed here and to see its page on Basis; never imply it has none). Never state a weakness the catalog doesn't. Plain text: no bold, asterisks, headings or tables.
 ${language}
 
 Example answer:

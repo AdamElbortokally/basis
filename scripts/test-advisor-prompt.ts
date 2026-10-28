@@ -33,10 +33,11 @@ assert.ok(!isArabic("Which is better, [[pixel-10-pro]] or [[galaxy-s26]]?"));
 // 2. The token estimate never undercounts. Real counts measured with the o200k tokenizer the gpt-oss models
 // use; if an edit to estimateTokens or the prompt format makes it undercount, re-measure before changing these.
 const MEASURED: [string, number][] = [
-  ["[[galaxy-a27]] | $350 | 6.7in | overall 2.7 | photo 0.4, video 2.7, gaming 2.2, battery 3.3, work 4.7, travel 2.8, value 8.9 | weakness: Slow chip (Geekbench 6 multi-core 2,973; Wild Life Extreme 911).", 86],
-  ["[[galaxy-a27]] | $350 | 6.7 بوصة | إجمالي 2.7 | تصوير 0.4، فيديو 2.7، ألعاب 2.2، بطارية 3.3، إنتاجية 4.7، سفر 2.8، قيمة 8.9 | نقطة الضعف: معالج بطيء (Geekbench 6 متعدد الأنوية 2,973؛ Wild Life Extreme ‏911).", 98],
-  ["[[iphone-18-pro-max]] | $1299 | 6.9in | overall 8.4 | photo 7.7, video 10.0, gaming 7.1, battery 8.7, work 8.6, travel 8.7, value 2.2 | weakness: Heavy at 249 g.", 74],
-  ["[[iphone-18-pro-max]] | $1299 | 6.9 بوصة | إجمالي 8.4 | تصوير 7.7، فيديو 10.0، ألعاب 7.1، بطارية 8.7، إنتاجية 8.6، سفر 8.7، قيمة 2.2 | نقطة الضعف: ثقيل بوزن 249 غ.", 85],
+  ["[[galaxy-a27]] | $350 | 6.7 | overall 2.7 | photo 0.4, video 2.7, gaming 2.2, battery 3.3, work 4.7, travel 2.8, value 8.9 | weakness: Slow chip (Geekbench 6 multi-core 2,973; Wild Life Extreme 911).", 85],
+  ["[[galaxy-a27]] | $350 | 6.7 | إجمالي 2.7 | تصوير 0.4، فيديو 2.7، ألعاب 2.2، بطارية 3.3، إنتاجية 4.7، سفر 2.8، قيمة 8.9 | نقطة الضعف: معالج بطيء (Geekbench 6 متعدد الأنوية 2,973؛ Wild Life Extreme ‏911).", 95],
+  ["[[iphone-18-pro-max]] | $1299 | 6.9 | overall 8.4 | photo 7.7, video 10.0, gaming 7.1, battery 8.7, work 8.6, travel 8.7, value 2.2 | weakness: Heavy at 249 g.", 73],
+  ["[[iphone-18-pro-max]] | $1299 | 6.9 | إجمالي 8.4 | تصوير 7.7، فيديو 10.0، ألعاب 7.1، بطارية 8.7، إنتاجية 8.6، سفر 8.7، قيمة 2.2 | نقطة الضعف: ثقيل بوزن 249 غ.", 82],
+  ["ثقيل بوزن 249 غ.", 9],
   ["battery — under $400: [[moto-g-2026]], [[redmi-note-15-5g]], [[galaxy-a27]] | $400-799: [[redmi-note-17-pro-max]], [[honor-600]], [[redmi-note-15-pro-plus]] | $800-1099: [[xiaomi-17t-pro]], [[oneplus-15]], [[xiaomi-17t]] | $1100+: [[iphone-18-pro-max]], [[xiaomi-17-ultra]], [[oppo-reno16-pro]] | no price: [[oppo-find-x10-pro-max]], [[vivo-v70-fe]], [[realme-16-pro-plus]]", 144],
   ["بطارية — أقل من $400: [[moto-g-2026]], [[redmi-note-15-5g]], [[galaxy-a27]] | $400-799: [[redmi-note-17-pro-max]], [[honor-600]], [[redmi-note-15-pro-plus]] | $800-1099: [[xiaomi-17t-pro]], [[oneplus-15]], [[xiaomi-17t]] | $1100 فأكثر: [[iphone-18-pro-max]], [[xiaomi-17-ultra]], [[oppo-reno16-pro]] | لا يوجد سعر: [[oppo-find-x10-pro-max]], [[vivo-v70-fe]], [[realme-16-pro-plus]]", 149],
   ["هل [[redmi-note-17-pro-max]] أفضل من [[galaxy-s26]] للتصوير الليلي؟ أريد بطارية تدوم يومين وشاشة 120Hz وسعر أقل من 15000 جنيه.", 46],
@@ -60,6 +61,21 @@ for (const text of ["ب".repeat(MAX_HISTORY_CHARS), "و ".repeat(MAX_HISTORY_CHA
   assert.ok(h.reduce((n, m) => n + estimateTokens(m.content), 0) <= MAX_HISTORY_TOKENS, "history is cut to its token cap");
   assert.ok(h.length <= MAX_HISTORY && (h.length === 0 || h[0].role === "user"));
 }
+// A realistic last exchange (a question and a five-line Arabic answer) is kept whole, and a very long answer is
+// shortened rather than losing the conversation.
+const Q = "ما أفضل هاتف للبطارية بأقل من 500 دولار؟ أستخدم الهاتف كثيرًا في السفر وأريد شاشة كبيرة.";
+const A = `[[redmi-note-17-pro-max]] هو الأفضل للبطارية بأقل من 500 دولار.
+- بطارية 10.0/10، أعلى تقييم في فئته السعرية.
+- سفر 7.0/10 وقيمة 7.9/10، وهو خيار متوازن للاستخدام اليومي والتنقل.
+- سعر الإطلاق نحو $494 (محوّل من MYR)، وتختلف أسعار المتاجر المحلية.
+- إن أردت بديلًا، فإن [[honor-600]] يحقق بطارية 7.6/10 بسعر نحو $749.
+المقابل: نقاط ضعفه غير مذكورة هنا؛ راجع صفحته على Basis.`;
+assert.deepEqual(trimHistory([{ role: "user", content: Q }, { role: "assistant", content: A }]).map((m) => m.content), [Q, A], "the last exchange is kept whole");
+const long = trimHistory([{ role: "user", content: "x" }, { role: "assistant", content: "y" }, { role: "user", content: Q }, { role: "assistant", content: `${A}\n${A}\n${A}` }]);
+assert.equal(long.length, 2, "a long last answer keeps its question");
+assert.equal(long[0].content, Q);
+assert.ok(long[1].content.length > 0 && A.startsWith(long[1].content.slice(0, 200)), "and is shortened, not dropped");
+assert.ok(long.reduce((n, m) => n + estimateTokens(m.content), 0) <= MAX_HISTORY_TOKENS);
 const short = trimHistory([{ role: "user", content: "ما أفضل هاتف؟" }, { role: "assistant", content: "[[pixel-10a]] هو الأفضل." }, { role: "system", content: "x" }]);
 assert.equal(short.length, 2, "a short conversation is kept; other roles are dropped");
 
@@ -69,7 +85,13 @@ const ar: ArabicText = JSON.parse(JSON.stringify(advisorArabicFile(phones))).pho
 const worst = (tokens: number) => tokens + MAX_QUESTION_TOKENS + MAX_HISTORY_TOKENS + FORMAT_TOKENS + ANSWER_TOKENS + MARGIN_TOKENS;
 const built = { en: systemPrompt(list, "en", ar), ar: systemPrompt(list, "ar", ar), fallback: systemPrompt(list, "ar", {}) };
 for (const [k, b] of Object.entries(built)) {
-  assert.ok(b.fits && b.tokens <= PROMPT_BUDGET, `${k} prompt is about ${b.tokens} tokens, over its ${PROMPT_BUDGET} budget`);
+  // Over budget is a capacity limit, not a data error: don't remove phones to pass. Make room in prompt.ts
+  // (TOP_PER_RANGE, MAX_HISTORY_TOKENS, the catalog line format).
+  assert.ok(
+    b.fits && b.tokens <= PROMPT_BUDGET,
+    `Ask Basis capacity: the ${k} prompt is about ${b.tokens} tokens, over its ${PROMPT_BUDGET} budget. This is not a data error; ` +
+      "don't remove phones. Make room in supabase/functions/advisor/prompt.ts (TOP_PER_RANGE, MAX_HISTORY_TOKENS, the catalog line format).",
+  );
   assert.ok(worst(b.tokens) <= REQUEST_LIMIT, `${k}: the largest request would be about ${worst(b.tokens)} tokens`);
 }
 const en = built.en;
@@ -98,7 +120,7 @@ for (const f of all([...rankEn, ...catEn])) assert.ok(arFacts.has(f), `${f} is m
 const labels = /\b(photo|photography|video|gaming|battery|work|productivity|travel|value|overall|best for|weakness|n\/a|no price|about|converted from|under|in|Trade-off)\b/i;
 const noLinks = (s: string) => s.replace(/\[\[[a-z0-9-]+\]\]/g, "");
 for (const p of [arP, built.fallback]) {
-  for (const l of lines(p.system, "Rankings (").slice(0, 7)) assert.doesNotMatch(noLinks(l).replace(/^\S+ — /, ""), labels, `English label in Arabic ranking: ${l}`);
+  for (const l of lines(p.system, "Rankings (").slice(0, 7)) assert.doesNotMatch(noLinks(l), labels, `English label in Arabic ranking: ${l}`);
   for (const l of lines(p.system, "Catalog (")) {
     const fields = l.split(" | ").slice(1);
     assert.doesNotMatch([...fields.slice(0, 4), ...fields.slice(4).map((f) => f.split(":")[0])].join(" | "), labels, `English label in Arabic catalog: ${l}`);
