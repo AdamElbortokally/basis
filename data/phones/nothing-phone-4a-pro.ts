@@ -396,7 +396,7 @@ const phone: PhoneData = {
     frame: "#B8BCC2",
     back: "#D3D6DA",
     backAccent: "#9EA3AA",
-    camera: "corner-square",
+    camera: "island-wide",
     screen: ["#141414", "#5A5A5A", "#E4E4E4"],
   },
 };

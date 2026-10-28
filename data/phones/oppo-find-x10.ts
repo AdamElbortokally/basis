@@ -490,7 +490,7 @@ const phone: PhoneData = {
     frame: "#C9A08A",
     back: "#E3B9A3",
     backAccent: "#B58670",
-    camera: "circle",
+    camera: "island-3",
     screen: ["#1A1410", "#7A5A3A", "#E8C9A0"],
   },
 };

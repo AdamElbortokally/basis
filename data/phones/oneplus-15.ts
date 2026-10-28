@@ -587,7 +587,7 @@ const phone: PhoneData = {
     frame: "#3a3a3c",
     back: "#1c1c1e",
     backAccent: "#2c2c2e",
-    camera: "corner-square",
+    camera: "island-3",
     screen: ["#0f1a2e", "#3b2a5c", "#c27a4a"],
   },
 };

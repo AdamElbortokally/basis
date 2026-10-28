@@ -463,7 +463,7 @@ const phone: PhoneData = {
     frame: "#B9B3A6",
     back: "#E8E2D4",
     backAccent: "#C9C1AE",
-    camera: "island-wide",
+    camera: "island-3",
     lenses: 2,
     screen: ["#1A1A22", "#7A5A3A", "#F0D9B8"],
   },

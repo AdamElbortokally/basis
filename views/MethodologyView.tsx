@@ -94,7 +94,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         <h3 id="prices">{T("Local prices and currencies")}</h3>
         <p>
           {T(
-            "Choose SAR or EGP in the header to see prices for Saudi Arabia or Egypt. Basis shows a local price only when it comes from the brand's own official store: every time the site updates (at least daily), it reads the price that store page publishes in its structured product data for each configuration (256 GB, 512 GB…), and records the date. It only reads pages the store's robots.txt allows, and never shops, marketplaces or forums. A price that hasn't been re-confirmed for three weeks is hidden.",
+            "Choose SAR or EGP in the header to see prices for Saudi Arabia or Egypt. Basis shows a local price only when it comes from the brand's own official store: every time the site updates (at least daily), it reads the price the store publishes in its structured product data for each configuration (256 GB, 512 GB…), from the store page or the store's own product data that the page loads, and records the date. It only reads pages the store's robots.txt allows, and never shops, marketplaces or forums. A price that hasn't been re-confirmed for three weeks is hidden.",
           )}
         </p>
         <p>

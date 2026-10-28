@@ -564,7 +564,7 @@ const phone: PhoneData = {
     frame: "#B9C6D3",
     back: "#A9C3DC",
     backAccent: "#8FAACB",
-    camera: "corner-square",
+    camera: "pill-vertical",
     screen: ["#0E1B3A", "#3A5BA0", "#9DB8E6"],
   },
 };

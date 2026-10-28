@@ -509,7 +509,7 @@ const phone: PhoneData = {
     frame: "#3E4A3F",
     back: "#B9D2B0",
     backAccent: "#8FAE86",
-    camera: "corner-square",
+    camera: "pill-vertical",
     screen: ["#0E2A1F", "#3A7A5A", "#B9E0C8"],
   },
 };

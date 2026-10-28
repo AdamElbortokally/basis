@@ -432,7 +432,7 @@ const phone: PhoneData = {
     frame: "#3B3F4A",
     back: "#5A4E7A",
     backAccent: "#433A5E",
-    camera: "corner-square",
+    camera: "pill-vertical",
     screen: ["#0E1B3A", "#3A5BA0", "#9DB8E6"],
   },
 };

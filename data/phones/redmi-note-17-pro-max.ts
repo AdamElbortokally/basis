@@ -472,7 +472,7 @@ const phone: PhoneData = {
     frame: "#2B2E2A",
     back: "#3F5A45",
     backAccent: "#2A3E2F",
-    camera: "island-wide",
+    camera: "island-3",
     lenses: 2,
     screen: ["#0E1A14", "#2F6B4E", "#BFE3CF"],
   },

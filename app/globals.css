@@ -193,6 +193,12 @@ select:focus-visible{outline:3px solid var(--focus)}
 .cam-circle .flash{right:30px;top:68px}
 .cam-corner-square{top:22px;left:22px;display:flex;flex-direction:column;gap:9px}
 .cam-corner-square .flash{left:56px;top:6px}
+.cam-pill-vertical{top:18px;left:18px;width:62px;border-radius:31px;background:rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0}
+.cam-pill-vertical .lens{width:48px;height:48px}
+.cam-pill-vertical .flash{left:74px;top:22px}
+.cam-pill-horizontal{top:20px;left:18px;height:62px;border-radius:31px;background:rgba(10,14,14,.55);display:flex;align-items:center;gap:6px;padding:0 8px}
+.cam-pill-horizontal .lens{width:46px;height:46px}
+.cam-pill-horizontal .flash{left:calc(100% + 12px);top:25px}
 .device-note{position:absolute;right:4px;bottom:7px;font-size:11px;line-height:1.45;color:var(--muted)}
 .device-label{position:absolute;left:4px;bottom:7px;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
 .device.small{height:210px}

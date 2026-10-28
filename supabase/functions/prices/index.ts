@@ -1,7 +1,7 @@
 // Basis price history: records official-store prices once a day and serves the readings.
 //
 // POST → reads every page in the live site's /data/price-sources.json (official brand stores only, same
-//        rules as the build: robots.txt checked, schema.org Offer data only, see _lib/offers.ts) and stores
+//        rules as the build: robots.txt checked, structured product data only, see _lib/offers.ts) and stores
 //        one row per configuration per day. Called daily by .github/workflows/daily-prices.yml before the
 //        site rebuilds. Prices are read from the stores themselves, never taken from the caller, and the
 //        stores are fetched at most once an hour however often this is called.
@@ -9,7 +9,7 @@
 //
 // _lib/offers.ts must stay identical to lib/offers.ts (scripts/validate.ts checks).
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { OFFICIAL_STORE, allowed, get, variantPrices } from "./_lib/offers.ts";
+import { OFFICIAL_STORE, storePrices } from "./_lib/offers.ts";
 
 const SITE = Deno.env.get("BASIS_SITE_URL") || "https://basis-phones.vercel.app";
 const HISTORY_DAYS = 400;
@@ -75,9 +75,7 @@ async function record() {
   const rows: Record<string, unknown>[] = [];
   for (const s of sources) {
     try {
-      if (!(await allowed(s.url))) throw new Error("robots.txt disallows this page");
-      if (!pages.has(s.url)) pages.set(s.url, get(s.url));
-      const found = variantPrices(await pages.get(s.url)!, s.match, CURRENCY[s.market]);
+      const found = await storePrices(s.url, s.match, CURRENCY[s.market], pages);
       if (!found.length) throw new Error(`no ${CURRENCY[s.market]} offers for "${s.match}"`);
       for (const v of found)
         rows.push({ slug: s.slug, market: s.market, store: s.store, url: s.url, variant: v.variant, price: v.price, currency: CURRENCY[s.market], in_stock: v.inStock, checked: today });

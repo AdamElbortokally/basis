@@ -1,7 +1,8 @@
-// Official store pages Basis checks for local prices. Official brand stores only, and only pages the
-// store's robots.txt allows. Each page must publish schema.org Offer data; scripts/update-prices.ts reads
-// the variants whose name starts with `match` followed by a storage size, so a page that also lists other
-// models (Samsung's S26 page lists the S26, S26+ and S26 FE) only contributes the right phone's prices.
+// Official store pages Basis checks for local prices. Official brand stores only (the phone's own brand,
+// see OFFICIAL_STORES in lib/offers.ts), and only pages the store's robots.txt allows. Each store has a
+// reader in lib/offers.ts that takes the configurations whose name starts with `match` followed by the
+// memory size, so a page that also lists other models (Samsung's S26 page lists the S26, S26+ and S26
+// FE; Apple's iPhone 18 Pro page also sells the Pro Max) only contributes the right phone's prices.
 // Add a page only after opening it and confirming it shows that phone's price.
 import type { Market } from "../lib/prices.ts";
 
@@ -23,6 +24,9 @@ const samsung = (market: Market, path: string, list: [string, string][]): PriceS
     match,
   }));
 
+const SA = (store: string, url: string, list: [string, string][]): PriceSource[] =>
+  list.map(([slug, match]) => ({ slug, market: "SA", store: `${store} Saudi Arabia`, url, match }));
+
 export const PRICE_SOURCES: PriceSource[] = [
   ...samsung("EG", "galaxy-s26", [
     ["galaxy-s26", "Galaxy S26"],
@@ -39,4 +43,15 @@ export const PRICE_SOURCES: PriceSource[] = [
   ...samsung("SA", "galaxy-s25-ultra", [["galaxy-s25-ultra", "Galaxy S25 Ultra"]]),
   ...samsung("SA", "galaxy-z-fold8", [["galaxy-z-fold8", "Galaxy Z Fold8"]]),
   ...samsung("SA", "galaxy-z-flip8", [["galaxy-z-flip8", "Galaxy Z Flip8"]]),
+  // Apple has no online store in Egypt. iPhone 17 Pro and Pro Max are no longer sold on apple.com/sa.
+  ...SA("Apple", "https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro", [
+    ["iphone-18-pro", "iPhone 18 Pro"],
+    ["iphone-18-pro-max", "iPhone 18 Pro Max"],
+  ]),
+  ...SA("Apple", "https://www.apple.com/sa-en/shop/buy-iphone/iphone-17e", [["iphone-17e", "iPhone 17e"]]),
+  // Honor and OPPO sell online in Saudi Arabia but not in Egypt.
+  ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-600-pro/buy/", [["honor-600-pro", "HONOR 600 Pro"]]),
+  ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-600/buy/", [["honor-600", "HONOR 600"]]),
+  ...SA("OPPO", "https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991", [["oppo-reno16", "Reno16 5G"]]),
+  ...SA("OPPO", "https://www.oppo.com/sa-en/product/reno16-pro.P.P1100992", [["oppo-reno16-pro", "Reno16 Pro 5G"]]),
 ];
