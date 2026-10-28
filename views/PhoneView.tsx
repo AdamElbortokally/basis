@@ -8,6 +8,8 @@ import { TermText } from "../components/Term.tsx";
 import { Usd } from "../components/Usd.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
 import { WatchTests } from "../components/WatchTests.tsx";
+import { ranksOf } from "../lib/best-for.ts";
+import { tierPhrase } from "../lib/best-for-meta.ts";
 import { pendingTests } from "../lib/evidence-file.ts";
 import { entrySummary, latestChange } from "../lib/changelog-text.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
@@ -59,6 +61,8 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           .filter((o) => o !== base && !featured.includes(o) && classOf(o) === classOf(base) && fold(o) === fold(base))
           .sort((x, y) => Math.abs(price(x) - price(base)) - Math.abs(price(y) - price(base)) || price(x) - price(y));
   const rivals = [...featured, ...sameClass].slice(0, 8);
+  // Only phones in the top of a computed /best/ ranking (full-market scale), never a claim typed by hand.
+  const ranks = ranksOf(base.identity.slug).slice(0, 4);
   const support = supportOf(p, locale);
   const savings = sameForLess(base, phones);
   const waiting = pendingTests(base);
@@ -637,6 +641,23 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           <h2 id="cmp-title">{T("Compare by what changes for you.")}</h2>
         </div>
         <div>
+          {ranks.length ? (
+            <>
+              <p className="detail-label">{T("Where it ranks")}</p>
+              <ul className="pair-list">
+                {ranks.map(({ page, rank, of }) => (
+                  <li key={page.path}>
+                    <a href={href(locale, page.path)}>
+                      {page.tier
+                        ? T("#{rank} of {of} for {area} at {tier}", { rank, of, area: T(page.area.short), tier: tierPhrase(locale, page.tier) })
+                        : T("#{rank} of {of} for {area}", { rank, of, area: T(page.area.short) })}{" "}
+                      {a}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
           {rivals.length ? (
             <>
               <p className="detail-label">{T("Suggested comparisons")}</p>
