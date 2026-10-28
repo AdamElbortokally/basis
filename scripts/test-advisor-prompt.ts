@@ -30,7 +30,7 @@ assert.ok(isArabic("best phone تحت 500 دولار"), "a mixed question counts
 assert.ok(!isArabic("Best camera under $600?"));
 assert.ok(!isArabic("Which is better, [[pixel-10-pro]] or [[galaxy-s26]]?"));
 
-// 2. The token estimate never undercounts. Real counts measured with the o200k tokenizer the gpt-oss models
+// 2. The token estimate stays calibrated. Real counts measured with the o200k tokenizer the gpt-oss models
 // use; if an edit to estimateTokens or the prompt format makes it undercount, re-measure before changing these.
 const MEASURED: [string, number][] = [
   ["[[galaxy-a27]] | $350 | 6.7 | overall 2.7 | photo 0.4, video 2.7, gaming 2.2, battery 3.3, work 4.7, travel 2.8, value 8.9 | weakness: Slow chip (Geekbench 6 multi-core 2,973; Wild Life Extreme 911).", 85],
@@ -46,7 +46,13 @@ const MEASURED: [string, number][] = [
   ["الأداء المستدام لمعالج الرسوميات محل خلاف: 60% ‏(GSMArena) مقابل 99% ‏(PhoneArena)، ورأى Notebookcheck تعطل اختبارات الإجهاد.", 42],
   ["Sustained GPU performance is disputed: 60% (GSMArena) vs 99% (PhoneArena), and Notebookcheck saw stress tests crash.", 32],
 ];
-for (const [s, real] of MEASURED) assert.ok(estimateTokens(s) >= real, `estimate ${estimateTokens(s)} < ${real} real tokens for: ${s.slice(0, 40)}`);
+// The estimate is calibrated on the total (single lines may be under); it should be a little over, about 8%.
+const measuredReal = MEASURED.reduce((n, [, real]) => n + real, 0);
+const measuredEst = MEASURED.reduce((n, [s]) => n + estimateTokens(s), 0);
+assert.ok(
+  measuredEst >= measuredReal && measuredEst <= measuredReal * 1.15,
+  `the estimate is ${measuredEst} for ${measuredReal} real tokens (${(measuredEst / measuredReal).toFixed(2)}x); re-measure with o200k and recalibrate RATES in prompt.ts`,
+);
 
 // 3. The question and history caps.
 const arQuestion = "ما هو أفضل هاتف للتصوير والبطارية ".repeat(40).slice(0, MAX_QUESTION);
@@ -167,5 +173,5 @@ const room = { en: headroom("en"), ar: headroom("ar") };
 
 const show = (k: string, b: typeof en) =>
   `${k} ~${b.tokens} tokens (largest request ~${worst(b.tokens)} of ${REQUEST_LIMIT}), weaknesses for ${b.detail.weaknesses.size}/${phones.length}` +
-  `${b.detail.bestFor ? " + best for" : ""}, room for ${room[k as Lang].fail - 1} more phones`;
+  `${b.detail.bestFor ? " + best for" : ""}${b.detail.scores ? " + ranking scores" : ""}; all weaknesses kept for ${room[k as Lang].full - 1} more phones, fits for ${room[k as Lang].fail - 1} more`;
 console.log(`Advisor prompts OK (estimated): ${show("en", en)}; ${show("ar", arP)}.`);

@@ -19,8 +19,9 @@ export type Message = { role: "user" | "assistant"; content: string };
 export const REQUEST_LIMIT = 8_000;
 export const ANSWER_TOKENS = 500;
 export const MAX_QUESTION = 600;
-// A 600-character Arabic question is about 340 by the estimate below (about 180 real).
-export const MAX_QUESTION_TOKENS = 360;
+// A 600-character question is about 200 by the estimate below for normal text (180 real in Arabic); one-letter
+// words or punctuation runs reach about 300, and emoji are refused past about 160.
+export const MAX_QUESTION_TOKENS = 320;
 export const MAX_HISTORY = 6;
 export const MAX_HISTORY_CHARS = 1500;
 // All history together, so a long conversation can't push a request past the limit. Counted in tokens,
@@ -31,21 +32,21 @@ export const MAX_HISTORY_TOKENS = 500;
 // The chat format's own tokens: gpt-oss's built-in system header (about 50: date, reasoning level, channels)
 // and a few markers around each message (about 4), with room to spare.
 export const FORMAT_TOKENS = 100 + (MAX_HISTORY + 2) * 6;
-// On top of the estimate's own slack (about 28% over the real count for these prompts in total).
-export const MARGIN_TOKENS = 150;
+// The estimate runs only about 7-10% over the real count for the whole prompts, so this is thin on purpose: a
+// rare "too long" error on a very long follow-up is accepted in exchange for more data in the prompt.
+export const MARGIN_TOKENS = 100;
 /** The most a system prompt may cost, so the largest possible request still fits. */
 export const PROMPT_BUDGET = REQUEST_LIMIT - ANSWER_TOKENS - MAX_QUESTION_TOKENS - MAX_HISTORY_TOKENS - FORMAT_TOKENS - MARGIN_TOKENS;
 
 const ARABIC = /\p{Script=Arabic}/u;
 /**
- * A conservative token count, by runs: a Latin word at 3.5 letters a token, digits at 3, ASCII punctuation at
- * 2, an Arabic word at (letters + 1.5) / 2.5, and anything else (emoji, other scripts) a token per UTF-16 unit.
- * Calibrated on o200k (the gpt-oss tokenizer) over 292 pieces of these prompts (rules, example, every
- * ranking and catalog line, every note, both languages): never below the real count, about 28% over in total.
- * Text built to defeat it (one Arabic letter repeated hundreds of times) can still be undercounted; that only
- * fails the sender's own request.
+ * A token count, by runs: a Latin word at 5 letters a token, digits at 3, ASCII punctuation at 2, an Arabic
+ * word at (letters + 1) / 3, and anything else (emoji, other scripts) a token per UTF-16 unit. Calibrated on
+ * o200k (the gpt-oss tokenizer) so the whole prompts come out about 7% (English) and 10% (Arabic) over the
+ * real count; single pieces can come out under. Text built to defeat it (one Arabic letter repeated hundreds
+ * of times) can be undercounted; that only risks the sender's own request.
  */
-export const RATES = { latin: 3.5, arabic: 2.5, arabicPad: 1.5, punct: 2 };
+export const RATES = { latin: 5, arabic: 3, arabicPad: 1, punct: 2 };
 export const estimateTokens = (s: string) => {
   let n = 0;
   // Runs of Latin letters, digits, basic Arabic letters, spaces, ASCII punctuation; else one character.
@@ -135,7 +136,7 @@ const priceOf = (p: PhoneData, lang: Lang) => {
  * Which notes the catalog carries. Notes are whole sentences: never cut, only left out. `weaknesses` lists
  * the phones that keep theirs.
  */
-export type Detail = { bestFor: boolean; weaknesses: Set<string> };
+export type Detail = { bestFor: boolean; weaknesses: Set<string>; scores: boolean };
 
 /** One compact line per phone (kept small to fit the free tier). The [[link]] shows the name, so it isn't repeated. */
 function digest(p: PhoneData, detail: Detail, lang: Lang, ar: ArabicText) {
@@ -170,15 +171,15 @@ function ranked(phones: PhoneData[]) {
   });
 }
 
-function rankings(table: ReturnType<typeof ranked>, lang: Lang) {
+function rankings(table: ReturnType<typeof ranked>, lang: Lang, scores: boolean) {
   return table
-    .map(({ id, parts }) => `${lang === "en" ? id : SHORT.ar[id]} — ${parts.map(({ label, top }) => `${label[lang]}: ${top.map((r) => `[[${r.slug}]]`).join(", ")}`).join(" | ")}`)
+    .map(({ id, parts }) => `${lang === "en" ? id : SHORT.ar[id]} — ${parts.map(({ label, top }) => `${label[lang]}: ${top.map((r) => `[[${r.slug}]]${scores ? ` ${r.score.toFixed(1)}` : ""}`).join(", ")}`).join(" | ")}`)
     .join("\n");
 }
 
 /**
- * The system prompt for one language, kept within PROMPT_BUDGET. As the catalogue grows, "best for" notes go
- * first; then weaknesses are left out one phone at a time, starting with phones that appear in no ranking
+ * The system prompt for one language, kept within PROMPT_BUDGET. As the catalogue grows, ranking scores go
+ * first, then "best for" notes; then weaknesses are left out one phone at a time, starting with phones that appear in no ranking
  * (the ones least likely to be recommended), since every answer's last line restates the weakness.
  */
 export function systemPrompt(list: PhoneData[], lang: Lang, ar: ArabicText = {}) {
@@ -189,20 +190,26 @@ export function systemPrompt(list: PhoneData[], lang: Lang, ar: ArabicText = {})
   // Most-ranked first; ties in slug order, so the choice is stable.
   const keep = phones.map((p) => p.identity.slug).sort((a, b) => (seen.get(b) ?? 0) - (seen.get(a) ?? 0) || a.localeCompare(b));
   const make = (detail: Detail) => {
-    const system = build(phones, rankings(table, lang), phones.map((p) => digest(p, detail, lang, ar)).join("\n"), lang, detail);
+    const system = build(phones, rankings(table, lang, detail.scores), phones.map((p) => digest(p, detail, lang, ar)).join("\n"), lang, detail);
     return { system, detail, tokens: estimateTokens(system) };
   };
   const all = new Set(keep);
-  let best = make({ bestFor: true, weaknesses: all });
-  if (best.tokens > PROMPT_BUDGET) best = make({ bestFor: false, weaknesses: all });
+  // Richest first; what is given up first is what matters least: ranking scores, then "best for", then weaknesses.
+  const ladder: Detail[] = [
+    { bestFor: true, weaknesses: all, scores: true },
+    { bestFor: true, weaknesses: all, scores: false },
+    { bestFor: false, weaknesses: all, scores: false },
+  ];
+  let best = make(ladder[0]);
+  for (const d of ladder.slice(1)) if (best.tokens > PROMPT_BUDGET) best = make(d);
   if (best.tokens > PROMPT_BUDGET) {
     // The most weaknesses that fit (the size grows with each one kept, so a binary search finds it).
     let lo = 0;
     let hi = keep.length - 1;
-    best = make({ bestFor: false, weaknesses: new Set() });
+    best = make({ bestFor: false, weaknesses: new Set(), scores: false });
     while (lo < hi) {
       const mid = Math.ceil((lo + hi) / 2);
-      const tryIt = make({ bestFor: false, weaknesses: new Set(keep.slice(0, mid)) });
+      const tryIt = make({ bestFor: false, weaknesses: new Set(keep.slice(0, mid)), scores: false });
       if (tryIt.tokens <= PROMPT_BUDGET) {
         lo = mid;
         best = tryIt;
