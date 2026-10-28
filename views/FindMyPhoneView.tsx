@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { MatcherLoader } from "../components/PhoneData.tsx";
 import { arrow, href, t, type Locale } from "../lib/i18n.ts";
 import { factorName, groupName } from "../lib/labels.ts";
@@ -6,17 +7,12 @@ import { GROUPS } from "../lib/rubrics.ts";
 import { PRIORITY_IDS } from "../lib/types.ts";
 
 export const findMeta = (locale: Locale) =>
-  pageMeta(locale, "/find-my-phone/", {
-    title: "Find my phone — match phones to your priorities",
-    description:
-      "Weight photography, video, gaming, battery, productivity, travel, AI and value. Basis shows the best match, the % fit, the compromise and the formula.",
-    ogTitle: "Find my phone | Basis",
-    ogDescription: "A transparent phone matcher with a visible formula.",
-  });
+  pageMeta(locale, "/find-my-phone/");
 
 export function FindMyPhoneView({ locale }: { locale: Locale }) {
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/find-my-phone/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Find my phone")}</p>
         <h1>{t(locale, "Start with what you'll actually do.")}</h1>

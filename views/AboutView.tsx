@@ -1,18 +1,15 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { arrow, href, t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { SITE } from "../lib/site.ts";
 
 export const aboutMeta = (locale: Locale) =>
-  pageMeta(locale, "/about/", {
-    title: "About Basis",
-    description: "Basis explains what smartphone hardware actually lets you do — for buyers who want an answer and enthusiasts who want to check the work.",
-    ogTitle: "About | Basis",
-    ogDescription: "Why Basis exists and how it works.",
-  });
+  pageMeta(locale, "/about/");
 
 export function AboutView({ locale }: { locale: Locale }) {
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/about/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "About")}</p>
         <h1>{t(locale, SITE.tagline)}</h1>

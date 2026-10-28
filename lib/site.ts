@@ -1,5 +1,7 @@
 export const SITE = {
   name: "Basis",
+  /** The distinctive public name: plain "Basis" collides with cordless office phones and a Dutch word for entry-level phones. */
+  brand: "Basis Phones",
   tagline: "Technology, translated.",
   philosophy: "A specification is not the outcome. It is the starting point of the analysis.",
   /**

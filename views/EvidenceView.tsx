@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { Meter } from "../components/Evidence.tsx";
 import { href, msg, t, type Locale } from "../lib/i18n.ts";
 import { factorName, groupName } from "../lib/labels.ts";
@@ -8,13 +9,7 @@ import { MIN_COVERAGE, scorePhone } from "../lib/scoring.ts";
 import { CATEGORY_IDS, EVIDENCE_TYPES } from "../lib/types.ts";
 
 export const evidenceMeta = (locale: Locale) =>
-  pageMeta(locale, "/evidence/", {
-    title: "Evidence ledger — what Basis has measured and what it hasn't",
-    description:
-      "A public account of Basis's evidence: how much is independently measured, how much is a manufacturer's word, what is still missing, and which tests would matter most.",
-    ogTitle: "Evidence ledger | Basis",
-    ogDescription: "What Basis has measured, and what it hasn't.",
-  });
+  pageMeta(locale, "/evidence/");
 
 const BAR_CLASS = {
   "Independent measurement": "lb-measured",
@@ -43,6 +38,7 @@ export function EvidenceView({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/evidence/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Evidence ledger")}</p>
         <h1>{t(locale, "What we know, and what we don't.")}</h1>

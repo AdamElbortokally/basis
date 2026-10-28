@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { href, msg, t, type Locale } from "./i18n.ts";
+import { pageText } from "./seo.ts";
 import { shareImages } from "./site.ts";
 
 /** The site's share card in the page's language (/og.png, /ar/og.png). */
@@ -8,34 +9,18 @@ export const siteShare = (locale: Locale) =>
 
 /**
  * Page metadata in either language: canonical address, the hreflang pair (so search engines show the
- * Arabic page to Arabic searchers and vice versa) and the share preview. `path` is the English path.
+ * Arabic page to Arabic searchers and vice versa) and the share preview. `path` is the English path;
+ * the title and description come from PAGE_META in lib/seo.ts.
  */
-export function pageMeta(
-  locale: Locale,
-  path: string,
-  o: { title: string; description: string; ogTitle?: string; ogDescription?: string; type?: "website" | "article"; absoluteTitle?: boolean },
-): Metadata {
-  const title = t(locale, o.title);
-  const description = t(locale, o.description);
-  return {
-    title: o.absoluteTitle ? { absolute: title } : title,
-    description,
-    alternates: { canonical: href(locale, path), languages: { en: path, ar: href("ar", path), "x-default": path } },
-    openGraph: {
-      title: o.ogTitle ? t(locale, o.ogTitle) : `${title} | Basis`,
-      description: o.ogDescription ? t(locale, o.ogDescription) : description,
-      url: href(locale, path),
-      type: o.type ?? "website",
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      images: siteShare(locale),
-    },
-    twitter: { card: "summary_large_image", images: siteShare(locale) },
-  };
+export function pageMeta(locale: Locale, path: string): Metadata {
+  const { title, description } = pageText(locale, path);
+  return rawMeta(locale, path, title, description, { url: "/og.png", alt: t(locale, msg("Basis — Technology, translated. What phone specs actually change.")) }, "website");
 }
 
 /**
- * Same, for pages whose title and description are already in the page's language (phones, comparisons),
- * with the page's own share card: `card.url` is its English path, `card.alt` already translated.
+ * Metadata for a page whose full title (brand suffix included, see fullTitle in lib/seo.ts) and description
+ * are already in the page's language (phones, comparisons, explainers), with the page's own share card:
+ * `card.url` is its English path, `card.alt` already translated.
  */
 export function rawMeta(
   locale: Locale,
@@ -47,10 +32,10 @@ export function rawMeta(
 ): Metadata {
   const images = shareImages(href(locale, card.url), card.alt);
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: href(locale, path), languages: { en: path, ar: href("ar", path), "x-default": path } },
-    openGraph: { title: `${title} | Basis`, description, url: href(locale, path), type, locale: locale === "ar" ? "ar_EG" : "en_US", images },
+    openGraph: { title, description, url: href(locale, path), type, locale: locale === "ar" ? "ar_EG" : "en_US", images },
     twitter: { card: "summary_large_image", images },
   };
 }

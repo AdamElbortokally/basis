@@ -1,19 +1,16 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { fullName, phones } from "../lib/phones.ts";
 
 export const sourcesMeta = (locale: Locale) =>
-  pageMeta(locale, "/sources/", {
-    title: "Sources — every source Basis uses, by phone",
-    description: "Every manufacturer page, review and lab test behind Basis's phone analysis, grouped by phone, with verification status.",
-    ogTitle: "Sources | Basis",
-    ogDescription: "Every source behind every Basis figure.",
-  });
+  pageMeta(locale, "/sources/");
 
 export function SourcesView({ locale }: { locale: Locale }) {
   const total = phones.reduce((s, p) => s + p.sources.length, 0);
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/sources/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Sources")}</p>
         <h1>{t(locale, "Every source, grouped by phone.")}</h1>

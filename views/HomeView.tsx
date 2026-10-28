@@ -1,9 +1,11 @@
+import { JsonLd } from "../components/JsonLd.tsx";
 import { Advisor } from "../components/Advisor.tsx";
 import { ConsequenceCards } from "../components/ConsequenceCards.tsx";
 import { MatcherLoader } from "../components/PhoneData.tsx";
 import { PhoneCard } from "../components/PhoneCard.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
+import { homeLd } from "../lib/jsonld.ts";
 import { localizePhone } from "../lib/localize.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { phones } from "../lib/phones.ts";
@@ -11,14 +13,7 @@ import { scorePhone } from "../lib/scoring.ts";
 import { SITE } from "../lib/site.ts";
 
 export const homeMeta = (locale: Locale) =>
-  pageMeta(locale, "/", {
-    title: "Basis — What phone specs actually change",
-    absoluteTitle: true,
-    description:
-      "Basis translates smartphone specs into what they change for you: spec → hardware → capability → real-world benefit, with computed scores and every source shown.",
-    ogTitle: "Basis — Technology, translated.",
-    ogDescription: "What smartphone hardware actually lets you do.",
-  });
+  pageMeta(locale, "/");
 
 const CHAIN = [
   [msg("Specification"), msg("What the manufacturer lists")],
@@ -47,6 +42,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   const a = arrow(locale);
   return (
     <>
+      <JsonLd data={homeLd(locale)} />
       <section className="hero home-hero section-shell" aria-labelledby="home-title">
         <p className="eyebrow">{t(locale, "Phone intelligence, not spec sheets")}</p>
         <div className="hero-layout">

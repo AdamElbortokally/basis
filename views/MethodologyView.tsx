@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { EvidenceLegend } from "../components/Evidence.tsx";
 import { LearnMore } from "../components/Scores.tsx";
 import { href, msg, t, type Locale } from "../lib/i18n.ts";
@@ -10,13 +11,7 @@ import { CLASS_CPU_FLOORS, CLASS_PRICE_LIMITS, MIN_COVERAGE } from "../lib/scori
 import { PRIORITY_IDS } from "../lib/types.ts";
 
 export const methodologyMeta = (locale: Locale) =>
-  pageMeta(locale, "/methodology/", {
-    title: "Methodology — how Basis scores phones",
-    description:
-      "What Basis measures, how computed scores work, the evidence hierarchy, claims vs measurements, missing data, evidence coverage and why Basis doesn't rank raw specs.",
-    ogTitle: "Methodology | Basis",
-    ogDescription: "How Basis turns sourced evidence into inspectable scores.",
-  });
+  pageMeta(locale, "/methodology/");
 
 const CLASS_LABELS: Record<string, string> = { budget: msg("under $400"), mid: msg("$400–799"), "lower-flagship": msg("$800–1,099") };
 
@@ -54,6 +49,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
   const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/methodology/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{T("Methodology")}</p>
         <h1>{T("Scores should be inspectable.")}</h1>

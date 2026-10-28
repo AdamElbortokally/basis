@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { explainersForTerm } from "../data/explainers.ts";
 import { glossary } from "../data/glossary.ts";
 import { arrow, href, t, type Locale } from "../lib/i18n.ts";
@@ -5,17 +6,12 @@ import { xt } from "../lib/learn.ts";
 import { pageMeta } from "../lib/meta.ts";
 
 export const glossaryMeta = (locale: Locale) =>
-  pageMeta(locale, "/glossary/", {
-    title: "Glossary — smartphone terms, translated",
-    description:
-      "LTPO, OIS, periscope, vapor chamber, UFS, LPDDR, SoC, ISP, ProRes, HDR, OLED and more: short definitions and why each one matters to you.",
-    ogTitle: "Glossary | Basis",
-    ogDescription: "Smartphone terms with a definition and why you should care.",
-  });
+  pageMeta(locale, "/glossary/");
 
 export function GlossaryView({ locale }: { locale: Locale }) {
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/glossary/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Glossary")}</p>
         <h1>{t(locale, "Terms, translated.")}</h1>

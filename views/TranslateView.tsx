@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { SpecTranslator } from "../components/SpecTranslator.tsx";
 import type { TranslatorStats } from "../components/SpecTranslator.tsx";
 import { counted } from "../lib/insights.ts";
@@ -10,13 +11,7 @@ import { findChips } from "../lib/translate.ts";
 import { FACTOR_KEYS } from "../lib/types.ts";
 
 export const translateMeta = (locale: Locale) =>
-  pageMeta(locale, "/translate/", {
-    title: "Spec translator — paste any spec sheet, see what it means",
-    description:
-      "Paste the specs of any phone, even one Basis hasn't reviewed. Basis explains what each figure changes in practice and how it compares with the phones it has analysed.",
-    ogTitle: "Spec translator | Basis",
-    ogDescription: "Paste any spec sheet, see what it means.",
-  });
+  pageMeta(locale, "/translate/");
 
 function buildStats(): TranslatorStats {
   const numeric: TranslatorStats["numeric"] = {};
@@ -48,6 +43,7 @@ function buildStats(): TranslatorStats {
 export function TranslateView({ locale }: { locale: Locale }) {
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/translate/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Spec translator")}</p>
         <h1>{t(locale, "Paste any spec sheet. See what it means.")}</h1>

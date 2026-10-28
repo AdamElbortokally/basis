@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { CHANGELOG } from "../data/changelog.ts";
 import type { ChangeEntry, ScoreMove } from "../lib/changelog.ts";
 import { changesNewestFirst, direction, entryTitle, factorMoveText, scoreMoveText, scoreValueText, typeLabel } from "../lib/changelog-text.ts";
@@ -6,12 +7,7 @@ import { pageMeta } from "../lib/meta.ts";
 import { formatDate, getPhone } from "../lib/phones.ts";
 
 export const changesMeta = (locale: Locale) => {
-  const m = pageMeta(locale, "/changes/", {
-    title: "What changed — every score and evidence change on Basis",
-    description: "A dated public log of every Basis score that moved, and why: new phones, new test results, corrected evidence and changes to the scoring method.",
-    ogTitle: "What changed | Basis",
-    ogDescription: "Every score that moved on Basis, and why.",
-  });
+  const m = pageMeta(locale, "/changes/");
   return { ...m, alternates: { ...m.alternates, types: { "application/rss+xml": href(locale, "/changes/feed.xml") } } };
 };
 
@@ -89,6 +85,7 @@ export function ChangesView({ locale }: { locale: Locale }) {
   const backfillEnd = backfilled.at(-1)?.date ?? null;
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/changes/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "What changed")}</p>
         <h1>{t(locale, "Every score that moved, and why.")}</h1>

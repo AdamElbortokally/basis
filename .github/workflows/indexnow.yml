@@ -1,0 +1,27 @@
+# Tells Bing, Yandex and other IndexNow engines about every page in the live sitemap (scripts/indexnow.ts).
+# Manual only: run it from the Actions tab after a deploy that changed pages. It sends public page addresses
+# and nothing else, needs no secrets, and never fails the run. Google does not use IndexNow.
+name: IndexNow ping
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Site address to read the sitemap from
+        default: https://basis-phones.vercel.app
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Send the sitemap URLs to IndexNow
+        env:
+          INDEXNOW_SITE: ${{ inputs.site }}
+        run: npm run indexnow

@@ -31,7 +31,11 @@ export function t(locale: Locale, en: string, vars?: Vars): string {
  * Marks an English string kept in a list or constant as translatable, so scripts/i18n-keys.ts finds it
  * and the build checks it has Arabic. Returns the string unchanged; translate it with t() where shown.
  */
-export const msg = (en: string) => en;
+export const msg = (en: string) => en as Msg;
+
+declare const msgBrand: unique symbol;
+/** A string that went through msg(). pageMeta's table asks for this type, so a page title can't skip the Arabic check. */
+export type Msg = string & { readonly [msgBrand]: true };
 
 /** Whether an Arabic translation exists for this English string. */
 export const hasAr = (en: string) => en in AR;

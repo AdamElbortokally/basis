@@ -14,7 +14,10 @@ import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { sameForLess, supportOf } from "../lib/insights.ts";
 import { assessment, explanation, groupName } from "../lib/labels.ts";
 import { fullyArabic, localizePhone } from "../lib/localize.ts";
+import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
+import { publisherRef } from "../lib/jsonld.ts";
 import { rawMeta } from "../lib/meta.ts";
+import { phoneText } from "../lib/seo.ts";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
 import { MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
 import { rich } from "../lib/rich.tsx";
@@ -28,8 +31,7 @@ export function phoneMeta(locale: Locale, slug: string) {
   const base = getPhone(slug);
   if (!base) return {};
   const p = localizePhone(base, locale);
-  const title = t(locale, "{model} — what it actually lets you do", { model: p.identity.model });
-  const description = `${p.verdict.headline} ${t(locale, "Evidence-led Basis analysis of the {name}: computed scores, sources and limits.", { name: fullName(p) })}`;
+  const { title, description } = phoneText(base, locale);
   const alt = t(locale, "{name}: Basis scores and launch price", { name: fullName(p) });
   return rawMeta(locale, `/phones/${slug}/`, title, description, { url: `/phones/${slug}/card.png`, alt });
 }
@@ -78,13 +80,14 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
       "@type": "WebPage",
       name: T("Basis analysis of the {model}", { model: p.identity.model }),
       dateModified: p.analysisUpdated,
-      publisher: { "@type": "Organization", name: "Basis" },
+      publisher: publisherRef(),
     },
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
+      <BreadcrumbLd locale={locale} trail={["/phones/", { name: fullName(p), path: `/phones/${p.identity.slug}/` }]} />
 
       <section className="hero section-shell" aria-labelledby="phone-title">
         <p className="eyebrow">{T("Phone intelligence, not spec sheets")}</p>

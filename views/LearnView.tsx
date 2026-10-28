@@ -1,5 +1,7 @@
+import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
 import { explainers } from "../data/explainers.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
+import { itemListLd } from "../lib/jsonld.ts";
 import { groupName } from "../lib/labels.ts";
 import { standings, xt } from "../lib/learn.ts";
 import { pageMeta } from "../lib/meta.ts";
@@ -7,14 +9,7 @@ import { rich } from "../lib/rich.tsx";
 import { PRIORITY_IDS } from "../lib/types.ts";
 
 export const learnMeta = (locale: Locale) =>
-  pageMeta(locale, "/learn/", {
-    title: msg("Learn — what phone specs actually do"),
-    description: msg(
-      "Plain-language explainers for the specs that matter most: sensor size, zoom, video, refresh rate, throttling, memory, battery life, charging, eSIM and update promises, with the phones on Basis measured against each."
-    ),
-    ogTitle: msg("Learn | Basis"),
-    ogDescription: msg("What each phone spec lets you do, explained and measured."),
-  });
+  pageMeta(locale, "/learn/");
 
 export const CHAIN_STEPS = [msg("Specification"), msg("Hardware"), msg("Capability"), msg("Real-world benefit"), msg("Who should care")];
 
@@ -24,6 +19,8 @@ export function LearnView({ locale }: { locale: Locale }) {
   const groups = PRIORITY_IDS.filter((g) => explainers.some((e) => e.group === g));
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/learn/"]} />
+      <JsonLd data={itemListLd(locale, T("Explainers"), explainers.map((e) => ({ name: xt(locale, e.title), path: `/learn/${e.slug}/` })))} />
       <section className="page-head section-shell">
         <p className="eyebrow">{T("Learn")}</p>
         <h1>{T("What the specs actually do.")}</h1>
