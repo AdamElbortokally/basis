@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { href } from "../lib/i18n.ts";
 import { explainers } from "../data/explainers.ts";
+import { BEST_PAGES } from "../lib/best-for.ts";
 import { CHANGELOG } from "../data/changelog.ts";
 import { latestChange } from "../lib/changelog-text.ts";
 import { featuredPairs, pairSlug, phones } from "../lib/phones.ts";
@@ -41,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = ["", "phones/", "best/", "compare/", "upgrade/", "translate/", "evidence/", "find-my-phone/", ...(SITE.askBasis ? ["ask/"] : []), "methodology/", "learn/", "glossary/", "sources/", "about/", "contact/", "privacy/", "terms/", "cookies/"];
   return [
     ...staticPaths.flatMap((p) => both(`/${p}`, dated[p])),
+    ...BEST_PAGES.flatMap((p) => both(p.path, lastScoreChange)),
     ...explainers.flatMap((e) => both(`/learn/${e.slug}/`)),
     ...both("/changes/", lastScoreChange),
     ...phones.flatMap((p) => both(`/phones/${p.identity.slug}/`, phoneDate(p))),

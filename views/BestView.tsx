@@ -1,5 +1,6 @@
 import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
 import { Price } from "../components/Price.tsx";
+import { BestForIndex } from "./BestForView.tsx";
 import { CurrencyNote, TierLabel } from "../components/Usd.tsx";
 import { MARGIN, withinMargin } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
@@ -59,6 +60,8 @@ export function BestView({ locale }: { locale: Locale }) {
         </p>
         <CurrencyNote />
       </section>
+
+      <BestForIndex locale={locale} />
 
       {ranges.map(({ tier, rows, overall, leaders, unscored }) => (
         <section className="section section-shell" key={tier.id} aria-labelledby={`range-${tier.id}`}>
