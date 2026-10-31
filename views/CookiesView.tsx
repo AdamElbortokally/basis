@@ -1,16 +1,11 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { ContactLine, LegalHead, TranslationNote } from "../components/Legal.tsx";
 import { msg, t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { rich } from "../lib/rich.tsx";
 
 export const cookiesMeta = (locale: Locale) =>
-  pageMeta(locale, "/cookies/", {
-    title: "Cookie policy",
-    description:
-      "Basis sets no cookies and uses no trackers. The only things saved on your device are choices you make: your colour theme and currency, and any prices or tests you ask it to watch.",
-    ogTitle: "Cookie policy | Basis",
-    ogDescription: "No cookies, no trackers.",
-  });
+  pageMeta(locale, "/cookies/");
 
 const ROWS: [string, string, string][] = [
   [
@@ -47,6 +42,7 @@ export function CookiesView({ locale }: { locale: Locale }) {
   const T = (en: string) => t(locale, en);
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/cookies/"]} />
       <LegalHead
         locale={locale}
         eyebrow={T("Cookie policy")}

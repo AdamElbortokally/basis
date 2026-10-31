@@ -6,7 +6,10 @@ import { glossaryById } from "../data/glossary.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
 import { factorWeights, standings, xt, type Standing } from "../lib/learn.ts";
+import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
+import { publisherRef } from "../lib/jsonld.ts";
 import { rawMeta } from "../lib/meta.ts";
+import { explainerText } from "../lib/seo.ts";
 import { rich } from "../lib/rich.tsx";
 import { FACTORS } from "../lib/rubrics.ts";
 import { SITE } from "../lib/site.ts";
@@ -18,7 +21,8 @@ export const explainerParams = () => explainers.map((e) => ({ topic: e.slug }));
 export function explainerMeta(locale: Locale, slug: string) {
   const e = explainerBySlug[slug];
   if (!e) return {};
-  return rawMeta(locale, `/learn/${slug}/`, xt(locale, e.headline), xt(locale, e.summary), {
+  const text = explainerText(slug, locale)!;
+  return rawMeta(locale, `/learn/${slug}/`, text.title, text.description, {
     url: "/og.png",
     alt: t(locale, msg("Basis — Technology, translated. What phone specs actually change.")),
   });
@@ -208,12 +212,13 @@ export function ExplainerView({ locale, slug }: { locale: Locale; slug: string }
     description: X(e.summary),
     inLanguage: locale,
     url: `${SITE.url}${href(locale, `/learn/${e.slug}/`)}`,
-    publisher: { "@type": "Organization", name: "Basis" },
+    publisher: publisherRef(),
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
+      <BreadcrumbLd locale={locale} trail={["/learn/", { name: X(e.title), path: `/learn/${e.slug}/` }]} />
       <section className="page-head section-shell">
         <p className="eyebrow">
           <a href={href(locale, "/learn/")}>{T("Learn")}</a> · {groupName(locale, e.group)}

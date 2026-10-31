@@ -16,9 +16,9 @@ const serif = Noto_Naskh_Arabic({ subsets: ["arabic", "latin"], weight: ["400", 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "Basis — التقنية بلغة واضحة", template: "%s | Basis" },
+  title: { default: "Basis Phones — التقنية بلغة واضحة", template: "%s | Basis Phones" },
   description: "يشرح Basis ما تتيحه لك مواصفات الهاتف فعلًا، بالأدلة، مع إظهار منطق كل درجة ومصادرها.",
-  openGraph: { siteName: "Basis", type: "website", locale: "ar_EG", images: siteShare("ar") },
+  openGraph: { siteName: SITE.brand, type: "website", locale: "ar_EG", images: siteShare("ar") },
   twitter: { card: "summary_large_image", images: siteShare("ar") },
   verification: { google: "aOIeP2i9YgjjCAA17W9nh3iiHBj1oh7mGeK1Gd___AM" },
 };

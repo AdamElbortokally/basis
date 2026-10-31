@@ -38,3 +38,17 @@ Scores move whenever evidence or the method changes, so every move is logged wit
 ## Doing it by hand
 
 `npm run new-phone -- "Brand" "Model"`, fill it in, rename, `npm run changelog`, build. See `ADDING-A-PHONE.md`.
+
+## SEO (search engines)
+
+The public name is **Basis Phones**, because plain "Basis" is also a cordless office phone and a Dutch word for entry-level phones. Every page title ends in ` | Basis Phones` and leads with what people search.
+
+- **Titles and descriptions** for fixed pages live in `PAGE_META` in `lib/seo.ts` (wrap each string in `msg()` and add the Arabic to `lib/i18n-ar.ts`). Phone, comparison and explainer ones are generated there from the data, so a new phone needs no SEO work beyond a unique verdict headline. A phone title only says "battery test" when the phone has a counted independent battery result.
+- **Limits:** titles about 60 characters (hard max 75), descriptions 70 to 165 (aim for 150 to 160). Arabic pages must have Arabic titles.
+- **Checks:** `npm run validate` runs `scripts/check-seo.ts` (unique, in-language, in-limits titles and descriptions for every page in both languages). `npm run build` ends with `scripts/check-out.ts`, which reads the built `out/` pages: one `<h1>`, `<html lang>`, absolute canonical, reciprocal hreflang, JSON-LD that parses with absolute URLs, the structured data each page type needs, and a sitemap with real `lastmod` dates. Fix the page, never the check.
+- **Structured data** is built in `lib/jsonld.ts`: `Organization` and `WebSite` on each home page, `BreadcrumbList` on every other page, `ItemList` on `/phones/`, `/best/` and `/learn/`. Don't add `Review`, `AggregateRating` or `SearchAction` (the check fails on them): Basis rating its own pages is a self-serving review, and there is no site search.
+- **Sitemap `lastmod`** comes from the "What changed" log (or a phone's `analysisUpdated` month). A page with no real date gets none.
+
+### IndexNow (Bing, Yandex, DuckDuckGo)
+
+Google ignores IndexNow; it learns from the sitemap in Search Console. For the others, `npm run indexnow` (or the manual **IndexNow ping** workflow in the Actions tab) sends every URL in the live sitemap to `api.indexnow.org`. It is opt-in, is not part of `npm run build`, sends only public page addresses, and never fails (problems are printed, exit code stays 0). Run it after a deploy that added or changed pages. The key file `public/<key>.txt` is public on purpose, like the Search Console token; don't delete it. Also add the site once in **Bing Webmaster Tools** (it can import from Search Console).

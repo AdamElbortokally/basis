@@ -1,19 +1,16 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { rich } from "../lib/rich.tsx";
 import { SITE } from "../lib/site.ts";
 
 export const contactMeta = (locale: Locale) =>
-  pageMeta(locale, "/contact/", {
-    title: "Contact and corrections",
-    description: "How to reach Basis: corrections, better sources and privacy requests.",
-    ogTitle: "Contact | Basis",
-    ogDescription: "Report a correction or a better source.",
-  });
+  pageMeta(locale, "/contact/");
 
 export function ContactView({ locale }: { locale: Locale }) {
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/contact/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Contact")}</p>
         <h1>{t(locale, "Found a better source?")}</h1>

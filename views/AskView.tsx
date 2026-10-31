@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { Advisor } from "../components/Advisor.tsx";
 import { arrow, href, t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
@@ -6,13 +7,7 @@ import { rich } from "../lib/rich.tsx";
 import { SITE } from "../lib/site.ts";
 
 export const askMeta = (locale: Locale) => ({
-  ...pageMeta(locale, "/ask/", {
-    title: "Ask Basis — an AI phone advisor built on Basis's evidence",
-    description:
-      "Ask which phone fits you in plain words. An AI advisor given Basis's published phones, computed scores and evidence coverage. It can make mistakes, so check the phone page.",
-    ogTitle: "Ask Basis | Basis",
-    ogDescription: "An AI phone advisor built on Basis's own evidence.",
-  }),
+  ...pageMeta(locale, "/ask/"),
   // Kept out of search results until the advisor is switched on.
   robots: SITE.askBasis ? undefined : { index: false, follow: true },
 });
@@ -40,6 +35,7 @@ export function AskView({ locale }: { locale: Locale }) {
     );
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/ask/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Ask Basis")}</p>
         <h1>{t(locale, "Ask it like you'd ask a friend.")}</h1>
