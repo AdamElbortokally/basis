@@ -61,6 +61,9 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
   const consentId = useId();
 
   useEffect(() => {
+    // Only follow a conversation: on first render the log holds the starter questions, and scrolling to
+    // them would drag the whole page (the home page embeds this box halfway down) away from the top.
+    if (!turns.length && !busy) return;
     logRef.current?.lastElementChild?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [turns, busy]);
 
