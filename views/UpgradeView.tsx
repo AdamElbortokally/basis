@@ -1,19 +1,15 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { UpgradeLoader } from "../components/PhoneData.tsx";
 import { t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
 
 export const upgradeMeta = (locale: Locale) =>
-  pageMeta(locale, "/upgrade/", {
-    title: "Upgrade check — what actually changes if you switch phones",
-    description:
-      "Pick the phone you have and the one you're considering. Basis lists what you gain and what you give up, from sourced evidence only.",
-    ogTitle: "Upgrade check | Basis",
-    ogDescription: "What actually changes if you switch phones.",
-  });
+  pageMeta(locale, "/upgrade/");
 
 export function UpgradeView({ locale }: { locale: Locale }) {
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/upgrade/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Upgrade check")}</p>
         <h1>{t(locale, "Is it actually an upgrade?")}</h1>

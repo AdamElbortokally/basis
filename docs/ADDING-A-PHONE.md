@@ -74,3 +74,7 @@ The site is also published in Arabic under `/ar/`. Each phone has an Arabic file
 - Keep brand, product, chip, test and store names in Latin script (Galaxy S26, Snapdragon, GSMArena, Wild Life Extreme). Keep units such as mAh, W, Hz, GB, MP and fps; write inches as بوصة and grams as غ.
 
 New UI text in code goes through `t(locale, "English")` (or `msg("English")` for constants) and needs an entry in `lib/i18n-ar.ts`; `node --experimental-strip-types scripts/i18n-keys.ts --list` lists what is missing.
+
+## SEO
+
+The phone's page title and description are generated from the data (`lib/seo.ts`), so there is nothing to type, but the verdict headline becomes the meta description: make it specific and unique to this phone (the build fails on duplicates). Run `npm run validate`; `scripts/check-seo.ts` checks titles and descriptions for the new phone in both languages. See "SEO" in `docs/UPDATING.md`.

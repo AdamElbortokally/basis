@@ -1,8 +1,11 @@
+import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
 import { Price } from "../components/Price.tsx";
+import { BestForIndex } from "./BestForView.tsx";
 import { CurrencyNote, TierLabel } from "../components/Usd.tsx";
 import { MARGIN, withinMargin } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { groupName } from "../lib/labels.ts";
+import { itemListLd } from "../lib/jsonld.ts";
 import { localizePhone } from "../lib/localize.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { formatDate, fullName, phones, PRICE_TIERS } from "../lib/phones.ts";
@@ -12,13 +15,7 @@ import { scorePhone } from "../lib/scoring.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
 
 export const bestMeta = (locale: Locale) =>
-  pageMeta(locale, "/best/", {
-    title: "Best phones by budget — computed, not curated",
-    description:
-      "The best-scoring phones on Basis in each price range, overall and for photos, video, gaming, work and battery. Every pick is computed from sourced evidence.",
-    ogTitle: "Best by budget | Basis",
-    ogDescription: "The best-scoring phones on Basis in each price range.",
-  });
+  pageMeta(locale, "/best/");
 
 export function BestView({ locale }: { locale: Locale }) {
   const sep = locale === "ar" ? "، " : ", ";
@@ -43,6 +40,14 @@ export function BestView({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/best/"]} />
+      <JsonLd
+        data={itemListLd(
+          locale,
+          t(locale, "The best phone at each price."),
+          ranges.flatMap((r) => r.overall.slice(0, 3).map(({ p }) => ({ name: fullName(p), path: `/phones/${p.identity.slug}/` }))),
+        )}
+      />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Best by budget")}</p>
         <h1>{t(locale, "The best phone at each price.")}</h1>
@@ -55,6 +60,8 @@ export function BestView({ locale }: { locale: Locale }) {
         </p>
         <CurrencyNote />
       </section>
+
+      <BestForIndex locale={locale} />
 
       {ranges.map(({ tier, rows, overall, leaders, unscored }) => (
         <section className="section section-shell" key={tier.id} aria-labelledby={`range-${tier.id}`}>

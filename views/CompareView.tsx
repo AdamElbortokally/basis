@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { FeaturedPairs } from "../components/FeaturedPairs.tsx";
 import { LiveCompare } from "../components/LiveCompare.tsx";
 import { t, type Locale } from "../lib/i18n.ts";
@@ -6,17 +7,12 @@ import { pageMeta } from "../lib/meta.ts";
 import { phones } from "../lib/phones.ts";
 
 export const compareMeta = (locale: Locale) =>
-  pageMeta(locale, "/compare/", {
-    title: "Compare phones by what changes for you",
-    description:
-      "Question-by-question smartphone comparisons — photography, video, gaming, battery, productivity, travel and value — built from computed, sourced scores.",
-    ogTitle: "Compare phones | Basis",
-    ogDescription: "Comparisons built around the questions buyers actually ask.",
-  });
+  pageMeta(locale, "/compare/");
 
 export function CompareView({ locale }: { locale: Locale }) {
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/compare/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Compare")}</p>
         <h1>{t(locale, "Compare by what changes for you.")}</h1>

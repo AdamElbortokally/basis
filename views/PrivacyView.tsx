@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { ContactLine, LegalHead, TranslationNote, operator } from "../components/Legal.tsx";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
@@ -5,12 +6,7 @@ import { rich } from "../lib/rich.tsx";
 import { SITE } from "../lib/site.ts";
 
 export const privacyMeta = (locale: Locale) =>
-  pageMeta(locale, "/privacy/", {
-    title: "Privacy policy",
-    description: "What Basis collects (very little), why, who processes it, how long it is kept and your rights.",
-    ogTitle: "Privacy policy | Basis",
-    ogDescription: "What Basis collects, why, and your rights.",
-  });
+  pageMeta(locale, "/privacy/");
 
 export function PrivacyView({ locale }: { locale: Locale }) {
   const ask = SITE.askBasis;
@@ -18,6 +14,7 @@ export function PrivacyView({ locale }: { locale: Locale }) {
   const code = (c: string) => <code>{c}</code>;
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/privacy/"]} />
       <LegalHead
         locale={locale}
         eyebrow={T("Privacy policy")}

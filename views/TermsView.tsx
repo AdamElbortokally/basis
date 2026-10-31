@@ -1,3 +1,4 @@
+import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { ContactLine, LegalHead, TranslationNote, operator } from "../components/Legal.tsx";
 import { href, msg, t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
@@ -5,12 +6,7 @@ import { rich } from "../lib/rich.tsx";
 import { SITE } from "../lib/site.ts";
 
 export const termsMeta = (locale: Locale) =>
-  pageMeta(locale, "/terms/", {
-    title: "Terms of use",
-    description: "The terms for using Basis: free information, no professional advice, how Ask Basis may be used, and refunds (none needed — nothing is sold).",
-    ogTitle: "Terms of use | Basis",
-    ogDescription: "The terms for using Basis, in plain words.",
-  });
+  pageMeta(locale, "/terms/");
 
 export function TermsView({ locale }: { locale: Locale }) {
   const ask = SITE.askBasis;
@@ -22,6 +18,7 @@ export function TermsView({ locale }: { locale: Locale }) {
   );
   return (
     <>
+      <BreadcrumbLd locale={locale} trail={["/terms/"]} />
       <LegalHead
         locale={locale}
         eyebrow={T("Terms of use")}

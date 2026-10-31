@@ -14,9 +14,9 @@ const serif = IBM_Plex_Serif({ subsets: ["latin"], weight: ["400", "500", "600"]
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "Basis — Technology, translated.", template: "%s | Basis" },
+  title: { default: "Basis Phones — Technology, translated.", template: "%s | Basis Phones" },
   description: "Basis explains what smartphone hardware actually lets you do — evidence-led, with every score's reasoning and sources visible.",
-  openGraph: { siteName: "Basis", type: "website", locale: "en_US", images: siteShare("en") },
+  openGraph: { siteName: SITE.brand, type: "website", locale: "en_US", images: siteShare("en") },
   twitter: { card: "summary_large_image", images: siteShare("en") },
   // Google Search Console ownership check (a public token, not a secret). Remove it only if the
   // property is deleted in Search Console; it must stay for the site to remain verified.

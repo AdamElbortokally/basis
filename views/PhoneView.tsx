@@ -8,13 +8,18 @@ import { TermText } from "../components/Term.tsx";
 import { Usd } from "../components/Usd.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
 import { WatchTests } from "../components/WatchTests.tsx";
+import { ranksOf } from "../lib/best-for.ts";
+import { tierPhrase } from "../lib/best-for-meta.ts";
 import { pendingTests } from "../lib/evidence-file.ts";
 import { entrySummary, latestChange } from "../lib/changelog-text.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { sameForLess, supportOf } from "../lib/insights.ts";
 import { assessment, explanation, groupName } from "../lib/labels.ts";
 import { fullyArabic, localizePhone } from "../lib/localize.ts";
+import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
+import { publisherRef } from "../lib/jsonld.ts";
 import { rawMeta } from "../lib/meta.ts";
+import { phoneText } from "../lib/seo.ts";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
 import { MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
 import { rich } from "../lib/rich.tsx";
@@ -28,8 +33,7 @@ export function phoneMeta(locale: Locale, slug: string) {
   const base = getPhone(slug);
   if (!base) return {};
   const p = localizePhone(base, locale);
-  const title = t(locale, "{model} — what it actually lets you do", { model: p.identity.model });
-  const description = `${p.verdict.headline} ${t(locale, "Evidence-led Basis analysis of the {name}: computed scores, sources and limits.", { name: fullName(p) })}`;
+  const { title, description } = phoneText(base, locale);
   const alt = t(locale, "{name}: Basis scores and launch price", { name: fullName(p) });
   return rawMeta(locale, `/phones/${slug}/`, title, description, { url: `/phones/${slug}/card.png`, alt });
 }
@@ -59,6 +63,8 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           .filter((o) => o !== base && !featured.includes(o) && classOf(o) === classOf(base) && fold(o) === fold(base))
           .sort((x, y) => Math.abs(price(x) - price(base)) - Math.abs(price(y) - price(base)) || price(x) - price(y));
   const rivals = [...featured, ...sameClass].slice(0, 8);
+  // Only phones in the top of a computed /best/ ranking (full-market scale), never a claim typed by hand.
+  const ranks = ranksOf(base.identity.slug).slice(0, 4);
   const support = supportOf(p, locale);
   const savings = sameForLess(base, phones);
   const waiting = pendingTests(base);
@@ -78,13 +84,14 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
       "@type": "WebPage",
       name: T("Basis analysis of the {model}", { model: p.identity.model }),
       dateModified: p.analysisUpdated,
-      publisher: { "@type": "Organization", name: "Basis" },
+      publisher: publisherRef(),
     },
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
+      <BreadcrumbLd locale={locale} trail={["/phones/", { name: fullName(p), path: `/phones/${p.identity.slug}/` }]} />
 
       <section className="hero section-shell" aria-labelledby="phone-title">
         <p className="eyebrow">{T("Phone intelligence, not spec sheets")}</p>
@@ -637,6 +644,23 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           <h2 id="cmp-title">{T("Compare by what changes for you.")}</h2>
         </div>
         <div>
+          {ranks.length ? (
+            <>
+              <p className="detail-label">{T("Where it ranks")}</p>
+              <ul className="pair-list">
+                {ranks.map(({ page, rank, of }) => (
+                  <li key={page.path}>
+                    <a href={href(locale, page.path)}>
+                      {page.tier
+                        ? T("#{rank} of {of} for {area} at {tier}", { rank, of, area: T(page.area.short), tier: tierPhrase(locale, page.tier) })
+                        : T("#{rank} of {of} for {area}", { rank, of, area: T(page.area.short) })}{" "}
+                      {a}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
           {rivals.length ? (
             <>
               <p className="detail-label">{T("Suggested comparisons")}</p>
