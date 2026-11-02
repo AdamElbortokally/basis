@@ -780,3 +780,8 @@ td .learn-more{text-decoration:none}
   .bf-score small{display:none}
   .bf-body h3{padding-inline-end:52px}
 }
+
+/* Wide screens: the page container grows with the window instead of leaving empty margins (reference.css caps it at 1240px). */
+:root{--shell:clamp(1240px,78vw,1760px)}
+.section-shell{max-width:var(--shell)}
+.method-grid{max-width:calc(var(--shell) * .87)}

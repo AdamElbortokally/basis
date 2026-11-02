@@ -19,6 +19,11 @@ const ROWS: [string, string, string][] = [
     msg("Until you clear this site's data in your browser"),
   ],
   [
+    "basis-lite",
+    msg("Remembers that you chose lighter graphics (or full graphics) for the home page's 3D tour. It is saved only when you press the Lite button, and never sent to Basis or anyone else."),
+    msg("Until you clear this site's data in your browser"),
+  ],
+  [
     "basis-watch",
     msg("The prices you chose to watch (phone, store, storage size, price and date), so Basis can show a banner when one drops. Saved only when you press “Watch this price”, removed when you stop watching, and never sent to Basis or anyone else."),
     msg("Until you stop watching or clear this site's data in your browser"),
@@ -47,7 +52,7 @@ export function CookiesView({ locale }: { locale: Locale }) {
         locale={locale}
         eyebrow={T("Cookie policy")}
         title={T("No cookies. No trackers.")}
-        lede={T("Basis sets no cookies. The only things it saves on your device are choices you make: your colour theme, your country (and so your currency), and any prices or tests you ask it to watch.")}
+        lede={T("Basis sets no cookies. The only things it saves on your device are choices you make: your colour theme, your country (and so your currency), your graphics setting for the home page tour, and any prices or tests you ask it to watch.")}
       />
       <section className="section section-shell">
         <div className="prose">
