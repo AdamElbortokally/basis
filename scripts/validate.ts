@@ -18,6 +18,9 @@ import { OFFICIAL_STORES } from "../lib/offers.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { MARKETS } from "../lib/prices.ts";
 
+/** Currencies pegged to the dollar, and the peg. */
+const PEGS: Record<string, number> = { SAR: 3.75, AED: 3.6725, QAR: 3.64 };
+
 const errors: string[] = [];
 const warnings: string[] = [];
 const err = (p: string, m: string) => errors.push(`✗ [${p}] ${m}`);
@@ -236,7 +239,7 @@ for (const p of phones) {
   }
   for (const [c, r] of Object.entries(FX)) {
     if (!r || !(r.perUSD > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(r.asOf) || !/^https:\/\//.test(r.url)) err("fx", `${c}: incomplete rate`);
-    else if (c === "SAR" && Math.abs(r.perUSD - 3.75) > 0.05) err("fx", `SAR ${r.perUSD} is far from the 3.75 peg`);
+    else if (c in PEGS && Math.abs(r.perUSD - PEGS[c]) > 0.05) err("fx", `${c} ${r.perUSD} is far from the ${PEGS[c]} peg`);
   }
 }
 

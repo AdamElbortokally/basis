@@ -121,9 +121,10 @@ select:focus-visible{outline:3px solid var(--focus)}
 /* Prices in the visitor's currency */
 .price-view small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 .price-view small a{color:inherit;border-bottom:1px solid var(--underline)}
-.currency-switch select{font:600 12px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:14px;padding:4px 8px;cursor:pointer;height:28px}
-.currency-switch select:hover{border-color:var(--green)}
-@media (max-width:760px){.local-prices{grid-template-columns:1fr}.currency-switch select{padding:3px 4px;font-size:11px}}
+.country-switch select{font:600 12px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:14px;padding:4px 8px;cursor:pointer;height:28px}
+.country-switch select{max-width:190px;text-overflow:ellipsis}
+.country-switch select:hover{border-color:var(--green)}
+@media (max-width:760px){.local-prices{grid-template-columns:1fr}.country-switch select{padding:3px 4px;font-size:11px;max-width:84px}}
 .local-price{margin:4px 0 14px}
 .local-price .value-big{display:inline-block;margin-right:8px}
 .price-drop{display:inline-block;font:600 12px/1.4 var(--sans);color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}

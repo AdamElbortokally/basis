@@ -14,8 +14,8 @@ const ROWS: [string, string, string][] = [
     msg("Until you clear this site's data in your browser"),
   ],
   [
-    "basis-currency",
-    msg("Remembers the currency you picked for prices (SAR or EGP). It is saved only when you pick one, removed when you go back to USD, and never sent to Basis or anyone else."),
+    "basis-country",
+    msg("Remembers the country you picked for prices (Egypt, Saudi Arabia, the UAE, Kuwait or Qatar); the currency follows from it. It is saved only when you pick one, removed when you go back to Global, and never sent to Basis or anyone else."),
     msg("Until you clear this site's data in your browser"),
   ],
   [
@@ -47,7 +47,7 @@ export function CookiesView({ locale }: { locale: Locale }) {
         locale={locale}
         eyebrow={T("Cookie policy")}
         title={T("No cookies. No trackers.")}
-        lede={T("Basis sets no cookies. The only things it saves on your device are choices you make: your colour theme, display currency, and any prices or tests you ask it to watch.")}
+        lede={T("Basis sets no cookies. The only things it saves on your device are choices you make: your colour theme, your country (and so your currency), and any prices or tests you ask it to watch.")}
       />
       <section className="section section-shell">
         <div className="prose">
@@ -88,14 +88,14 @@ export function CookiesView({ locale }: { locale: Locale }) {
           <h2>{T("Why there is no cookie banner")}</h2>
           <p>
             {T(
-              "Privacy laws such as the EU's ePrivacy rules require consent before storing information on your device, except where it is strictly necessary for something you asked for. Remembering a theme or currency you chose yourself, or a price or test you asked to watch, is exactly that. Since Basis uses nothing else, there is nothing to consent to and no banner to dismiss.",
+              "Privacy laws such as the EU's ePrivacy rules require consent before storing information on your device, except where it is strictly necessary for something you asked for. Remembering a theme or country you chose yourself, or a price or test you asked to watch, is exactly that. Since Basis uses nothing else, there is nothing to consent to and no banner to dismiss.",
             )}
           </p>
 
           <h2>{T("Removing it")}</h2>
           <p>
             {T(
-              "Choose Auto (theme) or USD (currency) in the header to remove the saved choice. Press “Stop watching” on a banner, or the watch button again, to remove a watched price or test. Clearing this site's data in your browser settings deletes all of it.",
+              "Choose Auto (theme) or Global (country) in the header to remove the saved choice. Press “Stop watching” on a banner, or the watch button again, to remove a watched price or test. Clearing this site's data in your browser settings deletes all of it.",
             )}
           </p>
 

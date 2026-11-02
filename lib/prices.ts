@@ -18,9 +18,25 @@ import type { PhoneData } from "./types.ts";
 
 export const MARKETS = { EG: { name: "Egypt", currency: "EGP" }, SA: { name: "Saudi Arabia", currency: "SAR" } } as const;
 export type Market = keyof typeof MARKETS;
-export const CURRENCIES = ["USD", "SAR", "EGP"] as const;
+export const CURRENCIES = ["USD", "EGP", "SAR", "AED", "KWD", "QAR"] as const;
 export type Currency = (typeof CURRENCIES)[number];
-export const MARKET_OF: Record<Exclude<Currency, "USD">, Market> = { SAR: "SA", EGP: "EG" };
+export type LocalCurrency = Exclude<Currency, "USD">;
+
+/**
+ * The countries a visitor can pick. The currency follows the country. `market` is set only where Basis reads
+ * official-store prices (MARKETS); elsewhere prices are the US launch price converted at the dated rate.
+ */
+export const COUNTRIES = {
+  EG: { name: "Egypt", currency: "EGP", market: "EG" },
+  SA: { name: "Saudi Arabia", currency: "SAR", market: "SA" },
+  AE: { name: "United Arab Emirates", currency: "AED", market: null },
+  KW: { name: "Kuwait", currency: "KWD", market: null },
+  QA: { name: "Qatar", currency: "QAR", market: null },
+} as const satisfies Record<string, { name: string; currency: LocalCurrency; market: Market | null }>;
+export type Country = keyof typeof COUNTRIES;
+export const COUNTRY_CODES = Object.keys(COUNTRIES) as Country[];
+export const COUNTRY_OF: Record<LocalCurrency, Country> = { EGP: "EG", SAR: "SA", AED: "AE", KWD: "KW", QAR: "QA" };
+export const MARKET_OF: Record<LocalCurrency, Market | null> = { EGP: "EG", SAR: "SA", AED: null, KWD: null, QAR: null };
 
 /** Daily price readings recorded by the Supabase `prices` function (public, read at build time). */
 export const HISTORY_URL = "https://kyerqqlwkusedouyhkex.supabase.co/functions/v1/prices";
@@ -140,9 +156,9 @@ export function localValue(phones: PhoneData[], market: Market, prices: LocalPri
   return { currency, unit: LOCAL_VALUE_UNIT[currency], ...localValueRanking(phones, prices.filter((p) => p.market === market), LOCAL_VALUE_UNIT[currency]) };
 }
 
-export const rateFor = (c: Exclude<Currency, "USD">): FxRate | null => FX[c] ?? null;
+export const rateFor = (c: LocalCurrency): FxRate | null => FX[c] ?? null;
 
-const CURRENCY_AR: Record<Exclude<Currency, "USD">, string> = { EGP: "جنيه", SAR: "ريال" };
+const CURRENCY_AR: Record<LocalCurrency, string> = { EGP: "جنيه", SAR: "ريال", AED: "درهم", KWD: "دينار", QAR: "ريال قطري" };
 
 /** "$549", "76,490 EGP"; in Arabic "76,490 جنيه" (digits stay Western so figures can be checked). */
 export function money(n: number, c: Currency, locale: Locale = "en") {
@@ -202,9 +218,12 @@ export function priceView(p: Pick<PhoneData, "identity" | "pricing">, c: Currenc
   if (c === "USD")
     return { text: p.pricing.display, note: "", kind: p.pricing.launchPriceUSD === null ? "none" : "usd" };
   const market = MARKET_OF[c];
-  const local = prices
-    .filter((x) => x.slug === p.identity.slug && x.market === market && ageDays(x.checked) <= MAX_PRICE_AGE_DAYS)
-    .sort((a, b) => Number(b.inStock) - Number(a.inStock) || a.price - b.price)[0];
+  const country = t(locale, COUNTRIES[COUNTRY_OF[c]].name);
+  const local = market
+    ? prices
+        .filter((x) => x.slug === p.identity.slug && x.market === market && ageDays(x.checked) <= MAX_PRICE_AGE_DAYS)
+        .sort((a, b) => Number(b.inStock) - Number(a.inStock) || a.price - b.price)[0]
+    : undefined;
   if (local)
     return {
       text: t(locale, "From {price}", { price: money(local.price, c, locale) }),
@@ -222,9 +241,9 @@ export function priceView(p: Pick<PhoneData, "identity" | "pricing">, c: Currenc
         rate: String(rate.perUSD),
         c,
         asOf: rate.asOf,
-        country: t(locale, MARKETS[market].name),
+        country,
       }),
       kind: "converted",
     };
-  return { text: t(locale, "No {country} price yet", { country: t(locale, MARKETS[market].name) }), note: "", kind: "none" };
+  return { text: t(locale, "No {country} price yet", { country }), note: "", kind: "none" };
 }
