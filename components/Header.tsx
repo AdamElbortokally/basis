@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { LOCALE_META, href, otherPath, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { NAV } from "../lib/site.ts";
-import { CurrencySwitch } from "./CurrencySwitch.tsx";
+import { CountrySwitch } from "./CountrySwitch.tsx";
 import { ThemeSwitch } from "./ThemeSwitch.tsx";
 
 export function Header() {
@@ -33,7 +33,7 @@ export function Header() {
         <a className="lang-switch" href={other.path} hrefLang={LOCALE_META[other.locale].lang} lang={LOCALE_META[other.locale].lang}>
           {LOCALE_META[other.locale].name}
         </a>
-        <CurrencySwitch />
+        <CountrySwitch />
         <ThemeSwitch />
         <button
           className="menu-button"
