@@ -2,5 +2,8 @@
   "redirects": [
     { "source": "/compare/:pair/", "destination": "/compare/?pair=:pair", "permanent": true },
     { "source": "/compare/:pair", "destination": "/compare/?pair=:pair", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
   ]
 }

@@ -3,6 +3,7 @@ import { ContactLine, LegalHead, TranslationNote } from "../components/Legal.tsx
 import { msg, t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { rich } from "../lib/rich.tsx";
+import { SITE } from "../lib/site.ts";
 
 export const cookiesMeta = (locale: Locale) =>
   pageMeta(locale, "/cookies/");
@@ -27,6 +28,11 @@ const ROWS: [string, string, string][] = [
     "basis-watch",
     msg("The prices you chose to watch (phone, store, storage size, price and date), so Basis can show a banner when one drops. Saved only when you press “Watch this price”, removed when you stop watching, and never sent to Basis or anyone else."),
     msg("Until you stop watching or clear this site's data in your browser"),
+  ],
+  [
+    "Notification permission",
+    msg("Only if you allow notifications for a watched price: your browser stores the permission, Basis's small service worker (/sw.js, which only shows the notification) and its push subscription. Remove them with “Stop watching”, or in your browser's site settings."),
+    msg("Until you stop watching, or clear this site's data in your browser"),
   ],
   [
     "basis-evidence-watch",
@@ -69,7 +75,7 @@ export function CookiesView({ locale }: { locale: Locale }) {
                 </tr>
               </thead>
               <tbody>
-                {ROWS.map(([name, purpose, kept]) => (
+                {ROWS.filter(([name]) => name !== "Notification permission" || SITE.priceAlerts).map(([name, purpose, kept]) => (
                   <tr key={name}>
                     <td>
                       <code>{name}</code>

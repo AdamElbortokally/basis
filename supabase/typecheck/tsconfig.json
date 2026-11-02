@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": []
   },
-  "files": ["deno.d.ts", "../functions/advisor/index.ts"]
+  "files": ["deno.d.ts", "../functions/advisor/index.ts", "../functions/watch/index.ts", "../functions/notify/index.ts"]
 }

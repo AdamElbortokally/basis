@@ -25,6 +25,8 @@ export const SITE = {
    * Turn it on by setting NEXT_PUBLIC_ASK_BASIS=on in Vercel → Settings → Environment Variables, then redeploy.
    */
   askBasis: process.env.NEXT_PUBLIC_ASK_BASIS === "on",
+  /** Price-drop notifications are on only once the push key is set (NEXT_PUBLIC_VAPID_PUBLIC_KEY); the legal pages describe them only then. */
+  priceAlerts: !!process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
 };
 
 /**

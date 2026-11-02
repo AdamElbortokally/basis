@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { dropAlerts } from "./push.ts";
 import type { LocalPrice, Market } from "./prices.ts";
 
 /**
@@ -22,6 +23,8 @@ export interface Watch {
   price: number;
   /** YYYY-MM-DD */
   since: string;
+  /** True when the visitor also asked for browser notifications for this price (the server holds a push address for it). */
+  push?: boolean;
 }
 
 export const watchKey = (w: Pick<Watch, "slug" | "market" | "url" | "variant">) => `${w.slug}|${w.market}|${w.url}|${w.variant}`;
@@ -45,13 +48,16 @@ function save(list: Watch[]) {
   window.dispatchEvent(new CustomEvent(EVENT));
 }
 
-export function watch(x: LocalPrice, name: string) {
+export function watch(x: LocalPrice, name: string, push = false) {
   const list = readWatches().filter((w) => watchKey(w) !== watchKey(x));
-  save([...list, { slug: x.slug, name, market: x.market, url: x.url, variant: x.variant, price: x.price, since: x.checked }]);
+  save([...list, { slug: x.slug, name, market: x.market, url: x.url, variant: x.variant, price: x.price, since: x.checked, ...(push ? { push: true } : {}) }]);
 }
 
 export function unwatch(key: string) {
+  const gone = readWatches().find((w) => watchKey(w) === key);
   save(readWatches().filter((w) => watchKey(w) !== key));
+  // A price that had notifications on is also removed from the server (and the browser unsubscribed if it was the last).
+  if (gone?.push) void dropAlerts(gone, !readWatches().some((w) => w.push));
 }
 
 /** Keep watching, but measure the next drop from this price. */

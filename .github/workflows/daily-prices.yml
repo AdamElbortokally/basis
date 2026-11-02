@@ -6,6 +6,11 @@
 #   1. Vercel → Project → Settings → Git → Deploy Hooks → create a hook for the `main` branch.
 #   2. GitHub → repo → Settings → Secrets and variables → Actions → New secret named VERCEL_DEPLOY_HOOK, value = that URL.
 # Until the secret exists this workflow does nothing.
+#
+# Price-drop notifications (optional, also set up once by Adam): after the prices are recorded, the Supabase
+# `notify` function sends a push notification for every watched price that has fallen. It needs the secret
+# NOTIFY_SECRET here (the same value as the Supabase secret of that name) and, in Supabase, VAPID_PUBLIC_KEY,
+# VAPID_PRIVATE_KEY and VAPID_SUBJECT. Until NOTIFY_SECRET exists that step is skipped.
 name: Daily price refresh
 
 on:
@@ -22,6 +27,12 @@ jobs:
       - name: Record today's prices in the price history
         run: |
           curl -fsS -X POST https://kyerqqlwkusedouyhkex.supabase.co/functions/v1/prices || echo "Price history not updated today; the site keeps the last readings."
+      - name: Send price-drop notifications
+        env:
+          NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
+        run: |
+          if [ -z "$NOTIFY_SECRET" ]; then echo "NOTIFY_SECRET is not set; skipping."; exit 0; fi
+          curl -fsS -X POST -H "x-notify-secret: $NOTIFY_SECRET" https://kyerqqlwkusedouyhkex.supabase.co/functions/v1/notify || echo "Notifications not sent today."
       - name: Trigger a Vercel production build
         env:
           HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}

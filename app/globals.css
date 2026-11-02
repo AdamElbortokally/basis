@@ -131,6 +131,13 @@ select:focus-visible{outline:3px solid var(--focus)}
 .local-price .price-drop{margin-left:0}
 .watch-btn{margin-top:6px;font:500 12px var(--sans);color:var(--green);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
 .watch-btn:hover,.watch-btn.on{border-color:var(--green)}
+.watch-btn:disabled{opacity:.55;cursor:default}
+.watch-note{display:block;margin:6px 0 0;font-size:12px;color:var(--muted);max-width:34rem}
+.watch-panel{margin:8px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);max-width:34rem;font-size:13px;line-height:1.5}
+.watch-panel p{margin:6px 0 10px;color:var(--muted)}
+.watch-panel label{display:block;margin-bottom:10px}
+.watch-panel a{text-decoration:underline;text-underline-offset:2px}
+.watch-actions{display:flex;flex-wrap:wrap;gap:6px}
 /* "Tell me when it's tested" */
 .test-watch{margin:18px 0;padding:12px 16px;border:1px dashed var(--line);font-size:14px}
 .test-watch p{margin:0 0 2px}
