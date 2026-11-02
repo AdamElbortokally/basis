@@ -8,7 +8,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { glossary } from "../data/glossary.ts";
 import { phones } from "../data/phones/index.ts";
-import { MARKETS } from "../lib/prices.ts";
+import { COUNTRIES, MARKETS } from "../lib/prices.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { FOOTER_NAV, LEGAL_NAV, NAV, SITE } from "../lib/site.ts";
 import { PRICE_TIERS } from "../lib/tiers.ts";
@@ -77,6 +77,7 @@ export function dataKeys(): Set<string> {
   [SITE.tagline, SITE.philosophy, SITE.disclaimer, SITE.operator.country].forEach(add);
   for (const tier of PRICE_TIERS) add(tier.label);
   for (const m of Object.values(MARKETS)) add(m.name);
+  for (const c of Object.values(COUNTRIES)) add(c.name);
   for (const s of PRICE_SOURCES) add(s.store);
   for (const e of EVIDENCE_TYPES) add(e);
   for (const f of Object.values(FACTORS)) {

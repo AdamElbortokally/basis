@@ -19,7 +19,7 @@ const COLORS = Object.fromEntries(THEMES.map((t) => [t.id, t.color]));
  * Inline script that runs before first paint, so the page never flashes the wrong theme.
  * A saved fixed theme wins; anything else (nothing saved, or "auto") follows the device.
  */
-export const THEME_INIT = `(function(){var d=document.documentElement,c=${JSON.stringify(COLORS)},t;try{t=localStorage.getItem(${JSON.stringify(THEME_KEY)})}catch(e){}if(!c[t])t=window.matchMedia&&matchMedia(${JSON.stringify(DARK_QUERY)}).matches?"dark":"light";d.dataset.theme=t})()`;
+export const THEME_INIT = `(function(){var d=document.documentElement,c=${JSON.stringify(COLORS)},t;try{t=localStorage.getItem(${JSON.stringify(THEME_KEY)})}catch(e){}if(!c[t])t=window.matchMedia&&matchMedia(${JSON.stringify(DARK_QUERY)}).matches?"dark":"light";d.dataset.theme=t;d.classList.add("js")})()`;
 
 export function readChoice(): ThemeChoice {
   try {

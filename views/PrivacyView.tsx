@@ -70,12 +70,21 @@ export function PrivacyView({ locale }: { locale: Locale }) {
             )}
           </p>
 
-          <h3>{T("Your currency")}</h3>
+          <h3>{T("Your country")}</h3>
           <p>
             {rich(
               locale,
-              "If you choose to see prices in Saudi riyals or Egyptian pounds, your browser saves that choice on your device (local storage, named {name}). It never leaves your device. Prices and exchange rates are built into the pages by Basis ahead of time, so showing them does not contact any store or exchange-rate service from your browser.",
-              { name: code("basis-currency") },
+              "If you pick a country to see prices for, your browser saves that choice on your device (local storage, named {name}), and the currency follows from it. Basis never works out your country from your network address, language or time zone. The choice never leaves your device. Prices and exchange rates are built into the pages by Basis ahead of time, so showing them does not contact any store or exchange-rate service from your browser.",
+              { name: code("basis-country") },
+            )}
+          </p>
+
+          <h3>{T("Your graphics setting")}</h3>
+          <p>
+            {rich(
+              locale,
+              "The home page has a 3D scroll tour. A Lite button switches it to lighter graphics; if you press it, your browser saves that choice on your device (local storage, named {name}). It never leaves your device. The tour draws everything in your browser with fonts and code that Basis serves itself, so it contacts no other service.",
+              { name: code("basis-lite") },
             )}
           </p>
 
