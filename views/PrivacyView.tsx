@@ -10,6 +10,7 @@ export const privacyMeta = (locale: Locale) =>
 
 export function PrivacyView({ locale }: { locale: Locale }) {
   const ask = SITE.askBasis;
+  const alerts = SITE.priceAlerts;
   const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
   const code = (c: string) => <code>{c}</code>;
   return (
@@ -82,10 +83,21 @@ export function PrivacyView({ locale }: { locale: Locale }) {
           <p>
             {rich(
               locale,
-              "If you press “Watch this price” on a phone, your browser saves that phone, store, storage size and price on your device (local storage, named {name}). Basis compares it with the prices built into the page and shows a banner if the price has dropped. Nothing is sent to Basis or anyone else, there is no account or email, and you can stop watching at any time. The daily price history Basis keeps is store prices only; it contains nothing about visitors.",
+              "If you press “Watch this price” on a phone, your browser saves that phone, store, storage size and price on your device (local storage, named {name}). Basis compares it with the prices built into the page and shows a banner if the price has dropped. On its own that sends nothing anywhere and there is no account; you can stop watching at any time. The daily price history Basis keeps is store prices only; it contains nothing about visitors.",
               { name: code("basis-watch") },
             )}
           </p>
+
+          {alerts ? (
+            <>
+            <h3>{T("Price-drop notifications")}</h3>
+            <p>
+              {T(
+                "Where notifications are offered, “Watch this price” first asks whether you also want a notification when the price drops. Only if you tick the box and allow notifications in your browser, Basis stores on its server (Supabase) your browser's notification address and keys (issued by your browser's push service, such as Google, Mozilla, Apple or Microsoft), the phone, store page, storage size and price you watch, the phone's name, and your page language. It stores no name, email address or phone number. Once a day Basis compares each watched price with the store price it has just recorded and, if it has fallen, sends the notification through your browser's push service, which therefore sees that a notification was sent to your browser. After a notification, the price to beat is lowered to the new price. The record is deleted when you stop watching (and your browser is unsubscribed if it was your last watched price), when your browser reports that its notification address no longer exists, or after 12 months. To limit abuse, a one-way scrambled form of your network address is kept for 24 hours, as for Ask Basis. You can also withdraw the permission in your browser's site settings at any time.",
+              )}
+            </p>
+            </>
+          ) : null}
 
           <h3>{T("Tests you watch")}</h3>
           <p>
@@ -170,6 +182,22 @@ export function PrivacyView({ locale }: { locale: Locale }) {
                   <td>{T("Hosting the website")}</td>
                   <td>{T("United States company; pages are served from its worldwide network")}</td>
                 </tr>
+                {alerts ? (
+                  <>
+                    <tr>
+                      <td>
+                        <a href="https://supabase.com/privacy">Supabase Inc.</a>
+                      </td>
+                      <td>{T("Storing the notification address and watched price for price-drop notifications, and 24-hour fair-use records")}</td>
+                      <td>{T("Ireland (EU)")}</td>
+                    </tr>
+                    <tr>
+                      <td>{T("Your browser's push service (Google, Mozilla, Apple or Microsoft)")}</td>
+                      <td>{T("Delivering the notification to your browser")}</td>
+                      <td>{T("Depends on your browser")}</td>
+                    </tr>
+                  </>
+                ) : null}
                 {ask ? (
                   <>
                     <tr>
@@ -203,6 +231,8 @@ export function PrivacyView({ locale }: { locale: Locale }) {
             {ask ? <li>{T("Ask Basis questions and answers: not stored by us.")}</li> : null}
             {ask ? <li>{T("Ask Basis fair-use records (hash and time): 24 hours.")}</li> : null}
             <li>{ask ? T("Hosting and function logs: kept by Vercel and Supabase under their own policies.") : T("Hosting and function logs: kept by Vercel under their own policies.")}</li>
+            {alerts ? <li>{T("Price-drop notification records: until you stop watching, or 12 months.")}</li> : null}
+            {alerts ? <li>{T("Price-drop notification fair-use records (hash and time): 24 hours.")}</li> : null}
             <li>{T("Emails: until your message has been dealt with.")}</li>
             <li>{T("Theme choice: on your device until you clear this site's data.")}</li>
           </ul>

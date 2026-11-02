@@ -7,3 +7,11 @@ export const BACKEND = {
 };
 
 export const advisorEndpoint = () => `${BACKEND.url}/functions/v1/advisor`;
+
+export const watchEndpoint = () => `${BACKEND.url}/functions/v1/watch`;
+
+/**
+ * The public half of the push key pair (safe to publish). Price-drop notifications are offered only when
+ * it is set (NEXT_PUBLIC_VAPID_PUBLIC_KEY in Vercel); until then "Watch this price" stays on this device.
+ */
+export const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || "";

@@ -220,6 +220,10 @@ for (const p of phones) {
   const shared = readFileSync(join(here, "..", "lib", "offers.ts"), "utf8");
   if (readFileSync(join(here, "..", "supabase", "functions", "prices", "_lib", "offers.ts"), "utf8") !== shared)
     err("prices", "supabase/functions/prices/_lib/offers.ts differs from lib/offers.ts — copy it and redeploy the prices function");
+  const alerts = readFileSync(join(here, "..", "lib", "alerts.ts"), "utf8");
+  for (const fn of ["watch", "notify"])
+    if (readFileSync(join(here, "..", "supabase", "functions", fn, "_lib", "alerts.ts"), "utf8") !== alerts)
+      err("alerts", `supabase/functions/${fn}/_lib/alerts.ts differs from lib/alerts.ts — copy it and redeploy the ${fn} function`);
   for (const x of PRICE_HISTORY) {
     if (!slugs.has(x.slug)) err("price-history", `reading for unknown phone ${x.slug}`);
     if (!ownStore(x.slug, x.url)) err("price-history", `${x.url} is not an approved official ${brandOf.get(x.slug) ?? ""} store`);
