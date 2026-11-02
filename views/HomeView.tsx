@@ -1,12 +1,11 @@
 import { JsonLd } from "../components/JsonLd.tsx";
 import { Advisor } from "../components/Advisor.tsx";
+import { Cinematic } from "../components/cine/Cinematic.tsx";
 import { ConsequenceCards } from "../components/ConsequenceCards.tsx";
 import { MatcherLoader } from "../components/PhoneData.tsx";
 import { PhoneCard } from "../components/PhoneCard.tsx";
-import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { homeLd } from "../lib/jsonld.ts";
-import { localizePhone } from "../lib/localize.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { phones } from "../lib/phones.ts";
 import { scorePhone } from "../lib/scoring.ts";
@@ -38,29 +37,11 @@ const METHOD = [
 
 export function HomeView({ locale }: { locale: Locale }) {
   const featured = [...phones].sort((a, b) => scorePhone(b).coverage - scorePhone(a).coverage).slice(0, 4);
-  const heroPhone = featured[0];
   const a = arrow(locale);
   return (
     <>
       <JsonLd data={homeLd(locale)} />
-      <section className="hero home-hero section-shell" aria-labelledby="home-title">
-        <p className="eyebrow">{t(locale, "Phone intelligence, not spec sheets")}</p>
-        <div className="hero-layout">
-          <div className="hero-copy">
-            <h1 id="home-title">{t(locale, SITE.tagline)}</h1>
-            <p className="philosophy">{t(locale, SITE.philosophy)}</p>
-            <p className="hero-links">
-              <a className="text-link" href={href(locale, "/phones/")}>
-                {t(locale, "Browse the phones")} <span>{a}</span>
-              </a>
-              <a className="text-link" href="#matcher">
-                {t(locale, "Find my phone")} <span>↓</span>
-              </a>
-            </p>
-          </div>
-          {heroPhone ? <PhoneIllustration phone={localizePhone(heroPhone, locale)} locale={locale} /> : null}
-        </div>
-      </section>
+      <Cinematic locale={locale} />
 
       <section className="section section-shell" aria-labelledby="problem-title">
         <div className="problem">

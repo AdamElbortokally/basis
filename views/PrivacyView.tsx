@@ -78,6 +78,15 @@ export function PrivacyView({ locale }: { locale: Locale }) {
             )}
           </p>
 
+          <h3>{T("Your graphics setting")}</h3>
+          <p>
+            {rich(
+              locale,
+              "The home page has a 3D scroll tour. A Lite button switches it to lighter graphics; if you press it, your browser saves that choice on your device (local storage, named {name}). It never leaves your device. The tour draws everything in your browser with fonts and code that Basis serves itself, so it contacts no other service.",
+              { name: code("basis-lite") },
+            )}
+          </p>
+
           <h3>{T("Prices you watch")}</h3>
           <p>
             {rich(
