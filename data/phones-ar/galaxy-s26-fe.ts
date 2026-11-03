@@ -240,4 +240,8 @@ export const text: PhoneTextAr = {
     "يحصل على وعد ترقيات النظام السبع نفسه الذي تحصل عليه هواتف Samsung الرائدة.",
   "Samsung's own spec table and release text give different 30-minute charging figures (65% vs 69%).":
     "يعطي جدول مواصفات Samsung ونص بيانها رقمين مختلفين للشحن في 30 دقيقة (65% مقابل 69%).",
+  "Physical SIM and eSIM":
+    "شريحة فعلية وeSIM",
+  "Samsung UK product page (SM-S741B): Nano-SIM (4FF) and Embedded-SIM; slot type \"SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM\". Basis did not find a Samsung page listing a SIM-only variant in a major market.":
+    "صفحة Samsung البريطانية للمنتج (SM-S741B): Nano-SIM (4FF) وEmbedded-SIM؛ نوع الفتحة \"SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM\". لم يجد Basis صفحة من Samsung تذكر طرازًا بشريحة فعلية فقط في سوق رئيسي.",
 };

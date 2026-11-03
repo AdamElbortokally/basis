@@ -280,4 +280,16 @@ export const text: PhoneTextAr = {
     "تحصل مصر والسعودية على نسخة 7,000mAh، الأكبر من وحدة 6,400mAh التي اختبرها GSMArena.",
   "The main CPU throttled to 67% in GSMArena's long CPU stress test, even though graphics stayed steady.":
     "انخفض المعالج الرئيسي إلى 67% في اختبار إجهاد المعالج الطويل لدى GSMArena، مع أن الرسوميات بقيت ثابتة.",
+  "Honor's software-maintenance table (Honor Serbia site) lists the HONOR 600 at 6 years of Android updates and 6 years of security updates, counted from the product's launch date. Basis read only the Serbian table; other regions may differ.":
+    "تذكر جدول صيانة البرامج لدى Honor (موقع Honor صربيا) أن HONOR 600 يحصل على 6 سنوات من تحديثات أندرويد و6 سنوات من تحديثات الأمان، تُحسب من تاريخ إطلاق المنتج. اطّلع Basis على الجدول الصربي فقط؛ وقد تختلف المناطق الأخرى.",
+  "6 years of Android and security updates":
+    "6 سنوات من تحديثات أندرويد والأمان",
+  "Honor's 6-year update period comes from its Serbian support page; other regions may differ.":
+    "تأتي مدة التحديثات البالغة 6 سنوات من صفحة الدعم الصربية لدى Honor؛ وقد تختلف في مناطق أخرى.",
+  "4K frame rate not stated on Honor's pages.":
+    "لا تذكر صفحات Honor معدل إطارات الفيديو بدقة 4K.",
+  "You need a confirmed 4K frame rate":
+    "تحتاج إلى معدل إطارات 4K مؤكَّد",
+  "The Redmi Note 17 Pro Max lasts much longer per charge, and Honor does not state a 4K frame rate.":
+    "يصمد Redmi Note 17 Pro Max وقتًا أطول بكثير لكل شحنة، ولا تذكر Honor معدل إطارات الفيديو بدقة 4K.",
 };
