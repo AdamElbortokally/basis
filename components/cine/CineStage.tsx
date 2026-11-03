@@ -55,31 +55,40 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
     }
     let stop: (() => void) | null = null;
     let cancelled = false;
-    import("./engine.ts")
-      .then(({ startStage }) => {
-        if (cancelled) return;
-        stop = startStage(el, {
-          rtl: locale === "ar",
-          layers,
-          steps,
-          demo,
-          ring,
-          shared: shared.current,
-          text: {
-            question: t(locale, "QUESTION {n} / 03"),
-            lock: t(locale, "MONDAY · CLEAR · 31°"),
-            swipe: t(locale, "Swipe up"),
-            lite: t(locale, "Lite"),
-            liteOn: t(locale, "Lite on"),
-          },
+    // The engine downloads straight away, but building the scene is a few hundred milliseconds of work in one go,
+    // so that waits for the browser to be idle (at most 1.5 s) instead of competing with first paint and hydration.
+    const loading = import("./engine.ts");
+    loading.catch(() => {}); // handled in begin(); this only stops an unhandled-rejection report if we are cancelled first
+    const begin = () =>
+      loading
+        .then(({ startStage }) => {
+          if (cancelled) return;
+          stop = startStage(el, {
+            rtl: locale === "ar",
+            layers,
+            steps,
+            demo,
+            ring,
+            shared: shared.current,
+            text: {
+              question: t(locale, "QUESTION {n} / 03"),
+              lock: t(locale, "MONDAY · CLEAR · 31°"),
+              swipe: t(locale, "Swipe up"),
+              lite: t(locale, "Lite"),
+              liteOn: t(locale, "Lite on"),
+            },
+          });
+          if (!stop) el.dataset.mode = "static";
+        })
+        .catch(() => {
+          el.dataset.mode = "static";
         });
-        if (!stop) el.dataset.mode = "static";
-      })
-      .catch(() => {
-        el.dataset.mode = "static";
-      });
+    const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void };
+    const wait = w.requestIdleCallback ? w.requestIdleCallback(begin, { timeout: 1500 }) : window.setTimeout(begin, 250);
     return () => {
       cancelled = true;
+      if (w.requestIdleCallback) w.cancelIdleCallback?.(wait);
+      else window.clearTimeout(wait);
       stop?.();
     };
     // The scene is built once; the page does not change language without a new page load.
