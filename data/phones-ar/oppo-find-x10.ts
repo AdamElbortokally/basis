@@ -238,4 +238,42 @@ export const text: PhoneTextAr = {
     "تستخدم عدسة التقريب مستشعرًا مقاس 1/1.56 بوصة، بحجم الكاميرات الرئيسية في هواتف كثيرة.",
   "The battery is about 850mAh smaller on European models than on global ones.":
     "البطارية أصغر بنحو 850mAh في الطرازات الأوروبية مقارنة بالطرازات العالمية.",
+  "3DMark Wild Life Extreme: 6,878 points":
+    "3DMark Wild Life Extreme: ‏6,878 نقطة",
+  "Best loop of the Wild Life Extreme Stress Test in GSMArena's review of the Find X10 (CPH2911, Dimensity 9600M, 12GB + 512GB).":
+    "أفضل دورة في اختبار الإجهاد Wild Life Extreme Stress Test في مراجعة GSMArena لهاتف Find X10 (CPH2911، Dimensity 9600M، ‏12GB + 512GB).",
+  "50.6% GPU stress-test stability":
+    "ثبات 50.6% في اختبار إجهاد معالج الرسوميات",
+  "3DMark Wild Life Extreme Stress Test screenshot in GSMArena's review (CPH2911): best loop 6,878, lowest loop 3,478, stability 50.6%.":
+    "لقطة شاشة لاختبار 3DMark Wild Life Extreme Stress Test في مراجعة GSMArena (CPH2911): أفضل دورة 6,878، وأدنى دورة 3,478، والثبات 50.6%.",
+  "Geekbench 6 multi-core: 9,509":
+    "Geekbench 6 متعدد الأنوية: 9,509",
+  "GSMArena's own Geekbench 6 multi-core result on its Find X10 review unit (Dimensity 9600M, 12GB + 512GB).":
+    "نتيجة Geekbench 6 متعدد الأنوية التي قاسها GSMArena بنفسه على وحدة المراجعة من Find X10 (Dimensity 9600M، ‏12GB + 512GB).",
+  "GSMArena Active Use Score: 25:21h":
+    "نقاط الاستخدام الفعلي في GSMArena: ‏25:21 ساعة",
+  "Measured on GSMArena's review unit with the 8,000mAh battery sold in most of the world; the European model has 7,150mAh (the scored capacity) and may last less.":
+    "قِيست على وحدة المراجعة لدى GSMArena ببطارية 8,000mAh المباعة في معظم أنحاء العالم؛ أما الطراز الأوروبي فبطاريته 7,150mAh (السعة المحتسبة) وقد يصمد وقتًا أقل.",
+  "A 4,700mm² vapour chamber and a 144Hz mode for supported games; GSMArena's stress test kept about half of peak GPU performance.":
+    "غرفة تبخير بمساحة 4,700mm² ووضع 144Hz للألعاب المدعومة؛ وفي اختبار الإجهاد لدى GSMArena حافظ معالج الرسوميات على نحو نصف أدائه الأقصى.",
+  "GSMArena: 6,878 in Wild Life Extreme, 50.6% stable under stress":
+    "GSMArena: ‏6,878 في Wild Life Extreme، وثبات 50.6% تحت الإجهاد",
+  "GPU performance fell to about half of its peak in GSMArena's stress test, and 144Hz only works in some games.":
+    "انخفض أداء معالج الرسوميات إلى نحو نصف ذروته في اختبار الإجهاد لدى GSMArena، ولا يعمل وضع 144Hz إلا في بعض الألعاب.",
+  "OPPO's pages give no written OS or security update period.":
+    "لا تذكر صفحات OPPO مدة مكتوبة لتحديثات النظام أو الأمان.",
+  "Very long days between charges: GSMArena measured a 25:21h Active Use Score on the 8,000mAh model":
+    "أيام طويلة جدًا بين الشحنات: قاس GSMArena نقاط استخدام فعلي بلغت 25:21 ساعة على طراز 8,000mAh",
+  "Battery capacity differs by region (lower in Europe), and GSMArena's endurance test used the 8,000mAh model, not the European one.":
+    "تختلف سعة البطارية حسب المنطقة (أقل في أوروبا)، واختبار التحمل لدى GSMArena استخدم الطراز ذا 8,000mAh لا الطراز الأوروبي.",
+  "No independent camera or video test in Basis yet.":
+    "لا يوجد اختبار مستقل للكاميرا أو الفيديو في Basis بعد.",
+  "A camera-first OPPO with a big battery and Log video, missing a written update promise; its independent camera tests are still pending here.":
+    "هاتف OPPO يركّز على الكاميرا مع بطارية كبيرة وفيديو Log، لكنه يفتقر إلى وعد مكتوب بالتحديثات؛ واختبارات الكاميرا المستقلة له ما زالت معلّقة هنا.",
+  "You want an independent camera test before buying":
+    "تريد اختبار كاميرا مستقلًا قبل الشراء",
+  "OPPO gives no written update period, no independent camera test is in Basis yet, and GPU performance fell to about half of its peak under stress.":
+    "لا تذكر OPPO مدة تحديثات مكتوبة، ولا يوجد اختبار كاميرا مستقل في Basis بعد، وانخفض أداء معالج الرسوميات إلى نحو نصف ذروته تحت الإجهاد.",
+  "GPU performance fell to about half of its peak in GSMArena's stress test (50.6% stability).":
+    "انخفض أداء معالج الرسوميات إلى نحو نصف ذروته في اختبار الإجهاد لدى GSMArena (ثبات 50.6%).",
 };

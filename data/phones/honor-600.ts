@@ -157,6 +157,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "\"The HONOR 600 is priced at £549.99, while the HONOR 600 Pro is priced at £899.99.\" UK release 6 May 2026.",
     },
+    {
+      id: "honor-rs-maintenance",
+      name: "HONOR Serbia — Telephone/Tablet software maintenance policy notice",
+      publisher: "Honor",
+      url: "https://www.honor.com/rs/support/software-maintenance/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Official Honor table (Serbian site, rendered in a browser). N series: HONOR 600 Pro, HONOR 600 and HONOR 600 Lite each list MagicOS 10 / Android 16 with 6 years of Android updates and 6 years of security updates; a footnote says the update cycle is counted from the product's launch date. Honor's Egypt, UK and global sites did not serve an equivalent page, so other regions may differ.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -282,13 +291,13 @@ const phone: PhoneData = {
       date: "2026-04",
     },
     "software-support-years": {
-      value: "No Honor page with a written commitment found",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena's review lists \"6 years of updates\" as a pro, but Basis did not find this on an Honor page. Not scored.",
+      value: "6 years of Android and security updates",
+      measure: 6,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "honor-rs-maintenance",
+      date: "2026-11",
+      note: "Honor's software-maintenance table (Honor Serbia site) lists the HONOR 600 at 6 years of Android updates and 6 years of security updates, counted from the product's launch date. Basis read only the Serbian table; other regions may differ.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 4,090 points",
@@ -420,7 +429,7 @@ const phone: PhoneData = {
         bestFor: "People who want a smaller, lighter phone",
       },
       scenarios: ["Messaging and browsing one-handed", "Keeping a large photo library on the phone"],
-      limitations: "Honor's update commitment for this model could not be confirmed on an Honor page.",
+      limitations: "Honor's 6-year update period comes from its Serbian support page; other regions may differ.",
     },
     battery: {
       summary: "Long endurance and fast 80W charging, even on the smaller EU battery.",
@@ -444,7 +453,7 @@ const phone: PhoneData = {
   ],
   weaknesses: [
     "No telephoto camera.",
-    "4K frame rate and software-update commitment not stated on Honor's pages.",
+    "4K frame rate not stated on Honor's pages.",
     "No wireless charging listed.",
     "GSMArena: \"There are better chipsets at the same price.\"",
     "The system prefers 90Hz in most apps (GSMArena).",
@@ -452,13 +461,13 @@ const phone: PhoneData = {
   verdict: {
     headline: "A light, well-rounded mid-ranger with a big main sensor, long battery life and fast charging.",
     bestFor: ["People who want a compact, light phone with a big battery", "Main-camera photography, day and night", "Anyone who needs strong water and dust protection"],
-    avoidIf: ["You need a zoom lens", "You want wireless charging", "You want a written update promise"],
+    avoidIf: ["You need a zoom lens", "You want wireless charging", "You need a confirmed 4K frame rate"],
     reasonToBuy: "A 1/1.4-inch main sensor, 16:58h measured endurance and 80W charging in a 190g body.",
-    reasonNotTo: "The Redmi Note 17 Pro Max lasts much longer per charge, and Honor's update commitment for this model is unconfirmed.",
+    reasonNotTo: "The Redmi Note 17 Pro Max lasts much longer per charge, and Honor does not state a 4K frame rate.",
     overlookedAdvantage: "Egypt and Saudi Arabia get the 7,000mAh version, larger than the 6,400mAh unit GSMArena tested.",
     overlookedWeakness: "The main CPU throttled to 67% in GSMArena's long CPU stress test, even though graphics stayed steady.",
   },
-  analysisUpdated: "2026-10",
+  analysisUpdated: "2026-11",
   illustration: {
     frame: "#B9B3A6",
     back: "#E8E2D4",

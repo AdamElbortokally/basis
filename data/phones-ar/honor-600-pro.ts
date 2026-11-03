@@ -280,4 +280,12 @@ export const text: PhoneTextAr = {
     "تحصل مصر والسعودية على بطارية 7,000mAh، الأكبر من وحدة 6,400mAh التي اختبرها GSMArena.",
   "In long gaming sessions it loses about half its graphics performance.":
     "في جلسات الألعاب الطويلة يفقد نحو نصف أداء رسومياته.",
+  "Honor's software-maintenance table (Honor Serbia site) lists the HONOR 600 Pro at 6 years of Android updates and 6 years of security updates, counted from the product's launch date. Basis read only the Serbian table; other regions may differ.":
+    "تذكر جدول صيانة البرامج لدى Honor (موقع Honor صربيا) أن HONOR 600 Pro يحصل على 6 سنوات من تحديثات أندرويد و6 سنوات من تحديثات الأمان، تُحسب من تاريخ إطلاق المنتج. اطّلع Basis على الجدول الصربي فقط؛ وقد تختلف المناطق الأخرى.",
+  "6 years of Android and security updates":
+    "6 سنوات من تحديثات أندرويد والأمان",
+  "Honor's 6-year update period comes from its Serbian support page; other regions may differ.":
+    "تأتي مدة التحديثات البالغة 6 سنوات من صفحة الدعم الصربية لدى Honor؛ وقد تختلف في مناطق أخرى.",
+  "4K frame rate not stated on Honor's pages.":
+    "لا تذكر صفحات Honor معدل إطارات الفيديو بدقة 4K.",
 };

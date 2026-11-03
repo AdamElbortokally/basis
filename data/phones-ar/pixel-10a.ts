@@ -276,4 +276,8 @@ export const text: PhoneTextAr = {
     "يحتفظ الطراز الأمريكي بمنفذ شريحة فعلية، على عكس Pixel 10 Pro الأمريكي الذي يعمل بـ eSIM فقط.",
   "With 8GB RAM and a 4,545 multi-core score, the seven years of updates may outlast how fast the phone feels.":
     "مع ذاكرة 8GB ونتيجة 4,545 متعدد الأنوية، قد تدوم سنوات التحديث السبع أطول من إحساسك بسرعة الهاتف.",
+  "10W (Qi-certified wireless charging)":
+    "10W (شحن لاسلكي معتمد Qi)",
+  "Google's Pixel phone hardware tech-specs help page (Pixel 10a section) lists wireless charging \"up to 10W with Qi-certified EPP chargers (sold separately)\", with actual results possibly slower.":
+    "تذكر صفحة مواصفات أجهزة Pixel في مركز مساعدة Google (قسم Pixel 10a) أن الشحن اللاسلكي يصل إلى 10W مع شواحن Qi-certified EPP (تُباع منفصلة)، وقد تكون النتائج الفعلية أبطأ.",
 };

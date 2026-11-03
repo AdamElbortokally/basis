@@ -262,4 +262,10 @@ export const text: PhoneTextAr = {
     "لم يرَ GSMArena خفضًا ظاهرًا للأداء في جلسات الألعاب الطويلة الفعلية.",
   "Its seven years of updates are counted from January 2025, not from when you buy it.":
     "تُحسب سنوات التحديث السبع من يناير 2025، لا من تاريخ شرائك.",
+  "4K at up to 120fps (slow motion)":
+    "4K حتى 120fps (حركة بطيئة)",
+  "Samsung UK spec table (Galaxy S25 Ultra selected): Video Recording Resolution UHD 8K@30fps; Slow Motion \"240fps @FHD, 120fps @FHD, 120fps @UHD\". UHD is 4K, so 4K is available at up to 120fps in slow motion.":
+    "جدول مواصفات Samsung البريطاني (مع تحديد Galaxy S25 Ultra): دقة تسجيل الفيديو UHD 8K@30fps؛ الحركة البطيئة \"240fps @FHD, 120fps @FHD, 120fps @UHD\". وUHD هي 4K، لذا تتوفر 4K حتى 120fps في الحركة البطيئة.",
+  "Samsung's UK spec table lists 4K only at up to 120fps in slow motion; its standard 4K frame rates are not listed. DXOMARK's video sub-score is 150.":
+    "يذكر جدول مواصفات Samsung البريطاني دقة 4K حتى 120fps في الحركة البطيئة فقط؛ ولا تُذكر معدلات إطارات 4K القياسية. ونقاط الفيديو في DXOMARK هي 150.",
 };
