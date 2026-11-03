@@ -116,6 +116,8 @@ select:focus-visible{outline:3px solid var(--focus)}
 .local-prices{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:6px 0 10px}
 .local-prices b{display:block;font:500 18px var(--serif)}
 .local-prices p{margin:4px 0 8px}
+.seller-links{margin:4px 0 10px;font-size:14px}
+.seller-links small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .local-prices small,.value-wide>small{display:block;font-size:12px;color:var(--muted)}
 .local-prices a,.value-wide>small a{color:var(--green);border-bottom:1px solid var(--underline)}
 /* Prices in the visitor's currency */

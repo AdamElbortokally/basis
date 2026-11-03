@@ -16,7 +16,8 @@ import { PRICES } from "../data/prices.ts";
 import { PRICE_HISTORY } from "../data/price-history.ts";
 import { OFFICIAL_STORES } from "../lib/offers.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
-import { MARKETS } from "../lib/prices.ts";
+import { COUNTRIES, MARKETS } from "../lib/prices.ts";
+import { SELLER_LINKS, SELLER_URL } from "../data/sellers.ts";
 
 /** Currencies pegged to the dollar, and the peg. */
 const PEGS: Record<string, number> = { SAR: 3.75, AED: 3.6725, QAR: 3.64 };
@@ -244,6 +245,24 @@ for (const p of phones) {
   for (const [c, r] of Object.entries(FX)) {
     if (!r || !(r.perUSD > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(r.asOf) || !/^https:\/\//.test(r.url)) err("fx", `${c}: incomplete rate`);
     else if (c in PEGS && Math.abs(r.perUSD - PEGS[c]) > 0.05) err("fx", `${c} ${r.perUSD} is far from the ${PEGS[c]} peg`);
+  }
+}
+
+// Seller links (data/sellers.ts): link only, never a price, only listed retailers on their own country's store.
+{
+  const slugs = new Set(phones.map((p) => p.identity.slug));
+  const seen = new Set<string>();
+  for (const x of SELLER_LINKS) {
+    if (!slugs.has(x.slug)) err("sellers", `link for unknown phone ${x.slug}`);
+    if (!(x.country in COUNTRIES)) err("sellers", `${x.slug}: unknown country ${x.country}`);
+    const rule = SELLER_URL[x.seller]?.[x.country];
+    if (!rule) err("sellers", `${x.slug}: ${x.seller} is not approved for ${x.country}`);
+    else if (!rule.test(x.url)) err("sellers", `${x.slug} ${x.country}: ${x.url} is not a clean ${x.seller} product page for that country (no parameters, no search pages)`);
+    if (!x.store.trim() || !x.variant.trim()) err("sellers", `${x.slug} ${x.country}: needs a store name and the confirmed configuration`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(x.checked) || x.checked > today) err("sellers", `${x.slug} ${x.country}: bad check date ${x.checked}`);
+    const key = `${x.slug}|${x.country}|${x.seller}|${x.variant}`;
+    if (seen.has(key)) err("sellers", `duplicate link ${key}`);
+    seen.add(key);
   }
 }
 

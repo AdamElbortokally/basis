@@ -21,7 +21,8 @@ import { publisherRef } from "../lib/jsonld.ts";
 import { rawMeta } from "../lib/meta.ts";
 import { phoneText } from "../lib/seo.ts";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
-import { MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
+import { COUNTRIES, MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
+import { sellerLinks } from "../data/sellers.ts";
 import { rich } from "../lib/rich.tsx";
 import { MIN_COVERAGE, classOf, scorePhone } from "../lib/scoring.ts";
 import { SITE } from "../lib/site.ts";
@@ -289,6 +290,28 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                     );
                   })}
                 </div>
+                {(() => {
+                  // Link only: Basis reads no Amazon price and shows none (see data/sellers.ts).
+                  const links = sellerLinks(p.identity.slug);
+                  if (!links.length) return null;
+                  const latest = links.map((x) => x.checked).sort().at(-1) as string;
+                  return (
+                    <p className="seller-links">
+                      <b>{T("Also sold on Amazon")}</b> ({links[0].variant}):{" "}
+                      {links.map((x, i) => (
+                        <span key={x.country}>
+                          {i ? " · " : ""}
+                          <a href={x.url} target="_blank" rel="noopener noreferrer">
+                            {T(COUNTRIES[x.country].name)} ({x.store})
+                          </a>
+                        </span>
+                      ))}
+                      <small>
+                        {T("Each link opens one colour’s listing; the other colours are on that page. Basis does not read Amazon’s prices, so none is shown. Links checked {date}.", { date: formatDate(latest, locale) })}
+                      </small>
+                    </p>
+                  );
+                })()}
                 <small>
                   {rich(
                     locale,
