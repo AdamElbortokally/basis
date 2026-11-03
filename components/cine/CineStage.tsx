@@ -55,10 +55,12 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
     }
     let stop: (() => void) | null = null;
     let cancelled = false;
-    // Building the scene is a few hundred milliseconds of work in one go, so it waits for the browser to be idle
-    // (at most 1.5 s) instead of competing with the page's own first paint and hydration.
+    // The engine downloads straight away, but building the scene is a few hundred milliseconds of work in one go,
+    // so that waits for the browser to be idle (at most 1.5 s) instead of competing with first paint and hydration.
+    const loading = import("./engine.ts");
+    loading.catch(() => {}); // handled in begin(); this only stops an unhandled-rejection report if we are cancelled first
     const begin = () =>
-      import("./engine.ts")
+      loading
         .then(({ startStage }) => {
           if (cancelled) return;
           stop = startStage(el, {

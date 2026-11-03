@@ -369,6 +369,8 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       redraws.forEach(function (f) {
         f();
       });
+      /* the redraw marks every canvas texture for upload again, so warm up after it, not before */
+      if (!stopped) warmUp();
     });
   const std = (o) => new THREE.MeshStandardMaterial(o);
 
@@ -1172,21 +1174,30 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
   cleanups.push(() => io.disconnect());
 
   /* Shaders compile and textures upload the first time something is drawn, which showed up as stutter when a new scene
-     appeared. Do all of it once now, with culling off so nothing is skipped, while the page is still settling. */
+     appeared. Draw everything once with culling off so none of it is left for the middle of the tour. The canvas
+     textures are redrawn when the fonts are ready (see canvasTex), so that is when the draw happens; without
+     document.fonts it happens now. */
+  function warmUp() {
+    try {
+      const culled = [];
+      scene.traverse((o) => {
+        if (o.frustumCulled) {
+          o.frustumCulled = false;
+          culled.push(o);
+        }
+      });
+      frame3(P, 0, 0, 16);
+      culled.forEach((o) => (o.frustumCulled = true));
+    } catch (e) {
+      // Warm-up is an optimisation only.
+    }
+  }
   try {
     renderer.compile(scene, camera);
-    const culled = [];
-    scene.traverse((o) => {
-      if (o.frustumCulled) {
-        o.frustumCulled = false;
-        culled.push(o);
-      }
-    });
-    frame3(P, 0, 0, 16);
-    culled.forEach((o) => (o.frustumCulled = true));
   } catch (e) {
     // Warm-up is an optimisation only.
   }
+  if (!(document.fonts && document.fonts.ready)) warmUp();
 
   const t0 = performance.now();
   let lastRender = 0,
