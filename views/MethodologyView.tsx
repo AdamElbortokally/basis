@@ -149,6 +149,12 @@ export function MethodologyView({ locale }: { locale: Locale }) {
             "Comparisons of two phones from different classes, and Find my phone, use the full-market scale, because they rank phones against each other. That is why a phone can read 6/10 on its own page and lower next to a flagship.",
           )}
         </p>
+        <h3 id="photos">{T("Phone photos")}</h3>
+        <p>
+          {T(
+            "Where a phone page shows a photo, it is an openly licensed photograph from Wikimedia Commons (CC0, public domain, CC BY or CC BY-SA), shown with its photographer, licence and a link to the source page beside it. Basis crops and resizes each photo and does not retouch the phone. Photos are only used when they show the exact model; a phone without a suitable photo keeps the labelled illustration. Photos play no part in any score.",
+          )}
+        </p>
       </Step>
 
       <Step n="03" title={T("The evidence hierarchy")}>

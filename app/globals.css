@@ -792,3 +792,14 @@ td .learn-more{text-decoration:none}
 :root{--shell:clamp(1240px,78vw,1760px)}
 .section-shell{max-width:var(--shell)}
 .method-grid{max-width:calc(var(--shell) * .87)}
+
+/* Phone photos (data/phone-photos.ts): a white panel with a fixed 4:5 box so the page never shifts, in every theme. */
+.device-photo{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.device-photo .photo-panel{width:min(100%,352px);aspect-ratio:4/5;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.device-photo .photo-panel img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.device-photo.small{width:100%}
+.device-photo.small .photo-panel{width:168px}
+.device-photo .photo-credit{font-size:11px;line-height:1.4;color:var(--muted);text-align:center;max-width:352px}
+.device-photo.small .photo-credit{font-size:10px;max-width:168px}
+.device-photo .photo-credit a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){.device-photo .photo-credit{font-size:12px}}

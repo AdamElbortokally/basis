@@ -1,0 +1,286 @@
+// Photos of phones, with the provenance of each one. Every photo is openly licensed for reuse (Wikimedia
+// Commons files under CC0, public domain, CC BY or CC BY-SA). scripts/validate.ts checks every entry:
+// a real https source page and licence page, an allowed licence, a credit, an existing file under
+// public/phones/, and a known phone. A phone with no entry here keeps its generated illustration.
+//
+// Rules for adding one: open the Commons file page, read the licence on that page, check the photo shows
+// the exact model (camera layout, size, colour) and put the file page in `sourceUrl`. Photos are cropped and
+// converted to WebP, so `adapted` is true for every one (CC BY-SA asks for that to be stated).
+
+export const PHOTO_LICENCES = [
+  "CC0 1.0",
+  "Public domain",
+  "CC BY 2.0",
+  "CC BY 2.5",
+  "CC BY 3.0",
+  "CC BY 4.0",
+  "CC BY-SA 2.0",
+  "CC BY-SA 2.5",
+  "CC BY-SA 3.0",
+  "CC BY-SA 4.0",
+] as const;
+export type PhotoLicence = (typeof PHOTO_LICENCES)[number];
+
+export interface PhonePhoto {
+  /** Phone slug, as in data/phones. */
+  slug: string;
+  /** File name under public/phones/. */
+  file: string;
+  /** What the photo shows, for the alt text, e.g. "back" or "front and back". */
+  view: "front" | "back" | "front and back";
+  /** The page the photo came from (the Commons file page). */
+  sourceUrl: string;
+  /** Photographer or uploader, as credited on that page. */
+  author: string;
+  licence: PhotoLicence;
+  licenceUrl: string;
+  /** True when Basis cropped, resized or converted the file. */
+  adapted: boolean;
+  /** The day the licence and the model were checked, YYYY-MM-DD. */
+  checked: string;
+}
+
+export const PHONE_PHOTOS: PhonePhoto[] = [
+  {
+    slug: "galaxy-s26-ultra",
+    file: "galaxy-s26-ultra.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Galaxy_S26_Ultra_-_4.jpg",
+    author: "Kyu3a",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "galaxy-s26-plus",
+    file: "galaxy-s26-plus.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Galaxy_S26_Plus.jpg",
+    author: "Kyu3a",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "galaxy-s26",
+    file: "galaxy-s26.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Galaxy_S26.jpg",
+    author: "Kyu3a",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "galaxy-s25-ultra",
+    file: "galaxy-s25-ultra.webp",
+    view: "back",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S25_Ultra_Titanium_Silverblue.jpg",
+    author: "Alvis Jean",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "galaxy-z-flip8",
+    file: "galaxy-z-flip8.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Galaxy_Z_Flip8_-_1.jpg",
+    author: "Kyu3a",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "galaxy-z-fold8",
+    file: "galaxy-z-fold8.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Z_Fold8.jpg",
+    author: "Danielrayyan09",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "galaxy-a57",
+    file: "galaxy-a57.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Galaxy_A57_front.jpg",
+    author: "Maksdroider",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "galaxy-a37",
+    file: "galaxy-a37.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Galaxy_A37_front.jpg",
+    author: "Maksdroider",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "galaxy-a27",
+    file: "galaxy-a27.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A27_5G_front_panel.jpg",
+    author: "JGBlue1509",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "galaxy-a17-5g",
+    file: "galaxy-a17-5g.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A17_5G_2026.jpg",
+    author: "Captainmorlypogi1959",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "galaxy-a07",
+    file: "galaxy-a07.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A07_2026_(2).jpg",
+    author: "Captainmorlypogi1959",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "iphone-18-pro-max",
+    file: "iphone-18-pro-max.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_Max_(burgundy_model)_-_1.jpg",
+    author: "Kyu3a",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "iphone-18-pro",
+    file: "iphone-18-pro.webp",
+    view: "back",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_-_black_01.jpg",
+    author: "Farragutful",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "iphone-17-pro-max",
+    file: "iphone-17-pro-max.webp",
+    view: "back",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Cosmic_Orange_iPhone_17_Pro_Max.jpg",
+    author: "Ahmad Ali Karim",
+    licence: "CC0 1.0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "iphone-17-pro",
+    file: "iphone-17-pro.webp",
+    view: "back",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_(2025-12-28).jpg",
+    author: "Olgierd Rudak",
+    licence: "CC0 1.0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "iphone-17e",
+    file: "iphone-17e.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:IPhone_17e_Soft_Pink_Model_-_1.jpg",
+    author: "Kyu3a",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "pixel-10-pro",
+    file: "pixel-10-pro.webp",
+    view: "back",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Arri%C3%A8re_du_Google_Pixel_10_Pro_pierre_de_lune_de_256_Go.jpg",
+    author: "Fabe56",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "xiaomi-17-ultra",
+    file: "xiaomi-17-ultra.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Xiaomi_17_Ultra.jpg",
+    author: "茅野ふたば",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "xiaomi-17t-pro",
+    file: "xiaomi-17t-pro.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Xiaomi_17T_Pro.jpg",
+    author: "茅野ふたば",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "xiaomi-17t",
+    file: "xiaomi-17t.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Xiaomi_17T.jpg",
+    author: "茅野ふたば",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "oppo-find-x10-pro-max",
+    file: "oppo-find-x10-pro-max.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:OPPO_Find_X10_Pro_Max.jpg",
+    author: "茅野ふたば",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+  {
+    slug: "oppo-find-x10",
+    file: "oppo-find-x10.webp",
+    view: "front",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:OPPO_Find_X10.jpg",
+    author: "茅野ふたば",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    adapted: true,
+    checked: "2026-11-03",
+  },
+];

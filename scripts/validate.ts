@@ -1,5 +1,5 @@
 // Data validation. Runs before every build (`npm run build`) and fails it on any error.
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { phones } from "../data/phones/index.ts";
@@ -17,6 +17,7 @@ import { PRICE_HISTORY } from "../data/price-history.ts";
 import { OFFICIAL_STORES } from "../lib/offers.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { MARKETS } from "../lib/prices.ts";
+import { PHONE_PHOTOS, PHOTO_LICENCES } from "../data/phone-photos.ts";
 
 /** Currencies pegged to the dollar, and the peg. */
 const PEGS: Record<string, number> = { SAR: 3.75, AED: 3.6725, QAR: 3.64 };
@@ -272,6 +273,31 @@ for (const g of glossary) {
     if (!e.plain.length || !e.enthusiast.length) err("explainers", `${e.slug}: needs plain and enthusiast text`);
   }
   for (const e of explainers) for (const r of e.related) if (!slugs.has(r) || r === e.slug) err("explainers", `${e.slug}: bad related explainer ${r}`);
+}
+
+// Phone photos: only openly licensed images, each with its provenance (data/phone-photos.ts).
+{
+  const seen = new Set<string>();
+  const knownSlugs = new Set(phones.map((p) => p.identity.slug));
+  const publicDir = join(here, "..", "public", "phones");
+  for (const ph of PHONE_PHOTOS) {
+    const w = `photo ${ph.slug}`;
+    if (!knownSlugs.has(ph.slug)) err(w, "is not a known phone slug");
+    if (seen.has(ph.slug)) err(w, "has more than one entry");
+    seen.add(ph.slug);
+    if (!/^[a-z0-9-]+\.webp$/.test(ph.file)) err(w, `file "${ph.file}" must be a .webp file name`);
+    else if (!existsSync(join(publicDir, ph.file))) err(w, `file public/phones/${ph.file} does not exist`);
+    else if (statSync(join(publicDir, ph.file)).size > 90_000) warn(w, `public/phones/${ph.file} is over 90 KB; re-encode it smaller`);
+    if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:\S+$/.test(ph.sourceUrl)) err(w, "sourceUrl must be the https://commons.wikimedia.org/wiki/File:… page the photo came from");
+    if (!(PHOTO_LICENCES as readonly string[]).includes(ph.licence)) err(w, `licence "${ph.licence}" is not an allowed open licence (${PHOTO_LICENCES.join(", ")})`);
+    if (!/^https:\/\/creativecommons\.org\/(licenses|publicdomain)\/\S+$/.test(ph.licenceUrl)) err(w, "licenceUrl must be an https://creativecommons.org/ licence page");
+    else if (ph.licence.startsWith("CC BY-SA") !== /\/by-sa\//.test(ph.licenceUrl) || (ph.licence === "CC0 1.0") !== /\/publicdomain\/zero\//.test(ph.licenceUrl))
+      err(w, `licenceUrl ${ph.licenceUrl} does not match licence "${ph.licence}"`);
+    if (!filled(ph.author)) err(w, "needs the author's credit name");
+    if (!["front", "back", "front and back"].includes(ph.view)) err(w, "view must be front, back or front and back");
+    if (typeof ph.adapted !== "boolean") err(w, "adapted must be true or false");
+    if (!DATE.test(ph.checked) || ph.checked > today) err(w, "checked must be a past YYYY-MM-DD date");
+  }
 }
 
 for (const w of warnings) console.log(w);
