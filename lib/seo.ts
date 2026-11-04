@@ -120,6 +120,10 @@ export const PAGE_META: Record<string, PageText> = {
     title: msg("Terms of use"),
     description: msg("The terms for using Basis: free information, no professional advice, how Ask Basis may be used, and refunds (none needed, since nothing is sold)."),
   },
+  "/shortlist/": {
+    title: msg("Your phone shortlist: saved in this browser"),
+    description: msg("The phones you saved, with price and scores side by side and shortcuts to compare them. Kept in your browser only: no account, nothing sent."),
+  },
   "/cookies/": {
     title: msg("Cookie policy: no cookies, no trackers"),
     description: msg("Basis sets no cookies and uses no trackers. The only things saved on your device are your own choices: colour theme, currency and any prices or tests you watch."),
