@@ -440,9 +440,15 @@ const phone: PhoneData = {
     frame: "#3A3C42",
     back: "#2B2D33",
     backAccent: "#45484F",
-    camera: "pill-vertical",
-    screen: ["#101218", "#3C4A66", "#C7D2E6"],
+    camera: "generic",
     lenses: 2,
+    form: "fold",
+    dims: { h: 123.9, w: 161.4, d: 4.5 },
+    folded: { h: 123.9, w: 81.9, d: 9.7 },
+    colour: "Graphite",
+    screen: ["#101218","#3C4A66","#C7D2E6"],
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-z-fold8/", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; hinge and cover-screen placement follow a generic fold form, not an official drawing.",
   },
 };
 

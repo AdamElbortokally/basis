@@ -430,9 +430,15 @@ const phone: PhoneData = {
     frame: "#A9C4B4",
     back: "#BFD6C8",
     backAccent: "#8FAE9C",
-    camera: "island-wide",
-    screen: ["#10181A", "#3E6A5C", "#CDE6DA"],
+    camera: "generic",
     lenses: 2,
+    form: "flip",
+    dims: { h: 166.9, w: 75.4, d: 6.1 },
+    folded: { h: 85.7, w: 75.4, d: 13.1 },
+    colour: "Mint",
+    screen: ["#10181A","#3E6A5C","#CDE6DA"],
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/specs/", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; hinge and cover-screen placement follow a generic fold form, not an official drawing.",
   },
 };
 

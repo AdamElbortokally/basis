@@ -524,7 +524,12 @@ const phone: PhoneData = {
     back: "#5E6670",
     backAccent: "#2B2F33",
     camera: "bar",
-    screen: ["#1A2B4C", "#3E6FA8", "#A8C7E8"],
+    lenses: 3,
+    dims: { h: 152.8, w: 72, d: 8.6 },
+    colour: "Moonstone",
+    screen: ["#1A2B4C","#3E6FA8","#A8C7E8"],
+    verified: { lenses: { url: "https://store.google.com/us/product/pixel_10_pro_specs?hl=en-US", checked: "2026-10" }, dims: { url: "https://store.google.com/gb/product/pixel_10_pro_specs?hl=en-GB", checked: "2026-10" }, colour: { url: "https://store.google.com/us/product/pixel_10_pro_specs?hl=en-US", checked: "2026-10" }, layout: { url: "https://blog.google/products/pixel/google-pixel-10-pro-xl/", checked: "2026-11-04" } },
+    note: "Google's text names a 'camera bar' but not its exact width, lens positions or edges, so only the bar is drawn; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

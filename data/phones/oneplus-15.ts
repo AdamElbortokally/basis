@@ -587,8 +587,13 @@ const phone: PhoneData = {
     frame: "#3a3a3c",
     back: "#1c1c1e",
     backAccent: "#2c2c2e",
-    camera: "island-3",
-    screen: ["#0f1a2e", "#3b2a5c", "#c27a4a"],
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 161.4, w: 76.7, d: 8.1 },
+    colour: "Infinite Black",
+    screen: ["#0f1a2e","#3b2a5c","#c27a4a"],
+    verified: { lenses: { url: "https://www.oneplus.com/us/15", checked: "2026-11-04" }, dims: { url: "https://www.gsmarena.com/oneplus_15-review-2898.php", checked: "2026-10" }, colour: { url: "https://www.oneplus.com/us/15", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

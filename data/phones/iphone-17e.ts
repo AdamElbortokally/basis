@@ -413,9 +413,13 @@ const phone: PhoneData = {
     frame: "#E6D9DA",
     back: "#F1E4E4",
     backAccent: "#D9C2C4",
+    camera: "generic",
     lenses: 1,
-    camera: "corner-square",
-    screen: ["#3A1F2B", "#B76E86", "#F3D6DE"],
+    dims: { h: 146.7, w: 71.5, d: 7.8 },
+    colour: "Soft Pink",
+    screen: ["#3A1F2B","#B76E86","#F3D6DE"],
+    verified: { lenses: { url: "https://www.apple.com/iphone-17e/specs/", checked: "2026-11-04" }, dims: { url: "https://www.apple.com/iphone-17e/specs/", checked: "2026-11-04" }, colour: { url: "https://www.apple.com/iphone-17e/specs/", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

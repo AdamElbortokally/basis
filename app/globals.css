@@ -181,40 +181,14 @@ select:focus-visible{outline:3px solid var(--focus)}
 
 /* Phone illustration (CSS only), derived from the reference rendering */
 .device{position:relative;display:flex;align-items:center;justify-content:center;height:410px}
-.device .halo{position:absolute;width:360px;height:360px;border-radius:50%;background:var(--halo)}
-.device .ph{position:absolute;width:208px;height:392px;border-radius:30px;border:5px solid var(--frame);box-shadow:10px 15px 0 rgba(34,45,40,.1)}
-.device .ph-back{transform:translate(-46px,-4px) rotate(-8deg);background:linear-gradient(120deg,var(--back),var(--accent))}
-.device .ph-front{transform:translate(50px,8px) rotate(8deg);background:#192729;overflow:hidden}
-.device .ph-front .glow{height:100%;background:radial-gradient(circle at 10% 20%,var(--s1),transparent 38%),radial-gradient(circle at 80% 65%,var(--s2),transparent 40%),linear-gradient(140deg,var(--s3),#071c20)}
-.device .punch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#050606;z-index:2}
-.device .pill{position:absolute;top:10px;left:67px;width:65px;height:18px;border-radius:20px;background:#050606;z-index:2}
-.lens{display:block;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#829e97 0 9%,#111 10% 45%,#374d48 46% 60%,#162521 61%);border:2px solid rgba(220,230,224,.7)}
-.flash{position:absolute;width:11px;height:11px;border-radius:50%;background:#f0deae}
-.cam{position:absolute}
-.cam-island-wide{top:15px;left:12px;right:12px;height:112px;border-radius:19px;background:rgba(0,0,0,.18);display:grid;grid-template-columns:repeat(2,52px);gap:6px;padding:9px 11px}
-.cam-island-wide .lens{width:50px;height:50px}
-.cam-island-wide .flash{right:22px;top:20px}
-.cam-island-3{top:16px;left:16px;width:118px;height:118px;border-radius:24px;background:rgba(0,0,0,.18);display:grid;grid-template-columns:repeat(2,50px);gap:4px;padding:8px}
-.cam-island-3 .flash{right:14px;bottom:16px}
-.cam-bar{top:58px;left:-5px;right:-5px;height:62px;background:rgba(10,14,14,.55);display:flex;align-items:center;gap:6px;padding:0 22px}
-.cam-bar .lens{width:40px;height:40px}
-.cam-bar .flash{right:26px;top:26px}
-.cam-circle{top:22px;left:50%;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;background:rgba(0,0,0,.25);border:3px solid rgba(220,230,224,.45);display:grid;grid-template-columns:repeat(2,52px);place-content:center;gap:6px}
-.cam-circle .lens{width:50px;height:50px}
-.cam-circle .flash{right:30px;top:68px}
-.cam-corner-square{top:22px;left:22px;display:flex;flex-direction:column;gap:9px}
-.cam-corner-square .flash{left:56px;top:6px}
-.cam-pill-vertical{top:18px;left:18px;width:62px;border-radius:31px;background:rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0}
-.cam-pill-vertical .lens{width:48px;height:48px}
-.cam-pill-vertical .flash{left:74px;top:22px}
-.cam-pill-horizontal{top:20px;left:18px;height:62px;border-radius:31px;background:rgba(10,14,14,.55);display:flex;align-items:center;gap:6px;padding:0 8px}
-.cam-pill-horizontal .lens{width:46px;height:46px}
-.cam-pill-horizontal .flash{left:calc(100% + 12px);top:25px}
+.device svg{display:block;width:100%;height:100%;overflow:visible}
+.device .stage,.device .stage-lg{position:relative;width:100%}
+.device svg .dash{stroke-dasharray:4 3}
+.device svg .halo{fill:var(--halo)}
 .device-note{position:absolute;right:4px;bottom:7px;font-size:11px;line-height:1.45;color:var(--muted)}
 .device-label{position:absolute;left:4px;bottom:7px;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
 .device.small{height:210px}
-.device.small .halo{width:170px;height:170px}
-.device.small .stage{transform:scale(.48);position:absolute;width:420px;height:410px;display:flex;align-items:center;justify-content:center}
+.device.small .stage{height:100%}
 
 /* Evidence badges */
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:.3px;padding:3px 7px;border:1px solid currentColor;white-space:nowrap;line-height:1.3}

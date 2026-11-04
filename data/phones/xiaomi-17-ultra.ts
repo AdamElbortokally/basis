@@ -556,8 +556,13 @@ const phone: PhoneData = {
     frame: "#2B2B2E",
     back: "#1C1C1E",
     backAccent: "#3A3A3E",
-    camera: "circle",
-    screen: ["#101820", "#2E4A3A", "#C9A86A"],
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 162.9, w: 77.6, d: 8.29 },
+    colour: "Black",
+    screen: ["#101820","#2E4A3A","#C9A86A"],
+    verified: { lenses: { url: "https://www.mi.com/global/product/xiaomi-17-ultra/specs/", checked: "2026-10" }, dims: { url: "https://www.mi.com/global/product/xiaomi-17-ultra/specs/", checked: "2026-10" }, colour: { url: "https://www.mi.com/global/product/xiaomi-17-ultra/specs/", checked: "2026-10" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

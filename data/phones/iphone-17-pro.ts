@@ -482,8 +482,13 @@ const phone: PhoneData = {
     frame: "#C8662F",
     back: "#D97A3E",
     backAccent: "#B4562A",
-    camera: "island-wide",
-    screen: ["#1B2A4A", "#E07A3E", "#F4C68A"],
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 150, w: 71.9, d: 8.75 },
+    colour: "Cosmic Orange",
+    screen: ["#1B2A4A","#E07A3E","#F4C68A"],
+    verified: { lenses: { url: "https://www.apple.com/iphone-17-pro/specs/", checked: "2026-10" }, dims: { url: "https://www.apple.com/iphone-17-pro/specs/", checked: "2026-10" }, colour: { url: "https://www.apple.com/iphone-17-pro/specs/", checked: "2026-10" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

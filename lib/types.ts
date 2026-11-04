@@ -132,14 +132,64 @@ export interface UseCase {
   limitations: string;
 }
 
+/** Camera-module layouts the renderer can draw. "generic" is the neutral placeholder used until a real layout is verified. */
+export const CAMERA_LAYOUTS = [
+  "generic",
+  "island-3",
+  "island-wide",
+  "bar",
+  "circle",
+  "corner-square",
+  "pill-vertical",
+  "pill-horizontal",
+  "square-2x2",
+  "triangle",
+  "ring",
+] as const;
+export type CameraLayout = (typeof CAMERA_LAYOUTS)[number];
+
+/** Millimetres, copied from the phone's own Dimensions spec row (height, width, depth). */
+export interface Dims {
+  h: number;
+  w: number;
+  d: number;
+}
+
+/** Where a drawn fact was checked: an official page that is also in the phone's `sources`. */
+export interface IllustrationProof {
+  url: string;
+  /** YYYY-MM-DD, or YYYY-MM when only the month is known. */
+  checked: string;
+}
+
 export interface Illustration {
   frame: string;
   back: string;
   backAccent: string;
-  camera: "island-3" | "island-wide" | "bar" | "circle" | "corner-square" | "pill-vertical" | "pill-horizontal";
+  /** Layout of the rear camera module. Anything but a verified layout must be "generic" (drawn dashed). */
+  camera: CameraLayout;
   screen: [string, string, string];
-  /** Rear lenses drawn (default 3). Illustrative only. */
-  lenses?: 1 | 2 | 3 | 4;
+  /** Rear lenses drawn; must match the official rear-camera spec row. */
+  lenses: 1 | 2 | 3 | 4;
+  /** "bar" (default), or "fold" (book style) / "flip" (clamshell). Drives the drawn shape. */
+  form?: "bar" | "fold" | "flip";
+  /** Official size. For fold/flip this is the unfolded size and `folded` the closed size. Omit when unpublished. */
+  dims?: Dims;
+  folded?: Dims;
+  /** Official colour name the drawing depicts (hex values are an approximation of it). Omit when unverified. */
+  colour?: string;
+  /**
+   * What the drawing has been checked against. Every field is a proof or null; null means "not verified",
+   * and the drawing then stays neutral for that aspect. `verified: null` marks a phone with nothing checked.
+   */
+  verified: {
+    lenses: IllustrationProof | null;
+    dims: IllustrationProof | null;
+    colour: IllustrationProof | null;
+    layout: IllustrationProof | null;
+  } | null;
+  /** Required: what is and isn't verified, shown in docs/ILLUSTRATION-AUDIT. */
+  note: string;
 }
 
 export interface PhoneData {

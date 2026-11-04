@@ -419,11 +419,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#3E4A3F",
-    back: "#566B58",
-    backAccent: "#38463A",
-    camera: "corner-square",
-    screen: ["#101812", "#456A4C", "#CFE5D2"],
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 162.37, w: 76.97, d: 7.75 },
+    screen: ["#101812","#456A4C","#CFE5D2"],
+    verified: { lenses: { url: "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/", checked: "2026-10" }, dims: { url: "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 
