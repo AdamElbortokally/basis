@@ -73,3 +73,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .swatch:hover{border-color:var(--green)}
 .swatch:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:760px){.header-tools{gap:14px}}
+/* Phones: the language link, country picker, four theme dots and menu button must fit beside the logo (they
+   overflowed the screen by about 65px at 375px wide, pushing the menu button off the edge). */
+@media(max-width:480px){
+  .site-header{padding:0 14px}
+  .header-tools{gap:6px;min-width:0}
+  .theme-switch{gap:4px}
+  .swatch{width:20px;height:20px}
+  .swatch::after{inset:5px}
+  .swatch-auto{margin-right:2px}
+  .header-tools .country-switch{flex:0 1 72px;min-width:44px}
+  .header-tools .country-switch select{width:100%;min-width:0;max-width:none}
+  .menu-button{padding:4px 2px}
+}
+@media(max-width:380px){
+  .header-tools{gap:4px}
+  .lang-switch{padding:3px 7px;font-size:12px}
+  .swatch{width:18px;height:18px}
+  .swatch::after{inset:4px}
+  .theme-switch{gap:3px}
+  .header-tools .country-switch{flex-basis:60px;min-width:36px}
+  .menu-button{font-size:13px}
+}
