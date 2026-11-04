@@ -8,6 +8,7 @@ const CLASS: Record<EvidenceType, string> = {
   "Independent measurement": "measured",
   "Independent report": "reported",
   "Basis analysis": "analysis",
+  "Confirmed absent": "absent",
   "Data pending": "pending",
 };
 

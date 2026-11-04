@@ -26,6 +26,10 @@ const HIERARCHY: [string, string][] = [
     msg("Manufacturer claim"),
     msg("A benefit or feature the manufacturer asserts but that has not been independently tested here, such as a cooling design or an update promise."),
   ],
+  [
+    msg("Confirmed absent"),
+    msg("A yes/no feature (satellite messaging, wireless charging, log or RAW video, eSIM) that the manufacturer's full spec sheet does not list, in a section that would list it. It scores the lowest level for that feature, counts as evidence, and is only used for these features, never for a measurement."),
+  ],
   [msg("Basis analysis"), msg("Our interpretation: the reasoning chains, verdicts and the rubrics themselves.")],
   [msg("Data pending"), msg("Not published, not tested, or not verifiable. Excluded from scores.")],
 ];
@@ -181,7 +185,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
       <Step n="05" title={T("Missing data and evidence coverage")}>
         <p>
           {T(
-            "A missing test stays “Data pending”. It is removed from the score and lowers evidence coverage instead of being filled with an estimate. A factor whose source link could not be verified is treated the same way.",
+            "A missing test stays “Data pending”. It is removed from the score and lowers evidence coverage instead of being filled with an estimate. A factor whose source link could not be verified is treated the same way. The one exception is a yes/no feature the full official spec sheet leaves out (for example satellite messaging): that is recorded as “Confirmed absent”, with the sheet and the date it was read, and scores as not having the feature.",
           )}
         </p>
         <p>

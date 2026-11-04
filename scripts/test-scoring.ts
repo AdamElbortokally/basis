@@ -44,6 +44,44 @@ assert.equal(g.coverage, 25);
 assert.equal(g.factors.find((f) => f.key === "gpu-benchmark")?.exclusion, "Source could not be verified.");
 console.log("✓ fixture gaming:", g.formula, `| coverage ${g.coverage}%`);
 
+// "Confirmed absent": a yes/no feature missing from the full official spec sheet scores the rubric's own
+// "none" level and counts as evidence; it is refused for measurements and for any other level.
+{
+  const src = { id: "spec", name: "Spec sheet", publisher: "Maker", url: "https://example.com", accessed: "2026-11", status: "verified" };
+  const absent = (measure: number | string, extra = {}) => ({ value: "Not listed", measure, evidence: "Confirmed absent", reportedBy: "manufacturer", sourceId: "spec", date: "2026-11-04", ...extra });
+  const travel = (satellite: object) =>
+    ({
+      sources: [src],
+      factors: {
+        "esim-support": { value: "both", measure: "physical-and-esim", evidence: "Official specification", reportedBy: "manufacturer", sourceId: "spec", date: "2026-11" },
+        "independent-endurance": { value: "20h", measure: 20, evidence: "Independent measurement", reportedBy: "independent", sourceId: "spec", date: "2026-11" },
+        "satellite-messaging": satellite,
+      },
+    }) as unknown as PhoneData;
+  const sat = (g: ReturnType<typeof scoreGroup>) => g.factors.find((f) => f.key === "satellite-messaging")!;
+  const pending = scoreGroup(travel({ value: "Data pending", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null }), "travel");
+  assert.equal(pending.score, 10, "a phone with the feature merely pending scores 10...");
+  assert.equal(pending.coverage, 70, "...on only 70% coverage");
+  const confirmed = scoreGroup(travel(absent("none")), "travel");
+  assert.equal(confirmed.score, 7, "confirmed absent scores the rubric's none level (0): (35×10 + 30×0 + 35×10) ÷ 100");
+  assert.equal(confirmed.coverage, 100, "confirmed absence counts as evidence for coverage");
+  assert.equal(confirmed.provisional, false);
+  assert.equal(sat(scoreGroup(travel(absent("none", { sourceId: "missing" })), "travel")).exclusion, "No source attached.", "still needs a source");
+  assert.equal(sat(scoreGroup(travel(absent("emergency-only")), "travel")).exclusion, "Absence can only be confirmed for a yes/no feature.", "must be the none level");
+  for (const [key, group] of [["battery-capacity", "battery"], ["cpu-benchmark", "productivity"], ["ram", "productivity"]] as const) {
+    const f = scoreGroup({ sources: [src], factors: { [key]: absent(0) } } as unknown as PhoneData, group).factors.find((x) => x.key === key)!;
+    assert.equal(f.counted, false, `${key} can never be confirmed absent`);
+  }
+  assert.deepEqual(
+    Object.values(FACTORS).filter((f) => f.absent !== undefined).map((f) => f.key).sort(),
+    ["esim-support", "pro-video-formats", "satellite-messaging", "wireless-charging"],
+    "the yes/no allow-list",
+  );
+  for (const f of Object.values(FACTORS).filter((x) => x.absent !== undefined))
+    assert.notEqual(rateFactor(f, f.absent as number | string), null, `${f.key}: absent measure must be rateable by its own rubric`);
+  console.log("✓ confirmed absent:", confirmed.formula);
+}
+
 // Stability is capped by the graphics rating when both are evidenced
 const capped = scoreGroup(
   {
@@ -228,3 +266,13 @@ console.log("✓ margin: leads of 0.3 or more always name a winner");
 console.log("✓ changelog: evidence and method changes are told apart");
 
 console.log("\nAll scoring tests passed.");
+
+// Real phone: OPPO Find X10 no longer gets a perfect Travel score for lacking a satellite feature (market scale: 10.0 -> 7.0).
+{
+  const p = phones.find((x) => x.identity.slug === "oppo-find-x10")!;
+  assert.equal(p.factors["satellite-messaging"]?.evidence, "Confirmed absent");
+  const travel = scorePhone(p, "market").groups.travel;
+  assert.equal(travel.score, 7);
+  assert.equal(travel.coverage, 100);
+  console.log("✓ OPPO Find X10 travel with confirmed-absent satellite:", travel.formula);
+}

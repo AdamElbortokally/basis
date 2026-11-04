@@ -274,4 +274,6 @@ export const text: PhoneTextAr = {
     "تحصل مصر والسعودية على بطارية 6,700mAh التي اختبرها GSMArena؛ بينما تحصل أوروبا على 6,000mAh.",
   "Despite its vapor chamber, it keeps only about a third of its graphics performance in long sessions.":
     "رغم غرفة التبخير، لا يحافظ إلا على نحو ثلث أداء رسومياته في الجلسات الطويلة.",
+  "OPPO's full UAE spec sheet lists a Battery and a Fast Charge section (wired SUPERVOOC only) and no wireless charging; read 2026-11-04.":
+    "تضم ورقة مواصفات OPPO الكاملة للإمارات قسمي البطارية والشحن السريع (شحن سلكي SUPERVOOC فقط) ولا تذكر الشحن اللاسلكي؛ قُرئت في 2026-11-04.",
 };

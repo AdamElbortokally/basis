@@ -33,6 +33,12 @@ export interface FactorDefinition {
   rubricNote: string;
   /** When set and that factor is evidenced, this factor's rating can't exceed that factor's rating. */
   cappedBy?: FactorKey;
+  /**
+   * Yes/no features only: the measure that means "the feature is not there". A factor may be marked
+   * "Confirmed absent" only when this is set, and then it scores exactly this measure. Measurements
+   * (benchmarks, capacities, sizes, test scores) never have one.
+   */
+  absent?: number | string;
 }
 
 const d = (def: FactorDefinition) => def;
@@ -86,6 +92,7 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
       },
     },
     rubricNote: "No log or RAW = 3; log profile = 8; log plus a RAW or ProRes-class format = 10.",
+    absent: "none",
   }),
   "independent-video-score": d({
     key: "independent-video-score",
@@ -185,6 +192,7 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     meaning: "Peak wireless charging power the manufacturer lists.",
     rubric: { kind: "numeric", worst: 0, best: 50, unit: "W", classBest: { budget: 15, mid: 15 } },
     rubricNote: "No wireless charging rates 0; 50W or more rates 10; linear in between.",
+    absent: 0,
   }),
   "independent-endurance": d({
     key: "independent-endurance",
@@ -206,6 +214,7 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
       },
     },
     rubricNote: "Physical only = 4; eSIM only = 7; physical plus eSIM = 10. Scored on the most restrictive major-market model.",
+    absent: "physical-only",
   }),
   "satellite-messaging": d({
     key: "satellite-messaging",
@@ -220,6 +229,7 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
       },
     },
     rubricNote: "None = 0; emergency only = 7; general messaging = 10. Availability depends on country.",
+    absent: "none",
   }),
   "ai-benchmark": d({
     key: "ai-benchmark",

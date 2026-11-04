@@ -66,6 +66,16 @@ for (const f of files) {
   if (!phones.some((p) => p.identity.slug === slug)) err("index", `${f} is not registered in data/phones/index.ts`);
 }
 
+/** Factors that may be marked "Confirmed absent" (yes/no features: the rubric defines an `absent` measure). */
+const ABSENT_KEYS = FACTOR_KEYS.filter((k) => FACTORS[k].absent !== undefined);
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+/** Is `publisher` the phone's own maker? Sub-brands publish on the parent's site (Redmi on Xiaomi, Moto on Motorola). */
+const MAKER_ALIASES: Record<string, string[]> = { redmi: ["xiaomi"], poco: ["xiaomi"], moto: ["motorola"], motorola: ["moto"] };
+function sameMaker(publisher: string, brand: string): boolean {
+  const pub = norm(publisher);
+  return [brand, ...(MAKER_ALIASES[norm(brand)] ?? [])].some((b) => pub.includes(norm(b)));
+}
+
 function checkPhone(p: PhoneData) {
   const id = p.identity?.slug ?? "unknown";
   if (slugs.has(id)) err(id, "duplicate slug");
@@ -137,7 +147,7 @@ function checkPhone(p: PhoneData) {
     const expected =
       f.evidence === "Official specification" || f.evidence === "Manufacturer claim" ? "manufacturer"
       : f.evidence === "Independent measurement" || f.evidence === "Independent report" ? "independent"
-      : f.evidence === "Basis analysis" ? "basis" : "none";
+      : f.evidence === "Basis analysis" ? "basis" : f.evidence === "Confirmed absent" ? "manufacturer" : "none";
     if (f.reportedBy !== expected) err(id, `${where}: evidence "${f.evidence}" must have reportedBy "${expected}", got "${f.reportedBy}"`);
     if (f.evidence === "Data pending") {
       if (f.measure !== null) err(id, `${where} is Data pending but has a measure`);
@@ -153,6 +163,18 @@ function checkPhone(p: PhoneData) {
         if (src && src.publisher.toLowerCase().includes(p.identity.brand.toLowerCase()))
           err(id, `${where} is labelled independent but its source is published by ${p.identity.brand}`);
       }
+    }
+    if (f.evidence === "Confirmed absent") {
+      const def = FACTORS[key as keyof typeof FACTORS];
+      const src = p.sources.find((s) => s.id === f.sourceId);
+      if (def.absent === undefined)
+        err(id, `${where}: "Confirmed absent" is only allowed for yes/no features (${ABSENT_KEYS.join(", ")}), never for a measurement`);
+      else if (f.measure !== def.absent) err(id, `${where}: "Confirmed absent" must score the rubric's own "none" value ${JSON.stringify(def.absent)}, got ${JSON.stringify(f.measure)}`);
+      if (!src || src.status !== "verified" || !src.url) err(id, `${where}: "Confirmed absent" needs a verified source page that was actually opened`);
+      else if (!sameMaker(src.publisher, p.identity.brand))
+        err(id, `${where}: "Confirmed absent" must cite the official spec sheet, but its source is published by ${src.publisher}`);
+      if (!f.date || !/^\d{4}-\d{2}-\d{2}$/.test(f.date) || f.date > today) err(id, `${where}: "Confirmed absent" needs the full date (YYYY-MM-DD) the spec sheet was checked`);
+      if (!filled(f.note)) err(id, `${where}: "Confirmed absent" needs a note saying which section of the spec sheet was read and that the feature is not in it`);
     }
     if (key === "ai-benchmark" && f.evidence !== "Data pending") err(id, "ai-benchmark must stay Data pending until a comparable test is adopted");
     for (const v of f.variants ?? []) {

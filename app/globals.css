@@ -162,6 +162,7 @@ select:focus-visible{outline:3px solid var(--focus)}
 .lb-measured{background:var(--green)}
 .lb-report{background:color-mix(in srgb,var(--green) 75%,var(--paper))}
 .lb-official{background:color-mix(in srgb,var(--green) 45%,var(--paper))}
+.lb-absent{background:color-mix(in srgb,var(--green) 30%,var(--paper))}
 .lb-claim{background:color-mix(in srgb,var(--warn) 55%,var(--paper))}
 .lb-pending{background:var(--line)}
 .ledger-legend dd{font:500 26px/1.1 var(--serif)}
@@ -225,6 +226,8 @@ select:focus-visible{outline:3px solid var(--focus)}
 .badge.measured::before{background:var(--measured-dot)}
 .badge.reported{color:var(--green);border-color:var(--green)}
 .badge.reported::before{background:var(--green)}
+.badge.absent{color:var(--green);border-style:dotted}
+.badge.absent::before{background:transparent;border:1.5px solid currentColor;width:5px;height:5px;border-radius:0}
 .badge.analysis{color:var(--analysis)}
 .badge.analysis::before{border-radius:0}
 .badge.pending{color:var(--warn);border-style:dashed}

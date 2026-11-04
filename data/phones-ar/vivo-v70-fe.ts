@@ -274,4 +274,6 @@ export const text: PhoneTextAr = {
     "ما زالت بطاريته 7,000mAh تمتلئ في نحو ساعة.",
   "Whether you get eSIM depends on the country: Saudi Arabia lists it; Egypt does not.":
     "حصولك على eSIM يعتمد على الدولة: تذكره السعودية؛ ولا تذكره مصر.",
+  "vivo's full Saudi spec page lists a Battery section (capacity, 90W charging power, battery type) and no wireless charging; read 2026-11-04.":
+    "تضم صفحة مواصفات vivo الكاملة للسعودية قسم البطارية (السعة وقدرة الشحن 90W ونوع البطارية) ولا تذكر الشحن اللاسلكي؛ قُرئت في 2026-11-04.",
 };
