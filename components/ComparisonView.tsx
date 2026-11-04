@@ -1,12 +1,14 @@
 // The full question-by-question comparison of two phones. Pure render (no hooks),
 // so it is used both by the static /vs/a-vs-b/ pages (data/featured-pairs.ts) (good for search engines)
 // and by the live picker on /compare/, which renders it in the browser.
-import { Badge, Meter } from "./Evidence.tsx";
+import { Badge } from "./Evidence.tsx";
+import { EvidenceBar } from "./EvidenceBar.tsx";
+import { Fingerprint } from "./Fingerprint.tsx";
 import { PhoneIllustration } from "./PhoneIllustration.tsx";
 import { Price } from "./Price.tsx";
 import { compare } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
-import { factorName, scaleLabel } from "../lib/labels.ts";
+import { factorName, groupName, scaleLabel } from "../lib/labels.ts";
 import { formatMonth } from "../lib/phones.ts";
 import { FACTOR_KEYS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -34,6 +36,9 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
   const B = b.identity.model;
   const updated = [a.analysisUpdated, b.analysisUpdated].sort().reverse()[0];
   const H = headingLevel === 1 ? "h1" : "h2";
+  const wonA = c.questions.filter((q) => q.winner === "a").length;
+  const wonB = c.questions.filter((q) => q.winner === "b").length;
+  const open = c.questions.length - wonA - wonB;
 
   return (
     <>
@@ -77,10 +82,35 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                   </small>
                   <small className="scale-note">{scaleLabel(locale, s.inClass)}</small>
                 </p>
-                <Meter value={s.coverage} locale={locale} />
+                <EvidenceBar value={s.coverage} locale={locale} />
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section className="section-shell sv-top" aria-label={t(locale, "Five-area fingerprint")}>
+        <Fingerprint
+          size="lg"
+          locale={locale}
+          series={[
+            { name: A, score: c.sa },
+            { name: B, score: c.sb },
+          ]}
+        />
+        <div className="sv-summary">
+          <p className="eyebrow">{t(locale, "Areas won")}</p>
+          <ul>
+            <li className={wonA > wonB ? "lead" : undefined}>
+              <b>{wonA}</b> <span>{t(locale, "{phone} wins {n}", { phone: A, n: wonA })}</span>
+            </li>
+            <li className={wonB > wonA ? "lead" : undefined}>
+              <b>{wonB}</b> <span>{t(locale, "{phone} wins {n}", { phone: B, n: wonB })}</span>
+            </li>
+            <li>
+              <b>{open}</b> <span>{t(locale, "{n} tied or not called", { n: open })}</span>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -88,76 +118,102 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
         <h2 id="questions-title" className="visually-hidden">
           {t(locale, "Question by question")}
         </h2>
-        {c.questions.map((q) => (
-          <article className="q" key={q.id}>
-            <div>
-              <h3>{q.question}</h3>
-              <p className={`winner${q.winner === "tie" || q.winner === "unknown" ? " tie" : ""}`}>
-                {q.winner === "a"
-                  ? t(locale, "{phone} wins", { phone: A })
-                  : q.winner === "b"
-                    ? t(locale, "{phone} wins", { phone: B })
-                    : q.winner === "tie"
-                      ? q.tie?.atTop
-                        ? t(locale, "Both at the top of our scale")
-                        : t(locale, "Too close to call")
-                      : t(locale, "Not enough evidence")}
-              </p>
-            </div>
-            <div>
-              <p>{q.verdict}</p>
-              {q.tie && q.tie.rows.length ? (
-                <ul className="tie-values" aria-label={t(locale, "Values compared")}>
-                  {q.tie.rows.map((r) => (
-                    <li key={r.name}>
-                      <b>{r.name}</b>
-                      <span>
-                        {A}: {r.a}
-                      </span>
-                      <span>
-                        {B}: {r.b}
-                      </span>
-                      {q.tie!.atTop && r.anchor ? <small>{t(locale, "10/10 at {anchor}", { anchor: r.anchor })}</small> : null}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              <div className="duel">
-                {(["a", "b"] as const).map((side) => {
-                  const g = q[side];
-                  const name = side === "a" ? A : B;
-                  const why = q.edges.filter((e) => e.edge === side).slice(0, 2);
-                  const behind = q.edges.filter((e) => e.edge === (side === "a" ? "b" : "a")).slice(0, 1);
-                  return (
-                    <article key={side} className={q.winner === side ? "win" : ""}>
-                      <h4>{name}</h4>
-                      <p className={`big${g.provisional ? " provisional" : ""}`}>
-                        {g.score?.toFixed(1) ?? "—"}
-                        {g.provisional ? <small> {t(locale, "provisional")}</small> : null}
-                      </p>
-                      <Meter value={g.coverage} locale={locale} />
-                      {why.length || behind.length ? (
-                        <ul>
-                          {why.map((e) => (
-                            <li key={e.name}>
-                              {t(locale, "Ahead on {factor}:", { factor: locale === "en" ? e.name.toLowerCase() : e.name })} {side === "a" ? e.a : e.b}
-                            </li>
-                          ))}
-                          {behind.map((e) => (
-                            <li key={e.name}>
-                              {t(locale, "Behind on {factor}:", { factor: locale === "en" ? e.name.toLowerCase() : e.name })} {side === "a" ? e.a : e.b}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </article>
-                  );
-                })}
+        {c.questions.map((q) => {
+          const va = q.a.confident ?? q.a.score;
+          const vb = q.b.confident ?? q.b.score;
+          const gap = q.a.confident !== null && q.b.confident !== null ? Math.abs(Math.round(q.a.confident * 10) - Math.round(q.b.confident * 10)) / 10 : null;
+          const area = groupName(locale, q.id);
+          const headline =
+            q.winner === "a" || q.winner === "b"
+              ? t(locale, "{phone} wins {area} by {gap}", { phone: q.winner === "a" ? A : B, area: locale === "en" ? area.toLowerCase() : area, gap: (gap ?? 0).toFixed(1) })
+              : q.winner === "tie"
+                ? q.tie?.atTop
+                  ? t(locale, "Both at the top of our scale")
+                  : t(locale, "Too close to call")
+                : t(locale, "Not enough evidence");
+          const decided = q.winner === "a" || q.winner === "b";
+          return (
+            <article className="q sv-q" key={q.id}>
+              <div>
+                <p className="sv-question">{q.question}</p>
+                <h3 className={`sv-headline${decided ? " win" : " tie"}`}>{headline}</h3>
               </div>
-              {q.gaps.length ? <p className="warnline">{t(locale, "Pending: {gaps}.", { gaps: q.gaps.join(" · ") })}</p> : null}
-            </div>
-          </article>
-        ))}
+              <div>
+                <div
+                  className="sv-mirror"
+                  role="img"
+                  aria-label={t(locale, "{area}: {a} against {b}", {
+                    area,
+                    a: `${A} ${va === null ? "—" : va.toFixed(1)}${q.a.provisional ? ` (${t(locale, "provisional")})` : ""}`,
+                    b: `${B} ${vb === null ? "—" : vb.toFixed(1)}${q.b.provisional ? ` (${t(locale, "provisional")})` : ""}`,
+                  })}
+                >
+                  {([["a", va, q.a], ["b", vb, q.b]] as const).map(([side, v, g]) => (
+                    <div key={side} className={`sv-side ${side}${q.winner === side ? " win" : ""}`}>
+                      <span className={`sv-val${g.provisional ? " provisional" : ""}`}>{v === null ? "—" : v.toFixed(1)}</span>
+                      <span className="sv-bar" aria-hidden="true">
+                        <i className={g.provisional ? "prov" : undefined} style={{ width: `${(v ?? 0) * 10}%` }} />
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                {q.tie && q.tie.rows.length ? (
+                  <ul className="tie-values" aria-label={t(locale, "Values compared")}>
+                    {q.tie.rows.map((r) => (
+                      <li key={r.name}>
+                        <b>{r.name}</b>
+                        <span>
+                          {A}: {r.a}
+                        </span>
+                        <span>
+                          {B}: {r.b}
+                        </span>
+                        {q.tie!.atTop && r.anchor ? <small>{t(locale, "10/10 at {anchor}", { anchor: r.anchor })}</small> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                <details className="sv-why">
+                  <summary>{t(locale, "Why?")}</summary>
+                  <p>{q.verdict}</p>
+                  <div className="duel">
+                    {(["a", "b"] as const).map((side) => {
+                      const g = q[side];
+                      const name = side === "a" ? A : B;
+                      const why = q.edges.filter((e) => e.edge === side).slice(0, 2);
+                      const behind = q.edges.filter((e) => e.edge === (side === "a" ? "b" : "a")).slice(0, 1);
+                      return (
+                        <article key={side} className={q.winner === side ? "win" : ""}>
+                          <h4>{name}</h4>
+                          <p className={`big${g.provisional ? " provisional" : ""}`}>
+                            {g.score?.toFixed(1) ?? "—"}
+                            {g.provisional ? <small> {t(locale, "provisional")}</small> : null}
+                          </p>
+                          <EvidenceBar value={g.coverage} locale={locale} compact />
+                          {why.length || behind.length ? (
+                            <ul>
+                              {why.map((e) => (
+                                <li key={e.name}>
+                                  {t(locale, "Ahead on {factor}:", { factor: locale === "en" ? e.name.toLowerCase() : e.name })} {side === "a" ? e.a : e.b}
+                                </li>
+                              ))}
+                              {behind.map((e) => (
+                                <li key={e.name}>
+                                  {t(locale, "Behind on {factor}:", { factor: locale === "en" ? e.name.toLowerCase() : e.name })} {side === "a" ? e.a : e.b}
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
+                        </article>
+                      );
+                    })}
+                  </div>
+                  {q.gaps.length ? <p className="warnline">{t(locale, "Pending: {gaps}.", { gaps: q.gaps.join(" · ") })}</p> : null}
+                </details>
+              </div>
+            </article>
+          );
+        })}
       </section>
 
       <section className="section section-shell" aria-labelledby="choose-title">
