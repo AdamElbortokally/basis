@@ -429,11 +429,16 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#3A3F3B",
-    back: "#5D6B5A",
-    backAccent: "#3E4A3C",
-    camera: "island-3",
-    screen: ["#101710", "#4E6E4A", "#D2E4CC"],
+    frame: "#3A3D40",
+    back: "#70757A",
+    backAccent: "#50555A",
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 162.45, w: 76.27, d: 8.49 },
+    colour: "Master Grey",
+    screen: ["#101710","#4E6E4A","#D2E4CC"],
+    verified: { lenses: { url: "https://www.realme.com/in/realme-16-pro-plus-5g", checked: "2026-10" }, dims: { url: "https://www.realme.com/global/realme-16-pro-plus-5g/specs", checked: "2026-10" }, colour: { url: "https://www.realme.com/global/realme-16-pro-plus-5g", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

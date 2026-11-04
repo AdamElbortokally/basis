@@ -409,8 +409,13 @@ const phone: PhoneData = {
     frame: "#5B2B32",
     back: "#6E3239",
     backAccent: "#3B1A1F",
-    camera: "island-wide",
-    screen: ["#2A0F14", "#8E3B47", "#E8B8BF"],
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 163.4, w: 78, d: 8.75 },
+    colour: "Burgundy",
+    screen: ["#2A0F14","#8E3B47","#E8B8BF"],
+    verified: { lenses: { url: "https://www.apple.com/iphone-18-pro/specs/", checked: "2026-11-04" }, dims: { url: "https://www.apple.com/iphone-18-pro/specs/", checked: "2026-11-04" }, colour: { url: "https://www.apple.com/iphone-18-pro/specs/", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

@@ -2,8 +2,10 @@ import type { ReactNode } from "react";
 import { LOCALE_META, href, t, type Locale } from "../lib/i18n.ts";
 import { LocaleProvider } from "../lib/locale.tsx";
 import { FOOTER_NAV, LEGAL_NAV, SITE } from "../lib/site.ts";
+import { PAGE_TRANSITION_INIT } from "../lib/page-transition.ts";
 import { THEME_INIT } from "../lib/theme.ts";
 import { Header } from "./Header.tsx";
+import { mono } from "./site-fonts.ts";
 import { PriceAlerts } from "./PriceAlerts.tsx";
 import { TestAlerts } from "./TestAlerts.tsx";
 
@@ -11,10 +13,12 @@ import { TestAlerts } from "./TestAlerts.tsx";
 export function SiteShell({ locale, fontClass, children }: { locale: Locale; fontClass: string; children: ReactNode }) {
   const meta = LOCALE_META[locale];
   return (
-    <html lang={meta.lang} dir={meta.dir} className={fontClass} suppressHydrationWarning>
+    <html lang={meta.lang} dir={meta.dir} className={`${fontClass} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Sets data-theme before first paint; see lib/theme.ts */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+        {/* Skips the page transition for Lite, reduced motion and language switches; see lib/page-transition.ts */}
+        <script dangerouslySetInnerHTML={{ __html: PAGE_TRANSITION_INIT }} />
       </head>
       <body>
         <LocaleProvider locale={locale}>

@@ -429,12 +429,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#5E6670",
-    back: "#3B4049",
-    backAccent: "#2A2E35",
-    camera: "corner-square",
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
     lenses: 4,
-    screen: ["#0E1218", "#3A4A62", "#C8D2E2"],
+    dims: { h: 162.8, w: 77.6, d: 8.2 },
+    screen: ["#0E1218","#3A4A62","#C8D2E2"],
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-s25-series-sets-standard-of-ai-phone-true-ai-companion-unpacked2025/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-s25-series-sets-standard-of-ai-phone-true-ai-companion-unpacked2025/", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

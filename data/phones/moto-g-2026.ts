@@ -403,12 +403,14 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#4B4E52",
-    back: "#5D6166",
-    backAccent: "#3A3D41",
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
     lenses: 2,
-    camera: "island-3",
-    screen: ["#16181C", "#4E5A6B", "#B7C2D1"],
+    screen: ["#16181C","#4E5A6B","#B7C2D1"],
+    verified: { lenses: { url: "https://motorolanews.com/meet-the-new-moto-g-and-moto-g-play-designed-for-streaming-snapping-and-staying-powered-up/", checked: "2026-10" }, dims: null, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey; official dimensions are not in the data, so a default proportion is used.",
   },
 };
 

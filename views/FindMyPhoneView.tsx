@@ -32,7 +32,7 @@ export function FindMyPhoneView({ locale }: { locale: Locale }) {
             <p>
               {t(
                 locale,
-                "Priority scores are the same computed scores shown on every phone page. A priority without scored data for a phone is excluded from that phone's fit and listed, so you can see how much of your weighting each result rests on.",
+                "Priority scores are the same computed scores shown on every phone page. A priority without solid evidence for a phone counts as 0 in that phone's fit and is listed, so you can see how much of your weighting each result rests on. A priority that no phone can be scored on yet is left out for everyone.",
               )}
             </p>
             <p>

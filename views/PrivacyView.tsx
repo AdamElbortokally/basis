@@ -88,6 +88,15 @@ export function PrivacyView({ locale }: { locale: Locale }) {
             )}
           </p>
 
+          <h3>{T("Your shortlist")}</h3>
+          <p>
+            {rich(
+              locale,
+              "If you press “Save” on a phone, your browser saves that phone's page name (a short address slug) on your device (local storage, named {name}), up to 6 phones in the order you saved them. The shortlist page reads it in your browser to show those phones, and the comparison links it builds carry only the phone names in the address. Nothing is sent to Basis or anyone else and there is no account. Press the button again, “Remove” or “Clear shortlist” to delete phones; when none are left the saved entry is deleted. The “Show me the proof” switch on phone pages stores nothing.",
+              { name: code("basis-shortlist") },
+            )}
+          </p>
+
           <h3>{T("Prices you watch")}</h3>
           <p>
             {rich(

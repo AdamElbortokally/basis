@@ -396,8 +396,13 @@ const phone: PhoneData = {
     frame: "#B8BCC2",
     back: "#D3D6DA",
     backAccent: "#9EA3AA",
-    camera: "island-wide",
-    screen: ["#141414", "#5A5A5A", "#E4E4E4"],
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 163.6, w: 76.6, d: 7.9 },
+    colour: "Silver",
+    screen: ["#141414","#5A5A5A","#E4E4E4"],
+    verified: { lenses: { url: "https://us.nothing.tech/products/phone-4a-pro", checked: "2026-11-04" }, dims: { url: "https://us.nothing.tech/products/phone-4a-pro", checked: "2026-11-04" }, colour: { url: "https://us.nothing.tech/products/phone-4a-pro", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

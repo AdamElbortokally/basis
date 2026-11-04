@@ -59,8 +59,11 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
     // so that waits for the browser to be idle (at most 1.5 s) instead of competing with first paint and hydration.
     const loading = import("./engine.ts");
     loading.catch(() => {}); // handled in begin(); this only stops an unhandled-rejection report if we are cancelled first
+    // While a page transition is still playing, wait for it so building the scene never shares frames with it.
+    const settled = () => Promise.resolve((window as unknown as { __basisVT?: Promise<unknown> }).__basisVT).catch(() => {});
     const begin = () =>
-      loading
+      Promise.all([loading, settled()])
+        .then(([m]) => m)
         .then(({ startStage }) => {
           if (cancelled) return;
           stop = startStage(el, {

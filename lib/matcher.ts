@@ -43,6 +43,8 @@ export interface MatchResult {
   compromise: PriorityLine | null;
   /** Every selected priority has a confident score for this phone. */
   complete: boolean;
+  /** The fit before rounding, used only to order phones whose rounded % is equal. */
+  exactFit: number;
 }
 
 export interface MatchFilters {
@@ -179,15 +181,18 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
     const wCounted = counted.reduce((t, l) => t + l.weight, 0);
     const wScored = scored.reduce((t, l) => t + l.weight, 0);
     const wAll = lines.reduce((t, l) => t + l.weight, 0);
-    const fit = wCounted ? Math.round((100 * scored.reduce((t, l) => t + l.weight * (l.score as number), 0)) / (10 * wCounted)) : 0;
+    const exactFit = wCounted ? (100 * scored.reduce((t, l) => t + l.weight * (l.score as number), 0)) / (10 * wCounted) : 0;
+    const fit = Math.round(exactFit);
     const formula = counted.length
       ? `(${counted.map((l) => `${l.weight} × ${l.score === null ? `0 [${t(locale, "not measured")}]` : (l.score as number).toFixed(1)}`).join(" + ")}) ÷ (10 × ${wCounted}) = ${fit}%`
       : t(locale, "No selected priority has scored data for any phone yet.");
     const compromise = [...scored].sort((a, b) => (a.score as number) - (b.score as number) || a.coverage - b.coverage)[0] ?? null;
     // Complete = confident on every selected priority that any phone can be scored on.
     const complete = chosen.length > 0 && lines.every((l) => l.score !== null || unscored.includes(l.id));
-    return { phone, fit, dataCoverage: wAll ? Math.round((100 * wScored) / wAll) : 0, lines, formula, compromise, complete };
+    return { phone, fit, exactFit, dataCoverage: wAll ? Math.round((100 * wScored) / wAll) : 0, lines, formula, compromise, complete };
   });
-  const ranked = results.sort((a, b) => b.fit - a.fit || b.dataCoverage - a.dataCoverage);
+  // Equal rounded % are common (two phones at 95%): order by the unrounded fit, then evidence, then name, so the
+  // order never depends on the order of the data files.
+  const ranked = results.sort((a, b) => b.exactFit - a.exactFit || b.dataCoverage - a.dataCoverage || a.phone.identity.slug.localeCompare(b.phone.identity.slug));
   return { ranked, unscored, filteredOut };
 }

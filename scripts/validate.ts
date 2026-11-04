@@ -212,6 +212,47 @@ function checkPhone(p: PhoneData) {
 }
 
 for (const p of phones) checkPhone(p);
+
+// ---------- Illustrations: every drawn fact needs a proof or an explicit "not verified" ----------
+const OFFICIAL_HOST = /(^|\.)(samsung\.com|samsungmobilepress\.com|apple\.com|google\.com|blog\.google|mi\.com|oppo\.com|honor\.com|vivo\.com|realme\.com|oneplus\.com|oneplus\.in|nothing\.tech|motorola\.com|motorolanews\.com|tecno-mobile\.com|infinixmobility\.com)$/;
+function checkIllustration(p: PhoneData) {
+  const slug = p.identity.slug;
+  const il = p.illustration;
+  if (!il || il.verified === undefined) return err(slug, "illustration has no `verified` field (use proofs, or `verified: null` with a note)");
+  if (!filled(il.note)) err(slug, "illustration.note is required: say what is and is not verified");
+  if (!Number.isInteger(il.lenses) || il.lenses < 1 || il.lenses > 4) err(slug, "illustration.lenses must be 1 to 4");
+  const proofOk = (field: string, pr: { url: string; checked: string } | null, official: boolean) => {
+    if (pr === null) return;
+    let host = "";
+    try { const u = new URL(pr.url); host = u.hostname; if (u.protocol !== "https:") err(slug, `illustration.verified.${field} url must be https`); } catch { return err(slug, `illustration.verified.${field} url is invalid`); }
+    if (!p.sources.some((s) => s.url === pr.url && s.status === "verified")) err(slug, `illustration.verified.${field} url must be one of the phone's verified sources: ${pr.url}`);
+    if (official && !OFFICIAL_HOST.test(host)) err(slug, `illustration.verified.${field} must come from the brand's own site, not ${host}`);
+    if (!DATE.test(pr.checked)) err(slug, `illustration.verified.${field}.checked must be YYYY-MM or YYYY-MM-DD`);
+    else if (pr.checked.slice(0, 10) > today) err(slug, `illustration.verified.${field}.checked is in the future`);
+  };
+  const v = il.verified;
+  if (v === null) {
+    if (il.colour || il.camera !== "generic" || il.dims) err(slug, "illustration is `verified: null`, so it must be neutral (generic camera, no colour name, no dims)");
+    return;
+  }
+  proofOk("lenses", v.lenses, true);
+  proofOk("colour", v.colour, true);
+  proofOk("layout", v.layout, true);
+  proofOk("dims", v.dims, false);
+  if (!v.lenses) err(slug, "illustration lens count needs a proof from the brand's rear-camera spec");
+  if (il.camera !== "generic" && !v.layout) err(slug, `illustration camera layout "${il.camera}" is drawn but not verified; use "generic" or add a proof`);
+  if (il.colour && !v.colour) err(slug, "illustration.colour is named without a proof");
+  if (!il.colour && v.colour) err(slug, "illustration.verified.colour is set but no colour name is given");
+  if (il.dims && !v.dims) err(slug, "illustration.dims has no proof");
+  const rows = p.specs.map((r) => r.value).join(" | ");
+  for (const d of [il.dims, il.folded]) {
+    if (!d) continue;
+    for (const n of [d.h, d.w, d.d]) if (!rows.includes(String(n))) err(slug, `illustration dimension ${n} does not appear in the phone's spec rows`);
+  }
+  if ((il.form === "fold" || il.form === "flip") && il.dims && !il.folded) err(slug, "fold/flip illustration needs folded dimensions");
+  if (v.colour && !v.layout && !il.note.toLowerCase().includes("layout")) warn(slug, "illustration note should mention the unverified camera layout");
+}
+for (const p of phones) checkIllustration(p);
 // Unfinished drafts must never reach the site.
 for (const p of phones) {
   const text = JSON.stringify(p);

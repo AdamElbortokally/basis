@@ -433,11 +433,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#6E6A5A",
-    back: "#7B7A63",
-    backAccent: "#3E3D31",
-    camera: "bar",
-    screen: ["#1E2A1F", "#5E7A4E", "#C9D8B0"],
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 162.7, w: 76.5, d: 8.5 },
+    screen: ["#1E2A1F","#5E7A4E","#C9D8B0"],
+    verified: { lenses: { url: "https://store.google.com/us/product/pixel_11_pro_specs?hl=en-US", checked: "2026-10" }, dims: { url: "https://store.google.com/my/product/pixel_11_pro_specs?hl=en-GB", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

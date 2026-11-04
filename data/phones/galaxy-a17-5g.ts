@@ -399,11 +399,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#3B4A63",
-    back: "#4F6B95",
-    backAccent: "#2E4262",
-    camera: "pill-vertical",
-    screen: ["#101A2B", "#3A5F99", "#B8CDEB"],
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 164.4, w: 77.9, d: 7.5 },
+    screen: ["#101A2B","#3A5F99","#B8CDEB"],
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-welcomes-galaxy-a17-5g-galaxy-tab-a11-galaxy-ecosystem/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-welcomes-galaxy-a17-5g-galaxy-tab-a11-galaxy-ecosystem/", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

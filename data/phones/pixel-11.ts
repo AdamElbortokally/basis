@@ -502,9 +502,13 @@ const phone: PhoneData = {
   illustration: {
     frame: "#C9C3B3",
     back: "#D9D3C3",
-    backAccent: "#3A3A3A",
-    camera: "bar",
-    screen: ["#1E2A1F", "#5E7A4E", "#C9D8B0"],
+    backAccent: "#B9B3A3",
+    camera: "generic",
+    lenses: 3,
+    colour: "Frost",
+    screen: ["#1E2A1F","#5E7A4E","#C9D8B0"],
+    verified: { lenses: { url: "https://store.google.com/us/product/pixel_11_specs?hl=en-US", checked: "2026-10" }, dims: null, colour: { url: "https://store.google.com/us/product/pixel_11_specs?hl=en-US", checked: "2026-10" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; official dimensions are not in the data, so a default proportion is used.",
   },
 };
 

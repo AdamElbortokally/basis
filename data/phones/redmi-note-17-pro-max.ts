@@ -469,12 +469,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#2B2E2A",
-    back: "#3F5A45",
-    backAccent: "#2A3E2F",
-    camera: "island-3",
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
     lenses: 2,
-    screen: ["#0E1A14", "#2F6B4E", "#BFE3CF"],
+    dims: { h: 163.44, w: 78.27, d: 8.65 },
+    screen: ["#0E1A14","#2F6B4E","#BFE3CF"],
+    verified: { lenses: { url: "https://www.mi.com/global/product/redmi-note-17-pro-max-5g/specs/", checked: "2026-10" }, dims: { url: "https://www.mi.com/global/product/redmi-note-17-pro-max-5g/specs/", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

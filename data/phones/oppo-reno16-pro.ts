@@ -462,8 +462,12 @@ const phone: PhoneData = {
     frame: "#D8D4CC",
     back: "#EDEAE3",
     backAccent: "#C9C3B6",
-    camera: "island-3",
-    screen: ["#16141A", "#6A6A8A", "#E2E2F0"],
+    camera: "generic",
+    lenses: 3,
+    colour: "Pop White",
+    screen: ["#16141A","#6A6A8A","#E2E2F0"],
+    verified: { lenses: { url: "https://www.oppo.com/ae/smartphones/series-reno/reno16-pro/specs/", checked: "2026-11-04" }, dims: null, colour: { url: "https://www.oppo.com/ae/smartphones/series-reno/reno16-pro/specs/", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; official dimensions are not in the data, so a default proportion is used.",
   },
 };
 

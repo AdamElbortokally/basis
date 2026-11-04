@@ -422,12 +422,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#5E7FA8",
-    back: "#8EAFD6",
-    backAccent: "#6A8DB8",
-    camera: "pill-vertical",
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
     lenses: 2,
-    screen: ["#0E1626", "#3A5C8E", "#C8DAF0"],
+    dims: { h: 163.7, w: 76.2, d: 7.59 },
+    screen: ["#0E1626","#3A5C8E","#C8DAF0"],
+    verified: { lenses: { url: "https://www.vivo.com/sa/products/v70-fe", checked: "2026-10" }, dims: { url: "https://www.vivo.com/sa/products/param/v70-fe", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

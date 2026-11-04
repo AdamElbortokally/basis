@@ -508,8 +508,13 @@ const phone: PhoneData = {
     frame: "#D9692A",
     back: "#E0763A",
     backAccent: "#C85A22",
-    camera: "island-wide",
-    screen: ["#1A0F0A", "#7A3416", "#F29A5A"],
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 163.4, w: 78, d: 8.75 },
+    colour: "Cosmic Orange",
+    screen: ["#1A0F0A","#7A3416","#F29A5A"],
+    verified: { lenses: { url: "https://support.apple.com/125091", checked: "2026-10" }, dims: { url: "https://support.apple.com/125091", checked: "2026-10" }, colour: { url: "https://www.apple.com/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

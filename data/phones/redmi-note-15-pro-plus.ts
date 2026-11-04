@@ -441,12 +441,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#2E3A44",
-    back: "#A9C6D8",
-    backAccent: "#7D9CB0",
-    camera: "island-3",
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
     lenses: 2,
-    screen: ["#0F1824", "#3A6A8F", "#C2DDEE"],
+    dims: { h: 163.34, w: 78.31, d: 8.19 },
+    screen: ["#0F1824","#3A6A8F","#C2DDEE"],
+    verified: { lenses: { url: "https://www.mi.com/global/product/redmi-note-15-pro-plus-5g/specs/", checked: "2026-10" }, dims: { url: "https://www.mi.com/global/product/redmi-note-15-pro-plus-5g/specs/", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

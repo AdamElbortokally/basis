@@ -4,7 +4,9 @@ import { classNote, exclusion, explanation, factorMeaning, factorName, groupName
 import { MIN_COVERAGE, type GroupScore } from "../lib/scoring.ts";
 import { formatDate } from "../lib/phones.ts";
 import type { FactorKey } from "../lib/types.ts";
+import { EvidenceBar } from "./EvidenceBar.tsx";
 import { Badge, Meter } from "./Evidence.tsx";
+import { FactorProof } from "./Proof.tsx";
 import { Tip } from "./Tip.tsx";
 
 export function ScoreNumber({ group, locale, align }: { group: GroupScore; locale: Locale; align?: "left" | "right" }) {
@@ -36,10 +38,7 @@ export function ScoreGrid({ groups, locale }: { groups: GroupScore[]; locale: Lo
           <span>{groupName(locale, g.id)}</span>
           <ScoreNumber group={g} locale={locale} align={i >= groups.length - 2 ? (locale === "ar" ? "left" : "right") : locale === "ar" ? "right" : "left"} />
           <small>{g.score === null ? t(locale, "not scored yet") : g.provisional ? t(locale, "/10 · provisional") : t(locale, "/10 · computed")}</small>
-          <div className="bar" aria-hidden="true">
-            <i className={g.provisional ? "provisional" : undefined} style={{ width: `${(g.score ?? 0) * 10}%` }} />
-          </div>
-          <em>{t(locale, "Evidence coverage: {c}%", { c: g.coverage })}</em>
+          <EvidenceBar value={g.coverage} locale={locale} compact />
         </article>
       ))}
     </div>
@@ -115,6 +114,7 @@ export function EvidenceTable({ group, locale }: { group: GroupScore; locale: Lo
                     </span>
                   ))}
                   {e?.note ? <span className="note">{e.note}</span> : null}
+                  <FactorProof entry={e} source={f.source} counted={f.counted} locale={locale} />
                 </td>
                 <td className="num">{f.rating === null ? "—" : <span className="rating">{f.rating.toFixed(1)}</span>}</td>
                 <td>

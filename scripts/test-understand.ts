@@ -42,6 +42,23 @@ for (const [text, sel, filters, ask] of cases) {
   if (ask) assert.deepEqual(u.ask, ask, `follow-up for: ${text}`);
   assert.ok(u.notes.length > 0, `explains itself for: ${text}`);
 }
+// Spec figures with units are never prices (audit 2026-11): "under 190g" once became a $190 budget and hid every phone.
+for (const s of ["light phone under 190g", "under 200 grams", "around 120hz screen", "up to 108MP camera", "max 100W charging", "under 250 g", "at least 5000mAh", "about 6.7 inch screen"])
+  assert.equal(parseBudget(s), null, `no budget from a spec figure: ${s}`);
+assert.equal(parseBudget("under 300 dollars")?.usd, 300);
+assert.equal(parseBudget("budget 25000 in Egypt")?.currency, "EGP", "'in' after a price is not a unit");
+{
+  const w = understand("light phone under 190g, good camera");
+  assert.equal(w.filters.maxPriceUSD, undefined, "grams are not dollars");
+  assert.equal(w.filters.maxWeightG, 190, "the stated weight is the limit");
+  assert.equal(understand("lightweight, under $500").filters.maxWeightG, 195, "'light' alone keeps the default limit");
+  assert.equal(understand("lightweight, under $500").filters.maxPriceUSD, 500);
+  const like = understand("iPhone-like experience but Android");
+  assert.equal(like.filters.brands, undefined, "'iPhone-like' is not 'only iPhones'");
+  assert.deepEqual(like.filters.excludeBrands, ["apple"], "an explicit Android ask leaves iPhones out");
+  assert.equal(understand("similar to an iPhone but Android").filters.brands, undefined);
+  assert.deepEqual(understand("I want an iPhone").filters.brands, ["apple"], "a plain brand ask still filters");
+}
 assert.equal(parseBudget("I have a Pro Max"), null, "no budget invented from model names");
 assert.equal(understand("").empty, true);
 assert.equal(understand("hello there").empty, true);

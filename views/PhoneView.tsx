@@ -1,7 +1,13 @@
 import { notFound } from "next/navigation";
 import { EvidenceLegend, Meter } from "../components/Evidence.tsx";
+import { EvidenceBar } from "../components/EvidenceBar.tsx";
+import { Fingerprint } from "../components/Fingerprint.tsx";
+import { bestInClassSlugs } from "../lib/bestpick.ts";
 import { MatcherLoader } from "../components/PhoneData.tsx";
+import { PhoneStrip } from "../components/PhoneStrip.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
+import { ProofToggle, SpecProof } from "../components/Proof.tsx";
+import { ShortlistButton } from "../components/ShortlistButton.tsx";
 import { Price } from "../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/Scores.tsx";
 import { TermText } from "../components/Term.tsx";
@@ -53,6 +59,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
   const localUrl = (u: string) => (u.startsWith("/compare/") ? `${href(locale, "/compare/")}${u.slice("/compare/".length)}` : href(locale, u));
   // Scored against phones at a similar price; comparisons and Find my phone use the full-market scale.
   const s = scorePhone(p, "class");
+  const best = bestInClassSlugs(phones).has(base.identity.slug);
   const cats = CATEGORY_IDS.map((c) => s.groups[c]);
   const top = s.topUseCases[0] ?? "photography";
   const topChain = p.useCases[top].chain;
@@ -100,7 +107,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
       <JsonLd data={jsonLd} />
       <BreadcrumbLd locale={locale} trail={["/phones/", { name: fullName(p), path: `/phones/${p.identity.slug}/` }]} />
 
-      <section className="hero section-shell" aria-labelledby="phone-title">
+      <section id="phone-hero" className="hero section-shell" aria-labelledby="phone-title">
         <p className="eyebrow">{T("Phone intelligence, not spec sheets")}</p>
         <div className="hero-layout">
           <div className="hero-copy">
@@ -138,8 +145,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 <li>{T("Not enough evidence yet")}</li>
               )}
             </ul>
+            <div className="overall-fp">
             <div className="overall">
-              <strong>{s.overall?.toFixed(1) ?? "—"}</strong>
+              <strong className={best ? "best-pick" : undefined}>{s.overall?.toFixed(1) ?? "—"}</strong>
               <span>
                 {T("Overall Basis read")} · {assessment(locale, s.overall, s)}
                 <br />
@@ -149,7 +157,15 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 <a className="text-link" href={href(locale, "/methodology/#price-classes")}>
                   {T("How")}
                 </a>
+                {best ? (
+                  <>
+                    <br />
+                    <b>{T("Best overall in its price range")}</b>
+                  </>
+                ) : null}
               </span>
+            </div>
+            <Fingerprint series={[{ name: p.identity.model, score: s }]} locale={locale} size="md" />
             </div>
             {history.length ? (
               <div className="score-history">
@@ -167,7 +183,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 </ol>
               </div>
             ) : null}
-            <Meter value={s.coverage} label={msg("Overall evidence coverage")} locale={locale} />
+            <EvidenceBar value={s.coverage} label={msg("Overall evidence coverage")} locale={locale} />
             <p className="updated">
               {T("Basis analysis updated {date}. Figures are not live and may change with new testing.", { date: formatMonth(p.analysisUpdated, locale) })}
             </p>
@@ -183,6 +199,10 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 </a>
               </p>
             ) : null}
+            {/* SHORTLIST SLOT: browser-only "Save" toggle (components/ShortlistButton.tsx) */}
+            <p className="hero-links shortlist-slot-page">
+              <ShortlistButton slug={p.identity.slug} name={p.identity.model} variant="page" />
+            </p>
             <p className="hero-links">
               <a className="text-link" href="#fit">
                 {T("Match it to your priorities")} <span>↓</span>
@@ -196,6 +216,26 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
+      <PhoneStrip
+        brand={p.identity.brand}
+        model={p.identity.model}
+        overall={s.overall?.toFixed(1) ?? null}
+        overallLabel={T("Overall")}
+        areas={cats.map((g) => ({ id: g.id, label: groupName(locale, g.id), score: g.score === null ? null : g.score.toFixed(1), provisional: g.provisional }))}
+        jumps={[
+          { id: "scores", label: T("Scores") },
+          { id: "prices", label: T("Prices") },
+          { id: "photography", label: T("Photos") },
+          { id: "battery", label: T("Battery") },
+          { id: "specs", label: T("Evidence") },
+        ]}
+        phone={{ identity: p.identity, pricing: p.pricing }}
+        heroId="phone-hero"
+        regionLabel={T("At a glance")}
+        jumpLabel={T("Jump to a section")}
+      />
+      <ProofToggle locale={locale} />
+
       <section className="basis-moment section-shell" aria-labelledby="chain-title">
         <div>
           <p className="eyebrow">
@@ -206,7 +246,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         <Chain locale={locale} chain={topChain} className="hero-chain" />
       </section>
 
-      <section className="score-strip section-shell" aria-labelledby="score-heading">
+      <section id="scores" className="score-strip section-shell" aria-labelledby="score-heading">
         <div>
           <p className="eyebrow">{T("Basis read")}</p>
           <h2 id="score-heading">{T("Five computed scores.")}</h2>
@@ -615,7 +655,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
-      <section className="section section-shell" aria-labelledby="specs-title">
+      <section id="specs" className="section section-shell" aria-labelledby="specs-title">
         <div className="split">
           <div className="split-intro">
             <p className="eyebrow">{T("Full specifications")}</p>
@@ -643,6 +683,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                         <td>{T(row.label)}</td>
                         <td>
                           <TermText text={row.value} locale={locale} />
+                          <SpecProof source={src} locale={locale} />
                         </td>
                         <td>
                           {src?.url && src.status === "verified" ? (

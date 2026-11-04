@@ -410,11 +410,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#2B3346",
-    back: "#2F3A55",
-    backAccent: "#1B2233",
-    camera: "pill-vertical",
-    screen: ["#0F1B33", "#3E5C9A", "#A9BFEA"],
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 161.5, w: 76.8, d: 6.9 },
+    screen: ["#0F1B33","#3E5C9A","#A9BFEA"],
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-galaxy-a37-5g-pro-level-features-awesome-price/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-galaxy-a37-5g-pro-level-features-awesome-price/", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

@@ -509,8 +509,13 @@ const phone: PhoneData = {
     frame: "#3E4A3F",
     back: "#B9D2B0",
     backAccent: "#8FAE86",
-    camera: "pill-vertical",
-    screen: ["#0E2A1F", "#3A7A5A", "#B9E0C8"],
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 161.6, w: 76.9, d: 7.4 },
+    colour: "Pistachio",
+    screen: ["#0E2A1F","#3A7A5A","#B9E0C8"],
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-s26-fe-delivering-latest-flagship-features-what-matters-most/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-s26-fe-delivering-latest-flagship-features-what-matters-most/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgdeub/", checked: "2026-10" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 
