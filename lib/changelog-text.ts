@@ -3,6 +3,7 @@
 import { CHANGELOG } from "../data/changelog.ts";
 import { entryIds, entryPhones, type ChangeEntry, type FactorMove, type Measure, type ScoreField, type ScoreMove } from "./changelog.ts";
 import { t, type Locale } from "./i18n.ts";
+import { scoreHistory, type HistoryPoint } from "./score-history.ts";
 import { groupName, factorName } from "./labels.ts";
 import { FACTORS } from "./rubrics.ts";
 import type { FactorKey } from "./types.ts";
@@ -125,6 +126,20 @@ export function entryLines(locale: Locale, e: ChangeEntry): string[] {
 export function changesNewestFirst(): { entry: ChangeEntry; id: string }[] {
   const ids = entryIds(CHANGELOG);
   return CHANGELOG.map((entry, i) => ({ entry, id: ids[i] })).reverse();
+}
+
+/** The phone's overall score over time (phone pages); empty when the log has under two points for it. */
+export function historyOf(slug: string): HistoryPoint[] {
+  const ids = entryIds(CHANGELOG);
+  return scoreHistory(CHANGELOG.map((entry, i) => ({ entry, id: ids[i] })), slug);
+}
+
+/** The log newest first, only what concerns one phone; method entries keep just that phone's scores. */
+export function changesForPhone(slug: string): { entry: ChangeEntry; id: string }[] {
+  return changesNewestFirst().flatMap(({ entry, id }) => {
+    if (!entryPhones(entry).includes(slug)) return [];
+    return [{ entry: entry.type === "method" ? { ...entry, phones: entry.phones.filter((p) => p.phone === slug) } : entry, id }];
+  });
 }
 
 /** The most recent entry about a phone, if any. */

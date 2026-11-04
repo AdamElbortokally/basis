@@ -11,7 +11,8 @@ import { WatchTests } from "../components/WatchTests.tsx";
 import { ranksOf } from "../lib/best-for.ts";
 import { tierPhrase } from "../lib/best-for-meta.ts";
 import { pendingTests } from "../lib/evidence-file.ts";
-import { entrySummary, latestChange } from "../lib/changelog-text.ts";
+import { entrySummary, historyOf, latestChange, scoreText, typeLabel } from "../lib/changelog-text.ts";
+import { feedPath } from "../lib/changes-feed.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { sameForLess, supportOf } from "../lib/insights.ts";
 import { assessment, explanation, groupName, scaleLabel } from "../lib/labels.ts";
@@ -36,7 +37,9 @@ export function phoneMeta(locale: Locale, slug: string) {
   const p = localizePhone(base, locale);
   const { title, description } = phoneText(base, locale);
   const alt = t(locale, "{name}: Basis scores and launch price", { name: fullName(p) });
-  return rawMeta(locale, `/phones/${slug}/`, title, description, { url: `/phones/${slug}/card.png`, alt });
+  const m = rawMeta(locale, `/phones/${slug}/`, title, description, { url: `/phones/${slug}/card.png`, alt });
+  // Advertise this phone's own change feed (<link rel="alternate" type="application/rss+xml">).
+  return { ...m, alternates: { ...m.alternates, types: { "application/rss+xml": href(locale, feedPath(slug)) } } };
 }
 
 export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
@@ -70,6 +73,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
   const savings = sameForLess(base, phones);
   const waiting = pendingTests(base);
   const change = latestChange(p.identity.slug);
+  const history = historyOf(p.identity.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -145,6 +149,22 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 </a>
               </span>
             </div>
+            {history.length ? (
+              <div className="score-history">
+                <p className="score-history-h">{T("Score history")}</p>
+                <ol>
+                  {history.map((h) => (
+                    <li key={h.id}>
+                      <a href={`${href(locale, "/changes/")}#${h.id}`}>
+                        <time dateTime={h.date}>{formatDate(h.date, locale)}</time>
+                        <strong>{scoreText(locale, "overall", h.overall)}</strong>
+                        <span>{typeLabel(locale, h.entry)}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
             <Meter value={s.coverage} label={msg("Overall evidence coverage")} locale={locale} />
             <p className="updated">
               {T("Basis analysis updated {date}. Figures are not live and may change with new testing.", { date: formatMonth(p.analysisUpdated, locale) })}
@@ -154,6 +174,10 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 {T("Latest change ({date}):", { date: formatDate(change.entry.date, locale) })}{" "}
                 <a className="text-link" href={`${href(locale, "/changes/")}#${change.id}`}>
                   {entrySummary(locale, change.entry)}
+                </a>
+                {" · "}
+                <a className="text-link" href={href(locale, feedPath(p.identity.slug))}>
+                  {T("Follow this phone by RSS")}
                 </a>
               </p>
             ) : null}

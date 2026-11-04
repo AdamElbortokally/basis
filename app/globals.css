@@ -806,3 +806,22 @@ td .learn-more{text-decoration:none}
 .tie-values li{display:flex;flex-wrap:wrap;gap:4px 14px;padding:4px 0;border-top:1px solid var(--line)}
 .tie-values b{color:var(--ink);font-weight:600;flex:1 1 100%}
 .tie-values small{flex:1 1 100%;font-size:11px}
+/* Score history under a phone's overall score */
+.score-history{margin:14px 0 4px}
+.score-history-h{margin:0 0 6px;text-transform:uppercase;letter-spacing:1.1px;font-size:10px;font-weight:700;color:var(--muted)}
+.score-history ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0}
+.score-history li{display:flex;align-items:center}
+.score-history li+li::before{content:"→";color:var(--muted);margin:0 10px;font-size:13px}
+[dir=rtl] .score-history li+li::before{content:"←"}
+.score-history a{display:grid;gap:1px;text-decoration:none;color:inherit;border-top:2px solid var(--green);padding-top:4px}
+.score-history a:hover strong{color:var(--green)}
+.score-history time,.score-history span{font-size:11px;color:var(--muted)}
+.score-history strong{font:500 18px/1.1 var(--serif)}
+/* Filter on /changes/ */
+.changes-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0}
+.changes-filter .chip{border-color:var(--chip-line);color:var(--ink)}
+.changes-filter .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.changes-filter input[type=search]{font:14px var(--sans);padding:7px 12px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;min-width:220px}
+.changes-filter .text-link{background:none;border:0;cursor:pointer;font:inherit;padding:0}
+.changes-filter .updated{flex-basis:100%;margin:0;min-height:1em}
+.change[hidden],.change-day[hidden]{display:none}
