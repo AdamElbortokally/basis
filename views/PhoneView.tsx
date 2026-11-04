@@ -104,7 +104,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         <p className="eyebrow">{T("Phone intelligence, not spec sheets")}</p>
         <div className="hero-layout">
           <div className="hero-copy">
-            <p className="brand">{p.identity.brand}</p>
+            {p.identity.model.toLowerCase().startsWith(p.identity.brand.toLowerCase()) ? null : <p className="brand">{p.identity.brand}</p>}
             <h1 id="phone-title">{p.identity.model}</h1>
             <p className="meta">
               <Price phone={p} withNote={false} /> · {T("Released {date}", { date: formatDate(p.identity.released, locale) })}

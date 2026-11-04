@@ -17,7 +17,7 @@ export function PhoneCardView({ phone, locale, compact = false }: { phone: Phone
       aria-label={t(locale, "{name} — open analysis", { name: fullName(phone) })}
     >
       <PhoneIllustration phone={phone} locale={locale} size="small" />
-      <p className="brandline">{phone.identity.brand}</p>
+      {phone.identity.model.toLowerCase().startsWith(phone.identity.brand.toLowerCase()) ? null : <p className="brandline">{phone.identity.brand}</p>}
       <h3>{phone.identity.model}</h3>
       <p className="price">
         <Price phone={phone} withNote={false} />
