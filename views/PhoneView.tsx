@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { EvidenceLegend, Meter } from "../components/Evidence.tsx";
 import { MatcherLoader } from "../components/PhoneData.tsx";
+import { PhoneStrip } from "../components/PhoneStrip.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
 import { Price } from "../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/Scores.tsx";
@@ -100,7 +101,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
       <JsonLd data={jsonLd} />
       <BreadcrumbLd locale={locale} trail={["/phones/", { name: fullName(p), path: `/phones/${p.identity.slug}/` }]} />
 
-      <section className="hero section-shell" aria-labelledby="phone-title">
+      <section id="phone-hero" className="hero section-shell" aria-labelledby="phone-title">
         <p className="eyebrow">{T("Phone intelligence, not spec sheets")}</p>
         <div className="hero-layout">
           <div className="hero-copy">
@@ -196,6 +197,25 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
+      <PhoneStrip
+        brand={p.identity.brand}
+        model={p.identity.model}
+        overall={s.overall?.toFixed(1) ?? null}
+        overallLabel={T("Overall")}
+        areas={cats.map((g) => ({ id: g.id, label: groupName(locale, g.id), score: g.score === null ? null : g.score.toFixed(1), provisional: g.provisional }))}
+        jumps={[
+          { id: "scores", label: T("Scores") },
+          { id: "prices", label: T("Prices") },
+          { id: "photography", label: T("Photos") },
+          { id: "battery", label: T("Battery") },
+          { id: "specs", label: T("Evidence") },
+        ]}
+        phone={{ identity: p.identity, pricing: p.pricing }}
+        heroId="phone-hero"
+        regionLabel={T("At a glance")}
+        jumpLabel={T("Jump to a section")}
+      />
+
       <section className="basis-moment section-shell" aria-labelledby="chain-title">
         <div>
           <p className="eyebrow">
@@ -206,7 +226,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         <Chain locale={locale} chain={topChain} className="hero-chain" />
       </section>
 
-      <section className="score-strip section-shell" aria-labelledby="score-heading">
+      <section id="scores" className="score-strip section-shell" aria-labelledby="score-heading">
         <div>
           <p className="eyebrow">{T("Basis read")}</p>
           <h2 id="score-heading">{T("Five computed scores.")}</h2>
@@ -615,7 +635,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
-      <section className="section section-shell" aria-labelledby="specs-title">
+      <section id="specs" className="section section-shell" aria-labelledby="specs-title">
         <div className="split">
           <div className="split-intro">
             <p className="eyebrow">{T("Full specifications")}</p>

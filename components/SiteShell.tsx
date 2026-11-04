@@ -4,6 +4,7 @@ import { LocaleProvider } from "../lib/locale.tsx";
 import { FOOTER_NAV, LEGAL_NAV, SITE } from "../lib/site.ts";
 import { THEME_INIT } from "../lib/theme.ts";
 import { Header } from "./Header.tsx";
+import { mono } from "./site-fonts.ts";
 import { PriceAlerts } from "./PriceAlerts.tsx";
 import { TestAlerts } from "./TestAlerts.tsx";
 
@@ -11,7 +12,7 @@ import { TestAlerts } from "./TestAlerts.tsx";
 export function SiteShell({ locale, fontClass, children }: { locale: Locale; fontClass: string; children: ReactNode }) {
   const meta = LOCALE_META[locale];
   return (
-    <html lang={meta.lang} dir={meta.dir} className={fontClass} suppressHydrationWarning>
+    <html lang={meta.lang} dir={meta.dir} className={`${fontClass} ${mono.variable}`} suppressHydrationWarning>
       <head>
         {/* Sets data-theme before first paint; see lib/theme.ts */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
