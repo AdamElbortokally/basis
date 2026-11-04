@@ -253,6 +253,44 @@ export function MethodologyView({ locale }: { locale: Locale }) {
             </tbody>
           </table>
         </div>
+        <h3 id="anchors" style={{ marginTop: 36 }}>
+          {T("The 10/10 anchors")}
+        </h3>
+        <p>
+          {T(
+            "Every number is rated by how close it comes to a fixed 10/10 mark. These marks are reviewed against the best measured phone, so 10/10 stays a level the best current hardware reaches rather than a round number. Changing a mark changes every phone's score at once, and shows on What changed. Marks for feature levels (such as video formats) are the top level of the scale.",
+          )}
+        </p>
+        <div className="table-wrap" tabIndex={0} role="region" aria-label={T("10/10 anchors by factor")}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{T("Factor")}</th>
+                <th scope="col">{T("10/10 on the whole-market scale")}</th>
+                <th scope="col">{T("10/10 in lower price classes")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRIORITY_IDS.flatMap((id) => GROUPS[id].factors.map((f) => f.key))
+                .filter((k, i, all) => all.indexOf(k) === i)
+                .map((k) => {
+                  const r = FACTORS[k].rubric;
+                  const top = r.kind === "levels" ? Object.values(r.levels).sort((x, y) => y.rating - x.rating)[0] : null;
+                  return (
+                    <tr key={k}>
+                      <td>{factorName(locale, k)}</td>
+                      <td>{r.kind === "numeric" ? `${r.best.toLocaleString("en-US")} ${T(r.unit)}` : top ? T(top.label) : "—"}</td>
+                      <td>
+                        {r.kind === "numeric" && r.classBest
+                          ? (Object.entries(r.classBest) as [string, number][]).map(([c, v]) => `${T(CLASS_LABELS[c])}: ${v.toLocaleString("en-US")}`).join(" · ")
+                          : "—"}
+                      </td>
+                    </tr>
+                  );
+                })}
+            </tbody>
+          </table>
+        </div>
         <p className="fine-print">
           {rich(
             locale,

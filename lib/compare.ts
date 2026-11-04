@@ -1,9 +1,9 @@
 // Generates the question-by-question comparison from computed scores. No hand-written verdicts.
 import { t, type Locale } from "./i18n.ts";
 import { GROUPS } from "./rubrics.ts";
-import { MIN_COVERAGE, classOf, scorePhone } from "./scoring.ts";
+import { MIN_COVERAGE, bestFor, classOf, scorePhone } from "./scoring.ts";
 import type { GroupScore, ScoredFactor } from "./scoring.ts";
-import type { PhoneData, PriorityId } from "./types.ts";
+import type { ClassId, PhoneData, PriorityId } from "./types.ts";
 
 export const MARGIN = 0.3;
 /**
@@ -12,11 +12,28 @@ export const MARGIN = 0.3;
  */
 export const withinMargin = (a: number, b: number) => Math.round(Math.abs(a - b) * 10) < Math.round(MARGIN * 10);
 
+/**
+ * Both group scores at or above this count as "at the top of our scale" when a comparison is a tie.
+ * Scores carry one decimal, so 9.5 means within half a point of the 10/10 mark.
+ */
+export const AT_TOP = 9.5;
+
 export interface FactorEdge {
   name: string;
   a: string;
   b: string;
   edge: "a" | "b" | "even";
+  /** The value that rates 10/10 for this factor on the scale used (numeric rubrics only), as text. */
+  anchor: string | null;
+  /** True when both phones rate 10/10 on this factor. */
+  top: boolean;
+}
+
+/** What to show when a question is a tie: the raw values that were compared, side by side. */
+export interface TieDetail {
+  /** Both phones are at the top of the scale (so the honest answer is "both maxed out", not "too close"). */
+  atTop: boolean;
+  rows: FactorEdge[];
 }
 
 export interface QuestionResult {
@@ -28,9 +45,10 @@ export interface QuestionResult {
   verdict: string;
   edges: FactorEdge[];
   gaps: string[];
+  tie: TieDetail | null;
 }
 
-function edgesFor(a: GroupScore, b: GroupScore, locale: Locale): FactorEdge[] {
+function edgesFor(a: GroupScore, b: GroupScore, locale: Locale, cls: ClassId | null): FactorEdge[] {
   const out: (FactorEdge & { size: number })[] = [];
   a.factors.forEach((fa: ScoredFactor, i) => {
     const fb = b.factors[i];
@@ -42,6 +60,8 @@ function edgesFor(a: GroupScore, b: GroupScore, locale: Locale): FactorEdge[] {
       b: fb.entry!.value,
       edge: Math.abs(fa.rating! - fb.rating!) < 0.5 ? "even" : diff > 0 ? "a" : "b",
       size: Math.abs(diff),
+      anchor: bestFor(fa.definition, cls)?.toLocaleString("en-US") ?? null,
+      top: fa.rating === 10 && fb.rating === 10,
     });
   });
   return out.sort((x, y) => y.size - x.size).map(({ size: _s, ...e }) => e);
@@ -55,6 +75,7 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
   // own pages); phones from different classes, or with no class, on the full-market scale.
   const sameClass = classOf(pa) !== null && classOf(pa) === classOf(pb);
   const scale = sameClass ? "class" : "market";
+  const cls = sameClass ? classOf(pa) : null;
   const sa = scorePhone(pa, scale);
   const sb = scorePhone(pb, scale);
   const nameA = pa.identity.model;
@@ -64,13 +85,14 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
   const questions: QuestionResult[] = ids.map((id) => {
     const a = sa.groups[id];
     const b = sb.groups[id];
-    const edges = edgesFor(a, b, locale);
+    const edges = edgesFor(a, b, locale, cls);
     const gaps = [
       ...a.factors.filter((f) => !f.counted).map((f) => T("{factor} is pending for the {phone}", { factor: T(f.definition.name), phone: nameA })),
       ...b.factors.filter((f) => !f.counted).map((f) => T("{factor} is pending for the {phone}", { factor: T(f.definition.name), phone: nameB })),
     ];
     let winner: QuestionResult["winner"];
     let verdict: string;
+    let tie: TieDetail | null = null;
     const ca = a.confident;
     const cb = b.confident;
     if (a.score === null && b.score === null) {
@@ -91,7 +113,12 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
       );
     } else if (withinMargin(ca, cb)) {
       winner = "tie";
-      verdict = T("Too close to call: {a} vs {b} is inside Basis's {m}-point margin.", { a: ca.toFixed(1), b: cb.toFixed(1), m: String(MARGIN) });
+      const topRows = edges.filter((e) => e.top && e.anchor !== null);
+      const atTop = ca >= AT_TOP && cb >= AT_TOP && topRows.length > 0;
+      tie = { atTop, rows: (atTop ? topRows : edges).slice(0, 3) };
+      verdict = atTop
+        ? T("Both at the top of our scale: {a} vs {b}. Each reaches the 10/10 mark on the factors below, so there is nothing left to separate them here.", { a: ca.toFixed(1), b: cb.toFixed(1) })
+        : T("Too close to call: {a} vs {b} is inside Basis's {m}-point margin.", { a: ca.toFixed(1), b: cb.toFixed(1), m: String(MARGIN) });
     } else {
       winner = ca > cb ? "a" : "b";
       const w = winner === "a" ? nameA : nameB;
@@ -109,7 +136,7 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
           })
         : T("The {phone} leads {hi} to {lo}.", { phone: w, hi, lo });
     }
-    return { id, question: T(GROUPS[id].question), a, b, winner, verdict, edges, gaps };
+    return { id, question: T(GROUPS[id].question), a, b, winner, verdict, edges, gaps, tie };
   });
 
   const winsA = questions.filter((q) => q.winner === "a");

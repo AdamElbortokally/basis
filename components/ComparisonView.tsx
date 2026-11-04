@@ -6,7 +6,7 @@ import { PhoneIllustration } from "./PhoneIllustration.tsx";
 import { Price } from "./Price.tsx";
 import { compare } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
-import { factorName } from "../lib/labels.ts";
+import { factorName, scaleLabel } from "../lib/labels.ts";
 import { formatMonth } from "../lib/phones.ts";
 import { FACTOR_KEYS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -75,6 +75,7 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                       ? t(locale, "overall pending ({ready} of {total} areas have enough evidence)", { ready: s.areasReady, total: s.areasTotal })
                       : t(locale, "overall")}
                   </small>
+                  <small className="scale-note">{scaleLabel(locale, s.inClass)}</small>
                 </p>
                 <Meter value={s.coverage} locale={locale} />
               </article>
@@ -97,12 +98,30 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                   : q.winner === "b"
                     ? t(locale, "{phone} wins", { phone: B })
                     : q.winner === "tie"
-                      ? t(locale, "Too close to call")
+                      ? q.tie?.atTop
+                        ? t(locale, "Both at the top of our scale")
+                        : t(locale, "Too close to call")
                       : t(locale, "Not enough evidence")}
               </p>
             </div>
             <div>
               <p>{q.verdict}</p>
+              {q.tie && q.tie.rows.length ? (
+                <ul className="tie-values" aria-label={t(locale, "Values compared")}>
+                  {q.tie.rows.map((r) => (
+                    <li key={r.name}>
+                      <b>{r.name}</b>
+                      <span>
+                        {A}: {r.a}
+                      </span>
+                      <span>
+                        {B}: {r.b}
+                      </span>
+                      {q.tie!.atTop && r.anchor ? <small>{t(locale, "10/10 at {anchor}", { anchor: r.anchor })}</small> : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               <div className="duel">
                 {(["a", "b"] as const).map((side) => {
                   const g = q[side];
