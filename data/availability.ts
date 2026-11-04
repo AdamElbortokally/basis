@@ -6,6 +6,8 @@
 // - "not-sold": ONLY when the brand's official country site was opened, lists the brand's range and clearly lacks
 //   the model; `note` must say so. Not used yet: no country site has been confirmed that way.
 // - "grey-import": only with a cited source saying the model reaches the country unofficially. Not used yet.
+// - Apple Egypt, Honor 600 Pro Egypt and TECNO Camon 50 Ultra Egypt were left unknown on purpose: Apple has no online
+//   store in Egypt (data/price-sources.ts), and the other two pages have no buy button, only a store locator.
 // - "unknown": everything else, including a phone missing from this file. Unknown is not "not sold".
 // A claim other than "unknown" needs `url` (a page that was opened) and `checked` (YYYY-MM-DD).
 // scripts/validate.ts enforces the shape and cross-checks the tracked store pages. Listings get withdrawn, so
@@ -30,7 +32,6 @@ const official = (url: string, checked = D, note?: string): AvailabilityClaim =>
 const sEg = "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/";
 const sSa = "https://www.samsung.com/sa_en/smartphones/galaxy-s26/buy/";
 const ap = (m: string) => `https://www.apple.com/sa-en/shop/buy-iphone/${m}`;
-const apEg = "Apple Egypt page titled iPhone 18 Pro and iPhone 18 Pro Max, with Buy links.";
 
 export const AVAILABILITY: Record<string, PhoneAvailability> = {
   // Tracked official-store pages (data/price-sources.ts).
@@ -47,15 +48,14 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
     sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-z-fold8/buy/", T),
   },
   "galaxy-z-flip8": { sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/", T) },
-  "iphone-18-pro": { eg: official("https://www.apple.com/eg/iphone-18-pro/", D, apEg), sa: official(ap("iphone-18-pro"), T) },
-  "iphone-18-pro-max": { eg: official("https://www.apple.com/eg/iphone-18-pro/", D, apEg), sa: official(ap("iphone-18-pro"), T) },
-  "iphone-17e": { eg: official("https://www.apple.com/eg/iphone-17e/", D, "Apple Egypt iPhone 17e page, with Buy links."), sa: official(ap("iphone-17e"), T) },
+  "iphone-18-pro": { sa: official(ap("iphone-18-pro"), T) },
+  "iphone-18-pro-max": { sa: official(ap("iphone-18-pro"), T) },
+  "iphone-17e": { sa: official(ap("iphone-17e"), T) },
   "honor-600": {
     eg: official("https://www.honor.com/eg/phones/honor-600/", D, "Product page on the official Honor Egypt site."),
     sa: official("https://www.honor.com/sa-en/phones/honor-600/buy/", T),
   },
   "honor-600-pro": {
-    eg: official("https://www.honor.com/eg/phones/honor-600-pro/", D, "Product page on the official Honor Egypt site."),
     sa: official("https://www.honor.com/sa-en/phones/honor-600-pro/buy/", T),
   },
   "oppo-reno16": { sa: official("https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991", T) },
@@ -69,5 +69,4 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
     eg: official("https://www.realme.com/eg/realme-16-pro-plus-5g", D, "Product page on realme Egypt with a Buy now button."),
     sa: official("https://www.realme.com/sa-en/realme-16-pro-plus-5g", D, "Product page on realme Saudi Arabia with a Buy Now button."),
   },
-  "tecno-camon-50-ultra": { eg: official("https://www.tecno-mobile.com/eg/phones/product-detail/product/camon-50-ultra-5g/", D, "Product page on TECNO Egypt (it links to a store locator).") },
 };
