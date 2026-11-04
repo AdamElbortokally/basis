@@ -88,6 +88,10 @@ export const PAGE_META: Record<string, PageText> = {
     title: msg("Learn phone tech: what each spec really does"),
     description: msg("Plain-language explainers on sensor size, zoom, video, refresh rate, throttling, battery, charging and updates, with the researched phones measured against each."),
   },
+  "/learn/memory-squeeze/": {
+    title: msg("2026 memory squeeze: which phones gave you less"),
+    description: msg("Which new phones launched with less RAM, less storage, slower charging or a higher price than the model they replace? Generated from Basis's own sourced data."),
+  },
   "/glossary/": {
     title: msg("Phone specs glossary: terms in plain words"),
     description: msg("LTPO, OIS, periscope, vapor chamber, UFS, LPDDR, SoC, ISP, ProRes, HDR, OLED and more: short definitions and why each one matters to you."),

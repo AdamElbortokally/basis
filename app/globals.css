@@ -825,3 +825,8 @@ td .learn-more{text-decoration:none}
 .changes-filter .text-link{background:none;border:0;cursor:pointer;font:inherit;padding:0}
 .changes-filter .updated{flex-basis:100%;margin:0;min-height:1em}
 .change[hidden],.change-day[hidden]{display:none}
+.what-changed .sw-grid{margin-top:20px}
+.what-changed ul{padding-inline-start:20px}
+.memory-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin:24px 0}
+.memory-card ul{padding-inline-start:18px;margin:10px 0 0;font-size:14px}
+.memory-card small{display:block;color:var(--muted);margin-bottom:8px}

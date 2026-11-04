@@ -3,6 +3,7 @@ import type { PhoneData } from "../../lib/types.ts";
 const phone: PhoneData = {
   identity: {
     slug: "galaxy-s26-ultra",
+    predecessor: "galaxy-s25-ultra",
     brand: "Samsung",
     model: "Galaxy S26 Ultra",
     announced: "2026-02-25",

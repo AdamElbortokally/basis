@@ -145,6 +145,11 @@ export interface Illustration {
 export interface PhoneData {
   identity: {
     slug: string;
+    /**
+     * Slug of the phone this one directly replaces (the same model line, one generation earlier), set only
+     * when that lineage is certain and the older phone is also on Basis. Drives "What changed from last year".
+     */
+    predecessor?: string;
     brand: string;
     model: string;
     announced: string;

@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...staticPaths.flatMap((p) => both(`/${p}`, dated[p])),
     ...BEST_PAGES.flatMap((p) => both(p.path, lastScoreChange)),
     ...explainers.flatMap((e) => both(`/learn/${e.slug}/`)),
+    ...both("/learn/memory-squeeze/", lastScoreChange),
     ...both("/changes/", lastScoreChange),
     ...phones.flatMap((p) => both(`/phones/${p.identity.slug}/`, phoneDate(p))),
     ...featuredPairs().flatMap(([a, b]) => both(`/vs/${pairSlug(a, b)}/`, [phoneDate(a), phoneDate(b)].sort().at(-1))),
