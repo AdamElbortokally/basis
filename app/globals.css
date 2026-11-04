@@ -992,3 +992,6 @@ html:not(.js) .sort-strip{display:none}
 .skeleton-chip{border-radius:999px}
 .skeleton-wrap .skeleton-block,.skeleton-card .skeleton-block{min-height:0}
 .skeleton-wrap .skeleton-line,.skeleton-stack .skeleton-line{margin:0}
+/* Arabic: keep the radar labels anchored to the side the maths put them on, and the strip price in one bidi run. */
+.fp-label{direction:ltr}
+.pstrip-price{unicode-bidi:isolate}

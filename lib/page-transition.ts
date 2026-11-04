@@ -57,8 +57,8 @@ function lite(){try{return localStorage.getItem("basis-lite")}catch(e){return nu
 function input(a){var n=navigator,fi,ti;try{fi=a.from&&a.from.index;ti=a.entry&&a.entry.index}catch(e){}
 return {from:new URL(a.from.url).pathname,to:new URL(a.entry.url).pathname,navType:a.navigationType,fromIndex:fi,toIndex:ti,
 reducedMotion:matchMedia("(prefers-reduced-motion: reduce)").matches,stored:lite(),memory:n.deviceMemory,cores:n.hardwareConcurrency,saveData:!!(n.connection&&n.connection.saveData)}}
-addEventListener("pageswap",function(e){try{if(e.viewTransition&&e.activation&&!plan(input(e.activation)).run)e.viewTransition.skipTransition()}catch(x){}});
-addEventListener("pagereveal",function(e){try{var vt=e.viewTransition;if(!vt)return;var p=plan(input(navigation.activation));
+addEventListener("pageswap",function(e){try{if(e.viewTransition){e.viewTransition.ready.catch(function(){});e.viewTransition.finished.catch(function(){})}if(e.viewTransition&&e.activation&&!plan(input(e.activation)).run)e.viewTransition.skipTransition()}catch(x){}});
+addEventListener("pagereveal",function(e){try{var vt=e.viewTransition;if(!vt)return;vt.ready.catch(function(){});vt.updateCallbackDone.catch(function(){});var p=plan(input(navigation.activation));
 if(!p.run){vt.skipTransition();return}
 var d=document.documentElement;d.dataset.vt=p.dir;window.__basisVT=vt.finished;
 vt.finished.then(function(){delete d.dataset.vt},function(){delete d.dataset.vt})}catch(x){try{e.viewTransition.skipTransition()}catch(y){}}});

@@ -127,7 +127,7 @@ export function Fingerprint({ series, locale, size = "md" }: { series: Fingerpri
         {ids.map((id, i) => {
           const l = lab(i);
           return (
-            <text key={id} x={l.x} y={l.y} textAnchor={l.anchor} className="fp-label">
+            <text key={id} x={l.x} y={l.y} textAnchor={l.anchor} direction="ltr" className="fp-label">
               {groupName(locale, id)}
             </text>
           );

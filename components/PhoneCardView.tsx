@@ -35,6 +35,8 @@ export function PhoneCardView({
   const s = scorePhone(phone, "class");
   if (dense) {
     return (
+      <div className="shortlist-slot">
+        <ShortlistButton slug={phone.identity.slug} name={phone.identity.model} />
       <a
         href={href(locale, `/phones/${phone.identity.slug}/`)}
         className="card card-dense lift"
@@ -72,6 +74,7 @@ export function PhoneCardView({
           {officialIn ? <span className="cd-official">{t(locale, "Official in {country}", { country: officialIn })}</span> : null}
         </p>
       </a>
+      </div>
     );
   }
   return (
