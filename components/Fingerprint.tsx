@@ -147,7 +147,8 @@ export function Fingerprint({ series, locale, size = "md" }: { series: Fingerpri
           <p className="fp-note">
             {t(locale, "Solid marks have enough evidence. Hollow marks on a dashed line are provisional (under {min}% evidence). Dashed rings are not scored yet; they are not zero.", { min: MIN_COVERAGE })}
           </p>
-          <table className="visually-hidden">
+          <div className="visually-hidden">
+          <table>
             <caption>{heading}</caption>
             <thead>
               <tr>
@@ -176,6 +177,7 @@ export function Fingerprint({ series, locale, size = "md" }: { series: Fingerpri
               ))}
             </tbody>
           </table>
+          </div>
         </figcaption>
       ) : null}
     </figure>
