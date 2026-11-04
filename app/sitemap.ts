@@ -35,11 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "phones/": lastScoreChange,
     "best/": lastScoreChange,
     "compare/": lastScoreChange,
+    "vs/": lastScoreChange,
     "privacy/": SITE.legalUpdated,
     "terms/": SITE.legalUpdated,
     "cookies/": SITE.legalUpdated,
   };
-  const staticPaths = ["", "phones/", "best/", "compare/", "upgrade/", "translate/", "evidence/", "find-my-phone/", ...(SITE.askBasis ? ["ask/"] : []), "methodology/", "learn/", "glossary/", "sources/", "about/", "contact/", "privacy/", "terms/", "cookies/"];
+  const staticPaths = ["", "phones/", "best/", "compare/", "vs/", "upgrade/", "translate/", "evidence/", "find-my-phone/", ...(SITE.askBasis ? ["ask/"] : []), "methodology/", "learn/", "glossary/", "sources/", "about/", "contact/", "privacy/", "terms/", "cookies/"];
   return [
     ...staticPaths.flatMap((p) => both(`/${p}`, dated[p])),
     ...BEST_PAGES.flatMap((p) => both(p.path, lastScoreChange)),
