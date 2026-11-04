@@ -1653,7 +1653,6 @@ export const AR: Record<string, string> = {
   "{area}: {a} against {b}": "{area}: {a} مقابل {b}",
   "Best overall in its price range": "الأفضل إجمالًا في فئته السعرية",
   // Library sort strip, price ladder (/best/) and card badges
-  "Overall": "الإجمالي",
   "Work": "العمل",
   "Price: low to high": "السعر: من الأقل إلى الأعلى",
   "Price: high to low": "السعر: من الأعلى إلى الأقل",
