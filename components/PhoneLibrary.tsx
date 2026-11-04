@@ -13,6 +13,7 @@ import type { PhoneData } from "../lib/types.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
 import { availabilityOf } from "../lib/availability.ts";
 import { OfficialSaleToggle, useSaleMarket } from "./OfficialSaleToggle.tsx";
+import { bestInClassSlugs } from "../lib/bestpick.ts";
 import { PhoneCardView } from "./PhoneCardView.tsx";
 
 /** `phones` must already be in the page's language (lib/phones.ts matcherPhonesFor). */
@@ -25,6 +26,7 @@ export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
   const [best, setBest] = useState("all");
   const [onlyOfficial, setOnlyOfficial] = useState(false);
   const saleMarket = useSaleMarket();
+  const bestSet = useMemo(() => bestInClassSlugs(phones), [phones]);
   const brands = [...new Set(phones.map((p) => p.identity.brand))].sort();
 
   const list = useMemo(() => {
@@ -85,7 +87,7 @@ export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
       {list.length ? (
         <div className="card-grid">
           {list.map((p) => (
-            <PhoneCardView key={p.identity.slug} phone={p} locale={locale} />
+            <PhoneCardView key={p.identity.slug} phone={p} locale={locale} best={bestSet.has(p.identity.slug)} />
           ))}
         </div>
       ) : (

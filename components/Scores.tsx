@@ -4,6 +4,7 @@ import { classNote, exclusion, explanation, factorMeaning, factorName, groupName
 import { MIN_COVERAGE, type GroupScore } from "../lib/scoring.ts";
 import { formatDate } from "../lib/phones.ts";
 import type { FactorKey } from "../lib/types.ts";
+import { EvidenceBar } from "./EvidenceBar.tsx";
 import { Badge, Meter } from "./Evidence.tsx";
 import { Tip } from "./Tip.tsx";
 
@@ -36,10 +37,7 @@ export function ScoreGrid({ groups, locale }: { groups: GroupScore[]; locale: Lo
           <span>{groupName(locale, g.id)}</span>
           <ScoreNumber group={g} locale={locale} align={i >= groups.length - 2 ? (locale === "ar" ? "left" : "right") : locale === "ar" ? "right" : "left"} />
           <small>{g.score === null ? t(locale, "not scored yet") : g.provisional ? t(locale, "/10 · provisional") : t(locale, "/10 · computed")}</small>
-          <div className="bar" aria-hidden="true">
-            <i className={g.provisional ? "provisional" : undefined} style={{ width: `${(g.score ?? 0) * 10}%` }} />
-          </div>
-          <em>{t(locale, "Evidence coverage: {c}%", { c: g.coverage })}</em>
+          <EvidenceBar value={g.coverage} locale={locale} compact />
         </article>
       ))}
     </div>

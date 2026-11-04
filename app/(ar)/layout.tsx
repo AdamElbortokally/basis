@@ -7,6 +7,7 @@ import { SITE } from "../../lib/site.ts";
 import "../reference.css";
 import "../globals.css";
 import "../themes.css";
+import "../score-visuals.css";
 import "../rtl.css";
 
 // Arabic faces matched to IBM Plex: Plex Sans Arabic for text and Noto Naskh Arabic for headings.

@@ -1,5 +1,8 @@
 import { notFound } from "next/navigation";
 import { EvidenceLegend, Meter } from "../components/Evidence.tsx";
+import { EvidenceBar } from "../components/EvidenceBar.tsx";
+import { Fingerprint } from "../components/Fingerprint.tsx";
+import { bestInClassSlugs } from "../lib/bestpick.ts";
 import { MatcherLoader } from "../components/PhoneData.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
 import { Price } from "../components/Price.tsx";
@@ -53,6 +56,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
   const localUrl = (u: string) => (u.startsWith("/compare/") ? `${href(locale, "/compare/")}${u.slice("/compare/".length)}` : href(locale, u));
   // Scored against phones at a similar price; comparisons and Find my phone use the full-market scale.
   const s = scorePhone(p, "class");
+  const best = bestInClassSlugs(phones).has(base.identity.slug);
   const cats = CATEGORY_IDS.map((c) => s.groups[c]);
   const top = s.topUseCases[0] ?? "photography";
   const topChain = p.useCases[top].chain;
@@ -138,8 +142,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 <li>{T("Not enough evidence yet")}</li>
               )}
             </ul>
+            <div className="overall-fp">
             <div className="overall">
-              <strong>{s.overall?.toFixed(1) ?? "—"}</strong>
+              <strong className={best ? "best-pick" : undefined}>{s.overall?.toFixed(1) ?? "—"}</strong>
               <span>
                 {T("Overall Basis read")} · {assessment(locale, s.overall, s)}
                 <br />
@@ -149,7 +154,15 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 <a className="text-link" href={href(locale, "/methodology/#price-classes")}>
                   {T("How")}
                 </a>
+                {best ? (
+                  <>
+                    <br />
+                    <b>{T("Best overall in its price range")}</b>
+                  </>
+                ) : null}
               </span>
+            </div>
+            <Fingerprint series={[{ name: p.identity.model, score: s }]} locale={locale} size="md" />
             </div>
             {history.length ? (
               <div className="score-history">
@@ -167,7 +180,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 </ol>
               </div>
             ) : null}
-            <Meter value={s.coverage} label={msg("Overall evidence coverage")} locale={locale} />
+            <EvidenceBar value={s.coverage} label={msg("Overall evidence coverage")} locale={locale} />
             <p className="updated">
               {T("Basis analysis updated {date}. Figures are not live and may change with new testing.", { date: formatMonth(p.analysisUpdated, locale) })}
             </p>
