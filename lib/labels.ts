@@ -56,3 +56,7 @@ export function classNote(locale: Locale, note: string | null): string | null {
   const m = /^Against phones at a similar price, (.+) rates 10 instead\.$/.exec(note);
   return m ? t(locale, "Against phones at a similar price, {v} rates 10 instead.", { v: m[1] }) : t(locale, note);
 }
+
+/** Which scale an overall score was computed on (lib/scoring.ts `inClass`), in plain words. */
+export const scaleLabel = (locale: Locale, inClass: boolean) =>
+  inClass ? t(locale, "Scored against phones at its price") : t(locale, "Scored on the whole-market scale");

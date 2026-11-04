@@ -56,6 +56,10 @@ export const PAGE_META: Record<string, PageText> = {
     title: msg("Compare phones side by side: which is better?"),
     description: msg("Compare any two phones question by question: camera, video, gaming, battery, work, travel and value. Verdicts come from computed, sourced scores."),
   },
+  "/vs/": {
+    title: msg("Popular phone comparisons: who wins, at a glance"),
+    description: msg("Every pre-built phone comparison in one place, grouped by the question you are asking, each with a one-line verdict computed from sourced scores."),
+  },
   "/upgrade/": {
     title: msg("Phone upgrade check: is the new one worth it?"),
     description: msg("Pick the phone you have and the one you're considering. See what you gain and what you give up, from sourced evidence only and with no guesses where data is missing."),
@@ -83,6 +87,10 @@ export const PAGE_META: Record<string, PageText> = {
   "/learn/": {
     title: msg("Learn phone tech: what each spec really does"),
     description: msg("Plain-language explainers on sensor size, zoom, video, refresh rate, throttling, battery, charging and updates, with the researched phones measured against each."),
+  },
+  "/learn/memory-squeeze/": {
+    title: msg("2026 memory squeeze: which phones gave you less"),
+    description: msg("Which new phones launched with less RAM, less storage, slower charging or a higher price than the model they replace? Generated from Basis's own sourced data."),
   },
   "/glossary/": {
     title: msg("Phone specs glossary: terms in plain words"),
@@ -151,7 +159,7 @@ export function vsSummary(a: PhoneData, b: PhoneData, locale: Locale) {
   return c.questions
     .map((q) => {
       if (q.winner === "a" || q.winner === "b") return `${q.question} ${(q.winner === "a" ? a : b).identity.model}.`;
-      return `${q.question} ${q.winner === "tie" ? t(locale, "Too close to call.") : t(locale, "Not enough evidence yet.")}`;
+      return `${q.question} ${q.winner === "tie" ? (q.tie?.atTop ? t(locale, "Both at the top of our scale.") : t(locale, "Too close to call.")) : t(locale, "Not enough evidence yet.")}`;
     })
     .join(" ");
 }

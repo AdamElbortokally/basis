@@ -280,4 +280,6 @@ export const text: PhoneTextAr = {
     "تسجّل الكاميرا الأمامية أيضًا 4K بمعدل 60fps مع تركيز تلقائي.",
   "European buyers get a smaller 6,000mAh battery; Egypt and Saudi Arabia get 6,700mAh.":
     "يحصل المشترون الأوروبيون على بطارية أصغر 6,000mAh؛ بينما تحصل مصر والسعودية على 6,700mAh.",
+  "OPPO's full UAE spec sheet lists a Battery and a Fast Charge section (wired SUPERVOOC only) and no wireless charging; read 2026-11-04.":
+    "تضم ورقة مواصفات OPPO الكاملة للإمارات قسمي البطارية والشحن السريع (شحن سلكي SUPERVOOC فقط) ولا تذكر الشحن اللاسلكي؛ قُرئت في 2026-11-04.",
 };

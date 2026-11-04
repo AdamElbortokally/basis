@@ -1,14 +1,16 @@
 // Scoring tests: rubric math on a synthetic fixture, then a run over real phones.
+import { AVAILABILITY } from "../data/availability.ts";
+import { availabilityOf, availabilityText, checkAvailability } from "../lib/availability.ts";
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { diffStates, statesOf } from "../lib/changelog.ts";
-import { LOCAL_VALUE_UNIT, MIN_COVERAGE, classOf, localValueRanking, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import { LOCAL_VALUE_UNIT, MIN_COVERAGE, bestFor, classOf, localValueRanking, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
 import type { LocalOffer } from "../lib/scoring.ts";
 import { PRICES_FRESH, officialListing } from "../lib/prices.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { matchPhones } from "../lib/matcher.ts";
-import { compare, withinMargin } from "../lib/compare.ts";
+import { AT_TOP, compare, withinMargin } from "../lib/compare.ts";
 import { allPairs, pairSlug } from "../lib/phones.ts";
 import { CATEGORY_IDS, PRIORITY_IDS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -43,6 +45,44 @@ assert.equal(g.score, 7.5);
 assert.equal(g.coverage, 25);
 assert.equal(g.factors.find((f) => f.key === "gpu-benchmark")?.exclusion, "Source could not be verified.");
 console.log("✓ fixture gaming:", g.formula, `| coverage ${g.coverage}%`);
+
+// "Confirmed absent": a yes/no feature missing from the full official spec sheet scores the rubric's own
+// "none" level and counts as evidence; it is refused for measurements and for any other level.
+{
+  const src = { id: "spec", name: "Spec sheet", publisher: "Maker", url: "https://example.com", accessed: "2026-11", status: "verified" };
+  const absent = (measure: number | string, extra = {}) => ({ value: "Not listed", measure, evidence: "Confirmed absent", reportedBy: "manufacturer", sourceId: "spec", date: "2026-11-04", ...extra });
+  const travel = (satellite: object) =>
+    ({
+      sources: [src],
+      factors: {
+        "esim-support": { value: "both", measure: "physical-and-esim", evidence: "Official specification", reportedBy: "manufacturer", sourceId: "spec", date: "2026-11" },
+        "independent-endurance": { value: "20h", measure: 20, evidence: "Independent measurement", reportedBy: "independent", sourceId: "spec", date: "2026-11" },
+        "satellite-messaging": satellite,
+      },
+    }) as unknown as PhoneData;
+  const sat = (g: ReturnType<typeof scoreGroup>) => g.factors.find((f) => f.key === "satellite-messaging")!;
+  const pending = scoreGroup(travel({ value: "Data pending", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null }), "travel");
+  assert.equal(pending.score, 10, "a phone with the feature merely pending scores 10...");
+  assert.equal(pending.coverage, 70, "...on only 70% coverage");
+  const confirmed = scoreGroup(travel(absent("none")), "travel");
+  assert.equal(confirmed.score, 7, "confirmed absent scores the rubric's none level (0): (35×10 + 30×0 + 35×10) ÷ 100");
+  assert.equal(confirmed.coverage, 100, "confirmed absence counts as evidence for coverage");
+  assert.equal(confirmed.provisional, false);
+  assert.equal(sat(scoreGroup(travel(absent("none", { sourceId: "missing" })), "travel")).exclusion, "No source attached.", "still needs a source");
+  assert.equal(sat(scoreGroup(travel(absent("emergency-only")), "travel")).exclusion, "Absence can only be confirmed for a yes/no feature.", "must be the none level");
+  for (const [key, group] of [["battery-capacity", "battery"], ["cpu-benchmark", "productivity"], ["ram", "productivity"]] as const) {
+    const f = scoreGroup({ sources: [src], factors: { [key]: absent(0) } } as unknown as PhoneData, group).factors.find((x) => x.key === key)!;
+    assert.equal(f.counted, false, `${key} can never be confirmed absent`);
+  }
+  assert.deepEqual(
+    Object.values(FACTORS).filter((f) => f.absent !== undefined).map((f) => f.key).sort(),
+    ["esim-support", "pro-video-formats", "satellite-messaging", "wireless-charging"],
+    "the yes/no allow-list",
+  );
+  for (const f of Object.values(FACTORS).filter((x) => x.absent !== undefined))
+    assert.notEqual(rateFactor(f, f.absent as number | string), null, `${f.key}: absent measure must be rateable by its own rubric`);
+  console.log("✓ confirmed absent:", confirmed.formula);
+}
 
 // Stability is capped by the graphics rating when both are evidenced
 const capped = scoreGroup(
@@ -205,6 +245,44 @@ console.log("✓ margin: leads of 0.3 or more always name a winner");
   }
   console.log(`✓ official listings: ${PRICE_SOURCES.length} store pages, derived only from data/price-sources.ts; Find my phone filter keeps only listed phones`);
 }
+// 10b. Availability: unknown by default, strict shape, tracked store pages must agree, and the filter is honest.
+{
+  const ok = { status: "official" as const, url: "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/", checked: "2026-10-27" };
+  const slugs = ["a", "b"];
+  const check = (table: Record<string, Record<string, unknown>>, sources: { slug: string; market: "EG" | "SA"; url: string }[] = []) =>
+    checkAvailability(table as never, slugs, sources, "2026-11-04");
+  assert.deepEqual(check({ a: { eg: ok } }), [], "a sourced official claim passes");
+  assert.equal(availabilityOf("zzz", "EG").status, "unknown", "a phone with no entry is unknown");
+  assert.equal(availabilityOf("a", "SA", { a: { eg: ok } }).status, "unknown", "a missing country is unknown");
+  assert.ok(check({ zzz: { eg: ok } }).some((m) => /not a published phone/.test(m)));
+  assert.ok(check({ a: { eg: { status: "official" } } }).length >= 2, "official without a URL and date fails");
+  assert.ok(check({ a: { eg: { ...ok, checked: "2027-01-01" } } }).some((m) => /check date/.test(m)), "a future check date fails");
+  assert.ok(check({ a: { sa: { ...ok } } }).some((m) => /country's own page/.test(m)), "an Egypt URL cannot back a Saudi claim");
+  assert.ok(check({ a: { eg: { ...ok, status: "not-sold" } } }).some((m) => /needs a note/.test(m)), "not-sold needs a note");
+  assert.ok(check({ a: { sa: { status: "grey-import", url: "https://www.example.sa/x", checked: "2026-11-01" } } }).some((m) => /needs a note/.test(m)), "grey-import needs a cited note");
+  assert.ok(check({ a: { eg: { status: "unknown", url: ok.url } } }).some((m) => /must not carry a source/.test(m)), "unknown carries no source");
+  assert.ok(check({ a: { eg: { status: "maybe" } } }).some((m) => /bad status/.test(m)));
+  assert.ok(check({ a: { fr: ok } }).some((m) => /unknown country/.test(m)));
+  const src = [{ slug: "a", market: "EG" as const, url: ok.url }];
+  assert.deepEqual(check({ a: { eg: ok } }, src), []);
+  assert.ok(check({ a: { eg: { status: "unknown" } } }, src).some((m) => /must be "official"/.test(m)), "a tracked store page cannot be unknown");
+  assert.ok(check({ a: { eg: { ...ok, url: "https://www.samsung.com/eg/other/" } } }, src).some((m) => /tracked store page/.test(m)));
+  assert.deepEqual(checkAvailability(AVAILABILITY, phones.map((p) => p.identity.slug), PRICE_SOURCES, "2099-01-01"), [], "the real table passes");
+  // The filter keeps only confirmed phones and words the reasons honestly (the real table has no not-sold entries yet).
+  for (const m of ["EG", "SA"] as const) {
+    const res = matchPhones(phones, { photography: 3 }, { officialSaleIn: m });
+    assert.ok(res.ranked.length > 0 && res.filteredOut.length > 0, `${m}: some kept, some left out`);
+    for (const r of res.ranked) assert.equal(availabilityOf(r.phone.identity.slug, m).status, "official");
+    for (const f of res.filteredOut) assert.match(f.reason, /official sale in .* not confirmed/);
+    assert.equal(res.ranked.length + res.filteredOut.length, phones.length);
+    assert.equal(matchPhones(phones, { photography: 3 }, {}).ranked.length, phones.length, "no toggle, nobody left out");
+  }
+  assert.match(availabilityText("unknown", "EG"), /not confirmed/);
+  assert.match(availabilityText("not-sold", "EG"), /warranty and update support may differ/);
+  assert.match(availabilityText("official", "SA"), /yes/);
+  assert.ok(availabilityText("not-sold", "EG", "ar") !== availabilityText("not-sold", "EG", "en"), "Arabic text exists");
+  console.log("✓ availability: shape and source rules enforced, unknown by default, filter excludes unconfirmed phones with an honest reason");
+}
 // 11. Changelog: new evidence is logged as evidence, a rubric change as a method change, nothing else moves.
 {
   const before = statesOf(phones);
@@ -227,4 +305,45 @@ console.log("✓ margin: leads of 0.3 or more always name a winner");
 }
 console.log("✓ changelog: evidence and method changes are told apart");
 
+// 10. Ties show the values behind them; two phones maxed out say so, with the real 10/10 anchor.
+{
+  let ties = 0;
+  let atTop = 0;
+  for (const [a, b] of allPairs()) {
+    const same = classOf(a) !== null && classOf(a) === classOf(b);
+    const cls = same ? classOf(a) : null;
+    for (const q of compare(a, b).questions) {
+      const where = `${pairSlug(a, b)} ${q.id}`;
+      if (q.winner !== "tie") {
+        assert.equal(q.tie, null, `${where}: only ties carry tie detail`);
+        continue;
+      }
+      ties++;
+      assert.ok(q.tie, `${where}: a tie must carry its values`);
+      assert.ok(q.tie.rows.length <= 3);
+      if (q.tie.atTop) {
+        atTop++;
+        assert.ok((q.a.confident as number) >= AT_TOP && (q.b.confident as number) >= AT_TOP, `${where}: atTop needs both scores near 10`);
+        assert.ok(q.tie.rows.length > 0 && q.tie.rows.every((r) => r.top && r.anchor !== null), `${where}: atTop rows must be maxed out with an anchor`);
+        assert.ok(q.verdict.startsWith("Both at the top of our scale"), `${where}: atTop wording`);
+      } else assert.ok(q.verdict.startsWith("Too close to call"), `${where}: tie wording`);
+      for (const r of q.tie.rows) {
+        const f = Object.values(FACTORS).find((d) => d.name === r.name)!;
+        assert.equal(r.anchor, bestFor(f, cls)?.toLocaleString("en-US") ?? null, `${where} ${r.name}: anchor comes from the rubric on the scale used`);
+      }
+    }
+  }
+  console.log(`✓ ties: ${ties} tied questions carry their raw values; ${atTop} are both-at-the-top`);
+}
+
 console.log("\nAll scoring tests passed.");
+
+// Real phone: OPPO Find X10 no longer gets a perfect Travel score for lacking a satellite feature (market scale: 10.0 -> 7.0).
+{
+  const p = phones.find((x) => x.identity.slug === "oppo-find-x10")!;
+  assert.equal(p.factors["satellite-messaging"]?.evidence, "Confirmed absent");
+  const travel = scorePhone(p, "market").groups.travel;
+  assert.equal(travel.score, 7);
+  assert.equal(travel.coverage, 100);
+  console.log("✓ OPPO Find X10 travel with confirmed-absent satellite:", travel.formula);
+}

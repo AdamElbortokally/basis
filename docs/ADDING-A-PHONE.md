@@ -25,6 +25,7 @@ That's all. The registry (`data/phones/index.ts`) is regenerated before every bu
 | `Manufacturer claim` | The manufacturer asserts a performance or feature benefit (e.g. "vapor chamber", "up to X hours", update promises from press releases). | `manufacturer` |
 | `Independent measurement` | A third party measured it (GSMArena battery test, Notebookcheck 3DMark/Geekbench, DXOMARK). Source publisher must not be the brand. | `independent` |
 | `Independent report` | **Only for `main-sensor-size`.** The manufacturer doesn't print the sensor size, but a full independent review (GSMArena, Notebookcheck review text — not a spec-database page) names the sensor and its size. | `independent` |
+| `Confirmed absent` | **Only for yes/no features** (`satellite-messaging`, `wireless-charging`, `pro-video-formats`, `esim-support`; the rubric defines an `absent` measure for them). The manufacturer's **full official spec sheet** (opened, not recalled) has the section that would list the feature (charging, video, SIM/connectivity) and the feature is not in it. Scores the rubric's own "none" level and counts as evidence. Needs `measure` = that level, a verified manufacturer `sourceId`, a full `YYYY-MM-DD` date and a `note` naming the sections read. Never for a measurement. If the page is thin, blocked or JS-only, or a third party reports the feature, keep it `Data pending`. | `manufacturer` |
 | `Basis analysis` | Basis's own interpretation. Rarely used in factors. | `basis` |
 | `Data pending` | Not available or not verifiable. `measure: null`, `sourceId: null`, `date: null`. Use `note` to say why (e.g. "Apple does not publish capacity; GSMArena lists 4,252mAh from regulatory filings — not scored"). | `none` |
 
@@ -78,3 +79,7 @@ New UI text in code goes through `t(locale, "English")` (or `msg("English")` for
 ## SEO
 
 The phone's page title and description are generated from the data (`lib/seo.ts`), so there is nothing to type, but the verdict headline becomes the meta description: make it specific and unique to this phone (the build fails on duplicates). Run `npm run validate`; `scripts/check-seo.ts` checks titles and descriptions for the new phone in both languages. See "SEO" in `docs/UPDATING.md`.
+
+## Availability in Egypt and Saudi Arabia
+
+`data/availability.ts` records whether each phone is officially sold in Egypt (`eg`) and Saudi Arabia (`sa`). A phone with no entry is "unknown", which is not "not sold". Use "official" only for a tracked store page in `data/price-sources.ts` (then the entry must match it) or a product page you opened on the brand's own country site (URL and date required). Use "not-sold" only when the brand's country site was opened, lists its range and clearly lacks the model (say so in `note`), and "grey-import" only with a cited source. `scripts/validate.ts` enforces the shape. Re-open the pages when reviewing a phone.

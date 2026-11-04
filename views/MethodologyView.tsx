@@ -26,6 +26,10 @@ const HIERARCHY: [string, string][] = [
     msg("Manufacturer claim"),
     msg("A benefit or feature the manufacturer asserts but that has not been independently tested here, such as a cooling design or an update promise."),
   ],
+  [
+    msg("Confirmed absent"),
+    msg("A yes/no feature (satellite messaging, wireless charging, log or RAW video, eSIM) that the manufacturer's full spec sheet does not list, in a section that would list it. It scores the lowest level for that feature, counts as evidence, and is only used for these features, never for a measurement."),
+  ],
   [msg("Basis analysis"), msg("Our interpretation: the reasoning chains, verdicts and the rubrics themselves.")],
   [msg("Data pending"), msg("Not published, not tested, or not verifiable. Excluded from scores.")],
 ];
@@ -181,7 +185,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
       <Step n="05" title={T("Missing data and evidence coverage")}>
         <p>
           {T(
-            "A missing test stays “Data pending”. It is removed from the score and lowers evidence coverage instead of being filled with an estimate. A factor whose source link could not be verified is treated the same way.",
+            "A missing test stays “Data pending”. It is removed from the score and lowers evidence coverage instead of being filled with an estimate. A factor whose source link could not be verified is treated the same way. The one exception is a yes/no feature the full official spec sheet leaves out (for example satellite messaging): that is recorded as “Confirmed absent”, with the sheet and the date it was read, and scores as not having the feature.",
           )}
         </p>
         <p>
@@ -250,6 +254,44 @@ export function MethodologyView({ locale }: { locale: Locale }) {
                   </tr>
                 )),
               )}
+            </tbody>
+          </table>
+        </div>
+        <h3 id="anchors" style={{ marginTop: 36 }}>
+          {T("The 10/10 anchors")}
+        </h3>
+        <p>
+          {T(
+            "Every number is rated by how close it comes to a fixed 10/10 mark. Marks for feature levels (such as video formats) are the top level of the scale.",
+          )}
+        </p>
+        <div className="table-wrap" tabIndex={0} role="region" aria-label={T("10/10 anchors by factor")}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{T("Factor")}</th>
+                <th scope="col">{T("10/10 on the whole-market scale")}</th>
+                <th scope="col">{T("10/10 in lower price classes")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PRIORITY_IDS.flatMap((id) => GROUPS[id].factors.map((f) => f.key))
+                .filter((k, i, all) => all.indexOf(k) === i)
+                .map((k) => {
+                  const r = FACTORS[k].rubric;
+                  const top = r.kind === "levels" ? Object.values(r.levels).sort((x, y) => y.rating - x.rating)[0] : null;
+                  return (
+                    <tr key={k}>
+                      <td>{factorName(locale, k)}</td>
+                      <td>{r.kind === "numeric" ? `${r.best.toLocaleString("en-US")} ${T(r.unit)}` : top ? T(top.label) : "—"}</td>
+                      <td>
+                        {r.kind === "numeric" && r.classBest
+                          ? (Object.entries(r.classBest) as [string, number][]).map(([c, v]) => `${T(CLASS_LABELS[c])}: ${v.toLocaleString("en-US")}`).join(" · ")
+                          : "—"}
+                      </td>
+                    </tr>
+                  );
+                })}
             </tbody>
           </table>
         </div>

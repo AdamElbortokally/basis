@@ -6,15 +6,17 @@ import { Price } from "../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/Scores.tsx";
 import { TermText } from "../components/Term.tsx";
 import { Usd } from "../components/Usd.tsx";
+import { WhatChanged } from "../components/WhatChanged.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
 import { WatchTests } from "../components/WatchTests.tsx";
 import { ranksOf } from "../lib/best-for.ts";
 import { tierPhrase } from "../lib/best-for-meta.ts";
 import { pendingTests } from "../lib/evidence-file.ts";
-import { entrySummary, latestChange } from "../lib/changelog-text.ts";
+import { entrySummary, historyOf, latestChange, scoreText, typeLabel } from "../lib/changelog-text.ts";
+import { feedPath } from "../lib/changes-feed.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { sameForLess, supportOf } from "../lib/insights.ts";
-import { assessment, explanation, groupName } from "../lib/labels.ts";
+import { assessment, explanation, groupName, scaleLabel } from "../lib/labels.ts";
 import { fullyArabic, localizePhone } from "../lib/localize.ts";
 import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
 import { publisherRef } from "../lib/jsonld.ts";
@@ -22,6 +24,7 @@ import { rawMeta } from "../lib/meta.ts";
 import { phoneText } from "../lib/seo.ts";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
 import { COUNTRIES, MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
+import { availabilityOf, availabilityText } from "../lib/availability.ts";
 import { sellerLinks } from "../data/sellers.ts";
 import { rich } from "../lib/rich.tsx";
 import { MIN_COVERAGE, classOf, scorePhone } from "../lib/scoring.ts";
@@ -36,7 +39,9 @@ export function phoneMeta(locale: Locale, slug: string) {
   const p = localizePhone(base, locale);
   const { title, description } = phoneText(base, locale);
   const alt = t(locale, "{name}: Basis scores and launch price", { name: fullName(p) });
-  return rawMeta(locale, `/phones/${slug}/`, title, description, { url: `/phones/${slug}/card.png`, alt });
+  const m = rawMeta(locale, `/phones/${slug}/`, title, description, { url: `/phones/${slug}/card.png`, alt });
+  // Advertise this phone's own change feed (<link rel="alternate" type="application/rss+xml">).
+  return { ...m, alternates: { ...m.alternates, types: { "application/rss+xml": href(locale, feedPath(slug)) } } };
 }
 
 export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
@@ -70,6 +75,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
   const savings = sameForLess(base, phones);
   const waiting = pendingTests(base);
   const change = latestChange(p.identity.slug);
+  const history = historyOf(p.identity.slug);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -138,17 +144,29 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 {T("Overall Basis read")} · {assessment(locale, s.overall, s)}
                 <br />
                 {T("Mean of the five use-case scores, given only when each has at least 60% evidence")}
-                {s.inClass ? (
-                  <>
-                    <br />
-                    {T("Rated against phones at a similar price.")}{" "}
-                    <a className="text-link" href={href(locale, "/methodology/#price-classes")}>
-                      {T("How")}
-                    </a>
-                  </>
-                ) : null}
+                <br />
+                {scaleLabel(locale, s.inClass)}{" "}
+                <a className="text-link" href={href(locale, "/methodology/#price-classes")}>
+                  {T("How")}
+                </a>
               </span>
             </div>
+            {history.length ? (
+              <div className="score-history">
+                <p className="score-history-h">{T("Score history")}</p>
+                <ol>
+                  {history.map((h) => (
+                    <li key={h.id}>
+                      <a href={`${href(locale, "/changes/")}#${h.id}`}>
+                        <time dateTime={h.date}>{formatDate(h.date, locale)}</time>
+                        <strong>{scoreText(locale, "overall", h.overall)}</strong>
+                        <span>{typeLabel(locale, h.entry)}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
             <Meter value={s.coverage} label={msg("Overall evidence coverage")} locale={locale} />
             <p className="updated">
               {T("Basis analysis updated {date}. Figures are not live and may change with new testing.", { date: formatMonth(p.analysisUpdated, locale) })}
@@ -158,6 +176,10 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 {T("Latest change ({date}):", { date: formatDate(change.entry.date, locale) })}{" "}
                 <a className="text-link" href={`${href(locale, "/changes/")}#${change.id}`}>
                   {entrySummary(locale, change.entry)}
+                </a>
+                {" · "}
+                <a className="text-link" href={href(locale, feedPath(p.identity.slug))}>
+                  {T("Follow this phone by RSS")}
                 </a>
               </p>
             ) : null}
@@ -218,19 +240,30 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                       <div key={m}>
                         <b>{T(MARKETS[m].name)}</b>
                         {(() => {
-                          // Availability comes only from the official store pages Basis checks, never from notes.
+                          // Official sale comes only from data/availability.ts (sources opened and dated); unknown is not "not sold".
+                          const av = availabilityOf(p.identity.slug, m);
+                          const line = availabilityText(av.status, m, locale);
                           const listing = officialListing(p.identity.slug, m);
-                          const text = listingText(p, m, locale, (d) => formatDate(d, locale));
                           return (
-                            <small className={`listing-line${listing ? " listed" : ""}`}>
+                            <>
+                              <small className={`listing-line${av.status === "official" ? " listed" : ""}`}>
+                                {av.url ? (
+                                  <a href={av.url} target="_blank" rel="noopener noreferrer">
+                                    {line}
+                                  </a>
+                                ) : (
+                                  line
+                                )}
+                                {av.checked ? ` (${T("checked {date}", { date: formatDate(av.checked, locale) })})` : ""}
+                              </small>
                               {listing ? (
-                                <a href={listing.url} target="_blank" rel="noopener noreferrer">
-                                  {text}
-                                </a>
-                              ) : (
-                                text
-                              )}
-                            </small>
+                                <small className="listing-line listed">
+                                  <a href={listing.url} target="_blank" rel="noopener noreferrer">
+                                    {listingText(p, m, locale, (d) => formatDate(d, locale))}
+                                  </a>
+                                </small>
+                              ) : null}
+                            </>
                           );
                         })()}
                         {list.length ? (
@@ -530,6 +563,14 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           </div>
         </div>
       </section>
+
+      {base.identity.predecessor ? (
+        <WhatChanged
+          phone={p}
+          locale={locale}
+          compareHref={localUrl(compareUrl(phones.find((o) => o.identity.slug === base.identity.predecessor) ?? base, base))}
+        />
+      ) : null}
 
       <section className="section section-shell" aria-labelledby="verdict-title">
         <div className="split">

@@ -28,7 +28,7 @@ export function VsView({ locale, pair }: { locale: Locale; pair: string }) {
   const [a, b] = found.map((p) => localizePhone(p, locale));
   return (
     <>
-      <BreadcrumbLd locale={locale} trail={["/compare/", { name: t(locale, "{a} vs {b}", { a: a.identity.model, b: b.identity.model }), path: `/vs/${pair}/` }]} />
+      <BreadcrumbLd locale={locale} trail={["/compare/", "/vs/", { name: t(locale, "{a} vs {b}", { a: a.identity.model, b: b.identity.model }), path: `/vs/${pair}/` }]} />
       <ComparisonView a={a} b={b} locale={locale} />
       <section className="section section-shell" aria-labelledby="more-title" style={{ paddingBottom: 80 }}>
         <p className="eyebrow">{t(locale, "Keep comparing")}</p>

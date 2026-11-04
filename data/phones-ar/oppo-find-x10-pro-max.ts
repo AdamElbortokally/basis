@@ -254,4 +254,8 @@ export const text: PhoneTextAr = {
     "الكاميرا الواسعة جدًا بدقة 200MP على مستشعر 1/1.56 بوصة، متفوقة بكثير على الكاميرات الواسعة جدًا بدقة 12MP الشائعة لدى المنافسين.",
   "The battery is about 850mAh smaller on European models than on global ones.":
     "البطارية أصغر بنحو 850mAh في الطرازات الأوروبية مقارنة بالطرازات العالمية.",
+  "OPPO's full global spec sheet covers Cellular Network, Connectivity and Location Technology (GNSS positioning only) and lists no satellite communication, messaging or SOS; read 2026-11-04. This is the global model; a China-market variant may differ.":
+    "تغطي ورقة مواصفات OPPO العالمية الكاملة الشبكة الخلوية والاتصال وتقنية تحديد الموقع (تحديد المواقع GNSS فقط) ولا تذكر أي اتصال أو مراسلة أو SOS عبر الأقمار الصناعية؛ قُرئت في 2026-11-04. هذا هو الطراز العالمي، وقد يختلف طراز السوق الصينية.",
+  "Not listed":
+    "غير مذكور",
 };

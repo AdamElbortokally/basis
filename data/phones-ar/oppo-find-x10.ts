@@ -276,4 +276,8 @@ export const text: PhoneTextAr = {
     "لا تذكر OPPO مدة تحديثات مكتوبة، ولا يوجد اختبار كاميرا مستقل في Basis بعد، وانخفض أداء معالج الرسوميات إلى نحو نصف ذروته تحت الإجهاد.",
   "GPU performance fell to about half of its peak in GSMArena's stress test (50.6% stability).":
     "انخفض أداء معالج الرسوميات إلى نحو نصف ذروته في اختبار الإجهاد لدى GSMArena (ثبات 50.6%).",
+  "OPPO's full global spec sheet covers Cellular Network, Connectivity and Location Technology (GNSS positioning only) and lists no satellite communication, messaging or SOS; read 2026-11-04. This is the global model; a China-market variant may differ.":
+    "تغطي ورقة مواصفات OPPO العالمية الكاملة الشبكة الخلوية والاتصال وتقنية تحديد الموقع (تحديد المواقع GNSS فقط) ولا تذكر أي اتصال أو مراسلة أو SOS عبر الأقمار الصناعية؛ قُرئت في 2026-11-04. هذا هو الطراز العالمي، وقد يختلف طراز السوق الصينية.",
+  "Not listed":
+    "غير مذكور",
 };

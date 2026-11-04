@@ -283,12 +283,12 @@ const phone: PhoneData = {
     },
     "wireless-charging": {
       value: "Not listed by vivo",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "vivo's spec pages list only 90W wired FlashCharge.",
+      measure: 0,
+      evidence: "Confirmed absent",
+      reportedBy: "manufacturer",
+      sourceId: "vivo-sa-params",
+      date: "2026-11-04",
+      note: "vivo's full Saudi spec page lists a Battery section (capacity, 90W charging power, battery type) and no wireless charging; read 2026-11-04.",
     },
     "independent-endurance": {
       value: "GSMArena Active Use Score 20:41h",

@@ -11,7 +11,10 @@
 // more evidence, because pending factors are dropped rather than guessed.
 //
 // A factor counts as evidenced when its evidence type is not "Data pending",
-// it has a measure, and its source is verified. Everything else is excluded
+// it has a measure, and its source is verified. "Confirmed absent" is evidence too: for a yes/no
+// feature (the rubric's `absent` measure), an official full spec sheet that lists the category and
+// not the feature scores the rubric's own "none" level and counts towards coverage. It is refused
+// for any other factor, or any other measure. Everything else is excluded
 // from the score and lowers coverage instead of being guessed.
 //
 // Scale: by default every phone is rated against the whole market. scorePhone(p, "class")
@@ -92,6 +95,8 @@ export function scoreFactor(phone: PhoneData, key: FactorKey, weight: number, cl
   let rating: number | null = null;
   if (!entry) exclusion = "No entry for this phone.";
   else if (entry.evidence === "Data pending") exclusion = "Data pending.";
+  else if (entry.evidence === "Confirmed absent" && (definition.absent === undefined || entry.measure !== definition.absent))
+    exclusion = "Absence can only be confirmed for a yes/no feature.";
   else if (!source) exclusion = "No source attached.";
   else if (source.status !== "verified") exclusion = "Source could not be verified.";
   else {

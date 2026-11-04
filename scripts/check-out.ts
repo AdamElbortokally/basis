@@ -158,6 +158,27 @@ for (const u of urls) {
 for (const p of pages.values()) if (!p.noindex && !listed.has(p.path)) fail("sitemap.xml", `indexable page ${p.path} is not listed`);
 if (dates.size < 2) fail("sitemap.xml", "lastmod dates are all the same or missing");
 
+// Change feeds: the whole log's and one per phone, each valid RSS, advertised by the page they belong to.
+let feeds = 0;
+for (const p of pages.values()) {
+  const bare = p.path.replace(/^\/ar(?=\/)/, "");
+  const slug = bare.match(/^\/phones\/([^/]+)\/$/)?.[1];
+  const feedPath = slug ? `${p.path.startsWith("/ar/") ? "/ar" : ""}/changes/${slug}/feed.xml` : bare === "/changes/" ? `${p.path}feed.xml` : null;
+  if (!feedPath) continue;
+  const file = join(OUT, feedPath);
+  if (!existsSync(file)) {
+    fail(p.path, `change feed ${feedPath} was not built`);
+    continue;
+  }
+  feeds++;
+  const rss = readFileSync(file, "utf8");
+  if (!/^<\?xml[^>]*\?>\s*<rss\b/.test(rss) || !/<\/rss>\s*$/.test(rss) || !/<title>[^<]+<\/title>/.test(rss)) fail(feedPath, "not a valid RSS document");
+  if (hasArabic(rss.match(/<title>([^<]*)<\/title>/)?.[1] ?? "") !== p.path.startsWith("/ar/")) fail(feedPath, "feed title language does not match the page");
+  const advertised = tags(p.html, "link").some((l) => l.rel === "alternate" && l.type === "application/rss+xml" && l.href === `${ORIGIN}${feedPath}`);
+  if (!advertised) fail(p.path, `does not advertise ${feedPath} with <link rel="alternate" type="application/rss+xml">`);
+}
+if (feeds < 4) fail("change feeds", `only ${feeds} found`);
+
 if (problems.length) {
   console.error(`✗ Built site SEO: ${problems.length} problem(s)`);
   for (const p of problems.slice(0, 60)) console.error(`  - ${p}`);

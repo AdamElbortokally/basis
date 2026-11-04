@@ -18,6 +18,8 @@ import { OFFICIAL_STORES } from "../lib/offers.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { COUNTRIES, MARKETS } from "../lib/prices.ts";
 import { SELLER_LINKS, SELLER_URL } from "../data/sellers.ts";
+import { AVAILABILITY } from "../data/availability.ts";
+import { checkAvailability } from "../lib/availability.ts";
 
 /** Currencies pegged to the dollar, and the peg. */
 const PEGS: Record<string, number> = { SAR: 3.75, AED: 3.6725, QAR: 3.64 };
@@ -64,6 +66,16 @@ const slugs = new Set<string>();
 for (const f of files) {
   const slug = f.replace(/\.ts$/, "");
   if (!phones.some((p) => p.identity.slug === slug)) err("index", `${f} is not registered in data/phones/index.ts`);
+}
+
+/** Factors that may be marked "Confirmed absent" (yes/no features: the rubric defines an `absent` measure). */
+const ABSENT_KEYS = FACTOR_KEYS.filter((k) => FACTORS[k].absent !== undefined);
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+/** Is `publisher` the phone's own maker? Sub-brands publish on the parent's site (Redmi on Xiaomi, Moto on Motorola). */
+const MAKER_ALIASES: Record<string, string[]> = { redmi: ["xiaomi"], poco: ["xiaomi"], moto: ["motorola"], motorola: ["moto"] };
+function sameMaker(publisher: string, brand: string): boolean {
+  const pub = norm(publisher);
+  return [brand, ...(MAKER_ALIASES[norm(brand)] ?? [])].some((b) => pub.includes(norm(b)));
 }
 
 function checkPhone(p: PhoneData) {
@@ -137,7 +149,7 @@ function checkPhone(p: PhoneData) {
     const expected =
       f.evidence === "Official specification" || f.evidence === "Manufacturer claim" ? "manufacturer"
       : f.evidence === "Independent measurement" || f.evidence === "Independent report" ? "independent"
-      : f.evidence === "Basis analysis" ? "basis" : "none";
+      : f.evidence === "Basis analysis" ? "basis" : f.evidence === "Confirmed absent" ? "manufacturer" : "none";
     if (f.reportedBy !== expected) err(id, `${where}: evidence "${f.evidence}" must have reportedBy "${expected}", got "${f.reportedBy}"`);
     if (f.evidence === "Data pending") {
       if (f.measure !== null) err(id, `${where} is Data pending but has a measure`);
@@ -153,6 +165,18 @@ function checkPhone(p: PhoneData) {
         if (src && src.publisher.toLowerCase().includes(p.identity.brand.toLowerCase()))
           err(id, `${where} is labelled independent but its source is published by ${p.identity.brand}`);
       }
+    }
+    if (f.evidence === "Confirmed absent") {
+      const def = FACTORS[key as keyof typeof FACTORS];
+      const src = p.sources.find((s) => s.id === f.sourceId);
+      if (def.absent === undefined)
+        err(id, `${where}: "Confirmed absent" is only allowed for yes/no features (${ABSENT_KEYS.join(", ")}), never for a measurement`);
+      else if (f.measure !== def.absent) err(id, `${where}: "Confirmed absent" must score the rubric's own "none" value ${JSON.stringify(def.absent)}, got ${JSON.stringify(f.measure)}`);
+      if (!src || src.status !== "verified" || !src.url) err(id, `${where}: "Confirmed absent" needs a verified source page that was actually opened`);
+      else if (!sameMaker(src.publisher, p.identity.brand))
+        err(id, `${where}: "Confirmed absent" must cite the official spec sheet, but its source is published by ${src.publisher}`);
+      if (!f.date || !/^\d{4}-\d{2}-\d{2}$/.test(f.date) || f.date > today) err(id, `${where}: "Confirmed absent" needs the full date (YYYY-MM-DD) the spec sheet was checked`);
+      if (!filled(f.note)) err(id, `${where}: "Confirmed absent" needs a note saying which section of the spec sheet was read and that the feature is not in it`);
     }
     if (key === "ai-benchmark" && f.evidence !== "Data pending") err(id, "ai-benchmark must stay Data pending until a comparable test is adopted");
     for (const v of f.variants ?? []) {
@@ -204,6 +228,19 @@ for (const p of phones) {
     const key = [a, b].sort().join("-vs-");
     if (seen.has(key)) err("featured-pairs", `${key} listed twice`);
     seen.add(key);
+  }
+}
+
+// Predecessors: a real, earlier phone of the same brand on Basis, never itself, no loops.
+for (const p of phones) {
+  const pre = p.identity.predecessor;
+  if (pre === undefined) continue;
+  const old = phones.find((o) => o.identity.slug === pre);
+  if (!old) err(p.identity.slug, `identity.predecessor "${pre}" is not a phone on Basis`);
+  else {
+    if (old.identity.brand !== p.identity.brand) err(p.identity.slug, `predecessor ${pre} is a different brand`);
+    if (old.identity.released >= p.identity.released) err(p.identity.slug, `predecessor ${pre} was not released earlier`);
+    if (old.identity.predecessor === p.identity.slug) err(p.identity.slug, `predecessor ${pre} points back at this phone`);
   }
 }
 
@@ -265,6 +302,9 @@ for (const p of phones) {
     seen.add(key);
   }
 }
+
+// Availability (data/availability.ts): shape, sources, and agreement with the tracked official-store pages.
+for (const m of checkAvailability(AVAILABILITY, phones.map((p) => p.identity.slug), PRICE_SOURCES, today)) err("availability", m);
 
 // glossary
 for (const g of glossary) {

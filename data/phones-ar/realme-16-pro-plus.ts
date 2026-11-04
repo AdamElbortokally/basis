@@ -270,4 +270,6 @@ export const text: PhoneTextAr = {
     "كاميرا السيلفي تسجّل أيضًا 4K بمعدل 60fps.",
   "Only the EU version supports eSIM; Egypt's model does not.":
     "النسخة الأوروبية وحدها تدعم eSIM؛ والطراز المصري لا يدعمها.",
+  "realme's full global spec page lists a Battery section (capacity and 80W wired fast charge) and no wireless charging; read 2026-11-04.":
+    "تضم صفحة مواصفات realme العالمية الكاملة قسم البطارية (السعة وشحن سريع سلكي 80W) ولا تذكر الشحن اللاسلكي؛ قُرئت في 2026-11-04.",
 };

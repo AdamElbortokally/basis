@@ -290,12 +290,12 @@ const phone: PhoneData = {
     },
     "wireless-charging": {
       value: "Not listed by realme",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "realme's spec pages list only wired charging.",
+      measure: 0,
+      evidence: "Confirmed absent",
+      reportedBy: "manufacturer",
+      sourceId: "realme-global-specs",
+      date: "2026-11-04",
+      note: "realme's full global spec page lists a Battery section (capacity and 80W wired fast charge) and no wireless charging; read 2026-11-04.",
     },
     "independent-endurance": {
       value: "GSMArena Active Use Score 18:18h",

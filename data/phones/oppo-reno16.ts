@@ -323,12 +323,12 @@ const phone: PhoneData = {
     },
     "wireless-charging": {
       value: "Not listed by OPPO",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "OPPO's spec pages list only SUPERVOOC wired charging.",
+      measure: 0,
+      evidence: "Confirmed absent",
+      reportedBy: "manufacturer",
+      sourceId: "oppo-ae-specs",
+      date: "2026-11-04",
+      note: "OPPO's full UAE spec sheet lists a Battery and a Fast Charge section (wired SUPERVOOC only) and no wireless charging; read 2026-11-04.",
     },
     "independent-endurance": {
       value: "GSMArena Active Use Score 16:45h",

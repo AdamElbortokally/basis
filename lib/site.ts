@@ -52,6 +52,7 @@ export const FOOTER_NAV = [
   { href: "/phones/", label: "Phones" },
   { href: "/best/", label: "Best by budget" },
   { href: "/compare/", label: "Compare" },
+  { href: "/vs/", label: "Popular comparisons" },
   { href: "/find-my-phone/", label: "Find my phone" },
   ...ASK,
   { href: "/upgrade/", label: "Upgrade check" },

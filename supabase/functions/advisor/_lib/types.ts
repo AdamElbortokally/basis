@@ -8,6 +8,7 @@ export const EVIDENCE_TYPES = [
   "Independent measurement",
   "Independent report",
   "Basis analysis",
+  "Confirmed absent",
   "Data pending",
 ] as const;
 export type EvidenceType = (typeof EVIDENCE_TYPES)[number];

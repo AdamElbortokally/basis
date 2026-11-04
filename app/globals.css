@@ -162,6 +162,7 @@ select:focus-visible{outline:3px solid var(--focus)}
 .lb-measured{background:var(--green)}
 .lb-report{background:color-mix(in srgb,var(--green) 75%,var(--paper))}
 .lb-official{background:color-mix(in srgb,var(--green) 45%,var(--paper))}
+.lb-absent{background:color-mix(in srgb,var(--green) 30%,var(--paper))}
 .lb-claim{background:color-mix(in srgb,var(--warn) 55%,var(--paper))}
 .lb-pending{background:var(--line)}
 .ledger-legend dd{font:500 26px/1.1 var(--serif)}
@@ -225,6 +226,8 @@ select:focus-visible{outline:3px solid var(--focus)}
 .badge.measured::before{background:var(--measured-dot)}
 .badge.reported{color:var(--green);border-color:var(--green)}
 .badge.reported::before{background:var(--green)}
+.badge.absent{color:var(--green);border-style:dotted}
+.badge.absent::before{background:transparent;border:1.5px solid currentColor;width:5px;height:5px;border-radius:0}
 .badge.analysis{color:var(--analysis)}
 .badge.analysis::before{border-radius:0}
 .badge.pending{color:var(--warn);border-style:dashed}
@@ -384,6 +387,9 @@ tr.excluded td{color:var(--muted)}
 .pair-list li{border-top:1px solid var(--line)}
 .pair-list a{display:block;padding:12px 0;font-size:14px}
 .pair-list a:hover{color:var(--green)}
+.pair-list.vs-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vs-verdict{display:block;margin-top:4px;opacity:.75;font-size:13px}
+@media (max-width:760px){.pair-list.vs-index{grid-template-columns:1fr}}
 .compare-picker{display:grid;grid-template-columns:1fr auto 1fr auto;gap:12px;align-items:end;margin:0 0 36px}
 .compare-picker label{display:flex;flex-direction:column;gap:5px;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--green);font-weight:700}
 .compare-picker select{font:400 15px var(--sans);color:var(--ink);background:var(--white);border:1px solid var(--line);padding:10px 12px;border-radius:0}
@@ -794,3 +800,33 @@ td .learn-more{text-decoration:none}
 :root{--shell:clamp(1240px,78vw,1760px)}
 .section-shell{max-width:var(--shell)}
 .method-grid{max-width:calc(var(--shell) * .87)}
+
+.scale-note{display:block;margin-top:2px;font-size:11px;font-weight:400;color:var(--muted)}
+.tie-values{list-style:none;margin:8px 0 12px;padding:0;font-size:13px;color:var(--muted)}
+.tie-values li{display:flex;flex-wrap:wrap;gap:4px 14px;padding:4px 0;border-top:1px solid var(--line)}
+.tie-values b{color:var(--ink);font-weight:600;flex:1 1 100%}
+.tie-values small{flex:1 1 100%;font-size:11px}
+/* Score history under a phone's overall score */
+.score-history{margin:14px 0 4px}
+.score-history-h{margin:0 0 6px;text-transform:uppercase;letter-spacing:1.1px;font-size:10px;font-weight:700;color:var(--muted)}
+.score-history ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0}
+.score-history li{display:flex;align-items:center}
+.score-history li+li::before{content:"→";color:var(--muted);margin:0 10px;font-size:13px}
+[dir=rtl] .score-history li+li::before{content:"←"}
+.score-history a{display:grid;gap:1px;text-decoration:none;color:inherit;border-top:2px solid var(--green);padding-top:4px}
+.score-history a:hover strong{color:var(--green)}
+.score-history time,.score-history span{font-size:11px;color:var(--muted)}
+.score-history strong{font:500 18px/1.1 var(--serif)}
+/* Filter on /changes/ */
+.changes-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0}
+.changes-filter .chip{border-color:var(--chip-line);color:var(--ink)}
+.changes-filter .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.changes-filter input[type=search]{font:14px var(--sans);padding:7px 12px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;min-width:220px}
+.changes-filter .text-link{background:none;border:0;cursor:pointer;font:inherit;padding:0}
+.changes-filter .updated{flex-basis:100%;margin:0;min-height:1em}
+.change[hidden],.change-day[hidden]{display:none}
+.what-changed .sw-grid{margin-top:20px}
+.what-changed ul{padding-inline-start:20px}
+.memory-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin:24px 0}
+.memory-card ul{padding-inline-start:18px;margin:10px 0 0;font-size:14px}
+.memory-card small{display:block;color:var(--muted);margin-bottom:8px}

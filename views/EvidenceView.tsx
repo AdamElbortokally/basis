@@ -16,6 +16,7 @@ const BAR_CLASS = {
   "Independent report": "lb-report",
   "Official specification": "lb-official",
   "Manufacturer claim": "lb-claim",
+  "Confirmed absent": "lb-absent",
   "Data pending": "lb-pending",
 } as const;
 
@@ -58,7 +59,7 @@ export function EvidenceView({ locale }: { locale: Locale }) {
           </div>
           <div>
             <div className="ledger-bar" role="img" aria-label={t(locale, "Share of scored facts by evidence type")}>
-              {(["Independent measurement", "Independent report", "Official specification", "Manufacturer claim", "Data pending"] as const).map((x) =>
+              {(["Independent measurement", "Independent report", "Official specification", "Confirmed absent", "Manufacturer claim", "Data pending"] as const).map((x) =>
                 byType[x] ? <i key={x} className={BAR_CLASS[x]} style={{ width: `${(100 * byType[x]) / total}%` }} title={`${t(locale, x)}: ${byType[x]}`} /> : null,
               )}
             </div>
@@ -73,11 +74,14 @@ export function EvidenceView({ locale }: { locale: Locale }) {
               <div>
                 <dt>{t(locale, "Official specifications")}</dt>
                 <dd>
-                  {share(byType["Official specification"] + byType["Independent report"])}%
+                  {share(byType["Official specification"] + byType["Independent report"] + byType["Confirmed absent"])}%
                   <small>
                     {byType["Independent report"]
                       ? t(locale, "Spec-sheet facts, including {n} sensor sizes named in full reviews", { n: byType["Independent report"] })
                       : t(locale, "Spec-sheet facts")}
+                    {byType["Confirmed absent"]
+                      ? ` ${t(locale, "and {n} features confirmed absent from the full spec sheet", { n: byType["Confirmed absent"] })}`
+                      : ""}
                   </small>
                 </dd>
               </div>

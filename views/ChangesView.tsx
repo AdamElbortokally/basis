@@ -1,5 +1,7 @@
 import { BreadcrumbLd } from "../components/JsonLd.tsx";
+import { ChangesFilter } from "../components/ChangesFilter.tsx";
 import { CHANGELOG } from "../data/changelog.ts";
+import { KINDS, searchText, type Kind } from "../lib/changes-filter.ts";
 import type { ChangeEntry, ScoreMove } from "../lib/changelog.ts";
 import { changesNewestFirst, direction, entryTitle, factorMoveText, scoreMoveText, scoreValueText, typeLabel } from "../lib/changelog-text.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
@@ -9,6 +11,14 @@ import { formatDate, getPhone } from "../lib/phones.ts";
 export const changesMeta = (locale: Locale) => {
   const m = pageMeta(locale, "/changes/");
   return { ...m, alternates: { ...m.alternates, types: { "application/rss+xml": href(locale, "/changes/feed.xml") } } };
+};
+
+/** Chip labels. "Evidence" covers new evidence and corrections to existing figures. */
+const KIND_LABEL: Record<Kind, (locale: Locale) => string> = {
+  added: (l) => t(l, "New phone"),
+  evidence: (l) => t(l, "Evidence"),
+  method: (l) => t(l, "Method change"),
+  removed: (l) => t(l, "Removed"),
 };
 
 function Moves({ locale, scores, startOnly }: { locale: Locale; scores: ScoreMove[]; startOnly?: boolean }) {
@@ -30,7 +40,7 @@ function PhoneLink({ locale, slug, name }: { locale: Locale; slug: string; name:
 
 function Entry({ locale, e, id }: { locale: Locale; e: ChangeEntry; id: string }) {
   return (
-    <article className={`change change-${e.type}`} id={id}>
+    <article className={`change change-${e.type}`} id={id} data-change data-kind={e.type} data-text={searchText(e)}>
       <p className="change-type">{typeLabel(locale, e)}</p>
       {e.type === "method" ? (
         <>
@@ -110,10 +120,20 @@ export function ChangesView({ locale }: { locale: Locale }) {
             )}
           </p>
         ) : null}
+        <ChangesFilter
+          text={{
+            chips: KINDS.filter((k) => CHANGELOG.some((e) => e.type === k)).map((k) => ({ kind: k, label: KIND_LABEL[k](locale) })),
+            searchLabel: t(locale, "Search changes by phone"),
+            placeholder: t(locale, "Search by phone name"),
+            clear: t(locale, "Clear filters"),
+            showing: t(locale, "Showing {n} of {total} changes."),
+            none: t(locale, "No changes match this filter."),
+          }}
+        />
       </section>
       <section className="section-shell changes" style={{ paddingBottom: 80 }}>
         {days.map((d) => (
-          <section className="change-day" key={d.date} id={d.date} aria-labelledby={`h-${d.date}`}>
+          <section className="change-day" key={d.date} id={d.date} data-day aria-labelledby={`h-${d.date}`}>
             <h2 id={`h-${d.date}`}>
               <time dateTime={d.date}>{formatDate(d.date, locale)}</time>
               <small>{d.items.length === 1 ? t(locale, "{n} change", { n: 1 }) : t(locale, "{n} changes", { n: d.items.length })}</small>
