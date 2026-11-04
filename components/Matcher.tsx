@@ -283,7 +283,7 @@ export function Matcher({
               </p>
             ) : null}
             {lead.lines.some((l) => l.score === null) && !unscored.length ? (
-              <p className="warnline">{t(locale, "Priorities without scored data for this phone are excluded from its fit and listed above.")}</p>
+              <p className="warnline">{t(locale, "Priorities without solid evidence for this phone count as 0 in its fit and are listed above.")}</p>
             ) : null}
             {focus ? (
               ranked[0] !== lead ? (

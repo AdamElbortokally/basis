@@ -183,6 +183,9 @@ function findAny(clause: string, words: string[]): string | null {
   return null;
 }
 
+/** Units that follow a spec figure ("190g", "120 Hz", "5000mAh", "6.7 inch"), as opposed to money. */
+const SPEC_UNIT = /^\s*(?:g|gr|gm|grams?|grammes?|kg|mah|mp|megapixels?|hz|gb|tb|mb|w|watts?|fps|nits?|mm|cm|inch(?:es)?|"|″|%|غرام|جرام|ميجا)(?![\p{L}\p{N}])/iu;
+
 /** Finds a budget in USD, EGP, SAR or AED. Returns the original wording and the USD equivalent. */
 export function parseBudget(input: string): { usd: number; amount: number; original: string; currency: Currency } | null {
   const t = normalise(input).replace(/(\d),(\d{3})/g, "$1$2");
@@ -201,6 +204,8 @@ export function parseBudget(input: string): { usd: number; amount: number; origi
   let n = Number(parts[numIdx]);
   if (parts[numIdx + 1] && /^(k|thousand|الف|ألف|آلاف|الاف)$/.test(parts[numIdx + 1])) n *= 1000;
   const curWord = parts.find((x) => !/^\d/.test(x) && !/^(k|thousand|الف|ألف|آلاف|الاف)$/.test(x)) ?? "";
+  // "under 190g", "around 120hz", "up to 108MP": a bare number followed by a spec unit is not a price.
+  if (!curWord && SPEC_UNIT.test(t.slice((m.index ?? 0) + m[0].length))) return null;
   let currency: Currency = "USD";
   if (/egp|^le$|l\.e|pound|gneh|genih|جنيه|ج/.test(curWord)) currency = "EGP";
   else if (/sar|riyal|rial|ريال|ر\.س/.test(curWord)) currency = "SAR";
@@ -314,7 +319,12 @@ export function understand(input: string, locale: Locale = "en"): Understood {
     notes.push({ kind: "filter", text: `${q(locale, big)} → ${T("screens 6.7″ or bigger")}` });
   }
   const light = findAny(lower, ["light", "lightweight", "not heavy", "too heavy", "heavy phones", "خفيف", "خفيفة", "مش تقيل"]);
-  if (light && !/light use|low light|light gaming|استخدام خفيف|ألعاب خفيفة|العاب خفيفة/.test(lower)) {
+  // An explicit weight ("under 190g", "lighter than 200 grams") is the limit itself.
+  const grams = lower.match(/(?:under|below|less than|max(?:imum)?|up to|no more than|not more than|lighter than|within)\s*(\d{3})\s*(?:g|grams?)(?![\p{L}\p{N}])/u);
+  if (grams && Number(grams[1]) >= 120 && Number(grams[1]) <= 400) {
+    filters.maxWeightG = Number(grams[1]);
+    notes.push({ kind: "filter", text: `${q(locale, grams[0].trim())} → ${T("{w} g or lighter", { w: grams[1] })}` });
+  } else if (light && !/light use|low light|light gaming|استخدام خفيف|ألعاب خفيفة|العاب خفيفة/.test(lower)) {
     filters.maxWeightG = 195;
     notes.push({ kind: "filter", text: `${q(locale, light)} → ${T("195 g or lighter")}` });
   }
@@ -352,7 +362,11 @@ export function understand(input: string, locale: Locale = "en"): Understood {
   const only: string[] = [];
   const not: string[] = [];
   // Accessories and computers say something about the person's ecosystem, not the phone they want.
-  const brandText = lower.replace(/\b(apple watch|apple tv|airpods?|macbook|imac|mac|ipad|galaxy (?:watch|buds|tab)|pixel (?:watch|buds))\b/g, " ");
+  const brandText = lower
+    .replace(/\b(apple watch|apple tv|airpods?|macbook|imac|mac|ipad|galaxy (?:watch|buds|tab)|pixel (?:watch|buds))\b/g, " ")
+    // "iPhone-like", "similar to an iPhone": a look-alike wish, not "only iPhones" (a Latin-script brand word only).
+    .replace(new RegExp(`\\b(?:${Object.values(BRANDS).flat().filter((w) => /^[a-z ]+$/.test(w)).map(esc).join("|")})-like\\b`, "g"), " ")
+    .replace(new RegExp(`\\b(?:similar to|just like|feels? like|works? like|looks? like)\\s+(?:an?\\s+|the\\s+)?(?:${Object.values(BRANDS).flat().filter((w) => /^[a-z ]+$/.test(w)).map(esc).join("|")})s?\\b`, "g"), " ");
   // "no Samsung or Xiaomi": a negation carries through a list made only of brand names.
   const anyBrand = Object.values(BRANDS).flat().map(esc).join("|");
   const listedBefore = `(?:(?:${anyBrand})s?\\s*(?:,|\\bor\\b|\\band\\b|\\bnor\\b)\\s*(?:an?\\s+|the\\s+)?)*`;
