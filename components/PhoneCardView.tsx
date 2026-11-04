@@ -6,11 +6,15 @@ import type { PhoneData } from "../lib/types.ts";
 import { Meter } from "./Evidence.tsx";
 import { PhoneIllustration } from "./PhoneIllustration.tsx";
 import { Price } from "./Price.tsx";
+import { ShortlistButton } from "./ShortlistButton.tsx";
 
 /** The card itself. `phone` must already be in the page's language; PhoneCard does that for server pages. */
 export function PhoneCardView({ phone, locale, compact = false }: { phone: PhoneData; locale: Locale; compact?: boolean }) {
   const s = scorePhone(phone, "class");
   return (
+    <div className="shortlist-slot">
+    {/* SHORTLIST SLOT: browser-only "Save" toggle, a sibling of the link (a button can't live inside a link) */}
+    <ShortlistButton slug={phone.identity.slug} name={phone.identity.model} />
     <a
       href={href(locale, `/phones/${phone.identity.slug}/`)}
       className="card lift"
@@ -37,5 +41,6 @@ export function PhoneCardView({ phone, locale, compact = false }: { phone: Phone
       </ul>
       <Meter value={s.coverage} locale={locale} />
     </a>
+    </div>
   );
 }

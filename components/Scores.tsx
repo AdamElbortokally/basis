@@ -5,6 +5,7 @@ import { MIN_COVERAGE, type GroupScore } from "../lib/scoring.ts";
 import { formatDate } from "../lib/phones.ts";
 import type { FactorKey } from "../lib/types.ts";
 import { Badge, Meter } from "./Evidence.tsx";
+import { FactorProof } from "./Proof.tsx";
 import { Tip } from "./Tip.tsx";
 
 export function ScoreNumber({ group, locale, align }: { group: GroupScore; locale: Locale; align?: "left" | "right" }) {
@@ -115,6 +116,7 @@ export function EvidenceTable({ group, locale }: { group: GroupScore; locale: Lo
                     </span>
                   ))}
                   {e?.note ? <span className="note">{e.note}</span> : null}
+                  <FactorProof entry={e} source={f.source} counted={f.counted} locale={locale} />
                 </td>
                 <td className="num">{f.rating === null ? "—" : <span className="rating">{f.rating.toFixed(1)}</span>}</td>
                 <td>

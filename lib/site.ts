@@ -19,7 +19,7 @@ export const SITE = {
   /** Who runs Basis, as named on the legal pages. */
   operator: { name: "Adam Elbortokally", country: "Egypt" },
   /** Date the privacy policy, terms and cookie policy last changed (YYYY-MM-DD). Update it with any change to them. */
-  legalUpdated: "2026-11-02",
+  legalUpdated: "2026-11-04",
   /**
    * Ask Basis (the AI advisor) is only shown once the backend has a GROQ_API_KEY (Groq free tier, no card).
    * Turn it on by setting NEXT_PUBLIC_ASK_BASIS=on in Vercel → Settings → Environment Variables, then redeploy.
@@ -53,6 +53,7 @@ export const FOOTER_NAV = [
   { href: "/best/", label: "Best by budget" },
   { href: "/compare/", label: "Compare" },
   { href: "/vs/", label: "Popular comparisons" },
+  { href: "/shortlist/", label: "Shortlist" },
   { href: "/find-my-phone/", label: "Find my phone" },
   ...ASK,
   { href: "/upgrade/", label: "Upgrade check" },

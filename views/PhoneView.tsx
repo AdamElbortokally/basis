@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { EvidenceLegend, Meter } from "../components/Evidence.tsx";
 import { MatcherLoader } from "../components/PhoneData.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
+import { ProofToggle, SpecProof } from "../components/Proof.tsx";
+import { ShortlistButton } from "../components/ShortlistButton.tsx";
 import { Price } from "../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/Scores.tsx";
 import { TermText } from "../components/Term.tsx";
@@ -183,6 +185,10 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 </a>
               </p>
             ) : null}
+            {/* SHORTLIST SLOT: browser-only "Save" toggle (components/ShortlistButton.tsx) */}
+            <p className="hero-links shortlist-slot-page">
+              <ShortlistButton slug={p.identity.slug} name={p.identity.model} variant="page" />
+            </p>
             <p className="hero-links">
               <a className="text-link" href="#fit">
                 {T("Match it to your priorities")} <span>↓</span>
@@ -195,6 +201,8 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           <PhoneIllustration phone={p} locale={locale} />
         </div>
       </section>
+
+      <ProofToggle locale={locale} />
 
       <section className="basis-moment section-shell" aria-labelledby="chain-title">
         <div>
@@ -643,6 +651,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                         <td>{T(row.label)}</td>
                         <td>
                           <TermText text={row.value} locale={locale} />
+                          <SpecProof source={src} locale={locale} />
                         </td>
                         <td>
                           {src?.url && src.status === "verified" ? (
