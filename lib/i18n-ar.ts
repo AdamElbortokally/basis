@@ -1514,7 +1514,7 @@ export const AR: Record<string, string> = {
   "Both at the top of our scale: {a} vs {b}. Each reaches the 10/10 mark on the factors below, so there is nothing left to separate them here.": "كلاهما في قمة مقياسنا: {a} مقابل {b}. يبلغ كل منهما علامة 10/10 في العوامل أدناه، فلا يبقى ما يفصل بينهما هنا.",
   "DXOMARK Camera points": "نقاط DXOMARK للكاميرا",
   "DXOMARK video points": "نقاط DXOMARK للفيديو",
-  "Every number is rated by how close it comes to a fixed 10/10 mark. These marks are reviewed against the best measured phone, so 10/10 stays a level the best current hardware reaches rather than a round number. Changing a mark changes every phone's score at once, and shows on What changed. Marks for feature levels (such as video formats) are the top level of the scale.": "يُقيَّم كل رقم بمدى قربه من علامة ثابتة هي 10/10. تُراجَع هذه العلامات بالمقارنة مع أفضل هاتف جرى قياسه، فيبقى 10/10 مستوى تبلغه أفضل العتاديات الحالية، لا رقمًا مستديرًا اعتباطيًا. وتغيير أي علامة يغيّر درجة كل هاتف دفعة واحدة، ويظهر في صفحة «ما الذي تغيّر». أما علامات مستويات الميزات (مثل صيغ الفيديو) فهي أعلى مستوى في المقياس.",
+  "Every number is rated by how close it comes to a fixed 10/10 mark. Marks for feature levels (such as video formats) are the top level of the scale.": "يُقيَّم كل رقم بمدى قربه من علامة ثابتة هي 10/10. أما علامات مستويات الميزات (مثل صيغ الفيديو) فهي أعلى مستوى في المقياس.",
   "GB": "جيجابايت",
   "GB (base model)": "جيجابايت (الإصدار الأساسي)",
   "Geekbench 6 multi-core points": "نقاط Geekbench 6 متعدد الأنوية",

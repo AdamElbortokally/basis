@@ -258,7 +258,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         </h3>
         <p>
           {T(
-            "Every number is rated by how close it comes to a fixed 10/10 mark. These marks are reviewed against the best measured phone, so 10/10 stays a level the best current hardware reaches rather than a round number. Changing a mark changes every phone's score at once, and shows on What changed. Marks for feature levels (such as video formats) are the top level of the scale.",
+            "Every number is rated by how close it comes to a fixed 10/10 mark. Marks for feature levels (such as video formats) are the top level of the scale.",
           )}
         </p>
         <div className="table-wrap" tabIndex={0} role="region" aria-label={T("10/10 anchors by factor")}>
