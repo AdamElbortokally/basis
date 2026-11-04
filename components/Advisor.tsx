@@ -6,6 +6,7 @@ import { BACKEND, advisorEndpoint } from "../lib/backend.ts";
 import { href, msg, t, type Locale } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { rich } from "../lib/rich.tsx";
+import { AnswerSkeleton } from "./Skeleton.tsx";
 
 type Turn = { role: "user" | "assistant"; content: string };
 
@@ -133,9 +134,12 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
           )
         )}
         {busy ? (
-          <p className="advisor-thinking" role="status">
-            {t(locale, "Checking the evidence…")}
-          </p>
+          <>
+            <p className="advisor-thinking" role="status">
+              {t(locale, "Checking the evidence…")}
+            </p>
+            <AnswerSkeleton />
+          </>
         ) : null}
       </div>
       {error ? (
