@@ -1,5 +1,5 @@
 import { href, t, type Locale } from "../lib/i18n.ts";
-import { assessment, groupName } from "../lib/labels.ts";
+import { assessment, groupName, scaleLabel } from "../lib/labels.ts";
 import { fullName } from "../lib/names.ts";
 import { scorePhone } from "../lib/scoring.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -25,6 +25,7 @@ export function PhoneCardView({ phone, locale, compact = false }: { phone: Phone
       {!compact ? (
         <p className="assess">
           <b>{s.overall?.toFixed(1) ?? "—"}</b> {t(locale, "overall")} · {assessment(locale, s.overall, s)}
+          <small className="scale-note">{scaleLabel(locale, s.inClass)}</small>
         </p>
       ) : null}
       <ul aria-label={t(locale, "Top use cases")}>

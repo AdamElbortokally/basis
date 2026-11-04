@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { diffStates, statesOf } from "../lib/changelog.ts";
-import { LOCAL_VALUE_UNIT, MIN_COVERAGE, classOf, localValueRanking, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import { LOCAL_VALUE_UNIT, MIN_COVERAGE, bestFor, classOf, localValueRanking, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
 import type { LocalOffer } from "../lib/scoring.ts";
 import { PRICES_FRESH, officialListing } from "../lib/prices.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { matchPhones } from "../lib/matcher.ts";
-import { compare, withinMargin } from "../lib/compare.ts";
+import { AT_TOP, compare, withinMargin } from "../lib/compare.ts";
 import { allPairs, pairSlug } from "../lib/phones.ts";
 import { CATEGORY_IDS, PRIORITY_IDS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -264,6 +264,37 @@ console.log("✓ margin: leads of 0.3 or more always name a winner");
   }
 }
 console.log("✓ changelog: evidence and method changes are told apart");
+
+// 10. Ties show the values behind them; two phones maxed out say so, with the real 10/10 anchor.
+{
+  let ties = 0;
+  let atTop = 0;
+  for (const [a, b] of allPairs()) {
+    const same = classOf(a) !== null && classOf(a) === classOf(b);
+    const cls = same ? classOf(a) : null;
+    for (const q of compare(a, b).questions) {
+      const where = `${pairSlug(a, b)} ${q.id}`;
+      if (q.winner !== "tie") {
+        assert.equal(q.tie, null, `${where}: only ties carry tie detail`);
+        continue;
+      }
+      ties++;
+      assert.ok(q.tie, `${where}: a tie must carry its values`);
+      assert.ok(q.tie.rows.length <= 3);
+      if (q.tie.atTop) {
+        atTop++;
+        assert.ok((q.a.confident as number) >= AT_TOP && (q.b.confident as number) >= AT_TOP, `${where}: atTop needs both scores near 10`);
+        assert.ok(q.tie.rows.length > 0 && q.tie.rows.every((r) => r.top && r.anchor !== null), `${where}: atTop rows must be maxed out with an anchor`);
+        assert.ok(q.verdict.startsWith("Both at the top of our scale"), `${where}: atTop wording`);
+      } else assert.ok(q.verdict.startsWith("Too close to call"), `${where}: tie wording`);
+      for (const r of q.tie.rows) {
+        const f = Object.values(FACTORS).find((d) => d.name === r.name)!;
+        assert.equal(r.anchor, bestFor(f, cls)?.toLocaleString("en-US") ?? null, `${where} ${r.name}: anchor comes from the rubric on the scale used`);
+      }
+    }
+  }
+  console.log(`✓ ties: ${ties} tied questions carry their raw values; ${atTop} are both-at-the-top`);
+}
 
 console.log("\nAll scoring tests passed.");
 

@@ -82,6 +82,7 @@ export function dataKeys(): Set<string> {
   for (const e of EVIDENCE_TYPES) add(e);
   for (const f of Object.values(FACTORS)) {
     [f.name, f.meaning, f.rubricNote].forEach(add);
+    if (f.rubric.kind === "numeric") add(f.rubric.unit);
     if (f.rubric.kind === "levels") for (const l of Object.values(f.rubric.levels)) add(l.label);
   }
   for (const g of Object.values(GROUPS)) [g.name, g.question].forEach(add);

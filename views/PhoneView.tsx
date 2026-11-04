@@ -14,7 +14,7 @@ import { pendingTests } from "../lib/evidence-file.ts";
 import { entrySummary, latestChange } from "../lib/changelog-text.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { sameForLess, supportOf } from "../lib/insights.ts";
-import { assessment, explanation, groupName } from "../lib/labels.ts";
+import { assessment, explanation, groupName, scaleLabel } from "../lib/labels.ts";
 import { fullyArabic, localizePhone } from "../lib/localize.ts";
 import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
 import { publisherRef } from "../lib/jsonld.ts";
@@ -138,15 +138,11 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 {T("Overall Basis read")} · {assessment(locale, s.overall, s)}
                 <br />
                 {T("Mean of the five use-case scores, given only when each has at least 60% evidence")}
-                {s.inClass ? (
-                  <>
-                    <br />
-                    {T("Rated against phones at a similar price.")}{" "}
-                    <a className="text-link" href={href(locale, "/methodology/#price-classes")}>
-                      {T("How")}
-                    </a>
-                  </>
-                ) : null}
+                <br />
+                {scaleLabel(locale, s.inClass)}{" "}
+                <a className="text-link" href={href(locale, "/methodology/#price-classes")}>
+                  {T("How")}
+                </a>
               </span>
             </div>
             <Meter value={s.coverage} label={msg("Overall evidence coverage")} locale={locale} />

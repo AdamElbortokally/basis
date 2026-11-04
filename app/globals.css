@@ -797,3 +797,9 @@ td .learn-more{text-decoration:none}
 :root{--shell:clamp(1240px,78vw,1760px)}
 .section-shell{max-width:var(--shell)}
 .method-grid{max-width:calc(var(--shell) * .87)}
+
+.scale-note{display:block;margin-top:2px;font-size:11px;font-weight:400;color:var(--muted)}
+.tie-values{list-style:none;margin:8px 0 12px;padding:0;font-size:13px;color:var(--muted)}
+.tie-values li{display:flex;flex-wrap:wrap;gap:4px 14px;padding:4px 0;border-top:1px solid var(--line)}
+.tie-values b{color:var(--ink);font-weight:600;flex:1 1 100%}
+.tie-values small{flex:1 1 100%;font-size:11px}

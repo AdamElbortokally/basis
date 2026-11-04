@@ -151,7 +151,7 @@ export function vsSummary(a: PhoneData, b: PhoneData, locale: Locale) {
   return c.questions
     .map((q) => {
       if (q.winner === "a" || q.winner === "b") return `${q.question} ${(q.winner === "a" ? a : b).identity.model}.`;
-      return `${q.question} ${q.winner === "tie" ? t(locale, "Too close to call.") : t(locale, "Not enough evidence yet.")}`;
+      return `${q.question} ${q.winner === "tie" ? (q.tie?.atTop ? t(locale, "Both at the top of our scale.") : t(locale, "Too close to call.")) : t(locale, "Not enough evidence yet.")}`;
     })
     .join(" ");
 }
