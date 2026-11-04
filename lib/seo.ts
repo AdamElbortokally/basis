@@ -56,6 +56,10 @@ export const PAGE_META: Record<string, PageText> = {
     title: msg("Compare phones side by side: which is better?"),
     description: msg("Compare any two phones question by question: camera, video, gaming, battery, work, travel and value. Verdicts come from computed, sourced scores."),
   },
+  "/vs/": {
+    title: msg("Popular phone comparisons: who wins, at a glance"),
+    description: msg("Every pre-built phone comparison in one place, grouped by the question you are asking, each with a one-line verdict computed from sourced scores."),
+  },
   "/upgrade/": {
     title: msg("Phone upgrade check: is the new one worth it?"),
     description: msg("Pick the phone you have and the one you're considering. See what you gain and what you give up, from sourced evidence only and with no guesses where data is missing."),

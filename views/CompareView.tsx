@@ -1,7 +1,7 @@
 import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { FeaturedPairs } from "../components/FeaturedPairs.tsx";
 import { LiveCompare } from "../components/LiveCompare.tsx";
-import { t, type Locale } from "../lib/i18n.ts";
+import { arrow, href, t, type Locale } from "../lib/i18n.ts";
 import { localizePhone } from "../lib/localize.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { phones } from "../lib/phones.ts";
@@ -31,6 +31,11 @@ export function CompareView({ locale }: { locale: Locale }) {
         <p className="eyebrow">{t(locale, "Popular comparisons")}</p>
         <h2 id="popular-title">{t(locale, "The pairs buyers weigh up most.")}</h2>
         <FeaturedPairs locale={locale} />
+        <p style={{ marginTop: 24 }}>
+          <a className="text-link" href={href(locale, "/vs/")}>
+            {t(locale, "See all pre-built comparisons")} <span>{arrow(locale)}</span>
+          </a>
+        </p>
       </section>
     </>
   );
