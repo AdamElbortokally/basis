@@ -1,4 +1,6 @@
 // Scoring tests: rubric math on a synthetic fixture, then a run over real phones.
+import { AVAILABILITY } from "../data/availability.ts";
+import { availabilityOf, availabilityText, checkAvailability } from "../lib/availability.ts";
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
@@ -204,6 +206,44 @@ console.log("✓ margin: leads of 0.3 or more always name a winner");
     assert.equal(res.ranked.length + res.filteredOut.length, phones.length);
   }
   console.log(`✓ official listings: ${PRICE_SOURCES.length} store pages, derived only from data/price-sources.ts; Find my phone filter keeps only listed phones`);
+}
+// 10b. Availability: unknown by default, strict shape, tracked store pages must agree, and the filter is honest.
+{
+  const ok = { status: "official" as const, url: "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/", checked: "2026-10-27" };
+  const slugs = ["a", "b"];
+  const check = (table: Record<string, Record<string, unknown>>, sources: { slug: string; market: "EG" | "SA"; url: string }[] = []) =>
+    checkAvailability(table as never, slugs, sources, "2026-11-04");
+  assert.deepEqual(check({ a: { eg: ok } }), [], "a sourced official claim passes");
+  assert.equal(availabilityOf("zzz", "EG").status, "unknown", "a phone with no entry is unknown");
+  assert.equal(availabilityOf("a", "SA", { a: { eg: ok } }).status, "unknown", "a missing country is unknown");
+  assert.ok(check({ zzz: { eg: ok } }).some((m) => /not a published phone/.test(m)));
+  assert.ok(check({ a: { eg: { status: "official" } } }).length >= 2, "official without a URL and date fails");
+  assert.ok(check({ a: { eg: { ...ok, checked: "2027-01-01" } } }).some((m) => /check date/.test(m)), "a future check date fails");
+  assert.ok(check({ a: { sa: { ...ok } } }).some((m) => /country's own page/.test(m)), "an Egypt URL cannot back a Saudi claim");
+  assert.ok(check({ a: { eg: { ...ok, status: "not-sold" } } }).some((m) => /needs a note/.test(m)), "not-sold needs a note");
+  assert.ok(check({ a: { sa: { status: "grey-import", url: "https://www.example.sa/x", checked: "2026-11-01" } } }).some((m) => /needs a note/.test(m)), "grey-import needs a cited note");
+  assert.ok(check({ a: { eg: { status: "unknown", url: ok.url } } }).some((m) => /must not carry a source/.test(m)), "unknown carries no source");
+  assert.ok(check({ a: { eg: { status: "maybe" } } }).some((m) => /bad status/.test(m)));
+  assert.ok(check({ a: { fr: ok } }).some((m) => /unknown country/.test(m)));
+  const src = [{ slug: "a", market: "EG" as const, url: ok.url }];
+  assert.deepEqual(check({ a: { eg: ok } }, src), []);
+  assert.ok(check({ a: { eg: { status: "unknown" } } }, src).some((m) => /must be "official"/.test(m)), "a tracked store page cannot be unknown");
+  assert.ok(check({ a: { eg: { ...ok, url: "https://www.samsung.com/eg/other/" } } }, src).some((m) => /tracked store page/.test(m)));
+  assert.deepEqual(checkAvailability(AVAILABILITY, phones.map((p) => p.identity.slug), PRICE_SOURCES, "2099-01-01"), [], "the real table passes");
+  // The filter keeps only confirmed phones and words the reasons honestly (the real table has no not-sold entries yet).
+  for (const m of ["EG", "SA"] as const) {
+    const res = matchPhones(phones, { photography: 3 }, { officialSaleIn: m });
+    assert.ok(res.ranked.length > 0 && res.filteredOut.length > 0, `${m}: some kept, some left out`);
+    for (const r of res.ranked) assert.equal(availabilityOf(r.phone.identity.slug, m).status, "official");
+    for (const f of res.filteredOut) assert.match(f.reason, /official sale in .* not confirmed/);
+    assert.equal(res.ranked.length + res.filteredOut.length, phones.length);
+    assert.equal(matchPhones(phones, { photography: 3 }, {}).ranked.length, phones.length, "no toggle, nobody left out");
+  }
+  assert.match(availabilityText("unknown", "EG"), /not confirmed/);
+  assert.match(availabilityText("not-sold", "EG"), /warranty and update support may differ/);
+  assert.match(availabilityText("official", "SA"), /yes/);
+  assert.ok(availabilityText("not-sold", "EG", "ar") !== availabilityText("not-sold", "EG", "en"), "Arabic text exists");
+  console.log("✓ availability: shape and source rules enforced, unknown by default, filter excludes unconfirmed phones with an honest reason");
 }
 // 11. Changelog: new evidence is logged as evidence, a rubric change as a method change, nothing else moves.
 {

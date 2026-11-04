@@ -1504,4 +1504,13 @@ export const AR: Record<string, string> = {
   "✓ Tested:": "✓ اختُبر:",
   "✓ Watching this price": "✓ تتم مراقبة هذا السعر",
   "✓ We'll tell you when it's tested": "✓ سنخبرك عندما يُختبر",
+  "Not officially sold in {country}: warranty and update support may differ": "غير مباع رسميًا في {country}: قد يختلف الضمان ودعم التحديثات",
+  "Officially sold in {country}: not confirmed": "البيع الرسمي في {country}: غير مؤكد",
+  "Officially sold in {country}: yes": "مباع رسميًا في {country}: نعم",
+  "Only phones officially sold in my country": "الهواتف المباعة رسميًا في بلدي فقط",
+  "Phones whose official sale in {country} is not confirmed are left out. That does not mean they are not sold there.": "تُستبعد الهواتف التي لم يُؤكَّد بيعها الرسمي في {country}. هذا لا يعني أنها غير مباعة هناك.",
+  "Reaches {country} as a grey import: warranty and update support may differ": "تصل إلى {country} عبر الاستيراد الموازي: قد يختلف الضمان ودعم التحديثات",
+  "not officially sold in {country}": "غير مباع رسميًا في {country}",
+  "official sale in {country} not confirmed": "البيع الرسمي في {country} غير مؤكد",
+  "officially sold in {country} (confirmed)": "مباع رسميًا في {country} (مؤكد)",
 };
