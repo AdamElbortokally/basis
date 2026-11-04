@@ -1,6 +1,63 @@
 /* Colour themes: Paper (default), Dark and Navy. lib/theme.ts sets data-theme on <html> before paint.
    Paper values equal the original reference colours, so the default look is unchanged.
    --green is the accent used for text and lines; --brand is the deep band behind the matcher. */
+/* ===== Design-language tokens (shared by every page; other stylesheets may reference them with fallbacks) =====
+   --amber          The "answer" accent from the home tour. Use ONLY for winners, best picks, key numbers and CTAs.
+                    Theme-aware and always AA as TEXT or a line on --paper / --white / --surface-2.
+   --amber-fill     The bright tour amber for solid fills (bars, dots, buttons). Put --on-amber text on it.
+   --on-amber       Text on --amber-fill.   --amber-soft  A faint amber wash for a winning row or card.
+   --mono           The tour's mono face (DM Mono via next/font) for evidence labels and meta lines. Arabic
+                    falls back to --sans (rtl.css), since the face has no Arabic glyphs.
+   --evidence-solid / --evidence-hatch   Fill convention for evidence coverage in bars: solid = verified share,
+                    hatched = pending / unverified share. Use .ev-bar > .ev-solid + .ev-hatch (globals.css) or
+                    <EvidenceBar> (components/Evidence.tsx) instead of re-implementing.
+   --radius / --radius-sm / --radius-pill   Corner radii.   --space-1 … --space-9   4px-based spacing scale.
+   --shadow-1 / --shadow-2   Soft depth for raised cards / floating bars.   --surface-raise   Card gradient.
+   --hairline       A 1px edge slightly stronger than --line, for raised surfaces. */
+:root{
+  --amber:#9a5200;--amber-fill:#f2b36b;--on-amber:#1d1305;--amber-soft:color-mix(in srgb,#f2b36b 24%,var(--paper,#f5f3ed));
+  --mono:var(--cn-mono),ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --evidence-solid:var(--green);--evidence-hatch:color-mix(in srgb,var(--green) 62%,transparent);
+  --radius:10px;--radius-sm:6px;--radius-pill:999px;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:72px;--space-9:104px;
+  --shadow-1:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(32,36,31,.06),0 6px 18px -8px rgba(32,36,31,.14);
+  --shadow-2:0 10px 30px -10px rgba(32,36,31,.28);
+  --surface-raise:linear-gradient(180deg,var(--white,#fff),color-mix(in srgb,var(--white,#fff) 55%,var(--surface-2)));
+  --hairline:color-mix(in srgb,var(--line) 65%,var(--ink,#20241f) 12%);
+  --strip-h:0px;
+}
+:root[data-theme="dark"]{
+  --amber:#f2b36b;--amber-soft:color-mix(in srgb,#f2b36b 14%,var(--paper));
+  --evidence-solid:var(--green);--evidence-hatch:color-mix(in srgb,var(--green) 70%,transparent);
+  --shadow-1:0 1px 0 rgba(255,255,255,.04) inset,0 6px 18px -8px rgba(0,0,0,.6);
+  --shadow-2:0 12px 32px -10px rgba(0,0,0,.7);
+  --surface-raise:linear-gradient(180deg,var(--white),var(--surface-2));
+  --hairline:color-mix(in srgb,var(--line) 70%,#fff 12%);
+}
+:root[data-theme="navy"]{
+  --amber:#f4b872;--amber-fill:#f4b872;--amber-soft:color-mix(in srgb,#f4b872 13%,var(--paper));
+  --evidence-solid:var(--green);--evidence-hatch:color-mix(in srgb,var(--green) 70%,transparent);
+  --shadow-1:0 1px 0 rgba(255,255,255,.04) inset,0 6px 18px -8px rgba(2,8,18,.7);
+  --shadow-2:0 12px 32px -10px rgba(2,8,18,.8);
+  --surface-raise:linear-gradient(180deg,var(--white),var(--surface-2));
+  --hairline:color-mix(in srgb,var(--line) 70%,#fff 12%);
+}
+[dir="rtl"]{--mono:var(--sans)}
+
+/* Skeleton screens for loading states: <div class="skeleton skeleton-block"> / <span class="skeleton skeleton-line">.
+   Colours come from theme tokens; the shimmer runs only when the visitor has not asked for reduced motion. */
+.skeleton{display:block;background:var(--track);border-radius:var(--radius-sm);position:relative;overflow:hidden}
+.skeleton-line{height:1em;margin:.45em 0;max-width:100%}
+.skeleton-line.short{width:40%}
+.skeleton-block{min-height:96px;border-radius:var(--radius)}
+@media (prefers-reduced-motion:no-preference){
+  .skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--paper) 55%,transparent),transparent);animation:skeleton-shimmer 1.4s ease-in-out infinite}
+  [dir="rtl"] .skeleton::after{transform:translateX(100%);animation-name:skeleton-shimmer-rtl}
+}
+@keyframes skeleton-shimmer{to{transform:translateX(100%)}}
+@keyframes skeleton-shimmer-rtl{to{transform:translateX(-100%)}}
+
 :root{
   color-scheme:light;
   --brand:#184b3a;--on-accent:#fff;--accent-hover:#0f3a2c;--focus:#9cb6a3;--underline:#91aa9d;
@@ -73,3 +130,182 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .swatch:hover{border-color:var(--green)}
 .swatch:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:760px){.header-tools{gap:14px}}
+/* =====================================================================================================
+   Design language: carries the home tour's look through the inner pages. Loaded after globals.css and
+   themes.css by both root layouts. Tokens live in app/themes.css:
+   --amber (answers only), --mono (evidence/meta labels), --radius, --space-*, --evidence-solid/-hatch.
+   ===================================================================================================== */
+
+/* --- Mono small-caps labels: the tour's voice for evidence and meta lines ----------------------------- */
+.eyebrow,.section-kicker,.detail-label,.result-label,.kicker,.use-index em,.use-index small,.score>span,.score small,.score em,
+.best-leaders dt,.region-grid dt,.filters label,.compare-picker label,.spec-group td,.cq .kicker,.cq ol li b,.glossary-list p b,
+.q .winner,.hero .brand,.device-label,.tr-head span,.score-history-h{font-family:var(--mono);font-weight:500}
+.eyebrow,.section-kicker,.detail-label,.result-label,.kicker{font-size:11px;letter-spacing:.14em;margin-bottom:var(--space-3)}
+.hero .brand{margin:0 0 var(--space-2);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.score>span,.score small,.score em,.use-index em,.use-index small{letter-spacing:.06em}
+.hero .meta,.best-meta,.count,.updated{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+.hero .meta{color:var(--body2);margin:var(--space-3) 0 0}
+.hero .meta .price-view{color:var(--ink);font-weight:500}
+.updated{margin:var(--space-3) 0 0}
+.meter{font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+[dir="rtl"] .meter,[dir="rtl"] .hero .meta,[dir="rtl"] .updated,[dir="rtl"] .best-meta,[dir="rtl"] .count{letter-spacing:0}
+
+/* --- Confident, shorter headlines so the first screen shows content at laptop height ------------------ */
+.hero{padding-top:clamp(28px,4.2vw,56px);padding-bottom:clamp(28px,3.6vw,48px)}
+.hero h1{font:500 clamp(38px,4.4vw,64px)/.98 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+.score-history{margin:0 0 var(--space-3)}
+.hero .meter{margin-top:var(--space-2)}
+.hero .verdict{font-size:clamp(18px,1.7vw,22px);margin:var(--space-4) 0 var(--space-4)}
+.hero .eyebrow{margin-bottom:var(--space-4)}
+.hero .tags{margin:0 0 var(--space-4)}
+.hero .overall{margin:0 0 var(--space-4)}
+.hero-layout{gap:clamp(24px,4vw,48px);align-items:start}
+.device{height:clamp(300px,36vw,380px)}
+.page-head{padding-top:clamp(32px,4.5vw,56px);padding-bottom:clamp(24px,3.4vw,40px)}
+.page-head h1{font:500 clamp(36px,4.6vw,66px)/.98 var(--serif);letter-spacing:-.04em;max-width:880px}
+.page-head .lede{margin-top:var(--space-4);font-size:clamp(16px,1.3vw,18px)}
+.page-head .verdict{margin-top:var(--space-4)}
+.live-compare .cmp-title{font-size:clamp(30px,4vw,52px)}
+.basis-moment h2,.score-strip h2,.matcher h2,.section-heading h2,.buying h2,.methodology h2,.fit-grid h2,.compare h2,.split>div:first-child h2{font-size:clamp(26px,2.5vw,34px);letter-spacing:-.035em}
+.section-heading h2{font-size:clamp(28px,2.8vw,38px)}
+.overall strong{color:var(--amber)}
+[dir="rtl"] .hero h1,[dir="rtl"] .page-head h1,[dir="rtl"] h2{letter-spacing:0}
+
+/* --- Section rhythm: one scale for every band --------------------------------------------------------- */
+:root{--strip-h:84px}
+.section{padding-top:var(--space-8);padding-bottom:var(--space-8)}
+.basis-moment{padding-top:var(--space-7);padding-bottom:var(--space-7)}
+.score-strip{padding-top:var(--space-7);padding-bottom:var(--space-7)}
+.deep-dives{padding-top:var(--space-8);padding-bottom:var(--space-7)}
+.section-heading{margin-bottom:var(--space-7)}
+.methodology,.buying{padding-top:var(--space-8);padding-bottom:var(--space-8)}
+#scores,#prices,#photography,#battery,#specs,#phone-hero{scroll-margin-top:calc(68px + var(--strip-h) + 12px)}
+@media (max-width:760px){
+  .section,.methodology,.buying,.deep-dives{padding-top:var(--space-7);padding-bottom:var(--space-7)}
+  .basis-moment,.score-strip{padding-top:var(--space-6);padding-bottom:var(--space-6)}
+  .hero{padding-top:var(--space-5);padding-bottom:var(--space-6)}
+  #scores,#prices,#photography,#battery,#specs,#phone-hero{scroll-margin-top:calc(60px + var(--strip-h) + 12px)}
+}
+
+/* --- Depth: layered surfaces, hairlines, soft gradients ---------------------------------------------- */
+.score-grid .score,.card,.tool,.choose article,.runners a,.calc,.test-watch{border-radius:var(--radius)}
+.score-grid .score{background:var(--surface-raise);border:1px solid var(--hairline);box-shadow:var(--shadow-1);padding:var(--space-4) var(--space-4) var(--space-3)}
+.score strong{font-variant-numeric:tabular-nums}
+.card,.tool,.choose article{background:var(--surface-raise);border-color:var(--hairline);box-shadow:var(--shadow-1)}
+.card:hover,.tool:hover{box-shadow:var(--shadow-2)}
+.tags li{font-family:var(--mono);font-size:11px;letter-spacing:.04em;border-radius:var(--radius-pill);padding:4px 11px}
+.tags li:not(:first-child){background:var(--surface-raise);border-color:var(--hairline)}
+.tags li:first-child{border:0;background:none;padding-inline-start:0}
+.tags li:nth-child(2){border-color:var(--amber)}
+.tags li:nth-child(2),.tags li:nth-child(2) b{color:var(--amber)}
+.use-case{border-top-color:var(--hairline)}
+.basis-moment,.score-strip,.section{border-top-color:var(--hairline)}
+.methodology{background:linear-gradient(180deg,var(--panel-2),color-mix(in srgb,var(--panel-2) 80%,var(--paper)));border-top:1px solid var(--hairline)}
+.btn{border-radius:var(--radius-pill);padding:12px 22px}
+.btn.answer,.btn-answer{background:var(--amber-fill);border-color:var(--amber-fill);color:var(--on-amber)}
+.btn.answer:hover,.btn-answer:hover{background:color-mix(in srgb,var(--amber-fill) 85%,#fff);border-color:transparent}
+/* Winners, best picks and key numbers use the answer accent; --amber is AA text in every theme */
+.q .winner:not(.tie),.duel .big,.local-value-points,.upgrade-headline,.best-overall li:first-child .best-rank{color:var(--amber)}
+.duel article.win{border-color:var(--amber)}
+
+/* --- One evidence badge system ------------------------------------------------------------------------ */
+.badge{--hatch:repeating-linear-gradient(135deg,color-mix(in srgb,currentColor 22%,transparent) 0 2px,transparent 2px 5px);
+  display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 10px 4px 8px;border:1px solid currentColor;border-radius:var(--radius-pill);white-space:nowrap;background:transparent;vertical-align:middle}
+[dir="rtl"] .badge{letter-spacing:0;text-transform:none;font-size:12px;padding:3px 9px}
+.badge::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;border:0;box-sizing:border-box}
+/* Official: solid dot, green outline */
+.badge.official{color:var(--green)}
+/* Measured (independent measurement): the strongest tier, filled */
+.badge.measured{color:var(--on-accent);background:var(--green);border-color:var(--green)}
+.badge.measured::before{background:var(--measured-dot)}
+/* Independent report: half-filled dot */
+.badge.reported{color:var(--green)}
+.badge.reported::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%);border:1.5px solid currentColor}
+/* Manufacturer claim: hollow ring, in the claim tone */
+.badge.claim{color:var(--claim)}
+.badge.claim::before{background:transparent;border:1.5px solid currentColor}
+/* Confirmed absent: dotted edge, crossed square */
+.badge.absent{color:var(--body2);border-style:dotted}
+.badge.absent::before{border-radius:1px;background:linear-gradient(45deg,transparent 42%,currentColor 42% 58%,transparent 58%)}
+/* Basis analysis: diamond */
+.badge.analysis{color:var(--analysis)}
+.badge.analysis::before{border-radius:1px;transform:rotate(45deg);width:6px;height:6px}
+/* Data pending: dashed edge with the hatched fill that bars use for the unverified share */
+.badge.pending{color:var(--warn);border-style:dashed;background-image:var(--hatch)}
+.badge.pending::before{background:transparent;border:1.5px dashed currentColor}
+.legend{gap:var(--space-2);margin-top:var(--space-4)}
+
+/* --- Evidence fill convention: solid = verified share, hatched = pending / unverified share ------------ */
+.ev-bar{display:flex;height:6px;border-radius:var(--radius-pill);overflow:hidden;min-width:0}
+.ev-bar>i{display:block;height:100%;flex:none;position:static;inset:auto}
+.ev-solid{background:var(--evidence-solid)}
+.ev-hatch{background-image:repeating-linear-gradient(135deg,var(--evidence-hatch) 0 1.5px,transparent 1.5px 4.5px)}
+.ev-bar.tall{height:14px;border-radius:3px}
+.meter .track{flex:1;min-width:60px;max-width:180px;height:6px;background:none;position:relative;overflow:hidden}
+.meter.dark .track .ev-solid{background:var(--m-accent)}
+.meter.dark .track .ev-hatch{--evidence-hatch:var(--m-line)}
+.lb-pending{background:repeating-linear-gradient(135deg,var(--evidence-hatch) 0 1.5px,transparent 1.5px 4.5px)}
+
+/* --- Sticky "at a glance" strip on phone pages --------------------------------------------------------- */
+.pstrip{position:fixed;inset-inline:0;top:68px;z-index:15;visibility:hidden;transform:translateY(-100%);
+  background:var(--header-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hairline);box-shadow:var(--shadow-2);pointer-events:none}
+.pstrip.on{visibility:visible;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:no-preference){
+  .pstrip{transition:transform .28s var(--ease),visibility 0s linear .28s}
+  .pstrip.on{transition:transform .28s var(--ease),visibility 0s}
+}
+html:not(.js) .pstrip{display:none}
+.pstrip-in{max-width:1240px;margin:auto;padding:var(--space-2) 32px 0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;column-gap:var(--space-5);align-items:center}
+.pstrip-id{display:flex;align-items:baseline;gap:var(--space-3);min-width:0}
+.pstrip-name{font:500 clamp(17px,1.6vw,21px)/1.15 var(--serif);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pstrip-overall{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pstrip-overall em{font-style:normal}
+.pstrip-overall strong{font:500 21px/1 var(--serif);letter-spacing:-.03em;color:var(--amber);text-transform:none;margin-inline-start:2px}
+.pstrip-areas{list-style:none;margin:0;padding:0;display:flex;gap:var(--space-4);justify-content:flex-end;min-width:0}
+.pstrip-areas li{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
+.pstrip-areas span{font:500 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pstrip-areas b{font:500 16px var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pstrip-areas .prov b{color:var(--muted);font-style:italic}
+.pstrip-price{font:500 13px var(--mono);white-space:nowrap}
+.pstrip-price .price-view small{display:none}
+.pstrip-jump{grid-column:1/-1;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:2px -8px 0;padding:0 0 var(--space-2)}
+.pstrip-jump::-webkit-scrollbar{display:none}
+.pstrip-jump a{flex:none;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:7px 11px;border-radius:var(--radius-pill);min-height:30px;display:inline-flex;align-items:center}
+.pstrip-jump a:hover{color:var(--ink)}
+.pstrip-jump a[aria-current="location"]{color:var(--on-accent);background:var(--green)}
+[dir="rtl"] .pstrip-jump a,[dir="rtl"] .pstrip-areas span,[dir="rtl"] .pstrip-overall{letter-spacing:0;text-transform:none;font-size:12px}
+@media (max-width:900px){.pstrip-areas{display:none}.pstrip-in{grid-template-columns:minmax(0,1fr) auto;padding-inline:20px}}
+@media (max-width:760px){
+  .pstrip{top:60px}
+  .pstrip-in{padding-inline:16px;column-gap:var(--space-3)}
+  .pstrip-overall em{display:none}
+  .pstrip-id{gap:var(--space-2)}
+  .pstrip-price{font-size:12px}
+  .pstrip-jump{margin-inline:-8px}
+}
+@media (max-width:760px){
+  .pstrip-brand{display:none}
+  .pstrip-price{min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:48vw;text-align:end}
+  .pstrip-price .price-view{display:block;overflow:hidden;text-overflow:ellipsis}
+  .pstrip-name{min-width:0}
+}
+/* Header must fit 320px: tighten the tools row (swatches, language, country) on narrow phones */
+@media (max-width:560px){
+  .site-header{padding-inline:14px}
+  .logo{font-size:24px}
+  .header-tools{gap:7px}
+  .lang-switch{font-size:12px;padding:3px 8px}
+  .country-switch select{max-width:62px}
+  .theme-switch{gap:3px}
+  .swatch{width:18px;height:18px}.swatch::after{inset:4px}.swatch-auto{margin-right:0}
+  .menu-button{padding:4px 2px;font-size:13px}
+}
+@media (max-width:360px){
+  .logo{font-size:21px}
+  .header-tools{gap:5px}
+  .lang-switch{padding:3px 6px}
+  .country-switch select{max-width:50px}
+  .swatch{width:16px;height:16px}.swatch::after{inset:3px}
+}
+@media print{.pstrip{display:none}}

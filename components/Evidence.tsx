@@ -26,6 +26,22 @@ export function EvidenceLegend({ locale }: { locale: Locale }) {
   );
 }
 
+/**
+ * The evidence-fill convention for bars: solid = the verified share, hatched = the pending / unverified
+ * share. Use this (or the `.ev-bar > .ev-solid + .ev-hatch` classes in globals.css) for any bar that shows
+ * evidence coverage, so every visual reads the same. `coverage` is 0 to 100.
+ */
+export function EvidenceBar({ coverage, locale, label = "Evidence coverage", className = "" }: { coverage: number; locale: Locale; label?: string; className?: string }) {
+  const name = t(locale, label);
+  const v = Math.max(0, Math.min(100, Math.round(coverage)));
+  return (
+    <span className={`ev-bar ${className}`.trim()} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={v} aria-label={`${name} ${v}%`}>
+      <i className="ev-solid" style={{ width: `${v}%` }} />
+      <i className="ev-hatch" style={{ width: `${100 - v}%` }} />
+    </span>
+  );
+}
+
 export function Meter({ value, locale, label = "Evidence coverage", dark = false }: { value: number; locale: Locale; label?: string; dark?: boolean }) {
   const name = t(locale, label);
   return (
@@ -33,9 +49,7 @@ export function Meter({ value, locale, label = "Evidence coverage", dark = false
       <span>
         {name}: <b>{value}%</b>
       </span>
-      <span className="track" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={value} aria-label={`${name} ${value}%`}>
-        <i style={{ width: `${value}%` }} />
-      </span>
+      <EvidenceBar coverage={value} locale={locale} label={label} className="track" />
     </div>
   );
 }
