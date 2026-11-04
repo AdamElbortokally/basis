@@ -1477,6 +1477,7 @@ export const AR: Record<string, string> = {
   "{n} of {total} phones rated": "{n} من {total} هاتفًا مقيّمة",
   "{n} phone on Basis": "{n} هاتف على Basis",
   "{n} phone's scores moved": "تغيّرت درجات {n} هاتف",
+  "{n} phone": "{n} هاتف",
   "{n} phones": "{n} هواتف",
   "{n} phones ({tier}, US launch price) ranked for {aspect}, computed from sourced evidence.": "ترتيب {n} هاتفًا ({tier}، سعر الإطلاق الأمريكي) في {aspect}، محسوب من أدلة موثقة.",
   "{n} phones have no US launch price Basis could verify, so no price range holds them. See the all-prices ranking for them.": "لا يوجد لـ {n} هاتفًا سعر إطلاق أمريكي استطاع Basis التحقق منه، لذا لا تضمها أي فئة سعرية. شاهدها في ترتيب كل الأسعار.",

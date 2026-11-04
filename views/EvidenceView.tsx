@@ -147,7 +147,7 @@ export function EvidenceView({ locale }: { locale: Locale }) {
                 {wanted.map((u) => (
                   <tr key={u.key}>
                     <td>{factorName(locale, u.key)}</td>
-                    <td className="num">{t(locale, "{n} phones", { n: u.pending })}</td>
+                    <td className="num">{u.pending === 1 ? t(locale, "{n} phone", { n: 1 }) : t(locale, "{n} phones", { n: u.pending })}</td>
                     <td className="num">{u.areas}</td>
                     <td>{u.overall.length ? u.overall.join(sep) : "—"}</td>
                   </tr>
