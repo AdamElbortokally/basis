@@ -830,3 +830,104 @@ td .learn-more{text-decoration:none}
 .memory-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin:24px 0}
 .memory-card ul{padding-inline-start:18px;margin:10px 0 0;font-size:14px}
 .memory-card small{display:block;color:var(--muted);margin-bottom:8px}
+
+/* ===== BLOCK shared-visuals (library, best, changes): mono labels, amber pick, tight page heads =====
+   Tokens come from the design-token branch (app/themes.css); every use has a fallback so this works before it lands. */
+.mono-label{font:600 10px/1.3 var(--mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.page-head.page-head-tight{padding-top:clamp(24px,4.5vh,48px);padding-bottom:clamp(16px,3vh,32px)}
+.page-head.page-head-tight h1{font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.045em;max-width:980px}
+.page-head.page-head-tight .lede{font-size:16px;margin-top:12px;max-width:760px}
+.page-head.page-head-tight .updated{margin-top:10px}
+/* ===== END BLOCK shared-visuals ===== */
+
+/* ===== BLOCK library-cards: sort strip and dense phone cards ===== */
+.sort-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.sort-strip .mono-label{margin-inline-end:4px}
+.sort-strip .chip{border-color:var(--chip-line,var(--line));color:var(--ink);font-size:13px;padding:6px 12px;min-height:32px}
+.sort-strip .chip:hover{border-color:var(--green);color:var(--green);background:transparent}
+.sort-strip .chip.on{background:var(--green);border-color:var(--green);color:var(--on-accent,#fff)}
+html:not(.js) .sort-strip{display:none}
+.card-grid-dense{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;align-items:stretch}
+.card-dense{padding:12px 14px;height:100%;min-width:0}
+.card-dense .cd-head{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;min-height:96px}
+.card-dense .cd-head .device.small{height:96px;width:72px;overflow:hidden}
+.card-dense .cd-head .device.small .stage{left:50%;top:50%;margin:0;transform:translate(-50%,-50%) scale(.22)}
+.card-dense .cd-head .device-label{display:none}
+.card-dense .cd-title{min-width:0}
+.card-dense .brandline{margin:0;font-size:11px}
+.card-dense h3{font:500 21px/1.1 var(--serif);letter-spacing:-.6px;margin:2px 0 4px;min-height:2.2em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-dense .price{font-size:12px;margin:0;color:var(--body2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-dense .price small{display:none}
+.card-dense .cd-overall{display:flex;align-items:baseline;gap:6px;margin:10px 0 8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.card-dense .cd-overall b{font:500 30px/1 var(--serif);letter-spacing:-1px;color:var(--ink)}
+.card-dense .cd-glyph{display:inline-flex;align-items:center;margin-inline-end:2px}
+.card-dense .cd-glyph:empty{display:none}
+.card-dense .cd-areas{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.card-dense .cd-areas li{border:0;border-inline-start:2px solid var(--line);padding:0;padding-inline-start:8px;display:flex;flex-direction:column;gap:1px;font-size:10px;min-width:0}
+.card-dense .cd-areas li span{font:600 9px/1.3 var(--mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-dense .cd-areas li b{font:500 17px/1.1 var(--serif);color:var(--ink)}
+.card-dense .cd-foot{margin:auto 0 0;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;border-top:1px solid var(--line)}
+.card-dense .cd-cov{flex-basis:100%;height:4px;background:repeating-linear-gradient(135deg,var(--evidence-hatch,var(--track)) 0 3px,transparent 3px 6px);position:relative;display:block}
+.card-dense .cd-cov::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--cov,0%);background:var(--evidence-solid,var(--green))}
+.card-dense .cd-official{font:600 9px/1.3 var(--mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--green);border:1px solid currentColor;padding:2px 6px}
+@media (max-width:760px){.card-grid-dense{grid-template-columns:1fr}.card-dense .cd-head{min-height:0}}
+/* ===== END BLOCK library-cards ===== */
+
+/* ===== BLOCK best-ladder: /best/ price ladder ===== */
+.ladder-wrap{padding-bottom:40px}
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.ladder-step{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--green);padding:14px 16px 16px;min-width:0}
+.ladder-step header{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.ladder-step h2{font:500 clamp(20px,1.9vw,26px)/1.1 var(--serif);letter-spacing:-.04em;margin:0}
+.ladder-top{list-style:none;margin:0 0 10px;padding:0}
+.ladder-top>li{display:grid;grid-template-columns:22px minmax(0,1fr) 58px;gap:8px;align-items:start;border-top:1px solid var(--line);padding:9px 0}
+.ladder-top>li:first-child{border-top:0;padding-top:0}
+.ladder-top .best-rank{font-size:18px}
+.ladder-name a{font:500 16px/1.2 var(--serif);letter-spacing:-.02em;display:block}
+.ladder-name a:hover{color:var(--green)}
+.ladder-name small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.ladder-score{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ladder-score b{font:500 20px/1 var(--serif);color:var(--ink)}
+.ladder-bar{display:block;width:100%;height:3px;background:var(--track)}
+.ladder-bar u{display:block;height:100%;background:var(--green);text-decoration:none}
+.ladder-top>li.pick{box-shadow:inset 3px 0 0 var(--amber,#d39a2b);padding-inline-start:8px}
+[dir="rtl"] .ladder-top>li.pick{box-shadow:inset -3px 0 0 var(--amber,#d39a2b)}
+.ladder-top>li.pick .ladder-bar u{background:var(--amber,#d39a2b)}
+.pick-badge,.tie-badge{display:inline-block;font:600 9px/1.3 var(--mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);letter-spacing:.07em;text-transform:uppercase;font-style:normal;margin-top:4px;padding:2px 6px}
+.pick-badge{background:var(--amber,#d39a2b);color:var(--amber-ink,#20241f)}
+.tie-badge{color:var(--muted);border:1px solid var(--line)}
+.ladder-sub{margin:14px 0 6px}
+.ladder-leaders{list-style:none;margin:0;padding:0}
+.ladder-leaders>li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:baseline;border-top:1px solid var(--line);padding:6px 0;font-size:13px;line-height:1.3}
+.ladder-leaders .mono-label{font-size:9px}
+.ladder-leaders a{border-bottom:1px solid var(--underline)}
+.ladder-leaders b{font-weight:600;color:var(--green);margin-inline-start:4px}
+.ladder-leaders small{color:var(--muted);font-size:11px}
+.ladder-leaders .best-none{margin:0;font-size:12px}
+.ladder-muted{margin:10px 0 0;font-size:12px}
+@media (min-width:1101px){.ladder-step{margin-top:calc((3 - var(--step,0)) * 18px)}}
+@media (max-width:1100px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ladder{grid-template-columns:1fr}}
+/* ===== END BLOCK best-ladder ===== */
+
+/* ===== BLOCK changes-deltas: before-to-after visual on each score move ===== */
+.change-moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 16px}
+.change-moves li{color:var(--muted)}
+.mv-visual{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding-top:6px}
+.mv-field{font:600 10px/1.3 var(--mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);grid-column:1/-1}
+.mv-fig{font:400 15px/1.2 var(--serif);color:var(--ink);white-space:nowrap}
+.mv-fig b{font-weight:600}
+.mv-arrow{font-style:normal;color:var(--muted);display:inline-block;margin-inline:2px}
+[dir="rtl"] .mv-arrow{transform:scaleX(-1)}
+.mv-delta{font:600 12px/1 var(--mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);justify-self:end}
+.mv-bar{grid-column:1/-1;position:relative;display:block;height:4px;background:var(--track)}
+.mv-bar u{position:absolute;top:0;bottom:0;text-decoration:none}
+.mv-base{inset-inline-start:0;background:var(--muted);opacity:.45}
+.mv-gap{background:var(--muted)}
+.move-up .mv-gap{background:var(--green)}.move-up .mv-delta{color:var(--green)}
+.move-down .mv-gap{background:var(--warn)}.move-down .mv-delta{color:var(--warn)}
+/* ===== END BLOCK changes-deltas ===== */
+
+/* ===== BLOCK rtl-mono: Arabic letters must stay joined, so no tracking or capitals on the mono labels ===== */
+[dir="rtl"] :is(.mono-label,.card-dense .cd-areas li span,.card-dense .cd-official,.pick-badge,.tie-badge,.mv-field,.mv-delta){letter-spacing:0;text-transform:none}
+/* ===== END BLOCK rtl-mono ===== */

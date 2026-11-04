@@ -48,7 +48,7 @@ export function BestView({ locale }: { locale: Locale }) {
           ranges.flatMap((r) => r.overall.slice(0, 3).map(({ p }) => ({ name: fullName(p), path: `/phones/${p.identity.slug}/` }))),
         )}
       />
-      <section className="page-head section-shell">
+      <section className="page-head page-head-tight section-shell">
         <p className="eyebrow">{t(locale, "Best by budget")}</p>
         <h1>{t(locale, "The best phone at each price.")}</h1>
         <p className="lede">
@@ -61,73 +61,83 @@ export function BestView({ locale }: { locale: Locale }) {
         <CurrencyNote />
       </section>
 
-      <BestForIndex locale={locale} />
-
-      {ranges.map(({ tier, rows, overall, leaders, unscored }) => (
-        <section className="section section-shell" key={tier.id} aria-labelledby={`range-${tier.id}`}>
-          <div className="split">
-            <div>
-              <h2 id={`range-${tier.id}`}>
-                <TierLabel tier={{ label: tier.label, min: tier.min, max: tier.max }} />
-              </h2>
-              <p className="best-count">{t(locale, rows.length === 1 ? "{n} phone on Basis" : "{n} phones on Basis", { n: rows.length })}</p>
-            </div>
-            <div>
-              {overall.length ? (
-                <ol className="best-overall">
-                  {overall.slice(0, 3).map(({ p, s }, i) => (
-                    <li key={p.identity.slug}>
-                      <span className="best-rank">{i + 1}</span>
-                      {link(p.identity.slug, fullName(p))}
-                      <span className="best-meta">
-                        {(s.overall as number).toFixed(1)} {t(locale, "overall")} · <Price phone={p} withNote={false} inline />
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <p className="best-none">{t(locale, "No phone in this range has enough evidence for an overall score yet.")}</p>
-              )}
-              {unscored ? (
-                <p className="best-none">
-                  {t(
-                    locale,
-                    unscored === 1
-                      ? "{n} more phone doesn't have enough evidence for an overall score yet."
-                      : "{n} more phones don't have enough evidence for an overall score yet.",
-                    { n: unscored },
-                  )}
-                </p>
-              ) : null}
-              <dl className="best-leaders">
-                {leaders.map(({ id, tied, score }) => (
-                  <div key={id}>
-                    <dt>{t(locale, "Best for {area}", { area: locale === "en" ? groupName(locale, id).toLowerCase() : groupName(locale, id) })}</dt>
-                    <dd>
-                      {tied.length ? (
-                        <>
-                          {tied.slice(0, 3).map(({ p }, i) => (
-                            <span key={p.identity.slug}>
-                              {i ? (i === tied.slice(0, 3).length - 1 ? t(locale, " and ") : sep) : ""}
-                              {link(p.identity.slug, fullName(p))}
-                            </span>
-                          ))}
-                          {tied.length > 3 ? ` ${t(locale, "and {n} more", { n: tied.length - 3 })}` : ""}
+      {/* BLOCK best-ladder: four price steps, each with its top three (overall) and the leader in every area */}
+      <section className="section-shell ladder-wrap" aria-label={t(locale, "Price ladder")}>
+        <ol className="ladder">
+          {ranges.map(({ tier, rows, overall, leaders, unscored }, step) => {
+            // Amber marks the one best pick of a step only when it clearly leads: a full overall score and a gap
+            // beyond the tie margin (same rule as the area leaders below). Otherwise no phone is marked.
+            const top = overall[0];
+            const second = overall[1];
+            const clear = top && (!second || !withinMargin(top.s.overall as number, second.s.overall as number));
+            return (
+              <li className="ladder-step" key={tier.id} style={{ ["--step" as string]: step }} aria-labelledby={`range-${tier.id}`}>
+                <header>
+                  <h2 id={`range-${tier.id}`}>
+                    <TierLabel tier={{ label: tier.label, min: tier.min, max: tier.max }} />
+                  </h2>
+                  <p className="mono-label">{t(locale, rows.length === 1 ? "{n} phone on Basis" : "{n} phones on Basis", { n: rows.length })}</p>
+                </header>
+                {overall.length ? (
+                  <ol className="ladder-top">
+                    {overall.slice(0, 3).map(({ p, s }, i) => (
+                      <li key={p.identity.slug} className={i === 0 && clear ? "pick" : ""}>
+                        <span className="best-rank">{i + 1}</span>
+                        <span className="ladder-name">
+                          {link(p.identity.slug, fullName(p))}
                           <small>
-                            {(score as number).toFixed(1)}/10{tied.length > 1 ? ` · ${t(locale, "too close to call")}` : ""}
+                            <Price phone={p} withNote={false} inline />
                           </small>
-                        </>
+                          {i === 0 && clear ? <em className="pick-badge">{t(locale, "Best pick")}</em> : null}
+                          {i < 2 && second && !clear ? <em className="tie-badge">{t(locale, "too close to call")}</em> : null}
+                        </span>
+                        <span className="ladder-score">
+                          <b>{(s.overall as number).toFixed(1)}</b>
+                          <i className="ladder-bar" aria-hidden="true">
+                            <u style={{ width: `${Math.max(0, Math.min(100, (s.overall as number) * 10))}%` }} />
+                          </i>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <p className="best-none">{t(locale, "No phone in this range has enough evidence for an overall score yet.")}</p>
+                )}
+                <p className="mono-label ladder-sub">{t(locale, "Area leaders")}</p>
+                <ul className="ladder-leaders">
+                  {leaders.map(({ id, tied, score }) => (
+                    <li key={id}>
+                      <span className="mono-label">{groupName(locale, id)}</span>
+                      {tied.length ? (
+                        <span>
+                          {link(tied[0].p.identity.slug, fullName(tied[0].p))}
+                          {tied.length > 1 ? <small> {t(locale, "and {n} more", { n: tied.length - 1 })} · {t(locale, "too close to call")}</small> : null}{" "}
+                          <b>{(score as number).toFixed(1)}</b>
+                        </span>
                       ) : (
                         <span className="best-none">{t(locale, "Not enough evidence yet")}</span>
                       )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </section>
-      ))}
+                    </li>
+                  ))}
+                </ul>
+                {unscored ? (
+                  <p className="best-none ladder-muted">
+                    {t(
+                      locale,
+                      unscored === 1
+                        ? "{n} more phone doesn't have enough evidence for an overall score yet."
+                        : "{n} more phones don't have enough evidence for an overall score yet.",
+                      { n: unscored },
+                    )}
+                  </p>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <BestForIndex locale={locale} />
 
       <section className="section section-shell" id="local-value" aria-labelledby="local-value-title">
         <div className="split">
