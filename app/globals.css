@@ -956,3 +956,28 @@ html:not(.js) .sort-strip{display:none}
 .proof .badge{font-size:10px}
 .proof-url{overflow-wrap:anywhere;word-break:break-all;color:var(--green)}
 /* ===== END shortlist + proof mode ===== */
+/* Page transitions: moving between pages feels like moving through one space. Cross-document View Transitions
+   (Chrome/Edge 126+, Safari 18.2+); other browsers load pages as before. Only transform and opacity animate.
+   The sticky header is its own layer, so it stays put. lib/page-transition.ts decides when to skip (Lite, reduced
+   motion, language switch, files) and sets html[data-vt="back"] for the back button. See CLAUDE.md. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  :root{--vt-x:1;--vt-ease:cubic-bezier(.2,.7,.2,1)}
+  :root[dir="rtl"]{--vt-x:-1}
+  .site-header{view-transition-name:site-header}
+  ::view-transition{background:var(--paper);pointer-events:none} /* the fog the old page recedes into; clicks go straight through */
+  ::view-transition-group(site-header){animation:none}
+  ::view-transition-old(site-header){display:none}
+  ::view-transition-group(root){animation-duration:.4s}
+  ::view-transition-old(root),::view-transition-new(root){transform-origin:50% 30%;animation-timing-function:var(--vt-ease);animation-fill-mode:both}
+  ::view-transition-old(root){animation-name:vt-recede;animation-duration:.26s}
+  ::view-transition-new(root){animation-name:vt-rise;animation-duration:.4s}
+  :root[data-vt="back"]::view-transition-old(root){animation-name:vt-lift}
+  :root[data-vt="back"]::view-transition-new(root){animation-name:vt-emerge}
+}
+/* forward: the old page tilts back into the distance, the new one rises into place */
+@keyframes vt-recede{to{opacity:0;transform:perspective(1400px) translate3d(calc(var(--vt-x) * -14px),0,-130px) rotateX(3deg)}}
+@keyframes vt-rise{from{opacity:0;transform:perspective(1400px) translate3d(calc(var(--vt-x) * 14px),34px,30px) rotateX(-4deg)}}
+/* back: the old page lifts away toward you, the new one comes up out of the depth */
+@keyframes vt-lift{to{opacity:0;transform:perspective(1400px) translate3d(calc(var(--vt-x) * 14px),24px,60px) rotateX(-3deg)}}
+@keyframes vt-emerge{from{opacity:0;transform:perspective(1400px) translate3d(calc(var(--vt-x) * -14px),0,-130px) rotateX(3deg)}}
