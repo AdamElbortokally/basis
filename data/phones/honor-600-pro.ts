@@ -473,8 +473,13 @@ const phone: PhoneData = {
     frame: "#3B3A38",
     back: "#1F1F22",
     backAccent: "#3A3A40",
-    camera: "island-3",
-    screen: ["#14141A", "#6A5240", "#E8D6C2"],
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 156, w: 74.7, d: 7.8 },
+    colour: "Black",
+    screen: ["#14141A","#6A5240","#E8D6C2"],
+    verified: { lenses: { url: "https://www.honor.com/global/phones/honor-600-pro/", checked: "2026-11-04" }, dims: { url: "https://www.honor.com/global/phones/honor-600-pro/spec/", checked: "2026-10" }, colour: { url: "https://www.honor.com/global/phones/honor-600-pro/", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

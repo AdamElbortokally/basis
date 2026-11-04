@@ -486,8 +486,13 @@ const phone: PhoneData = {
     frame: "#5A5E4A",
     back: "#6E7258",
     backAccent: "#3A3D30",
-    camera: "island-3",
-    screen: ["#1E2A1F", "#5E7A4E", "#C9D8B0"],
+    camera: "generic",
+    lenses: 3,
+    form: "fold",
+    colour: "Olive",
+    screen: ["#1E2A1F","#5E7A4E","#C9D8B0"],
+    verified: { lenses: { url: "https://store.google.com/us/product/pixel_11_pro_fold_specs?hl=en-US", checked: "2026-10" }, dims: null, colour: { url: "https://store.google.com/us/product/pixel_11_pro_fold_specs?hl=en-US", checked: "2026-10" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; official dimensions are not in the data, so a default proportion is used; hinge and cover-screen placement follow a generic fold form, not an official drawing.",
   },
 };
 

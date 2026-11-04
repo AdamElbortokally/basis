@@ -423,8 +423,13 @@ const phone: PhoneData = {
     frame: "#5A3E33",
     back: "#8A5B48",
     backAccent: "#6B4334",
-    camera: "island-3",
-    screen: ["#1A100C", "#7A4A36", "#F0D2C2"],
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 157.52, w: 74.33, d: 7.4 },
+    colour: "Sandalwood Brown",
+    screen: ["#1A100C","#7A4A36","#F0D2C2"],
+    verified: { lenses: { url: "https://www.vivo.com/sa/products/v70", checked: "2026-11-04" }, dims: { url: "https://www.vivo.com/sa/products/param/v70", checked: "2026-10" }, colour: { url: "https://www.vivo.com/sa/products/v70", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

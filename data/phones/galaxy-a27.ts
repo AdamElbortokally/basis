@@ -440,11 +440,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#2A2C31",
-    back: "#1E2024",
-    backAccent: "#3A3D44",
-    camera: "pill-vertical",
-    screen: ["#10151F", "#3B4F7A", "#AFC2E4"],
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 162.4, w: 78.2, d: 7.8 },
+    screen: ["#10151F","#3B4F7A","#AFC2E4"],
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-a27-5g-immersive-display-awesome-intelligence-more-users/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-a27-5g-immersive-display-awesome-intelligence-more-users/", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

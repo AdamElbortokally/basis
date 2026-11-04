@@ -469,12 +469,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-11",
   illustration: {
-    frame: "#B9B3A6",
-    back: "#E8E2D4",
-    backAccent: "#C9C1AE",
-    camera: "island-3",
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
     lenses: 2,
-    screen: ["#1A1A22", "#7A5A3A", "#F0D9B8"],
+    dims: { h: 156, w: 74.7, d: 7.8 },
+    screen: ["#1A1A22","#7A5A3A","#F0D9B8"],
+    verified: { lenses: { url: "https://www.honor.com/global/phones/honor-600/", checked: "2026-10" }, dims: { url: "https://www.honor.com/global/phones/honor-600/spec/", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

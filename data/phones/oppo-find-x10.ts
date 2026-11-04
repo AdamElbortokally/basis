@@ -508,8 +508,12 @@ const phone: PhoneData = {
     frame: "#C9A08A",
     back: "#E3B9A3",
     backAccent: "#B58670",
-    camera: "island-3",
-    screen: ["#1A1410", "#7A5A3A", "#E8C9A0"],
+    camera: "generic",
+    lenses: 3,
+    colour: "Glow Coral",
+    screen: ["#1A1410","#7A5A3A","#E8C9A0"],
+    verified: { lenses: { url: "https://www.oppo.com/uk/articles/find-x10-series/oppo-find-x10-vs-find-x10-pro-max/", checked: "2026-10" }, dims: null, colour: { url: "https://www.oppo.com/en/smartphones/series-find-x/find-x10/", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; official dimensions are not in the data, so a default proportion is used.",
   },
 };
 

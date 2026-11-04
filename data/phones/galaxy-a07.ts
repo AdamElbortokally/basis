@@ -425,9 +425,13 @@ const phone: PhoneData = {
     frame: "#B8AED0",
     back: "#C9BFE2",
     backAccent: "#A397C2",
-    camera: "pill-vertical",
+    camera: "generic",
     lenses: 2,
-    screen: ["#14121C", "#5A4E80", "#D8CFEE"],
+    dims: { h: 167.4, w: 77.4, d: 7.6 },
+    colour: "Light Violet",
+    screen: ["#14121C","#5A4E80","#D8CFEE"],
+    verified: { lenses: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-04" }, dims: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-04" }, colour: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-04" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

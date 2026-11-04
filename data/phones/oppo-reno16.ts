@@ -463,11 +463,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#C9C3D8",
-    back: "#B6A6D6",
-    backAccent: "#8F7DB5",
-    camera: "island-3",
-    screen: ["#16122A", "#6A4E9A", "#D9C9F2"],
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 151.21, w: 72.42, d: 8.22 },
+    screen: ["#16122A","#6A4E9A","#D9C9F2"],
+    verified: { lenses: { url: "https://www.oppo.com/ae/smartphones/series-reno/reno16/specs/", checked: "2026-11-04" }, dims: { url: "https://www.oppo.com/ae/smartphones/series-reno/reno16/specs/", checked: "2026-11-04" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

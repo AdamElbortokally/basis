@@ -447,11 +447,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#3A4458",
-    back: "#5D7299",
-    backAccent: "#3D4E6E",
-    camera: "island-3",
-    screen: ["#0F1626", "#3F5F99", "#C8D6F0"],
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 157.6, w: 75.2, d: 8.17 },
+    screen: ["#0F1626","#3F5F99","#C8D6F0"],
+    verified: { lenses: { url: "https://www.mi.com/global/product/xiaomi-17t/", checked: "2026-10" }, dims: { url: "https://www.mi.com/global/product/xiaomi-17t/specs/", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

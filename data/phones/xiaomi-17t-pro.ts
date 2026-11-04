@@ -439,11 +439,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#26283A",
-    back: "#3A3560",
-    backAccent: "#252142",
-    camera: "island-3",
-    screen: ["#0F0E1E", "#4A3F86", "#CFC6F2"],
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
+    lenses: 3,
+    dims: { h: 162.2, w: 77.5, d: 8.25 },
+    screen: ["#0F0E1E","#4A3F86","#CFC6F2"],
+    verified: { lenses: { url: "https://www.mi.com/global/product/xiaomi-17t-pro/", checked: "2026-10" }, dims: { url: "https://www.mi.com/global/product/xiaomi-17t-pro/specs/", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 

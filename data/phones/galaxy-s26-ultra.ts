@@ -511,9 +511,13 @@ const phone: PhoneData = {
     frame: "#5A5878",
     back: "#4B4868",
     backAccent: "#3A3854",
-    camera: "corner-square",
+    camera: "generic",
     lenses: 4,
-    screen: ["#1E1B3A", "#4A3F7A", "#A99BD8"],
+    dims: { h: 163.6, w: 78.1, d: 7.9 },
+    colour: "Cobalt Violet",
+    screen: ["#1E1B3A","#4A3F7A","#A99BD8"],
+    verified: { lenses: { url: "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/", checked: "2026-10" }, colour: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/", checked: "2026-10" }, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
   },
 };
 

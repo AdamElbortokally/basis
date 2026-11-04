@@ -431,12 +431,15 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#B9B3C9",
-    back: "#C9C2DA",
-    backAccent: "#9C93B4",
+    frame: "#7C8288",
+    back: "#A3A8AD",
+    backAccent: "#8A9096",
+    camera: "generic",
     lenses: 2,
-    camera: "pill-horizontal",
-    screen: ["#2C2342", "#7A6AA8", "#D5CCEB"],
+    dims: { h: 153.9, w: 73, d: 9 },
+    screen: ["#2C2342","#7A6AA8","#D5CCEB"],
+    verified: { lenses: { url: "https://store.google.com/us/product/pixel_10a_specs?hl=en-US", checked: "2026-10" }, dims: { url: "https://www.gsmarena.com/google_pixel_10a_5g-14474.php", checked: "2026-10" }, colour: null, layout: null },
+    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
   },
 };
 
