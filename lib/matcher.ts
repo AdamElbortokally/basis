@@ -9,6 +9,7 @@
 // for the area it would lose on, and one gap doesn't knock an otherwise strong phone out.
 
 import { t, type Locale } from "./i18n.ts";
+import { availabilityOf } from "./availability.ts";
 import { MARKETS, localPrices, money, officialListing, type Market } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
 import { MIN_COVERAGE, scorePhone } from "./scoring.ts";
@@ -63,6 +64,11 @@ export interface MatchFilters {
   maxWeightG?: number;
   /** Only phones with an official brand-store page Basis tracks in this market (data/price-sources.ts). */
   officialIn?: Market;
+  /**
+   * Only phones Basis has confirmed as officially sold in this market (data/availability.ts). Phones whose
+   * status is unknown are left out too, and the reason says "not confirmed", not "not sold".
+   */
+  officialSaleIn?: Market;
 }
 
 /** First number in a listed size/weight string, e.g. "6.78-inch LTPO" → 6.78, "211 g (…)" → 211. */
@@ -107,7 +113,14 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}, lo
     else if (filters.excludeBrands?.includes(brand)) filteredOut.push({ phone, reason: t(locale, "you excluded {brand}", { brand: phone.identity.brand }) });
     else if (filters.officialIn && !officialListing(phone.identity.slug, filters.officialIn))
       filteredOut.push({ phone, reason: t(locale, "no official listing found in {country}", { country: t(locale, MARKETS[filters.officialIn].name) }) });
-    else if (filters.budgetLocal && local(phone, filters.budgetLocal.currency)) {
+    else if (filters.officialSaleIn && availabilityOf(phone.identity.slug, filters.officialSaleIn).status !== "official") {
+      const country = t(locale, MARKETS[filters.officialSaleIn].name);
+      const status = availabilityOf(phone.identity.slug, filters.officialSaleIn).status;
+      filteredOut.push({
+        phone,
+        reason: status === "not-sold" ? t(locale, "not officially sold in {country}", { country }) : t(locale, "official sale in {country} not confirmed", { country }),
+      });
+    } else if (filters.budgetLocal && local(phone, filters.budgetLocal.currency)) {
       const lp = local(phone, filters.budgetLocal.currency)!;
       if (lp.price > filters.budgetLocal.amount)
         filteredOut.push({

@@ -35,6 +35,11 @@ function FilterChips({ filters, onChange }: { filters: MatchFilters; onChange: (
       label: t(locale, "official listing in {country}", { country: t(locale, MARKETS[filters.officialIn].name) }),
       drop: () => ({ ...filters, officialIn: undefined }),
     });
+  if (filters.officialSaleIn)
+    chips.push({
+      label: t(locale, "officially sold in {country} (confirmed)", { country: t(locale, MARKETS[filters.officialSaleIn].name) }),
+      drop: () => ({ ...filters, officialSaleIn: undefined }),
+    });
   if (filters.brands?.length) chips.push({ label: t(locale, "only {brands}", { brands: list(locale, filters.brands) }), drop: () => ({ ...filters, brands: undefined }) });
   if (filters.excludeBrands?.length)
     chips.push({ label: t(locale, "not {brands}", { brands: list(locale, filters.excludeBrands) }), drop: () => ({ ...filters, excludeBrands: undefined }) });
@@ -77,7 +82,7 @@ export function AnswerCard({
   const locale = useLocale();
   const chosen = (Object.entries(selection) as [PriorityId, number][]).filter(([, w]) => w > 0);
   const result = useMemo(() => matchPhones(phones, selection, filters, locale), [phones, selection, filters, locale]);
-  const hasFilters = !!(filters.maxPriceUSD || filters.maxDisplayIn || filters.minDisplayIn || filters.maxWeightG || filters.brands?.length || filters.excludeBrands?.length || filters.officialIn);
+  const hasFilters = !!(filters.maxPriceUSD || filters.maxDisplayIn || filters.minDisplayIn || filters.maxWeightG || filters.brands?.length || filters.excludeBrands?.length || filters.officialIn || filters.officialSaleIn);
   const phoneHref = (p: PhoneData) => href(locale, `/phones/${p.identity.slug}/`);
   const q = (s: string) => (locale === "ar" ? `«${s}»` : `“${s}”`);
 

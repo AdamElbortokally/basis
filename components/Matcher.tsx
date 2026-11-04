@@ -86,6 +86,7 @@ function Segmented({
     </div>
   );
 }
+import { OfficialSaleToggle, useSaleMarket } from "./OfficialSaleToggle.tsx";
 
 export function Matcher({
   phones,
@@ -104,13 +105,16 @@ export function Matcher({
   const [filters, setFilters] = useState<MatchFilters>({});
   const [officialIn, setOfficialIn] = useState<Market | undefined>(undefined);
   // The text box and sliders replace `filters` wholesale; the store-listing choice is its own control and survives that.
-  const answerFilters = useMemo(() => (officialIn ? { ...filters, officialIn } : filters), [filters, officialIn]);
+  const [onlyOfficial, setOnlyOfficial] = useState(false);
+  const saleMarket = useSaleMarket();
+  const officialSaleIn = onlyOfficial && saleMarket ? saleMarket : undefined;
+  const answerFilters = useMemo(() => ({ ...filters, ...(officialIn ? { officialIn } : {}), ...(officialSaleIn ? { officialSaleIn } : {}) }), [filters, officialIn, officialSaleIn]);
   const [triggers, setTriggers] = useState<Partial<Record<PriorityId, string>>>({});
   const [tuneOpen, setTuneOpen] = useState(false);
   const [adjusted, setAdjusted] = useState(false);
   const chosen = PRIORITY_IDS.filter((id) => (sel[id] ?? 0) > 0);
   const focus = focusSlug ? phones.find((p) => p.identity.slug === focusSlug) : undefined;
-  const { ranked, unscored, filteredOut } = useMemo(() => matchPhones(phones, sel, focus ? {} : filters, locale), [phones, sel, filters, focus, locale]);
+  const { ranked, unscored, filteredOut } = useMemo(() => matchPhones(phones, sel, focus ? {} : { ...filters, ...(officialSaleIn ? { officialSaleIn } : {}) }, locale), [phones, sel, filters, officialSaleIn, focus, locale]);
   const focusScores = useMemo(() => (focus ? scorePhone(focus, "class") : null), [focus]);
   const lead = focus ? ranked.find((r) => r.phone.identity.slug === focusSlug) : ranked[0];
   const others = ranked.filter((r) => r !== lead).slice(0, 3);
@@ -178,14 +182,18 @@ export function Matcher({
               onChange={(v) => setOfficialIn(MARKET_OPTIONS.find((o) => o.value === v)?.market)}
             />
           </div>
+          <div className="prio-row official-row">
+            <OfficialSaleToggle checked={onlyOfficial} onChange={setOnlyOfficial} />
+          </div>
           <AnswerCard
             phones={phones}
             selection={sel}
             filters={answerFilters}
             triggers={triggers}
-            onFiltersChange={({ officialIn: market, ...rest }) => {
+            onFiltersChange={({ officialIn: market, officialSaleIn: sale, ...rest }) => {
               setFilters(rest);
               setOfficialIn(market);
+              if (!sale) setOnlyOfficial(false);
             }}
           />
         </NeedFinder>

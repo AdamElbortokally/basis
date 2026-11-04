@@ -24,6 +24,7 @@ import { rawMeta } from "../lib/meta.ts";
 import { phoneText } from "../lib/seo.ts";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
 import { COUNTRIES, MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
+import { availabilityOf, availabilityText } from "../lib/availability.ts";
 import { sellerLinks } from "../data/sellers.ts";
 import { rich } from "../lib/rich.tsx";
 import { MIN_COVERAGE, classOf, scorePhone } from "../lib/scoring.ts";
@@ -239,19 +240,30 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                       <div key={m}>
                         <b>{T(MARKETS[m].name)}</b>
                         {(() => {
-                          // Availability comes only from the official store pages Basis checks, never from notes.
+                          // Official sale comes only from data/availability.ts (sources opened and dated); unknown is not "not sold".
+                          const av = availabilityOf(p.identity.slug, m);
+                          const line = availabilityText(av.status, m, locale);
                           const listing = officialListing(p.identity.slug, m);
-                          const text = listingText(p, m, locale, (d) => formatDate(d, locale));
                           return (
-                            <small className={`listing-line${listing ? " listed" : ""}`}>
+                            <>
+                              <small className={`listing-line${av.status === "official" ? " listed" : ""}`}>
+                                {av.url ? (
+                                  <a href={av.url} target="_blank" rel="noopener noreferrer">
+                                    {line}
+                                  </a>
+                                ) : (
+                                  line
+                                )}
+                                {av.checked ? ` (${T("checked {date}", { date: formatDate(av.checked, locale) })})` : ""}
+                              </small>
                               {listing ? (
-                                <a href={listing.url} target="_blank" rel="noopener noreferrer">
-                                  {text}
-                                </a>
-                              ) : (
-                                text
-                              )}
-                            </small>
+                                <small className="listing-line listed">
+                                  <a href={listing.url} target="_blank" rel="noopener noreferrer">
+                                    {listingText(p, m, locale, (d) => formatDate(d, locale))}
+                                  </a>
+                                </small>
+                              ) : null}
+                            </>
                           );
                         })()}
                         {list.length ? (

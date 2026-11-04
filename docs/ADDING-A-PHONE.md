@@ -79,3 +79,7 @@ New UI text in code goes through `t(locale, "English")` (or `msg("English")` for
 ## SEO
 
 The phone's page title and description are generated from the data (`lib/seo.ts`), so there is nothing to type, but the verdict headline becomes the meta description: make it specific and unique to this phone (the build fails on duplicates). Run `npm run validate`; `scripts/check-seo.ts` checks titles and descriptions for the new phone in both languages. See "SEO" in `docs/UPDATING.md`.
+
+## Availability in Egypt and Saudi Arabia
+
+`data/availability.ts` records whether each phone is officially sold in Egypt (`eg`) and Saudi Arabia (`sa`). A phone with no entry is "unknown", which is not "not sold". Use "official" only for a tracked store page in `data/price-sources.ts` (then the entry must match it) or a product page you opened on the brand's own country site (URL and date required). Use "not-sold" only when the brand's country site was opened, lists its range and clearly lacks the model (say so in `note`), and "grey-import" only with a cited source. `scripts/validate.ts` enforces the shape. Re-open the pages when reviewing a phone.
