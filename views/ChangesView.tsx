@@ -3,7 +3,7 @@ import { ChangesFilter } from "../components/ChangesFilter.tsx";
 import { CHANGELOG } from "../data/changelog.ts";
 import { KINDS, searchText, type Kind } from "../lib/changes-filter.ts";
 import type { ChangeEntry, ScoreMove } from "../lib/changelog.ts";
-import { changesNewestFirst, direction, entryTitle, factorMoveText, scoreMoveText, scoreValueText, typeLabel } from "../lib/changelog-text.ts";
+import { changesNewestFirst, direction, entryTitle, factorMoveText, fieldName, scoreMoveText, scoreText, scoreValueText, typeLabel } from "../lib/changelog-text.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { formatDate, getPhone } from "../lib/phones.ts";
@@ -21,13 +21,43 @@ const KIND_LABEL: Record<Kind, (locale: Locale) => string> = {
   removed: (l) => t(l, "Removed"),
 };
 
+/** One score move as a small visual: field, "from ▸ to", a tiny bar with the moved stretch marked, and the delta. The sentence stays for screen readers. */
+function Move({ locale, s }: { locale: Locale; s: ScoreMove }) {
+  const full = s.field === "coverage" ? 100 : 10;
+  const both = s.from !== null && s.to !== null;
+  const lo = both ? Math.min(s.from as number, s.to as number) : 0;
+  const diff = both ? (s.to as number) - (s.from as number) : 0;
+  const pct = (n: number) => `${Math.max(0, Math.min(100, (n / full) * 100))}%`;
+  const deltaText = both ? `${diff > 0 ? "+" : diff < 0 ? "−" : "±"}${Math.abs(diff).toFixed(s.field === "coverage" ? 0 : 1)}${s.field === "coverage" ? "%" : ""}` : "";
+  return (
+    <>
+      <span className="visually-hidden">{scoreMoveText(locale, s)}</span>
+      <span className="mv-visual" aria-hidden="true">
+        <span className="mv-field">{fieldName(locale, s.field)}</span>
+        <span className="mv-fig">
+          {scoreText(locale, s.field, s.from)} <i className="mv-arrow">▸</i> <b>{scoreText(locale, s.field, s.to)}</b>
+        </span>
+        {both ? (
+          <>
+            <span className="mv-bar">
+              <u className="mv-base" style={{ width: pct(lo) }} />
+              <u className="mv-gap" style={{ insetInlineStart: pct(lo), width: pct(Math.abs(diff)) }} />
+            </span>
+            <span className="mv-delta">{deltaText}</span>
+          </>
+        ) : null}
+      </span>
+    </>
+  );
+}
+
 function Moves({ locale, scores, startOnly }: { locale: Locale; scores: ScoreMove[]; startOnly?: boolean }) {
   if (!scores.length) return null;
   return (
-    <ul className="change-scores">
+    <ul className={`change-scores${startOnly ? "" : " change-moves"}`}>
       {scores.map((s) => (
         <li key={s.field} className={startOnly ? "" : `move-${direction(s)}`}>
-          {startOnly ? scoreValueText(locale, s) : scoreMoveText(locale, s)}
+          {startOnly ? scoreValueText(locale, s) : <Move locale={locale} s={s} />}
         </li>
       ))}
     </ul>
@@ -96,7 +126,7 @@ export function ChangesView({ locale }: { locale: Locale }) {
   return (
     <>
       <BreadcrumbLd locale={locale} trail={["/changes/"]} />
-      <section className="page-head section-shell">
+      <section className="page-head page-head-tight section-shell">
         <p className="eyebrow">{t(locale, "What changed")}</p>
         <h1>{t(locale, "Every score that moved, and why.")}</h1>
         <p className="lede">
