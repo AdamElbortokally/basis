@@ -155,6 +155,21 @@ for (const id of PRIORITY_IDS) {
 // Different priorities must be able to produce different winners (no single phone always wins).
 const winners = new Set(PRIORITY_IDS.filter((id) => id !== "ai").map((id) => matchPhones(phones, { [id]: 3 }).ranked[0].phone.identity.slug));
 assert.ok(winners.size >= 3, `only ${winners.size} distinct winners across priorities`);
+// Ties: equal rounded percentages are ordered by the unrounded fit, then evidence, then name, never by file order.
+{
+  const sel = { battery: 3, photography: 1 } as const;
+  const res = matchPhones(phones, sel).ranked;
+  for (let i = 1; i < res.length; i++) {
+    const a = res[i - 1], b = res[i];
+    assert.ok(a.exactFit >= b.exactFit - 1e-9, "ranked by the unrounded fit");
+    assert.equal(a.fit, Math.round(a.exactFit), "the shown % is the rounded exact fit");
+  }
+  const reversed = matchPhones([...phones].reverse(), sel).ranked.map((r) => r.phone.identity.slug);
+  assert.deepEqual(reversed, res.map((r) => r.phone.identity.slug), "order does not depend on the order of the phone files");
+  const ai = matchPhones([...phones].reverse(), { ai: 3 }).ranked.map((r) => r.phone.identity.slug);
+  assert.deepEqual(ai, matchPhones(phones, { ai: 3 }).ranked.map((r) => r.phone.identity.slug), "all-zero results are in a stable order too");
+  console.log("✓ matcher ties: unrounded fit, then evidence, then name; independent of file order");
+}
 console.log(`✓ provisional rule: scores under ${MIN_COVERAGE}% coverage never rank, win comparisons or build the overall score`);
 
 // 6. Pair URLs are stable: alphabetical and unique.
