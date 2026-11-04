@@ -6,6 +6,7 @@ import { Price } from "../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/Scores.tsx";
 import { TermText } from "../components/Term.tsx";
 import { Usd } from "../components/Usd.tsx";
+import { WhatChanged } from "../components/WhatChanged.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
 import { WatchTests } from "../components/WatchTests.tsx";
 import { ranksOf } from "../lib/best-for.ts";
@@ -530,6 +531,14 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           </div>
         </div>
       </section>
+
+      {base.identity.predecessor ? (
+        <WhatChanged
+          phone={p}
+          locale={locale}
+          compareHref={localUrl(compareUrl(phones.find((o) => o.identity.slug === base.identity.predecessor) ?? base, base))}
+        />
+      ) : null}
 
       <section className="section section-shell" aria-labelledby="verdict-title">
         <div className="split">

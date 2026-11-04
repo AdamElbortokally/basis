@@ -116,7 +116,7 @@ export interface Change {
 }
 
 const pct = (a: number, b: number) => Math.round((100 * (b - a)) / a);
-const sensor = (x: number, locale: Locale) =>
+export const sensor = (x: number, locale: Locale) =>
   x >= 0.995 ? t(locale, "1-inch") : t(locale, "1/{n}-inch", { n: (1 / x).toFixed(2).replace(/\.?0+$/, "") });
 const hm = (h: number, locale: Locale) =>
   t(locale, "{h}h {m}m", { h: String(Math.floor(h)), m: String(Math.round((h % 1) * 60)).padStart(2, "0") });

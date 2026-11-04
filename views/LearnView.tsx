@@ -64,6 +64,22 @@ export function LearnView({ locale }: { locale: Locale }) {
         </section>
       ))}
 
+      <section className="section section-shell" aria-labelledby="learn-analysis">
+        <div className="section-heading" style={{ marginBottom: 24 }}>
+          <p className="eyebrow">{T("Analysis")}</p>
+          <h2 id="learn-analysis">{T("From Basis's own data")}</h2>
+        </div>
+        <div className="tools-grid learn-grid">
+          <a className="tool lift learn-card" href={href(locale, "/learn/memory-squeeze/")}>
+            <b>{T("The 2026 memory squeeze: which phones gave you less")}</b>
+            <span>{T("Phones that launched with less RAM, storage or charging speed than the model they replaced.")}</span>
+            <small>
+              {T("Generated from the data")} <span aria-hidden="true">{a}</span>
+            </small>
+          </a>
+        </div>
+      </section>
+
       <section className="section section-shell" style={{ paddingBottom: 80 }}>
         <p className="fine-print" style={{ fontSize: 14 }}>
           {rich(locale, "Short definitions live in the {glossary}. How every factor is rated and weighted is in the {methodology}.", {

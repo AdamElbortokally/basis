@@ -3,6 +3,7 @@ import type { PhoneData } from "../../lib/types.ts";
 const phone: PhoneData = {
   identity: {
     slug: "pixel-11-pro",
+    predecessor: "pixel-10-pro",
     brand: "Google",
     model: "Pixel 11 Pro",
     announced: "2026-08-12",

@@ -207,6 +207,19 @@ for (const p of phones) {
   }
 }
 
+// Predecessors: a real, earlier phone of the same brand on Basis, never itself, no loops.
+for (const p of phones) {
+  const pre = p.identity.predecessor;
+  if (pre === undefined) continue;
+  const old = phones.find((o) => o.identity.slug === pre);
+  if (!old) err(p.identity.slug, `identity.predecessor "${pre}" is not a phone on Basis`);
+  else {
+    if (old.identity.brand !== p.identity.brand) err(p.identity.slug, `predecessor ${pre} is a different brand`);
+    if (old.identity.released >= p.identity.released) err(p.identity.slug, `predecessor ${pre} was not released earlier`);
+    if (old.identity.predecessor === p.identity.slug) err(p.identity.slug, `predecessor ${pre} points back at this phone`);
+  }
+}
+
 // Local prices: official stores only — the phone's own brand's store — right currency for the market,
 // real dates, known phones.
 {

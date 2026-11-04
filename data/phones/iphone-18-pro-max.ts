@@ -3,6 +3,7 @@ import type { PhoneData } from "../../lib/types.ts";
 const phone: PhoneData = {
   identity: {
     slug: "iphone-18-pro-max",
+    predecessor: "iphone-17-pro-max",
     brand: "Apple",
     model: "iPhone 18 Pro Max",
     announced: "2026-09-09",

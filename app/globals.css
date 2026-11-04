@@ -794,3 +794,9 @@ td .learn-more{text-decoration:none}
 :root{--shell:clamp(1240px,78vw,1760px)}
 .section-shell{max-width:var(--shell)}
 .method-grid{max-width:calc(var(--shell) * .87)}
+
+.what-changed .sw-grid{margin-top:20px}
+.what-changed ul{padding-inline-start:20px}
+.memory-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin:24px 0}
+.memory-card ul{padding-inline-start:18px;margin:10px 0 0;font-size:14px}
+.memory-card small{display:block;color:var(--muted);margin-bottom:8px}
