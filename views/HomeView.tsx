@@ -1,5 +1,6 @@
 import { JsonLd } from "../components/JsonLd.tsx";
 import { Advisor } from "../components/Advisor.tsx";
+import { HomeDepth } from "../components/HomeDepth.tsx";
 import { Cinematic } from "../components/cine/Cinematic.tsx";
 import { ConsequenceCards } from "../components/ConsequenceCards.tsx";
 import { MatcherLoader } from "../components/PhoneData.tsx";
@@ -43,7 +44,17 @@ export function HomeView({ locale }: { locale: Locale }) {
       <JsonLd data={homeLd(locale)} />
       <Cinematic locale={locale} />
 
-      <section className="section section-shell" aria-labelledby="problem-title">
+      {/* Everything after the tour sits on one layer: the seam, the afterglow and the depth reveals are CSS keyed to .home-site (end of app/themes.css). */}
+      <div className="home-site">
+      <HomeDepth />
+      <div className="threshold" aria-hidden="true" />
+      <div className="depth-rail" aria-hidden="true">
+        <i />
+        <span className="dr-l dr-intro">{t(locale, "Intro")}</span>
+        <span className="dr-l dr-site">{t(locale, "The site")}</span>
+      </div>
+
+      <section className="section section-shell plane" data-rv aria-labelledby="problem-title">
         <div className="problem">
           <h2 id="problem-title">{t(locale, "Specs tell you what exists. They don't tell you what it changes.")}</h2>
           <p>
@@ -56,7 +67,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       <section className="basis-moment section-shell" aria-labelledby="method-title">
-        <div>
+        <div data-rv>
           <p className="eyebrow">{t(locale, "The Basis method")}</p>
           <h2 id="method-title">{t(locale, "Every claim follows the same chain.")}</h2>
         </div>
@@ -71,12 +82,14 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       <section className="section section-shell" aria-labelledby="cq-title">
-        <div className="section-heading" style={{ marginBottom: 32 }}>
+        <div className="section-heading" data-rv style={{ marginBottom: 32 }}>
           <p className="eyebrow">{t(locale, "Spec to consequence")}</p>
           <h2 id="cq-title">{t(locale, "Open a spec. See what it changes.")}</h2>
           <p>{t(locale, "Each card follows one common specification through to its practical effect, and says where the effect stops being reliable.")}</p>
         </div>
-        <ConsequenceCards />
+        <div data-rv>
+          <ConsequenceCards />
+        </div>
         <p style={{ marginTop: 28 }}>
           <a className="text-link" href={href(locale, "/learn/")}>
             {t(locale, "Read the full explainers, with every phone on Basis measured")} <span aria-hidden="true">{arrow(locale)}</span>
@@ -85,7 +98,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       <section className="section section-shell" aria-labelledby="tools-title">
-        <div className="section-heading" style={{ marginBottom: 32 }}>
+        <div className="section-heading" data-rv style={{ marginBottom: 32 }}>
           <p className="eyebrow">{t(locale, "Ways to decide")}</p>
           <h2 id="tools-title">{t(locale, "Tools that start from you, not the spec sheet.")}</h2>
         </div>
@@ -100,7 +113,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       <section className="section section-shell" aria-labelledby="featured-title">
-        <div className="section-heading" style={{ marginBottom: 32 }}>
+        <div className="section-heading" data-rv style={{ marginBottom: 32 }}>
           <p className="eyebrow">{t(locale, "Featured phones")}</p>
           <h2 id="featured-title">{t(locale, "Read a phone in two minutes.")}</h2>
           <p>{t(locale, "The verdict up top for buyers. The factors, sources and formulas underneath for anyone who wants to check the work.")}</p>
@@ -159,7 +172,7 @@ export function HomeView({ locale }: { locale: Locale }) {
               </a>
             </p>
           </div>
-          <div className="matcher-panel">
+          <div className="matcher-panel" data-rv>
             <MatcherLoader />
           </div>
         </div>
@@ -184,6 +197,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           </p>
         </div>
       </section>
+      </div>
     </>
   );
 }

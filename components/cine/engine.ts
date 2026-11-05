@@ -1009,7 +1009,8 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     [0.59, -121],
     [0.77, -121],
     [0.84, -155],
-    [1, -155],
+    [0.93, -155],
+    [1, -147] /* the camera eases back at the very end, so the scene recedes into depth as the site rises in (CLAUDE.md, "Threshold") */,
   ];
   function camZ(p) {
     for (let i = 0; i < KF.length - 1; i++) {
@@ -1125,6 +1126,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     useComposer = !!composer;
     renderer.toneMapping = useComposer ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
     root.dataset.post = useComposer ? "1" : "0";
+    document.documentElement.dataset.lite = isOn ? "1" : "0"; /* the threshold and depth reveals below the tour read this */
     const b = $('[data-cn="lite"]');
     b.setAttribute("aria-pressed", isOn ? "true" : "false");
     b.textContent = isOn ? cfg.text.liteOn : cfg.text.lite;
