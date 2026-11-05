@@ -62,6 +62,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-us-product-page",
+      name: "Samsung US - Galaxy A17 5G product page (back and front pictures, viewed)",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/us/smartphones/galaxy-a17-5g/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout, by looking at the hero picture (black phone, back and front). No figure is taken from it.",
+    },
+    {
       id: "samsung-newsroom-us",
       name: "Samsung Newsroom US — Samsung welcomes Galaxy A17 5G and Galaxy Tab A11+",
       publisher: "Samsung",
@@ -402,12 +411,27 @@ const phone: PhoneData = {
     frame: "#7C8288",
     back: "#A3A8AD",
     backAccent: "#8A9096",
-    camera: "generic",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.08, dy: 0.025, w: 0.27, h: 0.3,
+      lenses: [
+        { x: 0.5, y: 0.22, r: 0.09, ring: "single" },
+        { x: 0.5, y: 0.5, r: 0.09, ring: "single" },
+        { x: 0.5, y: 0.8, r: 0.09, ring: "single" },
+      ],
+      extras: [
+        { kind: "flash", x: 1.22, y: 0.3, r: 0.024 },
+      ],
+    },
+    front: { style: "notch", x: 0.5, w: 0.06 },
+    body: { radius: 0.10, bezel: 0.05, edge: "flat" },
     lenses: 3,
     dims: { h: 164.4, w: 77.9, d: 7.5 },
     screen: ["#101A2B","#3A5F99","#B8CDEB"],
-    verified: { lenses: { url: "https://news.samsung.com/us/samsung-welcomes-galaxy-a17-5g-galaxy-tab-a11-galaxy-ecosystem/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-welcomes-galaxy-a17-5g-galaxy-tab-a11-galaxy-ecosystem/", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-welcomes-galaxy-a17-5g-galaxy-tab-a11-galaxy-ecosystem/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-welcomes-galaxy-a17-5g-galaxy-tab-a11-galaxy-ecosystem/", checked: "2026-10" }, colour: null,
+      layout: { url: "https://www.samsung.com/us/smartphones/galaxy-a17-5g/", checked: "2026-11-05", method: "visual", seen: "Hero back view of a black phone: a narrow raised vertical pill at the top left holding three round lenses in a column and a small flash dot to the right of the top lens." },
+      front: { url: "https://www.samsung.com/us/smartphones/galaxy-a17-5g/", checked: "2026-11-05", method: "visual", seen: "Hero front view: a small teardrop notch centred at the top with fairly thick bezels and a visible chin." },
+      body: { url: "https://www.samsung.com/us/smartphones/galaxy-a17-5g/", checked: "2026-11-05", method: "visual", seen: "Rounded corners and a flat frame with a thicker bezel than the Galaxy S or A5x/A3x series; estimated by eye from angled pictures." } },
+    note: "Layout, front camera and body were checked by looking at the hero picture on Samsung's US Galaxy A17 5G product page (2026-11-05, visual) and drawn as original art; fractions are estimated by eye from an angled picture. The page text opened did not name the colours, so the body colour stays neutral grey even though the pictured phone is black. Side keys are not drawn.",
   },
 };
 

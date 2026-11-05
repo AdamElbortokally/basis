@@ -561,16 +561,31 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#B9C6D3",
-    back: "#A9C3DC",
-    backAccent: "#8FAACB",
-    camera: "generic",
+    frame: "#C3C4C8",
+    back: "#A9AAAE",
+    backAccent: "#8E8F94",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.057, dy: 0.017, w: 0.25, h: 0.335,
+      lenses: [
+        { x: 0.5, y: 0.2, r: 0.098, ring: "single" },
+        { x: 0.5, y: 0.51, r: 0.098, ring: "single" },
+        { x: 0.5, y: 0.82, r: 0.098, ring: "single" },
+      ],
+      extras: [
+        { kind: "flash", x: 1.31, y: 0.35, r: 0.024 },
+      ],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.04 },
+    body: { radius: 0.09, bezel: 0.03, edge: "flat", keys: [{ side: "right", y: 0.2, len: 0.05 }, { side: "right", y: 0.4, len: 0.08 }] },
     lenses: 3,
     dims: { h: 149.6, w: 71.7, d: 7.2 },
-    colour: "Sky Blue",
+    colour: "Silver Shadow",
     screen: ["#0E1B3A","#3A5BA0","#9DB8E6"],
-    verified: { lenses: { url: "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet", checked: "2026-10" }, dims: { url: "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet", checked: "2026-10" }, colour: { url: "https://samsungmobilepress.com/articles/samsung-unveils-galaxy-s26-series-intuitive-galaxy-ai", checked: "2026-10" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
+    verified: { lenses: { url: "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet", checked: "2026-10" }, dims: { url: "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet", checked: "2026-10" }, colour: { url: "https://www.samsung.com/us/smartphones/galaxy-s26/", checked: "2026-11-05", method: "visual", seen: "Colour picker on the page lists Silver Shadow, Pink Gold, Cobalt Violet, Sky Blue, Black and White; the straight back view shown first is grey (Silver Shadow)." },
+      layout: { url: "https://www.samsung.com/us/smartphones/galaxy-s26/", checked: "2026-11-05", method: "visual", seen: "Straight back view: a raised tall pill outline at the top left holding three equal round lenses in a column, one small flash dot to the right between the top two lenses; no other windows." },
+      front: { url: "https://www.samsung.com/us/smartphones/galaxy-s26/", checked: "2026-11-05", method: "visual", seen: "Front view in the page's screen section: one small round punch-hole camera centred at the top of a flat screen with thin even bezels." },
+      body: { url: "https://www.samsung.com/us/smartphones/galaxy-s26/", checked: "2026-11-05", method: "visual", seen: "Fairly rounded corners, flat edges and thin bezels; two short side keys on the right edge (seen as the left edge from the back). Corner radius, bezel and key positions estimated by eye." } },
+    note: "Layout, front camera, body and colour were checked by looking at the pictures on Samsung's US Galaxy S26 | S26+ product page (2026-11-05, visual) and drawn as original art. The straight back view with a 2.09 height-to-width ratio matches the S26 (not the S26+). The page's hero (Cobalt Violet) shows the S26 and S26+ with the same module style, so the S26+ is drawn with the same layout, differing in size and colour. Positions are estimated by eye; the exact hex is approximate.",
   },
 };
 

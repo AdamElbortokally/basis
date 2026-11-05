@@ -425,13 +425,27 @@ const phone: PhoneData = {
     frame: "#B8AED0",
     back: "#C9BFE2",
     backAccent: "#A397C2",
-    camera: "generic",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.1, dy: 0.02, w: 0.29, h: 0.22,
+      lenses: [
+        { x: 0.5, y: 0.27, r: 0.105, ring: "single" },
+        { x: 0.5, y: 0.73, r: 0.105, ring: "single" },
+      ],
+      extras: [
+        { kind: "flash", x: 1.1, y: 0.53, r: 0.028 },
+      ],
+    },
+    front: { style: "notch", x: 0.5, w: 0.07 },
+    body: { radius: 0.10, bezel: 0.045, edge: "flat", finish: "matte" },
     lenses: 2,
     dims: { h: 167.4, w: 77.4, d: 7.6 },
     colour: "Light Violet",
     screen: ["#14121C","#5A4E80","#D8CFEE"],
-    verified: { lenses: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-04" }, dims: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-04" }, colour: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-04" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
+    verified: { lenses: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-04" }, dims: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-04" }, colour: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-05", method: "visual", seen: "The page's design picture shows the phone in black, light violet and green; its title names Light Violet." },
+      layout: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-05", method: "visual", seen: "Straight back view in the design picture: a small raised vertical pill at the top left holding two big round lenses stacked, with a small flash dot just to the right of it; no other windows." },
+      front: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-05", method: "visual", seen: "Front view in the same picture: a small teardrop notch centred at the top, a noticeably thicker bezel and a wider chin." },
+      body: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07-light-violet-64gb-sm-a075flvdmea/", checked: "2026-11-05", method: "visual", seen: "Back has a vertical brushed-stripe satin look, moderately rounded corners and a flat frame; corner radius and bezel estimated by eye. Side keys not drawn." } },
+    note: "Layout, front camera, body and colour were checked by looking at the design picture on Samsung's Saudi Arabia Galaxy A07 page (2026-11-05, visual) and drawn as original art; fractions are estimated by eye and the exact hex is approximate. Side keys were not clear and are not drawn.",
   },
 };
 

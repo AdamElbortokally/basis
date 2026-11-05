@@ -67,6 +67,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-us-product-page",
+      name: "Samsung US - Galaxy S26 | S26+ product page (back, front and colour pictures, viewed)",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/us/smartphones/galaxy-s26/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout and colour, by looking at the page's pictures (Cobalt Violet hero, front view). No figure is taken from it.",
+    },
+    {
       id: "samsung-us-newsroom",
       name: "Samsung US Newsroom — Samsung Unveils Galaxy S26 Series: The Most Intuitive Galaxy AI Phone Yet",
       publisher: "Samsung",
@@ -429,16 +438,31 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#3B3F4A",
-    back: "#5A4E7A",
-    backAccent: "#433A5E",
-    camera: "generic",
+    frame: "#6A67A0",
+    back: "#7C79B3",
+    backAccent: "#5E5B90",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.057, dy: 0.017, w: 0.25, h: 0.335,
+      lenses: [
+        { x: 0.5, y: 0.2, r: 0.098, ring: "single" },
+        { x: 0.5, y: 0.51, r: 0.098, ring: "single" },
+        { x: 0.5, y: 0.82, r: 0.098, ring: "single" },
+      ],
+      extras: [
+        { kind: "flash", x: 1.31, y: 0.35, r: 0.024 },
+      ],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.04 },
+    body: { radius: 0.09, bezel: 0.03, edge: "flat", keys: [{ side: "right", y: 0.2, len: 0.05 }, { side: "right", y: 0.4, len: 0.08 }] },
     lenses: 3,
     dims: { h: 158.4, w: 75.8, d: 7.3 },
     colour: "Cobalt Violet",
     screen: ["#0E1B3A","#3A5BA0","#9DB8E6"],
-    verified: { lenses: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/", checked: "2026-10" }, colour: { url: "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet", checked: "2026-10" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/us/smartphones/galaxy-s26/", checked: "2026-11-05", method: "visual", seen: "Hero picture and the Refined design section show the phone in Cobalt Violet, a mid violet-blue; the page's colour picker lists Cobalt Violet." },
+      layout: { url: "https://www.samsung.com/us/smartphones/galaxy-s26/", checked: "2026-11-05", method: "visual", seen: "Hero back view of the two phones: a raised tall pill outline at the top left with three equal round lenses in a column and a small flash dot to the right between the top two; the S26+ (the larger one) uses the same arrangement as the S26." },
+      front: { url: "https://www.samsung.com/us/smartphones/galaxy-s26/", checked: "2026-11-05", method: "visual", seen: "Front view in the page's screen section: one small round punch-hole camera centred at the top of a flat screen with thin even bezels." },
+      body: { url: "https://www.samsung.com/us/smartphones/galaxy-s26/", checked: "2026-11-05", method: "visual", seen: "Fairly rounded corners, flat edges and thin bezels; two short side keys on the right edge (seen as the left edge from the back). Corner radius, bezel and key positions estimated by eye." } },
+    note: "Layout, front camera, body and colour were checked by looking at the pictures on Samsung's US Galaxy S26 | S26+ product page (2026-11-05, visual) and drawn as original art. The official hero shows the S26 and S26+ with the same module arrangement, so the module is drawn like the S26's (the difference between them is size, via the official dimensions); fractions are estimated by eye from the S26's straight back view, and the exact hex is approximate.",
   },
 };
 
