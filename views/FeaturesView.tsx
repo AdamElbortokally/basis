@@ -16,7 +16,7 @@ export function FeaturesView({ locale }: { locale: Locale }) {
         <p className="eyebrow">{t(locale, "Features")}</p>
         <h1>{t(locale, "Everything Basis can do, in one place.")}</h1>
         <p className="lede">
-          {t(locale, "Each tool and page, with one plain line on what it is for. On any page, the Explore tab at the edge of the screen opens this same list.")}
+          {t(locale, "Each tool and page, with one plain line on what it is for. On any page, Explore in the top bar opens this same list.")}
         </p>
       </section>
       <section className="section-shell features-index" style={{ paddingBottom: 80 }}>

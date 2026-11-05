@@ -1,6 +1,6 @@
 // The feature registry: every tool and page on Basis, in one plain line each, so a visitor can find what
-// exists. It feeds three things that always agree: the "Explore" side panel on every page
-// (components/FeaturesTab.tsx), the /features/ index (views/FeaturesView.tsx) and the build check that every
+// exists. It feeds three things that always agree: the "Explore" menu in the header
+// (components/ExploreMenu.tsx), the /features/ index (views/FeaturesView.tsx) and the build check that every
 // address here exists in the built site (scripts/check-out.ts).
 //
 // Rules for an entry:
