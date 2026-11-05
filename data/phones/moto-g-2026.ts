@@ -403,14 +403,32 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#7C8288",
-    back: "#A3A8AD",
-    backAccent: "#8A9096",
-    camera: "generic",
+    frame: "#34465F",
+    back: "#4A5F80",
+    backAccent: "#3A4D69",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0.02, dy: 0.01, w: 0.57, h: 0.29, radius: 0.2,
+      lenses: [
+        { x: 0.32, y: 0.27, r: 0.112, ring: "single" },
+        { x: 0.32, y: 0.7, r: 0.112, ring: "single" },
+      ],
+      extras: [
+        { kind: "flash", x: 0.72, y: 0.27, r: 0.075 },
+        { kind: "sensor", x: 0.72, y: 0.7, r: 0.075 },
+      ],
+    },
+    body: { radius: 0.1, edge: "flat", finish: "matte", keys: [{ side: "right", y: 0.27, len: 0.11 }, { side: "right", y: 0.41, len: 0.077 }] },
     lenses: 2,
+    colour: "PANTONE Slipstream",
     screen: ["#16181C","#4E5A6B","#B7C2D1"],
-    verified: { lenses: { url: "https://motorolanews.com/meet-the-new-moto-g-and-moto-g-play-designed-for-streaming-snapping-and-staying-powered-up/", checked: "2026-10" }, dims: null, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey; official dimensions are not in the data, so a default proportion is used.",
+    verified: {
+      lenses: { url: "https://motorolanews.com/meet-the-new-moto-g-and-moto-g-play-designed-for-streaming-snapping-and-staying-powered-up/", checked: "2026-10" },
+      dims: null,
+      colour: { url: "https://www.motorola.com/us/en/p/phones/moto-g/moto-g-2026/pmipmhz42mm", checked: "2026-11-05", method: "visual", seen: "The colour picker reads 'PANTONE Slipstream' for the first swatch, a slate blue, and the back picture shows that slate-blue textured back." },
+      layout: { url: "https://www.motorola.com/us/en/p/phones/moto-g/moto-g-2026/pmipmhz42mm", checked: "2026-11-05", method: "visual", seen: "Straight-on back picture: a raised plateau in the body material at the top left (with a rounded inner corner) holding two big metal-ringed lenses stacked on its left, a silver-ringed flash at the top right and a small dark sensor below it; a round Motorola logo in the middle of the back." },
+      body: { url: "https://www.motorola.com/us/en/p/phones/moto-g/moto-g-2026/pmipmhz42mm", checked: "2026-11-05", method: "visual", seen: "Modest rounded corners, flat frame, a textured matte leather-like back, and two keys on the edge that is the phone's right side when facing the screen." },
+    },
+    note: "Layout and body were checked by looking at the straight-on back picture on Motorola's US Moto G (2026) page (2026-11-05, visual) and re-drawn as original art; the picture is of the PANTONE Slipstream colour and the hex is only an approximation. The picture shows four windows (two big lenses plus a ring and a dark circle) against a spec of two cameras, so the two big lenses are drawn as the cameras and the others as a flash and a sensor, which is a guess. Positions and corner radius are estimated by eye. Official dimensions were not found on the page, so a default proportion is used; the front camera and bezel were not clearly seen and are not drawn.",
   },
 };
 

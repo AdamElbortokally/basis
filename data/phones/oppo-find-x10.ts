@@ -130,6 +130,12 @@ const phone: PhoneData = {
     },
     {
       group: "Build",
+      label: "Dimensions",
+      value: "156.51 x 74.29 x 8.35 mm",
+      sourceId: "oppo-specs",
+    },
+    {
+      group: "Build",
       label: "Weight",
       value: "216 g",
       sourceId: "oppo-specs",
@@ -505,15 +511,34 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-11",
   illustration: {
-    frame: "#C9A08A",
-    back: "#E3B9A3",
-    backAccent: "#B58670",
-    camera: "generic",
+    frame: "#B9C8D4",
+    back: "#DCE8F1",
+    backAccent: "#BCCBD8",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0.06, dy: 0.012, w: 0.56, h: 0.3, radius: 0.28,
+      lenses: [
+        { x: 0.28, y: 0.28, r: 0.115, ring: "single" },
+        { x: 0.28, y: 0.75, r: 0.115, ring: "single" },
+        { x: 0.75, y: 0.33, r: 0.075, ring: "single" },
+      ],
+      extras: [
+        { kind: "sensor", x: 1.27, y: 0.28, r: 0.09 },
+        { kind: "flash", x: 1.27, y: 0.75, r: 0.05 },
+      ],
+    },
+    body: { radius: 0.11, edge: "flat", finish: "matte" },
     lenses: 3,
-    colour: "Glow Coral",
+    dims: { h: 156.51, w: 74.29, d: 8.35 },
+    colour: "Glacier Blue",
     screen: ["#1A1410","#7A5A3A","#E8C9A0"],
-    verified: { lenses: { url: "https://www.oppo.com/uk/articles/find-x10-series/oppo-find-x10-vs-find-x10-pro-max/", checked: "2026-10" }, dims: null, colour: { url: "https://www.oppo.com/en/smartphones/series-find-x/find-x10/", checked: "2026-11-04" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; official dimensions are not in the data, so a default proportion is used.",
+    verified: {
+      lenses: { url: "https://www.oppo.com/uk/articles/find-x10-series/oppo-find-x10-vs-find-x10-pro-max/", checked: "2026-10" },
+      dims: { url: "https://www.oppo.com/en/smartphones/series-find-x/find-x10/specs/", checked: "2026-11-05" },
+      colour: { url: "https://www.oppo.com/en/smartphones/series-find-x/find-x10/", checked: "2026-11-05", method: "visual", seen: "The page's colour buttons are Glacier Blue, Glow Coral and Mist Grey; the first hero picture shows the pale Glacier Blue back beside a pinkish one." },
+      layout: { url: "https://www.oppo.com/en/smartphones/series-find-x/find-x10/", checked: "2026-11-05", method: "visual", seen: "Back close-up: a large raised rounded-square module at the top left with two big round lenses stacked down its left side and a smaller tall oval lens at its right; a separate raised rounded plate beside it holds a ring and a small flash dot." },
+      body: { url: "https://www.oppo.com/en/smartphones/series-find-x/find-x10/", checked: "2026-11-05", method: "visual", seen: "Side-on pictures show a flat frame with rounded corners and a frosted ('Velvet Glass') back; the corner radius is estimated by eye." },
+    },
+    note: "Layout and body were checked by looking at the back pictures on OPPO's global Find X10 page (2026-11-05, visual) and re-drawn as original art; dimensions are from the official Specifications page. Positions are estimated by eye from pictures taken at an angle or turned sideways. Not drawn because it was not clearly seen: the front camera, bezel width and side keys. The third lens is really a tall oval and the neighbouring plate is a separate raised pill; the schema has neither, so a round lens and a free-standing ring are drawn instead.",
   },
 };
 

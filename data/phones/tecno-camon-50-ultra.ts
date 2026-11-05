@@ -419,15 +419,37 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#7C8288",
-    back: "#A3A8AD",
-    backAccent: "#8A9096",
-    camera: "generic",
+    frame: "#2C2E31",
+    back: "#55585C",
+    backAccent: "#3A3C40",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.11, dy: 0.047, w: 0.26, h: 0.35, radius: 0.5,
+      lenses: [
+        { x: 0.53, y: 0.175, r: 0.12, ring: "double" },
+        { x: 0.53, y: 0.5, r: 0.12, ring: "double" },
+        { x: 0.53, y: 0.815, r: 0.115, ring: "bare" },
+      ],
+      extras: [
+        { kind: "sensor", x: 1.41, y: 0.175, r: 0.067 },
+        { kind: "sensor", x: 1.43, y: 0.35, r: 0.015 },
+        { kind: "flash", x: 1.43, y: 0.5, r: 0.03 },
+      ],
+    },
+    front: { style: "pill", x: 0.5, w: 0.33, h: 0.07 },
+    body: { radius: 0.15, bezel: 0.03, edge: "curved", finish: "matte", keys: [{ side: "right", y: 0.3, len: 0.045 }, { side: "right", y: 0.48, len: 0.06 }] },
     lenses: 3,
     dims: { h: 162.37, w: 76.97, d: 7.75 },
+    colour: "Moonshadow Black",
     screen: ["#101812","#456A4C","#CFE5D2"],
-    verified: { lenses: { url: "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/", checked: "2026-10" }, dims: { url: "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: {
+      lenses: { url: "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/", checked: "2026-10" },
+      dims: { url: "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/", checked: "2026-10" },
+      colour: { url: "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/", checked: "2026-11-05", method: "visual", seen: "The Color row reads Moonshadow Black, Cypress Green, Nebula Titanium, Luminous Orange and Misty Purple, and the first picture is the dark grey-black back." },
+      layout: { url: "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/", checked: "2026-11-05", method: "visual", seen: "Back picture: three big round lenses stacked in a column on a slim darker strip down the top left, with a separate small round lens at their right, a tiny red dot and a white flash dot below that." },
+      front: { url: "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/", checked: "2026-11-05", method: "visual", seen: "Front picture: a screen that curves at its sides with a wide pill-shaped cutout at the top centre showing a phone icon, the camera and a clock." },
+      body: { url: "https://www.tecno-mobile.com/phones/tech-specs/techspecs/camon-50-ultra-5g/", checked: "2026-11-05", method: "visual", seen: "Rounded corners, curved screen edges, a matte back and two small keys on the edge that is the phone's right side when facing the screen." },
+    },
+    note: "Layout, front camera and body were checked by looking at the back and front pictures on TECNO's CAMON 50 Ultra 5G tech specs page (2026-11-05, visual) and re-drawn as original art; the colour is the first listed, Moonshadow Black, and the hex is approximate. Positions are estimated by eye. The picture shows four round windows beside the stack (a small lens plus red and white dots) while the spec lists three cameras, so the three stacked big lenses are the cameras and the small round window is drawn as a sensor, which is a guess. The strip behind the lenses is drawn as a pill outline.",
   },
 };
 
