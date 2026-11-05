@@ -396,13 +396,32 @@ const phone: PhoneData = {
     frame: "#B8BCC2",
     back: "#D3D6DA",
     backAccent: "#9EA3AA",
-    camera: "generic",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0.07, dy: 0.02, w: 0.9, h: 0.32, radius: 0.18,
+      lenses: [
+        { x: 0.28, y: 0.28, r: 0.12, ring: "double" },
+        { x: 0.29, y: 0.72, r: 0.09, ring: "single" },
+        { x: 0.49, y: 0.72, r: 0.09, ring: "single" },
+      ],
+      extras: [
+        { kind: "sensor", x: 0.75, y: 0.44, r: 0.1 },
+        { kind: "flash", x: 0.5, y: 0.4, r: 0.02 },
+        { kind: "sensor", x: 0.93, y: 0.73, r: 0.012 },
+      ],
+    },
+    body: { radius: 0.15, edge: "flat", finish: "matte", keys: [{ side: "right", y: 0.31, len: 0.06 }, { side: "right", y: 0.38, len: 0.06 }, { side: "right", y: 0.5, len: 0.06 }] },
     lenses: 3,
     dims: { h: 163.6, w: 76.6, d: 7.9 },
     colour: "Silver",
     screen: ["#141414","#5A5A5A","#E4E4E4"],
-    verified: { lenses: { url: "https://us.nothing.tech/products/phone-4a-pro", checked: "2026-11-04" }, dims: { url: "https://us.nothing.tech/products/phone-4a-pro", checked: "2026-11-04" }, colour: { url: "https://us.nothing.tech/products/phone-4a-pro", checked: "2026-11-04" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
+    verified: {
+      lenses: { url: "https://us.nothing.tech/products/phone-4a-pro", checked: "2026-11-04" },
+      dims: { url: "https://us.nothing.tech/products/phone-4a-pro", checked: "2026-11-04" },
+      colour: { url: "https://us.nothing.tech/products/phone-4a-pro", checked: "2026-11-05", method: "visual", seen: "The colour selector is set to Silver and the back pictures show a brushed silver-grey metal back that shades from light at the top to greyer at the bottom." },
+      layout: { url: "https://us.nothing.tech/products/phone-4a-pro", checked: "2026-11-05", method: "visual", seen: "Enlarged back picture: a wide raised metal-rimmed module across the top; at its left one round lens above a wide pill window holding two side-by-side lenses, and at its right a big round dot-matrix glyph display, a tiny flash and a small red dot." },
+      body: { url: "https://us.nothing.tech/products/phone-4a-pro", checked: "2026-11-05", method: "visual", seen: "Solid opaque silver metal back (not transparent), a flat rounded frame, and three small keys on the edge that is the phone's right side when facing the screen." },
+    },
+    note: "Layout and body were checked by looking at the enlarged back picture on Nothing's US Phone (4a) Pro page (2026-11-05, visual) and re-drawn as original art. An earlier check saw only two lenses plus a big round window and did not match the spec's three cameras; the enlarged picture resolves it: the three cameras are one round lens on top and two lenses together in a wide pill window below it, and the big round window is the glyph display, which the schema has no kind for, so it is drawn as the largest sensor circle allowed (smaller than the real window). The picture is angled, so positions are estimated by eye and corrected for the angle; the front camera and bezel were not seen and are not drawn.",
   },
 };
 

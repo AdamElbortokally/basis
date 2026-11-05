@@ -430,12 +430,27 @@ const phone: PhoneData = {
     frame: "#7C8288",
     back: "#A3A8AD",
     backAccent: "#8A9096",
-    camera: "generic",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0.07, dy: 0.04, w: 0.31, h: 0.25, radius: 0.25,
+      lenses: [
+        { x: 0.5, y: 0.38, r: 0.09, ring: "bare" },
+        { x: 0.5, y: 0.81, r: 0.09, ring: "bare" },
+      ],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.036 },
+    body: { radius: 0.13, bezel: 0.025 },
     lenses: 2,
     dims: { h: 162.37, w: 77.17, d: 7.36 },
     screen: ["#14161C","#4A5A6E","#D0D8E2"],
-    verified: { lenses: { url: "https://sa.infinixmobility.com/specs/note-60-pro", checked: "2026-10" }, dims: { url: "https://sa.infinixmobility.com/specs/note-60-pro", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: {
+      lenses: { url: "https://sa.infinixmobility.com/specs/note-60-pro", checked: "2026-10" },
+      dims: { url: "https://sa.infinixmobility.com/specs/note-60-pro", checked: "2026-10" },
+      colour: null,
+      layout: { url: "https://sa.infinixmobility.com/specs/note-60-pro", checked: "2026-11-05", method: "visual", seen: "Row of six back pictures and one front: a small raised rounded module at the top left holding two rounded-square lenses stacked in a column, with no other windows visible." },
+      front: { url: "https://sa.infinixmobility.com/specs/note-60-pro", checked: "2026-11-05", method: "visual", seen: "Front picture: a dark screen with a thin bezel, rounded corners and one tiny punch-hole camera centred at the top." },
+      body: { url: "https://sa.infinixmobility.com/specs/note-60-pro", checked: "2026-11-05", method: "visual", seen: "Rounded corners and a thin bezel; both are estimated by eye from a small picture." },
+    },
+    note: "Layout, front camera and body were checked by looking at the small phone pictures on Infinix Saudi Arabia's NOTE 60 Pro specs page (2026-11-05, visual; a cookie banner dimmed the page) and re-drawn as original art; positions are estimated by eye and the picture is partly overlapped. The lenses are rounded squares, which the schema cannot draw, so round lenses are used. No official colour name could be matched to the picture, so the body is left neutral grey. Not seen: flash, side keys.",
   },
 };
 

@@ -6,6 +6,8 @@ export const text: PhoneTextAr = {
     "6.59 بوصة",
   "216 g":
     "216 غ",
+  "156.51 x 74.29 x 8.35 mm":
+    "156.51 × 74.29 × 8.35 ملم",
   "Price varies by market":
     "يختلف السعر حسب السوق",
   "OPPO India lists ₹1,39,999 for the 12GB + 256GB model, \"correct as at 22 October 2026\" (includes taxes). Basis could not open an exchange-rate source to convert it on this network (checked 2026-10), so no dollar price is scored yet. No US launch.":

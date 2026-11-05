@@ -422,15 +422,32 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#7C8288",
-    back: "#A3A8AD",
-    backAccent: "#8A9096",
-    camera: "generic",
+    frame: "#B8BBD0",
+    back: "#D9DBEA",
+    backAccent: "#C4C7DC",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.08, dy: 0.03, w: 0.255, h: 0.33, radius: 0.5,
+      lenses: [
+        { x: 0.49, y: 0.15, r: 0.108, ring: "single" },
+        { x: 0.49, y: 0.49, r: 0.108, ring: "single" },
+      ],
+      extras: [{ kind: "sensor", x: 0.49, y: 0.85, r: 0.09 }],
+    },
+    front: { style: "punch-hole", x: 0.495, w: 0.05 },
+    body: { radius: 0.14, bezel: 0.025, keys: [{ side: "right", y: 0.29, len: 0.06 }, { side: "right", y: 0.46, len: 0.06 }] },
     lenses: 2,
     dims: { h: 163.7, w: 76.2, d: 7.59 },
+    colour: "Silver",
     screen: ["#0E1626","#3A5C8E","#C8DAF0"],
-    verified: { lenses: { url: "https://www.vivo.com/sa/products/v70-fe", checked: "2026-10" }, dims: { url: "https://www.vivo.com/sa/products/param/v70-fe", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: {
+      lenses: { url: "https://www.vivo.com/sa/products/v70-fe", checked: "2026-10" },
+      dims: { url: "https://www.vivo.com/sa/products/param/v70-fe", checked: "2026-10" },
+      colour: { url: "https://www.vivo.com/sa/products/param/v70-fe", checked: "2026-11-05", method: "visual", seen: "The Product Color list offers Silver, Blue and Light Purple and the picture shown with Silver selected is a pale lilac-silver back." },
+      layout: { url: "https://www.vivo.com/sa/products/param/v70-fe", checked: "2026-11-05", method: "visual", seen: "Straight-on back picture: a tall raised vertical pill at the top left, in the body colour, holding two big round lenses stacked and a large round ring-light disc below them." },
+      front: { url: "https://www.vivo.com/sa/products/param/v70-fe", checked: "2026-11-05", method: "visual", seen: "Front picture: a screen with a thin even bezel, rounded corners and one small round punch-hole camera centred at the top." },
+      body: { url: "https://www.vivo.com/sa/products/param/v70-fe", checked: "2026-11-05", method: "visual", seen: "Rounded corners, a thin bezel and two small keys on the edge that is the phone's right side when facing the screen." },
+    },
+    note: "Layout, front camera and body shape were checked by looking at the straight-on pictures on vivo Saudi Arabia's V70 FE specifications page (2026-11-05, visual) and re-drawn as original art; the colour is the first listed, Silver, and the hex is only an approximation. Positions and corner radius are estimated by eye. The round ring-light disc under the lenses is drawn as a sensor circle.",
   },
 };
 
