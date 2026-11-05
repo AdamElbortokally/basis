@@ -5,7 +5,9 @@ import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { diffStates, statesOf } from "../lib/changelog.ts";
-import { MIN_COVERAGE, VALUE_POINTS_PER_OVERALL_POINT, bestFor, buildValueModel, classOf, classStanding, expectedOverall, fitPriceCurve, localValueRanking, rateFactor, registerMarket, scoreFactor, scoreGroup, scorePhone, valueAt, valueModel } from "../lib/scoring.ts";
+import { bestInClassSlugs } from "../lib/bestpick.ts";
+import { basisNote } from "../lib/labels.ts";
+import { MIN_COVERAGE, VALUE_POINTS_PER_OVERALL_POINT, rankScore, trust, bestFor, buildValueModel, classOf, classStanding, expectedOverall, fitPriceCurve, localValueRanking, rateFactor, registerMarket, scoreFactor, scoreGroup, scorePhone, valueAt, valueModel } from "../lib/scoring.ts";
 import { rateFor } from "../lib/prices.ts";
 import { VALUE_KEYS, explanation } from "../lib/labels.ts";
 import { VALUE_TEXT } from "../lib/scoring.ts";
@@ -147,15 +149,88 @@ for (const [a, b] of allPairs()) {
       assert.ok(q.a.confident !== null && q.b.confident !== null, `${pairSlug(a, b)} ${q.id}: winner named on provisional evidence`);
   }
 }
-// Missing evidence never helps: a priority without a confident score counts as 0 in the fit.
+// Ranking uses rankScore: well-evidenced scores count as shown, thin or provisional ones are pulled towards the market
+// median by how little evidence stands behind them, and an area with no score at all counts as 0 (never a guess).
 for (const id of PRIORITY_IDS) {
   const res = matchPhones(phones, { [id]: 3, battery: 1 });
   for (const r of res.ranked) {
-    const expected = Math.round((100 * r.lines.filter((l) => !res.unscored.includes(l.id)).reduce((t, l) => t + l.weight * (l.score ?? 0), 0)) /
-      (10 * r.lines.filter((l) => !res.unscored.includes(l.id)).reduce((t, l) => t + l.weight, 0) || 1));
-    assert.equal(r.fit, expected, `${r.phone.identity.slug} ${id}: unmeasured priorities must count as 0`);
+    const s = scorePhone(r.phone);
+    const used = r.lines.filter((l) => !res.unscored.includes(l.id));
+    const expected = Math.round((100 * used.reduce((t, l) => t + l.weight * rankScore(s.groups[l.id]), 0)) / (10 * used.reduce((t, l) => t + l.weight, 0) || 1));
+    assert.equal(r.fit, expected, `${r.phone.identity.slug} ${id}: the fit is the weighted mean of the counted scores`);
+    for (const l of r.lines) {
+      const g = s.groups[l.id];
+      if (g.score === null) assert.equal(l.counted, 0, `${r.phone.identity.slug} ${l.id}: no score counts as 0`);
+      else if (trust(g) === 1) assert.equal(l.counted, g.score, `${r.phone.identity.slug} ${l.id}: full trust counts the displayed score unchanged`);
+      else assert.ok(l.counted > 0, `${r.phone.identity.slug} ${l.id}: some evidence is never counted as nothing`);
+      assert.equal(l.score, g.confident, "the displayed score is never changed by ranking");
+    }
   }
   for (let i = 1; i < res.ranked.length; i++) assert.ok(res.ranked[i - 1].fit >= res.ranked[i].fit, `${id}: ranking follows fit`);
+}
+// The shrinkage ramp: no cliff, nothing at full trust moves, nothing is invented.
+{
+  const med = valueModel().medians.gaming!;
+  const g = (coverage: number, evidenced = 3, score: number | null = 9) =>
+    ({ id: "gaming", score, coverage, evidenced, factorCount: 4, thin: evidenced < 3, provisional: coverage < 60 }) as unknown as ReturnType<typeof scoreGroup>;
+  assert.equal(rankScore(g(100)), 9, "full evidence: the displayed score");
+  assert.equal(rankScore(g(80)), 9, "80% coverage and three factors already earn full trust");
+  assert.equal(rankScore(g(0, 0, null)), 0, "no score at all counts as 0");
+  let prev = rankScore(g(1));
+  for (let c = 2; c <= 100; c++) {
+    const now = rankScore(g(c));
+    assert.ok(Math.abs(now - prev) <= Math.abs(9 - med) / 80 + 1e-9, `no cliff between ${c - 1}% and ${c}% coverage`);
+    assert.ok(now >= prev - 1e-9, "above the median, more evidence never lowers the counted score");
+    prev = now;
+  }
+  assert.ok(rankScore(g(35)) > med && rankScore(g(35)) < 9, "35% coverage: between the median and the shown score, neither 0 nor full credit");
+  assert.ok(rankScore(g(70)) > rankScore(g(35)), "70% counts for more than 35%, as it should, but not 9 times more");
+  // Thin groups (fewer than 3 evidenced factors) are held back even at high coverage; a below-median score is lifted towards the median.
+  assert.ok(rankScore(g(85, 2)) < 9);
+  assert.ok(rankScore(g(40, 3, 1)) > 1, "a weak, thinly evidenced score is lifted towards the median: the deliberate neutral choice");
+  // The catalogue median is the whole catalogue's, not the filtered list's.
+  const before = valueModel().medians.gaming;
+  matchPhones(phones, { gaming: 3 }, { brands: ["samsung"] });
+  assert.equal(valueModel().medians.gaming, before);
+  // The audit case: S26 video 8.8 at 70% vs S26 Plus 5.0 at 35% used to be 88% against 0. Now both count, S26 ahead.
+  const s26 = phones.find((x) => x.identity.slug === "galaxy-s26")!, s26p = phones.find((x) => x.identity.slug === "galaxy-s26-plus")!;
+  const [a, b] = [rankScore(scorePhone(s26).groups.video), rankScore(scorePhone(s26p).groups.video)];
+  assert.ok(a > b && b > 0, `S26 video counts ${a.toFixed(1)}, S26 Plus ${b.toFixed(1)}: neither is thrown away`);
+}
+// Thin evidence: labelled, never decisive.
+{
+  let thinSeen = 0;
+  for (const p of phones) {
+    const s = scorePhone(p);
+    for (const id of PRIORITY_IDS) {
+      const g = s.groups[id];
+      assert.equal(g.thin, g.score !== null && g.factorCount >= 3 && g.evidenced < 3, `${p.identity.slug} ${id}: thin flag`);
+      assert.equal(g.solid, g.thin ? null : g.confident);
+      if (g.thin) {
+        thinSeen++;
+        assert.match(g.explanation, /based on \d of \d factors|It is based on \d of \d factors/);
+        assert.ok(basisNote("en", g) === `based on ${g.evidenced} of ${g.factorCount} factors`);
+      }
+    }
+    for (const id of s.topUseCases) assert.equal(s.groups[id].thin, false, `${p.identity.slug}: a thin area is never a top use case`);
+    assert.deepEqual(s.thinAreas, CATEGORY_IDS.filter((id) => s.groups[id].thin));
+  }
+  assert.ok(thinSeen > 20, "the real catalogue has thin groups (video, mostly)");
+  let unknowns = 0;
+  for (const [x, y] of allPairs())
+    for (const q of compare(x, y).questions) {
+      if (q.a.thin || q.b.thin) {
+        assert.equal(q.winner, "unknown", `${pairSlug(x, y)} ${q.id}: a thin score cannot win or tie a comparison`);
+        if (q.a.score !== null && q.b.score !== null && !q.a.provisional && !q.b.provisional) {
+          unknowns++;
+          assert.match(q.verdict, /evidenced factors/);
+        }
+      }
+    }
+  assert.ok(unknowns > 0);
+  // A best pick needs at least four solid areas.
+  for (const slug of bestInClassSlugs(phones)) assert.ok(scorePhone(phones.find((p) => p.identity.slug === slug)!).thinAreas.length <= 1, `${slug}: best pick on thin evidence`);
+  console.log(`✓ thin evidence: ${thinSeen} thin groups are labelled; none decides a comparison, a top use case or a best pick alone; ${unknowns} comparison questions are "not enough evidence" because of it`);
 }
 // Different priorities must be able to produce different winners (no single phone always wins).
 const winners = new Set(PRIORITY_IDS.filter((id) => id !== "ai").map((id) => matchPhones(phones, { [id]: 3 }).ranked[0].phone.identity.slug));

@@ -5,10 +5,18 @@
 //   evidence coverage = Σ(w_i evidenced) / Σ(w_i all) × 100
 //
 // A group whose coverage is below MIN_COVERAGE is "provisional": its number is
-// still shown (with that label), but it is never used to rank phones, call a
-// comparison winner, pick a phone's top use cases or build the overall score.
-// Without this rule a phone with less evidence could outscore a phone with
-// more evidence, because pending factors are dropped rather than guessed.
+// still shown (with that label), but it is never used to call a comparison winner,
+// pick a phone's top use cases or build the overall score. Without this rule a phone
+// with less evidence could outscore a phone with more evidence, because pending
+// factors are dropped rather than guessed.
+//
+// A group resting on fewer than THIN_FACTORS evidenced factors is "thin": the score is
+// shown with "based on N of M factors", counts in the overall, but can never decide
+// anything by itself (a comparison winner, a top use case, a best pick, the #1 slot).
+//
+// Ranking (Find my phone, the Best pages) uses rankScore, never the displayed score: a
+// group's score is pulled towards the market median by how little evidence stands behind
+// it, so a 35%-evidence group neither counts as zero nor gets full credit. See trust().
 //
 // A factor counts as evidenced when its evidence type is not "Data pending",
 // it has a measure, and its source is verified. "Confirmed absent" is evidence too: for a yes/no
@@ -57,8 +65,12 @@ export interface GroupScore {
   factorCount: number;
   /** True when a score exists but coverage is below MIN_COVERAGE. */
   provisional: boolean;
-  /** The score when it is solid enough to rank and compare on; otherwise null. */
+  /** The score when coverage is at least MIN_COVERAGE; otherwise null. */
   confident: number | null;
+  /** Fewer than THIN_FACTORS evidenced factors in a group of THIN_FACTORS or more. Shown with "based on N of M factors"; never decides alone. */
+  thin: boolean;
+  /** The score when it is confident AND not thin: the only kind that can win a comparison, a best pick or a top-use-case slot. */
+  solid: number | null;
   factors: ScoredFactor[];
   /** Human-readable formula with the actual numbers. */
   formula: string;
@@ -68,8 +80,12 @@ export interface GroupScore {
   value?: ValueRead;
 }
 
-/** Minimum evidence coverage (%) before a group score is used for rankings and verdicts. */
+/** Minimum evidence coverage (%) before a group score is used for verdicts and the overall. */
 export const MIN_COVERAGE = 60;
+/** A group of this many factors or more is thin when fewer than this many are evidenced. */
+export const THIN_FACTORS = 3;
+/** Coverage (%) at which a group's score is trusted fully in rankings. */
+export const RANK_FULL_TRUST = 80;
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const clamp = (n: number) => Math.min(10, Math.max(0, n));
@@ -154,6 +170,7 @@ export function scoreGroup(phone: PhoneData, id: PriorityId, cls: ClassId | null
 
   const pending = inGroup.filter((f) => !f.counted);
   const provisional = score !== null && coverage < MIN_COVERAGE;
+  const thin = score !== null && inGroup.length >= THIN_FACTORS && counted.length < THIN_FACTORS;
   let explanation =
     score === null
       ? `${group.name} is not scored yet: none of its factors has verified evidence.`
@@ -161,9 +178,11 @@ export function scoreGroup(phone: PhoneData, id: PriorityId, cls: ClassId | null
           pending.length ? `; ${pending.length} pending factor${pending.length === 1 ? " is" : "s are"} excluded, so coverage is ${coverage}%` : ", with full evidence coverage"
         }.`;
   if (provisional)
-    explanation += ` That is below Basis's ${MIN_COVERAGE}% threshold, so this score is provisional: it is shown, but not used for rankings, comparisons or the overall score.`;
+    explanation += ` That is below Basis's ${MIN_COVERAGE}% threshold, so this score is provisional: it is shown, but it cannot decide a comparison or count in the overall score, and rankings pull it towards the market median.`;
+  if (thin) explanation += ` It is based on ${counted.length} of ${inGroup.length} factors, so it never decides a comparison or a best pick by itself.`;
 
-  return { id, name: group.name, score, coverage, evidenced: counted.length, factorCount: inGroup.length, provisional, confident: provisional ? null : score, factors, formula, explanation };
+  const confident = provisional ? null : score;
+  return { id, name: group.name, score, coverage, evidenced: counted.length, factorCount: inGroup.length, provisional, confident, thin, solid: thin ? null : confident, factors, formula, explanation };
 }
 
 /** Upper price bound (USD, exclusive) of each class but the last. */
@@ -205,11 +224,14 @@ export function scorePhone(phone: PhoneData, scale: Scale = "market", opts: { va
   // Averaging only the areas we happen to have would reward missing data.
   const overall = ready.length === cats.length ? round1(ready.reduce((s, g) => s + (g.confident as number), 0) / ready.length) : null;
   const coverage = Math.round(cats.reduce((s, g) => s + g.coverage, 0) / cats.length);
-  const topUseCases = [...ready]
+  // A thin score is in the overall, but it can never name a phone's best use cases by itself.
+  const topUseCases = ready
+    .filter((g) => !g.thin)
     .sort((a, b) => (b.confident as number) - (a.confident as number) || b.coverage - a.coverage)
     .slice(0, 3)
     .map((g) => g.id as CategoryId);
-  return { groups, overall, coverage, topUseCases, areasReady: ready.length, areasTotal: cats.length, inClass: cls !== null };
+  const thinAreas = cats.filter((g) => g.thin).map((g) => g.id as CategoryId);
+  return { groups, overall, coverage, topUseCases, thinAreas, areasReady: ready.length, areasTotal: cats.length, inClass: cls !== null };
 }
 
 export type PhoneScore = ReturnType<typeof scorePhone>;
@@ -277,7 +299,14 @@ export interface ValueModel {
   /** Phones in the fit. */
   n: number;
   points: { slug: string; price: number; overall: number }[];
+  /** Median confident score of each group across the catalogue (the target a thin score is pulled towards in rankings). */
+  medians: Partial<Record<PriorityId, number>>;
 }
+
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null;
+};
 
 /** Least squares of overall on ln(price); the slope is held at zero or above (a dearer phone never expected to be worse). */
 export function fitPriceCurve(points: { price: number; overall: number }[]): PriceCurve | null {
@@ -310,7 +339,13 @@ export function buildValueModel(phones: PhoneData[]): ValueModel | null {
   const all = fitPriceCurve(points) as PriceCurve;
   const without = new Map<string, PriceCurve>();
   for (const pt of points) without.set(pt.slug, fitPriceCurve(points.filter((q) => q !== pt)) ?? all);
-  return { all, without, n: points.length, points };
+  const medians: ValueModel["medians"] = {};
+  for (const id of Object.keys(GROUPS) as PriorityId[]) {
+    if (id === "value") continue;
+    const m = median(phones.map((p) => scoreGroup(p, id, null, "skip").confident).filter((x): x is number => x !== null));
+    if (m !== null) medians[id] = m;
+  }
+  return { all, without, n: points.length, points, medians };
 }
 
 let MARKET: ValueModel | null = null;
@@ -322,6 +357,32 @@ export function registerMarket(phones: PhoneData[]): ValueModel | null {
 export function valueModel(): ValueModel {
   if (!MARKET) throw new Error("Value needs the catalogue: call registerMarket(phones) before scoring (data/phones/index.ts does this).");
   return MARKET;
+}
+
+/**
+ * How far a group's score is trusted in a ranking, 0 to 1: the least of two things. Evidence weight: full trust at
+ * RANK_FULL_TRUST% coverage, in proportion below it. Evidence count: full trust at THIN_FACTORS evidenced factors
+ * (in groups of that many or more), in proportion below it. No score at all = 0. At 80% coverage with 3 or more
+ * factors the trust is 1 and the ranking uses the displayed score unchanged.
+ */
+export function trust(g: GroupScore): number {
+  if (g.score === null) return 0;
+  const byCoverage = Math.min(1, g.coverage / RANK_FULL_TRUST);
+  const byCount = g.factorCount >= THIN_FACTORS ? Math.min(1, g.evidenced / THIN_FACTORS) : 1;
+  return Math.min(byCoverage, byCount);
+}
+
+/**
+ * The number a group contributes when phones are ranked: trust × score + (1 − trust) × the market median.
+ * RANKING ONLY, never shown as a score. A group with no score at all counts as 0 (nothing is known, and a
+ * guess must not help); one with any evidence is pulled towards the typical phone rather than cliff-edged
+ * to 0 or to full credit. The median is the catalogue's, never the filtered list's.
+ */
+export function rankScore(g: GroupScore): number {
+  if (g.score === null) return 0;
+  const t = trust(g);
+  const m = valueModel().medians[g.id];
+  return m === undefined ? g.score : t * g.score + (1 - t) * m;
 }
 
 export interface ValueRead {
@@ -390,6 +451,8 @@ function valueGroup(phone: PhoneData, price: ScoredFactor, mode: ValueMode): Gro
     evidenced: read ? 1 : 0,
     factorCount: 1,
     provisional: false,
+    thin: false,
+    solid: score,
     confident: score,
     factors: [f],
     formula,

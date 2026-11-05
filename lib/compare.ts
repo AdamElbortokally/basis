@@ -1,7 +1,7 @@
 // Generates the question-by-question comparison from computed scores. No hand-written verdicts.
 import { t, type Locale } from "./i18n.ts";
 import { GROUPS } from "./rubrics.ts";
-import { MIN_COVERAGE, bestFor, scorePhone } from "./scoring.ts";
+import { MIN_COVERAGE, THIN_FACTORS, bestFor, scorePhone } from "./scoring.ts";
 import type { GroupScore, ScoredFactor } from "./scoring.ts";
 import type { PhoneData, PriorityId } from "./types.ts";
 
@@ -106,6 +106,19 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
           ? "Not enough evidence to call this: Basis needs at least {min}% for both phones, and {who} falls short. Provisional numbers are shown below for reference only."
           : "Not enough evidence to call this: Basis needs at least {min}% for both phones, and {who} fall short. Provisional numbers are shown below for reference only.",
         { min: MIN_COVERAGE, who: thin.join(and) },
+      );
+    } else if (a.thin || b.thin) {
+      // A score resting on fewer than three evidenced factors is shown, but it cannot name a winner by itself.
+      winner = "unknown";
+      const thin = [
+        ...(a.thin ? [T("the {phone} ({n} of {m} factors)", { phone: nameA, n: a.evidenced, m: a.factorCount })] : []),
+        ...(b.thin ? [T("the {phone} ({n} of {m} factors)", { phone: nameB, n: b.evidenced, m: b.factorCount })] : []),
+      ];
+      verdict = T(
+        thin.length === 1
+          ? "Not enough evidence to call this: Basis needs at least {min} evidenced factors for both phones, and {who} falls short. The scores are shown for reference only."
+          : "Not enough evidence to call this: Basis needs at least {min} evidenced factors for both phones, and {who} fall short. The scores are shown for reference only.",
+        { min: THIN_FACTORS, who: thin.join(and) },
       );
     } else if (withinMargin(ca, cb)) {
       winner = "tie";

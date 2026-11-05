@@ -437,3 +437,144 @@ Sorted by the new rank. Rank counts only phones with a solid score (ties share a
 | moto-g-2026 | 199.99 | 3.0 | 1.2 | 45 | 45 | 0 |
 
 Biggest rank moves: iphone-18-pro 16->10, oppo-find-x10-pro-max 2->6, iphone-17-pro-max 10->13, galaxy-a27 35->32, realme-16-pro-plus 30->33.
+
+## 4. Thin evidence, and the 60% cliff
+
+**Problems (audit findings 4 and 5).** 28 of 37 confident Video scores rest on only two factors (4K frame rate and log/RAW; the independent video score is missing for 34 phones). iPhone 18 Pro Max's 10.0 video came from those two. And Find my phone treated coverage as a cliff: Galaxy S26 video (8.8 at 70% evidence) counted fully while Galaxy S26 Plus (5.0 at 35%) counted 0, for the same camera features.
+
+### 4a. "Thin" is its own state, separate from "provisional"
+
+- **Thin** = the group has three or more factors and fewer than three are evidenced. (Video and Travel have exactly three, so they are thin unless all three are in; Value and AI are single-factor groups and exempt.) 53 of the groups in the catalogue are thin today.
+- **Provisional** (under 60% coverage) is unchanged. A thin score can still be confident (Video at 65% coverage), so the overall is still computed: folding "thin" into "confident" would have deleted the overall of most phones.
+- Every place a score is shown now says **"based on N of M factors"** when it is thin or provisional: the phone page score grid and its calculation text, the comparison cards, the Best pages' rows, and the Find my phone reasons. The phone page's overall block says how many of its five areas are thin.
+- A thin score **cannot decide anything by itself**: it cannot name a comparison winner (the question reads "Basis needs at least 3 evidenced factors for both phones, and the X falls short; the scores are shown for reference only"), cannot be a phone's top use case, cannot take first place on a Best page, and a phone needs at least four of its five areas on solid evidence to hold a "best pick at its price" title.
+
+Effect: 1,054 of the 7,920 comparison questions that previously named a winner or a tie now say "not enough evidence" (almost all Video: video verdicts exist for 36 pairs instead of 666). The best-pick titles are unchanged (OnePlus 15, Xiaomi 17 Ultra, realme 16 Pro+, Redmi Note 15 5G each already had four solid areas). Best pages: "Best phone for video" used to open with iPhone 17 Pro Max and iPhone 18 Pro Max at 10.0 (thin: 4K120 and log+RAW only); it now opens with iPhone 18 Pro (9.7, three factors including the independent video test), then iPhone 17 Pro, Galaxy S26 Ultra, Xiaomi 17 Ultra. That is the better-evidenced order.
+
+### 4b. Ranking: shrinkage towards the market median, for ranking only
+
+```
+trust = min( 1, coverage / 80,  evidenced factors / 3 )      (the factor-count term only for groups of 3 or more factors)
+counted score = trust × displayed score + (1 − trust) × market median of that area
+```
+
+- **The displayed score is never changed.** This number is used only to order phones (Find my phone, the Best pages).
+- Continuous: there is no cliff anywhere in the ramp (tested point by point from 1% to 100% coverage).
+- At 80% coverage with three evidenced factors trust is 1 and the counted score equals the displayed one exactly (tested for every phone and area).
+- The median is the catalogue's, taken from all phones, not the filtered result list.
+- **A group with no score at all counts as 0**, as before: nothing is known and a guess must not help. This leaves one step, between "no evidence" and "a little evidence".
+- The fit % on screen is computed from the counted scores, so the percentage never contradicts the order (a phone cannot show 60% above one showing 70%). The reason line says "Counted as X because it rests on N of M factors", and the displayed score beside it is unchanged.
+- **Stated plainly:** a thinly evidenced phone whose score is *below* the median is lifted towards the median, because the neutral assumption for an unknown is "typical". The cost is that a phone with little evidence for an area can outrank a fully evidenced phone that is slightly below typical in it. I chose the median because the alternative (a harsher prior, such as the lower quartile) would treat "we do not know" as "probably bad", which is exactly the unfair punishment the brief rules out. The consequence is visible below: Galaxy S26 FE (video 10.0 at 35% evidence) goes from 16.8% to 53.8% for a video-and-photo ask.
+- Best pages order by the counted score too, and the first place is only ever given to a non-thin score.
+
+**Is the new order more faithful?** For the audit's own case, yes: Galaxy S26 video now counts 7.0 against S26 Plus 4.4 (it used to be 8.8 against 0 for the same camera features; the gap that remains is the real difference in evidence and score). Phones that were buried for lacking one test (Galaxy S26 FE rank 37 to 19, Galaxy Z Fold8 39 to 20, Honor 600 Pro 34 to 27, Nothing Phone 4a Pro 40 to 29) now sit where their partial evidence puts them. The expected side effect is that the thoroughly evidenced mid-range phones (Redmi Note 15 Pro, Galaxy A57, iPhone 17e) slip by 7 to 10 places in that query, because they no longer beat the unknowns by default; their own scores did not move.
+
+Overall scores are unchanged by this commit (the overall uses the displayed scores).
+
+#### Stage 4: Find my phone, video 3 + photography 2 (fit %, all 45 phones)
+
+Sorted by the new rank. Rank counts only phones with a solid score (ties share a rank).
+
+| Phone | Price | fit% (old) | fit% (new) | Rank fit% (old) | Rank fit% (new) | Move |
+|---|---|---|---|---|---|---|
+| iphone-18-pro | 1199 | 91.0 | 91.0 | 1 | 1 | 0 |
+| iphone-17-pro | 1099 | 90.0 | 90.0 | 4 | 2 | +2 |
+| galaxy-s26-ultra | 1299.99 | 89.6 | 88.6 | 5 | 3 | +2 |
+| xiaomi-17-ultra | 1750 | 87.4 | 87.4 | 6 | 4 | +2 |
+| galaxy-s25-ultra | 1299.99 | 83.6 | 82.7 | 7 | 5 | +2 |
+| iphone-18-pro-max | 1299 | 90.8 | 77.0 | 2 | 6 | -4 |
+| iphone-17-pro-max | 1199 | 90.8 | 77.0 | 2 | 6 | -4 |
+| oppo-find-x10-pro-max | n/a | 81.8 | 70.5 | 8 | 8 | 0 |
+| oneplus-15 | 899.99 | 80.6 | 69.5 | 9 | 9 | 0 |
+| oppo-find-x10 | n/a | 79.4 | 68.5 | 10 | 10 | 0 |
+| pixel-11-pro-xl | 1299 | 67.2 | 67.2 | 12 | 11 | +1 |
+| pixel-10-pro-xl | 1199 | 65.8 | 65.8 | 14 | 12 | +2 |
+| galaxy-s26 | 899.99 | 70.8 | 62.2 | 11 | 13 | -2 |
+| xiaomi-17t-pro | 1071 | 66.0 | 60.0 | 13 | 14 | -1 |
+| xiaomi-17t | 870 | 63.2 | 57.7 | 15 | 15 | 0 |
+| pixel-11-pro | 1099 | 59.0 | 56.3 | 16 | 16 | 0 |
+| pixel-10-pro | 999 | 59.0 | 56.3 | 16 | 16 | 0 |
+| pixel-11 | 899 | 54.6 | 54.6 | 18 | 18 | 0 |
+| galaxy-s26-fe | 699.99 | 16.8 | 53.8 | 37 | 19 | +18 |
+| galaxy-z-fold8 | 1899.99 | 16.4 | 53.5 | 39 | 20 | +19 |
+| oppo-reno16-pro | 1210 | 50.6 | 49.5 | 19 | 21 | -2 |
+| pixel-11-pro-fold | 1899 | 49.0 | 48.2 | 20 | 22 | -2 |
+| oppo-reno16 | 941 | 47.8 | 47.2 | 21 | 23 | -2 |
+| tecno-camon-50-ultra | n/a | 20.0 | 46.4 | 35 | 24 | +11 |
+| galaxy-s26-plus | 1099.99 | 16.8 | 43.8 | 37 | 25 | +12 |
+| realme-16-pro-plus | n/a | 43.0 | 43.3 | 22 | 26 | -4 |
+| honor-600-pro | 1226 | 20.8 | 43.1 | 34 | 27 | +7 |
+| vivo-v70 | n/a | 41.0 | 41.7 | 23 | 28 | -5 |
+| nothing-phone-4a-pro | 499 | 16.2 | 40.3 | 40 | 29 | +11 |
+| galaxy-z-flip8 | 1199.99 | 33.8 | 35.9 | 24 | 30 | -6 |
+| honor-600 | 749 | 10.8 | 35.0 | 41 | 31 | +10 |
+| pixel-10a | 499 | 33.2 | 33.2 | 25 | 32 | -7 |
+| vivo-v70-fe | n/a | 8.4 | 33.0 | 44 | 33 | +11 |
+| redmi-note-15-pro-5g | 468 | 26.6 | 31.2 | 26 | 34 | -8 |
+| redmi-note-15-pro-plus | 575 | 26.6 | 31.2 | 26 | 34 | -8 |
+| galaxy-a57 | 549.99 | 25.4 | 30.3 | 29 | 36 | -7 |
+| galaxy-a37 | 449.99 | 24.6 | 29.6 | 30 | 37 | -7 |
+| iphone-17e | 599 | 25.8 | 29.4 | 28 | 38 | -10 |
+| redmi-note-15-5g | 334 | 23.8 | 29.0 | 31 | 39 | -8 |
+| redmi-note-17-pro-max | 494 | 21.8 | 27.3 | 32 | 40 | -8 |
+| infinix-note-60-pro | n/a | 21.8 | 27.3 | 32 | 40 | -8 |
+| galaxy-a27 | 349.99 | 17.8 | 24.1 | 36 | 42 | -6 |
+| galaxy-a17-5g | 199.99 | 10.0 | 18.9 | 42 | 43 | -1 |
+| galaxy-a07 | n/a | 9.2 | 18.2 | 43 | 44 | -1 |
+| moto-g-2026 | 199.99 | 0.4 | 4.1 | 45 | 45 | 0 |
+
+Biggest rank moves: galaxy-z-fold8 39->20, galaxy-s26-fe 37->19, galaxy-s26-plus 37->25, tecno-camon-50-ultra 35->24, nothing-phone-4a-pro 40->29.
+
+#### Stage 4: Find my phone, the best all-rounder (five areas, equal weight; fit %, all 45 phones)
+
+Sorted by the new rank. Rank counts only phones with a solid score (ties share a rank).
+
+| Phone | Price | fit% (old) | fit% (new) | Rank fit% (old) | Rank fit% (new) | Move |
+|---|---|---|---|---|---|---|
+| xiaomi-17-ultra | 1750 | 77.8 | 77.5 | 1 | 1 | 0 |
+| oppo-find-x10-pro-max | n/a | 76.4 | 72.2 | 3 | 2 | +1 |
+| oneplus-15 | 899.99 | 77.4 | 71.7 | 2 | 3 | -1 |
+| galaxy-s26-ultra | 1299.99 | 71.6 | 71.1 | 5 | 4 | +1 |
+| iphone-18-pro | 1199 | 70.0 | 69.0 | 7 | 5 | +2 |
+| iphone-18-pro-max | 1299 | 74.8 | 67.7 | 4 | 6 | -2 |
+| oppo-find-x10 | n/a | 71.4 | 67.6 | 6 | 7 | -1 |
+| iphone-17-pro | 1099 | 66.4 | 66.3 | 10 | 8 | +2 |
+| xiaomi-17t-pro | 1071 | 67.8 | 65.5 | 9 | 9 | 0 |
+| galaxy-s25-ultra | 1299.99 | 65.4 | 65.0 | 11 | 10 | +1 |
+| iphone-17-pro-max | 1199 | 70.0 | 64.0 | 7 | 11 | -4 |
+| pixel-11-pro-xl | 1299 | 58.2 | 58.2 | 12 | 12 | 0 |
+| galaxy-s26 | 899.99 | 57.6 | 54.7 | 13 | 13 | 0 |
+| pixel-10-pro-xl | 1199 | 54.0 | 54.0 | 14 | 14 | 0 |
+| galaxy-z-fold8 | 1899.99 | 41.0 | 53.5 | 24 | 15 | +9 |
+| pixel-11-pro | 1099 | 53.4 | 52.1 | 15 | 16 | -1 |
+| pixel-11-pro-fold | 1899 | 36.6 | 51.9 | 27 | 17 | +10 |
+| xiaomi-17t | 870 | 53.4 | 51.4 | 15 | 18 | -3 |
+| oppo-reno16-pro | 1210 | 51.0 | 50.5 | 17 | 19 | -2 |
+| galaxy-s26-plus | 1099.99 | 41.4 | 50.5 | 22 | 19 | +3 |
+| honor-600-pro | 1226 | 42.8 | 50.2 | 20 | 21 | -1 |
+| pixel-11 | 899 | 50.0 | 50.0 | 18 | 22 | -4 |
+| galaxy-s26-fe | 699.99 | 36.4 | 48.9 | 28 | 23 | +5 |
+| pixel-10-pro | 999 | 49.8 | 48.5 | 19 | 24 | -5 |
+| galaxy-z-flip8 | 1199.99 | 41.4 | 42.4 | 22 | 25 | -3 |
+| realme-16-pro-plus | n/a | 41.8 | 42.2 | 21 | 26 | -5 |
+| vivo-v70 | n/a | 41.0 | 41.4 | 24 | 27 | -3 |
+| oppo-reno16 | 941 | 41.0 | 41.0 | 24 | 28 | -4 |
+| tecno-camon-50-ultra | n/a | 29.2 | 38.3 | 36 | 29 | +7 |
+| honor-600 | 749 | 29.6 | 37.9 | 35 | 30 | +5 |
+| redmi-note-17-pro-max | 494 | 34.8 | 37.1 | 30 | 31 | -1 |
+| nothing-phone-4a-pro | 499 | 25.4 | 37.0 | 40 | 32 | +8 |
+| vivo-v70-fe | n/a | 27.4 | 36.3 | 38 | 33 | +5 |
+| iphone-17e | 599 | 33.6 | 35.8 | 31 | 34 | -3 |
+| pixel-10a | 499 | 35.6 | 35.6 | 29 | 35 | -6 |
+| infinix-note-60-pro | n/a | 31.4 | 34.0 | 33 | 36 | -3 |
+| redmi-note-15-pro-plus | 575 | 31.8 | 34.0 | 32 | 36 | -4 |
+| galaxy-a57 | 549.99 | 30.0 | 32.0 | 34 | 38 | -4 |
+| redmi-note-15-pro-5g | 468 | 28.2 | 30.4 | 37 | 39 | -2 |
+| galaxy-a37 | 449.99 | 26.2 | 28.2 | 39 | 40 | -1 |
+| redmi-note-15-5g | 334 | 23.8 | 26.3 | 41 | 41 | 0 |
+| galaxy-a27 | 349.99 | 20.8 | 23.5 | 42 | 42 | 0 |
+| galaxy-a07 | n/a | 14.6 | 18.2 | 43 | 43 | 0 |
+| galaxy-a17-5g | 199.99 | 14.0 | 17.5 | 44 | 44 | 0 |
+| moto-g-2026 | 199.99 | 13.6 | 15.9 | 45 | 45 | 0 |
+
+Biggest rank moves: pixel-11-pro-fold 27->17, galaxy-z-fold8 24->15, nothing-phone-4a-pro 40->32, tecno-camon-50-ultra 36->29, pixel-10a 29->35.

@@ -1,6 +1,6 @@
 import { explainerForFactor } from "../data/explainers.ts";
 import { arrow, href, t, type Locale } from "../lib/i18n.ts";
-import { classNote, exclusion, explanation, factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
+import { basisNote, classNote, exclusion, explanation, factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
 import { MIN_COVERAGE, type GroupScore } from "../lib/scoring.ts";
 import { formatDate } from "../lib/phones.ts";
 import type { FactorKey } from "../lib/types.ts";
@@ -37,7 +37,10 @@ export function ScoreGrid({ groups, locale }: { groups: GroupScore[]; locale: Lo
         <article className="score" key={g.id}>
           <span>{groupName(locale, g.id)}</span>
           <ScoreNumber group={g} locale={locale} align={i >= groups.length - 2 ? (locale === "ar" ? "left" : "right") : locale === "ar" ? "right" : "left"} />
-          <small>{g.score === null ? t(locale, "not scored yet") : g.provisional ? t(locale, "/10 · provisional") : t(locale, "/10 · computed")}</small>
+          <small>
+            {g.score === null ? t(locale, "not scored yet") : g.provisional ? t(locale, "/10 · provisional") : t(locale, "/10 · computed")}
+            {basisNote(locale, g) ? ` · ${basisNote(locale, g)}` : ""}
+          </small>
           <EvidenceBar value={g.coverage} locale={locale} compact />
         </article>
       ))}

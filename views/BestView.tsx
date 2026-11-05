@@ -26,11 +26,11 @@ export function BestView({ locale }: { locale: Locale }) {
     const overall = rows.filter((r) => r.s.overall !== null).sort((a, b) => (b.s.overall as number) - (a.s.overall as number));
     const leaders = CATEGORY_IDS.map((id) => {
       const ranked = rows
-        .filter((r) => r.s.groups[id].confident !== null)
-        .sort((a, b) => (b.s.groups[id].confident as number) - (a.s.groups[id].confident as number));
+        .filter((r) => r.s.groups[id].solid !== null)
+        .sort((a, b) => (b.s.groups[id].solid as number) - (a.s.groups[id].solid as number));
       const top = ranked[0];
-      const tied = top ? ranked.filter((r) => withinMargin(top.s.groups[id].confident as number, r.s.groups[id].confident as number)) : [];
-      return { id, tied, score: top?.s.groups[id].confident ?? null, unranked: rows.length - ranked.length };
+      const tied = top ? ranked.filter((r) => withinMargin(top.s.groups[id].solid as number, r.s.groups[id].solid as number)) : [];
+      return { id, tied, score: top?.s.groups[id].solid ?? null, unranked: rows.length - ranked.length };
     });
     return { tier, rows, overall, leaders, unscored: rows.length - overall.length };
   });

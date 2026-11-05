@@ -1,18 +1,21 @@
 // Find my phone. Transparent, no hidden model:
 //
 //   weight: Most important = 3, Important = 2, Nice to have = 1
-//   fit %  = Σ(weight × priority score) ÷ (10 × Σ weight)  × 100
+//   fit %  = Σ(weight × counted score) ÷ (10 × Σ weight)  × 100
 //
-// A priority only counts with a confident score (coverage ≥ MIN_COVERAGE). When a phone
-// has no confident score for a selected priority, that priority contributes 0 — never a
-// guess — while still counting in the denominator. So a phone can't win by missing the data
-// for the area it would lose on, and one gap doesn't knock an otherwise strong phone out.
+// "Counted score" is the displayed score for a well-evidenced area, and a score pulled towards
+// the market median for a thinly evidenced one (lib/scoring.ts rankScore: trust × score +
+// (1 − trust) × median, where trust grows with evidence coverage up to 80% and with the number
+// of evidenced factors up to 3). So a 35%-coverage area is neither thrown away as 0 nor given
+// full credit next to a 70% one, and a phone can't win by missing the data for the area it would
+// lose on: an area with no score at all counts as 0, never a guess, and still counts in the
+// denominator. The displayed scores are never changed; only the ranking uses the counted ones.
 
 import { t, type Locale } from "./i18n.ts";
 import { availabilityOf } from "./availability.ts";
 import { MARKETS, localPrices, money, officialListing, type Market } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
-import { MIN_COVERAGE, scorePhone } from "./scoring.ts";
+import { MIN_COVERAGE, rankScore, scorePhone } from "./scoring.ts";
 import type { GroupScore } from "./scoring.ts";
 import type { PhoneData, PriorityId } from "./types.ts";
 
@@ -28,8 +31,13 @@ export interface PriorityLine {
   id: PriorityId;
   name: string;
   weight: number;
+  /** The displayed score when it is confident; null when the area has none or only a provisional one. */
   score: number | null;
+  /** What the fit counts for this area: the score pulled towards the market median by how little evidence stands behind it (0 when there is no score). */
+  counted: number;
   coverage: number;
+  /** Fewer than 3 evidenced factors. */
+  thin: boolean;
   reason: string;
 }
 
@@ -84,14 +92,15 @@ export interface FilteredOut {
   reason: string;
 }
 
-function reasonFor(group: GroupScore, locale: Locale): string {
+function reasonFor(group: GroupScore, counted: number, locale: Locale): string {
   const lower = (s: string) => (locale === "en" ? s.toLowerCase() : s);
   if (group.score === null) return t(locale, "{name} has no scored evidence for this phone yet.", { name: t(locale, group.name) });
   if (group.provisional)
-    return t(locale, "only {c}% of the evidence is in (Basis needs {min}%), so the provisional {score} is left out of the fit.", {
+    return t(locale, "only {c}% of the evidence is in (Basis needs {min}%): the provisional {score} is pulled towards the typical phone and counted as {counted}.", {
       c: group.coverage,
       min: MIN_COVERAGE,
       score: group.score.toFixed(1),
+      counted: counted.toFixed(1),
     });
   const best = group.factors
     .filter((f) => f.counted)
@@ -102,7 +111,9 @@ function reasonFor(group: GroupScore, locale: Locale): string {
     factor: lower(t(locale, best.definition.name)),
     value: best.entry?.value ?? "",
   });
-  return pending.length ? t(locale, "{led}; {pending} still pending.", { led, pending: pending.join(locale === "ar" ? "، " : ", ") }) : `${led}.`;
+  const shrunk = Math.abs(counted - group.score) >= 0.05;
+  const tail = shrunk ? " " + t(locale, "Counted as {counted} because it rests on {n} of {m} factors.", { counted: counted.toFixed(1), n: group.evidenced, m: group.factorCount }) : "";
+  return (pending.length ? t(locale, "{led}; {pending} still pending.", { led, pending: pending.join(locale === "ar" ? "، " : ", ") }) : `${led}.`) + tail;
 }
 
 export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}, locale: Locale = "en") {
@@ -166,25 +177,27 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
   const { kept: phones, filteredOut } = applyFilters(allPhones, filters, locale);
   const chosen = (Object.entries(selection) as [PriorityId, number][]).filter(([, w]) => w > 0);
   // Priorities no phone (in the current filter) can be scored on yet.
-  const unscored = chosen.map(([id]) => id).filter((id) => phones.every((p) => scorePhone(p).groups[id].confident === null));
+  const unscored = chosen.map(([id]) => id).filter((id) => phones.every((p) => scorePhone(p).groups[id].score === null));
   const results: MatchResult[] = phones.map((phone) => {
     const s = scorePhone(phone);
     const lines: PriorityLine[] = chosen.map(([id, weight]) => {
       const g = s.groups[id];
-      return { id, name: t(locale, GROUPS[id].name), weight, score: g.confident, coverage: g.coverage, reason: reasonFor(g, locale) };
+      const counted = rankScore(g);
+      return { id, name: t(locale, GROUPS[id].name), weight, score: g.confident, counted, coverage: g.coverage, thin: g.thin, reason: reasonFor(g, counted, locale) };
     });
     const scored = lines.filter((l) => l.score !== null);
     // Priorities that no phone can be scored on (e.g. AI today) are left out for everyone.
-    // Anything else this phone lacks solid evidence for counts as 0: Basis can't vouch for it,
-    // so it can't help the phone — but it doesn't knock the phone out of the running either.
+    // Anything this phone has no score for counts as 0: Basis can't vouch for it, so it can't help
+    // the phone, but it doesn't knock it out of the running either. A thin or provisional score
+    // counts as its shrunk value (rankScore).
     const counted = lines.filter((l) => !unscored.includes(l.id));
     const wCounted = counted.reduce((t, l) => t + l.weight, 0);
     const wScored = scored.reduce((t, l) => t + l.weight, 0);
     const wAll = lines.reduce((t, l) => t + l.weight, 0);
-    const exactFit = wCounted ? (100 * scored.reduce((t, l) => t + l.weight * (l.score as number), 0)) / (10 * wCounted) : 0;
+    const exactFit = wCounted ? (100 * counted.reduce((t, l) => t + l.weight * l.counted, 0)) / (10 * wCounted) : 0;
     const fit = Math.round(exactFit);
     const formula = counted.length
-      ? `(${counted.map((l) => `${l.weight} × ${l.score === null ? `0 [${t(locale, "not measured")}]` : (l.score as number).toFixed(1)}`).join(" + ")}) ÷ (10 × ${wCounted}) = ${fit}%`
+      ? `(${counted.map((l) => `${l.weight} × ${l.score === null && l.counted === 0 ? `0 [${t(locale, "not measured")}]` : l.counted.toFixed(1)}`).join(" + ")}) ÷ (10 × ${wCounted}) = ${fit}%`
       : t(locale, "No selected priority has scored data for any phone yet.");
     const compromise = [...scored].sort((a, b) => (a.score as number) - (b.score as number) || a.coverage - b.coverage)[0] ?? null;
     // Complete = confident on every selected priority that any phone can be scored on.

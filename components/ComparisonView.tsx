@@ -8,7 +8,7 @@ import { PhoneIllustration } from "./PhoneIllustration.tsx";
 import { Price } from "./Price.tsx";
 import { compare } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
-import { factorName, groupName, scaleLabel } from "../lib/labels.ts";
+import { basisNote, factorName, groupName, scaleLabel } from "../lib/labels.ts";
 import { formatMonth } from "../lib/phones.ts";
 import { FACTOR_KEYS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -181,6 +181,7 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                           <p className={`big${g.provisional ? " provisional" : ""}`}>
                             {g.score?.toFixed(1) ?? "—"}
                             {g.provisional ? <small> {t(locale, "provisional")}</small> : null}
+                            {basisNote(locale, g) ? <small> {basisNote(locale, g)}</small> : null}
                           </p>
                           <EvidenceBar value={g.coverage} locale={locale} compact />
                           {why.length || behind.length ? (

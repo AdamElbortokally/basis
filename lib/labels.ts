@@ -49,10 +49,17 @@ export function explanation(locale: Locale, g: GroupScore, minCoverage: number):
   if (g.provisional)
     s +=
       " " +
-      t(locale, "That is below Basis's {min}% threshold, so this score is provisional: it is shown, but not used for rankings, comparisons or the overall score.", {
+      t(locale, "That is below Basis's {min}% threshold, so this score is provisional: it is shown, but it cannot decide a comparison or count in the overall score, and rankings pull it towards the market median.", {
         min: minCoverage,
       });
+  if (g.thin) s += " " + t(locale, "It is based on {n} of {m} factors, so it never decides a comparison or a best pick by itself.", { n: counted, m: g.factorCount });
   return s;
+}
+
+/** "based on 2 of 3 factors" for a score that rests on little: thin (fewer than 3 evidenced factors) or provisional (under 60% of the weight). null for a well-evidenced score. */
+export function basisNote(locale: Locale, g: Pick<GroupScore, "thin" | "provisional" | "evidenced" | "factorCount" | "score">): string | null {
+  if (g.score === null || !(g.thin || g.provisional)) return null;
+  return t(locale, "based on {n} of {m} factors", { n: g.evidenced, m: g.factorCount });
 }
 
 /** Why a factor isn't counted, in the page's language (lib/scoring.ts sets the English reason). */

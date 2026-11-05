@@ -155,6 +155,10 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 <br />
                 {T("Mean of the five use-case scores, given only when each has at least 60% evidence")}
                 <br />
+                {s.thinAreas.length
+                  ? `${T("Includes {n} areas that rest on fewer than 3 evidenced factors: {list}.", { n: s.thinAreas.length, list: s.thinAreas.map((c) => groupName(locale, c)).join(locale === "ar" ? "، " : ", ") })} `
+                  : ""}
+                {s.thinAreas.length ? <br /> : null}
                 {scaleLabel(locale)}{" "}
                 <a className="text-link" href={href(locale, "/methodology/#price-classes")}>
                   {T("How")}
