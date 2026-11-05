@@ -482,13 +482,29 @@ const phone: PhoneData = {
     frame: "#C8662F",
     back: "#D97A3E",
     backAccent: "#B4562A",
-    camera: "generic",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0, dy: 0, w: 1, h: 0.29, radius: 0.12,
+      lenses: [
+        { x: 0.2, y: 0.27, r: 0.105, ring: "single" },
+        { x: 0.46, y: 0.5, r: 0.105, ring: "single" },
+        { x: 0.2, y: 0.73, r: 0.105, ring: "single" },
+      ],
+      extras: [
+        { kind: "flash", x: 0.82, y: 0.28, r: 0.045 },
+        { kind: "mic", x: 0.82, y: 0.52, r: 0.008 },
+        { kind: "lidar", x: 0.83, y: 0.76, r: 0.05 },
+      ],
+    },
     lenses: 3,
     dims: { h: 150, w: 71.9, d: 8.75 },
     colour: "Cosmic Orange",
     screen: ["#1B2A4A","#E07A3E","#F4C68A"],
-    verified: { lenses: { url: "https://www.apple.com/iphone-17-pro/specs/", checked: "2026-10" }, dims: { url: "https://www.apple.com/iphone-17-pro/specs/", checked: "2026-10" }, colour: { url: "https://www.apple.com/iphone-17-pro/specs/", checked: "2026-10" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
+    verified: {
+      lenses: { url: "https://www.apple.com/iphone-17-pro/specs/", checked: "2026-10" },
+      dims: { url: "https://www.apple.com/iphone-17-pro/specs/", checked: "2026-10" },
+      colour: { url: "https://www.apple.com/iphone-17-pro/specs/", checked: "2026-10" },
+      layout: { url: "https://www.apple.com/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/", checked: "2026-11-05", method: "visual", seen: "Cosmic Orange back, seen from a low angle: a raised aluminium plateau across the full width at the top, three ringed lenses in a triangle (two stacked on the left, one right of centre), and a silver flash, a tiny mic dot and a black LiDAR circle stacked down its right end; the rest of the back is a smooth matte panel with the logo." } },
+    note: "Camera plateau, lens and extra positions are estimated by eye from Apple's announcement picture (taken at an angle, so proportions are corrected against the 18 Pro's straight-on picture and the official size). apple.com/iphone-17-pro now redirects to the iPhone overview, so no product page was available: the front cutout, corner radius, edges and key positions were not clearly seen and are not drawn.",
   },
 };
 

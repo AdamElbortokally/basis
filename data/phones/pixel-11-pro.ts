@@ -111,6 +111,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Shared Pro / Pro XL performance section: \"an advanced vapor chamber helps keep your Pixel cool\".",
     },
+    {
+      id: "google-store-pixel-11-pro-page",
+      name: "Google Store US — Pixel 11 Pro and Pixel 11 Pro XL product page (pictures, viewed)",
+      publisher: "Google",
+      url: "https://store.google.com/us/product/pixel_11_pro?hl=en-US",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout, by looking at the page's pictures of the phone. No figure is taken from it.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -408,15 +417,33 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#7C8288",
-    back: "#A3A8AD",
-    backAccent: "#8A9096",
-    camera: "generic",
+    frame: "#E0B08E",
+    back: "#EE9A86",
+    backAccent: "#D9776A",
+    rear: {
+      shape: "pill", anchor: "top-center", dx: 0, dy: 0.093, w: 0.9, h: 0.15, radius: 0.5,
+      glass: { x: 0.03, y: 0.1, w: 0.94, h: 0.8, radius: 0.5 },
+      lenses: [
+        { x: 0.15, y: 0.5, r: 0.045, ring: "bare" },
+        { x: 0.39, y: 0.5, r: 0.045, ring: "bare" },
+        { x: 0.62, y: 0.5, r: 0.045, ring: "bare" },
+      ],
+      extras: [{ kind: "flash", x: 0.82, y: 0.5, r: 0.04 }],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.066 },
+    body: { radius: 0.14, bezel: 0.02 },
     lenses: 3,
     dims: { h: 152.7, w: 71.9, d: 8.4 },
+    colour: "Canyon",
     screen: ["#1E2A1F","#5E7A4E","#C9D8B0"],
-    verified: { lenses: { url: "https://store.google.com/us/product/pixel_11_pro_specs?hl=en-US", checked: "2026-10" }, dims: { url: "https://www.gsmarena.com/google_pixel_11_pro_5g-14801.php", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: {
+      lenses: { url: "https://store.google.com/us/product/pixel_11_pro_specs?hl=en-US", checked: "2026-10" },
+      dims: { url: "https://www.gsmarena.com/google_pixel_11_pro_5g-14801.php", checked: "2026-10" },
+      colour: { url: "https://store.google.com/us/product/pixel_11_pro?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Colour swatches on the Pro / Pro XL page, first one selected and labelled Canyon: a warm salmon-coral with a rose-gold metal rim." },
+      layout: { url: "https://store.google.com/us/product/pixel_11_pro?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Canyon back: a wide, rounded pill-shaped camera visor across most of the upper back with a thin metal rim, black glass inside holding three faint lenses in a row and one bright round dot at its right end; plain back with the G logo below." },
+      front: { url: "https://store.google.com/us/product/pixel_11_pro?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Front view: a small round punch-hole camera centred at the top of the screen, with a pill-shaped status chip beside it, thin bezels and rounded corners." },
+      body: { url: "https://store.google.com/us/product/pixel_11_pro?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Rounded-rectangle outline with generous corner radius and thin even bezels; estimated by eye. Side keys were not clear enough to place." } },
+    note: "Visor size and position, lens spacing and body values are estimated by eye from Google's pictures. The single bright dot at the right end is drawn as a flash; Google's picture does not label it. Edge shape, back finish and side keys were not drawn.",
   },
 };
 
