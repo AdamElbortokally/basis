@@ -439,16 +439,17 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#7C8288",
-    back: "#A3A8AD",
-    backAccent: "#8A9096",
+    frame: "#86AFCB",
+    back: "#A9CDE6",
+    backAccent: "#97BCD6",
     lenses: 2,
     rear: {"shape":"rounded-rect","anchor":"top-center","dx":0,"dy":0.05,"w":0.76,"h":0.31,"radius":0.5,"lenses":[{"x":0.33,"y":0.26,"r":0.13,"ring":"single"},{"x":0.68,"y":0.28,"r":0.13,"ring":"single"}],"extras":[{"kind":"flash","x":0.28,"y":0.7,"r":0.07},{"kind":"sensor","x":0.62,"y":0.73,"r":0.05}]},
     body: {"radius":0.1,"edge":"flat"},
     dims: { h: 164, w: 75.42, d: 7.35 },
+    colour: "Light blue (as pictured; the page names no colour)",
     screen: ["#101622","#3D5A80","#C9D8EC"],
-    verified: {"lenses":{"url":"https://www.mi.com/global/product/redmi-note-15-5g/specs/","checked":"2026-10"},"dims":{"url":"https://www.mi.com/global/product/redmi-note-15-5g/specs/","checked":"2026-10"},"colour":null,"layout":{"url":"https://www.mi.com/global/product/redmi-note-15-5g/","checked":"2026-11-05","method":"visual","seen":"Tilted hero picture: a very rounded oval camera plate centred near the top of the back with four round windows in a two-by-two layout, two cameras on the top row, a dark sensor window bottom left and a flash bottom right."},"body":{"url":"https://www.mi.com/global/product/redmi-note-15-5g/","checked":"2026-11-05","method":"visual","seen":"Same hero picture: rounded corners and a flat, thin metal-look side edge."}},
-    note: "Layout estimated by eye from a tilted official hero picture (module width about three quarters of the back, centred near the top). The plate is drawn more oval than the Pro models'. The spec lists two rear cameras, so the other two windows are drawn as a flash and a sensor. No official colour name was found on the product page, so the body stays neutral grey. Front camera and side keys not seen.",
+    verified: {"lenses":{"url":"https://www.mi.com/global/product/redmi-note-15-5g/specs/","checked":"2026-10"},"dims":{"url":"https://www.mi.com/global/product/redmi-note-15-5g/specs/","checked":"2026-10"},"colour":{"url":"https://www.mi.com/global/product/redmi-note-15-5g/","checked":"2026-11-05","method":"visual","seen":"The tilted hero picture shows a pale sky-blue back with a glossy blue ring around the camera plate; the page names no colour."},"layout":{"url":"https://www.mi.com/global/product/redmi-note-15-5g/","checked":"2026-11-05","method":"visual","seen":"Tilted hero picture: a very rounded oval camera plate centred near the top of the back with four round windows in a two-by-two layout, two cameras on the top row, a dark sensor window bottom left and a flash bottom right."},"body":{"url":"https://www.mi.com/global/product/redmi-note-15-5g/","checked":"2026-11-05","method":"visual","seen":"Same hero picture: rounded corners and a flat, thin metal-look side edge."}},
+    note: "Layout estimated by eye from a tilted official hero picture (module width about three quarters of the back, centred near the top). The plate is drawn more oval than the Pro models'. The spec lists two rear cameras, so the other two windows are drawn as a flash and a sensor. No official colour name is on the page, so the colour is described as pictured (hex approximated from the hero picture). Front camera and side keys not seen.",
   },
 };
 
