@@ -472,12 +472,13 @@ const phone: PhoneData = {
     frame: "#7C8288",
     back: "#A3A8AD",
     backAccent: "#8A9096",
-    camera: "generic",
     lenses: 2,
+    rear: {"shape":"rounded-rect","anchor":"top-left","dx":0.05,"dy":0.035,"w":0.62,"h":0.3,"radius":0.28,"lenses":[{"x":0.36,"y":0.25,"r":0.105,"ring":"single"},{"x":0.34,"y":0.69,"r":0.105,"ring":"single"}],"extras":[{"kind":"flash","x":0.69,"y":0.36,"r":0.05}]},
+    body: {"radius":0.1,"edge":"flat"},
     dims: { h: 163.44, w: 78.27, d: 8.65 },
     screen: ["#0E1A14","#2F6B4E","#BFE3CF"],
-    verified: { lenses: { url: "https://www.mi.com/global/product/redmi-note-17-pro-max-5g/specs/", checked: "2026-10" }, dims: { url: "https://www.mi.com/global/product/redmi-note-17-pro-max-5g/specs/", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: {"lenses":{"url":"https://www.mi.com/global/product/redmi-note-17-pro-max-5g/specs/","checked":"2026-10"},"dims":{"url":"https://www.mi.com/global/product/redmi-note-17-pro-max-5g/specs/","checked":"2026-10"},"colour":null,"layout":{"url":"https://www.mi.com/global/product/redmi-note-17-pro-max-5g/","checked":"2026-11-05","method":"visual","seen":"Hero picture of a white phone at an angle: a rounded-square camera plate in the top corner with two large lenses stacked in a column and a small round flash window at the upper right."},"body":{"url":"https://www.mi.com/global/product/redmi-note-17-pro-max-5g/","checked":"2026-11-05","method":"visual","seen":"Same picture: a flat metal side frame and rounded corners."}},
+    note: "Layout estimated by eye from a tilted official hero picture (plate size and corner position approximate). Two lenses and a flash match the spec. No official colour name was found on the product page, so the body stays neutral grey. Front camera and side keys not seen.",
   },
 };
 
