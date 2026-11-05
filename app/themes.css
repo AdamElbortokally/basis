@@ -500,7 +500,6 @@ html:not(.js) .xm-btn,html:not(.js) .xm-panel{display:none}
 .xm[data-calm="1"] .xm-chev{transition:none}
 /* the header takes its colour from the theme token even if reference.css loads after this file */
 body .site-header{background:var(--header-bg)}
-=======
 /* ===== Home tour themes (components/cine/cine.css is the dark base; the 3D palettes are PAL in components/cine/engine.ts) =====
    Paper gets a bright stage (page paper, deep green and a deeper amber for text, ink headlines), Navy its own cool blue. The stage
    background here is what shows before WebGL starts, so it must equal PAL[theme].col.bg in engine.ts. Colours ease over .4s
