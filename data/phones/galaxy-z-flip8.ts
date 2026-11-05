@@ -60,6 +60,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-us-product-page",
+      name: "Samsung US — Galaxy Z Flip8 product page (closed-phone pictures, viewed)",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/us/smartphones/galaxy-z-flip8/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout, by looking at the page's pictures of the closed phone. No figure is taken from it.",
+    },
+    {
       id: "samsung-newsroom-us",
       name: "Samsung Newsroom US — Galaxy Z Fold8 Ultra, Fold8 and Flip8: foldables, perfected for every way of living",
       publisher: "Samsung",
@@ -430,15 +439,26 @@ const phone: PhoneData = {
     frame: "#A9C4B4",
     back: "#BFD6C8",
     backAccent: "#8FAE9C",
-    camera: "generic",
+    rear: {
+      shape: "none", anchor: "top-left", dx: 0, dy: 0, w: 1, h: 0.25,
+      lenses: [
+        { x: 0.13, y: 0.4, r: 0.095, ring: "double" },
+        { x: 0.31, y: 0.4, r: 0.095, ring: "double" },
+      ],
+      extras: [{ kind: "flash", x: 0.47, y: 0.48, r: 0.025 }],
+    },
+    cover: { face: "back", x: 0.03, y: 0.02, w: 0.94, h: 0.96, radius: 0.07 },
+    body: { radius: 0.08, bezel: 0.02, edge: "flat" },
     lenses: 2,
     form: "flip",
     dims: { h: 166.9, w: 75.4, d: 6.1 },
     folded: { h: 85.7, w: 75.4, d: 13.1 },
     colour: "Mint",
     screen: ["#10181A","#3E6A5C","#CDE6DA"],
-    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/specs/", checked: "2026-11-04" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; hinge and cover-screen placement follow a generic fold form, not an official drawing.",
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/uk/smartphones/galaxy-z-flip8/specs/", checked: "2026-11-04" },
+      layout: { url: "https://www.samsung.com/us/smartphones/galaxy-z-flip8/", checked: "2026-11-05", method: "visual", seen: "Closed phone: the whole outer face is one cover screen with a thin black border; two round lens rings sit side by side at the top left corner, overlapping the screen, with a small flash dot to their right. Hinge along the bottom edge." },
+      body: { url: "https://www.samsung.com/us/smartphones/galaxy-z-flip8/", checked: "2026-11-05", method: "visual", seen: "Flat metal frame, thin border around the cover screen, moderately rounded corners; estimated by eye from angled pictures." } },
+    note: "Rear lens positions, the cover screen and body shape were checked by looking at the closed-phone pictures on Samsung's US product page (2026-11-05, visual) and re-drawn as original art; lens sizes and positions are estimated by eye from angled pictures. Front camera style (the inner screen) was not seen, so no cutout is drawn, and side keys are not drawn.",
   },
 };
 

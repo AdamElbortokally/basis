@@ -78,6 +78,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "google-store-product-page",
+      name: "Google Store US — Pixel 10 Pro and Pixel 10 Pro XL product page (pictures, viewed)",
+      publisher: "Google",
+      url: "https://store.google.com/us/product/pixel_10_pro?hl=en-US",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout, by looking at the page's pictures of the phone (back view). No figure is taken from it.",
+    },
+    {
       id: "google-store-us-specs",
       name: "Google Store (US) — Pixel 10 Pro tech specs",
       publisher: "Google",
@@ -201,7 +210,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "google-store-us-specs",
       date: "2025-08",
-      note: "Google's \"Pro Zoom up to 100x\" is digital/processed zoom and is not counted.",
+      note: "Camera layout and side keys were checked by looking at the pictures on Google Store's product page (2026-11-05, visual) and re-drawn as original art; Google's blog also calls it a camera bar. Lens sizes, positions, corner radius and key positions are estimated by eye from an angled picture. Front camera style was not seen on that page, so no cutout is drawn.",
     },
     "ultrawide-resolution": {
       value: "48 MP",
@@ -523,12 +532,27 @@ const phone: PhoneData = {
     frame: "#8A9097",
     back: "#5E6670",
     backAccent: "#2B2F33",
-    camera: "bar",
+    rear: {
+      shape: "pill", anchor: "top-center", dx: 0, dy: 0.11, w: 0.98, h: 0.21, radius: 0.5,
+      glass: { x: 0.05, y: 0.04, w: 0.7, h: 0.88, radius: 0.5 },
+      lenses: [
+        { x: 0.17, y: 0.5, r: 0.05, ring: "bare" },
+        { x: 0.4, y: 0.5, r: 0.06, ring: "bare" },
+        { x: 0.6, y: 0.5, r: 0.05, ring: "bare" },
+      ],
+      extras: [
+        { kind: "flash", x: 0.92, y: 0.32, r: 0.045 },
+        { kind: "sensor", x: 0.88, y: 0.72, r: 0.04 },
+      ],
+    },
+    body: { radius: 0.15, keys: [{ side: "right", y: 0.33, len: 0.04 }, { side: "right", y: 0.45, len: 0.1 }] },
     lenses: 3,
     dims: { h: 152.8, w: 72, d: 8.6 },
     colour: "Moonstone",
     screen: ["#1A2B4C","#3E6FA8","#A8C7E8"],
-    verified: { lenses: { url: "https://store.google.com/us/product/pixel_10_pro_specs?hl=en-US", checked: "2026-10" }, dims: { url: "https://store.google.com/gb/product/pixel_10_pro_specs?hl=en-GB", checked: "2026-10" }, colour: { url: "https://store.google.com/us/product/pixel_10_pro_specs?hl=en-US", checked: "2026-10" }, layout: { url: "https://blog.google/products/pixel/google-pixel-10-pro-xl/", checked: "2026-11-04" } },
+    verified: { lenses: { url: "https://store.google.com/us/product/pixel_10_pro_specs?hl=en-US", checked: "2026-10" }, dims: { url: "https://store.google.com/gb/product/pixel_10_pro_specs?hl=en-GB", checked: "2026-10" }, colour: { url: "https://store.google.com/us/product/pixel_10_pro_specs?hl=en-US", checked: "2026-10" },
+      layout: { url: "https://store.google.com/us/product/pixel_10_pro?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Back view: a wide raised pill-shaped metal plate across the upper back, almost edge to edge, holding a dark glass window with three lenses in a row; a flash dot and a grey sensor dot sit at its right end, one above the other." },
+      body: { url: "https://store.google.com/us/product/pixel_10_pro?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Two keys on the right edge, a short one above a longer one, and generously rounded corners; positions and corner radius are estimated by eye from an angled picture." } },
     note: "Google's text names a 'camera bar' but not its exact width, lens positions or edges, so only the bar is drawn; front camera style is not stated, so no cutout is drawn.",
   },
 };
