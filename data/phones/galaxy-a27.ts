@@ -63,6 +63,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-us-product-page",
+      name: "Samsung US - Galaxy A27 5G product page (back, front and colour pictures, viewed)",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/us/smartphones/galaxy-a27-5g/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout and colour, by looking at the hero picture (black phone, back and front) and reading its picture descriptions. No figure is taken from it.",
+    },
+    {
       id: "samsung-newsroom-global",
       name: "Samsung Global Newsroom — Samsung Galaxy A27 5G brings an immersive display and Awesome Intelligence to more users",
       publisher: "Samsung",
@@ -440,15 +449,31 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#7C8288",
-    back: "#A3A8AD",
-    backAccent: "#8A9096",
-    camera: "generic",
+    frame: "#1C1E21",
+    back: "#26282C",
+    backAccent: "#3A3D43",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.08, dy: 0.03, w: 0.25, h: 0.33,
+      lenses: [
+        { x: 0.5, y: 0.17, r: 0.095, ring: "single" },
+        { x: 0.5, y: 0.5, r: 0.095, ring: "single" },
+        { x: 0.5, y: 0.83, r: 0.095, ring: "single" },
+      ],
+      extras: [
+        { kind: "flash", x: 1.25, y: 0.25, r: 0.026 },
+      ],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.04 },
+    body: { radius: 0.10, bezel: 0.04, edge: "flat" },
     lenses: 3,
     dims: { h: 162.4, w: 78.2, d: 7.8 },
+    colour: "Black",
     screen: ["#10151F","#3B4F7A","#AFC2E4"],
-    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-a27-5g-immersive-display-awesome-intelligence-more-users/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-a27-5g-immersive-display-awesome-intelligence-more-users/", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-a27-5g-immersive-display-awesome-intelligence-more-users/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-a27-5g-immersive-display-awesome-intelligence-more-users/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/us/smartphones/galaxy-a27-5g/", checked: "2026-11-05", method: "visual", seen: "Hero picture shows the phone in black; the page's picture descriptions name Black, Blue, Light Green and Light Pink." },
+      layout: { url: "https://www.samsung.com/us/smartphones/galaxy-a27-5g/", checked: "2026-11-05", method: "visual", seen: "Hero back view: a tall narrow raised vertical pill outline at the top left tightly holding three round lenses in a column, with a small flash dot to the right of the top lens." },
+      front: { url: "https://www.samsung.com/us/smartphones/galaxy-a27-5g/", checked: "2026-11-05", method: "visual", seen: "Hero front view: one small round punch-hole camera centred at the top of a flat screen with a moderate bezel." },
+      body: { url: "https://www.samsung.com/us/smartphones/galaxy-a27-5g/", checked: "2026-11-05", method: "visual", seen: "Glossy back with a faint vertical seam, rounded corners and a flat frame; corner radius and bezel estimated by eye from an angled picture. Side keys not drawn." } },
+    note: "Layout, front camera, body and colour were checked by looking at the hero picture on Samsung's US Galaxy A27 5G product page (2026-11-05, visual) and drawn as original art; fractions are estimated by eye from an angled picture and the exact hex is approximate. Side keys are not drawn.",
   },
 };
 

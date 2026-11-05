@@ -167,6 +167,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-us-product-page",
+      name: "Samsung US - Galaxy S26 FE product page (back, front and colour pictures, viewed)",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/us/smartphones/galaxy-s26-fe/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout and colour, by looking at the page's pictures (Pistachio, Blueberry and Graphite backs, front view). No figure is taken from it.",
+    },
+    {
       id: "samsung-us-newsroom",
       name: "Samsung US Newsroom — Samsung Galaxy S26 FE: Delivering the Latest Flagship Features, Focused on What Matters Most",
       publisher: "Samsung",
@@ -506,16 +515,31 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#3E4A3F",
-    back: "#B9D2B0",
-    backAccent: "#8FAE86",
-    camera: "generic",
+    frame: "#D5DAD8",
+    back: "#C4E2D6",
+    backAccent: "#9CC3B4",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.1, dy: 0.02, w: 0.25, h: 0.4,
+      lenses: [
+        { x: 0.5, y: 0.21, r: 0.094, ring: "double" },
+        { x: 0.5, y: 0.52, r: 0.094, ring: "double" },
+        { x: 0.5, y: 0.82, r: 0.094, ring: "double" },
+      ],
+      extras: [
+        { kind: "flash", x: 1.29, y: 0.39, r: 0.022 },
+      ],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.045 },
+    body: { radius: 0.10, bezel: 0.03, edge: "flat" },
     lenses: 3,
     dims: { h: 161.6, w: 76.9, d: 7.4 },
     colour: "Pistachio",
     screen: ["#0E2A1F","#3A7A5A","#B9E0C8"],
-    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-s26-fe-delivering-latest-flagship-features-what-matters-most/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-s26-fe-delivering-latest-flagship-features-what-matters-most/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/uk/smartphones/galaxy-s/galaxy-s26-fe-pistachio-128gb-sm-s741blgdeub/", checked: "2026-10" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-s26-fe-delivering-latest-flagship-features-what-matters-most/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-s26-fe-delivering-latest-flagship-features-what-matters-most/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/us/smartphones/galaxy-s26-fe/", checked: "2026-11-05", method: "visual", seen: "The page's colour section names Graphite, Pistachio and Blueberry; the hero and the design picture show Pistachio, a pale mint green." },
+      layout: { url: "https://www.samsung.com/us/smartphones/galaxy-s26-fe/", checked: "2026-11-05", method: "visual", seen: "Back views: a tall raised pill plate with a light ring at the top left holding three equal round lenses in a column with generous spacing; a small flash dot to the right of the plate between the top two lenses." },
+      front: { url: "https://www.samsung.com/us/smartphones/galaxy-s26-fe/", checked: "2026-11-05", method: "visual", seen: "Front view in the design section: one small round punch-hole centred at the top of a flat screen with thin bezels and a light metal frame." },
+      body: { url: "https://www.samsung.com/us/smartphones/galaxy-s26-fe/", checked: "2026-11-05", method: "visual", seen: "Rounded corners, flat screen and a light aluminium-looking frame; corner radius and bezel estimated by eye. Side keys not drawn." } },
+    note: "Layout, front camera, body and colour were checked by looking at the pictures on Samsung's US Galaxy S26 FE product page (2026-11-05, visual) and drawn as original art; fractions and the exact hex are estimated by eye from pictures that are slightly angled. Side keys were not clear and are not drawn.",
   },
 };
 
