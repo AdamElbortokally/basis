@@ -106,6 +106,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Review dated 2026-09-23. Active Use Rating 19:20h on the nano-SIM model; 50% in 15 min, 100% in 55 min.",
     },
+    {
+      id: "apple-iphone-18-pro-page",
+      name: "Apple — iPhone 18 Pro and iPhone 18 Pro Max product page (pictures, viewed)",
+      publisher: "Apple",
+      url: "https://www.apple.com/iphone-18-pro/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout, by looking at the page's pictures of the phone. No figure is taken from it.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -406,16 +415,31 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#5B2B32",
-    back: "#6E3239",
-    backAccent: "#3B1A1F",
-    camera: "generic",
+    frame: "#4A2028",
+    back: "#5E2A33",
+    backAccent: "#2E1217",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0, dy: 0, w: 1, h: 0.29, radius: 0.12,
+      lenses: [
+        { x: 0.2, y: 0.31, r: 0.115, ring: "single" },
+        { x: 0.47, y: 0.53, r: 0.115, ring: "single" },
+        { x: 0.2, y: 0.76, r: 0.115, ring: "single" },
+      ],
+    },
+    front: { style: "island", x: 0.5, w: 0.235, h: 0.08 },
+    body: { radius: 0.14, bezel: 0.025, edge: "curved", finish: "matte", keys: [{ side: "left", y: 0.213, len: 0.045 }, { side: "left", y: 0.31, len: 0.073 }, { side: "left", y: 0.41, len: 0.075 }, { side: "right", y: 0.36, len: 0.12 }] },
     lenses: 3,
     dims: { h: 163.4, w: 78, d: 8.75 },
     colour: "Burgundy",
     screen: ["#2A0F14","#8E3B47","#E8B8BF"],
-    verified: { lenses: { url: "https://www.apple.com/iphone-18-pro/specs/", checked: "2026-11-04" }, dims: { url: "https://www.apple.com/iphone-18-pro/specs/", checked: "2026-11-04" }, colour: { url: "https://www.apple.com/iphone-18-pro/specs/", checked: "2026-11-04" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
+    verified: {
+      lenses: { url: "https://www.apple.com/iphone-18-pro/specs/", checked: "2026-11-04" },
+      dims: { url: "https://www.apple.com/iphone-18-pro/specs/", checked: "2026-11-04" },
+      colour: { url: "https://www.apple.com/iphone-18-pro/specs/", checked: "2026-11-04" },
+      layout: { url: "https://www.apple.com/iphone-18-pro/", checked: "2026-11-05", method: "visual", seen: "Design section, back and front shown side by side in Burgundy: a raised aluminium plateau spanning the whole width across the top of the back, three round lenses with metal rings in a triangle (two stacked on the left, one to the right and lower), matte back; the flash and sensor area at the far end is hidden behind the front view. (Pro picture; the page covers both sizes.)" },
+      front: { url: "https://www.apple.com/iphone-18-pro/", checked: "2026-11-05", method: "visual", seen: "Front view: a pill-shaped Dynamic Island centred at the top of a screen with thin even bezels and generously rounded corners." },
+      body: { url: "https://www.apple.com/iphone-18-pro/", checked: "2026-11-05", method: "visual", seen: "Side detail on this page: three keys on the left edge (a short Action button then two longer volume keys) and one long key on the right edge; curved rounded frame, matte back; key positions and corner radius are estimated by eye from angled pictures." } },
+    note: "Layout, front and body values are estimated by eye from Apple's own pictures (angled, so proportions are corrected against the official size). The page shows iPhone 18 Pro and 18 Pro Max together; the Pro Max is drawn with the same layout at its own official size. The flash and LiDAR dots are shown in the page's hero picture but their exact place on the plateau was not clear, so they are not drawn; Camera Control position was not checked.",
   },
 };
 

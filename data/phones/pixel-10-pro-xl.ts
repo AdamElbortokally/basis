@@ -167,6 +167,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Published 2025-08-27. Camera 163, photo 165, video 160. A separate out-of-protocol Video Boost test reported 175, not included in the 160 video score.",
     },
+    {
+      id: "google-store-pixel-10-pro-page",
+      name: "Google Store US — Pixel 10 Pro and Pixel 10 Pro XL product page (pictures, viewed)",
+      publisher: "Google",
+      url: "https://store.google.com/us/product/pixel_10_pro?hl=en-US",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout, by looking at the page's pictures of the phone. No figure is taken from it.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -508,13 +517,29 @@ const phone: PhoneData = {
     frame: "#8A949E",
     back: "#6B7682",
     backAccent: "#4F5862",
-    camera: "bar",
+    rear: {
+      shape: "pill", anchor: "top-center", dx: 0, dy: 0.11, w: 0.98, h: 0.21, radius: 0.5,
+      glass: { x: 0.05, y: 0.04, w: 0.7, h: 0.88, radius: 0.5 },
+      lenses: [
+        { x: 0.17, y: 0.5, r: 0.05, ring: "bare" },
+        { x: 0.4, y: 0.5, r: 0.06, ring: "bare" },
+        { x: 0.6, y: 0.5, r: 0.05, ring: "bare" },
+      ],
+      extras: [
+        { kind: "flash", x: 0.92, y: 0.32, r: 0.045 },
+        { kind: "sensor", x: 0.88, y: 0.72, r: 0.04 },
+      ],
+    },
     lenses: 3,
     dims: { h: 162.8, w: 76.6, d: 8.5 },
     colour: "Moonstone",
     screen: ["#1F3A5F","#4A6FA5","#A8C5E8"],
-    verified: { lenses: { url: "https://store.google.com/us/product/pixel_10_pro_specs", checked: "2026-10" }, dims: { url: "https://store.google.com/gb/product/pixel_10_pro_specs?hl=en-GB", checked: "2026-10" }, colour: { url: "https://store.google.com/us/product/pixel_10_pro_specs", checked: "2026-10" }, layout: { url: "https://blog.google/products/pixel/google-pixel-10-pro-xl/", checked: "2026-11-04" } },
-    note: "Google's text names a 'camera bar' but not its exact width, lens positions or edges, so only the bar is drawn; front camera style is not stated, so no cutout is drawn.",
+    verified: {
+      lenses: { url: "https://store.google.com/us/product/pixel_10_pro_specs", checked: "2026-10" },
+      dims: { url: "https://store.google.com/gb/product/pixel_10_pro_specs?hl=en-GB", checked: "2026-10" },
+      colour: { url: "https://store.google.com/us/product/pixel_10_pro_specs", checked: "2026-10" },
+      layout: { url: "https://store.google.com/us/product/pixel_10_pro?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Pixel 10 Pro / Pro XL page, 3D back view and stills: a wide raised pill-shaped plate across the upper back, nearly edge to edge, with a dark glass window holding three lenses in a row and a bright dot plus a grey sensor dot at the right end." } },
+    note: "The page presents the Pro and Pro XL together with one design picture; the XL is drawn with the same layout at its own official size. Plate and lens positions are estimated by eye. Front camera style, corner radius and side keys were not drawn.",
   },
 };
 

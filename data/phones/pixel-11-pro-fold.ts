@@ -199,6 +199,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Dated 2026-08-25. Pixel 11 Pro Fold starting at $1,899.",
     },
+    {
+      id: "google-store-pixel-11-pro-fold-page",
+      name: "Google Store US — Pixel 11 Pro Fold product page (pictures, viewed)",
+      publisher: "Google",
+      url: "https://store.google.com/us/product/pixel_11_pro_fold?hl=en-US",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout, by looking at the page's pictures of the phone. No figure is taken from it.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -483,16 +492,29 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#5A5E4A",
-    back: "#6E7258",
-    backAccent: "#3A3D30",
-    camera: "generic",
+    frame: "#CDBF9A",
+    back: "#9AA68A",
+    backAccent: "#7C8A6C",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0.04, dy: 0.01, w: 0.575, h: 0.26, radius: 0.3,
+      glass: { x: 0.06, y: 0.06, w: 0.88, h: 0.88, radius: 0.35 },
+      lenses: [
+        { x: 0.71, y: 0.28, r: 0.045, ring: "bare" },
+        { x: 0.36, y: 0.75, r: 0.045, ring: "bare" },
+        { x: 0.58, y: 0.75, r: 0.045, ring: "bare" },
+      ],
+      extras: [{ kind: "flash", x: 0.25, y: 0.28, r: 0.035 }],
+    },
     lenses: 3,
     form: "fold",
     colour: "Olive",
     screen: ["#1E2A1F","#5E7A4E","#C9D8B0"],
-    verified: { lenses: { url: "https://store.google.com/us/product/pixel_11_pro_fold_specs?hl=en-US", checked: "2026-10" }, dims: null, colour: { url: "https://store.google.com/us/product/pixel_11_pro_fold_specs?hl=en-US", checked: "2026-10" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; official dimensions are not in the data, so a default proportion is used; hinge and cover-screen placement follow a generic fold form, not an official drawing.",
+    verified: {
+      lenses: { url: "https://store.google.com/us/product/pixel_11_pro_fold_specs?hl=en-US", checked: "2026-10" },
+      dims: null,
+      colour: { url: "https://store.google.com/us/product/pixel_11_pro_fold?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Colour swatches on the Pixel 11 Pro Fold page, first one selected and labelled Olive: a muted green with a champagne-gold metal frame." },
+      layout: { url: "https://store.google.com/us/product/pixel_11_pro_fold?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Olive back, closed and held open: a raised rounded plate at the top left holding two separate black pill-shaped windows stacked one above the other, the upper one with a bright round dot at its left and one lens at its right, the lower one with two lenses; champagne metal frame; the open phone shows a dark inner screen." } },
+    note: "Plate size, window and lens positions are estimated by eye from Google's pictures. The closed outer (cover) screen and the hinge were not seen, so no cover screen is drawn; official dimensions are not in the data, so a default fold proportion is used. The two windows are drawn as one dark glass area (the schema has a single glass window), and the bright dot is drawn as a flash though Google does not label it.",
   },
 };
 
