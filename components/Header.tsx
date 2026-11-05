@@ -5,16 +5,16 @@ import { useEffect, useState } from "react";
 import { LOCALE_META, href, otherPath, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { NAV } from "../lib/site.ts";
-import { EXPLORE_EVENT } from "./FeaturesTab.tsx";
+import type { FeatureGroupId, FeatureItem } from "../lib/features.ts";
+import { ExploreMenu } from "./ExploreMenu.tsx";
 import { CountrySwitch } from "./CountrySwitch.tsx";
 import { ThemeSwitch } from "./ThemeSwitch.tsx";
 
-export function Header() {
+export function Header({ features, groups }: { features: FeatureItem[]; groups: { id: FeatureGroupId; label: string; intro: string }[] }) {
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const path = usePathname() || "/";
   const other = otherPath(path);
-  const isHome = path === "/" || path === "/ar" || path === "/ar/";
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     document.body.classList.toggle("nav-open", open);
@@ -30,19 +30,7 @@ export function Header() {
             {t(locale, n.label)}
           </a>
         ))}
-        {/* On the home page the edge tab can sit over the 3D tour, so the panel is also one click away here. */}
-        {isHome ? (
-          <a
-            href={href(locale, "/features/")}
-            onClick={(e) => {
-              e.preventDefault();
-              setOpen(false);
-              window.dispatchEvent(new CustomEvent(EXPLORE_EVENT, { detail: { opener: e.currentTarget } }));
-            }}
-          >
-            {t(locale, "Explore")}
-          </a>
-        ) : null}
+        <ExploreMenu items={features} groups={groups} onNavigate={() => setOpen(false)} />
       </nav>
       <div className="header-tools">
         <a className="lang-switch" href={other.path} hrefLang={LOCALE_META[other.locale].lang} lang={LOCALE_META[other.locale].lang}>

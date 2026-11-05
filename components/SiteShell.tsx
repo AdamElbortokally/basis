@@ -5,7 +5,6 @@ import { FOOTER_NAV, LEGAL_NAV, SITE } from "../lib/site.ts";
 import { PAGE_TRANSITION_INIT } from "../lib/page-transition.ts";
 import { THEME_INIT } from "../lib/theme.ts";
 import { Header } from "./Header.tsx";
-import { FeaturesTab } from "./FeaturesTab.tsx";
 import { resolveFeatures, resolveGroups } from "../data/features.ts";
 import { mono } from "./site-fonts.ts";
 import { PriceAlerts } from "./PriceAlerts.tsx";
@@ -27,7 +26,7 @@ export function SiteShell({ locale, fontClass, children }: { locale: Locale; fon
           <a className="skip-link" href="#main">
             {t(locale, "Skip to content")}
           </a>
-          <Header />
+          <Header features={resolveFeatures(locale)} groups={resolveGroups(locale)} />
           <PriceAlerts />
           <TestAlerts />
           <main id="main">{children}</main>
@@ -65,8 +64,6 @@ export function SiteShell({ locale, fontClass, children }: { locale: Locale; fon
               </nav>
             </div>
           </footer>
-          {/* The "Explore" edge tab and its panel; the same list is a page at /features/ (data/features.ts) */}
-          <FeaturesTab items={resolveFeatures(locale)} groups={resolveGroups(locale)} />
         </LocaleProvider>
       </body>
     </html>
