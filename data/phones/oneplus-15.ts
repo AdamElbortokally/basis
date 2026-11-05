@@ -587,13 +587,14 @@ const phone: PhoneData = {
     frame: "#3a3a3c",
     back: "#1c1c1e",
     backAccent: "#2c2c2e",
-    camera: "generic",
     lenses: 3,
+    rear: {"shape":"rounded-rect","anchor":"top-left","dx":0.08,"dy":0.04,"w":0.58,"h":0.36,"radius":0.22,"glass":{"x":0.15,"y":0.07,"w":0.39,"h":0.76,"radius":0.5},"lenses":[{"x":0.33,"y":0.25,"r":0.075,"ring":"bare"},{"x":0.33,"y":0.66,"r":0.075,"ring":"bare"},{"x":0.76,"y":0.35,"r":0.095,"ring":"single"}],"extras":[{"kind":"flash","x":0.76,"y":0.77,"r":0.045}]},
+    body: {"radius":0.09,"edge":"flat","finish":"matte","keys":[{"side":"right","y":0.27,"len":0.15},{"side":"right","y":0.4,"len":0.08}]},
     dims: { h: 161.4, w: 76.7, d: 8.1 },
     colour: "Infinite Black",
     screen: ["#0f1a2e","#3b2a5c","#c27a4a"],
-    verified: { lenses: { url: "https://www.oneplus.com/us/15", checked: "2026-11-04" }, dims: { url: "https://www.gsmarena.com/oneplus_15-review-2898.php", checked: "2026-10" }, colour: { url: "https://www.oneplus.com/us/15", checked: "2026-11-04" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
+    verified: {"lenses":{"url":"https://www.oneplus.com/us/15","checked":"2026-11-04"},"dims":{"url":"https://www.gsmarena.com/oneplus_15-review-2898.php","checked":"2026-10"},"colour":{"url":"https://www.oneplus.com/us/15","checked":"2026-11-04"},"layout":{"url":"https://www.oneplus.com/us/15","checked":"2026-11-05","method":"visual","seen":"Hero picture of a sand and a black phone from behind: a large raised rounded-square plate at the top left holding a tall dark pill with two lenses stacked, a single lens at upper right and a flash window at lower right; no circular hub."},"body":{"url":"https://www.oneplus.com/us/15","checked":"2026-11-05","method":"visual","seen":"Same picture: a flat metal frame with rounded corners, a matte back with the logo low on it, and two keys (a long one and a short one below it) on the edge that appears on the left of the back view, which is the phone's right side."}},
+    note: "Layout estimated by eye from the official hero picture (module position and size approximate). The picture shows four windows: two lenses in a tall pill, one lens and a flash window; this matches three rear cameras plus flash. Colour stays Infinite Black as already verified (the hero also shows a sand finish). Key side inferred from the back view; the black phone's other-side keys were not drawn. Front camera not seen.",
   },
 };
 
