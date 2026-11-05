@@ -332,8 +332,7 @@ html:not(.js) .pstrip{display:none}
 }
 @media print{.pstrip{display:none}}
 
-/* =====================================================================================================
-   Explore: the edge tab, its panel and the /features/ index (components/FeaturesTab.tsx, data/features.ts).
+/* ==============================================================================================   Explore: the edge tab, its panel and the /features/ index (components/FeaturesTab.tsx, data/features.ts).
    The panel is a native <dialog> opened with showModal(): a right-side drawer (left in Arabic) on wide
    screens, a bottom sheet on phones. Motion is a short ease-out slide that is skipped for reduced motion
    and for Lite (the script sets data-calm="1"). Amber appears only on the New badge and the "you are here" bar.
@@ -420,3 +419,81 @@ html:has(dialog.explore-panel[open]){overflow:hidden;scrollbar-gutter:stable}
 @media (max-width:760px){.features-index .features-group{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}}
 @media print{.explore-tab,.explore-panel{display:none}}
 #describe,#value-title,#changed-title,#proof-toggle{scroll-margin-top:calc(68px + var(--strip-h) + 12px)}
+=======
+/* ===== Home threshold + depth reveals (CLAUDE.md, "Threshold") =====
+   Everything after the 3D tour sits in .home-site. Default state is fully visible; movement starts only when
+   components/HomeDepth.tsx adds .rv-ready (never under reduced motion), and html[data-lite="1"] switches it off.
+   Transform and opacity only. Without JavaScript or motion you still get the static seam and glow, nothing hidden. */
+.home-site{position:relative;isolation:isolate;overflow-x:clip;--tour-ink:#0a100e}
+.home-site .plane{border-top:0;padding-top:clamp(96px,14vh,140px)}
+
+/* the seam: the tour's ink fading into the site's surface, with an amber horizon hairline on top */
+.home-site .threshold{position:absolute;inset-inline:0;top:0;height:clamp(120px,18vh,180px);pointer-events:none;z-index:1;
+  background:linear-gradient(var(--tour-ink),color-mix(in srgb,var(--tour-ink) 52%,transparent) 38%,color-mix(in srgb,var(--tour-ink) 14%,transparent) 72%,transparent)}
+.home-site .threshold::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;opacity:.55;
+  background:linear-gradient(90deg,transparent,var(--amber-fill) 18%,var(--amber-fill) 82%,transparent);box-shadow:0 0 22px 1px color-mix(in srgb,var(--amber-fill) 45%,transparent)}
+
+/* afterglow: a faint continuation of the tour's atmosphere behind the first sections, gone by the third */
+.home-site::before,.home-site::after{content:"";position:absolute;inset-inline:0;top:0;height:150vh;pointer-events:none;z-index:-1}
+.home-site::before{background:radial-gradient(60% 46% at 72% 4%,color-mix(in srgb,var(--amber-fill) 15%,transparent),transparent 72%),
+  radial-gradient(50% 40% at 18% 0%,color-mix(in srgb,var(--green) 12%,transparent),transparent 74%);
+  -webkit-mask-image:linear-gradient(#000,transparent 92%);mask-image:linear-gradient(#000,transparent 92%)}
+.home-site::after{background-image:linear-gradient(color-mix(in srgb,var(--green) 16%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--green) 12%,transparent) 1px,transparent 1px);
+  background-size:72px 72px;transform-origin:50% 0;transform:perspective(560px) rotateX(58deg);
+  -webkit-mask-image:linear-gradient(#000,transparent 55%);mask-image:linear-gradient(#000,transparent 55%);opacity:.55}
+
+/* section numbers: mono, amber only on the number */
+.home-site{counter-reset:hs}
+.home-site .eyebrow{counter-increment:hs}
+.home-site .eyebrow::before{content:counter(hs,decimal-leading-zero);font-family:var(--mono);color:var(--amber);margin-inline-end:.9em;letter-spacing:.08em}
+.home-site .matcher .eyebrow::before{color:var(--m-accent)}
+
+/* depth rail: slim progress line along the edge, from "Intro" to "The site". Wide screens, motion allowed only. */
+.depth-rail{display:none}
+@media (min-width:1100px) and (prefers-reduced-motion:no-preference){
+  .home-site.rv-ready .depth-rail{display:block;position:fixed;inset-inline-end:14px;top:calc(50% - 17vh);height:34vh;width:1px;z-index:4;pointer-events:none;background:rgba(147,163,154,.32)}
+  .depth-rail i{position:absolute;inset:0;background:var(--amber-fill);transform-origin:50% 0;transform:scaleY(0)}
+  .depth-rail .dr-l{position:absolute;inset-inline-end:12px;white-space:nowrap;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .5s ease-out}
+  .depth-rail .dr-intro{top:0;color:#93a39a}
+  .depth-rail .dr-site{top:calc(var(--rail-split,.5) * 100%);color:var(--muted)}
+  .depth-rail[data-on="intro"] .dr-intro,.depth-rail[data-on="site"] .dr-site{opacity:1}
+  .depth-rail::after{content:"";position:absolute;inset-inline-start:-2px;top:calc(var(--rail-split,.5) * 100%);width:5px;height:1px;background:var(--muted)}
+  html[data-lite="1"] .depth-rail i{display:none}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes hs-horizon{from{opacity:.9}to{opacity:0}}
+  @keyframes hs-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-14vh,0)}}
+  @keyframes hs-grid{from{transform:perspective(560px) rotateX(58deg) translate3d(0,0,0)}to{transform:perspective(560px) rotateX(58deg) translate3d(0,-18vh,0)}}
+  @keyframes hs-rail{to{transform:scaleY(1)}}
+  @keyframes rv-in{from{opacity:var(--rv-o,0);transform:perspective(900px) translate3d(0,var(--rv-y,28px),var(--rv-z,-24px)) rotateX(var(--rv-tilt,3.5deg))}to{opacity:1;transform:perspective(900px) translate3d(0,0,0) rotateX(0)}}
+
+  /* stagger by position in the row; every second tile sits a little deeper; the first section is the big "plane" */
+  .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(2){--rv-i:1}
+  .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(3){--rv-i:2}
+  .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(4){--rv-i:3}
+  .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(5){--rv-i:4}
+  .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(even){--rv-y:40px;--rv-z:-56px;--rv-tilt:5deg}
+  .home-site .plane{--rv-y:56px;--rv-z:-80px;--rv-tilt:8deg;--rv-o:.6;transform-origin:50% 0}
+
+  @supports (animation-timeline:view()){
+    html:not([data-lite="1"]) .home-site.rv-ready .threshold::before{animation:hs-horizon linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+    html:not([data-lite="1"]) .home-site.rv-ready::before{animation:hs-drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    html:not([data-lite="1"]) .home-site.rv-ready::after{animation:hs-grid linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    html:not([data-lite="1"]) .home-site.rv-ready .depth-rail i{animation:hs-rail linear both;animation-timeline:scroll(root)}
+    /* depth reveals: rise, tilt back to flat, fade in, tied to scroll. `backwards` only, so hover transforms still work afterwards */
+    html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="css"] :is([data-rv],.feature-row>*,.tools-grid>*,.hero-chain>li,.method-grid>*){
+      animation:rv-in cubic-bezier(.2,.7,.2,1) backwards;animation-duration:1ms;animation-timeline:view();
+      animation-range:entry calc(var(--rv-i,0) * 5%) entry calc(52% + var(--rv-i,0) * 5%)}
+    html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="css"] section.plane[data-rv]{animation-range:entry 0% cover 38%}
+  }
+  /* fallback (no scroll-driven animations): a class added by IntersectionObserver; hidden only once JS has marked the section ready */
+  html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="io"] :is([data-rv],.feature-row>*,.tools-grid>*,.hero-chain>li,.method-grid>*){
+    transition:opacity .6s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0) * 60ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0) * 60ms)}
+  html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="io"] :is([data-rv],.feature-row>*,.tools-grid>*,.hero-chain>li,.method-grid>*):not(.rv-in){
+    opacity:var(--rv-o,0);transform:perspective(900px) translate3d(0,var(--rv-y,28px),var(--rv-z,-24px)) rotateX(var(--rv-tilt,3.5deg))}
+  html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="io"] .rv-done{transition:border-color .2s ease,transform .2s ease}
+}
+/* Lite and reduced motion: the seam and glow stay as static decoration, a little quieter */
+html[data-lite="1"] .home-site::after{opacity:.35}
+@media (prefers-reduced-motion:reduce){.home-site::after{opacity:.35}.home-site .threshold::before{opacity:.4}}

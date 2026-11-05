@@ -548,6 +548,7 @@ export const AR: Record<string, string> = {
   "Independent video test": "اختبار فيديو مستقل",
   "Independently measured": "مقيس باستقلالية",
   "Intro": "مقدمة",
+  "The site": "الموقع",
   "Introduction": "مقدمة",
   "Ireland (EU)": "أيرلندا (الاتحاد الأوروبي)",
   "Is it actually an upgrade?": "هل هو ترقية فعلًا؟",
