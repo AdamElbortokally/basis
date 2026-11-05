@@ -100,6 +100,10 @@ export const PAGE_META: Record<string, PageText> = {
     title: msg("Phone spec sources: every source, by phone"),
     description: msg("Every manufacturer page, review and lab test behind Basis's phone analysis, grouped by phone and marked verified or unavailable."),
   },
+  "/features/": {
+    title: msg("Every Basis feature, and where to find it"),
+    description: msg("Every tool and page on Basis Phones in one list, grouped into Find, Understand, Track and Ask, each with a plain one-line description and a link."),
+  },
   "/changes/": {
     title: msg("Phone score changes: every update, dated"),
     description: msg("A dated public log of every Basis score that moved and why: new phones, new test results, corrected evidence and changes to the scoring method."),

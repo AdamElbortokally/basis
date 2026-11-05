@@ -41,7 +41,7 @@ export function FindMyPhoneView({ locale }: { locale: Locale }) {
               </a>
             </p>
           </div>
-          <div className="matcher-panel">
+          <div className="matcher-panel" id="describe">
             <MatcherLoader />
           </div>
         </div>
