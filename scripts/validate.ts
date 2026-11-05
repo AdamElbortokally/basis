@@ -157,7 +157,10 @@ function checkPhone(p: PhoneData) {
       if (!f.sourceId) err(id, `${where} has evidence but no source`);
       needSource(f.sourceId, where);
       if (!f.date || !DATE.test(f.date)) err(id, `${where} needs a date (YYYY-MM or YYYY-MM-DD)`);
-      if (rateFactor(FACTORS[key as keyof typeof FACTORS], f.measure) === null) err(id, `${where} measure ${JSON.stringify(f.measure)} cannot be rated by its rubric`);
+      // A relative factor (price) is rated against the whole catalogue by lib/scoring.ts; here it must still be a real, positive number.
+      if (FACTORS[key as keyof typeof FACTORS].rubric.kind === "relative") {
+        if (typeof f.measure !== "number" || !(f.measure > 0)) err(id, `${where} measure ${JSON.stringify(f.measure)} must be a positive number`);
+      } else if (rateFactor(FACTORS[key as keyof typeof FACTORS], f.measure) === null) err(id, `${where} measure ${JSON.stringify(f.measure)} cannot be rated by its rubric`);
       if (f.evidence === "Independent report" && key !== "main-sensor-size")
         err(id, `${where}: "Independent report" is only allowed for main-sensor-size (a sensor named in a full review)`);
       if (f.evidence === "Independent measurement" || f.evidence === "Independent report") {

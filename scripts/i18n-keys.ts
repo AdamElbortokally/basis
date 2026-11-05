@@ -82,7 +82,7 @@ export function dataKeys(): Set<string> {
   for (const e of EVIDENCE_TYPES) add(e);
   for (const f of Object.values(FACTORS)) {
     [f.name, f.meaning, f.rubricNote].forEach(add);
-    if (f.rubric.kind === "numeric") add(f.rubric.unit);
+    if (f.rubric.kind === "numeric" || f.rubric.kind === "relative") add(f.rubric.unit);
     if (f.rubric.kind === "levels") for (const l of Object.values(f.rubric.levels)) add(l.label);
   }
   for (const g of Object.values(GROUPS)) [g.name, g.question].forEach(add);
@@ -93,7 +93,7 @@ export function dataKeys(): Set<string> {
   // Notes on method changes in the "What changed" log.
   for (const e of CHANGELOG) if (e.type === "method") add(e.note);
   // Reasons lib/scoring.ts attaches to excluded factors, and its empty-score formula.
-  ["No entry for this phone.", "Data pending.", "No source attached.", "Source could not be verified.", "Value could not be rated by the rubric.", "Absence can only be confirmed for a yes/no feature.", "No evidenced factors yet, so no score."].forEach(add);
+  ["No entry for this phone.", "Data pending.", "No source attached.", "Source could not be verified.", "Value could not be rated by the rubric.", "Absence can only be confirmed for a yes/no feature.", "No evidenced factors yet, so no score.", "Value is judged against the whole catalogue and is not computed here.", "Value needs a solid overall score first.", "No solid overall score and price, so no Value yet."].forEach(add);
   // Errors the Ask Basis function can return (shown to the visitor).
   [
     "Use POST.",

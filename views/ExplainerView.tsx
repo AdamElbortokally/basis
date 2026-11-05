@@ -129,7 +129,7 @@ function FactorMeasured({ k, locale }: { k: FactorKey; locale: Locale }) {
             </p>
           ) : null}
         </>
-      ) : (
+      ) : def.rubric.kind === "levels" ? (
         <div className="learn-levels">
           {Object.entries(def.rubric.levels)
             .sort((a, b) => b[1].rating - a[1].rating)
@@ -159,7 +159,7 @@ function FactorMeasured({ k, locale }: { k: FactorKey; locale: Locale }) {
               );
             })}
         </div>
-      )}
+      ) : null}
       <p className="learn-pending">
         {s.pending.length ? (
           <>

@@ -55,7 +55,7 @@ for (const [slug, st] of Object.entries(snap.phones)) {
     for (const m of moves) latest.set(m.field, m.to);
   }
   const current = { overall: st.overall, coverage: st.coverage, ...st.areas } as Record<string, number | null>;
-  for (const [field, to] of latest) if (to !== current[field]) errors.push(`changelog: ${slug}'s latest logged ${field} is ${to}, but it is now ${current[field]}.`);
+  for (const [field, to] of latest) if (field !== "value" && to !== current[field]) errors.push(`changelog: ${slug}'s latest logged ${field} is ${to}, but it is now ${current[field]}.`);
 }
 
 if (errors.length) {

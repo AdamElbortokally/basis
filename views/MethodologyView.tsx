@@ -7,7 +7,7 @@ import { pageMeta } from "../lib/meta.ts";
 import { DROP_SHOW_DAYS } from "../lib/prices.ts";
 import { rich } from "../lib/rich.tsx";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
-import { CLASS_CPU_FLOORS, CLASS_PRICE_LIMITS, MIN_COVERAGE } from "../lib/scoring.ts";
+import { CLASS_CPU_FLOORS, CLASS_PRICE_LIMITS, MIN_COVERAGE, valueModel } from "../lib/scoring.ts";
 import { PRIORITY_IDS } from "../lib/types.ts";
 
 export const methodologyMeta = (locale: Locale) =>
@@ -51,6 +51,7 @@ function Step({ n, title, children }: { n: string; title: string; children: Reac
 export function MethodologyView({ locale }: { locale: Locale }) {
   const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
   const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+  const model = valueModel();
   return (
     <>
       <BreadcrumbLd locale={locale} trail={["/methodology/"]} />
@@ -113,20 +114,23 @@ export function MethodologyView({ locale }: { locale: Locale }) {
             "A phone page says “Listed on the official [brand] store in Egypt” (or Saudi Arabia) only when Basis checks that brand's own store page for the phone there, with the date of the last price read. Otherwise it says Basis has not found an official listing, which doesn't mean the phone isn't sold there: many phones reach shops through distributors and carriers, and Basis only reads official brand stores. Find my phone can be limited to listed phones.",
           )}
         </p>
-        <h3 id="local-value">{T("Value at local prices")}</h3>
+        <h3 id="local-value">{T("Value, and Value at local prices")}</h3>
         <p>
           {rich(
             locale,
-            "Best by budget also ranks phones by {formula}. The price is the cheapest configuration in stock on the brand's official store in that country, from the dated price check above; the overall score is the full-market one, so phones from different price ranges are measured on the same scale, and it leaves out the Value area, so the price isn't counted twice. A phone needs a current official price and a full overall score (every use case at {min}% evidence or more) to be ranked.",
-            {
-              formula: <b>{T("overall score ÷ (price ÷ 10,000 EGP), or ÷ (price ÷ 1,000 SAR)")}</b>,
-              min: String(MIN_COVERAGE),
-            },
+            "{what} Cheap is not good value: the cheapest phones used to score best, although a better phone almost always costs more. Value now asks how much more (or less) a phone delivers than its price typically buys. Basis fits a straight line through ln(price) and overall score across every phone that has a launch price and a full overall score ({n} today); that line is what a price “typically buys”. A phone's Value is 5 + 2 × (its overall score − the line at its price), kept between 0 and 10. So 5 is fair, 6 means half a point above the line, 8 means one and a half points above it, and it is never a measure of how cheap the phone is. The line is refitted at every build, and each phone is judged against the line fitted without it, so it cannot help set its own standard. A phone with no launch price, or no full overall score, has Value pending.",
+            { what: <b>{T("Value is relative to the price, not the price itself.")}</b>, n: String(model.n) },
           )}
         </p>
         <p>
           {T(
-            "Its limits: the ratio rewards cheapness in a straight line, so a phone with half the score at a third of the price comes first — more points per pound, not a better phone. It only covers brands whose official store Basis reads, not shops or carriers, so it is not the whole market. The listed store price is used; trade-in, bank and installment offers are not. Egypt and Saudi Arabia use different amounts and taxes, so their figures can't be compared with each other. The ranking is not a score and changes no score.",
+            "Best by budget ranks phones by the same Value at what you would actually pay: the cheapest configuration in stock on the brand's official store in that country, from the dated price check above, converted to dollars at the dated rate. Local shop prices are usually higher than US launch prices and the line is fitted on launch prices, so most phones read lower there than in their Value score. A phone needs a current official price and a full overall score (every use case at {min}% evidence or more) to be ranked.",
+            { min: String(MIN_COVERAGE) },
+          )}
+        </p>
+        <p>
+          {T(
+            "Its limits: the line is only as good as the catalogue it is fitted on (a small set of phones, so one new phone can move every Value by a little), it assumes the overall score is what you are buying, and it only covers brands whose official store Basis reads, not shops or carriers. The listed store price is used; trade-in, bank and installment offers are not. Egypt and Saudi Arabia have different taxes, so their figures can't be compared with each other. The ranking is not a score and changes no score.",
           )}
         </p>
         <h3 id="price-classes">{T("One scale everywhere, plus a read among phones at its price")}</h3>
@@ -293,7 +297,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         <p className="fine-print">
           {rich(
             locale,
-            "Value is price-based: it rates the launch price in US dollars. When a phone had no US launch, Basis uses the brand's own official launch price in another currency (never a store price), converts it at a stated, dated rate and labels it “converted”. Find Value next to the other scores rather than as a verdict on its own. See also the {sources}.",
+            "Value compares a phone with what its US launch price typically buys, not with how cheap it is. When a phone had no US launch, Basis uses the brand's own official launch price in another currency (never a store price), converts it at a stated, dated rate and labels it “converted”. Read Value next to the other scores rather than as a verdict on its own. See also the {sources}.",
             {
               sources: (
                 <a className="text-link" href={href(locale, "/sources/")}>

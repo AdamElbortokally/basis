@@ -77,11 +77,17 @@ export type ChangeEntry =
     });
 
 export const AREA_IDS = Object.keys(GROUPS) as PriorityId[];
+/**
+ * The areas the log tracks. Value is left out on purpose: it is judged against the whole catalogue, so adding
+ * one phone nudges every phone's Value with no change to any phone's evidence or to the method. It is tested
+ * in scripts/test-scoring.ts instead. Older entries that mention Value stay as they were.
+ */
+export const TRACKED_AREAS = AREA_IDS.filter((id) => id !== "value");
 export const FACTOR_KEYS = Object.keys(FACTORS) as FactorKey[];
 
 /** What the log tracks about one phone, from the scores lib/scoring.ts computes for its page. */
 export function stateOf(phone: PhoneData): PhoneState {
-  const s = scorePhone(phone);
+  const s = scorePhone(phone, "market", { value: "skip" });
   const factors: Partial<Record<FactorKey, Measure>> = {};
   for (const key of FACTOR_KEYS) {
     const f = scoreFactor(phone, key, 1);
@@ -92,7 +98,7 @@ export function stateOf(phone: PhoneData): PhoneState {
     price: phone.pricing.launchPriceUSD,
     overall: s.overall,
     coverage: s.coverage,
-    areas: Object.fromEntries(AREA_IDS.map((id) => [id, s.groups[id].confident])) as Record<PriorityId, number | null>,
+    areas: Object.fromEntries(TRACKED_AREAS.map((id) => [id, s.groups[id].confident])) as Record<PriorityId, number | null>,
     factors,
   };
 }
@@ -118,7 +124,7 @@ export function phoneFromState(slug: string, st: PhoneState): PhoneData {
   } as unknown as PhoneData;
 }
 
-const SCORE_FIELDS: ScoreField[] = ["overall", ...AREA_IDS, "coverage"];
+const SCORE_FIELDS: ScoreField[] = ["overall", ...TRACKED_AREAS, "coverage"];
 const scoreOf = (st: Pick<PhoneState, "overall" | "coverage" | "areas">, f: ScoreField) => (f === "overall" ? st.overall : f === "coverage" ? st.coverage : st.areas[f]);
 
 export function scoreMoves(a: Pick<PhoneState, "overall" | "coverage" | "areas">, b: Pick<PhoneState, "overall" | "coverage" | "areas">): ScoreMove[] {

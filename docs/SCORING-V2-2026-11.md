@@ -71,3 +71,81 @@ Sorted by the new rank. Rank counts only phones with a solid score (ties share a
 | moto-g-2026 | 199.99 | n/a | n/a | - | - |  |
 
 Biggest rank moves: redmi-note-15-5g 14->32, galaxy-a27 21->33, galaxy-z-flip8 32->21, oppo-reno16 31->21, realme-16-pro-plus 11->20.
+
+## 2. Value is not cheapness
+
+**Problem (audit finding 2).** Value was the launch price alone ($200 = 10, $1,600 = 0). Across the 29 phones with both a price and an overall score it correlated with the overall at r = -0.88: a better phone almost always got a worse Value. OnePlus 15 (overall 8.5, $900) got 5.0 and Galaxy A17 5G (overall 2.0, $200) got 10.0.
+
+**Decision.** Value = how much more (or less) a phone delivers than its price typically buys.
+
+```
+expected(price) = a + b · ln(price)       least squares through every priced phone with a solid overall score
+Value           = 5 + 2 × (overall − expected(price)), clamped to 0–10          5 = fair
+```
+
+- The line is fitted in `lib/scoring.ts` at every build from the Basis data (29 phones today: `expected = -16.54 + 3.32·ln(price)`, so $200 is expected to score 1.0, $500 4.1, $900 6.1, $1,300 7.3, $1,750 8.3). The slope is held at zero or above, so a dearer phone is never expected to score lower.
+- Each phone is judged against the line fitted without itself (leave-one-out). Otherwise a flagship at $1,750 would pull the line towards its own score and look "fair".
+- The scale (2 Value points per overall point, so +-2.5 overall points reach 0 or 10) is the only hand-set number. I chose 2 because the leave-one-out residuals have a standard deviation of 1.0 overall point (range -2.35 to +2.53): one standard deviation is then 2 Value points, most phones land between 3 and 7, and only a true outlier reaches 0 or 10 (OnePlus 15 at +2.53 is the only 10). It is a documented constant, not a score.
+- A phone with no US launch price, or with no solid overall score, has Value pending. This is the rule you asked for; it removes Value from 8 phones that previously showed a cheapness figure but cannot be judged (Galaxy S26 FE, Honor 600 and 600 Pro, Nothing Phone 4a Pro, Moto G 2026, Galaxy S26 Plus, Pixel 11 Pro Fold, Z Fold8).
+- `registerMarket(phones)` hands the catalogue to `lib/scoring.ts`, which stays free of data imports (the advisor copy depends on that). `data/phones/index.ts` calls it, so every consumer of the phone list has it; asking for Value without a registered market throws instead of quietly returning "pending". A test pins both.
+- `launch-price-usd` keeps its evidence and sources, but its rubric kind is now `relative` (it cannot be rated by a formula of its own). Validation still requires a positive number.
+- Local-price ranking (`localValueRanking`, "Best by budget"): same Value, at the cheapest in-stock official price converted to dollars with the dated rate in `data/fx.ts`. The old "overall per 10,000 EGP" ratio is gone (it put a $200 phone with a 2.0 first).
+- Value is excluded from the changelog snapshot (it needs the whole catalogue; adding a phone moves every Value a little, with no evidence or rubric change behind it). It is tested instead.
+
+**Is the new order more faithful?** Yes, on the property that matters: it no longer runs against quality. r(Value, overall) went from -0.88 to +0.46 and r(Value, ln price) from close to -1 (cheapness is a straight function of price) to -0.03. The top of the new list is OnePlus 15 (10.0): a $900 phone with overall 8.5 where $900 usually buys 6.1. That is exactly the "flagship performance at a mid price" a buyer means by value. iPhone 18 Pro Max (7.4), iPhone 17 Pro Max (7.3) and Xiaomi 17T Pro (7.0) follow because their overall scores sit well above their price line. Phones that fall are those that cost like a flagship but score like a mid-ranger: Galaxy Z Flip8 (0.3: $1,200 for an overall 4.8 where $1,200 buys 7.0, the foldable premium is a form-factor choice the score does not credit), OPPO Reno16 ($941, 4.8 against 6.2 expected: 2.1) and Pixel 10 Pro (3.1).
+
+**Known limit.** The line is a log fit through a small catalogue and is least certain at the low end: the cheapest phone with an overall is the A17 at $200 (Value 7.6, because a line fitted from $334 upwards expects only 0.7 there). Treat sub-$350 Value as indicative until more cheap phones have full evidence.
+
+#### Stage 2: Value (0-10), cheapness to relative; overall scores are unchanged
+
+Sorted by the new rank. Rank counts only phones with a solid score (ties share a rank).
+
+| Phone | Price | cheapness | relative | Rank cheapness | Rank relative | Move |
+|---|---|---|---|---|---|---|
+| oneplus-15 | 899.99 | 5.0 | 10.0 | 16 | 1 | +15 |
+| galaxy-a17-5g | 199.99 | 10.0 | 7.6 | 1 | 2 | -1 |
+| iphone-18-pro-max | 1299 | 2.2 | 7.4 | 31 | 3 | +28 |
+| iphone-17-pro-max | 1199 | 2.9 | 7.3 | 25 | 4 | +21 |
+| xiaomi-17t-pro | 1071 | 3.8 | 7.0 | 21 | 5 | +16 |
+| iphone-17-pro | 1099 | 3.6 | 6.8 | 22 | 6 | +16 |
+| iphone-18-pro | 1199 | 2.9 | 6.7 | 25 | 7 | +18 |
+| galaxy-s26-ultra | 1299.99 | 2.1 | 6.5 | 33 | 8 | +25 |
+| xiaomi-17-ultra | 1750 | 0.0 | 6.4 | 35 | 9 | +26 |
+| galaxy-s26 | 899.99 | 5.0 | 5.9 | 16 | 10 | +6 |
+| redmi-note-15-5g | 334 | 9.0 | 5.8 | 3 | 11 | -8 |
+| xiaomi-17t | 870 | 5.2 | 5.5 | 15 | 12 | +3 |
+| pixel-10a | 499 | 7.9 | 5.4 | 7 | 13 | -6 |
+| galaxy-s25-ultra | 1299.99 | 2.1 | 5.3 | 33 | 14 | +19 |
+| redmi-note-17-pro-max | 494 | 7.9 | 5.1 | 7 | 15 | -8 |
+| redmi-note-15-pro-5g | 468 | 8.1 | 4.6 | 6 | 16 | -10 |
+| pixel-11 | 899 | 5.0 | 4.5 | 16 | 17 | -1 |
+| galaxy-a27 | 349.99 | 8.9 | 4.5 | 4 | 17 | -13 |
+| iphone-17e | 599 | 7.2 | 3.9 | 12 | 19 | -7 |
+| pixel-11-pro-xl | 1299 | 2.2 | 3.8 | 31 | 20 | +11 |
+| galaxy-a37 | 449.99 | 8.2 | 3.8 | 5 | 20 | -15 |
+| redmi-note-15-pro-plus | 575 | 7.3 | 3.8 | 11 | 20 | -9 |
+| pixel-11-pro | 1099 | 3.6 | 3.5 | 22 | 23 | -1 |
+| galaxy-a57 | 549.99 | 7.5 | 3.3 | 10 | 24 | -14 |
+| pixel-10-pro-xl | 1199 | 2.9 | 3.3 | 25 | 24 | +1 |
+| pixel-10-pro | 999 | 4.3 | 3.1 | 20 | 26 | -6 |
+| oppo-reno16-pro | 1210 | 2.8 | 2.6 | 29 | 27 | +2 |
+| oppo-reno16 | 941 | 4.7 | 2.1 | 19 | 28 | -9 |
+| galaxy-z-flip8 | 1199.99 | 2.9 | 0.3 | 25 | 29 | -4 |
+| oppo-find-x10 | n/a | n/a | n/a | - | - |  |
+| oppo-find-x10-pro-max | n/a | n/a | n/a | - | - |  |
+| galaxy-s26-fe | 699.99 | 6.4 | n/a | 13 | - |  |
+| pixel-11-pro-fold | 1899 | 0.0 | n/a | 35 | - |  |
+| galaxy-z-fold8 | 1899.99 | 0.0 | n/a | 35 | - |  |
+| honor-600 | 749 | 6.1 | n/a | 14 | - |  |
+| honor-600-pro | 1226 | 2.7 | n/a | 30 | - |  |
+| vivo-v70-fe | n/a | n/a | n/a | - | - |  |
+| nothing-phone-4a-pro | 499 | 7.9 | n/a | 7 | - |  |
+| tecno-camon-50-ultra | n/a | n/a | n/a | - | - |  |
+| galaxy-s26-plus | 1099.99 | 3.6 | n/a | 22 | - |  |
+| vivo-v70 | n/a | n/a | n/a | - | - |  |
+| infinix-note-60-pro | n/a | n/a | n/a | - | - |  |
+| realme-16-pro-plus | n/a | n/a | n/a | - | - |  |
+| moto-g-2026 | 199.99 | 10.0 | n/a | 1 | - |  |
+| galaxy-a07 | n/a | n/a | n/a | - | - |  |
+
+Biggest rank moves: iphone-18-pro-max 31->3, xiaomi-17-ultra 35->9, galaxy-s26-ultra 33->8, iphone-17-pro-max 25->4, galaxy-s25-ultra 33->14.

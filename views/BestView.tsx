@@ -143,16 +143,16 @@ export function BestView({ locale }: { locale: Locale }) {
         <div className="split">
           <div>
             <p className="eyebrow">{t(locale, "Value at local prices")}</p>
-            <h2 id="local-value-title">{t(locale, "Most score for your pound or riyal.")}</h2>
+            <h2 id="local-value-title">{t(locale, "More phone than the price usually buys.")}</h2>
             <p className="best-count">
               {t(
                 locale,
-                "Each phone's overall score per 10,000 EGP or 1,000 SAR of its current price on the brand's official store, using its cheapest configuration in stock. Only phones with a full overall score and a current official price are ranked.",
+                "Value at what you would actually pay: each phone's overall score against the overall score its price typically buys, at its current price on the brand's official store (cheapest configuration in stock, converted to dollars at the dated rate). 5 is fair. Only phones with a full overall score and a current official price are ranked.",
               )}
             </p>
           </div>
           <div className="local-value">
-            {local.map(({ m, currency, unit, ranked, unscored }) => (
+            {local.map(({ m, currency, ranked, unscored }) => (
               <div key={m}>
                 <h3>{t(locale, MARKETS[m].name)}</h3>
                 {ranked.length ? (
@@ -163,7 +163,7 @@ export function BestView({ locale }: { locale: Locale }) {
                         <span>
                           {link(r.phone.identity.slug, fullName(localizePhone(r.phone, locale)))}
                           <small className="local-value-why">
-                            {t(locale, "{score} overall at {price}", { score: r.overall.toFixed(1), price: money(r.offer.price, currency, locale) })} ·{" "}
+                            {t(locale, "{score} overall at {price}, where that price usually buys {expected}", { score: r.overall.toFixed(1), price: money(r.offer.price, currency, locale), expected: r.expected.toFixed(1) })} ·{" "}
                             {r.offer.variant} ·{" "}
                             <a href={r.offer.url} target="_blank" rel="noopener noreferrer">
                               {t(locale, r.offer.store)}
@@ -172,8 +172,8 @@ export function BestView({ locale }: { locale: Locale }) {
                           </small>
                         </span>
                         <span className="best-meta">
-                          <b className="local-value-points">{r.points.toFixed(2)}</b>
-                          {t(locale, "points per {amount}", { amount: money(unit, currency, locale) })}
+                          <b className="local-value-points">{r.value.toFixed(1)}</b>
+                          {t(locale, "value, out of 10")}
                         </span>
                       </li>
                     ))}
@@ -193,7 +193,7 @@ export function BestView({ locale }: { locale: Locale }) {
             <p className="fine-print">
               {rich(
                 locale,
-                "Read this next to the score, not instead of it: a cheaper phone with a lower score can top this list, because the ratio is per pound or riyal. It only covers phones whose official brand store Basis reads (so far: {brands}), not shops or carriers; trade-in and bank offers aren't counted; and the two countries aren't comparable with each other. {how}",
+                "Read this next to the score, not instead of it: the price curve is fitted on US launch prices, and local shop prices are usually higher, so most phones read lower here than in their Value score. It only covers phones whose official brand store Basis reads (so far: {brands}), not shops or carriers; trade-in and bank offers aren't counted; and the two countries aren't comparable with each other. {how}",
                 {
                   brands: [...new Set(phones.filter((p) => officialListing(p.identity.slug, "EG") || officialListing(p.identity.slug, "SA")).map((p) => p.identity.brand))].join(sep),
                   how: (

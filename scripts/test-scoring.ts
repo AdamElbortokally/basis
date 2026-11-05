@@ -5,7 +5,10 @@ import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { diffStates, statesOf } from "../lib/changelog.ts";
-import { LOCAL_VALUE_UNIT, MIN_COVERAGE, bestFor, classOf, classStanding, localValueRanking, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import { MIN_COVERAGE, VALUE_POINTS_PER_OVERALL_POINT, bestFor, buildValueModel, classOf, classStanding, expectedOverall, fitPriceCurve, localValueRanking, rateFactor, registerMarket, scoreGroup, scorePhone, valueAt, valueModel } from "../lib/scoring.ts";
+import { rateFor } from "../lib/prices.ts";
+import { VALUE_KEYS, explanation } from "../lib/labels.ts";
+import { VALUE_TEXT } from "../lib/scoring.ts";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { LocalOffer } from "../lib/scoring.ts";
@@ -22,7 +25,7 @@ assert.equal(rateFactor(FACTORS["display-refresh-rate"], 60), 0);
 assert.equal(rateFactor(FACTORS["display-refresh-rate"], 144), 10);
 assert.equal(rateFactor(FACTORS["display-refresh-rate"], 120), 7.1);
 assert.equal(rateFactor(FACTORS["display-refresh-rate"], 200), 10, "clamped high");
-assert.equal(rateFactor(FACTORS["launch-price-usd"], 900), 5, "inverted rubric");
+assert.equal(rateFactor(FACTORS["launch-price-usd"], 900), null, "price is not rated by itself: Value is relative to the catalogue");
 assert.equal(rateFactor(FACTORS["pro-video-formats"], "log"), 8);
 assert.equal(rateFactor(FACTORS["pro-video-formats"], "bogus"), null);
 assert.equal(rateFactor(FACTORS["ram"], "12"), null, "string on numeric rubric is rejected");
@@ -240,14 +243,84 @@ for (const [a, b] of allPairs())
       assert.notEqual(q.winner, "tie", `${pairSlug(a, b)} ${q.id}: a lead of 0.3 or more must name a winner`);
 console.log("✓ margin: leads of 0.3 or more always name a winner");
 
-// 9. Value at local prices: overall points per fixed amount, cheapest in-stock configuration, solid scores only.
+// 9. Value: what the price curve says a phone's price usually buys, and how far the phone is above or below it.
 {
-  const solid = phones.filter((p) => scorePhone(p).overall !== null);
+  // 9a. The curve: exact on synthetic data, monotone, and refuses to guess on too little data.
+  const exact = [100, 200, 400, 800, 1600].map((price) => ({ price, overall: 2 + 1.5 * Math.log(price / 100) }));
+  const c = fitPriceCurve(exact)!;
+  assert.ok(Math.abs(c.b - 1.5) < 1e-9 && Math.abs(c.a - (2 - 1.5 * Math.log(100))) < 1e-9, "least squares recovers a log-linear line");
+  assert.ok(Math.abs(expectedOverall(c, 400) - (2 + 1.5 * Math.log(4))) < 1e-9);
+  const falling = fitPriceCurve([100, 200, 400].map((price, i) => ({ price, overall: 8 - i })))!;
+  assert.equal(falling.b, 0, "the slope never goes below zero: a dearer phone is not expected to be worse");
+  assert.equal(fitPriceCurve([{ price: 100, overall: 5 }, { price: 200, overall: 6 }]), null, "two points are not a curve");
+  assert.equal(buildValueModel(phones.slice(0, 3)), null, "too few phones to fit: Value stays pending rather than invented");
+
+  // 9b. The real catalogue.
+  const model = valueModel();
+  assert.ok(model.n >= 20, "the curve is fitted on the phones with a price and a solid overall score");
+  assert.ok(model.all.b > 0, "dearer phones score higher on average");
+  const priced = phones.filter((p) => p.pricing.launchPriceUSD !== null);
+  const reads: { slug: string; overall: number | null; value: number | null; price: number }[] = [];
+  for (const p of phones) {
+    const s = scorePhone(p);
+    const v = s.groups.value;
+    const price = p.pricing.launchPriceUSD;
+    assert.equal(v.provisional, false);
+    assert.equal(v.confident, v.score);
+    if (price !== null && s.overall !== null) {
+      assert.ok(v.score !== null, `${p.identity.slug}: a priced phone with a solid overall always gets a Value`);
+      assert.ok((v.score as number) >= 0 && (v.score as number) <= 10);
+      const r = valueAt(p, price)!;
+      assert.equal(v.score, r.value);
+      assert.equal(r.value, Math.round(Math.min(10, Math.max(0, 5 + VALUE_POINTS_PER_OVERALL_POINT * (r.overall - r.expected))) * 10) / 10);
+      assert.ok(v.factors[0].counted && v.factors[0].rating === r.value);
+      assert.match(v.explanation, /typically score/);
+    } else {
+      assert.equal(v.score, null, `${p.identity.slug}: no price or no solid overall means Value is pending`);
+      assert.equal(v.coverage, 0);
+    }
+    reads.push({ slug: p.identity.slug, overall: s.overall, value: v.score, price: price ?? 0 });
+  }
+  // The point of the redesign: Value is not cheapness. It no longer moves against the overall score.
+  const both = reads.filter((r) => r.overall !== null && r.value !== null && r.price > 0);
+  const corr = (xs: number[], ys: number[]) => {
+    const mx = xs.reduce((s, x) => s + x, 0) / xs.length, my = ys.reduce((s, y) => s + y, 0) / ys.length;
+    return xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / Math.sqrt(xs.reduce((s, x) => s + (x - mx) ** 2, 0) * ys.reduce((s, y) => s + (y - my) ** 2, 0));
+  };
+  const rOverall = corr(both.map((r) => r.overall as number), both.map((r) => r.value as number));
+  const rPrice = corr(both.map((r) => Math.log(r.price)), both.map((r) => r.value as number));
+  assert.ok(rPrice > -0.5, `Value must not simply fall as price rises (it did, r = -0.88, when it was cheapness): r = ${rPrice.toFixed(2)}`);
+  assert.ok(rOverall > -0.5, `Value must not be the opposite of quality: r = ${rOverall.toFixed(2)}`);
+  assert.ok(both.some((r) => (r.value as number) > 5) && both.some((r) => (r.value as number) < 5), "some phones beat their price, some do not");
+  // A $199 phone is not a 10 for being cheap; the ranking is not price order.
+  const cheapest = [...both].sort((a, b) => a.price - b.price)[0];
+  assert.ok((cheapest.value as number) < 9.5, `${cheapest.slug}: the cheapest phone is not automatically the best value`);
+
+  // The Arabic page rebuilds the Value sentence from the same numbers: the templates must match the scorer exactly.
+  assert.deepEqual({ ...VALUE_KEYS }, { ...VALUE_TEXT }, "labels.ts and scoring.ts word Value the same");
+  for (const p of phones) {
+    const g = scorePhone(p).groups.value;
+    assert.equal(explanation("en", g, MIN_COVERAGE), g.explanation);
+    assert.ok(explanation("ar", g, MIN_COVERAGE).length > 20);
+  }
+  // 9c. Leave-one-out: a phone does not help set the line it is judged by.
+  const probe = model.points.find((q) => q.price > 1000)!;
+  const without = fitPriceCurve(model.points.filter((q) => q.slug !== probe.slug))!;
+  assert.deepEqual(model.without.get(probe.slug), without);
+  // 9d. Missing market fails loudly.
+  registerMarket([]);
+  assert.throws(() => scorePhone(phones[0]), /registerMarket/);
+  registerMarket(phones); // restore
+  assert.equal(scorePhone(phones[0], "market", { value: "skip" }).groups.value.score, null, "skip leaves Value uncomputed");
+
+  // 9e. Value at local prices: cheapest in-stock configuration, converted at the dated rate, solid scores only.
+  const solid = phones.filter((p) => scorePhone(p).overall !== null && p.pricing.launchPriceUSD !== null);
   const pending = phones.find((p) => scorePhone(p).overall === null);
   assert.ok(solid.length >= 2 && pending, "need two phones with an overall score and one without");
   const [a, b] = solid;
   const offer = (slug: string, price: number, inStock = true, variant = "256 GB") =>
     ({ slug, price, currency: "EGP", store: "Store", url: "https://example.com", variant, inStock, checked: "2026-10-01" }) as LocalOffer;
+  const perUSD = rateFor("EGP")!.perUSD;
   const offers = [
     offer(a.identity.slug, 50_000, true, "512 GB"),
     offer(a.identity.slug, 40_000), // cheapest in stock: the one used
@@ -255,24 +328,26 @@ console.log("✓ margin: leads of 0.3 or more always name a winner");
     offer(b.identity.slug, 10_000, false), // only out of stock: left out
     offer(pending!.identity.slug, 5_000), // priced but no overall score: never ranked
   ];
-  const r = localValueRanking([a, b, pending!], offers, 10_000);
+  const r = localValueRanking([a, b, pending!], offers, perUSD);
   assert.equal(r.ranked.length, 1, "only the phone with a solid overall score and an in-stock price ranks");
   assert.equal(r.ranked[0].offer.price, 40_000, "uses the cheapest in-stock configuration");
-  const oa = scorePhone(a).overall as number;
-  assert.equal(r.ranked[0].points, Math.round((100 * oa * 10_000) / 40_000) / 100, "points = overall ÷ (price ÷ unit)");
+  const at = valueAt(a, 40_000 / perUSD)!;
+  assert.equal(r.ranked[0].value, at.value, "Value at the converted local price");
+  assert.equal(r.ranked[0].priceUSD, 40_000 / perUSD);
   assert.deepEqual(r.unscored.map((u) => u.phone.identity.slug), [pending!.identity.slug], "an unscored priced phone is listed, not ranked");
-  // Halving the price doubles the points; order follows points.
-  const r2 = localValueRanking([a, b], [offer(a.identity.slug, 40_000), offer(b.identity.slug, 20_000)], 10_000);
-  for (let i = 1; i < r2.ranked.length; i++) assert.ok(r2.ranked[i - 1].points >= r2.ranked[i].points, "ranking follows points");
-  const ob = scorePhone(b).overall as number;
-  assert.equal(r2.ranked.find((x) => x.phone === b)?.points, Math.round((100 * ob * 10_000) / 20_000) / 100);
+  // The same phone at a lower price is better value; order follows Value.
+  const cheaper = valueAt(a, 20_000 / perUSD)!;
+  assert.ok(cheaper.value >= at.value, "a lower price never lowers Value");
+  const r2 = localValueRanking([a, b], [offer(a.identity.slug, 40_000), offer(b.identity.slug, 20_000)], perUSD);
+  for (let i = 1; i < r2.ranked.length; i++) assert.ok(r2.ranked[i - 1].value >= r2.ranked[i].value, "ranking follows Value");
   // Real data: every ranked phone has a solid overall score and a real in-stock price.
-  for (const unit of Object.keys(LOCAL_VALUE_UNIT)) {
-    const real = localValueRanking(phones, PRICES_FRESH.filter((p) => p.currency === unit), LOCAL_VALUE_UNIT[unit]);
-    for (const x of real.ranked) assert.ok(x.overall === scorePhone(x.phone).overall && x.offer.inStock && x.offer.currency === unit, `${x.phone.identity.slug}: local value row`);
-    for (const x of real.unscored) assert.equal(scorePhone(x.phone).overall, null);
-    console.log(`✓ value at local prices (${unit}): ${real.ranked.map((x) => `${x.phone.identity.slug} ${x.points}`).join(", ") || "none ranked"}`);
+  for (const currency of ["EGP", "SAR"] as const) {
+    const real = localValueRanking(phones, PRICES_FRESH.filter((p) => p.currency === currency), rateFor(currency)!.perUSD);
+    for (const x of real.ranked) assert.ok(x.overall === scorePhone(x.phone).overall && x.offer.inStock && x.offer.currency === currency, `${x.phone.identity.slug}: local value row`);
+    for (const x of real.unscored) assert.equal(valueAt(x.phone, x.offer.price / rateFor(currency)!.perUSD), null);
+    console.log(`✓ value at local prices (${currency}): ${real.ranked.map((x) => `${x.phone.identity.slug} ${x.value}`).join(", ") || "none ranked"}`);
   }
+  console.log(`✓ value: curve through ${model.n} phones (expected overall = ${model.all.a.toFixed(2)} + ${model.all.b.toFixed(2)}·ln price), r(value, overall) = ${rOverall.toFixed(2)}, r(value, ln price) = ${rPrice.toFixed(2)}; ${priced.length} priced phones`);
 }
 
 // 10. Official listings come only from the price-source list, with or without a current price.

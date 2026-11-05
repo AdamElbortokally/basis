@@ -56,6 +56,8 @@ export interface GroupScore {
   formula: string;
   /** One-sentence explanation for hover/tap. */
   explanation: string;
+  /** Value only: the numbers behind the score, so wording can be rebuilt in another language. */
+  value?: ValueRead;
 }
 
 /** Minimum evidence coverage (%) before a group score is used for rankings and verdicts. */
@@ -73,6 +75,7 @@ export function bestFor(def: FactorDefinition, cls: ClassId | null = null): numb
 export function rateFactor(def: FactorDefinition, measure: number | string | null, cls: ClassId | null = null): number | null {
   if (measure === null) return null;
   const r = def.rubric;
+  if (r.kind === "relative") return null;
   if (r.kind === "numeric") {
     if (typeof measure !== "number" || !Number.isFinite(measure)) return null;
     const best = bestFor(def, cls) as number;
@@ -100,7 +103,10 @@ export function scoreFactor(phone: PhoneData, key: FactorKey, weight: number, cl
     exclusion = "Absence can only be confirmed for a yes/no feature.";
   else if (!source) exclusion = "No source attached.";
   else if (source.status !== "verified") exclusion = "Source could not be verified.";
-  else {
+  else if (definition.rubric.kind === "relative") {
+    // Rated against the whole catalogue by the group (see valueGroup), not by a formula of its own.
+    if (typeof entry.measure !== "number" || !(entry.measure > 0)) exclusion = "Value could not be rated by the rubric.";
+  } else {
     rating = rateFactor(definition, entry.measure, cls);
     if (rating === null) exclusion = "Value could not be rated by the rubric.";
   }
@@ -112,9 +118,10 @@ export function scoreFactor(phone: PhoneData, key: FactorKey, weight: number, cl
   return { key, definition, weight, entry, source, rating, counted: exclusion === null, exclusion, classNote };
 }
 
-export function scoreGroup(phone: PhoneData, id: PriorityId, cls: ClassId | null = null): GroupScore {
+export function scoreGroup(phone: PhoneData, id: PriorityId, cls: ClassId | null = null, value: ValueMode = "market"): GroupScore {
   const group = GROUPS[id];
   const factors = group.factors.map((f) => scoreFactor(phone, f.key, f.weight, cls));
+  if (id === "value") return valueGroup(phone, factors[0], value);
   for (const f of factors) {
     const cap = f.definition.cappedBy ? factors.find((o) => o.key === f.definition.cappedBy) : undefined;
     if (f.counted && cap?.counted && (f.rating as number) > (cap.rating as number)) f.rating = cap.rating;
@@ -164,10 +171,17 @@ export function classOf(phone: PhoneData): ClassId | null {
 
 export type Scale = "market" | "class";
 
-export function scorePhone(phone: PhoneData, scale: Scale = "market") {
+/**
+ * "market": Value is judged against the catalogue registered with registerMarket (throws if none was).
+ * "skip": Value is left uncomputed, for single synthetic phones (the changelog's re-scoring) and for the
+ * overall score that Value itself is judged against.
+ */
+export type ValueMode = "market" | "skip";
+
+export function scorePhone(phone: PhoneData, scale: Scale = "market", opts: { value?: ValueMode } = {}) {
   const cls = scale === "class" ? classOf(phone) : null;
   const groups = Object.fromEntries(
-    (Object.keys(GROUPS) as PriorityId[]).map((id) => [id, scoreGroup(phone, id, cls)]),
+    (Object.keys(GROUPS) as PriorityId[]).map((id) => [id, scoreGroup(phone, id, cls, opts.value ?? "market")]),
   ) as Record<PriorityId, GroupScore>;
   const cats = CATEGORY_IDS.map((id) => groups[id]);
   const ready = cats.filter((g) => g.confident !== null);
@@ -214,10 +228,162 @@ export function assessmentLabel(score: number | null, ready?: { areasReady: numb
   return "Limited on evidence so far";
 }
 
-// Value at local prices: the full-market overall score per fixed amount of a market's currency, at the
-// phone's current official-store price. Pure: the caller passes the dated prices (lib/prices.ts decides
-// which are fresh); this file reads no price data itself. The overall score leaves out the Value group,
-// so the launch price is not counted twice.
+// Value: how much more (or less) a phone delivers than its price typically buys. Price is not a quality,
+// so it is not rated by itself: "cheap" is not "good value".
+//
+//   expected(price) = a + b · ln(price)         the overall score the catalogue's prices typically buy
+//   Value           = 5 + 2 · (overall − expected(price)), clamped to 0–10      5 = fair
+//
+// (a, b) is an ordinary least-squares line through every phone that has a solid overall score and a
+// price, with the slope held at zero or above so a dearer phone is never expected to score lower. It is
+// refitted from the data at every build, so nothing in it is a hand-typed constant except the scale:
+// VALUE_POINTS_PER_OVERALL_POINT. Each phone is judged against the line fitted WITHOUT itself
+// (leave-one-out), so no phone helps set the standard it is measured by. A phone without a price, or
+// without a solid overall score, has Value pending. Value never enters the overall (it is built from it).
+//
+// The line needs the whole catalogue, so the caller registers it once (data/phones/index.ts does, as does
+// the advisor); asking for Value without a market throws instead of quietly returning "pending".
+
+/** Value points per overall point above or below the price curve: ±2.5 overall points reach 0 or 10. */
+export const VALUE_POINTS_PER_OVERALL_POINT = 2;
+/** Fewest priced, solidly scored phones a price curve is fitted on. */
+export const VALUE_MIN_PHONES = 8;
+
+export interface PriceCurve {
+  a: number;
+  b: number;
+}
+export interface ValueModel {
+  /** The curve through every point. */
+  all: PriceCurve;
+  /** For each phone in the fit, the curve fitted without it. */
+  without: Map<string, PriceCurve>;
+  /** Phones in the fit. */
+  n: number;
+  points: { slug: string; price: number; overall: number }[];
+}
+
+/** Least squares of overall on ln(price); the slope is held at zero or above (a dearer phone never expected to be worse). */
+export function fitPriceCurve(points: { price: number; overall: number }[]): PriceCurve | null {
+  if (points.length < 3) return null;
+  const xs = points.map((p) => Math.log(p.price));
+  const ys = points.map((p) => p.overall);
+  const mx = xs.reduce((s, x) => s + x, 0) / xs.length;
+  const my = ys.reduce((s, y) => s + y, 0) / ys.length;
+  const sxx = xs.reduce((s, x) => s + (x - mx) ** 2, 0);
+  if (sxx === 0) return null;
+  const sxy = xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0);
+  const b = Math.max(0, sxy / sxx);
+  return { a: my - b * mx, b };
+}
+
+export const expectedOverall = (c: PriceCurve, priceUSD: number) => clamp(c.a + c.b * Math.log(priceUSD));
+
+/** The Value rating (0–10, 5 = fair) of a phone with this overall score at this price on this curve. */
+export const valueRating = (overall: number, expected: number) => round1(clamp(5 + VALUE_POINTS_PER_OVERALL_POINT * (overall - expected)));
+
+export function buildValueModel(phones: PhoneData[]): ValueModel | null {
+  const points: ValueModel["points"] = [];
+  for (const p of phones) {
+    const price = p.factors["launch-price-usd"]?.measure;
+    const overall = scorePhone(p, "market", { value: "skip" }).overall;
+    const f = scoreFactor(p, "launch-price-usd", 1);
+    if (f.counted && typeof price === "number" && price > 0 && overall !== null) points.push({ slug: p.identity.slug, price, overall });
+  }
+  if (points.length < VALUE_MIN_PHONES) return null;
+  const all = fitPriceCurve(points) as PriceCurve;
+  const without = new Map<string, PriceCurve>();
+  for (const pt of points) without.set(pt.slug, fitPriceCurve(points.filter((q) => q !== pt)) ?? all);
+  return { all, without, n: points.length, points };
+}
+
+let MARKET: ValueModel | null = null;
+/** Registers the catalogue Value is judged against. Call once with every published phone. */
+export function registerMarket(phones: PhoneData[]): ValueModel | null {
+  MARKET = buildValueModel(phones);
+  return MARKET;
+}
+export function valueModel(): ValueModel {
+  if (!MARKET) throw new Error("Value needs the catalogue: call registerMarket(phones) before scoring (data/phones/index.ts does this).");
+  return MARKET;
+}
+
+export interface ValueRead {
+  overall: number;
+  priceUSD: number;
+  expected: number;
+  /** overall − expected: the points of overall score the price does (+) or does not (−) explain. */
+  delta: number;
+  value: number;
+}
+/** Value for a phone at a price (its launch price, or a local price converted to dollars). null when it has no solid overall score. */
+export function valueAt(phone: PhoneData, priceUSD: number): ValueRead | null {
+  const model = valueModel();
+  const overall = scorePhone(phone, "market", { value: "skip" }).overall;
+  if (overall === null || !(priceUSD > 0)) return null;
+  const curve = model.without.get(phone.identity.slug) ?? model.all;
+  const expected = expectedOverall(curve, priceUSD);
+  return { overall, priceUSD, expected, delta: overall - expected, value: valueRating(overall, expected) };
+}
+
+/** The English wording of a Value explanation; lib/labels.ts rebuilds it in Arabic from the same numbers and keys. */
+export const VALUE_TEXT = {
+  more:
+    "{value}/10: the phone scores {overall} overall, and phones at {price} typically score {expected} on Basis's price curve (fitted without this phone), so it delivers {delta} more than its price usually buys. 5 is fair; it is not a measure of how cheap the phone is.",
+  less:
+    "{value}/10: the phone scores {overall} overall, and phones at {price} typically score {expected} on Basis's price curve (fitted without this phone), so it delivers {delta} less than its price usually buys. 5 is fair; it is not a measure of how cheap the phone is.",
+  none: "Value is not scored yet: it needs the phone's launch price and a solid overall score (every use case at {min}% evidence or more).",
+} as const;
+export const valueVars = (r: ValueRead) => ({
+  value: r.value.toFixed(1),
+  overall: r.overall.toFixed(1),
+  price: `$${Math.round(r.priceUSD).toLocaleString("en-US")}`,
+  expected: r.expected.toFixed(1),
+  delta: Math.abs(r.delta).toFixed(1),
+});
+const fill = (s: string, vars: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k]));
+const valueSentence = (r: ValueRead) => fill(r.delta >= 0 ? VALUE_TEXT.more : VALUE_TEXT.less, valueVars(r));
+const valueUnscored = () => fill(VALUE_TEXT.none, { min: MIN_COVERAGE });
+
+function valueGroup(phone: PhoneData, price: ScoredFactor, mode: ValueMode): GroupScore {
+  const group = GROUPS.value;
+  const f: ScoredFactor = { ...price };
+  let read: ValueRead | null = null;
+  if (mode === "market") valueModel(); // fail loudly when no catalogue was registered, even for a phone that has no price
+  if (mode === "skip") {
+    f.counted = false;
+    f.exclusion = "Value is judged against the whole catalogue and is not computed here.";
+  } else if (f.counted) {
+    read = valueAt(phone, f.entry!.measure as number);
+    if (read === null) {
+      f.counted = false;
+      f.exclusion = "Value needs a solid overall score first.";
+    } else f.rating = read.value;
+  }
+  const score = read ? read.value : null;
+  // The formula is numbers only (5 + 2 × (overall − expected) = value), so it reads the same in every language.
+  const formula = read
+    ? `5 + ${VALUE_POINTS_PER_OVERALL_POINT} × (${read.overall.toFixed(1)} − ${read.expected.toFixed(1)}) = ${read.value.toFixed(1)}`
+    : "No solid overall score and price, so no Value yet.";
+  const explanation = read ? valueSentence(read) : valueUnscored();
+  return {
+    id: "value",
+    name: group.name,
+    score,
+    coverage: read ? 100 : 0,
+    provisional: false,
+    confident: score,
+    factors: [f],
+    formula,
+    explanation,
+    ...(read ? { value: read } : {}),
+  };
+}
+
+// Value at local prices: the same Value, but at the phone's current official-store price converted to
+// dollars at a dated rate. Pure: the caller passes the dated prices and rates (lib/prices.ts decides which
+// are fresh); this file reads no price data itself. Local prices are usually higher than US launch prices,
+// so this is "value at what you would actually pay".
 
 /** A price read from an official store, in the shape lib/prices.ts keeps (structural, so this file stays self-contained). */
 export interface LocalOffer {
@@ -231,27 +397,30 @@ export interface LocalOffer {
   checked: string;
 }
 
-/** Points are counted per this much of each currency: 10,000 EGP and 1,000 SAR are each a few hundred dollars. */
-export const LOCAL_VALUE_UNIT: Record<string, number> = { EGP: 10_000, SAR: 1_000 };
-
 export interface LocalValueRow {
   phone: PhoneData;
   /** Full-market overall score (every use case has solid evidence). */
   overall: number;
   /** The cheapest configuration in stock: the one the ranking uses. */
   offer: LocalOffer;
-  /** overall ÷ (price ÷ unit), to two decimals. */
-  points: number;
-  unit: number;
+  /** The offer converted to dollars at the dated rate. */
+  priceUSD: number;
+  /** The overall score the price curve expects at that price. */
+  expected: number;
+  /** overall minus expected: positive = more than the price usually buys. */
+  delta: number;
+  /** Value (0-10, 5 = fair) at this price. */
+  value: number;
 }
 
 /**
- * Ranks phones by overall score per `unit` of local currency at their cheapest in-stock official price.
- * Only phones with a solid full-market overall score rank; phones with a current price but no overall
- * score are returned separately (never ranked), and phones with only out-of-stock listings are left out.
- * Ties on points go to the higher overall score, then the lower price.
+ * Ranks phones by Value at their cheapest in-stock official price, converted to dollars with perUSD
+ * (units of the currency per dollar, from the dated rate). Only phones with a solid full-market overall
+ * score rank; phones with a current price but no overall score are returned separately (never ranked),
+ * and phones with only out-of-stock listings are left out. Ties on Value go to the higher overall score,
+ * then the lower price.
  */
-export function localValueRanking(phones: PhoneData[], offers: LocalOffer[], unit: number) {
+export function localValueRanking(phones: PhoneData[], offers: LocalOffer[], perUSD: number) {
   const ranked: LocalValueRow[] = [];
   const unscored: { phone: PhoneData; offer: LocalOffer }[] = [];
   for (const phone of phones) {
@@ -259,10 +428,10 @@ export function localValueRanking(phones: PhoneData[], offers: LocalOffer[], uni
       .filter((o) => o.slug === phone.identity.slug && o.inStock && o.price > 0)
       .sort((a, b) => a.price - b.price)[0];
     if (!offer) continue;
-    const overall = scorePhone(phone, "market").overall;
-    if (overall === null) unscored.push({ phone, offer });
-    else ranked.push({ phone, overall, offer, unit, points: Math.round((100 * overall * unit) / offer.price) / 100 });
+    const read = valueAt(phone, offer.price / perUSD);
+    if (read === null) unscored.push({ phone, offer });
+    else ranked.push({ phone, overall: read.overall, offer, priceUSD: read.priceUSD, expected: read.expected, delta: read.delta, value: read.value });
   }
-  ranked.sort((a, b) => b.points - a.points || b.overall - a.overall || a.offer.price - b.offer.price);
+  ranked.sort((a, b) => b.value - a.value || b.delta - a.delta || b.overall - a.overall || a.offer.price - b.offer.price);
   return { ranked, unscored };
 }

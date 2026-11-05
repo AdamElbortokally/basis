@@ -21,6 +21,14 @@ export type Rubric =
   | {
       kind: "levels";
       levels: Record<string, { rating: number; label: string }>;
+    }
+  | {
+      /**
+       * Not rated by a fixed formula on its own: the rating is relative to the whole catalogue and is
+       * computed in lib/scoring.ts (Value). Evidence for it is still a figure with a source.
+       */
+      kind: "relative";
+      unit: string;
     };
 
 export interface FactorDefinition {
@@ -241,9 +249,10 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
   "launch-price-usd": d({
     key: "launch-price-usd",
     name: "US launch price",
-    meaning: "The manufacturer's US launch price for the base configuration.",
-    rubric: { kind: "numeric", worst: 1600, best: 200, unit: "USD" },
-    rubricNote: "$1,600 rates 0; $200 rates 10; linear in between. No US launch price = Data pending.",
+    meaning: "The manufacturer's US launch price for the base configuration. It is the input to Value, not a quality in itself.",
+    rubric: { kind: "relative", unit: "USD" },
+    rubricNote:
+      "Price is not rated by itself, because cheap is not the same as good value. Value compares the phone's overall score with the overall score its price typically buys across the Basis catalogue (a log-linear fit, recomputed at every build and fitted without the phone being judged): 5 means fair, above 5 means the phone delivers more than the price usually buys. No US launch price, or no solid overall score = Data pending.",
   }),
 };
 
