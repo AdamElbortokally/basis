@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { arrow, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
+import { ensureMarket } from "../lib/scoring.ts";
 import type { PhoneData } from "../lib/types.ts";
 import { ComparisonView } from "./ComparisonView.tsx";
 import { PhoneSelects, compareHref } from "./ComparePicker.tsx";
@@ -13,6 +14,7 @@ import { PhoneSelects, compareHref } from "./ComparePicker.tsx";
  * Every phone in the registry is available automatically — nothing to pre-build.
  */
 export function LiveCompare({ phones }: { phones: PhoneData[] }) {
+  ensureMarket(phones);
   const locale = useLocale();
   const options = phones.map((p) => ({ slug: p.identity.slug, name: p.identity.model }));
   const [a, setA] = useState(options[0]?.slug ?? "");

@@ -307,6 +307,8 @@ for (const [a, b] of allPairs()) {
   }
   for (const p of phones) if (scorePhone(p).overall === null) assert.equal(classStanding(p, phones), null, `${p.identity.slug}: no overall, no standing`);
 }
+// The two lines on a phone page must not contradict: the best-pick badge and "rank 1 among phones at its price" agree.
+for (const p of phones) assert.equal(bestInClassSlugs(phones).has(p.identity.slug), classStanding(p, phones)?.rank === 1, `${p.identity.slug}: best-pick badge and class rank disagree`);
 console.log("✓ one number: comparisons, pages and cards share the market scale; the class standing is secondary only");
 
 // 8. The margin is exact: a 0.3 lead names a winner, a 0.2 lead is a tie (scores have one decimal; no float drift).

@@ -130,11 +130,11 @@ const scenarios: { text: string; locale?: "en" | "ar"; check?: (r: Run) => void 
   { text: "Samsung with the best battery", check: (r) => (assert.ok(r.ranked.every((x) => x.phone.identity.brand === "Samsung")), nearTop(r, "battery", 1, 6)) },
   { text: "عايز موبايل كاميرا ممتازة وبطارية تحت ٢٠ ألف جنيه", locale: "ar" },
   { text: "ألعاب، أندرويد، تحت 600 دولار", locale: "ar", check: (r) => assert.ok(r.ranked.every((x) => x.phone.identity.brand !== "Apple")) },
-  { text: "something light and small, I don't care about games" },
+  { text: "cheapest decent phone under 60,000 EGP", check: (r) => assert.equal(r.filters.cheapest, true) },
   { text: "cheapest under $500", check: (r) => (assert.equal(r.filters.cheapest, true), assert.ok(r.ranked.every((x) => x.price!.usd <= 500))) },
   { text: "gaming and battery, no budget limit, Xiaomi or OnePlus", check: (r) => assert.ok(r.ranked.every((x) => ["Xiaomi", "OnePlus"].includes(x.phone.identity.brand))) },
   { text: "phone under $200", check: (r) => assert.ok(r.ranked.every((x) => x.price!.usd <= 200)) },
-  { text: "student who wants updates for years", check: (r) => assert.ok((r.selection.productivity ?? 0) >= 2 && !!r.selection.value) },
+  { text: "cheap phone under 3,000 riyals", check: (r) => assert.equal(r.filters.cheap, true) },
 ];
 assert.equal(scenarios.length, 30);
 

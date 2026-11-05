@@ -8,7 +8,7 @@ import { COUNTRIES, tierLabel } from "../lib/prices.ts";
 import { t, type Locale } from "../lib/i18n.ts";
 import { groupName } from "../lib/labels.ts";
 import { useLocale } from "../lib/locale.tsx";
-import { scorePhone } from "../lib/scoring.ts";
+import { ensureMarket, scorePhone } from "../lib/scoring.ts";
 import type { PhoneData } from "../lib/types.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
 import { availabilityOf } from "../lib/availability.ts";
@@ -54,6 +54,7 @@ function sortPhones(list: PhoneData[], sort: Sort): PhoneData[] {
 
 /** `phones` must already be in the page's language (lib/phones.ts matcherPhonesFor). */
 export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
+  ensureMarket(phones);
   const currency = useCurrency();
   const locale = useLocale();
   const [q, setQ] = useState("");

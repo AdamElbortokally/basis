@@ -187,7 +187,7 @@ export function AnswerCard({
               {t(locale, "No US launch price: priced from its official store listing, about {price}.", { price: usd(best.price.usd) })}
             </p>
           ) : null}
-          {best.tied && result.ranked[1] ? (
+          {best.tied && !filters.cheapest && result.ranked[1] ? (
             <p className="need-scale">
               {t(locale, "Tied on the same {fit}% as {other}: the order between them rests on evidence, then price.", {
                 fit: best.fit,

@@ -20,7 +20,7 @@ import { t, type Locale } from "./i18n.ts";
 import { availabilityOf } from "./availability.ts";
 import { MARKETS, PRICES_FRESH, money, officialListing, rateFor, type LocalCurrency, type LocalPrice, type Market } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
-import { MIN_COVERAGE, rankScore, scorePhone } from "./scoring.ts";
+import { MIN_COVERAGE, ensureMarket, rankScore, scorePhone } from "./scoring.ts";
 import type { GroupScore } from "./scoring.ts";
 import type { PhoneData, PriorityId } from "./types.ts";
 
@@ -209,36 +209,36 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}, lo
         phone,
         reason: status === "not-sold" ? t(locale, "not officially sold in {country}", { country }) : t(locale, "official sale in {country} not confirmed", { country }),
       });
-    } else if (filters.budgetLocal && budgetLocal) {
-      // A budget typed in pounds or riyals is checked against the real store price in that currency.
-      if (budgetLocal.price > filters.budgetLocal.amount)
-        filteredOut.push({
-          phone,
-          reason: t(locale, "{price} at {store}, over your {budget}", {
-            price: money(budgetLocal.price, budgetLocal.currency),
-            store: t(locale, budgetLocal.store),
+    } else {
+      // Price first (a budget in pounds or riyals is checked against the real store price in that currency, otherwise
+      // the dollar price), then the cheap and cheapest rules for EVERY surviving phone, then size and weight.
+      const own = filters.budgetLocal && budgetLocal ? budgetLocal : null;
+      let reason: string | null = null;
+      if (own && filters.budgetLocal) {
+        if (own.price > filters.budgetLocal.amount)
+          reason = t(locale, "{price} at {store}, over your {budget}", {
+            price: money(own.price, own.currency),
+            store: t(locale, own.store),
             budget: money(filters.budgetLocal.amount, filters.budgetLocal.currency),
-          }),
-        });
-      else if (!passesOther(phone, filters, filteredOut, locale)) continue;
-      else kept.push(phone);
-    } else if (needsPrice && basis === null)
-      filteredOut.push({ phone, reason: t(locale, "no US launch price or official-store price to check against your budget — compare local prices yourself") });
-    else if (filters.maxPriceUSD != null && basis!.usd > filters.maxPriceUSD)
-      filteredOut.push({
-        phone,
-        reason:
+          });
+      } else if (needsPrice && basis === null) reason = t(locale, "no US launch price or official-store price to check against your budget — compare local prices yourself");
+      else if (filters.maxPriceUSD != null && basis!.usd > filters.maxPriceUSD)
+        reason =
           basis!.source === "launch"
             ? t(locale, "launched at ${price}, over your ${budget}", { price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) })
-            : t(locale, "about ${price} at its official store, over your ${budget}", { price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) }),
-      });
-    else if (ceiling !== null && basis!.usd > ceiling)
-      filteredOut.push({ phone, reason: t(locale, "about ${price}, not among the cheapest third (up to ${ceiling})", { price: usd(basis!.usd), ceiling: usd(ceiling) }) });
-    else if (floor !== null && scorePhone(phone).overall === null)
-      filteredOut.push({ phone, reason: t(locale, "no overall score yet, so Basis cannot call it decent") });
-    else if (floor !== null && (scorePhone(phone).overall as number) < floor)
-      filteredOut.push({ phone, reason: t(locale, "overall {score} is in the weakest quarter (below {floor}), so not decent", { score: (scorePhone(phone).overall as number).toFixed(1), floor: floor.toFixed(1) }) });
-    else if (passesOther(phone, filters, filteredOut, locale)) kept.push(phone);
+            : t(locale, "about ${price} at its official store, over your ${budget}", { price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) });
+      if (!reason && ceiling !== null) {
+        if (basis === null) reason = t(locale, "no US launch price or official-store price to check against your budget — compare local prices yourself");
+        else if (basis.usd > ceiling) reason = t(locale, "about ${price}, not among the cheapest third (up to ${ceiling})", { price: usd(basis.usd), ceiling: usd(ceiling) });
+      }
+      if (!reason && floor !== null) {
+        const overall = scorePhone(phone).overall;
+        if (overall === null) reason = t(locale, "no overall score yet, so Basis cannot call it decent");
+        else if (overall < floor) reason = t(locale, "overall {score} is in the weakest quarter (below {floor}), so not decent", { score: overall.toFixed(1), floor: floor.toFixed(1) });
+      }
+      if (reason) filteredOut.push({ phone, reason });
+      else if (passesOther(phone, filters, filteredOut, locale)) kept.push(phone);
+    }
   }
   return { kept, filteredOut, ceiling, floor };
 }
@@ -257,6 +257,7 @@ function passesOther(phone: PhoneData, filters: MatchFilters, filteredOut: Filte
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function matchPhones(allPhones: PhoneData[], selection: Selection, filters: MatchFilters = {}, locale: Locale = "en", ctx: MatchContext = DEFAULT_CONTEXT) {
+  ensureMarket(allPhones);
   const { kept: phones, filteredOut, ceiling, floor } = applyFilters(allPhones, filters, locale, ctx);
   const chosen = (Object.entries(selection) as [PriorityId, number][]).filter(([, w]) => w > 0);
   // Priorities no phone (in the current filter) can be scored on yet.

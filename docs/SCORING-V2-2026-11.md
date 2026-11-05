@@ -942,3 +942,7 @@ Sorted by the new rank. Rank counts only phones with a solid score (ties share a
 | moto-g-2026 | 199.99 | n/a | n/a | - | - |  |
 
 Biggest rank moves: oppo-find-x10 8->6, iphone-17-pro-max 5->7, iphone-18-pro-max 3->4, galaxy-s26-ultra 6->5, iphone-17-pro 9->10.
+- The phone-page score history now mixes older class-scale points with the new whole-market number; the method entry explains the drop, but the sparkline will look like a collapse.
+- The advisor function must be deployed after merge (its `_lib` copy and prompt are updated and tested, not deployed), or Ask Basis drifts from the site.
+- Browser-only paths were reasoned about, not clicked through: client code that gets the catalogue from /data/matcher.json (Find my phone, upgrade check, live compare, library) now registers it with `ensureMarket` before scoring, because scoring Value throws without a catalogue. If a console shows "Value needs the catalogue", that is the place to look.
+- Review fix found late: a budget in pounds or riyals used to skip the cheap and cheapest rules; the price checks now run first, then the cheap/cheapest rules for every phone. Two scenarios cover it.
