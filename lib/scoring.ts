@@ -17,10 +17,11 @@
 // for any other factor, or any other measure. Everything else is excluded
 // from the score and lowers coverage instead of being guessed.
 //
-// Scale: by default every phone is rated against the whole market. scorePhone(p, "class")
-// rates it against its own price class instead (see classOf): numeric factors use the
-// rubric's classBest as the 10/10 mark. Phone pages use the class scale; anything that
-// ranks or compares phones from different classes uses the market scale.
+// Scale: every headline number on every surface (phone page, cards, library, Compare, Best, Find
+// my phone, the advisor, the home tour) is on the whole-market scale, so one phone has one number.
+// scorePhone(p, "class") exists only to feed `classStanding`, the clearly labelled secondary read
+// on a phone page ("among phones at its price"): it rates the phone against its own price class
+// (see classOf), where numeric factors use the rubric's classBest as the 10/10 mark.
 
 import { FACTORS, GROUPS } from "./rubrics.ts";
 import type { FactorDefinition } from "./rubrics.ts";
@@ -182,6 +183,27 @@ export function scorePhone(phone: PhoneData, scale: Scale = "market") {
 }
 
 export type PhoneScore = ReturnType<typeof scorePhone>;
+
+/**
+ * The secondary, clearly labelled read on a phone page: how the phone does among phones at its price.
+ * `score` is its overall on the class scale (each factor's 10/10 mark is what the best phones in that
+ * class reach); `rank` counts the class peers with a better class score, plus one (ties share a rank),
+ * out of `of` peers that have one. null when the phone has no class or no overall score. This never
+ * replaces the headline overall, which is always the whole-market number.
+ */
+export function classStanding(phone: PhoneData, phones: PhoneData[]): { cls: ClassId; score: number; rank: number; of: number } | null {
+  const cls = classOf(phone);
+  if (cls === null) return null;
+  const own = scorePhone(phone, "class").overall;
+  if (own === null) return null;
+  const peers: number[] = [];
+  for (const p of phones) {
+    if (classOf(p) !== cls) continue;
+    const o = scorePhone(p, "class").overall;
+    if (o !== null) peers.push(o);
+  }
+  return { cls, score: own, rank: peers.filter((o) => o > own).length + 1, of: peers.length };
+}
 
 export function assessmentLabel(score: number | null, ready?: { areasReady: number; areasTotal: number }): string {
   if (score === null)

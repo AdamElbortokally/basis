@@ -9,7 +9,7 @@ export type VsGroupId = "upgrade" | "brand" | "class" | "cross";
 
 export const VS_GROUPS: { id: VsGroupId; title: ReturnType<typeof msg>; blurb: ReturnType<typeof msg> }[] = [
   { id: "upgrade", title: msg("Is the newer one worth it?"), blurb: msg("The same brand's newer phone against its older one, released at least six months apart.") },
-  { id: "class", title: msg("Rivals in the same price class"), blurb: msg("Phones from different brands in the same launch-price class, so they are scored on the same scale.") },
+  { id: "class", title: msg("Rivals in the same price class"), blurb: msg("Phones from different brands in the same launch-price class: the closest like-for-like rivals.") },
   { id: "brand", title: msg("Same brand, different phones"), blurb: msg("Two phones from one brand that were released less than six months apart.") },
   { id: "cross", title: msg("Across price classes"), blurb: msg("Different brands and different price classes: what the extra money buys, or what the cheaper phone gives up.") },
 ];

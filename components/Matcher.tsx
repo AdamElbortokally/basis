@@ -115,7 +115,7 @@ export function Matcher({
   const chosen = PRIORITY_IDS.filter((id) => (sel[id] ?? 0) > 0);
   const focus = focusSlug ? phones.find((p) => p.identity.slug === focusSlug) : undefined;
   const { ranked, unscored, filteredOut } = useMemo(() => matchPhones(phones, sel, focus ? {} : { ...filters, ...(officialSaleIn ? { officialSaleIn } : {}) }, locale), [phones, sel, filters, officialSaleIn, focus, locale]);
-  const focusScores = useMemo(() => (focus ? scorePhone(focus, "class") : null), [focus]);
+  const focusScores = useMemo(() => (focus ? scorePhone(focus) : null), [focus]);
   const lead = focus ? ranked.find((r) => r.phone.identity.slug === focusSlug) : ranked[0];
   const others = ranked.filter((r) => r !== lead).slice(0, 3);
   const hasScoredSelection = chosen.length > 0 && !!lead && lead.dataCoverage > 0;

@@ -57,6 +57,5 @@ export function classNote(locale: Locale, note: string | null): string | null {
   return m ? t(locale, "Against phones at a similar price, {v} rates 10 instead.", { v: m[1] }) : t(locale, note);
 }
 
-/** Which scale an overall score was computed on (lib/scoring.ts `inClass`), in plain words. */
-export const scaleLabel = (locale: Locale, inClass: boolean) =>
-  inClass ? t(locale, "Scored against phones at its price") : t(locale, "Scored on the whole-market scale");
+/** Every headline score is on the whole-market scale, so one phone has one number everywhere. */
+export const scaleLabel = (locale: Locale) => t(locale, "Scored on the whole-market scale: the same number on every page");

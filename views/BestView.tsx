@@ -20,9 +20,9 @@ export const bestMeta = (locale: Locale) =>
 export function BestView({ locale }: { locale: Locale }) {
   const sep = locale === "ar" ? "، " : ", ";
   const link = (slug: string, name: string) => <a href={href(locale, `/phones/${slug}/`)}>{name}</a>;
-  // Every priced phone in a range shares a price class, so ranking them on the class scale is like for like.
+  // Every number here is on the whole-market scale, the same one every other page shows.
   const ranges = PRICE_TIERS.filter((x) => x.id !== "varies").map((tier) => {
-    const rows = phones.filter((p) => tier.test(p.pricing.launchPriceUSD)).map((p) => ({ p: localizePhone(p, locale), s: scorePhone(p, "class") }));
+    const rows = phones.filter((p) => tier.test(p.pricing.launchPriceUSD)).map((p) => ({ p: localizePhone(p, locale), s: scorePhone(p) }));
     const overall = rows.filter((r) => r.s.overall !== null).sort((a, b) => (b.s.overall as number) - (a.s.overall as number));
     const leaders = CATEGORY_IDS.map((id) => {
       const ranked = rows
@@ -54,7 +54,7 @@ export function BestView({ locale }: { locale: Locale }) {
         <p className="lede">
           {t(
             locale,
-            "Computed, not curated. Within each price range, phones are ranked by their Basis scores, which rate each phone against others at a similar price. A pick only counts when it has at least 60% of the evidence in, and anything within {m} points is called a tie.",
+            "Computed, not curated. Within each price range, phones are ranked by their whole-market Basis scores, the same numbers as on every phone page. A pick only counts when it has at least 60% of the evidence in, and anything within {m} points is called a tie.",
             { m: String(MARGIN) },
           )}
         </p>

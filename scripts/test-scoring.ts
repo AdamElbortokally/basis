@@ -5,7 +5,9 @@ import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { diffStates, statesOf } from "../lib/changelog.ts";
-import { LOCAL_VALUE_UNIT, MIN_COVERAGE, bestFor, classOf, localValueRanking, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import { LOCAL_VALUE_UNIT, MIN_COVERAGE, bestFor, classOf, classStanding, localValueRanking, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import type { LocalOffer } from "../lib/scoring.ts";
 import { PRICES_FRESH, officialListing } from "../lib/prices.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
@@ -193,11 +195,41 @@ for (const p of phones) {
   if (classOf(p) === "flagship" || classOf(p) === null) assert.deepEqual(c.overall, m.overall, `${p.identity.slug}: flagship/unclassed overall unchanged`);
   if (p.pricing.launchPriceUSD === null) assert.ok(classOf(p) === null || p.factors["cpu-benchmark"]?.measure != null, `${p.identity.slug}: unpriced class needs a measured CPU`);
 }
+// One honest number: a comparison shows exactly the overall and area scores the phone's own page, card and library show.
 for (const [a, b] of allPairs()) {
   const r = compare(a, b);
-  if (classOf(a) !== classOf(b) || classOf(a) === null) assert.equal(r.sa.inClass || r.sb.inClass, false, `${pairSlug(a, b)}: cross-class pair must use the market scale`);
+  const [ma, mb] = [scorePhone(a), scorePhone(b)];
+  assert.equal(r.sa.inClass || r.sb.inClass, false, `${pairSlug(a, b)}: comparisons use the market scale`);
+  assert.equal(r.sa.overall, ma.overall, `${pairSlug(a, b)}: compare overall equals the phone's overall`);
+  assert.equal(r.sb.overall, mb.overall);
+  for (const id of PRIORITY_IDS) assert.equal(r.sa.groups[id].score, ma.groups[id].score, `${pairSlug(a, b)} ${id}`);
 }
-console.log("✓ price classes: only the 10/10 mark moves; cross-class comparisons use the full-market scale");
+// No surface may score on the class scale: only lib/scoring.ts (classStanding) and the history backfill do.
+{
+  const hits: string[] = [];
+  const walk = (dir: string) => {
+    for (const f of readdirSync(dir)) {
+      if (["node_modules", ".next", "out", ".git", "supabase", ".claude"].includes(f)) continue;
+      const p = join(dir, f);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (/\.(ts|tsx)$/.test(f) && !/(^|\/)(scoring\.ts|changelog-backfill\.ts|test-scoring\.ts)$/.test(p) && /scorePhone\([^)]*"class"\)/.test(readFileSync(p, "utf8"))) hits.push(p);
+    }
+  };
+  walk(new URL("..", import.meta.url).pathname);
+  assert.deepEqual(hits, [], "headline scores must not be computed on the class scale");
+}
+// The secondary read: rank among phones in the same class, on the class scale, never the headline.
+{
+  const standings = phones.map((p) => ({ p, st: classStanding(p, phones) })).filter((x) => x.st);
+  assert.ok(standings.length > 5, "some phones have a class standing");
+  for (const { p, st } of standings) {
+    assert.equal(st!.cls, classOf(p));
+    assert.equal(st!.score, scorePhone(p, "class").overall);
+    assert.ok(st!.rank >= 1 && st!.rank <= st!.of, `${p.identity.slug}: rank within the class`);
+  }
+  for (const p of phones) if (scorePhone(p).overall === null) assert.equal(classStanding(p, phones), null, `${p.identity.slug}: no overall, no standing`);
+}
+console.log("✓ one number: comparisons, pages and cards share the market scale; the class standing is secondary only");
 
 // 8. The margin is exact: a 0.3 lead names a winner, a 0.2 lead is a tie (scores have one decimal; no float drift).
 assert.equal(withinMargin(7.0, 6.7), false, "7.0 vs 6.7 is a 0.3 lead, not a tie");
@@ -325,8 +357,7 @@ console.log("✓ changelog: evidence and method changes are told apart");
   let ties = 0;
   let atTop = 0;
   for (const [a, b] of allPairs()) {
-    const same = classOf(a) !== null && classOf(a) === classOf(b);
-    const cls = same ? classOf(a) : null;
+    const cls = null;
     for (const q of compare(a, b).questions) {
       const where = `${pairSlug(a, b)} ${q.id}`;
       if (q.winner !== "tie") {

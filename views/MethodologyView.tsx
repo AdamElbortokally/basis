@@ -129,10 +129,15 @@ export function MethodologyView({ locale }: { locale: Locale }) {
             "Its limits: the ratio rewards cheapness in a straight line, so a phone with half the score at a third of the price comes first — more points per pound, not a better phone. It only covers brands whose official store Basis reads, not shops or carriers, so it is not the whole market. The listed store price is used; trade-in, bank and installment offers are not. Egypt and Saudi Arabia use different amounts and taxes, so their figures can't be compared with each other. The ranking is not a score and changes no score.",
           )}
         </p>
-        <h3 id="price-classes">{T("Scored against phones at a similar price")}</h3>
+        <h3 id="price-classes">{T("One scale everywhere, plus a read among phones at its price")}</h3>
         <p>
           {T(
-            "A $300 phone shouldn't read as a failure because it isn't a $1,300 flagship. So a phone's own page rates it against phones in its price class: under {a}, {a}–{b}, {c}–{d}, and {e} and up, by launch price. A phone with no official price is placed by its measured Geekbench 6 multi-core score, next to priced phones with similar chips ({floors} points are the lower edges of the top three classes).",
+            "Every headline score on Basis (a phone's page, cards, the library, comparisons, Best, Find my phone, Ask Basis and the home tour) is on one whole-market scale, so a phone has one number wherever you meet it. A $334 phone is not shown as 7/10 on its own page and 3/10 in a comparison.",
+          )}
+        </p>
+        <p>
+          {T(
+            "A $300 phone should still not read as a failure for not being a $1,300 flagship, so a phone's page adds a second, clearly labelled line: “Among phones at its price”. That is its overall score with the 10/10 mark moved to what the best phones in its price class reach (under {a}, {a}–{b}, {c}–{d}, and {e} and up, by launch price; a phone with no official price is placed by its measured Geekbench 6 multi-core score, where {floors} points are the lower edges of the top three classes), and its rank among the phones in that class that have an overall score. It never replaces the headline number and nothing is ranked or compared with it.",
             {
               a: usd(CLASS_PRICE_LIMITS[0][1]),
               b: usd(CLASS_PRICE_LIMITS[1][1] - 1),
@@ -141,16 +146,6 @@ export function MethodologyView({ locale }: { locale: Locale }) {
               e: usd(CLASS_PRICE_LIMITS[2][1]),
               floors: CLASS_CPU_FLOORS.map(([, f]) => f.toLocaleString("en-US")).join(locale === "ar" ? "، " : ", "),
             },
-          )}
-        </p>
-        <p>
-          {T(
-            "Within a class, the same factors and weights apply. Only the 10/10 mark moves for hardware that is out of reach at that price: for example, 4K at 60fps rates 10 for a mid-range phone, where 120fps is needed at the top. Where the mark moves, the calculation panel says so. Nothing else changes, and a missing feature still rates as missing.",
-          )}
-        </p>
-        <p>
-          {T(
-            "Comparisons of two phones from different classes, and Find my phone, use the full-market scale, because they rank phones against each other. That is why a phone can read 6/10 on its own page and lower next to a flagship.",
           )}
         </p>
       </Step>

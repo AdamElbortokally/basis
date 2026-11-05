@@ -1,4 +1,6 @@
-// Which phones are the best overall pick in their own price class. Computed from scorePhone(), never typed.
+// Which phones are the best overall pick at their price. Computed from scorePhone(), never typed.
+// The ranking number is the whole-market overall, the same one every page shows; the price class only
+// decides who is compared with whom.
 import { classOf, scorePhone } from "./scoring.ts";
 import type { PhoneData } from "./types.ts";
 
@@ -7,7 +9,7 @@ export function bestInClassSlugs(phones: PhoneData[]): Set<string> {
   const top = new Map<string, { score: number; slugs: string[] }>();
   for (const p of phones) {
     const cls = classOf(p);
-    const overall = scorePhone(p, "class").overall;
+    const overall = scorePhone(p).overall;
     if (cls === null || overall === null) continue;
     const cur = top.get(cls);
     if (!cur || overall > cur.score) top.set(cls, { score: overall, slugs: [p.identity.slug] });

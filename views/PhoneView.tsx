@@ -33,7 +33,7 @@ import { COUNTRIES, MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money
 import { availabilityOf, availabilityText } from "../lib/availability.ts";
 import { sellerLinks } from "../data/sellers.ts";
 import { rich } from "../lib/rich.tsx";
-import { MIN_COVERAGE, classOf, scorePhone } from "../lib/scoring.ts";
+import { MIN_COVERAGE, classOf, classStanding, scorePhone } from "../lib/scoring.ts";
 import { SITE } from "../lib/site.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
 
@@ -57,8 +57,10 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
   const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
   const a = arrow(locale);
   const localUrl = (u: string) => (u.startsWith("/compare/") ? `${href(locale, "/compare/")}${u.slice("/compare/".length)}` : href(locale, u));
-  // Scored against phones at a similar price; comparisons and Find my phone use the full-market scale.
-  const s = scorePhone(p, "class");
+  // One honest number: the whole-market scale, the same one the library, comparisons and Find my phone use.
+  // The class standing is a clearly labelled second read, never the headline.
+  const s = scorePhone(p);
+  const standing = classStanding(base, phones);
   const best = bestInClassSlugs(phones).has(base.identity.slug);
   const cats = CATEGORY_IDS.map((c) => s.groups[c]);
   const top = s.topUseCases[0] ?? "photography";
@@ -153,10 +155,16 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 <br />
                 {T("Mean of the five use-case scores, given only when each has at least 60% evidence")}
                 <br />
-                {scaleLabel(locale, s.inClass)}{" "}
+                {scaleLabel(locale)}{" "}
                 <a className="text-link" href={href(locale, "/methodology/#price-classes")}>
                   {T("How")}
                 </a>
+                {standing ? (
+                  <>
+                    <br />
+                    {T("Among phones at its price: {score}/10, rank {rank} of {of}", { score: standing.score.toFixed(1), rank: standing.rank, of: standing.of })}
+                  </>
+                ) : null}
                 {best ? (
                   <>
                     <br />

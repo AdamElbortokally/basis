@@ -10,7 +10,7 @@
 // fails the build when the snapshot no longer matches the computed scores, so a score can't shift
 // without an entry.
 //
-// Scores are the ones each phone's own page shows: rated against phones at a similar price.
+// Scores are the ones each phone's own page shows: the whole-market scale.
 
 import { FACTORS, GROUPS } from "./rubrics.ts";
 import { scoreFactor, scorePhone } from "./scoring.ts";
@@ -21,7 +21,7 @@ export type Measure = number | string;
 
 export interface PhoneState {
   name: string;
-  /** pricing.launchPriceUSD: decides the price class the page scores against. */
+  /** pricing.launchPriceUSD. */
   price: number | null;
   overall: number | null;
   coverage: number;
@@ -81,7 +81,7 @@ export const FACTOR_KEYS = Object.keys(FACTORS) as FactorKey[];
 
 /** What the log tracks about one phone, from the scores lib/scoring.ts computes for its page. */
 export function stateOf(phone: PhoneData): PhoneState {
-  const s = scorePhone(phone, "class");
+  const s = scorePhone(phone);
   const factors: Partial<Record<FactorKey, Measure>> = {};
   for (const key of FACTOR_KEYS) {
     const f = scoreFactor(phone, key, 1);

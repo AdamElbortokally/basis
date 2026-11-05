@@ -1,9 +1,9 @@
 // Generates the question-by-question comparison from computed scores. No hand-written verdicts.
 import { t, type Locale } from "./i18n.ts";
 import { GROUPS } from "./rubrics.ts";
-import { MIN_COVERAGE, bestFor, classOf, scorePhone } from "./scoring.ts";
+import { MIN_COVERAGE, bestFor, scorePhone } from "./scoring.ts";
 import type { GroupScore, ScoredFactor } from "./scoring.ts";
-import type { ClassId, PhoneData, PriorityId } from "./types.ts";
+import type { PhoneData, PriorityId } from "./types.ts";
 
 export const MARGIN = 0.3;
 /**
@@ -48,7 +48,7 @@ export interface QuestionResult {
   tie: TieDetail | null;
 }
 
-function edgesFor(a: GroupScore, b: GroupScore, locale: Locale, cls: ClassId | null): FactorEdge[] {
+function edgesFor(a: GroupScore, b: GroupScore, locale: Locale): FactorEdge[] {
   const out: (FactorEdge & { size: number })[] = [];
   a.factors.forEach((fa: ScoredFactor, i) => {
     const fb = b.factors[i];
@@ -60,7 +60,7 @@ function edgesFor(a: GroupScore, b: GroupScore, locale: Locale, cls: ClassId | n
       b: fb.entry!.value,
       edge: Math.abs(fa.rating! - fb.rating!) < 0.5 ? "even" : diff > 0 ? "a" : "b",
       size: Math.abs(diff),
-      anchor: bestFor(fa.definition, cls)?.toLocaleString("en-US") ?? null,
+      anchor: bestFor(fa.definition)?.toLocaleString("en-US") ?? null,
       top: fa.rating === 10 && fb.rating === 10,
     });
   });
@@ -71,13 +71,9 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
   const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
   const low = (s: string) => (locale === "en" ? s.toLowerCase() : s);
   const and = T(" and ");
-  // Two phones from the same price class are compared on that class's scale (the numbers on their
-  // own pages); phones from different classes, or with no class, on the full-market scale.
-  const sameClass = classOf(pa) !== null && classOf(pa) === classOf(pb);
-  const scale = sameClass ? "class" : "market";
-  const cls = sameClass ? classOf(pa) : null;
-  const sa = scorePhone(pa, scale);
-  const sb = scorePhone(pb, scale);
+  // Always the whole-market scale: the numbers on the two phones' own pages, in the library and in Find my phone.
+  const sa = scorePhone(pa);
+  const sb = scorePhone(pb);
   const nameA = pa.identity.model;
   const nameB = pb.identity.model;
   const ids: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity", "travel", "value", "ai"];
@@ -85,7 +81,7 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
   const questions: QuestionResult[] = ids.map((id) => {
     const a = sa.groups[id];
     const b = sb.groups[id];
-    const edges = edgesFor(a, b, locale, cls);
+    const edges = edgesFor(a, b, locale);
     const gaps = [
       ...a.factors.filter((f) => !f.counted).map((f) => T("{factor} is pending for the {phone}", { factor: T(f.definition.name), phone: nameA })),
       ...b.factors.filter((f) => !f.counted).map((f) => T("{factor} is pending for the {phone}", { factor: T(f.definition.name), phone: nameB })),
@@ -182,5 +178,5 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
           })
         : " " + T("At US launch, the {phone} was ${diff} cheaper.", { phone: priceA < priceB ? nameA : nameB, diff: Math.round(Math.abs(priceA - priceB)) });
 
-  return { sa, sb, questions, chooseA, chooseB, tradeoff, sameClass, unclassed: classOf(pa) === null || classOf(pb) === null };
+  return { sa, sb, questions, chooseA, chooseB, tradeoff };
 }
