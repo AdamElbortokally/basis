@@ -8,8 +8,8 @@ import { explainers, explainerTexts } from "../data/explainers.ts";
 import { glossary, glossaryById } from "../data/glossary.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { rateFactor, scorePhone } from "../lib/scoring.ts";
-import { CATEGORY_IDS, EVIDENCE_TYPES, FACTOR_KEYS } from "../lib/types.ts";
-import type { PhoneData } from "../lib/types.ts";
+import { BACK_FINISHES, CAMERA_LAYOUTS, CATEGORY_IDS, EXTRA_KINDS, EVIDENCE_TYPES, FACTOR_KEYS, FRONT_STYLES, KEY_SIDES, LENS_RINGS, MODULE_ANCHORS, MODULE_SHAPES } from "../lib/types.ts";
+import type { FrontCamera, IllustrationProof, PhoneData, RearModule } from "../lib/types.ts";
 import { SITE } from "../lib/site.ts";
 import { FX } from "../data/fx.ts";
 import { PRICES } from "../data/prices.ts";
@@ -215,32 +215,74 @@ for (const p of phones) checkPhone(p);
 
 // ---------- Illustrations: every drawn fact needs a proof or an explicit "not verified" ----------
 const OFFICIAL_HOST = /(^|\.)(samsung\.com|samsungmobilepress\.com|apple\.com|google\.com|blog\.google|mi\.com|oppo\.com|honor\.com|vivo\.com|realme\.com|oneplus\.com|oneplus\.in|nothing\.tech|motorola\.com|motorolanews\.com|tecno-mobile\.com|infinixmobility\.com)$/;
+const num = (v: unknown, lo: number, hi: number) => typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi;
 function checkIllustration(p: PhoneData) {
   const slug = p.identity.slug;
   const il = p.illustration;
   if (!il || il.verified === undefined) return err(slug, "illustration has no `verified` field (use proofs, or `verified: null` with a note)");
   if (!filled(il.note)) err(slug, "illustration.note is required: say what is and is not verified");
   if (!Number.isInteger(il.lenses) || il.lenses < 1 || il.lenses > 4) err(slug, "illustration.lenses must be 1 to 4");
-  const proofOk = (field: string, pr: { url: string; checked: string } | null, official: boolean) => {
-    if (pr === null) return;
+  const proofOk = (field: string, pr: IllustrationProof | null | undefined, official: boolean) => {
+    if (pr === null || pr === undefined) return;
     let host = "";
     try { const u = new URL(pr.url); host = u.hostname; if (u.protocol !== "https:") err(slug, `illustration.verified.${field} url must be https`); } catch { return err(slug, `illustration.verified.${field} url is invalid`); }
     if (!p.sources.some((s) => s.url === pr.url && s.status === "verified")) err(slug, `illustration.verified.${field} url must be one of the phone's verified sources: ${pr.url}`);
     if (official && !OFFICIAL_HOST.test(host)) err(slug, `illustration.verified.${field} must come from the brand's own site, not ${host}`);
     if (!DATE.test(pr.checked)) err(slug, `illustration.verified.${field}.checked must be YYYY-MM or YYYY-MM-DD`);
     else if (pr.checked.slice(0, 10) > today) err(slug, `illustration.verified.${field}.checked is in the future`);
+    if (pr.method !== undefined && pr.method !== "text" && pr.method !== "visual") err(slug, `illustration.verified.${field}.method must be "text" or "visual"`);
+    if (pr.method === "visual") {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(pr.checked)) err(slug, `illustration.verified.${field}: a visual check needs the full date (YYYY-MM-DD)`);
+      if (!filled(pr.seen) || pr.seen!.trim().length < 25) err(slug, `illustration.verified.${field}: a visual check must say what was seen in \`seen\` (e.g. "three lenses in a vertical pill at top left, flash to the right of the bottom lens")`);
+    } else if (pr.seen !== undefined && !filled(pr.seen)) err(slug, `illustration.verified.${field}.seen is empty`);
   };
   const v = il.verified;
+  const parametric = !!(il.rear || il.front || il.body || il.cover);
   if (v === null) {
-    if (il.colour || il.camera !== "generic" || il.dims) err(slug, "illustration is `verified: null`, so it must be neutral (generic camera, no colour name, no dims)");
+    if (il.colour || (il.camera ?? "generic") !== "generic" || il.dims || parametric) err(slug, "illustration is `verified: null`, so it must be neutral (generic camera, no colour name, no dims, no rear/front/body/cover)");
     return;
   }
   proofOk("lenses", v.lenses, true);
   proofOk("colour", v.colour, true);
   proofOk("layout", v.layout, true);
+  proofOk("front", v.front, true);
+  proofOk("body", v.body, true);
   proofOk("dims", v.dims, false);
   if (!v.lenses) err(slug, "illustration lens count needs a proof from the brand's rear-camera spec");
-  if (il.camera !== "generic" && !v.layout) err(slug, `illustration camera layout "${il.camera}" is drawn but not verified; use "generic" or add a proof`);
+  if (il.rear && il.camera !== undefined) err(slug, "illustration: give either `rear` (parametric) or `camera` (preset), not both");
+  if (!il.rear && il.camera === undefined) err(slug, "illustration needs `rear` or a `camera` preset (use \"generic\")");
+  if (il.camera !== undefined && !(CAMERA_LAYOUTS as readonly string[]).includes(il.camera)) err(slug, `illustration.camera "${il.camera}" is not a known preset`);
+  if (il.camera !== undefined && il.camera !== "generic" && !v.layout) err(slug, `illustration camera layout "${il.camera}" is drawn but not verified; use "generic" or add a proof`);
+  if (il.rear) {
+    if (!v.layout) err(slug, "illustration.rear is drawn but verified.layout is missing");
+    else if (v.layout.method !== "visual") err(slug, "illustration.rear is a hand-placed layout, so verified.layout must be a visual check (method: \"visual\" with `seen`)");
+    checkRear(slug, il.rear, il.lenses);
+  }
+  if (il.front) {
+    if (!v.front) err(slug, "illustration.front is drawn but verified.front is missing");
+    checkFront(slug, "front", il.front);
+  } else if (v.front) err(slug, "illustration.verified.front is set but no `front` camera is drawn");
+  const b = il.body;
+  if (b) {
+    if (!v.body) err(slug, "illustration.body is drawn but verified.body is missing");
+    if (b.radius !== undefined && !num(b.radius, 0.02, 0.3)) err(slug, "illustration.body.radius must be 0.02 to 0.3 (fraction of the back's width)");
+    if (b.bezel !== undefined && !num(b.bezel, 0.005, 0.12)) err(slug, "illustration.body.bezel must be 0.005 to 0.12");
+    if (b.edge !== undefined && b.edge !== "flat" && b.edge !== "curved") err(slug, "illustration.body.edge must be flat or curved");
+    if (b.finish !== undefined && !(BACK_FINISHES as readonly string[]).includes(b.finish)) err(slug, `illustration.body.finish must be one of ${BACK_FINISHES.join(", ")}`);
+    for (const k of b.keys ?? []) {
+      if (!(KEY_SIDES as readonly string[]).includes(k.side)) err(slug, "illustration.body.keys side must be left or right");
+      if (!num(k.y, 0.05, 0.95) || !num(k.len, 0.01, 0.4)) err(slug, "illustration.body.keys y must be 0.05 to 0.95 and len 0.01 to 0.4");
+    }
+  } else if (v.body) err(slug, "illustration.verified.body is set but no `body` is drawn");
+  if (il.cover) {
+    if (il.form !== "fold" && il.form !== "flip") err(slug, "illustration.cover is only for form fold or flip");
+    if (!v.layout) err(slug, "illustration.cover is drawn but verified.layout is missing");
+    else if (v.layout.method !== "visual") err(slug, "illustration.cover is hand-placed, so verified.layout must be a visual check");
+    const c = il.cover;
+    if (![c.x, c.y, c.w, c.h].every((n) => num(n, 0, 1)) || c.x + c.w > 1.001 || c.y + c.h > 1.001 || c.w < 0.05 || c.h < 0.05) err(slug, "illustration.cover x, y, w, h must be fractions that stay inside the phone");
+    if (c.face !== "back" && c.face !== "front") err(slug, "illustration.cover.face must be back or front");
+    if (c.front) checkFront(slug, "cover.front", c.front);
+  }
   if (il.colour && !v.colour) err(slug, "illustration.colour is named without a proof");
   if (!il.colour && v.colour) err(slug, "illustration.verified.colour is set but no colour name is given");
   if (il.dims && !v.dims) err(slug, "illustration.dims has no proof");
@@ -251,6 +293,31 @@ function checkIllustration(p: PhoneData) {
   }
   if ((il.form === "fold" || il.form === "flip") && il.dims && !il.folded) err(slug, "fold/flip illustration needs folded dimensions");
   if (v.colour && !v.layout && !il.note.toLowerCase().includes("layout")) warn(slug, "illustration note should mention the unverified camera layout");
+}
+function checkFront(slug: string, where: string, f: FrontCamera) {
+  if (!(FRONT_STYLES as readonly string[]).includes(f.style)) err(slug, `illustration.${where}.style must be one of ${FRONT_STYLES.join(", ")}`);
+  if (f.x !== undefined && !num(f.x, 0, 1)) err(slug, `illustration.${where}.x must be 0 to 1`);
+  if (f.w !== undefined && !num(f.w, 0.01, 0.8)) err(slug, `illustration.${where}.w must be 0.01 to 0.8`);
+  if (f.h !== undefined && !num(f.h, 0.01, 0.3)) err(slug, `illustration.${where}.h must be 0.01 to 0.3`);
+}
+function checkRear(slug: string, m: RearModule, lenses: number) {
+  const at = "illustration.rear";
+  if (!(MODULE_SHAPES as readonly string[]).includes(m.shape)) err(slug, `${at}.shape must be one of ${MODULE_SHAPES.join(", ")}`);
+  if (!(MODULE_ANCHORS as readonly string[]).includes(m.anchor)) err(slug, `${at}.anchor must be one of ${MODULE_ANCHORS.join(", ")}`);
+  if (!num(m.dx, -0.5, 0.5) || !num(m.dy, 0, 0.6)) err(slug, `${at}.dx must be -0.5 to 0.5 and dy 0 to 0.6`);
+  if (!num(m.w, 0.05, 1.05) || !num(m.h, 0.03, 0.6)) err(slug, `${at}.w must be 0.05 to 1.05 and h 0.03 to 0.6`);
+  if (m.radius !== undefined && !num(m.radius, 0, 0.5)) err(slug, `${at}.radius must be 0 to 0.5`);
+  if (m.glass && ![m.glass.x, m.glass.y, m.glass.w, m.glass.h].every((n) => num(n, -0.1, 1.1))) err(slug, `${at}.glass values must be fractions of the module box`);
+  if (!Array.isArray(m.lenses) || m.lenses.length !== lenses) err(slug, `${at}.lenses must list exactly ${lenses} lens(es), the same count as illustration.lenses and the official rear-camera spec`);
+  for (const l of m.lenses ?? []) {
+    if (!num(l.x, -0.5, 1.5) || !num(l.y, -0.5, 1.5)) err(slug, `${at}.lenses x and y must be -0.5 to 1.5 (fractions of the module box)`);
+    if (!num(l.r, 0.02, 0.2)) err(slug, `${at}.lenses r must be 0.02 to 0.2 (fraction of the back's width)`);
+    if (l.ring !== undefined && !(LENS_RINGS as readonly string[]).includes(l.ring)) err(slug, `${at}.lenses ring must be one of ${LENS_RINGS.join(", ")}`);
+  }
+  for (const e of m.extras ?? []) {
+    if (!(EXTRA_KINDS as readonly string[]).includes(e.kind)) err(slug, `${at}.extras kind must be one of ${EXTRA_KINDS.join(", ")}`);
+    if (!num(e.x, -0.5, 1.5) || !num(e.y, -0.5, 1.5) || (e.r !== undefined && !num(e.r, 0.005, 0.1))) err(slug, `${at}.extras x and y must be -0.5 to 1.5 and r 0.005 to 0.1`);
+  }
 }
 for (const p of phones) checkIllustration(p);
 // Unfinished drafts must never reach the site.

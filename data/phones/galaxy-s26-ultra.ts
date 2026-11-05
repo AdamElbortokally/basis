@@ -74,6 +74,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-us-product-page",
+      name: "Samsung US — Galaxy S26 Ultra product page (rear and front pictures, viewed)",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout, by looking at the page's pictures of the phone (Cobalt Violet, back and front). No figure is taken from it.",
+    },
+    {
       id: "samsung-us-pr",
       name: "Samsung Newsroom US — Samsung Unveils Galaxy S26 Series: The Most Intuitive Galaxy AI Phone Yet",
       publisher: "Samsung",
@@ -511,13 +520,30 @@ const phone: PhoneData = {
     frame: "#5A5878",
     back: "#4B4868",
     backAccent: "#3A3854",
-    camera: "generic",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.096, dy: 0.03, w: 0.245, h: 0.347,
+      lenses: [
+        { x: 0.54, y: 0.16, r: 0.101, ring: "double" },
+        { x: 0.54, y: 0.49, r: 0.101, ring: "double" },
+        { x: 0.54, y: 0.82, r: 0.101, ring: "double" },
+        { x: 1.29, y: 0.2, r: 0.053, ring: "single" },
+      ],
+      extras: [
+        { kind: "flash", x: 1.26, y: 0.36, r: 0.018 },
+        { kind: "sensor", x: 1.29, y: 0.51, r: 0.053 },
+      ],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.05 },
+    body: { radius: 0.07, bezel: 0.025, edge: "flat" },
     lenses: 4,
     dims: { h: 163.6, w: 78.1, d: 7.9 },
     colour: "Cobalt Violet",
     screen: ["#1E1B3A","#4A3F7A","#A99BD8"],
-    verified: { lenses: { url: "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/", checked: "2026-10" }, colour: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/", checked: "2026-10" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
+    verified: { lenses: { url: "https://news.samsung.com/global/samsung-unveils-galaxy-s26-series-the-most-intuitive-galaxy-ai-phone-yet", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/", checked: "2026-10" }, colour: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/", checked: "2026-10" },
+      layout: { url: "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/", checked: "2026-11-05", method: "visual", seen: "Back view: a tall raised pill outline at the top left holding three large lenses stacked in a column; two smaller round windows sit to its right, with a small flash dot between them, all outside the pill." },
+      front: { url: "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/", checked: "2026-11-05", method: "visual", seen: "Front view: one small round punch-hole camera centred at the top of a flat, edge-to-edge screen." },
+      body: { url: "https://www.samsung.com/us/smartphones/galaxy-s26-ultra/", checked: "2026-11-05", method: "visual", seen: "Fairly tight corner radius, thin even bezel and flat screen; corner radius and bezel are estimated by eye from a picture taken at an angle." } },
+    note: "Layout, front camera and body shape were checked by looking at the pictures on Samsung's US product page (2026-11-05, visual) and re-drawn as original art. The page shows five camera windows (three large, two small) but the spec lists four cameras; the upper small one is drawn as the fourth lens and the lower small one as a sensor, which is a guess. Corner radius, bezel and positions are estimated by eye from an angled picture; side keys were not clear and are not drawn.",
   },
 };
 

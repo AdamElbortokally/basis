@@ -43,7 +43,7 @@ export function PhoneCardView({
         aria-label={t(locale, "{name} — open analysis", { name: fullName(phone) })}
       >
         <div className="cd-head">
-          <PhoneIllustration phone={phone} locale={locale} size="small" />
+          <PhoneIllustration phone={phone} locale={locale} size="thumb" />
           <div className="cd-title">
             <p className="brandline">{phone.identity.brand}</p>
             <h3>{phone.identity.model}</h3>
