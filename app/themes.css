@@ -496,3 +496,38 @@ html:has(dialog.explore-panel[open]){overflow:hidden;scrollbar-gutter:stable}
 /* Lite and reduced motion: the seam and glow stay as static decoration, a little quieter */
 html[data-lite="1"] .home-site::after{opacity:.35}
 @media (prefers-reduced-motion:reduce){.home-site::after{opacity:.35}.home-site .threshold::before{opacity:.4}}
+
+/* ===== Home tour themes (components/cine/cine.css is the dark base; the 3D palettes are PAL in components/cine/engine.ts) =====
+   Paper gets a bright stage (page paper, deep green and a deeper amber for text, ink headlines), Navy its own cool blue. The stage
+   background here is what shows before WebGL starts, so it must equal PAL[theme].col.bg in engine.ts. Colours ease over .4s
+   alongside the engine's tween. AA: ink #14231d, mute #4d5d54, green #184b3a and amber #9a5200 on #f5f3ed are all above 4.5:1. */
+.cine,.cine .cn-btn,.cine .cn-chip,.cine .cn-lite,.cine .cn-nav button,.cine .cn-layers button,.cine .cn-steps li,.cine .cn-lede,.cine .cn-stepdesc,.cine .cn-fine{transition:color .4s ease,background-color .4s ease,border-color .4s ease}
+:root[data-theme="navy"] .cine{--ink:#08111f;--paper:#e6edf6;--mute:#8fa3bb;--sage:#9ccbf0;--amber:#f4b872;--line:rgba(156,203,240,.22);color-scheme:dark}
+:root[data-theme="navy"] .cine .cn-lede,:root[data-theme="navy"] .cine .cn-stepdesc,:root[data-theme="navy"] .cine .cn-plain span{color:#c3d0e0}
+:root[data-theme="navy"] .cine .cn-steps li{color:#6a809c}
+:root[data-theme="navy"] .cine :is(.cn-layers button,.cn-chip:not([aria-pressed="true"])){background:rgba(8,17,31,.6)}
+:root[data-theme="navy"] .cine .cn-vig{background:radial-gradient(120% 90% at 62% 46%,rgba(8,17,31,0) 52%,rgba(3,7,14,.62) 100%)}
+:root[data-theme="navy"] .cine .cn-scene::before{background:linear-gradient(rgba(8,17,31,0),rgba(8,17,31,.93) 52%)}
+:root[data-theme="navy"] .home-site{--tour-ink:#08111f}
+:root[data-theme="navy"] .depth-rail .dr-intro{color:#8fa3bb}
+
+:root[data-theme="light"] .cine{--ink:#f5f3ed;--paper:#14231d;--mute:#4d5d54;--sage:#184b3a;--amber:#9a5200;--line:rgba(24,75,58,.24);color-scheme:light}
+:root[data-theme="light"] .cine .cn-lede,:root[data-theme="light"] .cine .cn-stepdesc,:root[data-theme="light"] .cine .cn-plain span{color:#2c3a33}
+:root[data-theme="light"] .cine .cn-steps li{color:#566860}
+:root[data-theme="light"] .cine :is(.cn-layers button,.cn-chip:not([aria-pressed="true"])){background:rgba(255,255,255,.62)}
+:root[data-theme="light"] .cine .cn-chip:hover{border-color:var(--sage)}
+/* amber controls keep the bright amber fill with dark text (the --amber text colour is the deeper one) */
+:root[data-theme="light"] .cine :is(.cn-btn.amber,.cn-chip[aria-pressed="true"],.cn-lite[aria-pressed="true"]){background:#f2b36b;border-color:#e0a050;color:#1d1305}
+:root[data-theme="light"] .cine .cn-btn.amber:hover{background:#14231d;border-color:#14231d;color:#f5f3ed}
+:root[data-theme="light"] .cine .cn-bar{background:#e0a050}
+:root[data-theme="light"] .cine .cn-vig{background:none}
+:root[data-theme="light"] .cine .cn-scene::before{background:linear-gradient(rgba(245,243,237,0),rgba(245,243,237,.94) 52%)}
+:root[data-theme="light"] .cine .cn-cap-l,:root[data-theme="light"] .cine .cn-hint{color:#4d5d54}
+:root[data-theme="light"] .cine .cn-hint i{background:#4d5d54}
+:root[data-theme="light"] .depth-rail .dr-intro{color:var(--muted)}
+:root[data-theme="light"] .home-site{--tour-ink:#f5f3ed}
+/* the seam on Paper: no dark band; a faint green-grey hairline with a soft shadow falling onto the page, and the amber horizon kept very quiet */
+:root[data-theme="light"] .home-site .threshold{background:linear-gradient(rgba(24,75,58,.055),rgba(24,75,58,.02) 30%,transparent 78%)}
+:root[data-theme="light"] .home-site .threshold::before{opacity:1;height:1px;background:linear-gradient(90deg,transparent,rgba(24,75,58,.32) 12%,rgba(24,75,58,.32) 88%,transparent);box-shadow:0 1px 14px 0 rgba(24,75,58,.10)}
+:root[data-theme="light"] .home-site::before{background:radial-gradient(60% 46% at 72% 4%,color-mix(in srgb,var(--amber-fill) 10%,transparent),transparent 72%),radial-gradient(50% 40% at 18% 0%,color-mix(in srgb,var(--green) 6%,transparent),transparent 74%)}
+@media (prefers-reduced-motion:reduce){:root[data-theme="light"] .home-site .threshold::before{opacity:.8}.cine,.cine *{transition:none!important}}
