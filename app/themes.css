@@ -419,7 +419,6 @@ html:has(dialog.explore-panel[open]){overflow:hidden;scrollbar-gutter:stable}
 @media (max-width:760px){.features-index .features-group{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}}
 @media print{.explore-tab,.explore-panel{display:none}}
 #describe,#value-title,#changed-title,#proof-toggle{scroll-margin-top:calc(68px + var(--strip-h) + 12px)}
-=======
 /* ===== Home threshold + depth reveals (CLAUDE.md, "Threshold") =====
    Everything after the 3D tour sits in .home-site. Default state is fully visible; movement starts only when
    components/HomeDepth.tsx adds .rv-ready (never under reduced motion), and html[data-lite="1"] switches it off.
