@@ -83,8 +83,8 @@ console.log("✓ fixture gaming:", g.formula, `| coverage ${g.coverage}%`);
   }
   assert.deepEqual(
     Object.values(FACTORS).filter((f) => f.absent !== undefined).map((f) => f.key).sort(),
-    ["esim-support", "pro-video-formats", "satellite-messaging", "wireless-charging"],
-    "the yes/no allow-list",
+    ["esim-support", "ip-rating", "pro-video-formats", "satellite-messaging", "wireless-charging"],
+    "the yes/no allow-list (ip-rating added on purpose; peak brightness is a measurement and never belongs here)",
   );
   for (const f of Object.values(FACTORS).filter((x) => x.absent !== undefined))
     assert.notEqual(rateFactor(f, f.absent as number | string), null, `${f.key}: absent measure must be rateable by its own rubric`);
@@ -575,6 +575,56 @@ console.log("✓ changelog: evidence and method changes are told apart");
     assert.ok(ratings.filter((r) => r >= 9.5).length / ratings.length <= 0.1, `${def.key}: no more than 10% of phones may sit at the top of the scale`);
   }
   console.log("✓ method v2: capacity yields to measured endurance, coverage uses base weights, anchors leave headroom except at real ceilings");
+}
+
+
+// 13. New optional factors (ip-rating, display-peak-brightness): pending changes nothing; evidenced enters the score.
+{
+  const optional = Object.values(GROUPS).flatMap((g) => g.factors.filter((f) => f.optional).map((f) => ({ group: g.id, key: f.key })));
+  assert.deepEqual(optional.map((o) => o.key).sort(), ["display-peak-brightness", "ip-rating"], "the two new factors are the optional ones");
+  const snapshot = () =>
+    phones.map((p) => {
+      const s = scorePhone(p, "market", { value: "skip" });
+      return { slug: p.identity.slug, overall: s.overall, coverage: s.coverage, groups: Object.values(s.groups).map((g) => [g.id, g.score, g.coverage, g.confident, g.evidenced, g.factorCount, g.thin, g.formula, g.explanation]) };
+    });
+  const withNew = snapshot();
+  // Remove the optional factors from the registry altogether: every score, coverage, count and sentence is identical.
+  const removed = optional.map((o) => ({ ...o, specs: GROUPS[o.group].factors.splice(GROUPS[o.group].factors.findIndex((f) => f.key === o.key), 1) }));
+  try {
+    assert.deepEqual(snapshot(), withNew, "while pending, the new factors change no score, coverage, factor count or explanation of any phone");
+  } finally {
+    for (const r of removed) GROUPS[r.group].factors.push(...r.specs);
+  }
+  for (const p of phones) for (const o of optional) assert.equal(scorePhone(p).groups[o.group].factors.find((f) => f.key === o.key)?.counted, false, `${p.identity.slug}: ${o.key} is still pending`);
+
+  // Evidenced: enters the score and the coverage, and counts as a factor.
+  const base = phones.find((p) => scorePhone(p).groups.travel.confident !== null && scorePhone(p).groups.productivity.confident !== null)!;
+  const src = { id: "maker", name: "Spec sheet", publisher: base.identity.brand, url: "https://example.com", accessed: "2026-11", status: "verified" } as const;
+  const entry = (value: string, measure: number | string, evidence = "Official specification") => ({ value, measure, evidence, reportedBy: "manufacturer", sourceId: "maker", date: "2026-11" });
+  const filled = { ...base, sources: [...base.sources, src], factors: { ...base.factors, "ip-rating": entry("IP68", "ip68"), "display-peak-brightness": entry("4,500 nits", 4500, "Manufacturer claim") } } as unknown as PhoneData;
+  const [b, a] = [scorePhone(base, "market", { value: "skip" }), scorePhone(filled, "market", { value: "skip" })];
+  assert.equal(a.groups.travel.evidenced, b.groups.travel.evidenced + 1);
+  assert.equal(a.groups.productivity.evidenced, b.groups.productivity.evidenced + 1);
+  const ip = a.groups.travel.factors.find((f) => f.key === "ip-rating")!;
+  assert.ok(ip.counted && ip.rating === 8 && ip.weight === 10);
+  const br = a.groups.productivity.factors.find((f) => f.key === "display-peak-brightness")!;
+  assert.ok(br.counted && br.rating === 10, "4,500 nits rates 10");
+  assert.notEqual(a.groups.travel.formula, b.groups.travel.formula, "an evidenced IP rating is in Travel\x27s formula");
+  assert.match(a.groups.travel.formula, /10 × 8\.0/);
+  // 'none' as an ordinary spec entry is a level too (rating 0); Confirmed absent needs a dated spec-sheet note (validate.ts).
+  const none = scoreGroup({ ...filled, factors: { ...filled.factors, "ip-rating": entry("No IP rating listed", "none") } } as unknown as PhoneData, "travel");
+  assert.equal(none.factors.find((f) => f.key === "ip-rating")!.rating, 0);
+  // Brightness can never be 'Confirmed absent'; IP rating can (a yes/no feature).
+  const absentBrightness = scoreGroup({ ...filled, factors: { ...filled.factors, "display-peak-brightness": { ...entry("none", 0, "Confirmed absent") } } } as unknown as PhoneData, "productivity");
+  assert.equal(absentBrightness.factors.find((f) => f.key === "display-peak-brightness")!.counted, false);
+  // Rubrics: levels ascend, the numeric anchor is sane, and out-of-range figures clamp.
+  const ipLevels = (FACTORS["ip-rating"].rubric as { levels: Record<string, { rating: number }> }).levels;
+  assert.deepEqual(Object.keys(ipLevels), ["none", "ip53", "ip54", "ip65", "ip67", "ip68", "ip69"]);
+  const ratings = Object.values(ipLevels).map((l) => l.rating);
+  assert.deepEqual([...ratings].sort((x, y) => x - y), ratings, "a more protected rating never scores lower");
+  assert.equal(rateFactor(FACTORS["display-peak-brightness"], 600), 0);
+  assert.equal(rateFactor(FACTORS["display-peak-brightness"], 9000), 10);
+  console.log("✓ new factors: pending changes nothing (byte-identical scores, coverage and sentences with and without them); evidenced enters Travel and Productivity");
 }
 
 console.log("\nAll scoring tests passed.");

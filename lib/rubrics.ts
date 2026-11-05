@@ -239,6 +239,34 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     rubricNote: "None = 0; emergency only = 7; general messaging = 10. Availability depends on country.",
     absent: "none",
   }),
+  "ip-rating": d({
+    key: "ip-rating",
+    name: "Dust and water resistance",
+    meaning: "The IP rating the manufacturer lists: how well the body keeps out dust and water, which matters for rain, pools, beaches and everyday spills.",
+    rubric: {
+      kind: "levels",
+      levels: {
+        none: { rating: 0, label: "No IP rating listed" },
+        ip53: { rating: 2, label: "IP53: dust-protected, spray-resistant" },
+        ip54: { rating: 3, label: "IP54: dust-protected, splash-resistant" },
+        ip65: { rating: 5, label: "IP65: dust-tight, resists water jets" },
+        ip67: { rating: 6.5, label: "IP67: dust-tight, survives brief immersion" },
+        ip68: { rating: 8, label: "IP68: dust-tight, survives deeper immersion" },
+        ip69: { rating: 10, label: "IP68 with IP69: also resists hot high-pressure water jets" },
+      },
+    },
+    rubricNote:
+      "No listed rating = 0; IP53 = 2; IP54 = 3; IP65 = 5; IP67 = 6.5; IP68 = 8; IP68 together with IP69 = 10. The rating is the maker's, tested by the maker, so it is a claim about the lab, not about years of use. An optional factor: it counts only once a phone's rating is evidenced.",
+    absent: "none",
+  }),
+  "display-peak-brightness": d({
+    key: "display-peak-brightness",
+    name: "Peak screen brightness",
+    meaning: "The brightest the screen can get in a small bright area, as the manufacturer lists it. It decides how readable the screen is in direct sun.",
+    rubric: { kind: "numeric", worst: 600, best: 4500, unit: "nits (peak, manufacturer-listed)" },
+    rubricNote:
+      "600 nits rates 0; 4,500 nits rates 10; linear in between. A peak figure is a claim for a short moment, not what the screen holds for a whole outdoor afternoon, and it is not an independent measurement. An optional factor: it counts only once a phone's figure is evidenced.",
+  }),
   "ai-benchmark": d({
     key: "ai-benchmark",
     name: "Independent on-device AI test",
@@ -323,6 +351,8 @@ export const GROUPS: Record<PriorityId, GroupDefinition> = {
       { key: "base-storage", weight: 10 },
       { key: "software-support-years", weight: 25 },
       { key: "cpu-benchmark", weight: 35 },
+      // Outdoor readability: adds weight only once a phone's figure is evidenced, so nothing moves while it is pending.
+      { key: "display-peak-brightness", weight: 10, optional: true },
     ],
   },
   battery: {
@@ -345,6 +375,8 @@ export const GROUPS: Record<PriorityId, GroupDefinition> = {
       { key: "esim-support", weight: 55 },
       { key: "independent-endurance", weight: 30 },
       { key: "satellite-messaging", weight: 15 },
+      // Rain, pools and beaches: adds weight only once a phone's rating is evidenced.
+      { key: "ip-rating", weight: 10, optional: true },
     ],
   },
   ai: {

@@ -63,14 +63,14 @@ export function CalcPanel({ group, locale }: { group: GroupScore; locale: Locale
       <p>
         {t(locale, "Evidence coverage = evidenced weight ÷ total weight =")}{" "}
         <span dir="ltr">
-          {group.factors.filter((f) => f.counted).reduce((s, f) => s + f.weight, 0)} ÷ {group.factors.reduce((s, f) => s + f.weight, 0)} ={" "}
+          {group.factors.filter((f) => f.counted).reduce((s, f) => s + f.baseWeight, 0)} ÷ {group.factors.filter((f) => !f.optional || f.counted).reduce((s, f) => s + f.baseWeight, 0)} ={" "}
           <b>{group.coverage}%</b>
         </span>
       </p>
       <ul>
         {group.factors.map((f) => (
           <li key={f.key}>
-            <b>{factorName(locale, f.key)}</b> ({f.weight}%): {rubricNote(locale, f.key)}
+            <b>{factorName(locale, f.key)}</b> ({f.optional ? "+" : ""}{f.weight}%): {rubricNote(locale, f.key)}
             {f.classNote ? ` ${classNote(locale, f.classNote)}` : ""}
           </li>
         ))}
@@ -108,7 +108,7 @@ export function EvidenceTable({ group, locale }: { group: GroupScore; locale: Lo
                   <small>{factorMeaning(locale, f.key)}</small>
                   <LearnMore k={f.key} locale={locale} />
                 </td>
-                <td className="num">{f.weight}%</td>
+                <td className="num">{f.optional ? "+" : ""}{f.weight}%</td>
                 <td>
                   {e ? e.value : t(locale, "Not entered")}
                   {e?.variants?.map((v) => (

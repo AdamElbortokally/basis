@@ -64,6 +64,8 @@ export const FACTOR_KEYS = [
   "independent-endurance",
   "esim-support",
   "satellite-messaging",
+  "ip-rating",
+  "display-peak-brightness",
   "ai-benchmark",
   "launch-price-usd",
 ] as const;

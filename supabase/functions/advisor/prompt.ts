@@ -5,7 +5,7 @@
 // same [[slug]] links, scores and prices, in the same order) and the same rules, in English. An Arabic
 // question gets Arabic labels and an Arabic example to copy, so its answer has no English "battery 9.6" or
 // "Trade-off" in it.
-import { scorePhone } from "./_lib/scoring.ts";
+import { registerMarket, scorePhone } from "./_lib/scoring.ts";
 import type { PhoneData, PriorityId } from "./_lib/types.ts";
 
 export type Lang = "en" | "ar";
@@ -149,23 +149,24 @@ function digest(p: PhoneData, detail: Detail, lang: Lang, ar: ArabicText) {
   const extra =
     (detail.bestFor && bestFor ? ` | ${L.bestFor}: ${bestFor}` : "") +
     (detail.weaknesses.has(p.identity.slug) && weakness ? ` | ${L.weakness}: ${weakness}` : "");
-  const areas = AREAS.map((id) => `${SHORT[lang][id]} ${s.groups[id].confident?.toFixed(1) ?? L.na}`).join(L.sep);
+  // "~" marks a score resting on fewer than 3 evidenced factors (lib/scoring.ts "thin"): the site labels it "based on N of M factors".
+  const areas = AREAS.map((id) => `${SHORT[lang][id]} ${s.groups[id].thin ? "~" : ""}${s.groups[id].confident?.toFixed(1) ?? L.na}`).join(L.sep);
   return `[[${p.identity.slug}]] | ${priceOf(p, lang)} | ${parseFloat(p.identity.displaySize)} | ${L.overall} ${s.overall ?? L.na} | ${areas}${extra}`;
 }
 
 /**
  * Rankings are worked out here, not by the model: per area and price range, the top phones by solid
- * (non-provisional) score, best first. Scores come from the same code the site uses.
+ * (neither provisional nor thin) score, best first. Scores come from the same code the site uses.
  */
 function ranked(phones: PhoneData[]) {
   const scored = phones.map((p) => ({ p, s: scorePhone(p) }));
   return AREAS.map((id) => {
     const rows = scored
-      .filter(({ s }) => s.groups[id].confident !== null)
-      .sort((a, b) => (b.s.groups[id].confident as number) - (a.s.groups[id].confident as number));
+      .filter(({ s }) => s.groups[id].solid !== null)
+      .sort((a, b) => (b.s.groups[id].solid as number) - (a.s.groups[id].solid as number));
     const parts = RANGES.map(([label, test]) => ({
       label,
-      top: rows.filter(({ p }) => test(p.pricing.launchPriceUSD)).slice(0, TOP_PER_RANGE).map(({ p, s }) => ({ slug: p.identity.slug, score: s.groups[id].confident as number })),
+      top: rows.filter(({ p }) => test(p.pricing.launchPriceUSD)).slice(0, TOP_PER_RANGE).map(({ p, s }) => ({ slug: p.identity.slug, score: s.groups[id].solid as number })),
     })).filter(({ top }) => top.length);
     return { id, parts };
   });
@@ -184,6 +185,8 @@ function rankings(table: ReturnType<typeof ranked>, lang: Lang, scores: boolean)
  */
 export function systemPrompt(list: PhoneData[], lang: Lang, ar: ArabicText = {}) {
   const phones = [...list].sort((a, b) => a.identity.slug.localeCompare(b.identity.slug));
+  // Value is judged against the whole catalogue (lib/scoring.ts), so register it before any phone is scored.
+  registerMarket(phones);
   const table = ranked(phones);
   const seen = new Map<string, number>();
   for (const { parts } of table) for (const { top } of parts) for (const { slug } of top) seen.set(slug, (seen.get(slug) ?? 0) + 1);
@@ -249,7 +252,7 @@ function build(phones: PhoneData[], rankingLines: string, catalog: string, lang:
 Rules:
 - Recommend only catalog phones, and use only facts written here: never add specs, tests, prices or features from memory.
 - Rankings give, per area and launch-price range, the top phones best first. Use the range that fits the budget (or the best overall if none). A phone absent from an area's ranking has too little evidence there or isn't top of its range: never recommend it for that area. If nothing fits, say so and name the closest ranked option.
-- Catalog lines give each phone's area scores (${areas}) out of 10, measured against the best phones on the market, so cheap phones score low; still recommend the best that fits. ${q(L.na)} means too little evidence: say not measured, not weak.
+- Catalog lines give each phone's area scores (${areas}) out of 10, measured against the best phones on the market, so cheap phones score low; still recommend the best that fits. ${q(L.na)} means too little evidence: say not measured, not weak. "~" marks a score from under 3 factors: say it is thinly evidenced. ${SHORT[lang].value} 5 is fair for the price, higher is more than its price usually buys.
 - Prices are US launch prices in dollars. ${q(L.noPrice)}: no official launch price, so it can't be checked against a budget. ${q(`${L.about} $X (${L.from} GBP)`)}: an official non-US price converted, including local taxes. Local shop prices differ.
 - Name a phone only by copying its [[link]] exactly, e.g. [[pixel-10-pro]]; the link shows the name, so don't write the name or the word "link".
 - For a phone not in the catalog, say Basis hasn't analysed it yet and offer the closest catalog phone. For questions not about phones, say you only help with phones Basis has analysed.

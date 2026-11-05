@@ -84,7 +84,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
             {rich(locale, "{b} Category score = Σ(weight × rating) ÷ Σ(weights of evidenced factors).", { b: <b>{T("Weight and average.")}</b> })}
           </li>
           <li>
-            {rich(locale, "{b} Evidence coverage = evidenced weight ÷ total weight. It sits next to every score.", { b: <b>{T("Report coverage.")}</b> })}
+            {rich(locale, "{b} Evidence coverage = evidenced weight ÷ total weight (base weights; an optional factor counts only once evidenced). It sits next to every score.", { b: <b>{T("Report coverage.")}</b> })}
           </li>
         </ol>
         <p>
@@ -190,13 +190,25 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         <p>
           {rich(
             locale,
-            "Read the two numbers together: the score says how good the evidence looks; coverage says how much evidence there is. Because pending factors are dropped rather than guessed, a thinly evidenced score can look better than it is. So below 60% coverage a score is marked {provisional}: it is still shown, but it is not used to rank phones in Find my phone, to name a winner in a comparison, or to build the overall score. The overall score is only given when all five use cases reach 60%. When sources or regions disagree — battery capacity often differs between China and global models — both figures are shown and the note says which one is scored (for capacity, the lower one).",
+            "Read the two numbers together: the score says how good the evidence looks; coverage says how much evidence there is. Because pending factors are dropped rather than guessed, a thinly evidenced score can look better than it is. So below 60% coverage a score is marked {provisional}: it is still shown, but it cannot name a winner in a comparison or build the overall score. The overall score is only given when all five use cases reach 60%. When sources or regions disagree — battery capacity often differs between China and global models — both figures are shown and the note says which one is scored (for capacity, the lower one).",
             { provisional: <b>{T("provisional")}</b> },
           )}
         </p>
         <p>
+          {rich(
+            locale,
+            "A score can also be {thin}: a group with three or more factors that has fewer than three of them evidenced (for example Video from the frame rate and log formats alone, without an independent video test). It is labelled “based on N of M factors” wherever it appears and still counts in the overall, but it can never decide anything by itself: it cannot name a comparison winner, be a phone's top use case or take first place on a Best page, and a phone needs at least four of its five areas on solid evidence to hold a best-pick title.",
+            { thin: <b>{T("thin")}</b> },
+          )}
+        </p>
+        <p>
           {T(
-            "Find my phone excludes priorities without enough evidence and says so, and ranks phones with complete evidence for your priorities ahead of phones without it.",
+            "Where a measurement stands in for another, the stand-in only steps up while the measurement is missing: battery capacity is 10% of Battery beside a measured endurance result (the endurance test already reflects the cell) and 40% when there is none. Coverage is always counted on the base weights, so a stand-in never makes a score look better evidenced. Extra factors, such as the IP rating and peak brightness, are optional: they add weight only once a phone's figure is evidenced, and change nothing while pending.",
+          )}
+        </p>
+        <p>
+          {T(
+            "Find my phone ranks with the displayed scores, except that a thinly or partly evidenced area is pulled towards the typical phone (the market median for that area) by how little evidence stands behind it: full trust at 80% coverage and three evidenced factors, in proportion below that. An area with no score at all counts as 0, and an area nobody has evidence for (AI today) is left out of every phone's fit; if that is all you ask for, Basis says so instead of listing phones. The scores you see are never changed by this, and the % shown is computed from the same counted scores, so it always agrees with the order.",
           )}
         </p>
       </Step>
@@ -236,7 +248,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
                       <small>{factorMeaning(locale, f.key)}</small>
                       <LearnMore k={f.key} locale={locale} />
                     </td>
-                    <td className="num">{f.weight}%</td>
+                    <td className="num">{f.optional ? "+" : ""}{f.weight}%{f.weightWithout ? <small>{T("{w}% while {factor} is not measured", { w: f.weightWithout.weight, factor: factorName(locale, f.weightWithout.key) })}</small> : null}{f.optional ? <small>{T("optional: adds weight only once evidenced")}</small> : null}</td>
                     <td>
                       {rubricNote(locale, f.key)}
                       {(() => {
@@ -261,7 +273,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         </h3>
         <p>
           {T(
-            "Every number is rated by how close it comes to a fixed 10/10 mark. Marks for feature levels (such as video formats) are the top level of the scale.",
+            "Every number is rated by how close it comes to a fixed 10/10 mark. Marks for feature levels (such as video formats) are the top level of the scale. For measured figures the mark sits a little (about 5 to 10%) above the best result measured so far, so the best phone reads near 9 and has room to be beaten; the exceptions are real ceilings (a 5× telephoto, 4K at 120 fps, wireless charging at 50 W, a refresh rate of 144 Hz, 100% stable performance, a 1-inch sensor), where reaching the mark is leading.",
           )}
         </p>
         <div className="table-wrap" tabIndex={0} role="region" aria-label={T("10/10 anchors by factor")}>

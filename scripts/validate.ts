@@ -53,8 +53,13 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(SITE.legalUpdated) || SITE.legalUpdated > today)
 
 // Registry sanity
 for (const [id, g] of Object.entries(GROUPS)) {
-  const sum = g.factors.reduce((s, f) => s + f.weight, 0);
+  // The core factors sum to 100; optional factors add weight only once evidenced, and a stand-in weight must name a factor of the same group.
+  const sum = g.factors.filter((f) => !f.optional).reduce((s, f) => s + f.weight, 0);
   if (sum !== 100) err("rubrics", `group ${id} weights sum to ${sum}, expected 100`);
+  for (const f of g.factors) {
+    if (f.optional && f.weightWithout) err("rubrics", `group ${id}: ${f.key} cannot be both optional and a stand-in`);
+    if (f.weightWithout && !g.factors.some((o) => o.key === f.weightWithout!.key && !o.optional)) err("rubrics", `group ${id}: ${f.key} stands in for a factor that is not a core factor of the group`);
+  }
   for (const f of g.factors) if (!FACTORS[f.key]) err("rubrics", `group ${id} references unknown factor ${f.key}`);
 }
 
@@ -69,6 +74,10 @@ for (const f of files) {
 }
 
 /** Factors that may be marked "Confirmed absent" (yes/no features: the rubric defines an `absent` measure). */
+/** Factors that only ever add weight when evidenced (optional in every group that lists them). */
+const OPTIONAL_ONLY = new Set(FACTOR_KEYS.filter((k) => Object.values(GROUPS).flatMap((g) => g.factors).filter((f) => f.key === k).every((f) => f.optional === true) && Object.values(GROUPS).some((g) => g.factors.some((f) => f.key === k))));
+/** A figure outside these bounds is a typo or a unit mistake, not a phone: refuse it rather than score it. */
+const PLAUSIBLE: Partial<Record<(typeof FACTOR_KEYS)[number], [number, number]>> = { "display-peak-brightness": [200, 12000] };
 const ABSENT_KEYS = FACTOR_KEYS.filter((k) => FACTORS[k].absent !== undefined);
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 /** Is `publisher` the phone's own maker? Sub-brands publish on the parent's site (Redmi on Xiaomi, Moto on Motorola). */
@@ -161,6 +170,10 @@ function checkPhone(p: PhoneData) {
       if (FACTORS[key as keyof typeof FACTORS].rubric.kind === "relative") {
         if (typeof f.measure !== "number" || !(f.measure > 0)) err(id, `${where} measure ${JSON.stringify(f.measure)} must be a positive number`);
       } else if (rateFactor(FACTORS[key as keyof typeof FACTORS], f.measure) === null) err(id, `${where} measure ${JSON.stringify(f.measure)} cannot be rated by its rubric`);
+      const range = PLAUSIBLE[key as (typeof FACTOR_KEYS)[number]];
+      if (range && typeof f.measure === "number" && (f.measure < range[0] || f.measure > range[1])) err(id, `${where}: ${f.measure} is outside the plausible range ${range[0]}–${range[1]}`);
+      if (key === "display-peak-brightness" && f.evidence !== "Official specification" && f.evidence !== "Manufacturer claim" && f.evidence !== "Independent measurement")
+        err(id, `${where}: a peak brightness figure is a spec, a claim or a measurement, not "${f.evidence}"`);
       if (f.evidence === "Independent report" && key !== "main-sensor-size")
         err(id, `${where}: "Independent report" is only allowed for main-sensor-size (a sensor named in a full review)`);
       if (f.evidence === "Independent measurement" || f.evidence === "Independent report") {
@@ -187,7 +200,8 @@ function checkPhone(p: PhoneData) {
       if (!filled(f.note)) err(id, `${where} has variants but no note saying which figure is scored`);
     }
   }
-  for (const key of FACTOR_KEYS) if (!p.factors[key]) warn(id, `factor ${key} has no entry (treated as Data pending)`);
+  // Extra (optional) factors that no group needs yet are not nagged about on every phone: they count once evidenced.
+  for (const key of FACTOR_KEYS) if (!p.factors[key] && !OPTIONAL_ONLY.has(key)) warn(id, `factor ${key} has no entry (treated as Data pending)`);
 
   // use cases and verdict
   for (const c of CATEGORY_IDS) {
