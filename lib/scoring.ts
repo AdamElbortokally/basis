@@ -31,7 +31,12 @@ import { CATEGORY_IDS } from "./types.ts";
 export interface ScoredFactor {
   key: FactorKey;
   definition: FactorDefinition;
+  /** The weight used in the score: the base weight, or the stand-in weight when the factor it proxies is pending. */
   weight: number;
+  /** The weight the rubric registry gives it. Coverage is always counted on this. */
+  baseWeight: number;
+  /** Adds to the group only when evidenced (see GroupFactor.optional). */
+  optional: boolean;
   entry: FactorEntry | null;
   source: Source | null;
   rating: number | null;
@@ -47,6 +52,9 @@ export interface GroupScore {
   name: string;
   score: number | null;
   coverage: number;
+  /** Factors with verified evidence behind the score, and the factors the score could rest on (optional ones count only when evidenced). */
+  evidenced: number;
+  factorCount: number;
   /** True when a score exists but coverage is below MIN_COVERAGE. */
   provisional: boolean;
   /** The score when it is solid enough to rank and compare on; otherwise null. */
@@ -115,28 +123,36 @@ export function scoreFactor(phone: PhoneData, key: FactorKey, weight: number, cl
     cls && best !== null && definition.rubric.kind === "numeric" && best !== definition.rubric.best
       ? `Against phones at a similar price, ${best.toLocaleString("en-US")} rates 10 instead.`
       : null;
-  return { key, definition, weight, entry, source, rating, counted: exclusion === null, exclusion, classNote };
+  return { key, definition, weight, baseWeight: weight, optional: false, entry, source, rating, counted: exclusion === null, exclusion, classNote };
 }
 
 export function scoreGroup(phone: PhoneData, id: PriorityId, cls: ClassId | null = null, value: ValueMode = "market"): GroupScore {
   const group = GROUPS[id];
-  const factors = group.factors.map((f) => scoreFactor(phone, f.key, f.weight, cls));
+  const factors = group.factors.map((f) => ({ ...scoreFactor(phone, f.key, f.weight, cls), optional: f.optional === true }));
   if (id === "value") return valueGroup(phone, factors[0], value);
   for (const f of factors) {
     const cap = f.definition.cappedBy ? factors.find((o) => o.key === f.definition.cappedBy) : undefined;
     if (f.counted && cap?.counted && (f.rating as number) > (cap.rating as number)) f.rating = cap.rating;
   }
+  // A proxy takes a bigger share while the measurement it stands in for is missing (battery capacity for endurance).
+  group.factors.forEach((spec, i) => {
+    if (spec.weightWithout && !factors.find((o) => o.key === spec.weightWithout!.key)?.counted) factors[i].weight = spec.weightWithout.weight;
+  });
   const counted = factors.filter((f) => f.counted);
-  const totalWeight = factors.reduce((s, f) => s + f.weight, 0);
+  // The score uses the effective weights; coverage uses the base weights, so a substitute never makes a score look better evidenced.
+  // An optional factor is in the denominator only when it is evidenced: while pending it changes nothing.
+  const inGroup = factors.filter((f) => !f.optional || f.counted);
+  const totalWeight = inGroup.reduce((s, f) => s + f.baseWeight, 0);
+  const countedBase = counted.reduce((s, f) => s + f.baseWeight, 0);
   const countedWeight = counted.reduce((s, f) => s + f.weight, 0);
-  const coverage = totalWeight ? Math.round((100 * countedWeight) / totalWeight) : 0;
+  const coverage = totalWeight ? Math.round((100 * countedBase) / totalWeight) : 0;
   const score = countedWeight ? round1(counted.reduce((s, f) => s + f.weight * (f.rating as number), 0) / countedWeight) : null;
 
   const formula = counted.length
     ? `(${counted.map((f) => `${f.weight} × ${(f.rating as number).toFixed(1)}`).join(" + ")}) ÷ ${countedWeight} = ${(score as number).toFixed(1)}`
     : "No evidenced factors yet, so no score.";
 
-  const pending = factors.filter((f) => !f.counted);
+  const pending = inGroup.filter((f) => !f.counted);
   const provisional = score !== null && coverage < MIN_COVERAGE;
   let explanation =
     score === null
@@ -147,7 +163,7 @@ export function scoreGroup(phone: PhoneData, id: PriorityId, cls: ClassId | null
   if (provisional)
     explanation += ` That is below Basis's ${MIN_COVERAGE}% threshold, so this score is provisional: it is shown, but not used for rankings, comparisons or the overall score.`;
 
-  return { id, name: group.name, score, coverage, provisional, confident: provisional ? null : score, factors, formula, explanation };
+  return { id, name: group.name, score, coverage, evidenced: counted.length, factorCount: inGroup.length, provisional, confident: provisional ? null : score, factors, formula, explanation };
 }
 
 /** Upper price bound (USD, exclusive) of each class but the last. */
@@ -371,6 +387,8 @@ function valueGroup(phone: PhoneData, price: ScoredFactor, mode: ValueMode): Gro
     name: group.name,
     score,
     coverage: read ? 100 : 0,
+    evidenced: read ? 1 : 0,
+    factorCount: 1,
     provisional: false,
     confident: score,
     factors: [f],

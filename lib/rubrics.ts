@@ -77,8 +77,8 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "independent-camera-score",
     name: "Independent camera test",
     meaning: "An overall camera score from an independent lab test (DXOMARK Camera).",
-    rubric: { kind: "numeric", worst: 80, best: 170, unit: "DXOMARK Camera points", classBest: { budget: 120, mid: 140, "lower-flagship": 165 } },
-    rubricNote: "80 points (entry-level phones) rates 0; 170 points rates 10; linear in between.",
+    rubric: { kind: "numeric", worst: 80, best: 180, unit: "DXOMARK Camera points", classBest: { budget: 120, mid: 140, "lower-flagship": 165 } },
+    rubricNote: "80 points (entry-level phones) rates 0; 180 points rates 10 (a little above the best result measured so far); linear in between.",
   }),
   "max-4k-framerate": d({
     key: "max-4k-framerate",
@@ -106,8 +106,8 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "independent-video-score",
     name: "Independent video test",
     meaning: "The video sub-score from an independent lab test (DXOMARK Camera video).",
-    rubric: { kind: "numeric", worst: 80, best: 175, unit: "DXOMARK video points", classBest: { budget: 120, mid: 140, "lower-flagship": 170 } },
-    rubricNote: "80 points (entry-level phones) rates 0; 175 points rates 10; linear in between.",
+    rubric: { kind: "numeric", worst: 80, best: 185, unit: "DXOMARK video points", classBest: { budget: 120, mid: 140, "lower-flagship": 170 } },
+    rubricNote: "80 points (entry-level phones) rates 0; 185 points rates 10 (a little above the best result measured so far); linear in between.",
   }),
   "display-refresh-rate": d({
     key: "display-refresh-rate",
@@ -133,24 +133,24 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "gpu-benchmark",
     name: "Graphics benchmark",
     meaning: "Peak graphics performance in 3DMark Wild Life Extreme (unlimited), an independent cross-platform test.",
-    rubric: { kind: "numeric", worst: 0, best: 7500, unit: "3DMark Wild Life Extreme points", classBest: { budget: 1000, mid: 3000, "lower-flagship": 7000 } },
-    rubricNote: "0 points rates 0; 7,500 points rates 10; linear in between, so budget chips score in proportion to their measured speed.",
+    rubric: { kind: "numeric", worst: 0, best: 8500, unit: "3DMark Wild Life Extreme points", classBest: { budget: 1000, mid: 3000, "lower-flagship": 7000 } },
+    rubricNote: "0 points rates 0; 8,500 points rates 10 (a little above the fastest result measured so far); linear in between, so budget chips score in proportion to their measured speed.",
   }),
   "sustained-performance": d({
     key: "sustained-performance",
     name: "Sustained performance",
     meaning: "How much of its peak graphics performance the phone keeps over a long stress test (3DMark stability).",
-    rubric: { kind: "numeric", worst: 40, best: 90, unit: "% stability" },
+    rubric: { kind: "numeric", worst: 40, best: 100, unit: "% stability" },
     rubricNote:
-      "40% stability rates 0; 90% or higher rates 10; linear in between. Capped at the graphics benchmark rating: keeping a slow peak steady is not strong sustained performance.",
+      "40% stability rates 0; 100% (no throttling at all) rates 10; linear in between. Capped at the graphics benchmark rating: keeping a slow peak steady is not strong sustained performance.",
     cappedBy: "gpu-benchmark",
   }),
   "display-size": d({
     key: "display-size",
     name: "Display size",
     meaning: "Screen diagonal. More screen means more room for documents and split-screen work, at the cost of pocketability.",
-    rubric: { kind: "numeric", worst: 5.4, best: 6.9, unit: "inches" },
-    rubricNote: "5.4 inches (compact phones) rates 0; 6.9 inches or more rates 10; linear in between. Rated for productivity only.",
+    rubric: { kind: "numeric", worst: 6, best: 8.4, unit: "inches" },
+    rubricNote: "6.0 inches rates 0; 8.4 inches (a little above the largest inner screen of a book-style foldable measured so far, 8.0) rates 10; linear in between. Rated for productivity only.",
   }),
   ram: d({
     key: "ram",
@@ -170,22 +170,22 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "software-support-years",
     name: "Published software support",
     meaning: "Years of OS and security updates the manufacturer has committed to in writing.",
-    rubric: { kind: "numeric", worst: 2, best: 7, unit: "years" },
-    rubricNote: "2 years rates 0; 7 years rates 10; linear in between. No written commitment = Data pending.",
+    rubric: { kind: "numeric", worst: 2, best: 8, unit: "years" },
+    rubricNote: "2 years rates 0; 8 years rates 10 (a year above the longest commitment made so far, 7); linear in between. No written commitment = Data pending.",
   }),
   "cpu-benchmark": d({
     key: "cpu-benchmark",
     name: "Processor benchmark",
     meaning: "Multi-core processor performance in Geekbench 6, an independent cross-platform test.",
-    rubric: { kind: "numeric", worst: 1000, best: 11000, unit: "Geekbench 6 multi-core points", classBest: { budget: 3000, mid: 5000, "lower-flagship": 10500 } },
-    rubricNote: "1,000 points rates 0; 11,000 points rates 10; linear in between.",
+    rubric: { kind: "numeric", worst: 1000, best: 13500, unit: "Geekbench 6 multi-core points", classBest: { budget: 3000, mid: 5000, "lower-flagship": 10500 } },
+    rubricNote: "1,000 points rates 0; 13,500 points rates 10 (a little above the best result measured so far); linear in between.",
   }),
   "battery-capacity": d({
     key: "battery-capacity",
     name: "Battery capacity",
     meaning: "Rated battery capacity. A starting point only: efficiency decides real endurance.",
-    rubric: { kind: "numeric", worst: 3000, best: 7500, unit: "mAh" },
-    rubricNote: "3,000mAh rates 0; 7,500mAh rates 10; linear in between. Where regions differ, the lower figure is scored and both are shown.",
+    rubric: { kind: "numeric", worst: 3000, best: 10000, unit: "mAh" },
+    rubricNote: "3,000mAh rates 0; 10,000mAh rates 10 (a little above the largest measured so far); linear in between. Where regions differ, the lower figure is scored and both are shown. Once a measured endurance result exists capacity counts for little, because endurance already reflects it.",
   }),
   "wired-charging": d({
     key: "wired-charging",
@@ -206,8 +206,8 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     key: "independent-endurance",
     name: "Independent battery endurance",
     meaning: "Measured battery life in GSMArena's Active Use Score test.",
-    rubric: { kind: "numeric", worst: 8, best: 20, unit: "hours (GSMArena Active Use Score)" },
-    rubricNote: "8 hours rates 0; 20 hours or more rates 10; linear in between.",
+    rubric: { kind: "numeric", worst: 8, best: 27, unit: "hours (GSMArena Active Use Score)" },
+    rubricNote: "8 hours rates 0; 27 hours rates 10 (a little above the longest measured so far); linear in between.",
   }),
   "esim-support": d({
     key: "esim-support",
@@ -261,7 +261,23 @@ export interface GroupDefinition {
   name: string;
   /** Short question used on compare pages. */
   question: string;
-  factors: { key: FactorKey; weight: number }[];
+  factors: GroupFactor[];
+}
+
+export interface GroupFactor {
+  key: FactorKey;
+  weight: number;
+  /**
+   * An extra factor that adds to the group only when it is evidenced: while it is pending it changes
+   * neither the score nor the coverage, so a phone is neither helped nor hurt by data that is not there yet.
+   */
+  optional?: boolean;
+  /**
+   * The weight this factor takes instead when `key` is NOT evidenced (a proxy stepping in for the measurement
+   * it stands in for). It changes the mix of the score only; coverage is always counted on the base weights, so
+   * a missing measurement never makes a score look better evidenced.
+   */
+  weightWithout?: { key: FactorKey; weight: number };
 }
 
 export const GROUPS: Record<PriorityId, GroupDefinition> = {
@@ -302,11 +318,11 @@ export const GROUPS: Record<PriorityId, GroupDefinition> = {
     name: "Productivity",
     question: "Which is the better work tool?",
     factors: [
-      { key: "display-size", weight: 20 },
+      { key: "display-size", weight: 15 },
       { key: "ram", weight: 15 },
-      { key: "base-storage", weight: 15 },
+      { key: "base-storage", weight: 10 },
       { key: "software-support-years", weight: 25 },
-      { key: "cpu-benchmark", weight: 25 },
+      { key: "cpu-benchmark", weight: 35 },
     ],
   },
   battery: {
@@ -314,10 +330,11 @@ export const GROUPS: Record<PriorityId, GroupDefinition> = {
     name: "Battery",
     question: "Which lasts longer and charges better?",
     factors: [
-      { key: "battery-capacity", weight: 25 },
-      { key: "wired-charging", weight: 15 },
+      // Capacity is a proxy for endurance: it weighs 10 beside a measured result and 40 when there is none.
+      { key: "battery-capacity", weight: 10, weightWithout: { key: "independent-endurance", weight: 40 } },
+      { key: "wired-charging", weight: 20 },
       { key: "wireless-charging", weight: 10 },
-      { key: "independent-endurance", weight: 50 },
+      { key: "independent-endurance", weight: 60 },
     ],
   },
   travel: {
@@ -325,9 +342,9 @@ export const GROUPS: Record<PriorityId, GroupDefinition> = {
     name: "Travel",
     question: "Which is easier to travel with?",
     factors: [
-      { key: "esim-support", weight: 35 },
-      { key: "satellite-messaging", weight: 30 },
-      { key: "independent-endurance", weight: 35 },
+      { key: "esim-support", weight: 55 },
+      { key: "independent-endurance", weight: 30 },
+      { key: "satellite-messaging", weight: 15 },
     ],
   },
   ai: {

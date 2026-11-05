@@ -34,8 +34,8 @@ export const VALUE_KEYS = {
 export function explanation(locale: Locale, g: GroupScore, minCoverage: number): string {
   if (locale === "en") return g.explanation;
   if (g.id === "value") return g.value ? t(locale, g.value.delta >= 0 ? VALUE_KEYS.more : VALUE_KEYS.less, valueVars(g.value)) : t(locale, VALUE_KEYS.none, { min: minCoverage });
-  const counted = g.factors.filter((f) => f.counted).length;
-  const pending = g.factors.length - counted;
+  const counted = g.evidenced;
+  const pending = g.factorCount - counted;
   if (g.score === null) return t(locale, "{name} is not scored yet: none of its factors has verified evidence.", { name: groupName(locale, g.id) });
   let s =
     pending === 0

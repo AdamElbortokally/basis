@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { diffStates, statesOf } from "../lib/changelog.ts";
-import { MIN_COVERAGE, VALUE_POINTS_PER_OVERALL_POINT, bestFor, buildValueModel, classOf, classStanding, expectedOverall, fitPriceCurve, localValueRanking, rateFactor, registerMarket, scoreGroup, scorePhone, valueAt, valueModel } from "../lib/scoring.ts";
+import { MIN_COVERAGE, VALUE_POINTS_PER_OVERALL_POINT, bestFor, buildValueModel, classOf, classStanding, expectedOverall, fitPriceCurve, localValueRanking, rateFactor, registerMarket, scoreFactor, scoreGroup, scorePhone, valueAt, valueModel } from "../lib/scoring.ts";
 import { rateFor } from "../lib/prices.ts";
 import { VALUE_KEYS, explanation } from "../lib/labels.ts";
 import { VALUE_TEXT } from "../lib/scoring.ts";
@@ -61,16 +61,16 @@ console.log("✓ fixture gaming:", g.formula, `| coverage ${g.coverage}%`);
       sources: [src],
       factors: {
         "esim-support": { value: "both", measure: "physical-and-esim", evidence: "Official specification", reportedBy: "manufacturer", sourceId: "spec", date: "2026-11" },
-        "independent-endurance": { value: "20h", measure: 20, evidence: "Independent measurement", reportedBy: "independent", sourceId: "spec", date: "2026-11" },
+        "independent-endurance": { value: "27h", measure: 27, evidence: "Independent measurement", reportedBy: "independent", sourceId: "spec", date: "2026-11" },
         "satellite-messaging": satellite,
       },
     }) as unknown as PhoneData;
   const sat = (g: ReturnType<typeof scoreGroup>) => g.factors.find((f) => f.key === "satellite-messaging")!;
   const pending = scoreGroup(travel({ value: "Data pending", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null }), "travel");
   assert.equal(pending.score, 10, "a phone with the feature merely pending scores 10...");
-  assert.equal(pending.coverage, 70, "...on only 70% coverage");
+  assert.equal(pending.coverage, 85, "...on only 85% coverage");
   const confirmed = scoreGroup(travel(absent("none")), "travel");
-  assert.equal(confirmed.score, 7, "confirmed absent scores the rubric's none level (0): (35×10 + 30×0 + 35×10) ÷ 100");
+  assert.equal(confirmed.score, 8.5, "confirmed absent scores the rubric's none level (0): (55×10 + 30×10 + 15×0) ÷ 100");
   assert.equal(confirmed.coverage, 100, "confirmed absence counts as evidence for coverage");
   assert.equal(confirmed.provisional, false);
   assert.equal(sat(scoreGroup(travel(absent("none", { sourceId: "missing" })), "travel")).exclusion, "No source attached.", "still needs a source");
@@ -94,7 +94,7 @@ const capped = scoreGroup(
   {
     ...fixture,
     factors: {
-      "gpu-benchmark": { value: "750", measure: 750, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-01" },
+      "gpu-benchmark": { value: "850", measure: 850, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-01" },
       "sustained-performance": { value: "95%", measure: 95, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-01" },
     },
   } as unknown as PhoneData,
@@ -457,14 +457,62 @@ console.log("✓ changelog: evidence and method changes are told apart");
   console.log(`✓ ties: ${ties} tied questions carry their raw values; ${atTop} are both-at-the-top`);
 }
 
+
+// 12. Double counting and anchors (scoring method v2).
+{
+  const src = { id: "ok", name: "x", publisher: "Lab", url: "https://example.com", accessed: "2026-11", status: "verified" };
+  const f = (measure: number | string, extra = {}) => ({ value: String(measure), measure, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-11", ...extra });
+  const pend = { value: "Data pending", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null };
+  const battery = (factors: object) => ({ sources: [src], factors }) as unknown as PhoneData;
+  const base = { "battery-capacity": f(6500), "wired-charging": f(100), "wireless-charging": f(50) };
+  const withEnd = scoreGroup(battery({ ...base, "independent-endurance": f(27) }), "battery");
+  const noEnd = scoreGroup(battery({ ...base, "independent-endurance": pend }), "battery");
+  const w = (g: ReturnType<typeof scoreGroup>, k: string) => g.factors.find((x) => x.key === k)!.weight;
+  assert.equal(w(withEnd, "battery-capacity"), 10, "capacity is a small share beside a measured endurance result");
+  assert.equal(w(noEnd, "battery-capacity"), 40, "capacity carries more when endurance is not measured");
+  assert.equal(withEnd.coverage, 100);
+  // Coverage counts the base weights: stepping in for a missing measurement never makes a score look better evidenced.
+  assert.equal(noEnd.coverage, 40, "capacity 10 + wired 20 + wireless 10 of 100: the substitute weight is not counted as evidence");
+  assert.equal(noEnd.provisional, true);
+  // Same capacity, same everything else: a measured endurance result decides the order, capacity does not.
+  const bigCellPoor = scoreGroup(battery({ ...base, "battery-capacity": f(7500), "independent-endurance": f(12) }), "battery");
+  const smallCellGood = scoreGroup(battery({ ...base, "battery-capacity": f(4500), "independent-endurance": f(22) }), "battery");
+  assert.ok((smallCellGood.score as number) > (bigCellPoor.score as number), "a 4,500mAh phone that lasts longer beats a 7,500mAh phone that does not");
+  // Travel: endurance, SIM and satellite, with satellite well under a third.
+  const tw = GROUPS.travel.factors;
+  assert.ok(tw.find((x) => x.key === "satellite-messaging")!.weight <= 20 && tw.find((x) => x.key === "independent-endurance")!.weight < 35);
+  assert.ok(tw.find((x) => x.key === "esim-support")!.weight > tw.find((x) => x.key === "satellite-messaging")!.weight);
+  // Optional factors change nothing while pending.
+  for (const [id, g] of Object.entries(GROUPS)) for (const x of g.factors) if (x.weightWithout) assert.ok(GROUPS[id as keyof typeof GROUPS].factors.some((o) => o.key === x.weightWithout!.key), `${id}: stand-in names a factor of its own group`);
+
+  // Anchors: one written rule. The 10/10 mark sits a little above the best result measured in the catalogue, so the
+  // leader reads near 9, except where the top of the scale is a real ceiling (a physical limit or the longest option
+  // the market offers). Those are listed here, and everything else must leave headroom.
+  const CEILING = new Set(["telephoto-optical-zoom", "ultrawide-resolution", "max-4k-framerate", "display-refresh-rate", "sustained-performance", "wireless-charging", "wired-charging", "main-sensor-size", "ram", "base-storage"]);
+  for (const def of Object.values(FACTORS)) {
+    if (def.rubric.kind !== "numeric") continue;
+    for (const [c, v] of Object.entries(def.rubric.classBest ?? {})) assert.ok(v <= def.rubric.best, `${def.key}: ${c} classBest must not exceed the whole-market anchor`);
+    if (CEILING.has(def.key)) continue;
+    const measures = phones.map((p) => scoreFactor(p, def.key, 1)).filter((x) => x.counted);
+    if (!measures.length) continue;
+    const ratings = measures.map((x) => x.rating as number);
+    assert.ok(Math.max(...ratings) <= 9.7, `${def.key}: the best measured phone must not saturate at 10 (best ${Math.max(...ratings)})`);
+    assert.ok(ratings.filter((r) => r >= 9.5).length / ratings.length <= 0.1, `${def.key}: no more than 10% of phones may sit at the top of the scale`);
+  }
+  console.log("✓ method v2: capacity yields to measured endurance, coverage uses base weights, anchors leave headroom except at real ceilings");
+}
+
 console.log("\nAll scoring tests passed.");
 
-// Real phone: OPPO Find X10 no longer gets a perfect Travel score for lacking a satellite feature (market scale: 10.0 -> 7.0).
+// Real phone: OPPO Find X10 does not get a perfect Travel score for lacking a satellite feature (it was 10.0 before the
+// absence was confirmed; satellite is now 15% of Travel, not 30%).
 {
   const p = phones.find((x) => x.identity.slug === "oppo-find-x10")!;
   assert.equal(p.factors["satellite-messaging"]?.evidence, "Confirmed absent");
   const travel = scorePhone(p, "market").groups.travel;
-  assert.equal(travel.score, 7);
+  const sat = travel.factors.find((f) => f.key === "satellite-messaging")!;
+  assert.ok(sat.counted && sat.rating === 0 && sat.weight === 15, "confirmed absent scores 0 at a 15% weight");
+  assert.ok((travel.score as number) < 10 && (travel.score as number) > 7, "a missing satellite feature costs at most 1.5 points");
   assert.equal(travel.coverage, 100);
   console.log("✓ OPPO Find X10 travel with confirmed-absent satellite:", travel.formula);
 }
