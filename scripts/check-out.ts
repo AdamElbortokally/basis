@@ -179,10 +179,35 @@ for (const p of pages.values()) {
 }
 if (feeds < 4) fail("change feeds", `only ${feeds} found`);
 
+// Feature registry (data/features.ts): every address in the Explore panel and on /features/ must exist in
+// the built site, in both languages, and a #fragment must be an id on that page. A renamed or removed page
+// therefore fails the build instead of leaving a dead link in the panel on every page.
+const { resolveFeatures } = await import("../data/features.ts");
+let featureLinks = 0;
+for (const locale of ["en", "ar"] as const) {
+  const items = resolveFeatures(locale);
+  const index = pages.get(locale === "ar" ? "/ar/features/" : "/features/");
+  if (!index) fail(`features (${locale})`, "the /features/ page was not built");
+  for (const f of items) {
+    featureLinks++;
+    const [path, frag] = f.href.split("#");
+    const file = join(OUT, path.endsWith("/") ? `${path}index.html` : path);
+    if (!existsSync(file)) {
+      fail(`features (${locale})`, `${f.id} links to ${f.href}, which is not in the built site`);
+      continue;
+    }
+    if (frag && path.endsWith("/")) {
+      const html = readFileSync(file, "utf8");
+      if (!new RegExp(`\\bid="${frag.replace(/[^\w-]/g, "")}"`).test(html)) fail(`features (${locale})`, `${f.id} links to #${frag}, which is not an id on ${path}`);
+    }
+    if (index && !index.html.includes(`href="${f.href}"`)) fail(`features (${locale})`, `${f.id} is missing from the /features/ page`);
+  }
+}
+
 if (problems.length) {
   console.error(`✗ Built site SEO: ${problems.length} problem(s)`);
   for (const p of problems.slice(0, 60)) console.error(`  - ${p}`);
   if (problems.length > 60) console.error(`  … and ${problems.length - 60} more`);
   process.exit(1);
 }
-console.log(`✓ Built site SEO: ${pages.size} pages (one h1, canonical, hreflang pairs, JSON-LD) and ${urls.length} sitemap URLs on ${ORIGIN}`);
+console.log(`✓ Built site SEO: ${pages.size} pages (one h1, canonical, hreflang pairs, JSON-LD) and ${urls.length} sitemap URLs on ${ORIGIN}; ${featureLinks} feature links resolve`);

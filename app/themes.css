@@ -331,3 +331,92 @@ html:not(.js) .pstrip{display:none}
   .swatch{width:16px;height:16px}.swatch::after{inset:3px}
 }
 @media print{.pstrip{display:none}}
+
+/* =====================================================================================================
+   Explore: the edge tab, its panel and the /features/ index (components/FeaturesTab.tsx, data/features.ts).
+   The panel is a native <dialog> opened with showModal(): a right-side drawer (left in Arabic) on wide
+   screens, a bottom sheet on phones. Motion is a short ease-out slide that is skipped for reduced motion
+   and for Lite (the script sets data-calm="1"). Amber appears only on the New badge and the "you are here" bar.
+   ===================================================================================================== */
+.explore-tab{position:fixed;inset-inline-end:0;top:50%;translate:0 -50%;z-index:18;width:40px;padding:20px 0;margin:0;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);
+  background:var(--surface-raise);border:1px solid var(--hairline);border-inline-end:0;
+  border-start-start-radius:var(--radius);border-end-start-radius:var(--radius);box-shadow:var(--shadow-1);
+  font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.explore-tab span{writing-mode:vertical-rl}
+.explore-tab:hover{color:var(--green);box-shadow:var(--shadow-2)}
+.explore-tab:focus-visible{outline:2px solid var(--green);outline-offset:-5px}
+[dir="rtl"] .explore-tab{letter-spacing:0;text-transform:none;font-size:13px;font-family:var(--sans)}
+@media (prefers-reduced-motion:no-preference){
+  .explore-tab{transition:transform .2s cubic-bezier(.22,.7,.2,1),box-shadow .2s,color .2s}
+  .explore-tab:hover{transform:translateX(-3px)}
+  [dir="rtl"] .explore-tab:hover{transform:translateX(3px)}
+}
+html:not(.js) .explore-tab,html:not(.js) .explore-panel{display:none}
+
+.explore-panel{--from:100% 0;position:fixed;inset-block:0;inset-inline:auto 0;margin:0;padding:0;border:0;
+  width:min(380px,100vw);max-width:100vw;height:100dvh;max-height:none;overflow:hidden;
+  background:var(--paper);color:var(--ink);box-shadow:var(--shadow-2);border-inline-start:1px solid var(--hairline)}
+[dir="rtl"] .explore-panel{--from:-100% 0}
+.explore-panel::backdrop{background:rgba(16,20,17,.42)}
+html:has(dialog.explore-panel[open]){overflow:hidden;scrollbar-gutter:stable}
+@media (prefers-reduced-motion:no-preference){
+  .explore-panel{translate:var(--from);transition:translate .26s cubic-bezier(.22,.7,.2,1),overlay .26s allow-discrete,display .26s allow-discrete}
+  .explore-panel[open]{translate:0 0}
+  @starting-style{.explore-panel[open]{translate:var(--from)}}
+  .explore-panel::backdrop{background:rgba(16,20,17,0);transition:background-color .26s ease-out,overlay .26s allow-discrete,display .26s allow-discrete}
+  .explore-panel[open]::backdrop{background:rgba(16,20,17,.42)}
+  @starting-style{.explore-panel[open]::backdrop{background:rgba(16,20,17,0)}}
+  .explore-panel[data-calm="1"],.explore-panel[data-calm="1"]::backdrop{transition:none}
+}
+.explore-in{display:flex;flex-direction:column;height:100dvh;min-height:0}
+.explore-head{position:relative;flex:none;padding:var(--space-5) var(--space-5) var(--space-4);border-bottom:1px solid var(--hairline)}
+.explore-kicker{margin:0 0 var(--space-1);font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.explore-head h2{margin:0;font:500 30px/1.05 var(--serif);letter-spacing:-.03em}
+.explore-close{position:absolute;inset-block-start:var(--space-4);inset-inline-end:var(--space-4);min-height:36px;padding:6px 14px;cursor:pointer;
+  font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:none;border:1px solid var(--hairline);border-radius:var(--radius-pill)}
+.explore-close:hover{border-color:var(--green);color:var(--green)}
+.explore-close:focus-visible,.explore-panel a:focus-visible,.explore-filter input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.explore-filter{margin-top:var(--space-4)}
+.explore-filter label{display:block;margin-bottom:var(--space-1);font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.explore-filter input{width:100%;min-height:44px;padding:8px 12px;font:400 16px var(--sans);color:var(--ink);background:var(--white);border:1px solid var(--line-strong);border-radius:var(--radius-sm)}
+.explore-filter input::placeholder{color:var(--muted);opacity:1}
+.explore-count{margin:var(--space-2) 0 0;font:400 12px var(--mono);color:var(--body2)}
+.explore-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-2) var(--space-5) var(--space-6)}
+.explore-group h3{margin:var(--space-5) 0 var(--space-1);padding-bottom:var(--space-2);border-bottom:1px solid var(--hairline);font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.explore-group ul{list-style:none;margin:0;padding:0}
+.explore-group li{position:relative;padding:var(--space-3) 0;border-bottom:1px solid var(--line)}
+.explore-group li:last-child{border-bottom:0}
+.explore-group li>a{font:600 15px/1.3 var(--sans);color:var(--green);border-bottom:1px solid transparent}
+.explore-group li>a:hover{border-bottom-color:var(--underline)}
+.explore-group li>a[aria-current="page"]::before{content:"";position:absolute;inset-block:var(--space-3);inset-inline-start:calc(var(--space-3) * -1);width:2px;background:var(--amber)}
+.explore-group li p{margin:2px 0 var(--space-1);font-size:14px;line-height:1.45;color:var(--body2)}
+.explore-group li small,.features-index li small{display:block;font:400 11px var(--mono);letter-spacing:.02em;color:var(--muted)}
+.explore-all{display:inline-block;margin-top:var(--space-5);font:500 12px var(--mono);letter-spacing:.06em;color:var(--green);border-bottom:1px solid var(--underline)}
+.new-badge{display:inline-block;margin-inline-start:var(--space-2);padding:2px 7px;vertical-align:middle;font:500 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--amber);border:1px solid var(--amber);border-radius:var(--radius-pill)}
+[dir="rtl"] .explore-kicker,[dir="rtl"] .explore-filter label,[dir="rtl"] .explore-group h3,[dir="rtl"] .explore-close,[dir="rtl"] .new-badge,[dir="rtl"] .explore-all,[dir="rtl"] .features-group-head h2{letter-spacing:0;text-transform:none}
+[dir="rtl"] .new-badge{font-size:12px}
+[dir="rtl"] .explore-head h2{letter-spacing:0}
+@media (max-width:640px){
+  .explore-panel,[dir="rtl"] .explore-panel{--from:0 100%;inset-block:auto 0;inset-inline:0;width:100%;height:auto;max-height:85dvh;
+    border-inline-start:0;border-top:1px solid var(--hairline);border-start-start-radius:var(--radius);border-start-end-radius:var(--radius)}
+  .explore-in{height:auto;max-height:85dvh}
+  .explore-head{padding:var(--space-4) var(--space-4) var(--space-3)}
+  .explore-head h2{font-size:26px}
+  .explore-body{padding-inline:var(--space-4)}
+  .explore-tab{width:32px}
+}
+
+/* /features/ : the same registry as a plain page */
+.features-index .features-group{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:var(--space-5);padding:var(--space-6) 0;border-top:1px solid var(--hairline)}
+.features-group-head h2{margin:0 0 var(--space-2);font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.features-group-head p{margin:0;font-size:14px;color:var(--body2)}
+.features-index ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-5) var(--space-6)}
+.features-index li{border-top:1px solid var(--line);padding-top:var(--space-3)}
+.features-index li h3{margin:0;font:500 20px/1.2 var(--serif);letter-spacing:-.02em}
+.features-index li h3 a{color:var(--green);border-bottom:1px solid var(--underline)}
+.features-index li p{margin:var(--space-1) 0 var(--space-2);font-size:14px;color:var(--body2)}
+@media (max-width:760px){.features-index .features-group{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}}
+@media print{.explore-tab,.explore-panel{display:none}}
+#describe,#value-title,#changed-title,#proof-toggle{scroll-margin-top:calc(68px + var(--strip-h) + 12px)}

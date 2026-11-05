@@ -16,6 +16,7 @@ import { EVIDENCE_TYPES } from "../lib/types.ts";
 import { BUDGET_CURRENCIES, PRIORITY_NAMES } from "../lib/understand.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { CHANGELOG } from "../data/changelog.ts";
+import { FEATURES, FEATURE_GROUPS } from "../data/features.ts";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const DIRS = ["components", "views", "lib", "app"];
@@ -90,6 +91,9 @@ export function dataKeys(): Set<string> {
   for (const v of Object.values(PRIORITY_NAMES)) add(v);
   for (const v of Object.values(BUDGET_CURRENCIES)) add(v);
   for (const p of phones) for (const r of p.specs) [r.group, r.label].forEach(add);
+  // The feature registry behind the Explore panel and /features/.
+  for (const g of FEATURE_GROUPS) [g.label, g.intro].forEach(add);
+  for (const f of FEATURES) [f.name, f.blurb, f.where].forEach(add);
   // Notes on method changes in the "What changed" log.
   for (const e of CHANGELOG) if (e.type === "method") add(e.note);
   // Reasons lib/scoring.ts attaches to excluded factors, and its empty-score formula.
