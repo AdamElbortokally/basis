@@ -13,7 +13,7 @@ import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { FOOTER_NAV, LEGAL_NAV, NAV, SITE } from "../lib/site.ts";
 import { PRICE_TIERS } from "../lib/tiers.ts";
 import { EVIDENCE_TYPES } from "../lib/types.ts";
-import { FX as PARSER_FX, PRIORITY_NAMES } from "../lib/understand.ts";
+import { BUDGET_CURRENCIES, PRIORITY_NAMES } from "../lib/understand.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { CHANGELOG } from "../data/changelog.ts";
 
@@ -88,7 +88,7 @@ export function dataKeys(): Set<string> {
   for (const g of Object.values(GROUPS)) [g.name, g.question].forEach(add);
   for (const g of glossary) [g.full, g.definition, g.whyYouCare].forEach(add);
   for (const v of Object.values(PRIORITY_NAMES)) add(v);
-  for (const v of Object.values(PARSER_FX)) [v.label, v.asOf].forEach(add);
+  for (const v of Object.values(BUDGET_CURRENCIES)) add(v);
   for (const p of phones) for (const r of p.specs) [r.group, r.label].forEach(add);
   // Notes on method changes in the "What changed" log.
   for (const e of CHANGELOG) if (e.type === "method") add(e.note);

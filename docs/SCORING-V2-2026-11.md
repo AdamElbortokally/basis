@@ -578,3 +578,138 @@ Sorted by the new rank. Rank counts only phones with a solid score (ties share a
 | moto-g-2026 | 199.99 | 13.6 | 15.9 | 45 | 45 | 0 |
 
 Biggest rank moves: pixel-11-pro-fold 27->17, galaxy-z-fold8 24->15, nothing-phone-4a-pro 40->32, tecno-camon-50-ultra 36->29, pixel-10a 29->35.
+
+## 5. Find my phone and "describe what you need"
+
+**Problems (audit findings 8 to 11).** "Cheapest decent phone" returned OnePlus 15 ($900) first; "battery first, cheap" put OnePlus 15 first and Moto G second; "I need AI features" listed all 45 phones at 0%; the parser's Egyptian-pound rate (55.25) disagreed with the dated rate in `data/fx.ts`; price-less phones vanished from every price-limited search; "something like a Pixel" became a Google-only filter.
+
+What changed, each as a rule that is shown to the visitor:
+
+1. **Budgets use one rate.** `lib/understand.ts` no longer holds any exchange rate: it reads the dated rate in `data/fx.ts` (the one `npm run prices` refreshes on every build and the header currency picker uses). Tests derive their expected dollars from that rate, so they cannot fail when the rate moves.
+2. **A budget is checked against the best price Basis has**, in order: the real store price in the budget's own currency (cheapest configuration in stock; an out-of-stock listing is not a price), the US launch price (a converted official launch price counts), then any tracked official-store price converted at the dated rate. A phone with none of these is left out with the reason shown. **Honest result: this recovers nothing today.** None of the eight priceless phones (Galaxy A07, Infinix Note 60 Pro, Tecno Camon 50 Ultra, realme 16 Pro+, vivo V70, vivo V70 FE, OPPO Find X10 and X10 Pro Max) has a tracked EGP or SAR store price, so "student under $400" still returns the same 4 phones and "under 10,000 EGP" still returns none (nothing is sold that cheaply). The code path is tested with an injected listing and will start working the day a store price is tracked. Two phones are close: OPPO's own notes give an Indian price (Rs 1,39,999 and Rs 1,99,999, dated 22 October 2026) that was never converted because no rate for rupees was held. Adding INR to `data/fx.ts` and a `pricing.converted` entry would price them; I did not do it because that is data work.
+3. **"Cheapest" is an ordering, not a weight.** It drops the Value weight, uses the all-rounder profile when no use is named, and orders by price among phones that are not in the weakest quarter of the catalogue by overall score ("decent" is data-derived: overall 3.3 or more today). "Cheap" (cheap, affordable, inexpensive, budget phone, on a budget) keeps only the cheapest third of the phones Basis can price (up to about $700 today, derived). A plain "budget" next to a number stays a budget, not a wish for "cheap". The word "value" still sets the Value weight, which now means what it says.
+4. **Asking only for something nobody can be scored on says so.** `matchPhones` returns `noEvidence`; the answer card says "Basis can't rank phones for AI yet. No phone has scored evidence for it, so any list would be arbitrary" instead of 45 rows at 0%. Asking for AI plus something measurable still ranks on the measurable part.
+5. **Ties are marked**, and broken by unrounded fit, then evidence, then lower price, then name (never file order; the comparator is a total order, tested by reversing the phone list).
+6. **"Something like a Pixel" is a look-alike wish, not a brand filter** (noted on screen). "I'd like a Pixel" and "I would like an iPhone" remain real brand asks; "anything like an iPhone but Android" keeps Android's exclusion of iPhones.
+7. **30 scenario tests** (`scripts/test-matcher-scenarios.ts`, in the build) run real sentences end to end. They are property checks: budget, brand, size and weight limits hold for every ranked phone, the order follows the stated rule (fit, or price for "cheapest decent"), the floor is met, every phone is either ranked or left out with a reason, the result does not depend on file order, and the top results sit near the top of the relevant area's own ranking among the allowed phones. Only a few assertions name a phone's role, never an exact list, so a new phone or newly filled data cannot turn the file into a trap.
+
+### Before and after
+
+| Question | Before | After |
+|---|---|---|
+| cheapest decent phone | OnePlus 15 $900 (78%), Xiaomi 17 Ultra $1,750, Galaxy S26 Ultra $1,300 | Redmi Note 17 Pro Max $494, Pixel 10a $499, iPhone 17e $599 |
+| battery first, cheap | OnePlus 15 $900 (90%), Xiaomi 17T Pro $1,071, Redmi Note 17 Pro Max | Redmi Note 17 Pro Max $494 (83%), Redmi Note 15 Pro+ $575, Redmi Note 15 Pro 5G $468; nothing over about $700 |
+| I need AI features | 45 phones at 0% in file order | "Basis can't rank phones for AI yet", no list |
+| student under $400 | Galaxy A17 5G, Redmi Note 15 5G, Galaxy A27, Moto G 2026 | the same four (no priceless phone has a store price to include) |
+| under 10,000 EGP | nothing | nothing; the answer card offers the closest stretch |
+| something like a Pixel | Google phones only | all brands, with a note |
+
+Is the new order more faithful? For the three cheap asks, yes without qualification: the old answers were flagships to people who asked for the cheapest. The OnePlus 15 and Xiaomi 17 Ultra are still found by anyone who asks for "best camera" or "best phone". For "battery first, cheap" the winner is the same phone in both versions' top three (Redmi Note 17 Pro Max, $494, 8.3 Battery, the best Battery score among the phones up to about $700) but the list is now honest about price.
+
+The fit % shown is computed from the counted scores of section 4, so it matches the order.
+
+#### Stage 5: “cheapest decent phone” (all 45 phones)
+
+Before: {} with weights {"value":3,"photography":2,"video":2,"gaming":2,"battery":2,"productivity":2}. After: {"cheapest":true} with weights {"photography":2,"video":2,"gaming":2,"battery":2,"productivity":2}.
+
+| Phone | Price | Rank before (fit) | Rank after (fit) |
+|---|---|---|---|
+| redmi-note-17-pro-max | 494 | 21 (41%) | 1 (37%) |
+| pixel-10a | 499 | 23 (40%) | 2 (36%) |
+| iphone-17e | 599 | 28 (36%) | 3 (36%) |
+| xiaomi-17t | 870 | 14 (52%) | 4 (51%) |
+| pixel-11 | 899 | 16 (49%) | 5 (50%) |
+| oneplus-15 | 899.99 | 1 (78%) | 6 (72%) |
+| galaxy-s26 | 899.99 | 10 (56%) | 7 (55%) |
+| oppo-reno16 | 941 | 27 (37%) | 8 (41%) |
+| pixel-10-pro | 999 | 18 (46%) | 9 (48%) |
+| xiaomi-17t-pro | 1071 | 6 (67%) | 10 (65%) |
+| iphone-17-pro | 1099 | 7 (66%) | 11 (66%) |
+| pixel-11-pro | 1099 | 17 (49%) | 12 (52%) |
+| iphone-18-pro | 1199 | 5 (69%) | 13 (69%) |
+| iphone-17-pro-max | 1199 | 8 (65%) | 14 (64%) |
+| pixel-10-pro-xl | 1199 | 15 (49%) | 15 (54%) |
+| galaxy-z-flip8 | 1199.99 | 30 (34%) | 16 (42%) |
+| oppo-reno16-pro | 1210 | 19 (45%) | 17 (50%) |
+| iphone-18-pro-max | 1299 | 4 (69%) | 18 (68%) |
+| pixel-11-pro-xl | 1299 | 12 (53%) | 19 (58%) |
+| galaxy-s26-ultra | 1299.99 | 3 (70%) | 20 (71%) |
+| galaxy-s25-ultra | 1299.99 | 9 (62%) | 21 (65%) |
+| xiaomi-17-ultra | 1750 | 2 (73%) | 22 (77%) |
+| oppo-find-x10-pro-max | n/a | 11 (56%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| oppo-find-x10 | n/a | 13 (52%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| galaxy-z-fold8 | 1899.99 | 20 (41%) | left out: no overall score yet, so Basis cannot call it decent |
+| pixel-11-pro-fold | 1899 | 22 (40%) | left out: no overall score yet, so Basis cannot call it decent |
+| galaxy-s26-plus | 1099.99 | 24 (39%) | left out: no overall score yet, so Basis cannot call it decent |
+| honor-600-pro | 1226 | 25 (39%) | left out: no overall score yet, so Basis cannot call it decent |
+| galaxy-s26-fe | 699.99 | 26 (38%) | left out: no overall score yet, so Basis cannot call it decent |
+| redmi-note-15-pro-plus | 575 | 29 (34%) | left out: overall 3.2 is in the weakest quarter (below 3.3), so not decent |
+| redmi-note-15-5g | 334 | 31 (33%) | left out: overall 2.4 is in the weakest quarter (below 3.3), so not decent |
+| redmi-note-15-pro-5g | 468 | 32 (33%) | left out: overall 2.8 is in the weakest quarter (below 3.3), so not decent |
+| galaxy-a57 | 549.99 | 33 (33%) | left out: overall 3.0 is in the weakest quarter (below 3.3), so not decent |
+| realme-16-pro-plus | n/a | 34 (32%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| vivo-v70 | n/a | 35 (32%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| galaxy-a37 | 449.99 | 36 (31%) | left out: overall 2.6 is in the weakest quarter (below 3.3), so not decent |
+| galaxy-a17-5g | 199.99 | 37 (31%) | left out: overall 1.4 is in the weakest quarter (below 3.3), so not decent |
+| tecno-camon-50-ultra | n/a | 38 (29%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| honor-600 | 749 | 39 (29%) | left out: no overall score yet, so Basis cannot call it decent |
+| galaxy-a27 | 349.99 | 40 (29%) | left out: overall 2.1 is in the weakest quarter (below 3.3), so not decent |
+| nothing-phone-4a-pro | 499 | 41 (28%) | left out: no overall score yet, so Basis cannot call it decent |
+| vivo-v70-fe | n/a | 42 (28%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| infinix-note-60-pro | n/a | 43 (26%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| galaxy-a07 | n/a | 44 (14%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| moto-g-2026 | 199.99 | 45 (12%) | left out: no overall score yet, so Basis cannot call it decent |
+
+
+#### Stage 5: “battery first, cheap” (all 45 phones)
+
+Before: {} with weights {"battery":2,"value":2}. After: {"cheap":true} with weights {"battery":2}.
+
+| Phone | Price | Rank before (fit) | Rank after (fit) |
+|---|---|---|---|
+| redmi-note-17-pro-max | 494 | 3 (68%) | 1 (83%) |
+| redmi-note-15-pro-plus | 575 | 13 (46%) | 2 (56%) |
+| redmi-note-15-pro-5g | 468 | 21 (41%) | 3 (40%) |
+| iphone-17e | 599 | 23 (39%) | 4 (39%) |
+| moto-g-2026 | 199.99 | 39 (20%) | 5 (39%) |
+| nothing-phone-4a-pro | 499 | 40 (19%) | 6 (38%) |
+| redmi-note-15-5g | 334 | 14 (46%) | 7 (35%) |
+| pixel-10a | 499 | 15 (45%) | 8 (35%) |
+| galaxy-s26-fe | 699.99 | 41 (18%) | 9 (35%) |
+| galaxy-a37 | 449.99 | 26 (35%) | 10 (29%) |
+| galaxy-a57 | 549.99 | 28 (32%) | 11 (29%) |
+| galaxy-a27 | 349.99 | 27 (33%) | 12 (21%) |
+| galaxy-a17-5g | 199.99 | 11 (47%) | 13 (18%) |
+| oneplus-15 | 899.99 | 1 (90%) | left out: about $900, not among the cheapest third (up to $700) |
+| xiaomi-17t-pro | 1071 | 2 (75%) | left out: about $1,071, not among the cheapest third (up to $700) |
+| xiaomi-17-ultra | 1750 | 4 (64%) | left out: about $1,750, not among the cheapest third (up to $700) |
+| iphone-18-pro-max | 1299 | 5 (63%) | left out: about $1,299, not among the cheapest third (up to $700) |
+| iphone-17-pro-max | 1199 | 6 (58%) | left out: about $1,199, not among the cheapest third (up to $700) |
+| iphone-18-pro | 1199 | 7 (57%) | left out: about $1,199, not among the cheapest third (up to $700) |
+| galaxy-s26-ultra | 1299.99 | 8 (57%) | left out: about $1,300, not among the cheapest third (up to $700) |
+| iphone-17-pro | 1099 | 9 (53%) | left out: about $1,099, not among the cheapest third (up to $700) |
+| xiaomi-17t | 870 | 10 (53%) | left out: about $870, not among the cheapest third (up to $700) |
+| galaxy-s26 | 899.99 | 12 (47%) | left out: about $900, not among the cheapest third (up to $700) |
+| galaxy-s25-ultra | 1299.99 | 16 (44%) | left out: about $1,300, not among the cheapest third (up to $700) |
+| oppo-find-x10-pro-max | n/a | 17 (43%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| oppo-find-x10 | n/a | 18 (43%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| oppo-reno16-pro | 1210 | 19 (42%) | left out: about $1,210, not among the cheapest third (up to $700) |
+| pixel-11 | 899 | 20 (41%) | left out: about $899, not among the cheapest third (up to $700) |
+| pixel-11-pro-xl | 1299 | 22 (40%) | left out: about $1,299, not among the cheapest third (up to $700) |
+| pixel-11-pro | 1099 | 24 (37%) | left out: about $1,099, not among the cheapest third (up to $700) |
+| oppo-reno16 | 941 | 25 (36%) | left out: about $941, not among the cheapest third (up to $700) |
+| pixel-10-pro-xl | 1199 | 29 (32%) | left out: about $1,199, not among the cheapest third (up to $700) |
+| vivo-v70-fe | n/a | 30 (32%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| honor-600-pro | 1226 | 31 (31%) | left out: about $1,226, not among the cheapest third (up to $700) |
+| pixel-10-pro | 999 | 32 (31%) | left out: about $999, not among the cheapest third (up to $700) |
+| honor-600 | 749 | 33 (27%) | left out: about $749, not among the cheapest third (up to $700) |
+| infinix-note-60-pro | n/a | 34 (27%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| realme-16-pro-plus | n/a | 35 (27%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| vivo-v70 | n/a | 36 (25%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| tecno-camon-50-ultra | n/a | 37 (21%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+| galaxy-s26-plus | 1099.99 | 38 (20%) | left out: about $1,100, not among the cheapest third (up to $700) |
+| pixel-11-pro-fold | 1899 | 42 (17%) | left out: about $1,899, not among the cheapest third (up to $700) |
+| galaxy-z-flip8 | 1199.99 | 43 (17%) | left out: about $1,200, not among the cheapest third (up to $700) |
+| galaxy-z-fold8 | 1899.99 | 44 (17%) | left out: about $1,900, not among the cheapest third (up to $700) |
+| galaxy-a07 | n/a | 45 (12%) | left out: no US launch price or official-store price to check against your budget — compare local prices yourself |
+

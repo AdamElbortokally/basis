@@ -1,11 +1,16 @@
 // Tests for the plain-language "describe what you need" parser.
 import assert from "node:assert/strict";
+import { rateFor } from "../lib/prices.ts";
 import { EXAMPLES, EXAMPLES_AR, parseBudget, understand } from "../lib/understand.ts";
+
+// Budgets are converted with the dated rate in data/fx.ts (which `npm run prices` refreshes), never a number written here.
+const perUSD = (c: "EGP" | "SAR" | "AED") => rateFor(c)!.perUSD;
+const usd = (amount: number, c: "EGP" | "SAR" | "AED") => Math.round(amount / perUSD(c));
 
 type Case = [string, Record<string, number> | null, Record<string, unknown>?, ("use" | "budget")[]?];
 const cases: Case[] = [
   ["I take a lot of photos of my kids and need the battery to last all day", { photography: 3, battery: 3 }],
-  ["Mostly gaming, budget under $900, Android", { gaming: 3, value: 2 }, { maxPriceUSD: 900, excludeBrands: ["apple"] }, []],
+  ["Mostly gaming, budget under $900, Android", { gaming: 3 }, { maxPriceUSD: 900, excludeBrands: ["apple"] }, []],
   // a budget or brand alone means "best all-rounder within that", never "cheapest"
   ["best phone under $600", { photography: 2, video: 2, gaming: 2, battery: 2, productivity: 2 }, { maxPriceUSD: 600 }, ["use"]],
   ["best iPhone", { photography: 2, video: 2, gaming: 2, battery: 2, productivity: 2 }, { brands: ["apple"] }],
@@ -24,12 +29,12 @@ const cases: Case[] = [
   ["I play PUBG every day and my phone overheats when gaming", { gaming: 3 }],
   // who it's for
   ["Compact phone for my mom", { battery: 2, productivity: 1, value: 1 }, { maxDisplayIn: 6.4 }],
-  ["phone for my dad, he can't read small text, under 15000 pounds", { battery: 2, productivity: 1, value: 1 }, { minDisplayIn: 6.7, maxPriceUSD: 271 }],
-  ["student, budget 8k EGP", { productivity: 2, battery: 2, value: 2 }, { maxPriceUSD: 145 }],
+  ["phone for my dad, he can't read small text, under 15000 pounds", { battery: 2, productivity: 1, value: 1 }, { minDisplayIn: 6.7, maxPriceUSD: usd(15000, "EGP") }],
+  ["student, budget 8k EGP", { productivity: 2, battery: 2, value: 2 }, { maxPriceUSD: usd(8000, "EGP") }],
   // currencies and Arabic
-  ["Best camera under 30,000 EGP", { photography: 3 }, { maxPriceUSD: 543 }],
-  ["under 2000 riyals for photos", { photography: 2 }, { maxPriceUSD: 533 }],
-  ["عايز موبايل كاميرا ممتازة وبطارية تحت ٢٠ ألف جنيه", { photography: 3, battery: 3 }, { maxPriceUSD: 362 }],
+  ["Best camera under 30,000 EGP", { photography: 3 }, { maxPriceUSD: usd(30000, "EGP") }],
+  ["under 2000 riyals for photos", { photography: 2 }, { maxPriceUSD: usd(2000, "SAR") }],
+  ["عايز موبايل كاميرا ممتازة وبطارية تحت ٢٠ ألف جنيه", { photography: 3, battery: 3 }, { maxPriceUSD: usd(20000, "EGP") }],
   // intent
   ["Switching from iPhone, I film a lot of TikToks", { video: 3 }, { excludeBrands: ["apple"] }],
   ["best phone money can buy", { photography: 2, video: 2, gaming: 2, battery: 2, productivity: 2 }, {}, ["use"]],
@@ -60,6 +65,34 @@ assert.equal(parseBudget("budget 25000 in Egypt")?.currency, "EGP", "'in' after 
   assert.deepEqual(understand("I want an iPhone").filters.brands, ["apple"], "a plain brand ask still filters");
 }
 assert.equal(parseBudget("I have a Pro Max"), null, "no budget invented from model names");
+// Cheap is price, not a priority weight (audit 2026-11): "cheapest" orders by price above a quality floor, "cheap" keeps the cheapest third.
+{
+  const c = understand("cheapest decent phone");
+  assert.equal(c.filters.cheapest, true);
+  assert.equal(c.selection.value, undefined, "price is an ordering, not one weight among five");
+  assert.deepEqual(c.selection, { photography: 2, video: 2, gaming: 2, battery: 2, productivity: 2 }, "no use named: the all-rounder");
+  assert.ok(!c.empty && !c.ask.includes("budget"));
+  const k = understand("battery first, cheap");
+  assert.equal(k.filters.cheap, true);
+  assert.equal(k.selection.battery, 2);
+  assert.equal(k.selection.value, undefined, "cheap does not become a Value weight");
+  assert.equal(understand("my budget is 8000 EGP").filters.cheap, undefined, "a plain 'budget' with a number is a budget, not a wish for cheap");
+  assert.equal(understand("budget phone with a good camera").filters.cheap, true);
+  assert.equal(understand("I don't want a cheap phone, great camera").filters.cheap, undefined, "a negated 'cheap' is not cheap");
+  assert.equal(understand("best value for money").selection.value, 3, "value (relative to the price) is still a priority");
+  assert.equal(understand("cheapest phone under $500").filters.maxPriceUSD, 500);
+  assert.equal(understand("الأرخص").filters.cheapest, true, "Arabic 'cheapest'");
+}
+// A look-alike wish is not a brand filter; a plain ask still is.
+{
+  assert.equal(understand("something like a Pixel").filters.brands, undefined);
+  assert.ok(understand("something like a Pixel, good camera").notes.some((n) => /look-alike/.test(n.text)), "the note says what happened");
+  assert.equal(understand("anything like an iPhone but Android").filters.brands, undefined);
+  assert.deepEqual(understand("anything like an iPhone but Android").filters.excludeBrands, ["apple"]);
+  assert.deepEqual(understand("I'd like a Pixel").filters.brands, ["google"], "'I'd like a Pixel' is a real brand ask");
+  assert.deepEqual(understand("I would like an iPhone").filters.brands, ["apple"]);
+  assert.deepEqual(understand("a Pixel please").filters.brands, ["google"]);
+}
 assert.equal(understand("").empty, true);
 assert.equal(understand("hello there").empty, true);
 assert.equal(understand("x".repeat(5000)).empty, true, "long junk input is safe");
@@ -69,15 +102,15 @@ for (const ex of EXAMPLES) assert.equal(understand(ex).empty, false, `example mu
 // Arabic (Egyptian and standard), on the Arabic site.
 const arCases: Case[] = [
   ["البطارية بتخلص قبل العصر", { battery: 3 }, {}, ["budget"]],
-  ["أحسن كاميرا تحت 30 ألف جنيه", { photography: 3 }, { maxPriceUSD: 543, budgetLocal: { amount: 30000, currency: "EGP" } }],
+  ["أحسن كاميرا تحت 30 ألف جنيه", { photography: 3 }, { maxPriceUSD: usd(30000, "EGP"), budgetLocal: { amount: 30000, currency: "EGP" } }],
   ["موبايل صغير لأمي", { battery: 2, productivity: 1, value: 1 }, { maxDisplayIn: 6.4 }],
   ["ألعاب، أندرويد، تحت 600 دولار", { gaming: 2 }, { maxPriceUSD: 600, excludeBrands: ["apple"] }],
   ["جاي من آيفون وبصور تيك توك كتير", { video: 3 }, { excludeBrands: ["apple"], brands: undefined }],
   ["مش عايز سامسونج، بلعب ببجي كل يوم", { gaming: 3 }, { excludeBrands: ["samsung"], brands: undefined }],
   ["عايز آيفون للتصوير", { photography: 2 }, { brands: ["apple"] }],
-  ["تصوير بس مش مهم الألعاب، في حدود 2000 ريال", { photography: 2 }, { maxPriceUSD: 533, budgetLocal: { amount: 2000, currency: "SAR" } }],
+  ["تصوير بس مش مهم الألعاب، في حدود 2000 ريال", { photography: 2 }, { maxPriceUSD: usd(2000, "SAR"), budgetLocal: { amount: 2000, currency: "SAR" } }],
   ["أحسن موبايل مهما كان السعر", { photography: 2, video: 2, gaming: 2, battery: 2, productivity: 2 }, {}, ["use"]],
-  ["طالب، ميزانيتي 8 آلاف جنيه", { productivity: 2, battery: 2, value: 2 }, { maxPriceUSD: 145 }],
+  ["طالب، ميزانيتي 8 آلاف جنيه", { productivity: 2, battery: 2, value: 2 }, { maxPriceUSD: usd(8000, "EGP") }],
 ];
 for (const [text, sel, filters, ask] of arCases) {
   const u = understand(text, "ar");

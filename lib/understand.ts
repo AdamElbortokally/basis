@@ -9,15 +9,15 @@
 
 import { t, type Locale } from "./i18n.ts";
 import type { MatchFilters, Selection } from "./matcher.ts";
+import { rateFor } from "./prices.ts";
 import type { PriorityId } from "./types.ts";
 
-/** Approximate rates used only to compare a local-currency budget with US launch prices. */
-export const FX = {
-  EGP: { perUSD: 55.25, label: "Egyptian pounds", asOf: "October 2026" },
-  SAR: { perUSD: 3.75, label: "Saudi riyals", asOf: "fixed peg" },
-  AED: { perUSD: 3.6725, label: "UAE dirhams", asOf: "fixed peg" },
-} as const;
-type Currency = "USD" | keyof typeof FX;
+/**
+ * The currencies a budget can be typed in. The rate is never written here: it is the dated one in data/fx.ts
+ * (lib/prices.ts rateFor), the same rate the header country picker converts with.
+ */
+export const BUDGET_CURRENCIES = { EGP: "Egyptian pounds", SAR: "Saudi riyals", AED: "UAE dirhams" } as const;
+type Currency = "USD" | keyof typeof BUDGET_CURRENCIES;
 
 export interface Understood {
   selection: Selection;
@@ -68,12 +68,20 @@ const KEYWORDS: Record<PriorityId, string[]> = {
     "رحلات", "شريحتين", "شريحة", "قمر صناعي", "تجوال",
   ],
   ai: ["ai", "artificial intelligence", "gemini", "galaxy ai", "apple intelligence", "chatgpt", "on-device ai", "ذكاء اصطناعي", "الذكاء الاصطناعي"],
-  value: [
-    "value", "cheap", "cheaper", "cheapest", "budget", "affordable", "price", "worth it", "bang for buck",
-    "bang for the buck", "not too expensive", "inexpensive", "best value", "good price", "سعر", "رخيص", "أرخص", "ارخص",
-    "اقتصادي", "يستاهل", "سعره كويس",
-  ],
+  // Value is "more phone than its price usually buys", not "cheap" (see CHEAP and CHEAPEST).
+  value: ["value", "price", "worth it", "bang for buck", "bang for the buck", "best value", "good price", "سعر", "يستاهل", "سعره كويس"],
 };
+
+/** "Cheap": keep the cheapest third of the phones Basis can price. A plain "budget" is not here: "my budget is 5000" is a number, not a wish. */
+const CHEAP = [
+  "cheap", "cheaper", "affordable", "inexpensive", "not too expensive", "low price", "low priced", "low-priced", "budget phone",
+  "budget phones", "budget friendly", "budget-friendly", "on a budget", "tight budget", "low budget", "رخيص", "رخيصة", "اقتصادي",
+  "اقتصادية", "مش غالي", "مش غالية",
+];
+/** "Cheapest": order by price, among phones that are not in the weakest quarter overall. */
+const CHEAPEST = ["cheapest", "lowest price", "least expensive", "most affordable", "أرخص", "ارخص", "أقل سعر", "اقل سعر"];
+/** "not cheap", "don't want a cheap one": the opposite wish. */
+const NOT_CHEAP = /\b(?:not|no|never|don'?t want|dont want|avoid|nothing)\s+(?:a\s+|an\s+|too\s+)?(?:cheap|budget)/i;
 
 /** Problems people describe. A complaint is a strong signal, so these set "Most important". */
 const PAINS: { id: PriorityId; phrases: string[] }[] = [
@@ -159,6 +167,16 @@ const BRAND_NAME: Record<string, string> = {
 };
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** "similar to an iPhone", "something like a Pixel", "feels like the Galaxy": comparing, not choosing (Latin-script brand words only). */
+const LOOK_ALIKE_WORDS = Object.values(BRANDS)
+  .flat()
+  .filter((w) => /^[a-z ]+$/.test(w))
+  .map(esc)
+  .join("|");
+const LOOK_ALIKE = new RegExp(
+  `\\b(?:similar to|just like|feels? like|works? like|looks? like|(?:something|anything|somethin|smth|stuff|a phone|phones|one) like)\\s+(?:an?\\s+|the\\s+)?(?:${LOOK_ALIKE_WORDS})s?\\b`,
+  "g",
+);
 // Arabic words often carry joined prefixes: "و"/"ف" (and), "ب"/"ل"/"ك" (with/for/like) and "ال" (the),
 // as in "وبالكاميرا" or "للتصوير", so those are allowed before a match.
 const wordRe = (w: string) =>
@@ -211,7 +229,9 @@ export function parseBudget(input: string): { usd: number; amount: number; origi
   else if (/sar|riyal|rial|ريال|ر\.س/.test(curWord)) currency = "SAR";
   else if (/aed|dirham|درهم/.test(curWord)) currency = "AED";
   else if (!curWord && n >= 6000) currency = "EGP"; // "under 25000" with no currency is almost certainly pounds
-  const usd = currency === "USD" ? n : Math.round(n / FX[currency].perUSD);
+  const rate = currency === "USD" ? 1 : (rateFor(currency)?.perUSD ?? null);
+  if (rate === null) return null;
+  const usd = Math.round(n / rate);
   if (usd < 80 || usd > 5000) return null;
   return { usd, amount: n, original: m[0].trim(), currency };
 }
@@ -287,7 +307,7 @@ export function understand(input: string, locale: Locale = "en"): Understood {
       }
       const strong = findAny(clause, STRONG);
       const weak = findAny(clause, WEAK);
-      const weight = id === "value" && /cheapest|أرخص|ارخص/.test(clause) ? 3 : weak && !strong ? 1 : strong ? 3 : 2;
+      const weight = weak && !strong ? 1 : strong ? 3 : 2;
       raise(id, weight, quote(clause, hit), `${q(locale, hit)}${weight === 3 && strong ? ` + ${q(locale, strong)}` : weight === 1 ? ` + ${q(locale, weak!)}` : ""}`);
     }
   }
@@ -346,16 +366,33 @@ export function understand(input: string, locale: Locale = "en"): Understood {
   if (budget) {
     filters.maxPriceUSD = budget.usd;
     if (budget.currency === "EGP" || budget.currency === "SAR") filters.budgetLocal = { amount: budget.amount, currency: budget.currency };
+    const fx = budget.currency === "USD" ? null : rateFor(budget.currency);
     notes.push({
       kind: "filter",
       text:
-        budget.currency === "USD"
-          ? `${q(locale, budget.original)} → ${T("US launch price up to ${usd}", { usd: budget.usd })}`
+        budget.currency === "USD" || !fx
+          ? `${q(locale, budget.original)} → ${T("up to ${usd}: the US launch price, or for a phone without one its official-store price converted", { usd: budget.usd })}`
           : `${q(locale, budget.original)} → ${T(
-              "about ${usd} ({currency} at {rate}/$, {asOf}). Local shop prices are usually higher than US launch prices.",
-              { usd: budget.usd, currency: T(FX[budget.currency].label), rate: String(FX[budget.currency].perUSD), asOf: T(FX[budget.currency].asOf) },
+              "about ${usd} ({currency} at {rate}/$, {asOf}). Where Basis tracks the official store price in that currency, the budget is checked against it; local shop prices are usually higher than US launch prices.",
+              { usd: budget.usd, currency: T(BUDGET_CURRENCIES[budget.currency]), rate: String(Math.round(fx.perUSD * 100) / 100), asOf: fx.asOf },
             )}`,
     });
+  }
+
+  // 4b. "Cheapest" and "cheap" are about price itself, so they are filters/ordering, never one weight among five priorities.
+  const cheapestHit = NOT_CHEAP.test(lower) ? null : findAny(lower, CHEAPEST);
+  const cheapHit = cheapestHit || NOT_CHEAP.test(lower) ? null : findAny(lower, CHEAP);
+  if (cheapestHit) {
+    filters.cheapest = true;
+    delete selection.value;
+    delete triggers.value;
+    delete why.value;
+    const i = notes.findIndex((n) => n.text.includes(`→ ${T(PRIORITY_NAMES.value)}:`));
+    if (i >= 0) notes.splice(i, 1);
+    notes.push({ kind: "filter", text: `${q(locale, cheapestHit)} → ${T("ordered by price among phones that are not in the weakest quarter overall")}` });
+  } else if (cheapHit) {
+    filters.cheap = true;
+    notes.push({ kind: "filter", text: `${q(locale, cheapHit)} → ${T("only the cheapest third of the phones Basis can price")}` });
   }
 
   // 5. Brands: hard filters only when clearly asked; ecosystem hints are just noted.
@@ -366,7 +403,10 @@ export function understand(input: string, locale: Locale = "en"): Understood {
     .replace(/\b(apple watch|apple tv|airpods?|macbook|imac|mac|ipad|galaxy (?:watch|buds|tab)|pixel (?:watch|buds))\b/g, " ")
     // "iPhone-like", "similar to an iPhone": a look-alike wish, not "only iPhones" (a Latin-script brand word only).
     .replace(new RegExp(`\\b(?:${Object.values(BRANDS).flat().filter((w) => /^[a-z ]+$/.test(w)).map(esc).join("|")})-like\\b`, "g"), " ")
-    .replace(new RegExp(`\\b(?:similar to|just like|feels? like|works? like|looks? like)\\s+(?:an?\\s+|the\\s+)?(?:${Object.values(BRANDS).flat().filter((w) => /^[a-z ]+$/.test(w)).map(esc).join("|")})s?\\b`, "g"), " ");
+    .replace(LOOK_ALIKE, " ");
+  // "something like a Pixel" is a look-alike wish (the person may well own one), never "only Pixels". "I'd like a Pixel" still is a brand ask.
+  const lookAlike = lower.match(LOOK_ALIKE);
+  if (lookAlike) notes.push({ kind: "info", text: `${q(locale, lookAlike[0].trim())} → ${T("a look-alike wish, not a brand filter: every brand stays in")}` });
   // "no Samsung or Xiaomi": a negation carries through a list made only of brand names.
   const anyBrand = Object.values(BRANDS).flat().map(esc).join("|");
   const listedBefore = `(?:(?:${anyBrand})s?\\s*(?:,|\\bor\\b|\\band\\b|\\bnor\\b)\\s*(?:an?\\s+|the\\s+)?)*`;
@@ -436,7 +476,7 @@ export function understand(input: string, locale: Locale = "en"): Understood {
       lower,
     );
   const toldUsSomething =
-    allRounderWords || noLimit || !!selection.value || !!filters.maxPriceUSD || filters.maxDisplayIn !== undefined || filters.minDisplayIn !== undefined ||
+    allRounderWords || noLimit || !!selection.value || !!filters.maxPriceUSD || !!filters.cheap || !!filters.cheapest || filters.maxDisplayIn !== undefined || filters.minDisplayIn !== undefined ||
     filters.maxWeightG !== undefined || only.length > 0 || not.length > 0;
   let allRounder = false;
   if (!namedUse && toldUsSomething) {
@@ -448,9 +488,9 @@ export function understand(input: string, locale: Locale = "en"): Understood {
   const hasPriority = Object.keys(selection).length > 0;
   const ask: Understood["ask"] = [];
   if (!hasPriority || allRounder) ask.push("use");
-  if (!filters.maxPriceUSD && !noLimit) ask.push("budget");
+  if (!filters.maxPriceUSD && !filters.cheap && !filters.cheapest && !noLimit) ask.push("budget");
 
-  const empty = !hasPriority && !filters.maxPriceUSD && !filters.brands?.length && !filters.excludeBrands?.length && filters.maxDisplayIn === undefined && filters.minDisplayIn === undefined;
+  const empty = !hasPriority && !filters.maxPriceUSD && !filters.cheap && !filters.cheapest && !filters.brands?.length && !filters.excludeBrands?.length && filters.maxDisplayIn === undefined && filters.minDisplayIn === undefined;
   return { selection, filters, triggers, notes, ask, empty };
 }
 
