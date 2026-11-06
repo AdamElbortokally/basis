@@ -282,8 +282,8 @@ export const text: PhoneTextAr = {
     "استخدام بطاقة microSD يعني التخلي عن الشريحة الثانية.",
   "Data pending":
     "بانتظار البيانات",
-  "Samsung rates the Galaxy A27 5G IP64 (US product page and global press release), a level the rubric has no step for.":
-    "تصنّف Samsung هاتف Galaxy A27 5G بمستوى IP64 (صفحة المنتج الأمريكية والبيان الصحفي العالمي)، وهو مستوى لا توجد له درجة في معيار التقييم.",
+  "Samsung's US product page and global press release rate the Galaxy A27 5G IP64: dust-tight and splash-resistant.":
+    "تصنّف Samsung هاتف Galaxy A27 5G بمعيار IP64 في صفحة المنتج الأمريكية وبيانها الصحفي العالمي: محكم ضد الغبار ويقاوم تناثر الماء.",
   "Samsung's Galaxy A27 5G pages do not state a brightness figure.":
     "لا تذكر صفحات Samsung لهاتف Galaxy A27 5G رقم السطوع.",
 };

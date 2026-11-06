@@ -109,13 +109,13 @@ const phone: PhoneData = {
   ],
   factors: {
     "ip-rating": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Motorola's launch news lists IP52; the rubric has no IP52 level, so it stays pending. The US product page says only water-repellent design.",
+      value: "IP52",
+      measure: "ip52",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "motorola-news",
+      date: "2026-11",
+      note: "Motorola's launch news lists IP52 for the Moto G (2026): dust-protected, resists light vertical drips.",
     },
     "display-peak-brightness": {
       value: "Up to 1,000 nits (High Brightness Mode)",

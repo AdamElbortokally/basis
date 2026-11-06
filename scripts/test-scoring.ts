@@ -586,8 +586,15 @@ console.log("✓ changelog: evidence and method changes are told apart");
 {
   const optional = Object.values(GROUPS).flatMap((g) => g.factors.filter((f) => f.optional).map((f) => ({ group: g.id, key: f.key })));
   assert.deepEqual(optional.map((o) => o.key).sort(), ["display-peak-brightness", "ip-rating"], "the two new factors are the optional ones");
+  // Real phones now carry evidence for these factors, so the "pending changes nothing" property is checked on copies
+  // of the real phones with the two entries taken out (which is what "pending" means: no entry, or Data pending).
+  const pendingPhones = phones.map((p) => {
+    const factors = { ...p.factors };
+    for (const o of optional) delete factors[o.key as keyof typeof factors];
+    return { ...p, factors };
+  });
   const snapshot = () =>
-    phones.map((p) => {
+    pendingPhones.map((p) => {
       const s = scorePhone(p, "market", { value: "skip" });
       return { slug: p.identity.slug, overall: s.overall, coverage: s.coverage, groups: Object.values(s.groups).map((g) => [g.id, g.score, g.coverage, g.confident, g.evidenced, g.factorCount, g.thin, g.formula, g.explanation]) };
     });
@@ -599,10 +606,10 @@ console.log("✓ changelog: evidence and method changes are told apart");
   } finally {
     for (const r of removed) GROUPS[r.group].factors.push(...r.specs);
   }
-  for (const p of phones) for (const o of optional) assert.equal(scorePhone(p).groups[o.group].factors.find((f) => f.key === o.key)?.counted, false, `${p.identity.slug}: ${o.key} is still pending`);
+  for (const p of pendingPhones) for (const o of optional) assert.equal(scorePhone(p).groups[o.group].factors.find((f) => f.key === o.key)?.counted, false, `${p.identity.slug}: ${o.key} is pending when it has no entry`);
 
   // Evidenced: enters the score and the coverage, and counts as a factor.
-  const base = phones.find((p) => scorePhone(p).groups.travel.confident !== null && scorePhone(p).groups.productivity.confident !== null)!;
+  const base = pendingPhones.find((p) => scorePhone(p).groups.travel.confident !== null && scorePhone(p).groups.productivity.confident !== null)!;
   const src = { id: "maker", name: "Spec sheet", publisher: base.identity.brand, url: "https://example.com", accessed: "2026-11", status: "verified" } as const;
   const entry = (value: string, measure: number | string, evidence = "Official specification") => ({ value, measure, evidence, reportedBy: "manufacturer", sourceId: "maker", date: "2026-11" });
   const filled = { ...base, sources: [...base.sources, src], factors: { ...base.factors, "ip-rating": entry("IP68", "ip68"), "display-peak-brightness": entry("4,500 nits", 4500, "Manufacturer claim") } } as unknown as PhoneData;
@@ -623,7 +630,7 @@ console.log("✓ changelog: evidence and method changes are told apart");
   assert.equal(absentBrightness.factors.find((f) => f.key === "display-peak-brightness")!.counted, false);
   // Rubrics: levels ascend, the numeric anchor is sane, and out-of-range figures clamp.
   const ipLevels = (FACTORS["ip-rating"].rubric as { levels: Record<string, { rating: number }> }).levels;
-  assert.deepEqual(Object.keys(ipLevels), ["none", "ip53", "ip54", "ip65", "ip67", "ip68", "ip69"]);
+  assert.deepEqual(Object.keys(ipLevels), ["none", "ip52", "ip53", "ip54", "ip48", "ip64", "ip65", "ip66", "ip67", "ip68", "ip69"]);
   const ratings = Object.values(ipLevels).map((l) => l.rating);
   assert.deepEqual([...ratings].sort((x, y) => x - y), ratings, "a more protected rating never scores lower");
   assert.equal(rateFactor(FACTORS["display-peak-brightness"], 600), 0);

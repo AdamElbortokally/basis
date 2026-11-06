@@ -150,13 +150,13 @@ const phone: PhoneData = {
   ],
   factors: {
     "ip-rating": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung rates the Galaxy A27 5G IP64 (US product page and global press release), a level the rubric has no step for.",
+      value: "IP64",
+      measure: "ip64",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-us-product-page",
+      date: "2026-11",
+      note: "Samsung's US product page and global press release rate the Galaxy A27 5G IP64: dust-tight and splash-resistant.",
     },
     "display-peak-brightness": {
       value: "Data pending",

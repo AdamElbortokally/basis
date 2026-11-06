@@ -148,13 +148,13 @@ const phone: PhoneData = {
   ],
   factors: {
     "ip-rating": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung's press release table rates the Galaxy Z Fold8 IP48, a level the rubric has no step for.",
+      value: "IP48",
+      measure: "ip48",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-newsroom-us",
+      date: "2026-11",
+      note: "Samsung's press release table rates the Galaxy Z Fold8 IP48: it survives deeper immersion, but dust protection is limited.",
     },
     "display-peak-brightness": {
       value: "3,000 nits (peak)",

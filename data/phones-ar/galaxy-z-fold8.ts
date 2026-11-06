@@ -270,8 +270,8 @@ export const text: PhoneTextAr = {
     "معيار IP48 يعني حماية ضئيلة من الغبار والرمل.",
   "Data pending":
     "بانتظار البيانات",
-  "Samsung's press release table rates the Galaxy Z Fold8 IP48, a level the rubric has no step for.":
-    "يصنّف جدول البيان الصحفي من Samsung هاتف Galaxy Z Fold8 بمستوى IP48، وهو مستوى لا توجد له درجة في معيار التقييم.",
+  "Samsung's press release table rates the Galaxy Z Fold8 IP48: it survives deeper immersion, but dust protection is limited.":
+    "يصنّف جدول بيان Samsung الصحفي هاتف Galaxy Z Fold8 بمعيار IP48: يتحمل الغمر الأعمق، لكن الحماية من الغبار محدودة.",
   "3,000 nits (peak)":
     "3,000 nits (ذروة)",
   "Samsung's page says 3000 nits of brightness on both screens, without the word peak; scored for the main (inner) screen.":

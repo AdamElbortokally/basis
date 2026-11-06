@@ -335,12 +335,12 @@ const phone: PhoneData = {
     },
     "ip-rating": {
       value: "IP66",
-      measure: "ip65",
+      measure: "ip66",
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "mi-global-specs",
-      date: "2026-11-06",
-      note: "Xiaomi's global spec sheet lists IP66 only; Basis scores it at the nearest rubric level below, IP65; read 2026-11-06.",
+      date: "2026-11",
+      note: "Xiaomi's global spec sheet lists IP66 only; read 2026-11-06.",
     },
     "display-peak-brightness": {
       value: "3,200 nits peak",

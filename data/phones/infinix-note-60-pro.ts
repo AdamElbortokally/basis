@@ -127,13 +127,13 @@ const phone: PhoneData = {
   ],
   factors: {
     "ip-rating": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Infinix Saudi Arabia spec sheet lists IP64 (read 2026-11-06). The rubric has no IP64 level, so it stays pending rather than being rounded.",
+      value: "IP64",
+      measure: "ip64",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "infinix-sa-specs",
+      date: "2026-11",
+      note: "Infinix Saudi Arabia's spec sheet lists IP64 (read 2026-11-06): dust-tight and splash-resistant.",
     },
     "display-peak-brightness": {
       value: "Data pending",

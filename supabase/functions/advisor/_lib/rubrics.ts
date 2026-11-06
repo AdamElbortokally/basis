@@ -247,16 +247,20 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
       kind: "levels",
       levels: {
         none: { rating: 0, label: "No IP rating listed" },
+        ip52: { rating: 1, label: "IP52: dust-protected, resists light vertical drips" },
         ip53: { rating: 2, label: "IP53: dust-protected, spray-resistant" },
         ip54: { rating: 3, label: "IP54: dust-protected, splash-resistant" },
+        ip48: { rating: 4, label: "IP48: survives deeper immersion, but only limited dust protection" },
+        ip64: { rating: 4, label: "IP64: dust-tight, resists splashes" },
         ip65: { rating: 5, label: "IP65: dust-tight, resists water jets" },
+        ip66: { rating: 5.5, label: "IP66: dust-tight, resists powerful water jets" },
         ip67: { rating: 6.5, label: "IP67: dust-tight, survives brief immersion" },
         ip68: { rating: 8, label: "IP68: dust-tight, survives deeper immersion" },
         ip69: { rating: 10, label: "IP68 with IP69: also resists hot high-pressure water jets" },
       },
     },
     rubricNote:
-      "No listed rating = 0; IP53 = 2; IP54 = 3; IP65 = 5; IP67 = 6.5; IP68 = 8; IP68 together with IP69 = 10. The rating is the maker's, tested by the maker, so it is a claim about the lab, not about years of use. An optional factor: it counts only once a phone's rating is evidenced.",
+      "No listed rating = 0; IP52 = 1; IP53 = 2; IP54 = 3; IP48 and IP64 = 4; IP65 = 5; IP66 = 5.5; IP67 = 6.5; IP68 = 8; IP68 together with IP69 = 10. The first digit is dust (6 is dust-tight, 4 only keeps out objects over 1 mm, which is why IP48 rates below IP65 although it survives immersion), the second is water. The rating is the maker's, tested by the maker, so it is a claim about the lab, not about years of use. An optional factor: it counts only once a phone's rating is evidenced.",
     absent: "none",
   }),
   "display-peak-brightness": d({
@@ -265,7 +269,7 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     meaning: "The brightest the screen can get in a small bright area, as the manufacturer lists it. It decides how readable the screen is in direct sun.",
     rubric: { kind: "numeric", worst: 600, best: 4500, unit: "nits (peak, manufacturer-listed)" },
     rubricNote:
-      "600 nits rates 0; 4,500 nits rates 10; linear in between. A peak figure is a claim for a short moment, not what the screen holds for a whole outdoor afternoon, and it is not an independent measurement. An optional factor: it counts only once a phone's figure is evidenced.",
+      "600 nits rates 0; 4,500 nits rates 10; linear in between. A peak figure is a claim for a short moment, not what the screen holds for a whole outdoor afternoon, and it is not an independent measurement. Figures of 4,500 nits or more (single-window “local peak” or lab-scenario claims) are not comparable with the others, so they stay pending with the figure in the note. An optional factor: it counts only once a phone's figure is evidenced.",
   }),
   "launch-price-usd": d({
     key: "launch-price-usd",

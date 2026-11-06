@@ -280,4 +280,6 @@ export const text: PhoneTextAr = {
     "إنه من الهواتف المتوسطة القليلة في Basis التي تدعم الشحن اللاسلكي (30W) والشحن العكسي اللاسلكي.",
   "The Egypt model's battery is 6,000mAh, not the 6,500mAh most reviews cover.":
     "بطارية الطراز المصري 6,000mAh، لا 6,500mAh التي تتناولها معظم المراجعات.",
+  "Infinix Saudi Arabia's spec sheet lists IP64 (read 2026-11-06): dust-tight and splash-resistant.":
+    "تذكر ورقة مواصفات Infinix السعودية تصنيف IP64 (قُرئت في 2026-11-06): محكم ضد الغبار ويقاوم تناثر الماء.",
 };
