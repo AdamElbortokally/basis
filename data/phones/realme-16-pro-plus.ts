@@ -130,6 +130,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP68 and IP69",
+      measure: "ip69",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "realme-global-product",
+      date: "2026-11-06",
+      note: "realme global product page headlines IP69 water resistance; the full rating list is IP66/IP68/IP69/IP69K.",
+    },
+    "display-peak-brightness": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "realme global product page lists Peak Brightness 6500nit (spec sheet: Normal 600, HBM 1800, APL 6500; read 2026-11-06). Held back: above the 4,500-nit rubric top, the saturation test fails until the rubric range is widened.",
+    },
     "main-sensor-size": {
       value: "1/1.56-inch type",
       measure: 0.641,

@@ -123,6 +123,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP68 and IP69",
+      measure: "ip69",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "vivo-sa-params",
+      date: "2026-11-06",
+      note: "vivo Saudi Arabia spec page lists IP68; IP69.",
+    },
+    "display-peak-brightness": {
+      value: "1,900 nits (local peak)",
+      measure: 1900,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "vivo-sa-params",
+      date: "2026-11-06",
+      note: "vivo Saudi Arabia spec page lists Local Peak Brightness 1900 nits; no HBM or typical figure listed.",
+    },
     "main-sensor-size": {
       value: "1/1.56-inch type",
       measure: 0.641,
