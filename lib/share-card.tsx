@@ -228,12 +228,12 @@ function AreaScore({ locale, g, best }: { locale: Locale; g: GroupScore; best: b
   );
 }
 
-/** A phone page's card, on the same price-class scale the page uses. */
+/** A phone page's card, on the whole-market scale the page uses. */
 export function phoneCard(locale: Locale, slug: string) {
   const base = getPhone(slug);
   if (!base) throw new Error(`Share card: no phone "${slug}"`);
   const p = localizePhone(base, locale);
-  const s = scorePhone(base, "class");
+  const s = scorePhone(base);
   const ar = locale === "ar";
   const align = ar ? "flex-end" : "flex-start";
   return render(

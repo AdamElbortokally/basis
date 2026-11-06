@@ -15,7 +15,7 @@ import {
 import { bestForTitle, tierPhrase } from "../lib/best-for-meta.ts";
 import { explainerBySlug } from "../data/explainers.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
-import { factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
+import { basisNote, factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
 import { xt } from "../lib/learn.ts";
 import { localizePhone } from "../lib/localize.ts";
 import { compareUrl, featuredPairs, formatDate, fullName, pairSlug } from "../lib/phones.ts";
@@ -79,6 +79,7 @@ function Entry({ row, i, prev, page, locale }: { row: RankedRow; i: number; prev
         <p className="bf-sub">
           <Price phone={local} withNote={false} inline />
           {tie ? ` · ${T("within {m} points of the phone above: too close to call", { m: String(MARGIN) })}` : ""}
+          {basisNote(locale, row.group) ? ` · ${basisNote(locale, row.group)}` : ""}
         </p>
         <Figures row={row} page={page} locale={locale} />
         {weakest && weakEntry && (weakest.rating as number) < 8 ? (
@@ -192,7 +193,7 @@ export function BestForView({ locale, areaSlug, tierId }: { locale: Locale; area
         <p className="lede">
           {rich(
             locale,
-            "Ranked by each phone's Basis {area} score: a weighted average of {factors}, computed from sourced evidence on the full-market scale, never typed by hand. Only phones with at least {min}% of that evidence are ranked, and scores within {m} points are called a tie. {how}",
+            "Ranked by each phone's Basis {area} score: a weighted average of {factors}, computed from sourced evidence on the full-market scale, never typed by hand. Only phones with at least {min}% of that evidence are ranked, and scores within {m} points are called a tie. A score resting on fewer than 3 evidenced factors says so, is ranked as if pulled towards the typical phone, and cannot take first place. {how}",
             {
               area: groupLabel,
               factors: group.factors.map((f) => factorName(locale, f.key)).join(sep),

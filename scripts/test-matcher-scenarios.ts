@@ -1,0 +1,187 @@
+// 30 plain-language scenarios, run end to end on the real catalogue: understand() -> matchPhones().
+// Most checks are properties that must hold whatever data arrives next week (budgets, brands, size and weight
+// limits are respected; the order follows the stated rule; "cheapest decent" is sorted by price above a floor;
+// an ask nobody has evidence for says so). Only a handful of expectations name a phone, and those are written as
+// "the result is near the top of the relevant ranking", not as exact lists, so a new phone or new evidence can
+// never turn this file into a trap.
+import assert from "node:assert/strict";
+import { phones } from "../data/phones/index.ts";
+import { DEFAULT_CONTEXT, cheapCeilingUSD, decentFloor, firstNumber, matchPhones, priceBasis } from "../lib/matcher.ts";
+import type { MatchContext, MatchFilters } from "../lib/matcher.ts";
+import { rankScore, scorePhone } from "../lib/scoring.ts";
+import { understand } from "../lib/understand.ts";
+import type { LocalPrice } from "../lib/prices.ts";
+import type { PriorityId } from "../lib/types.ts";
+
+type Run = ReturnType<typeof matchPhones> & { text: string; selection: ReturnType<typeof understand>["selection"]; filters: MatchFilters };
+
+function run(text: string, locale: "en" | "ar" = "en", ctx: MatchContext = DEFAULT_CONTEXT): Run {
+  const u = understand(text, locale);
+  const res = matchPhones(phones, u.selection, u.filters, locale, ctx);
+  return { ...res, text, selection: u.selection, filters: u.filters };
+}
+
+/** Properties every answer must have, whatever the question. */
+function universal(r: Run, ctx: MatchContext = DEFAULT_CONTEXT) {
+  const where = `“${r.text}”`;
+  const slugs = [...r.ranked.map((x) => x.phone.identity.slug), ...r.filteredOut.map((x) => x.phone.identity.slug)];
+  assert.equal(new Set(slugs).size, phones.length, `${where}: every phone is either ranked or left out with a reason`);
+  assert.equal(slugs.length, phones.length, `${where}: no phone is both`);
+  for (const f of r.filteredOut) assert.ok(f.reason.length > 3, `${where}: ${f.phone.identity.slug} is left out without a reason`);
+  const f = r.filters;
+  for (const x of r.ranked) {
+    const slug = x.phone.identity.slug;
+    const brand = x.phone.identity.brand.toLowerCase();
+    if (f.brands?.length) assert.ok(f.brands.includes(brand), `${where}: ${slug} is not a requested brand`);
+    if (f.excludeBrands?.length) assert.ok(!f.excludeBrands.includes(brand), `${where}: ${slug} is an excluded brand`);
+    if (f.maxDisplayIn != null) assert.ok((firstNumber(x.phone.identity.displaySize) ?? 0) <= f.maxDisplayIn, `${where}: ${slug} screen too big`);
+    if (f.minDisplayIn != null) assert.ok((firstNumber(x.phone.identity.displaySize) ?? 99) >= f.minDisplayIn, `${where}: ${slug} screen too small`);
+    if (f.maxWeightG != null) assert.ok((firstNumber(x.phone.identity.weight) ?? 0) <= f.maxWeightG, `${where}: ${slug} too heavy`);
+    if (f.maxPriceUSD != null) {
+      const local = f.budgetLocal && ctx.prices.filter((p: LocalPrice) => p.slug === slug && p.currency === f.budgetLocal!.currency && p.inStock).sort((a, b) => a.price - b.price)[0];
+      if (local) assert.ok(local.price <= f.budgetLocal!.amount, `${where}: ${slug} costs ${local.price} ${local.currency}, over the budget`);
+      else {
+        assert.ok(x.price, `${where}: ${slug} has no price Basis can check, but it is ranked under a budget`);
+        assert.ok(x.price!.usd <= f.maxPriceUSD, `${where}: ${slug} is about $${Math.round(x.price!.usd)}, over $${f.maxPriceUSD}`);
+      }
+    }
+    if (f.cheap) assert.ok(x.price && x.price.usd <= (r.cheapCeilingUSD as number) + 1e-9, `${where}: ${slug} is not in the cheapest third`);
+    if (f.cheapest) assert.ok((scorePhone(x.phone).overall ?? -1) >= (r.decentFloor as number), `${where}: ${slug} is below the quality floor`);
+  }
+  // The order follows the stated rule.
+  for (let i = 1; i < r.ranked.length; i++) {
+    const a = r.ranked[i - 1], b = r.ranked[i];
+    if (f.cheapest) assert.ok((a.price as { usd: number }).usd <= (b.price as { usd: number }).usd + 1e-9, `${where}: cheapest-decent results must be in price order`);
+    else assert.ok(a.exactFit >= b.exactFit - 1e-9, `${where}: results must be in order of fit`);
+  }
+  // Deterministic and independent of the order of the data files.
+  const again = matchPhones([...phones].reverse(), r.selection, r.filters, "en", ctx).ranked.map((x) => x.phone.identity.slug);
+  const here = matchPhones(phones, r.selection, r.filters, "en", ctx).ranked.map((x) => x.phone.identity.slug);
+  assert.deepEqual(again, here, `${where}: order depends on the order of the phone files`);
+  // The ask nobody can be scored on says so, and ranks nothing.
+  if (r.noEvidence) for (const x of r.ranked) assert.equal(x.fit, 0, `${where}: nothing is scored, so nothing may show a fit`);
+  // Ties are flagged, not hidden.
+  for (let i = 1; i < r.ranked.length; i++) if (r.ranked[i - 1].fit === r.ranked[i].fit) assert.ok(r.ranked[i].tied && r.ranked[i - 1].tied, `${where}: equal fits must be marked tied`);
+}
+
+/** The top results must sit near the top of the area's own ranking among the phones that were allowed. */
+function nearTop(r: Run, area: PriorityId, n = 3, within = 10) {
+  const pool = r.ranked.map((x) => x.phone);
+  const order = [...pool].sort((a, b) => rankScore(scorePhone(b).groups[area]) - rankScore(scorePhone(a).groups[area])).map((p) => p.identity.slug);
+  for (const x of r.ranked.slice(0, n)) {
+    const pos = order.indexOf(x.phone.identity.slug);
+    assert.ok(pos < within, `“${r.text}”: ${x.phone.identity.slug} is #${pos + 1} for ${area} among the allowed phones, expected within the top ${within}`);
+  }
+}
+
+const scenarios: { text: string; locale?: "en" | "ar"; check?: (r: Run) => void }[] = [
+  { text: "best camera under 30,000 EGP", check: (r) => (r.ranked.length ? nearTop(r, "photography") : assert.ok(r.filteredOut.length > 0)) },
+  { text: "student under $400", check: (r) => assert.equal(r.filters.maxPriceUSD, 400) },
+  {
+    text: "cheapest decent phone",
+    check: (r) => {
+      assert.equal(r.filters.cheapest, true);
+      assert.ok(r.ranked.length >= 1, "something qualifies");
+      const floor = decentFloor(phones) as number;
+      // The first result is the cheapest phone that clears the floor: nothing priced lower clears it.
+      const first = r.ranked[0].price!.usd;
+      for (const p of phones) {
+        const price = priceBasis(p);
+        if (price && price.usd < first - 1e-9) assert.ok((scorePhone(p).overall ?? -1) < floor, `${p.identity.slug} is cheaper than the answer and decent`);
+      }
+      // It is not simply the flagship the old weighting returned.
+      assert.ok(first < 800, "the cheapest decent phone is not a flagship");
+    },
+  },
+  { text: "under 10,000 EGP", check: (r) => (assert.ok(r.filters.budgetLocal?.amount === 10000), assert.equal(r.noEvidence, false, "an empty result because of a budget is not a lack of evidence")) },
+  { text: "gaming under 15,000 EGP", check: (r) => (r.ranked.length ? nearTop(r, "gaming", 1, 12) : assert.ok(r.filteredOut.length > 0)) },
+  {
+    text: "I need AI features",
+    check: (r) => {
+      assert.equal(r.noEvidence, true, "nobody has AI evidence: the answer must say so");
+      assert.deepEqual(r.unscored, ["ai"]);
+    },
+  },
+  { text: "battery first, cheap", check: (r) => (assert.equal(r.filters.cheap, true), nearTop(r, "battery", 3, 12)) },
+  { text: "something like a Pixel", check: (r) => assert.equal(r.filters.brands, undefined) },
+  { text: "iPhone only, great video", check: (r) => (assert.ok(r.ranked.every((x) => x.phone.identity.brand === "Apple")), nearTop(r, "video", 3, 6)) },
+  { text: "no Samsung or Xiaomi please, best camera", check: (r) => nearTop(r, "photography") },
+  { text: "compact phone for my mom" },
+  { text: "light phone under 190g, good camera", check: (r) => (assert.equal(r.filters.maxPriceUSD, undefined), assert.equal(r.filters.maxWeightG, 190)) },
+  {
+    text: "best phone money can buy",
+    check: (r) => assert.ok((scorePhone(r.ranked[0].phone).overall ?? 0) >= 6.5, "with no limit the answer is a top phone"),
+  },
+  { text: "gaming, Android, under $600", check: (r) => (assert.ok(r.ranked.every((x) => x.phone.identity.brand !== "Apple")), r.ranked.length ? nearTop(r, "gaming", 1, 10) : null) },
+  { text: "my battery dies by 3pm", check: (r) => nearTop(r, "battery", 3, 8) },
+  { text: "I travel a lot and need an eSIM", check: (r) => nearTop(r, "travel", 3, 12) },
+  {
+    text: "cheapest phone with a great camera",
+    check: (r) => {
+      assert.equal(r.filters.cheapest, true);
+      assert.ok(r.selection.photography === 3 && !r.selection.value);
+    },
+  },
+  { text: "affordable phone for work", check: (r) => assert.equal(r.filters.cheap, true) },
+  { text: "best value for money", check: (r) => assert.equal(r.selection.value, 3) },
+  { text: "I'm a content creator and vlogger", check: (r) => nearTop(r, "video", 3, 8) },
+  { text: "phone for my dad, he can't read small text, under 15000 pounds", check: (r) => assert.ok(r.filters.minDisplayIn! >= 6.7) },
+  { text: "best phone under $1000", check: (r) => assert.ok(r.ranked.length > 5) },
+  { text: "Samsung with the best battery", check: (r) => (assert.ok(r.ranked.every((x) => x.phone.identity.brand === "Samsung")), nearTop(r, "battery", 1, 6)) },
+  { text: "عايز موبايل كاميرا ممتازة وبطارية تحت ٢٠ ألف جنيه", locale: "ar" },
+  { text: "ألعاب، أندرويد، تحت 600 دولار", locale: "ar", check: (r) => assert.ok(r.ranked.every((x) => x.phone.identity.brand !== "Apple")) },
+  { text: "cheapest decent phone under 60,000 EGP", check: (r) => assert.equal(r.filters.cheapest, true) },
+  { text: "cheapest under $500", check: (r) => (assert.equal(r.filters.cheapest, true), assert.ok(r.ranked.every((x) => x.price!.usd <= 500))) },
+  { text: "gaming and battery, no budget limit, Xiaomi or OnePlus", check: (r) => assert.ok(r.ranked.every((x) => ["Xiaomi", "OnePlus"].includes(x.phone.identity.brand))) },
+  { text: "phone under $200", check: (r) => assert.ok(r.ranked.every((x) => x.price!.usd <= 200)) },
+  { text: "cheap phone under 3,000 riyals", check: (r) => assert.equal(r.filters.cheap, true) },
+];
+assert.equal(scenarios.length, 30);
+
+for (const s of scenarios) {
+  const r = run(s.text, s.locale ?? "en");
+  universal(r);
+  s.check?.(r);
+}
+
+// Price-less phones are priced from their official store listing (converted with the dated rate) when one is tracked.
+// Today none of the eight priceless phones has one, so this is tested with a listing injected for one of them.
+{
+  const priceless = phones.find((p) => p.pricing.launchPriceUSD === null)!;
+  const slug = priceless.identity.slug;
+  assert.equal(priceBasis(priceless), null, "today a priceless phone has no price");
+  const rate = 50;
+  const ctx: MatchContext = {
+    prices: [
+      ...DEFAULT_CONTEXT.prices,
+      { slug, market: "EG", store: "Test store", url: "https://example.com", price: 20_000, currency: "EGP", variant: "256 GB", inStock: true, checked: "2026-11-01" },
+      { slug, market: "EG", store: "Test store", url: "https://example.com", price: 9_000, currency: "EGP", variant: "128 GB", inStock: false, checked: "2026-11-01" },
+    ],
+    perUSD: (c) => (c === "EGP" ? rate : DEFAULT_CONTEXT.perUSD(c)),
+  };
+  const p = priceBasis(priceless, ctx)!;
+  assert.equal(p.source, "official-store");
+  assert.equal(p.usd, 20_000 / rate, "converted with the rate in the context, using the in-stock listing only");
+  const inBudget = matchPhones(phones, { photography: 2 }, { maxPriceUSD: 500 }, "en", ctx);
+  assert.ok(inBudget.ranked.some((x) => x.phone.identity.slug === slug), "a priceless phone with a store price is included under a $500 budget");
+  const tooSmall = matchPhones(phones, { photography: 2 }, { maxPriceUSD: 300 }, "en", ctx);
+  assert.ok(tooSmall.filteredOut.some((x) => x.phone.identity.slug === slug && /official store/.test(x.reason)), "and left out, with the reason, when it is over");
+  universal({ ...inBudget, text: "injected price", selection: { photography: 2 }, filters: { maxPriceUSD: 500 } }, ctx);
+  // A budget typed in pounds checks the real store price in pounds.
+  const egp = matchPhones(phones, { photography: 2 }, { maxPriceUSD: 400, budgetLocal: { amount: 25_000, currency: "EGP" } }, "en", ctx);
+  assert.ok(egp.ranked.some((x) => x.phone.identity.slug === slug) || egp.filteredOut.some((x) => x.phone.identity.slug === slug));
+  // An out-of-stock listing is not a price.
+  const oos: MatchContext = { ...ctx, prices: [{ ...ctx.prices[ctx.prices.length - 1] }] };
+  assert.equal(priceBasis(priceless, oos), null);
+}
+
+// Asking only for something nobody has evidence for: no phone is ranked above another, and the flag is set.
+{
+  const r = matchPhones(phones, { ai: 3 });
+  assert.equal(r.noEvidence, true);
+  assert.ok(r.ranked.every((x) => x.fit === 0));
+  assert.equal(matchPhones(phones, { ai: 3, battery: 2 }).noEvidence, false, "one measurable priority is enough to rank");
+}
+
+const ceiling = cheapCeilingUSD(phones) as number;
+console.log(`✓ 30 scenarios: budgets, brands, size, weight, order and ties hold for every answer; cheap = up to about $${Math.round(ceiling)}, decent = overall ${(decentFloor(phones) as number).toFixed(1)} or more`);

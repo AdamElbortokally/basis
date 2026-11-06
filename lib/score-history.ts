@@ -12,14 +12,23 @@ export interface HistoryPoint {
 }
 
 /**
+ * Dates of method changes that changed what the overall number MEANS (not just a figure inside it), so
+ * earlier points are not comparable with later ones. A history starts at the latest such date: showing
+ * 7.1 → 2.4 as one line would read as a collapse when it is a change of scale. 2026-11-05 is Scoring method v2
+ * (one whole-market scale instead of the price-class one on phone pages).
+ */
+export const SCALE_BREAKS = ["2026-11-05"];
+
+/**
  * The points where `slug`'s overall score was set or moved, oldest first. Takes the log oldest first,
  * with each entry's id. Gives nothing unless there are at least two points, because one point is not a
  * history.
  */
-export function scoreHistory(log: { entry: ChangeEntry; id: string }[], slug: string): HistoryPoint[] {
+export function scoreHistory(log: { entry: ChangeEntry; id: string }[], slug: string, breaks: string[] = SCALE_BREAKS): HistoryPoint[] {
   const points: HistoryPoint[] = [];
+  const since = breaks.length ? [...breaks].sort().at(-1)! : "";
   for (const { entry, id } of log) {
-    if (entry.type === "removed") continue;
+    if (entry.type === "removed" || entry.date < since) continue;
     const scores = entry.type === "method" ? entry.phones.find((p) => p.phone === slug)?.scores : entry.phone === slug ? entry.scores : undefined;
     if (!scores) continue;
     const move = scores.find((s) => s.field === "overall");

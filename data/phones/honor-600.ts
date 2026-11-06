@@ -469,15 +469,33 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-11",
   illustration: {
-    frame: "#7C8288",
-    back: "#A3A8AD",
-    backAccent: "#8A9096",
-    camera: "generic",
+    frame: "#C9601F",
+    back: "#E9772F",
+    backAccent: "#F29A5A",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0.06, dy: 0.033, w: 0.87, h: 0.257, radius: 0.25,
+      lenses: [
+        { x: 0.19, y: 0.29, r: 0.097, ring: "single" },
+        { x: 0.19, y: 0.73, r: 0.097, ring: "single" },
+      ],
+      extras: [
+        { kind: "flash", x: 0.43, y: 0.38, r: 0.038 },
+        { kind: "sensor", x: 0.43, y: 0.62, r: 0.035 },
+      ],
+    },
+    body: { radius: 0.155, edge: "curved", keys: [{ side: "right", y: 0.3, len: 0.09 }, { side: "right", y: 0.47, len: 0.06 }] },
     lenses: 2,
     dims: { h: 156, w: 74.7, d: 7.8 },
+    colour: "Orange",
     screen: ["#1A1A22","#7A5A3A","#F0D9B8"],
-    verified: { lenses: { url: "https://www.honor.com/global/phones/honor-600/", checked: "2026-10" }, dims: { url: "https://www.honor.com/global/phones/honor-600/spec/", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: {
+      lenses: { url: "https://www.honor.com/global/phones/honor-600/", checked: "2026-10" },
+      dims: { url: "https://www.honor.com/global/phones/honor-600/spec/", checked: "2026-10" },
+      colour: { url: "https://www.honor.com/global/phones/honor-600/spec/", checked: "2026-11-05", method: "visual", seen: "The Colors section lists Orange, Black and Golden White and shows the orange back first on the left." },
+      layout: { url: "https://www.honor.com/global/phones/honor-600/spec/", checked: "2026-11-05", method: "visual", seen: "Straight-on back pictures: a wide raised rounded-rectangle module in the body colour across the top, with two big round lenses stacked at its left, a small vertical ring holding a flash above a small black sensor in the middle, and small printed text at its right." },
+      body: { url: "https://www.honor.com/global/phones/honor-600/spec/", checked: "2026-11-05", method: "visual", seen: "Soft rounded corners with the back curving into the frame, and two small keys on the edge that is the phone's right side when facing the screen." },
+    },
+    note: "Layout and body were checked by looking at the straight-on back pictures on HONOR Global's Honor 600 specifications page (2026-11-05, visual) and re-drawn as original art; positions, corner radius and key positions are estimated by eye. Not drawn because it was not seen: the front camera and bezel (only back pictures were examined).",
   },
 };
 

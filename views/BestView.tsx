@@ -20,17 +20,17 @@ export const bestMeta = (locale: Locale) =>
 export function BestView({ locale }: { locale: Locale }) {
   const sep = locale === "ar" ? "، " : ", ";
   const link = (slug: string, name: string) => <a href={href(locale, `/phones/${slug}/`)}>{name}</a>;
-  // Every priced phone in a range shares a price class, so ranking them on the class scale is like for like.
+  // Every number here is on the whole-market scale, the same one every other page shows.
   const ranges = PRICE_TIERS.filter((x) => x.id !== "varies").map((tier) => {
-    const rows = phones.filter((p) => tier.test(p.pricing.launchPriceUSD)).map((p) => ({ p: localizePhone(p, locale), s: scorePhone(p, "class") }));
+    const rows = phones.filter((p) => tier.test(p.pricing.launchPriceUSD)).map((p) => ({ p: localizePhone(p, locale), s: scorePhone(p) }));
     const overall = rows.filter((r) => r.s.overall !== null).sort((a, b) => (b.s.overall as number) - (a.s.overall as number));
     const leaders = CATEGORY_IDS.map((id) => {
       const ranked = rows
-        .filter((r) => r.s.groups[id].confident !== null)
-        .sort((a, b) => (b.s.groups[id].confident as number) - (a.s.groups[id].confident as number));
+        .filter((r) => r.s.groups[id].solid !== null)
+        .sort((a, b) => (b.s.groups[id].solid as number) - (a.s.groups[id].solid as number));
       const top = ranked[0];
-      const tied = top ? ranked.filter((r) => withinMargin(top.s.groups[id].confident as number, r.s.groups[id].confident as number)) : [];
-      return { id, tied, score: top?.s.groups[id].confident ?? null, unranked: rows.length - ranked.length };
+      const tied = top ? ranked.filter((r) => withinMargin(top.s.groups[id].solid as number, r.s.groups[id].solid as number)) : [];
+      return { id, tied, score: top?.s.groups[id].solid ?? null, unranked: rows.length - ranked.length };
     });
     return { tier, rows, overall, leaders, unscored: rows.length - overall.length };
   });
@@ -54,7 +54,7 @@ export function BestView({ locale }: { locale: Locale }) {
         <p className="lede">
           {t(
             locale,
-            "Computed, not curated. Within each price range, phones are ranked by their Basis scores, which rate each phone against others at a similar price. A pick only counts when it has at least 60% of the evidence in, and anything within {m} points is called a tie.",
+            "Computed, not curated. Within each price range, phones are ranked by their whole-market Basis scores, the same numbers as on every phone page. A pick only counts when it has at least 60% of the evidence in, and anything within {m} points is called a tie.",
             { m: String(MARGIN) },
           )}
         </p>
@@ -143,16 +143,16 @@ export function BestView({ locale }: { locale: Locale }) {
         <div className="split">
           <div>
             <p className="eyebrow">{t(locale, "Value at local prices")}</p>
-            <h2 id="local-value-title">{t(locale, "Most score for your pound or riyal.")}</h2>
+            <h2 id="local-value-title">{t(locale, "More phone than the price usually buys.")}</h2>
             <p className="best-count">
               {t(
                 locale,
-                "Each phone's overall score per 10,000 EGP or 1,000 SAR of its current price on the brand's official store, using its cheapest configuration in stock. Only phones with a full overall score and a current official price are ranked.",
+                "Value at what you would actually pay: each phone's overall score against the overall score its price typically buys, at its current price on the brand's official store (cheapest configuration in stock, converted to dollars at the dated rate). 5 is fair. Only phones with a full overall score and a current official price are ranked.",
               )}
             </p>
           </div>
           <div className="local-value">
-            {local.map(({ m, currency, unit, ranked, unscored }) => (
+            {local.map(({ m, currency, ranked, unscored }) => (
               <div key={m}>
                 <h3>{t(locale, MARKETS[m].name)}</h3>
                 {ranked.length ? (
@@ -163,7 +163,7 @@ export function BestView({ locale }: { locale: Locale }) {
                         <span>
                           {link(r.phone.identity.slug, fullName(localizePhone(r.phone, locale)))}
                           <small className="local-value-why">
-                            {t(locale, "{score} overall at {price}", { score: r.overall.toFixed(1), price: money(r.offer.price, currency, locale) })} ·{" "}
+                            {t(locale, "{score} overall at {price}, where that price usually buys {expected}", { score: r.overall.toFixed(1), price: money(r.offer.price, currency, locale), expected: r.expected.toFixed(1) })} ·{" "}
                             {r.offer.variant} ·{" "}
                             <a href={r.offer.url} target="_blank" rel="noopener noreferrer">
                               {t(locale, r.offer.store)}
@@ -172,8 +172,8 @@ export function BestView({ locale }: { locale: Locale }) {
                           </small>
                         </span>
                         <span className="best-meta">
-                          <b className="local-value-points">{r.points.toFixed(2)}</b>
-                          {t(locale, "points per {amount}", { amount: money(unit, currency, locale) })}
+                          <b className="local-value-points">{r.value.toFixed(1)}</b>
+                          {t(locale, "value, out of 10")}
                         </span>
                       </li>
                     ))}
@@ -193,7 +193,7 @@ export function BestView({ locale }: { locale: Locale }) {
             <p className="fine-print">
               {rich(
                 locale,
-                "Read this next to the score, not instead of it: a cheaper phone with a lower score can top this list, because the ratio is per pound or riyal. It only covers phones whose official brand store Basis reads (so far: {brands}), not shops or carriers; trade-in and bank offers aren't counted; and the two countries aren't comparable with each other. {how}",
+                "Read this next to the score, not instead of it: the price curve is fitted on US launch prices, and local shop prices are usually higher, so most phones read lower here than in their Value score. It only covers phones whose official brand store Basis reads (so far: {brands}), not shops or carriers; trade-in and bank offers aren't counted; and the two countries aren't comparable with each other. {how}",
                 {
                   brands: [...new Set(phones.filter((p) => officialListing(p.identity.slug, "EG") || officialListing(p.identity.slug, "SA")).map((p) => p.identity.brand))].join(sep),
                   how: (

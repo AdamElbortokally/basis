@@ -27,6 +27,8 @@ function FilterChips({ filters, onChange }: { filters: MatchFilters; onChange: (
         : t(locale, "up to {amount}", { amount: usd(filters.maxPriceUSD) }),
       drop: () => ({ ...filters, maxPriceUSD: undefined, budgetLocal: undefined }),
     });
+  if (filters.cheapest) chips.push({ label: t(locale, "cheapest decent"), drop: () => ({ ...filters, cheapest: undefined }) });
+  if (filters.cheap) chips.push({ label: t(locale, "cheapest third"), drop: () => ({ ...filters, cheap: undefined }) });
   if (filters.maxDisplayIn) chips.push({ label: t(locale, "screen ≤ {n}″", { n: String(filters.maxDisplayIn) }), drop: () => ({ ...filters, maxDisplayIn: undefined }) });
   if (filters.minDisplayIn) chips.push({ label: t(locale, "screen ≥ {n}″", { n: String(filters.minDisplayIn) }), drop: () => ({ ...filters, minDisplayIn: undefined }) });
   if (filters.maxWeightG) chips.push({ label: t(locale, "≤ {n} g", { n: filters.maxWeightG }), drop: () => ({ ...filters, maxWeightG: undefined }) });
@@ -82,7 +84,7 @@ export function AnswerCard({
   const locale = useLocale();
   const chosen = (Object.entries(selection) as [PriorityId, number][]).filter(([, w]) => w > 0);
   const result = useMemo(() => matchPhones(phones, selection, filters, locale), [phones, selection, filters, locale]);
-  const hasFilters = !!(filters.maxPriceUSD || filters.maxDisplayIn || filters.minDisplayIn || filters.maxWeightG || filters.brands?.length || filters.excludeBrands?.length || filters.officialIn || filters.officialSaleIn);
+  const hasFilters = !!(filters.maxPriceUSD || filters.cheap || filters.cheapest || filters.maxDisplayIn || filters.minDisplayIn || filters.maxWeightG || filters.brands?.length || filters.excludeBrands?.length || filters.officialIn || filters.officialSaleIn);
   const phoneHref = (p: PhoneData) => href(locale, `/phones/${p.identity.slug}/`);
   const q = (s: string) => (locale === "ar" ? `«${s}»` : `“${s}”`);
 
@@ -93,6 +95,23 @@ export function AnswerCard({
           <p className="result-label">{t(locale, "Your fit")}</p>
           <h3>{t(locale, "Tell Basis what matters to you.")}</h3>
           <p>{t(locale, "Describe it above, or open “Adjust priorities yourself”. The answer updates as you go.")}</p>
+        </article>
+      </div>
+    );
+
+  if (result.noEvidence)
+    return (
+      <div className="need-answer" aria-live="polite">
+        <article className="need-best">
+          <FilterChips filters={filters} onChange={onFiltersChange} />
+          <p className="result-label">{t(locale, "Not measured yet")}</p>
+          <h3>{t(locale, "Basis can't rank phones for {areas} yet.", { areas: list(locale, result.unscored.map((id) => groupName(locale, id))) })}</h3>
+          <p>
+            {t(
+              locale,
+              "No phone has scored evidence for it, so any list would be arbitrary. Basis shows nothing rather than every phone at 0%. Pick another priority, such as photography, video, gaming, battery, work or travel, and the ranking will appear.",
+            )}
+          </p>
         </article>
       </div>
     );
@@ -112,17 +131,20 @@ export function AnswerCard({
             budgetLocal: filters.budgetLocal && { ...filters.budgetLocal, amount: Math.round(filters.budgetLocal.amount * 1.6) },
           },
           locale,
-        ).ranked.find((r) => r.fit >= best.fit + 15 && (r.phone.pricing.launchPriceUSD ?? 0) > (filters.maxPriceUSD as number))
+        ).ranked.find((r) => r.fit >= best.fit + 15 && (r.price?.usd ?? 0) > (filters.maxPriceUSD as number))
       : undefined;
   const closest =
     !best && filters.maxPriceUSD
       ? matchPhones(phones, selection, { ...filters, maxPriceUSD: undefined, budgetLocal: undefined }, locale)
-          .ranked.filter((r) => r.phone.pricing.launchPriceUSD !== null)
-          .sort((a, b) => (a.phone.pricing.launchPriceUSD as number) - (b.phone.pricing.launchPriceUSD as number))
+          .ranked.filter((r) => r.price !== null)
+          .sort((a, b) => (a.price as { usd: number }).usd - (b.price as { usd: number }).usd)
           .slice(0, 2)
       : [];
+  // Nothing known for the area (counts as 0), and partly known (a provisional score, counted pulled towards the typical phone).
   const gaps = (r: (typeof result.ranked)[number]) =>
-    r.lines.filter((l) => l.score === null && !result.unscored.includes(l.id)).map((l) => lower(locale, l.name));
+    r.lines.filter((l) => l.score === null && l.counted === 0 && !result.unscored.includes(l.id)).map((l) => lower(locale, l.name));
+  const partial = (r: (typeof result.ranked)[number]) =>
+    r.lines.filter((l) => l.score === null && l.counted > 0 && !result.unscored.includes(l.id)).map((l) => lower(locale, l.name));
 
   return (
     <div className="need-answer" aria-live="polite">
@@ -130,7 +152,9 @@ export function AnswerCard({
         <article className="need-best">
           <FilterChips filters={filters} onChange={onFiltersChange} />
           <p className="result-label">
-            {budgetSet
+            {filters.cheapest
+              ? t(locale, "Cheapest decent phone on Basis")
+              : budgetSet
               ? t(locale, "Best on Basis within your budget")
               : lowFit
                 ? t(locale, "Best available — but a weak fit")
@@ -146,6 +170,36 @@ export function AnswerCard({
               ? ` · ${t(locale, hasFilters ? "#1 of {n} phones that match" : "#1 of {n} phones", { n: result.ranked.length })}`
               : ""}
           </p>
+          {filters.cheapest && result.decentFloor !== null ? (
+            <p className="need-scale">
+              {t(
+                locale,
+                "Ordered by price among phones whose overall score is at least {floor}, so not in the weakest quarter of phones Basis scores. The fit % is shown for reference and does not order them.",
+                { floor: result.decentFloor.toFixed(1) },
+              )}
+            </p>
+          ) : null}
+          {filters.cheap && result.cheapCeilingUSD !== null ? (
+            <p className="need-scale">{t(locale, "Limited to the cheapest third of the phones Basis can price (up to about {price}).", { price: usd(result.cheapCeilingUSD) })}</p>
+          ) : null}
+          {best.price && best.price.source === "official-store" ? (
+            <p className="need-scale">
+              {t(locale, "No US launch price: priced from its official store listing, about {price}.", { price: usd(best.price.usd) })}
+            </p>
+          ) : null}
+          {best.tied && !filters.cheapest && result.ranked[1] ? (
+            <p className="need-scale">
+              {t(locale, "Tied on the same {fit}% as {other}: the order between them rests on evidence, then price.", {
+                fit: best.fit,
+                other: fullName(result.ranked[1].phone),
+              })}
+            </p>
+          ) : null}
+          {partial(best).length ? (
+            <p className="need-scale">
+              {t(locale, "Only partly measured for this phone: {areas} — counted at a value pulled towards the typical phone, not at the shown score.", { areas: list(locale, partial(best)) })}
+            </p>
+          ) : null}
           {gaps(best).length ? (
             <p className="need-scale">
               {t(locale, "Not measured yet for this phone: {areas} — counted as 0 rather than guessed.", { areas: list(locale, gaps(best)) })}
@@ -226,7 +280,7 @@ export function AnswerCard({
             <p>
               {t(
                 locale,
-                "fit = Σ(weight × score) ÷ (10 × Σ weight). Most important = 3, Important = 2, Nice to have = 1. An area with no solid evidence for a phone counts as 0.",
+                "fit = Σ(weight × counted score) ÷ (10 × Σ weight). Most important = 3, Important = 2, Nice to have = 1. A well-evidenced area counts as its score; a thinly evidenced one is pulled towards the typical phone by how little evidence stands behind it; an area with no score at all counts as 0.",
               )}
             </p>
             <code>{best.formula}</code>

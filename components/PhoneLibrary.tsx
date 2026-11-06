@@ -8,7 +8,7 @@ import { COUNTRIES, tierLabel } from "../lib/prices.ts";
 import { t, type Locale } from "../lib/i18n.ts";
 import { groupName } from "../lib/labels.ts";
 import { useLocale } from "../lib/locale.tsx";
-import { scorePhone } from "../lib/scoring.ts";
+import { ensureMarket, scorePhone } from "../lib/scoring.ts";
 import type { PhoneData } from "../lib/types.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
 import { availabilityOf } from "../lib/availability.ts";
@@ -40,7 +40,7 @@ function sortLabel(locale: Locale, s: Sort): string {
 function sortValue(p: PhoneData, sort: Sort): number | null {
   if (sort === "price-low" || sort === "price-high") return p.pricing.launchPriceUSD;
   if (sort === "newest") return Date.parse(p.identity.released) || null;
-  const s = scorePhone(p, "class");
+  const s = scorePhone(p);
   return sort === "overall" ? s.overall : s.groups[sort].confident;
 }
 
@@ -54,6 +54,7 @@ function sortPhones(list: PhoneData[], sort: Sort): PhoneData[] {
 
 /** `phones` must already be in the page's language (lib/phones.ts matcherPhonesFor). */
 export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
+  ensureMarket(phones);
   const currency = useCurrency();
   const locale = useLocale();
   const [q, setQ] = useState("");
@@ -89,7 +90,7 @@ export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
       if (needle && !fullName(p).toLowerCase().includes(needle)) return false;
       if (brand !== "all" && p.identity.brand !== brand) return false;
       if (tier !== "all" && !PRICE_TIERS.find((x) => x.id === tier)!.test(p.pricing.launchPriceUSD)) return false;
-      if (best !== "all" && !scorePhone(p, "class").topUseCases.includes(best as (typeof CATEGORY_IDS)[number])) return false;
+      if (best !== "all" && !scorePhone(p).topUseCases.includes(best as (typeof CATEGORY_IDS)[number])) return false;
       if (onlyOfficial && saleMarket && availabilityOf(p.identity.slug, saleMarket).status !== "official") return false;
       return true;
     });

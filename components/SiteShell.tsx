@@ -5,6 +5,7 @@ import { FOOTER_NAV, LEGAL_NAV, SITE } from "../lib/site.ts";
 import { PAGE_TRANSITION_INIT } from "../lib/page-transition.ts";
 import { THEME_INIT } from "../lib/theme.ts";
 import { Header } from "./Header.tsx";
+import { resolveFeatures, resolveGroups } from "../data/features.ts";
 import { mono } from "./site-fonts.ts";
 import { PriceAlerts } from "./PriceAlerts.tsx";
 import { TestAlerts } from "./TestAlerts.tsx";
@@ -25,7 +26,7 @@ export function SiteShell({ locale, fontClass, children }: { locale: Locale; fon
           <a className="skip-link" href="#main">
             {t(locale, "Skip to content")}
           </a>
-          <Header />
+          <Header features={resolveFeatures(locale)} groups={resolveGroups(locale)} />
           <PriceAlerts />
           <TestAlerts />
           <main id="main">{children}</main>

@@ -32,7 +32,7 @@ export function PhoneCardView({
   /** Dense only: overrides the default Fingerprint glyph. */
   scoreGlyph?: ReactNode;
 }) {
-  const s = scorePhone(phone, "class");
+  const s = scorePhone(phone);
   if (dense) {
     return (
       <div className="shortlist-slot">
@@ -43,7 +43,7 @@ export function PhoneCardView({
         aria-label={t(locale, "{name} — open analysis", { name: fullName(phone) })}
       >
         <div className="cd-head">
-          <PhoneIllustration phone={phone} locale={locale} size="small" />
+          <PhoneIllustration phone={phone} locale={locale} size="thumb" />
           <div className="cd-title">
             <p className="brandline">{phone.identity.brand}</p>
             <h3>{phone.identity.model}</h3>
@@ -95,7 +95,7 @@ export function PhoneCardView({
       {!compact ? (
         <p className="assess">
           <b className={best ? "best-pick" : undefined}>{s.overall?.toFixed(1) ?? "—"}</b>{best ? <span className="visually-hidden"> ({t(locale, "Best overall in its price range")})</span> : null} {t(locale, "overall")} · {assessment(locale, s.overall, s)}
-          <small className="scale-note">{scaleLabel(locale, s.inClass)}</small>
+          <small className="scale-note">{scaleLabel(locale)}</small>
         </p>
       ) : null}
       <ul aria-label={t(locale, "Top use cases")}>

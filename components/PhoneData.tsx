@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ensureMarket } from "../lib/scoring.ts";
 import type { Selection } from "../lib/matcher.ts";
 import type { PhoneData } from "../lib/types.ts";
 import { t, type Locale } from "../lib/i18n.ts";
@@ -22,7 +23,10 @@ function load(locale: Locale) {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json() as Promise<{ phones: PhoneData[] }>;
     })
-    .then((d) => d.phones)
+    .then((d) => {
+      ensureMarket(d.phones); // Value is judged against the whole catalogue, which this browser module has not seen yet
+      return d.phones;
+    })
     .catch((e) => {
       shared[locale] = null; // let a later attempt retry
       throw e;

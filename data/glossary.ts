@@ -93,6 +93,20 @@ export const glossary: GlossaryTerm[] = [
     definition: "A SIM built into the phone that you download from a carrier instead of inserting a card.",
     whyYouCare: "You can add a travel data plan before landing. Some models are eSIM-only, which matters if you rely on local physical SIMs.",
   },
+  {
+    id: "ip-rating",
+    term: "IP rating",
+    full: "Ingress protection rating",
+    definition: "A two-digit code from a standard test. The first digit is protection against dust, the second against water: IP68 means dust-tight and survives immersion to a depth and time the maker states.",
+    whyYouCare: "It tells you how safe the phone is from rain, spills, pools and beach sand. It is the maker's own lab result for a new phone, and seals can wear with age.",
+  },
+  {
+    id: "nits",
+    term: "Nits",
+    full: "Candela per square metre",
+    definition: "The unit of screen brightness. A peak figure is the brightest the screen gets in a small bright patch for a short moment; a typical-use figure is much lower.",
+    whyYouCare: "More nits means you can read the screen in direct sun. Compare peak figures with peak figures only, and remember that makers state them for brief moments, not for a whole afternoon outdoors.",
+  },
 ];
 
 export const glossaryById = Object.fromEntries(glossary.map((g) => [g.id, g]));

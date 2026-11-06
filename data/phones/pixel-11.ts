@@ -217,6 +217,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Published 2026-08-21. Camera 154 (29th in the global ranking); Photo 161; Video 142.",
     },
+    {
+      id: "google-store-pixel-11-page",
+      name: "Google Store US — Pixel 11 product page (pictures, viewed)",
+      publisher: "Google",
+      url: "https://store.google.com/us/product/pixel_11?hl=en-US",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout, by looking at the page's pictures of the phone. No figure is taken from it.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -500,15 +509,28 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#C9C3B3",
-    back: "#D9D3C3",
-    backAccent: "#B9B3A3",
-    camera: "generic",
+    frame: "#D4CFE6",
+    back: "#B7BAD6",
+    backAccent: "#9A9DC0",
+    rear: {
+      shape: "pill", anchor: "top-center", dx: 0, dy: 0.09, w: 0.86, h: 0.15, radius: 0.5,
+      glass: { x: 0.03, y: 0.1, w: 0.94, h: 0.8, radius: 0.5 },
+      lenses: [
+        { x: 0.2, y: 0.5, r: 0.04, ring: "bare" },
+        { x: 0.44, y: 0.5, r: 0.04, ring: "bare" },
+        { x: 0.66, y: 0.5, r: 0.04, ring: "bare" },
+      ],
+      extras: [{ kind: "flash", x: 0.87, y: 0.5, r: 0.035 }],
+    },
     lenses: 3,
     colour: "Frost",
     screen: ["#1E2A1F","#5E7A4E","#C9D8B0"],
-    verified: { lenses: { url: "https://store.google.com/us/product/pixel_11_specs?hl=en-US", checked: "2026-10" }, dims: null, colour: { url: "https://store.google.com/us/product/pixel_11_specs?hl=en-US", checked: "2026-10" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; official dimensions are not in the data, so a default proportion is used.",
+    verified: {
+      lenses: { url: "https://store.google.com/us/product/pixel_11_specs?hl=en-US", checked: "2026-10" },
+      dims: null,
+      colour: { url: "https://store.google.com/us/product/pixel_11?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Colour swatches on the Pixel 11 page, first one selected and labelled Frost: a soft lavender-blue with a lighter metal rim." },
+      layout: { url: "https://store.google.com/us/product/pixel_11?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Frost back, shown straight-on and in the hand: a rounded pill-shaped camera visor with a thin rim across the upper back, black glass holding three faint lenses in a row and one bright round dot at its right end; the G logo sits lower on a plain back." } },
+    note: "Visor size, position and lens spacing are estimated by eye from Google's pictures, some taken at an angle; the bright dot is drawn as a flash but Google does not label it. The front cutout, corner radius and side keys were not clearly seen and are not drawn. Official dimensions are not in the data, so a default proportion is used.",
   },
 };
 

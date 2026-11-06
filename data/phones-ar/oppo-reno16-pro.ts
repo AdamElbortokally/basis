@@ -38,6 +38,8 @@ export const text: PhoneTextAr = {
     "60/90/120/144Hz («144Hz يعمل فقط في بعض سيناريوهات الألعاب»)",
   "1,190 nits in auto mode; 1,298 nits on a 10% patch":
     "1,190 nits في الوضع التلقائي؛ 1,298 nits على رقعة 10%",
+  "151.21 x 72.42 x 8.36 mm (Pop White; 8.20 mm in Starlight Black)":
+    "151.21 × 72.42 × 8.36 ملم (Pop White؛ 8.20 ملم في Starlight Black)",
   "About 191 g (Pop White)":
     "نحو 191 غ (Pop White)",
   "IP69K (OPPO); GSMArena lists IP66/IP68/IP69/IP69K":

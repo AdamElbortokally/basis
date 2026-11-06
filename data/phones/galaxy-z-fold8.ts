@@ -60,6 +60,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-us-product-page",
+      name: "Samsung US - Galaxy Z Fold8 product page (closed back, cover screen and colour pictures, viewed)",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/us/smartphones/galaxy-z-fold8/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout and colour, by looking at the hero picture (closed Lavender phone from the back) and the cover-screen picture. No figure is taken from it.",
+    },
+    {
       id: "samsung-newsroom-us",
       name: "Samsung Newsroom US — Galaxy Z Fold8 Ultra, Fold8 and Flip8: foldables, perfected for every way of living",
       publisher: "Samsung",
@@ -437,18 +446,31 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#3A3C42",
-    back: "#2B2D33",
-    backAccent: "#45484F",
-    camera: "generic",
+    frame: "#A99BC9",
+    back: "#BDB0DA",
+    backAccent: "#8F82B3",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.08, dy: 0.05, w: 0.26, h: 0.3,
+      lenses: [
+        { x: 0.5, y: 0.23, r: 0.1, ring: "double" },
+        { x: 0.5, y: 0.59, r: 0.1, ring: "double" },
+      ],
+      extras: [
+        { kind: "flash", x: 0.5, y: 0.87, r: 0.03 },
+      ],
+    },
+    body: { radius: 0.07, bezel: 0.02, edge: "flat" },
+    cover: { face: "front", x: 0.04, y: 0.03, w: 0.92, h: 0.94, radius: 0.06, front: { style: "punch-hole", x: 0.5, w: 0.04 } },
     lenses: 2,
     form: "fold",
     dims: { h: 123.9, w: 161.4, d: 4.5 },
     folded: { h: 123.9, w: 81.9, d: 9.7 },
-    colour: "Graphite",
+    colour: "Lavender",
     screen: ["#101218","#3C4A66","#C7D2E6"],
-    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/sa_en/smartphones/galaxy-z-fold8/", checked: "2026-11-04" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; hinge and cover-screen placement follow a generic fold form, not an official drawing.",
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-z-fold8-ultra-fold8-flip8-foldables-perfected-every-way-of-living/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/us/smartphones/galaxy-z-fold8/", checked: "2026-11-05", method: "visual", seen: "The page's picture descriptions list Lavender, Graphite, Cream and Pistachio; the hero shows the closed phone in Lavender." },
+      layout: { url: "https://www.samsung.com/us/smartphones/galaxy-z-fold8/", checked: "2026-11-05", method: "visual", seen: "Hero closed back view: a raised capsule at the upper left holding two large round lenses stacked, with a small flash dot below them inside the capsule; the cover-screen picture shows a large cover screen with thin bezels and a centred punch-hole camera at the top." },
+      body: { url: "https://www.samsung.com/us/smartphones/galaxy-z-fold8/", checked: "2026-11-05", method: "visual", seen: "Flat metal frame, moderately rounded corners; the closed phone is a thick slab. Estimated by eye from a hand-held, slightly angled picture." } },
+    note: "Rear module, cover screen and body were checked by looking at the pictures on Samsung's US Galaxy Z Fold8 product page (2026-11-05, visual) and drawn as original art; fractions are estimated by eye from slightly angled pictures and the exact hex is approximate (the data previously named Graphite). The inner (unfolded) screen and its camera were not seen, so no cutout is drawn there. Side keys are not drawn.",
   },
 };
 

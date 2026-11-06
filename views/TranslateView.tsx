@@ -19,7 +19,7 @@ function buildStats(): TranslatorStats {
   for (const key of FACTOR_KEYS) {
     const vals = phones.map((p) => counted(p, key)).filter((v) => v !== null);
     if (FACTORS[key].rubric.kind === "numeric") numeric[key] = (vals as number[]).sort((a, b) => a - b);
-    else levels[key] = (vals as string[]).reduce<Record<string, number>>((o, v) => ({ ...o, [v]: (o[v] ?? 0) + 1 }), {});
+    else if (FACTORS[key].rubric.kind === "levels") levels[key] = (vals as string[]).reduce<Record<string, number>>((o, v) => ({ ...o, [v]: (o[v] ?? 0) + 1 }), {});
   }
   const chips: TranslatorStats["chips"] = {};
   for (const p of phones) {

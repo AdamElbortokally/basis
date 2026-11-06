@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { BEST_AREAS, BEST_PAGES, MIN_RANKED, ranksOf } from "../lib/best-for.ts";
 import { bestForMeta } from "../lib/best-for-meta.ts";
 import { phones } from "../lib/phones.ts";
-import { scorePhone } from "../lib/scoring.ts";
+import { scorePhone, trust } from "../lib/scoring.ts";
 
 assert.ok(BEST_PAGES.length >= BEST_AREAS.length, "every area has an all-prices page");
 for (const area of BEST_AREAS) assert.ok(BEST_PAGES.some((p) => p.area.slug === area.slug && !p.tier), `${area.slug}: all-prices page exists`);
@@ -21,9 +21,12 @@ for (const page of BEST_PAGES) {
     const g = scorePhone(r.phone, "market").groups[page.area.group];
     assert.equal(g.provisional, false, `${page.path}: ${r.phone.identity.slug} is provisional`);
     assert.equal(r.score, g.confident, `${page.path}: score comes from lib/scoring.ts`);
-    if (i) assert.ok(ranked[i - 1].score >= r.score, `${page.path}: not sorted`);
+    // Sorted by the adjusted score (thin evidence pulled towards the median); first place never goes to a thin score.
+    if (i > 1) assert.ok(ranked[i - 1].adjusted >= r.adjusted - 1e-9, `${page.path}: not sorted`);
+    if (trust(r.group) === 1) assert.equal(r.adjusted, r.score, `${page.path}: a fully trusted score ranks as shown`);
     if (page.tier) assert.ok(page.tier.test(r.phone.pricing.launchPriceUSD), `${page.path}: ${r.phone.identity.slug} is outside the price range`);
   }
+  if (ranked.some((r) => !r.group.thin)) assert.equal(ranked[0].group.thin, false, `${page.path}: #1 must not be a thin score`);
   for (const u of unranked) assert.equal(scorePhone(u.phone, "market").groups[page.area.group].confident, null, `${page.path}: ${u.phone.identity.slug} should rank`);
 
   for (const locale of ["en", "ar"] as const) {

@@ -7,7 +7,7 @@ import { pageMeta } from "../lib/meta.ts";
 import { DROP_SHOW_DAYS } from "../lib/prices.ts";
 import { rich } from "../lib/rich.tsx";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
-import { CLASS_CPU_FLOORS, CLASS_PRICE_LIMITS, MIN_COVERAGE } from "../lib/scoring.ts";
+import { CLASS_CPU_FLOORS, CLASS_PRICE_LIMITS, MIN_COVERAGE, valueModel } from "../lib/scoring.ts";
 import { PRIORITY_IDS } from "../lib/types.ts";
 
 export const methodologyMeta = (locale: Locale) =>
@@ -51,6 +51,7 @@ function Step({ n, title, children }: { n: string; title: string; children: Reac
 export function MethodologyView({ locale }: { locale: Locale }) {
   const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
   const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+  const model = valueModel();
   return (
     <>
       <BreadcrumbLd locale={locale} trail={["/methodology/"]} />
@@ -83,7 +84,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
             {rich(locale, "{b} Category score = Σ(weight × rating) ÷ Σ(weights of evidenced factors).", { b: <b>{T("Weight and average.")}</b> })}
           </li>
           <li>
-            {rich(locale, "{b} Evidence coverage = evidenced weight ÷ total weight. It sits next to every score.", { b: <b>{T("Report coverage.")}</b> })}
+            {rich(locale, "{b} Evidence coverage = evidenced weight ÷ total weight (base weights; an optional factor counts only once evidenced). It sits next to every score.", { b: <b>{T("Report coverage.")}</b> })}
           </li>
         </ol>
         <p>
@@ -113,26 +114,34 @@ export function MethodologyView({ locale }: { locale: Locale }) {
             "A phone page says “Listed on the official [brand] store in Egypt” (or Saudi Arabia) only when Basis checks that brand's own store page for the phone there, with the date of the last price read. Otherwise it says Basis has not found an official listing, which doesn't mean the phone isn't sold there: many phones reach shops through distributors and carriers, and Basis only reads official brand stores. Find my phone can be limited to listed phones.",
           )}
         </p>
-        <h3 id="local-value">{T("Value at local prices")}</h3>
+        <h3 id="local-value">{T("Value, and Value at local prices")}</h3>
         <p>
           {rich(
             locale,
-            "Best by budget also ranks phones by {formula}. The price is the cheapest configuration in stock on the brand's official store in that country, from the dated price check above; the overall score is the full-market one, so phones from different price ranges are measured on the same scale, and it leaves out the Value area, so the price isn't counted twice. A phone needs a current official price and a full overall score (every use case at {min}% evidence or more) to be ranked.",
-            {
-              formula: <b>{T("overall score ÷ (price ÷ 10,000 EGP), or ÷ (price ÷ 1,000 SAR)")}</b>,
-              min: String(MIN_COVERAGE),
-            },
+            "{what} Cheap is not good value: the cheapest phones used to score best, although a better phone almost always costs more. Value now asks how much more (or less) a phone delivers than its price typically buys. Basis fits a straight line through ln(price) and overall score across every phone that has a launch price and a full overall score ({n} today); that line is what a price “typically buys”. A phone's Value is 5 + 2 × (its overall score − the line at its price), kept between 0 and 10. So 5 is fair, 6 means half a point above the line, 8 means one and a half points above it, and it is never a measure of how cheap the phone is. The line is refitted at every build, and each phone is judged against the line fitted without it, so it cannot help set its own standard. A phone with no launch price, or no full overall score, has Value pending.",
+            { what: <b>{T("Value is relative to the price, not the price itself.")}</b>, n: String(model.n) },
           )}
         </p>
         <p>
           {T(
-            "Its limits: the ratio rewards cheapness in a straight line, so a phone with half the score at a third of the price comes first — more points per pound, not a better phone. It only covers brands whose official store Basis reads, not shops or carriers, so it is not the whole market. The listed store price is used; trade-in, bank and installment offers are not. Egypt and Saudi Arabia use different amounts and taxes, so their figures can't be compared with each other. The ranking is not a score and changes no score.",
+            "Best by budget ranks phones by the same Value at what you would actually pay: the cheapest configuration in stock on the brand's official store in that country, from the dated price check above, converted to dollars at the dated rate. Local shop prices are usually higher than US launch prices and the line is fitted on launch prices, so most phones read lower there than in their Value score. A phone needs a current official price and a full overall score (every use case at {min}% evidence or more) to be ranked.",
+            { min: String(MIN_COVERAGE) },
           )}
         </p>
-        <h3 id="price-classes">{T("Scored against phones at a similar price")}</h3>
         <p>
           {T(
-            "A $300 phone shouldn't read as a failure because it isn't a $1,300 flagship. So a phone's own page rates it against phones in its price class: under {a}, {a}–{b}, {c}–{d}, and {e} and up, by launch price. A phone with no official price is placed by its measured Geekbench 6 multi-core score, next to priced phones with similar chips ({floors} points are the lower edges of the top three classes).",
+            "Its limits: the line is only as good as the catalogue it is fitted on (a small set of phones, so one new phone can move every Value by a little), it assumes the overall score is what you are buying, and it only covers brands whose official store Basis reads, not shops or carriers. The listed store price is used; trade-in, bank and installment offers are not. Egypt and Saudi Arabia have different taxes, so their figures can't be compared with each other. The ranking is not a score and changes no score.",
+          )}
+        </p>
+        <h3 id="price-classes">{T("One scale everywhere, plus a read among phones at its price")}</h3>
+        <p>
+          {T(
+            "Every headline score on Basis (a phone's page, cards, the library, comparisons, Best, Find my phone, Ask Basis and the home tour) is on one whole-market scale, so a phone has one number wherever you meet it. A $334 phone is not shown as 7/10 on its own page and 3/10 in a comparison.",
+          )}
+        </p>
+        <p>
+          {T(
+            "A $300 phone should still not read as a failure for not being a $1,300 flagship, so a phone's page adds a second, clearly labelled line: “Among phones at its price”. That is its overall score with the 10/10 mark moved to what the best phones in its price class reach (under {a}, {a}–{b}, {c}–{d}, and {e} and up, by launch price; a phone with no official price is placed by its measured Geekbench 6 multi-core score, where {floors} points are the lower edges of the top three classes), and its rank among the phones in that class that have an overall score. It never replaces the headline number and nothing is ranked or compared with it.",
             {
               a: usd(CLASS_PRICE_LIMITS[0][1]),
               b: usd(CLASS_PRICE_LIMITS[1][1] - 1),
@@ -141,16 +150,6 @@ export function MethodologyView({ locale }: { locale: Locale }) {
               e: usd(CLASS_PRICE_LIMITS[2][1]),
               floors: CLASS_CPU_FLOORS.map(([, f]) => f.toLocaleString("en-US")).join(locale === "ar" ? "، " : ", "),
             },
-          )}
-        </p>
-        <p>
-          {T(
-            "Within a class, the same factors and weights apply. Only the 10/10 mark moves for hardware that is out of reach at that price: for example, 4K at 60fps rates 10 for a mid-range phone, where 120fps is needed at the top. Where the mark moves, the calculation panel says so. Nothing else changes, and a missing feature still rates as missing.",
-          )}
-        </p>
-        <p>
-          {T(
-            "Comparisons of two phones from different classes, and Find my phone, use the full-market scale, because they rank phones against each other. That is why a phone can read 6/10 on its own page and lower next to a flagship.",
           )}
         </p>
       </Step>
@@ -191,13 +190,25 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         <p>
           {rich(
             locale,
-            "Read the two numbers together: the score says how good the evidence looks; coverage says how much evidence there is. Because pending factors are dropped rather than guessed, a thinly evidenced score can look better than it is. So below 60% coverage a score is marked {provisional}: it is still shown, but it is not used to rank phones in Find my phone, to name a winner in a comparison, or to build the overall score. The overall score is only given when all five use cases reach 60%. When sources or regions disagree — battery capacity often differs between China and global models — both figures are shown and the note says which one is scored (for capacity, the lower one).",
+            "Read the two numbers together: the score says how good the evidence looks; coverage says how much evidence there is. Because pending factors are dropped rather than guessed, a thinly evidenced score can look better than it is. So below 60% coverage a score is marked {provisional}: it is still shown, but it cannot name a winner in a comparison or build the overall score. The overall score is only given when all five use cases reach 60%. When sources or regions disagree — battery capacity often differs between China and global models — both figures are shown and the note says which one is scored (for capacity, the lower one).",
             { provisional: <b>{T("provisional")}</b> },
           )}
         </p>
         <p>
+          {rich(
+            locale,
+            "A score can also be {thin}: a group with three or more factors that has fewer than three of them evidenced (for example Video from the frame rate and log formats alone, without an independent video test). It is labelled “based on N of M factors” wherever it appears and still counts in the overall, but it can never decide anything by itself: it cannot name a comparison winner, be a phone's top use case or take first place on a Best page, and a phone needs at least four of its five areas on solid evidence to hold a best-pick title.",
+            { thin: <b>{T("thin")}</b> },
+          )}
+        </p>
+        <p>
           {T(
-            "Find my phone excludes priorities without enough evidence and says so, and ranks phones with complete evidence for your priorities ahead of phones without it.",
+            "Where a measurement stands in for another, the stand-in only steps up while the measurement is missing: battery capacity is 10% of Battery beside a measured endurance result (the endurance test already reflects the cell) and 40% when there is none. Coverage is always counted on the base weights, so a stand-in never makes a score look better evidenced. Extra factors, such as the IP rating and peak brightness, are optional: they add weight only once a phone's figure is evidenced, and change nothing while pending.",
+          )}
+        </p>
+        <p>
+          {T(
+            "Find my phone ranks with the displayed scores, except that a thinly or partly evidenced area is pulled towards the typical phone (the market median for that area) by how little evidence stands behind it: full trust at 80% coverage and three evidenced factors, in proportion below that. An area with no score at all counts as 0, and an area nobody has evidence for (AI today) is left out of every phone's fit; if that is all you ask for, Basis says so instead of listing phones. The scores you see are never changed by this, and the % shown is computed from the same counted scores, so it always agrees with the order.",
           )}
         </p>
       </Step>
@@ -237,7 +248,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
                       <small>{factorMeaning(locale, f.key)}</small>
                       <LearnMore k={f.key} locale={locale} />
                     </td>
-                    <td className="num">{f.weight}%</td>
+                    <td className="num">{f.optional ? "+" : ""}{f.weight}%{f.weightWithout ? <small>{T("{w}% while {factor} is not measured", { w: f.weightWithout.weight, factor: factorName(locale, f.weightWithout.key) })}</small> : null}{f.optional ? <small>{T("optional: adds weight only once evidenced")}</small> : null}</td>
                     <td>
                       {rubricNote(locale, f.key)}
                       {(() => {
@@ -262,7 +273,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         </h3>
         <p>
           {T(
-            "Every number is rated by how close it comes to a fixed 10/10 mark. Marks for feature levels (such as video formats) are the top level of the scale.",
+            "Every number is rated by how close it comes to a fixed 10/10 mark. Marks for feature levels (such as video formats) are the top level of the scale. For measured figures the mark sits a little (about 5 to 10%) above the best result measured so far, so the best phone reads near 9 and has room to be beaten; the exceptions are real ceilings (a 5× telephoto, 4K at 120 fps, wireless charging at 50 W, a refresh rate of 144 Hz, 100% stable performance, a 1-inch sensor), where reaching the mark is leading.",
           )}
         </p>
         <div className="table-wrap" tabIndex={0} role="region" aria-label={T("10/10 anchors by factor")}>
@@ -298,7 +309,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         <p className="fine-print">
           {rich(
             locale,
-            "Value is price-based: it rates the launch price in US dollars. When a phone had no US launch, Basis uses the brand's own official launch price in another currency (never a store price), converts it at a stated, dated rate and labels it “converted”. Find Value next to the other scores rather than as a verdict on its own. See also the {sources}.",
+            "Value compares a phone with what its US launch price typically buys, not with how cheap it is. When a phone had no US launch, Basis uses the brand's own official launch price in another currency (never a store price), converts it at a stated, dated rate and labels it “converted”. Read Value next to the other scores rather than as a verdict on its own. See also the {sources}.",
             {
               sources: (
                 <a className="text-link" href={href(locale, "/sources/")}>

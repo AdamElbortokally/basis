@@ -5,10 +5,12 @@ import { useEffect, useState } from "react";
 import { LOCALE_META, href, otherPath, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { NAV } from "../lib/site.ts";
+import type { FeatureGroupId, FeatureItem } from "../lib/features.ts";
+import { ExploreMenu } from "./ExploreMenu.tsx";
 import { CountrySwitch } from "./CountrySwitch.tsx";
 import { ThemeSwitch } from "./ThemeSwitch.tsx";
 
-export function Header() {
+export function Header({ features, groups }: { features: FeatureItem[]; groups: { id: FeatureGroupId; label: string; intro: string }[] }) {
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const path = usePathname() || "/";
@@ -28,6 +30,7 @@ export function Header() {
             {t(locale, n.label)}
           </a>
         ))}
+        <ExploreMenu items={features} groups={groups} onNavigate={() => setOpen(false)} />
       </nav>
       <div className="header-tools">
         <a className="lang-switch" href={other.path} hrefLang={LOCALE_META[other.locale].lang} lang={LOCALE_META[other.locale].lang}>

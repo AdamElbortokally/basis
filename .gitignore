@@ -6,3 +6,5 @@ next-env.d.ts
 out-portable
 public/data
 scripts/shots/
+app/styles.generated.css
+app/styles-ar.generated.css

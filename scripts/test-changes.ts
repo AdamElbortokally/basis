@@ -28,27 +28,27 @@ const method = (date: string, rows: Record<string, [number | null, number | null
 const log = (...entries: ChangeEntry[]) => entries.map((entry, i) => ({ entry, id: `e${i}` }));
 
 test("history starts at a pending new phone and follows real overall moves", () => {
-  const h = scoreHistory(log(added("2026-10-25", "a", null), evidence("2026-11-03", "a", null, 8)), "a");
+  const h = scoreHistory(log(added("2026-10-25", "a", null), evidence("2026-11-03", "a", null, 8)), "a", []);
   assert.deepEqual(h.map((p) => [p.date, p.overall]), [["2026-10-25", null], ["2026-11-03", 8]]);
   assert.deepEqual(h.map((p) => p.id), ["e0", "e1"]);
 });
 
 test("history ignores other phones, removed entries and changes that leave the overall alone", () => {
   const l = log(added("2026-10-23", "a", 7), added("2026-10-23", "b", 5), { type: "evidence", date: "2026-10-24", phone: "a", name: "a", factors: [], scores: [{ field: "gaming", from: 1, to: 2 }] }, evidence("2026-10-25", "a", 7, 7.4));
-  assert.deepEqual(scoreHistory(l, "a").map((p) => p.overall), [7, 7.4]);
-  assert.deepEqual(scoreHistory(l, "b"), []);
+  assert.deepEqual(scoreHistory(l, "a", []).map((p) => p.overall), [7, 7.4]);
+  assert.deepEqual(scoreHistory(l, "b", []), []);
 });
 
 test("history uses method entries for the phone's own move, and can fall back to pending", () => {
   const l = log(added("2026-10-23", "a", 7), method("2026-10-24", { a: [7, 6.5], b: [4, 5] }), evidence("2026-10-25", "a", 6.5, null));
-  assert.deepEqual(scoreHistory(l, "a").map((p) => p.overall), [7, 6.5, null]);
-  assert.equal(scoreHistory(l, "a")[1].entry.type, "method");
+  assert.deepEqual(scoreHistory(l, "a", []).map((p) => p.overall), [7, 6.5, null]);
+  assert.equal(scoreHistory(l, "a", [])[1].entry.type, "method");
 });
 
 test("one point, or none, is not a history", () => {
-  assert.deepEqual(scoreHistory(log(added("2026-10-23", "a", 7)), "a"), []);
-  assert.deepEqual(scoreHistory([], "a"), []);
-  assert.deepEqual(scoreHistory(log(added("2026-10-23", "a", null)), "a"), []);
+  assert.deepEqual(scoreHistory(log(added("2026-10-23", "a", 7)), "a", []), []);
+  assert.deepEqual(scoreHistory([], "a", []), []);
+  assert.deepEqual(scoreHistory(log(added("2026-10-23", "a", null)), "a", []), []);
 });
 
 test("the real log gives only dated, ordered points, each backed by a logged overall move", () => {
@@ -109,3 +109,11 @@ test("a feed for an unknown phone is an error, not an empty feed", () => {
 });
 
 console.log(`✓ changes: ${n} tests passed`);
+
+// Scale break: a history starts at the latest method change that changed what the number means.
+{
+  const e = (date: string, to: number): { entry: ChangeEntry; id: string } => ({ entry: { type: "evidence", date, phone: "a", name: "A", scores: [{ field: "overall", from: null, to }], evidence: [] } as unknown as ChangeEntry, id: date });
+  const l = [e("2026-10-25", 7.1), e("2026-11-05", 2.4), e("2026-11-20", 2.9)];
+  assert.deepEqual(scoreHistory(l, "a").map((p) => p.overall), [2.4, 2.9]);
+  assert.deepEqual(scoreHistory([e("2026-10-25", 7.1), e("2026-11-05", 2.4)], "a"), []);
+}

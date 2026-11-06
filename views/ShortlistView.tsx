@@ -21,7 +21,7 @@ export const shortlistMeta = (locale: Locale): Metadata => ({ ...pageMeta(locale
 export function ShortlistView({ locale }: { locale: Locale }) {
   const rows: ShortlistRow[] = phones.map((raw) => {
     const p = localizePhone(raw, locale);
-    const s = scorePhone(p, "class");
+    const s = scorePhone(p);
     return {
       slug: p.identity.slug,
       name: p.identity.model,
@@ -38,7 +38,7 @@ export function ShortlistView({ locale }: { locale: Locale }) {
           </p>
           <p className="assess">
             <b>{s.overall?.toFixed(1) ?? "—"}</b> {t(locale, "overall")} · {assessment(locale, s.overall, s)}
-            <small className="scale-note">{scaleLabel(locale, s.inClass)}</small>
+            <small className="scale-note">{scaleLabel(locale)}</small>
           </p>
           <ul className="shortlist-areas" aria-label={t(locale, "Scores by area")}>
             {CATEGORY_IDS.map((c) => (

@@ -4,11 +4,7 @@ import type { ReactNode } from "react";
 import { SiteShell } from "../../components/SiteShell.tsx";
 import { siteShare } from "../../lib/meta.ts";
 import { SITE } from "../../lib/site.ts";
-import "../reference.css";
-import "../globals.css";
-import "../themes.css";
-import "../score-visuals.css";
-import "../rtl.css";
+import "../styles-ar.generated.css";
 
 // Arabic faces matched to IBM Plex: Plex Sans Arabic for text and Noto Naskh Arabic for headings.
 // Both include Latin glyph fallbacks through the CSS stacks, and are self-hosted like the English fonts.

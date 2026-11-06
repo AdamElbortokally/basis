@@ -112,6 +112,15 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
     },
+    {
+      id: "apple-iphone-17e-page",
+      name: "Apple — iPhone 17e product page (pictures, viewed)",
+      publisher: "Apple",
+      url: "https://www.apple.com/iphone-17e/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout, by looking at the page's pictures of the phone. No figure is taken from it.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -413,13 +422,28 @@ const phone: PhoneData = {
     frame: "#E6D9DA",
     back: "#F1E4E4",
     backAccent: "#D9C2C4",
-    camera: "generic",
+    rear: {
+      shape: "none", anchor: "top-left", dx: 0, dy: 0, w: 0.5, h: 0.18,
+      lenses: [{ x: 0.38, y: 0.5, r: 0.103, ring: "single" }],
+      extras: [
+        { kind: "sensor", x: 0.69, y: 0.5, r: 0.012 },
+        { kind: "flash", x: 0.84, y: 0.5, r: 0.026 },
+      ],
+    },
+    front: { style: "notch", x: 0.5, w: 0.42, h: 0.085 },
+    body: { radius: 0.11, bezel: 0.04, keys: [{ side: "left", y: 0.213, len: 0.045 }, { side: "left", y: 0.31, len: 0.073 }, { side: "left", y: 0.41, len: 0.075 }, { side: "right", y: 0.36, len: 0.12 }] },
     lenses: 1,
     dims: { h: 146.7, w: 71.5, d: 7.8 },
     colour: "Soft Pink",
     screen: ["#3A1F2B","#B76E86","#F3D6DE"],
-    verified: { lenses: { url: "https://www.apple.com/iphone-17e/specs/", checked: "2026-11-04" }, dims: { url: "https://www.apple.com/iphone-17e/specs/", checked: "2026-11-04" }, colour: { url: "https://www.apple.com/iphone-17e/specs/", checked: "2026-11-04" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
+    verified: {
+      lenses: { url: "https://www.apple.com/iphone-17e/specs/", checked: "2026-11-04" },
+      dims: { url: "https://www.apple.com/iphone-17e/specs/", checked: "2026-11-04" },
+      colour: { url: "https://www.apple.com/iphone-17e/specs/", checked: "2026-11-04" },
+      layout: { url: "https://www.apple.com/iphone-17e/", checked: "2026-11-05", method: "visual", seen: "Soft Pink back beside the front: a single large ringed lens at the top left with no raised plate, a small grey dot and a round flash to its right, smooth pale back with the logo lower down." },
+      front: { url: "https://www.apple.com/iphone-17e/", checked: "2026-11-05", method: "visual", seen: "Front view: a wide notch (not a Dynamic Island) centred at the top of the screen, with a thick black bezel and rounded corners." },
+      body: { url: "https://www.apple.com/iphone-17e/", checked: "2026-11-05", method: "visual", seen: "Three keys on the left edge (a short Action button then two long volume keys) and one long key on the right; corner radius and bezel estimated by eye from the picture." } },
+    note: "Values are estimated by eye from Apple's pictures. Edge shape and back finish were not clear enough to state, so they are not drawn.",
   },
 };
 

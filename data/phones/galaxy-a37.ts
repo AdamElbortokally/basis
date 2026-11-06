@@ -63,6 +63,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-us-product-page",
+      name: "Samsung US - Galaxy A37 5G product page (back, front and colour pictures, viewed)",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/us/smartphones/galaxy-a37-5g/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout and colour, by looking at the hero picture (Awesome Lavender and Awesome Charcoal, back and front). No figure is taken from it.",
+    },
+    {
       id: "samsung-newsroom-us",
       name: "Samsung Newsroom US — Samsung unveils Galaxy A57 5G and Galaxy A37 5G",
       publisher: "Samsung",
@@ -427,15 +436,31 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#7C8288",
-    back: "#A3A8AD",
-    backAccent: "#8A9096",
-    camera: "generic",
+    frame: "#B6A6D4",
+    back: "#C3B4DE",
+    backAccent: "#9C8CC0",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.065, dy: 0.057, w: 0.26, h: 0.286,
+      lenses: [
+        { x: 0.5, y: 0.19, r: 0.086, ring: "single" },
+        { x: 0.5, y: 0.5, r: 0.086, ring: "single" },
+        { x: 0.5, y: 0.8, r: 0.086, ring: "single" },
+      ],
+      extras: [
+        { kind: "flash", x: 1.27, y: 0.32, r: 0.029 },
+      ],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.04 },
+    body: { radius: 0.09, bezel: 0.035, edge: "flat" },
     lenses: 3,
     dims: { h: 162.9, w: 78.2, d: 7.4 },
+    colour: "Awesome Lavender",
     screen: ["#141A2B","#5A5E9A","#C9C3EA"],
-    verified: { lenses: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-galaxy-a37-5g-pro-level-features-awesome-price/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-galaxy-a37-5g-pro-level-features-awesome-price/", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-galaxy-a37-5g-pro-level-features-awesome-price/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-galaxy-a37-5g-pro-level-features-awesome-price/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/us/smartphones/galaxy-a37-5g/", checked: "2026-11-05", method: "visual", seen: "The page's picture descriptions name Awesome Lavender and Awesome Charcoal; the hero shows the lavender phone (a soft purple) first." },
+      layout: { url: "https://www.samsung.com/us/smartphones/galaxy-a37-5g/", checked: "2026-11-05", method: "visual", seen: "Hero back view of the charcoal phone: a tall raised pill outline near the top left with three round lenses stacked in a column, and a small flash dot to the right of the top lens." },
+      front: { url: "https://www.samsung.com/us/smartphones/galaxy-a37-5g/", checked: "2026-11-05", method: "visual", seen: "Hero front view: one small round punch-hole camera centred at the top of a flat screen with thin bezels." },
+      body: { url: "https://www.samsung.com/us/smartphones/galaxy-a37-5g/", checked: "2026-11-05", method: "visual", seen: "Rounded corners and a flat frame with thin bezels; corner radius and bezel estimated by eye. Side keys not drawn." } },
+    note: "Layout, front camera, body and colour were checked by looking at the hero picture on Samsung's US Galaxy A37 5G product page (2026-11-05, visual) and drawn as original art; fractions are estimated by eye and the exact hex is approximate. Side keys are not drawn.",
   },
 };
 

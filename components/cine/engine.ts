@@ -15,6 +15,13 @@
 //   - easing is in milliseconds, not per frame, so motion feels the same at any frame rate; drawing is capped (~60/s on a 120 Hz screen);
 //   - scroll geometry is measured on resize, not on every scroll event;
 //   - on a device that can't keep up it steps down: resolution first, then bloom, then particles and grid, then 30 fps.
+//
+// Themes: the stage has three palettes (light = Paper, dark, navy; PAL below, the one place they are defined). The active one
+// follows <html data-theme>, which the early script in <head> sets before paint and the theme dots / system scheme change later.
+// A change is tweened over ~400 ms by swapping uniforms (fog, lights, particles, grid, bloom, grade) on the existing scene; only
+// the few themed canvas textures (cards, lock screen, labels) are redrawn, one per frame. The CSS side is the block at the end of app/themes.css.
+// Light has no bloom, no additive glow (soft contact shadows instead), and the grade's filmic curve is bypassed (uTone 0) so the
+// stage background equals the page's paper exactly.
 import * as THREE from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
@@ -254,11 +261,47 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
   renderer.toneMappingExposure = 1.05;
   renderer.outputEncoding = THREE.sRGBEncoding;
   const SAGE = 0xa8c9a0,
-    AMBER = 0xf2b36b,
-    INK = 0x0a100e;
+    AMBER = 0xf2b36b;
+  /* ---------- palettes (num = tweened numbers, col = tweened colours, ui = colours baked into canvas textures) ---------- */
+  const NUM_DARK = { fogNear: 12, fogFar: 46, gridO: 0.13, keyI: 0.9, hemiI: 0.35, rimI: 0.5, fillI: 0.35, dustGlowO: 0.5, dustInkO: 0, dustAmberO: 0, halo: 1, poolGlow: 1, poolShadow: 0, bloom: 0.32, exp: 1, tone: 1, vig: 0.5, grain: 0.03, glassO: 0.12, streak: 0.16, lineK: 1 };
+  const COL_DARK = { bg: 0x0a100e, sage: 0xa8c9a0, amber: 0xf2b36b, grid: 0xa8c9a0, key: 0xfff1dc, hemiSky: 0xcfe8d0, hemiGround: 0x0a100e, rim: 0xf2b36b, fill: 0xa8c9a0, dustGlow: 0xa8c9a0, dustInk: 0x2d5f4b, dustAmber: 0xb4690f, plate: 0x14201b, frame: 0x9fb4a6, glass: 0xd6eadb, shadow: 0x0a100e };
+  const UI_DARK = { card: "rgba(12,22,18,.97)", edge1: "rgba(168,201,160,.6)", edge2: "rgba(242,179,107,.7)", mono: "#93a39a", head1: "#a8c9a0", head2: "#f2b36b", desc: "#c8d3ca", label: "#e8eee3", s0: "#1d3a31", s1: "#0f1f1a", s2: "#1a1610", glow: "rgba(242,179,107,.55)", lockSub: "#a8c9a0", ringEnd: "#0a100e" };
+  const PAL = {
+    dark: { light: false, env: "dark", num: NUM_DARK, col: COL_DARK, ui: UI_DARK },
+    navy: {
+      light: false,
+      env: "navy",
+      num: { ...NUM_DARK, dustGlowO: 0.55 },
+      col: { ...COL_DARK, bg: 0x08111f, sage: 0x9ccbf0, amber: 0xf4b872, grid: 0x9ccbf0, key: 0xeaf2ff, hemiSky: 0xbcd8f5, hemiGround: 0x08111f, rim: 0xf4b872, fill: 0x9ccbf0, dustGlow: 0x9ccbf0, plate: 0x101d30, frame: 0x9fb0c4, glass: 0xcfe2f5, shadow: 0x08111f },
+      ui: { ...UI_DARK, card: "rgba(9,19,36,.97)", edge1: "rgba(156,203,240,.6)", edge2: "rgba(244,184,114,.7)", mono: "#8fa3bb", head1: "#9ccbf0", head2: "#f4b872", desc: "#c3d0e0", label: "#e6edf6", s0: "#1b3556", s1: "#0d1b30", s2: "#1a1a22", glow: "rgba(244,184,114,.5)", lockSub: "#9ccbf0", ringEnd: "#08111f" },
+    },
+    /* Paper: pale fog equal to the page, deep green and amber edges, ink dust, contact shadows instead of glow, no bloom */
+    light: {
+      light: true,
+      env: "light",
+      num: { fogNear: 12, fogFar: 44, gridO: 0.3, keyI: 0.5, hemiI: 0.3, rimI: 0.2, fillI: 0.15, dustGlowO: 0, dustInkO: 0.5, dustAmberO: 0.55, halo: 0, poolGlow: 0, poolShadow: 1, bloom: 0, exp: 1, tone: 0, vig: 1, grain: 0.018, glassO: 0.2, streak: 0, lineK: 1.15 },
+      col: { bg: 0xf5f3ed, sage: 0x184b3a, amber: 0xb4690f, grid: 0x7d8f84, key: 0xfff6ea, hemiSky: 0xffffff, hemiGround: 0xc7cfc3, rim: 0xf2b36b, fill: 0x9fb8a8, dustGlow: 0xa8c9a0, dustInk: 0x2d5f4b, dustAmber: 0xb4690f, plate: 0xdfe6dc, frame: 0x6f857a, glass: 0x9bb5a6, shadow: 0x184b3a },
+      ui: { card: "rgba(253,252,248,.98)", edge1: "rgba(24,75,58,.55)", edge2: "rgba(154,82,0,.75)", mono: "#55645b", head1: "#184b3a", head2: "#9a5200", desc: "#2c3a33", label: "#14231d", s0: "#2e6b55", s1: "#184b3a", s2: "#3a2a14", glow: "rgba(242,179,107,.6)", lockSub: "#cfe8d0", ringEnd: "#0f2a21" },
+    },
+  };
+  const themeOf = () => {
+    const t = document.documentElement.dataset.theme;
+    return PAL[t] ? t : "dark";
+  };
+  let themeName = themeOf();
+  const UI = () => PAL[themeName].ui;
+  const mkState = (p) => ({ num: { ...p.num }, col: Object.fromEntries(Object.keys(p.col).map((k) => [k, new THREE.Color(p.col[k])])) });
+  const cur = mkState(PAL[themeName]);
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(INK);
-  scene.fog = new THREE.Fog(INK, 12, 46);
+  scene.background = new THREE.Color(cur.col.bg);
+  scene.fog = new THREE.Fog(cur.col.bg, cur.num.fogNear, cur.num.fogFar);
+  const lineMats = [], /* every edge / outline: [material, base opacity, "sage" | "amber"], recoloured with the palette */
+    frameMats = [],
+    glowPools = [],
+    shadowPools = [],
+    halos = [],
+    themedRedraws = [];
+  const regLine = (m, base, kind) => (lineMats.push([m, base, kind]), m);
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 52); /* the fog is solid at 46, so nothing beyond is drawn */
   scene.add(camera);
   let lost = false;
@@ -271,40 +314,54 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
   });
 
   /* reflections: a small studio built from a gradient dome and soft boxes */
-  (function () {
+  /* one baked studio per palette family; the others are built once the page is idle and swapped in mid-tween */
+  const ENVS = {
+    dark: { g: ["#3c5248", "#16221d", "#050907"], boxes: [[18, 6, -12, 10, 10, 0xffffff, 3], [4, 22, 16, 2, 6, 0xf2d9b4, 3], [10, 3, 0, -10, 8, 0xa8c9a0, 3], [5, 14, -18, 0, -8, 0xcfe8d0, 3]] },
+    navy: { g: ["#34506e", "#142237", "#04070d"], boxes: [[18, 6, -12, 10, 10, 0xeaf2ff, 3], [4, 22, 16, 2, 6, 0xf4d9b4, 3], [10, 3, 0, -10, 8, 0x9ccbf0, 3], [5, 14, -18, 0, -8, 0xbcd8f5, 3]] },
+    /* a bright room: soft white boxes on a pale dome, with dark flags so the metal edges keep definition */
+    light: { g: ["#d4ddd3", "#8e9d92", "#39453e"], boxes: [[22, 8, -10, 10, 10, 0xffffff, 1.6], [6, 22, 16, 2, 6, 0xffffff, 1.4], [10, 3, 0, -10, 8, 0xdfe8dc, 1], [5, 16, -19, 0, -6, 0x0c1511, 1], [4, 14, 19, -2, -8, 0x0c1511, 1]] },
+  };
+  const envTex = {};
+  function getEnv(kind) {
+    if (envTex[kind]) return envTex[kind];
+    const spec = ENVS[kind];
     const env = new THREE.Scene();
     const c = document.createElement("canvas");
     c.width = 4;
     c.height = 256;
     const x = c.getContext("2d");
     const g = x.createLinearGradient(0, 0, 0, 256);
-    g.addColorStop(0, "#3c5248");
-    g.addColorStop(0.5, "#16221d");
-    g.addColorStop(1, "#050907");
+    g.addColorStop(0, spec.g[0]);
+    g.addColorStop(0.5, spec.g[1]);
+    g.addColorStop(1, spec.g[2]);
     x.fillStyle = g;
     x.fillRect(0, 0, 4, 256);
     const tex = new THREE.CanvasTexture(c);
     env.add(new THREE.Mesh(new THREE.SphereGeometry(40, 24, 12), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide })));
-    function box(w, h, px, py, pz, col) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(3), side: THREE.DoubleSide }));
-      m.position.set(px, py, pz);
+    spec.boxes.forEach(function (b) {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(b[0], b[1]), new THREE.MeshBasicMaterial({ color: new THREE.Color(b[5]).multiplyScalar(b[6]), side: THREE.DoubleSide }));
+      m.position.set(b[2], b[3], b[4]);
       m.lookAt(0, 0, 0);
       env.add(m);
-    }
-    box(18, 6, -12, 10, 10, 0xffffff);
-    box(4, 22, 16, 2, 6, 0xf2d9b4);
-    box(10, 3, 0, -10, 8, 0xa8c9a0);
-    box(5, 14, -18, 0, -8, 0xcfe8d0);
+    });
     const pm = new THREE.PMREMGenerator(renderer);
-    scene.environment = pm.fromScene(env, 0.03).texture;
+    envTex[kind] = pm.fromScene(env, 0.03).texture;
     pm.dispose();
-  })();
+    env.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) o.material.dispose();
+    });
+    tex.dispose();
+    return envTex[kind];
+  }
+  scene.environment = getEnv(PAL[themeName].env);
   const key = new THREE.DirectionalLight(0xfff1dc, 0.9);
   key.position.set(3, 4, 3);
   key.target.position.set(0, 0, -10);
   camera.add(key);
   camera.add(key.target);
-  scene.add(new THREE.HemisphereLight(0xcfe8d0, 0x0a100e, 0.35));
+  const hemi = new THREE.HemisphereLight(0xcfe8d0, 0x0a100e, 0.35);
+  scene.add(hemi);
 
   function rrShape(w, h, r) {
     const s = new THREE.Shape(),
@@ -338,14 +395,14 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     g.translate(0, 0, -d / 2);
     return g;
   }
-  function addEdges(mesh, op, col) {
-    const e = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 28), new THREE.LineBasicMaterial({ color: col || SAGE, transparent: true, opacity: op }));
+  function addEdges(mesh, op, kind) {
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 28), regLine(new THREE.LineBasicMaterial({ color: SAGE, transparent: true, opacity: op }), op, kind || "sage"));
     mesh.add(e);
     return e;
   }
   const redraws = [];
   const maxAniso = renderer.capabilities.getMaxAnisotropy ? Math.min(4, renderer.capabilities.getMaxAnisotropy()) : 1;
-  function canvasTex(w, h, draw, kk) {
+  function canvasTex(w, h, draw, kk, themed) {
     const k = kk || Q.tex;
     const c = document.createElement("canvas");
     c.width = Math.round(w * k);
@@ -362,6 +419,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     };
     fn();
     redraws.push(fn);
+    if (themed) themedRedraws.push(fn);
     return t;
   }
   if (document.fonts && document.fonts.ready)
@@ -385,20 +443,14 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     stBars = stage(-130),
     stRing = stage(-170);
 
-  /* depth cues */
+  /* depth cues: dust (additive glow on the dark themes, fine ink and amber specks on Paper) and the floor grid */
   let particles = null,
-    grid = null;
+    grid = null,
+    dustGlow = null,
+    dustInk = null,
+    dustAmber = null;
   (function () {
-    const n = QT[2].particles,
-      pos = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 34;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 18;
-      pos[i * 3 + 2] = 18 - Math.random() * 230;
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    g.setDrawRange(0, Q.particles);
+    const n = QT[2].particles;
     const dc = document.createElement("canvas");
     dc.width = dc.height = 64;
     const dx = dc.getContext("2d");
@@ -408,15 +460,32 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     dg.addColorStop(1, "rgba(255,255,255,0)");
     dx.fillStyle = dg;
     dx.fillRect(0, 0, 64, 64);
-    const pmat = new THREE.PointsMaterial({ map: new THREE.CanvasTexture(dc), color: SAGE, size: 0.17, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
-    /* the camera flies through the field, and a speck right at the lens would otherwise grow to cover a large part of the screen */
-    pmat.onBeforeCompile = (sh) => {
-      sh.vertexShader = sh.vertexShader.replace("#include <fog_vertex>", "#include <fog_vertex>\n  gl_PointSize = min(gl_PointSize, 40.0);");
-    };
-    particles = new THREE.Points(g, pmat);
+    const dmap = new THREE.CanvasTexture(dc);
+    function mk(count, blending, size) {
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 34;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 18;
+        pos[i * 3 + 2] = 18 - Math.random() * 230;
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      g.setDrawRange(0, Math.min(count, Math.round((Q.particles * count) / Math.max(1, n))));
+      const pmat = new THREE.PointsMaterial({ map: dmap, color: SAGE, size: size, transparent: true, opacity: 0.5, depthWrite: false, blending: blending, sizeAttenuation: true });
+      /* the camera flies through the field, and a speck right at the lens would otherwise grow to cover a large part of the screen */
+      pmat.onBeforeCompile = (sh) => {
+        sh.vertexShader = sh.vertexShader.replace("#include <fog_vertex>", "#include <fog_vertex>\n  gl_PointSize = min(gl_PointSize, 40.0);");
+      };
+      return new THREE.Points(g, pmat);
+    }
+    dustGlow = mk(n, THREE.AdditiveBlending, 0.17);
+    dustInk = mk(n, THREE.NormalBlending, 0.12);
+    dustAmber = mk(Math.round(n * 0.18), THREE.NormalBlending, 0.14);
+    particles = new THREE.Group();
+    particles.add(dustGlow, dustInk, dustAmber);
     particles.visible = Q.particles > 0;
     scene.add(particles);
-    grid = new THREE.GridHelper(400, 200, SAGE, SAGE);
+    grid = new THREE.GridHelper(400, 200, 0xffffff, 0xffffff);
     grid.position.set(0, -3.1, -110);
     grid.material.transparent = true;
     grid.material.opacity = 0.13;
@@ -441,9 +510,10 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
   const track = (g, mat) => (g.userData.mats.push(mat), mat);
   const trackEdge = (g, e) => (g.userData.edges.push(e), e);
 
+  let glassMat = null;
   (function () {
     const g = mkLayer(0);
-    const m = track(g, new THREE.MeshPhysicalMaterial({ color: 0xd6eadb, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.12, clearcoat: tier > 0 ? 0.6 : 0, clearcoatRoughness: 0.05, envMapIntensity: 0.3, depthWrite: false, side: THREE.DoubleSide, emissive: 0x000000 }));
+    const m = glassMat = track(g, new THREE.MeshPhysicalMaterial({ color: 0xd6eadb, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.12, clearcoat: tier > 0 ? 0.6 : 0, clearcoatRoughness: 0.05, envMapIntensity: 0.3, depthWrite: false, side: THREE.DoubleSide, emissive: 0x000000 }));
     const mesh = new THREE.Mesh(slabGeo(PW, PH, 0.28, 0.02), m);
     g.add(mesh);
     trackEdge(g, addEdges(mesh, 0.6));
@@ -463,13 +533,13 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
         rrPath(c, 0, 0, w, h, 72);
         c.clip();
         const gr = c.createLinearGradient(0, 0, w, h);
-        gr.addColorStop(0, "#1d3a31");
-        gr.addColorStop(0.55, "#0f1f1a");
-        gr.addColorStop(1, "#1a1610");
+        gr.addColorStop(0, UI().s0);
+        gr.addColorStop(0.55, UI().s1);
+        gr.addColorStop(1, UI().s2);
         c.fillStyle = gr;
         c.fillRect(0, 0, w, h);
         const rg = c.createRadialGradient(w * 0.72, h * 0.3, 10, w * 0.72, h * 0.3, w * 0.8);
-        rg.addColorStop(0, "rgba(242,179,107,.55)");
+        rg.addColorStop(0, UI().glow);
         rg.addColorStop(1, "rgba(242,179,107,0)");
         c.fillStyle = rg;
         c.fillRect(0, 0, w, h);
@@ -482,7 +552,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
         c.font = "300 210px " + FD;
         c.fillText("9:41", w / 2, 330);
         c.font = "400 30px " + FM;
-        c.fillStyle = "#a8c9a0";
+        c.fillStyle = UI().lockSub;
         c.fillText(cfg.text.lock, w / 2, 386);
         const cols = ["#a8c9a0", "#f2b36b", "#cfe8d0", "#e8eee3"];
         for (let i = 0; i < 4; i++) {
@@ -496,6 +566,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
         c.restore();
       },
       HI,
+      true,
     );
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(PW - 0.14, PH - 0.14), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
     pl.position.z = 0.034;
@@ -535,7 +606,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.04), cm);
       b.position.set(x, y, 0.05);
       g.add(b);
-      trackEdge(g, addEdges(b, 0.7, AMBER));
+      trackEdge(g, addEdges(b, 0.7, "amber"));
     }
     chip(0.62, 0.62, 0, 0.5, 0x1f2a26);
     chip(0.3, 0.26, -0.4, -0.4, 0x26332d);
@@ -607,7 +678,9 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     sh.holes.push(hole);
     const geo = new THREE.ExtrudeGeometry(sh, { depth: PD, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.008, bevelSegments: 2, curveSegments: Q.seg + 4 });
     geo.translate(0, 0, -PD / 2);
-    phone.add(new THREE.Mesh(geo, std({ color: 0x9fb4a6, roughness: 0.22, metalness: 1 })));
+    const fm = std({ color: 0x9fb4a6, roughness: 0.22, metalness: 1 });
+    frameMats.push(fm);
+    phone.add(new THREE.Mesh(geo, fm));
   })();
 
   /* ===== question cards (tunnel) ===== */
@@ -619,17 +692,18 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       const rtl = cfg.rtl,
         X = rtl ? w - 70 : 70;
       c.textAlign = rtl ? "right" : "left";
-      c.fillStyle = "rgba(12,22,18,.97)";
+      const U = UI();
+      c.fillStyle = U.card;
       c.beginPath();
       rrPath(c, 0, 0, w, h, 60);
       c.fill();
-      c.strokeStyle = i >= 1 ? "rgba(242,179,107,.7)" : "rgba(168,201,160,.6)";
+      c.strokeStyle = i >= 1 ? U.edge2 : U.edge1;
       c.lineWidth = 4;
       c.stroke();
-      c.fillStyle = "#93a39a";
+      c.fillStyle = U.mono;
       c.font = "500 32px " + FM;
       c.fillText(cfg.text.question.replace("{n}", "0" + (i + 1)), X, 100);
-      c.fillStyle = i >= 1 ? "#f2b36b" : "#a8c9a0";
+      c.fillStyle = i >= 1 ? U.head2 : U.head1;
       const words = s.n.split(" ");
       let lines = [],
         cur = "";
@@ -655,7 +729,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       lines.forEach(function (l, k) {
         c.fillText(l, X, 270 + k * fs * (rtl ? 1.1 : 0.98));
       });
-      c.fillStyle = "#c8d3ca";
+      c.fillStyle = U.desc;
       c.font = "400 34px " + FB;
       const dl = [];
       let dc = "";
@@ -670,12 +744,12 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       dl.slice(0, 2).forEach(function (l, k) {
         c.fillText(l, X, h - 100 + k * 44);
       });
-    });
+    }, undefined, true);
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 4.5), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
     pl.position.set(0, 0, PZ(i) + 40);
     pl.rotation.z = (i % 2 ? 1 : -1) * 0.02;
     tunnel.add(pl);
-    const ln = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rrShape(7.5, 4.8, 0.5).getPoints(40)), new THREE.LineBasicMaterial({ color: i >= 1 ? AMBER : SAGE, transparent: true, opacity: 0.7 }));
+    const ln = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rrShape(7.5, 4.8, 0.5).getPoints(40)), regLine(new THREE.LineBasicMaterial({ color: SAGE, transparent: true, opacity: 0.7 }), 0.7, i >= 1 ? "amber" : "sage"));
     ln.position.copy(pl.position);
     ln.rotation.z = pl.rotation.z;
     tunnel.add(ln);
@@ -687,16 +761,17 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     [3.7, 2.35],
   ].forEach(function (p) {
     const gm = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(p[0], p[1], PZ(0) + 40 + 4), new THREE.Vector3(p[0], p[1], PZ(2) + 40 - 4)]);
-    tunnel.add(new THREE.Line(gm, new THREE.LineBasicMaterial({ color: SAGE, transparent: true, opacity: 0.25 })));
+    tunnel.add(new THREE.Line(gm, regLine(new THREE.LineBasicMaterial({ color: SAGE, transparent: true, opacity: 0.25 }), 0.25, "sage")));
   });
 
   /* ===== bars ===== */
   const bars = new THREE.Group();
   stBars.add(bars);
   const barMeshes = [];
+  let platMat = null;
   const BAR_GAP = 1.7;
   (function () {
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.08, 2.4), std({ color: 0x14201b, roughness: 0.4, metalness: 0.6 }));
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.08, 2.4), (platMat = std({ color: 0x14201b, roughness: 0.4, metalness: 0.6 })));
     plate.position.y = -0.04;
     bars.add(plate);
     addEdges(plate, 0.5);
@@ -722,6 +797,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
   (function () {
     const bodyGeo = slabGeo(1.1, 2.3, 0.2, 0.1);
     const bodyMat = std({ color: 0x9fb4a6, roughness: 0.25, metalness: 1 });
+    frameMats.push(bodyMat);
     const tints = [
       ["#1d3a31", "#f2b36b"],
       ["#1c2f3a", "#a8c9a0"],
@@ -747,7 +823,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
         c.clip();
         const gr = c.createLinearGradient(0, 0, w, h);
         gr.addColorStop(0, t[0]);
-        gr.addColorStop(1, "#0a100e");
+        gr.addColorStop(1, UI().ringEnd);
         c.fillStyle = gr;
         c.fillRect(0, 0, w, h);
         const rg = c.createRadialGradient(w * 0.7, h * 0.28, 4, w * 0.7, h * 0.28, w * 0.7);
@@ -757,7 +833,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
         c.fillStyle = rg;
         c.fillRect(0, 0, w, h);
         c.restore();
-      });
+      }, undefined, true);
       const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 2.2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
       pl.position.z = 0.07;
       g.add(pl);
@@ -765,12 +841,13 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
         512,
         96,
         function (c, w, h) {
-          c.fillStyle = "#e8eee3";
+          c.fillStyle = UI().label;
           c.font = "600 46px " + FD;
           c.textAlign = "center";
           c.fillText(name, w / 2, 62);
         },
         HI,
+        true,
       );
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: lab, transparent: true, depthWrite: false }));
       sp.scale.set(3.4, 0.64, 1);
@@ -794,21 +871,22 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     },
     1,
   );
-  function glow(col, op, sz) {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false }));
+  function glow(kind, op, sz) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: SAGE, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false }));
     sp.scale.set(sz, sz, 1);
+    halos.push([sp, op, kind]);
     return sp;
   }
-  const haloA = glow(AMBER, 0.11, 6);
+  const haloA = glow("amber", 0.11, 6);
   haloA.position.set(0.7, 0.7, -0.9);
   phone.add(haloA);
-  const haloB = glow(SAGE, 0.07, 8);
+  const haloB = glow("sage", 0.07, 8);
   haloB.position.set(-1.1, -1, -1.4);
   phone.add(haloB);
-  const haloC = glow(SAGE, 0.06, 10);
+  const haloC = glow("sage", 0.06, 10);
   haloC.position.set(0, 2.2, -1.2);
   bars.add(haloC);
-  const haloD = glow(AMBER, 0.05, 14);
+  const haloD = glow("amber", 0.05, 14);
   haloD.position.set(0, 0, 0);
   ring.add(haloD);
   const rim = new THREE.PointLight(0xf2b36b, 0.5, 12);
@@ -838,19 +916,19 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.32, 0.6, half ? 1.0 : 0.86);
       composer.addPass(bloom);
       grade = new ShaderPass({
-        uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uGrain: { value: 0.03 }, uExp: { value: 1.0 }, uVigC: { value: new THREE.Vector2(0.62, 0.47) } },
+        uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uGrain: { value: cur.num.grain }, uExp: { value: 1.0 }, uTone: { value: 1.0 }, uVig: { value: 0.5 }, uVigC: { value: new THREE.Vector2(0.62, 0.47) } },
         vertexShader: "varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
         fragmentShader: [
-          "uniform sampler2D tDiffuse;uniform float uTime;uniform float uGrain;uniform float uExp;uniform vec2 uVigC;varying vec2 vUv;",
+          "uniform sampler2D tDiffuse;uniform float uTime;uniform float uGrain;uniform float uExp;uniform float uTone;uniform float uVig;uniform vec2 uVigC;varying vec2 vUv;",
           "vec3 aces(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}",
           "float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
           "void main(){",
           "  vec2 c=vUv-0.5;float r=dot(c,c);vec2 off=c*r*0.010;",
           "  vec3 col=vec3(texture2D(tDiffuse,vUv+off).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv-off).b);",
-          "  col=aces(col*uExp);",
+          "  col=mix(col*uExp,aces(col*uExp),uTone);",
           "  float l=dot(col,vec3(0.2126,0.7152,0.0722));",
-          "  col=mix(col*vec3(0.95,1.02,1.01),col*vec3(1.05,1.0,0.95),smoothstep(0.15,0.8,l));",
-          "  float v=smoothstep(0.95,0.28,length((vUv-uVigC)*vec2(1.0,0.92)));col*=mix(0.5,1.0,v);",
+          "  col=mix(col,mix(col*vec3(0.95,1.02,1.01),col*vec3(1.05,1.0,0.95),smoothstep(0.15,0.8,l)),uTone);",
+          "  float v=smoothstep(0.95,0.28,length((vUv-uVigC)*vec2(1.0,0.92)));col*=mix(uVig,1.0,v);",
           "  float g=hash(gl_FragCoord.xy+uTime*60.0)-0.5;col+=g*uGrain;",
           "  gl_FragColor=vec4(col,1.0);",
           "}",
@@ -859,7 +937,6 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       composer.addPass(grade);
       fxaa = new ShaderPass(FXAAShader);
       composer.addPass(fxaa);
-      renderer.toneMapping = THREE.NoToneMapping;
       useComposer = true;
       root.dataset.post = "1";
     } catch (e) {
@@ -868,10 +945,12 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       grade = null;
       fxaa = null;
       useComposer = false;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
     }
   }
   initComposer();
+  /* with the composer the grade does the tone mapping; without it the renderer does, except on Paper (see PAL.light) */
+  const refreshTone = () => (renderer.toneMapping = useComposer || PAL[themeName].light ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping);
+  refreshTone();
 
   /* ---------- finishing details ---------- */
   const poolTex = canvasTex(
@@ -887,17 +966,26 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     },
     1,
   );
-  function pool(col, op, sz, parent, y) {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz), new THREE.MeshBasicMaterial({ map: poolTex, color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false }));
+  /* a pool of light under each stage on the dark themes; on Paper the same spot is a soft contact shadow */
+  function pool(kind, op, sz, parent, y, shY, shSz) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz), new THREE.MeshBasicMaterial({ map: poolTex, color: SAGE, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false }));
     m.rotation.x = -Math.PI / 2;
     m.position.y = y;
     parent.add(m);
+    glowPools.push([m, op, kind]);
+    const ss = shSz || sz * 0.75;
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(ss, ss), new THREE.MeshBasicMaterial({ map: poolTex, color: SAGE, transparent: true, opacity: 0.2, depthWrite: false }));
+    sh.rotation.x = -Math.PI / 2;
+    sh.position.y = shY === undefined ? y + 0.01 : shY;
+    parent.add(sh);
+    shadowPools.push([sh, 0.2]);
     return m;
   }
-  pool(AMBER, 0.2, 8, stPhone, -3.1);
-  pool(SAGE, 0.16, 11, stBars, -3.1);
-  pool(AMBER, 0.12, 16, stRing, -3.1);
+  pool("amber", 0.2, 8, stPhone, -3.1);
+  pool("sage", 0.16, 11, stBars, -3.1, -1.36, 8);
+  pool("amber", 0.12, 16, stRing, -3.1);
   const btnMat = std({ color: 0x9fb4a6, roughness: 0.3, metalness: 1 });
+  frameMats.push(btnMat);
   [
     [PW / 2 + 0.03, 0.7, 0.34],
     [-(PW / 2 + 0.03), 1.05, 0.2],
@@ -1009,7 +1097,8 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     [0.59, -121],
     [0.77, -121],
     [0.84, -155],
-    [1, -155],
+    [0.93, -155],
+    [1, -147] /* the camera eases back at the very end, so the scene recedes into depth as the site rises in (CLAUDE.md, "Threshold") */,
   ];
   function camZ(p) {
     for (let i = 0; i < KF.length - 1; i++) {
@@ -1054,12 +1143,12 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       g.position.z = lerp(assembled, spread, ex);
       const isOn = ex > 0.5 && i === act;
       g.userData.mats.forEach(function (m) {
-        m.emissive.setHex(isOn ? AMBER : 0x000000);
+        m.emissive.set(isOn ? cur.col.amber : 0x000000);
         m.emissiveIntensity = isOn ? 0.28 : 0;
       });
       g.userData.edges.forEach(function (e) {
-        e.material.color.setHex(isOn ? AMBER : SAGE);
-        e.material.opacity = isOn ? 1 : ex > 0.5 ? 0.35 : 0.5;
+        e.material.color.copy(isOn ? cur.col.amber : cur.col.sage);
+        e.material.opacity = (isOn ? 1 : ex > 0.5 ? 0.35 : 0.5) * cur.num.lineK;
       });
     });
 
@@ -1074,7 +1163,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       b.scale.y += (target - b.scale.y) * eBar;
       const isBest = i === best;
       b.material.color.setHex(isBest ? 0xb96a1f : 0x4a7a44);
-      b.material.emissive.setHex(isBest ? AMBER : 0x000000);
+      b.material.emissive.set(isBest ? cur.col.amber : 0x000000);
       b.material.emissiveIntensity = isBest ? 0.04 : 0;
     });
 
@@ -1108,6 +1197,119 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     }
   }
 
+  /* ---------- theme: push the current (possibly mid-tween) palette into the existing scene ---------- */
+  function syncPost() {
+    if (!composer) return;
+    bloom.strength = cur.num.bloom;
+    bloom.enabled = !liteOn && !degraded.bloom && cur.num.bloom > 0.01;
+    grade.uniforms.uGrain.value = liteOn ? 0 : cur.num.grain;
+    grade.uniforms.uExp.value = cur.num.exp;
+    grade.uniforms.uTone.value = cur.num.tone;
+    grade.uniforms.uVig.value = cur.num.vig;
+  }
+  const _g = new THREE.Color();
+  function apply() {
+    const n = cur.num,
+      c = cur.col;
+    scene.background.copy(c.bg);
+    scene.fog.color.copy(c.bg);
+    scene.fog.near = n.fogNear;
+    scene.fog.far = n.fogFar;
+    /* the grid's vertex colours are white, so the material colour is the line colour */
+    grid.material.color.copy(c.grid);
+    grid.material.opacity = n.gridO;
+    [
+      [dustGlow, "dustGlow", n.dustGlowO],
+      [dustInk, "dustInk", n.dustInkO],
+      [dustAmber, "dustAmber", n.dustAmberO],
+    ].forEach(function (d) {
+      d[0].material.color.copy(c[d[1]]);
+      d[0].material.opacity = d[2];
+      d[0].visible = d[2] > 0.01;
+    });
+    key.color.copy(c.key);
+    key.intensity = n.keyI;
+    hemi.color.copy(c.hemiSky);
+    hemi.groundColor.copy(c.hemiGround);
+    hemi.intensity = n.hemiI;
+    rim.color.copy(c.rim);
+    rim.intensity = n.rimI;
+    fill.color.copy(c.fill);
+    fill.intensity = n.fillI;
+    halos.forEach(function (h) {
+      h[0].material.color.copy(c[h[2]]);
+      h[0].material.opacity = h[1] * n.halo;
+      h[0].visible = n.halo > 0.01;
+    });
+    glowPools.forEach(function (h) {
+      h[0].material.color.copy(c[h[2]]);
+      h[0].material.opacity = h[1] * n.poolGlow;
+      h[0].visible = n.poolGlow > 0.01;
+    });
+    shadowPools.forEach(function (h) {
+      h[0].material.color.copy(c.shadow);
+      h[0].material.opacity = h[1] * n.poolShadow;
+      h[0].visible = n.poolShadow > 0.01;
+    });
+    lineMats.forEach(function (l) {
+      l[0].color.copy(c[l[2]]);
+      l[0].opacity = l[1] * n.lineK;
+    });
+    platMat.color.copy(c.plate);
+    frameMats.forEach(function (m) {
+      m.color.copy(c.frame);
+    });
+    glassMat.color.copy(c.glass);
+    glassMat.opacity = n.glassO;
+    streak.material.opacity = n.streak;
+    streak.visible = n.streak > 0.005;
+    syncPost();
+  }
+  let tw = null,
+    envFor = themeName,
+    redrawQ = [];
+  function setTheme(name) {
+    if (name === themeName || !PAL[name]) return;
+    themeName = name;
+    const to = mkState(PAL[name]);
+    redrawQ = themedRedraws.slice();
+    if (reduce || !onScreen) {
+      /* nothing to watch (or reduced motion): switch at once */
+      tw = null;
+      cur.num = to.num;
+      Object.keys(to.col).forEach((k) => cur.col[k].copy(to.col[k]));
+      scene.environment = getEnv(PAL[name].env);
+      envFor = name;
+      refreshTone();
+      apply();
+      return;
+    }
+    const from = mkState({ num: cur.num, col: {} });
+    from.col = Object.fromEntries(Object.keys(cur.col).map((k) => [k, cur.col[k].clone()]));
+    tw = { from: from, to: to, t: 0 };
+  }
+  function stepTheme(ms) {
+    tw.t = Math.min(1, tw.t + ms / 400);
+    const e = sm(0, 1, tw.t);
+    Object.keys(tw.to.num).forEach((k) => (cur.num[k] = lerp(tw.from.num[k], tw.to.num[k], e)));
+    Object.keys(tw.to.col).forEach((k) => cur.col[k].copy(tw.from.col[k]).lerp(tw.to.col[k], e));
+    if (e > 0.5 && envFor !== themeName) {
+      scene.environment = getEnv(PAL[themeName].env);
+      envFor = themeName;
+      refreshTone();
+    }
+    apply();
+    if (tw.t >= 1) tw = null;
+  }
+  const mo = new MutationObserver(() => setTheme(themeOf()));
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  cleanups.push(() => mo.disconnect());
+  /* system scheme changes arrive through the theme switch (Auto) as a data-theme change; this just re-reads it in case that listener ran later */
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  const onScheme = () => setTimeout(() => setTheme(themeOf()), 0);
+  mq.addEventListener("change", onScheme);
+  cleanups.push(() => mq.removeEventListener("change", onScheme));
+
   /* ---------- Lite mode and automatic slow-device downgrade ---------- */
   function applyLite(isOn) {
     liteOn = isOn;
@@ -1118,13 +1320,11 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     grid.visible = !isOn && Q.grid && !degraded.particles;
     if (!isOn) fpsCap30 = tier === 0 || degraded.fps;
     /* Lite keeps the composer (it carries the edge smoothing) but drops the bloom and grain */
-    if (composer) {
-      bloom.enabled = !isOn && !degraded.bloom;
-      grade.uniforms.uGrain.value = isOn ? 0 : 0.03;
-    }
     useComposer = !!composer;
-    renderer.toneMapping = useComposer ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping;
+    syncPost();
+    refreshTone();
     root.dataset.post = useComposer ? "1" : "0";
+    document.documentElement.dataset.lite = isOn ? "1" : "0"; /* the threshold and depth reveals below the tour read this */
     const b = $('[data-cn="lite"]');
     b.setAttribute("aria-pressed", isOn ? "true" : "false");
     b.textContent = isOn ? cfg.text.liteOn : cfg.text.lite;
@@ -1141,6 +1341,14 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
   /* what automatic step-down has already switched off, so Lite and the toggle don't turn it back on */
   const degraded = { bloom: false, particles: false, fps: false };
   applyLite(liteOn);
+  apply();
+  /* the other palettes' reflections are baked while the page is idle, so a theme click never waits for them */
+  const idleEnv = () => {
+    if (stopped) return;
+    Object.keys(ENVS).forEach((k) => getEnv(k));
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(idleEnv, { timeout: 4000 });
+  else setTimeout(idleEnv, 2500);
   let slow = 0,
     frames = 0,
     ema = 16;
@@ -1152,8 +1360,8 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       dprNow = targetDpr();
       resizeBuffers();
     } else if (bloom && bloom.enabled) {
-      bloom.enabled = false;
       degraded.bloom = true;
+      syncPost();
     } else if (particles.visible || grid.visible) {
       particles.visible = false;
       grid.visible = false;
@@ -1219,10 +1427,12 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     const idle = Math.abs(P - PS) < 1e-4 && now - lastMove > 1200;
     updateOverlay(PS);
     if (lost) return;
+    if (tw) stepTheme(step);
     /* don't draw more than about 60-90 a second (a 120 Hz screen gains nothing from more but pays double in power);
        idle scenes and Lite draw at about 30 */
     if (now - lastRender < ((idle || fpsCap30) ? 31 : 10.5)) return;
     lastRender = now;
+    if (redrawQ.length) redrawQ.shift()(); /* themed canvas textures are redrawn one per frame after a theme change */
     frame3(PS, (now - t0) / 1000, vel, Math.min(now - lastDraw, 100));
     lastDraw = now;
     /* watch frame time while the user is moving; step quality down if the device can't keep up */

@@ -138,6 +138,15 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
     },
+    {
+      id: "google-store-pixel-10a-page",
+      name: "Google Store US — Pixel 10a product page (pictures, viewed)",
+      publisher: "Google",
+      url: "https://store.google.com/us/product/pixel_10a?hl=en-US",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout, by looking at the page's pictures of the phone. No figure is taken from it.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -434,12 +443,25 @@ const phone: PhoneData = {
     frame: "#7C8288",
     back: "#A3A8AD",
     backAccent: "#8A9096",
-    camera: "generic",
+    rear: {
+      shape: "none", anchor: "top-center", dx: 0, dy: 0.05, w: 0.6, h: 0.09,
+      glass: { x: 0, y: 0, w: 1, h: 1, radius: 0.5 },
+      lenses: [
+        { x: 0.33, y: 0.5, r: 0.05, ring: "bare" },
+        { x: 0.68, y: 0.5, r: 0.05, ring: "bare" },
+      ],
+    },
+    body: { edge: "flat", keys: [{ side: "right", y: 0.3, len: 0.05 }, { side: "right", y: 0.4, len: 0.1 }] },
     lenses: 2,
     dims: { h: 153.9, w: 73, d: 9 },
     screen: ["#2C2342","#7A6AA8","#D5CCEB"],
-    verified: { lenses: { url: "https://store.google.com/us/product/pixel_10a_specs?hl=en-US", checked: "2026-10" }, dims: { url: "https://www.gsmarena.com/google_pixel_10a_5g-14474.php", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: {
+      lenses: { url: "https://store.google.com/us/product/pixel_10a_specs?hl=en-US", checked: "2026-10" },
+      dims: { url: "https://www.gsmarena.com/google_pixel_10a_5g-14474.php", checked: "2026-10" },
+      colour: null,
+      layout: { url: "https://store.google.com/us/product/pixel_10a?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Four phones stacked (blue, red, light, black): each back is flat with a flush black rounded oval camera window near the top, no raised plate; the lenses inside are barely visible." },
+      body: { url: "https://store.google.com/us/product/pixel_10a?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Flat sides with fine antenna lines and two keys on the right edge, a short one then a longer one; key places are estimated by eye from an oblique picture." } },
+    note: "The black window's exact size, position and lens spacing could not be read from the oblique hero picture, so they are estimated and may be off. The colour name of the first-shown blue was not read, so the body stays neutral grey. Front cutout and corner radius were not seen.",
   },
 };
 

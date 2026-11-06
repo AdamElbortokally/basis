@@ -1,13 +1,15 @@
 // "Best phone for X" landing pages (/best/<area>/ and /best/<area>/<price range>/).
 //
 // Nothing here is typed by hand except which factors to show for each area: every ranking is computed from
-// the phones' scores (lib/scoring.ts, full-market scale), and only phones whose score for the area is solid
-// (at least MIN_COVERAGE percent evidence, i.e. `confident`) are ranked. Provisional scores never rank.
+// the phones' scores (lib/scoring.ts, full-market scale), and only phones whose score for the area is confident
+// (at least MIN_COVERAGE percent evidence) are ranked. Provisional scores never rank. The order uses rankScore:
+// a score resting on little evidence is pulled towards the market median, so it cannot out-rank a better-evidenced
+// phone on thin air, and the first place is only ever given to a score that is not thin (fewer than 3 factors).
 import { explainerBySlug } from "../data/explainers.ts";
 import { msg } from "./i18n.ts";
 import { fullName } from "./names.ts";
 import { phones } from "./phones.ts";
-import { scorePhone, type GroupScore } from "./scoring.ts";
+import { rankScore, scorePhone, type GroupScore } from "./scoring.ts";
 import { PRICE_TIERS } from "./tiers.ts";
 import type { FactorKey, PhoneData, PriorityId } from "./types.ts";
 
@@ -108,8 +110,10 @@ const scored = (p: PhoneData) => {
 export interface RankedRow {
   phone: PhoneData;
   group: GroupScore;
-  /** Solid score the phone is ranked on. */
+  /** The displayed score (confident). */
   score: number;
+  /** What the order uses: the score pulled towards the market median by how little evidence backs it (equal to score for a well-evidenced one). */
+  adjusted: number;
 }
 
 export interface UnrankedRow {
@@ -136,8 +140,11 @@ export function rankArea(area: BestArea, tier: PriceTierDef | null): BestRanking
   const rows = pool.map((phone) => ({ phone, group: scored(phone).groups[area.group] }));
   const ranked = rows
     .filter((r) => r.group.confident !== null)
-    .map((r) => ({ ...r, score: r.group.confident as number }))
-    .sort((a, b) => b.score - a.score || b.group.coverage - a.group.coverage || fullName(a.phone).localeCompare(fullName(b.phone)));
+    .map((r) => ({ ...r, score: r.group.confident as number, adjusted: rankScore(r.group) }))
+    .sort((a, b) => b.adjusted - a.adjusted || b.score - a.score || b.group.coverage - a.group.coverage || fullName(a.phone).localeCompare(fullName(b.phone)));
+  // First place is never given to a score resting on fewer than three factors: the best well-evidenced one takes it.
+  const firstSolid = ranked.findIndex((r) => !r.group.thin);
+  if (firstSolid > 0) ranked.unshift(...ranked.splice(firstSolid, 1));
   const unranked = rows.filter((r) => r.group.confident === null).sort((a, b) => fullName(a.phone).localeCompare(fullName(b.phone)));
   return { area, tier, ranked, unranked, total: pool.length, noPrice: tier ? phones.filter((p) => p.pricing.launchPriceUSD === null).length : 0 };
 }

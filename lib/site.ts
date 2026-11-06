@@ -63,6 +63,7 @@ export const FOOTER_NAV = [
   { href: "/methodology/", label: "Methodology" },
   { href: "/learn/", label: "Learn" },
   { href: "/glossary/", label: "Glossary" },
+  { href: "/features/", label: "Features" },
   { href: "/about/", label: "About" },
   { href: "/sources/", label: "Sources" },
   { href: "/contact/", label: "Contact" },

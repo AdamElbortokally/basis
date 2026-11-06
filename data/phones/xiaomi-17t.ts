@@ -447,15 +447,17 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#7C8288",
-    back: "#A3A8AD",
-    backAccent: "#8A9096",
-    camera: "generic",
+    frame: "#7E9CC4",
+    back: "#A9C4E6",
+    backAccent: "#8EACD2",
     lenses: 3,
+    rear: {"shape":"rounded-rect","anchor":"top-left","dx":0.05,"dy":0.03,"w":0.47,"h":0.225,"radius":0.3,"lenses":[{"x":0.29,"y":0.28,"r":0.085,"ring":"single"},{"x":0.74,"y":0.28,"r":0.085,"ring":"single"},{"x":0.29,"y":0.72,"r":0.085,"ring":"single"}],"extras":[{"kind":"sensor","x":0.74,"y":0.72,"r":0.06},{"kind":"flash","x":1.16,"y":0.55,"r":0.03}]},
+    body: {"radius":0.12,"edge":"flat","finish":"matte"},
     dims: { h: 157.6, w: 75.2, d: 8.17 },
+    colour: "Light blue (as pictured; the page names no colour)",
     screen: ["#0F1626","#3F5F99","#C8D6F0"],
-    verified: { lenses: { url: "https://www.mi.com/global/product/xiaomi-17t/", checked: "2026-10" }, dims: { url: "https://www.mi.com/global/product/xiaomi-17t/specs/", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: {"lenses":{"url":"https://www.mi.com/global/product/xiaomi-17t/","checked":"2026-10"},"dims":{"url":"https://www.mi.com/global/product/xiaomi-17t/specs/","checked":"2026-10"},"colour":{"url":"https://www.mi.com/global/product/xiaomi-17t/","checked":"2026-11-05","method":"visual","seen":"The top phone in the overview hero picture has a light blue back with a bright blue metal frame; the page names no colour."},"layout":{"url":"https://www.mi.com/global/product/xiaomi-17t/","checked":"2026-11-05","method":"visual","seen":"Overview hero and the 5x telephoto card show the back at an angle: a raised rounded-square camera plate near the top corner, holding four round black windows in a two-by-two grid with a Leica label between them, and a small oval flash outside the plate beside it."},"body":{"url":"https://www.mi.com/global/product/xiaomi-17t/","checked":"2026-11-05","method":"visual","seen":"Same pictures: a flat metal side frame with a satin back, rounded corners, and two side keys on one long edge."}},
+    note: "Layout estimated by eye from angled official pictures (top-left position inferred from the key edge in the telephoto card, size by eye), so proportions are approximate. The picture shows four windows and the spec lists three rear cameras, so one is drawn as a sensor. No official colour name is on the page, so the colour is described as pictured (hex approximated from the hero picture). Front camera not seen. Side-key positions were not drawn (scale unclear). Xiaomi 17T and its sibling look the same in the official pictures.",
   },
 };
 

@@ -129,7 +129,7 @@ function FactorMeasured({ k, locale }: { k: FactorKey; locale: Locale }) {
             </p>
           ) : null}
         </>
-      ) : (
+      ) : def.rubric.kind === "levels" ? (
         <div className="learn-levels">
           {Object.entries(def.rubric.levels)
             .sort((a, b) => b[1].rating - a[1].rating)
@@ -159,7 +159,7 @@ function FactorMeasured({ k, locale }: { k: FactorKey; locale: Locale }) {
               );
             })}
         </div>
-      )}
+      ) : null}
       <p className="learn-pending">
         {s.pending.length ? (
           <>
@@ -302,7 +302,7 @@ export function ExplainerView({ locale, slug }: { locale: Locale; slug: string }
           <h2 id="measured-title">{T("Phones on Basis, measured")}</h2>
           <p>
             {T(
-              "Computed from each phone's sourced figure. Ratings here use the full-market scale, so a phone can rate higher on its own page, where it is compared with phones at a similar price.",
+              "Computed from each phone's sourced figure. Ratings here use the whole-market scale, the same one as on every phone page.",
             )}
           </p>
         </div>

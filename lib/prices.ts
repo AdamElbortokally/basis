@@ -13,7 +13,7 @@ import { t, type Locale } from "./i18n.ts";
 import { PRICE_HISTORY } from "../data/price-history.ts";
 import { PRICES } from "../data/prices.ts";
 import { PRICE_SOURCES, type PriceSource } from "../data/price-sources.ts";
-import { LOCAL_VALUE_UNIT, localValueRanking } from "./scoring.ts";
+import { localValueRanking } from "./scoring.ts";
 import type { PhoneData } from "./types.ts";
 
 export const MARKETS = { EG: { name: "Egypt", currency: "EGP" }, SA: { name: "Saudi Arabia", currency: "SAR" } } as const;
@@ -150,10 +150,15 @@ export function listingText(p: Pick<PhoneData, "identity">, market: Market, loca
     : t(locale, "Listed on the official {brand} store in {country}.", { brand: p.identity.brand, country });
 }
 
-/** Value at local prices for one market: fresh official prices only (see localValueRanking in lib/scoring.ts). */
+/**
+ * Value at local prices for one market: fresh official prices only, converted to dollars at the dated rate in
+ * data/fx.ts (see localValueRanking in lib/scoring.ts). `rate` is null when no rate is held, and then nothing ranks.
+ */
 export function localValue(phones: PhoneData[], market: Market, prices: LocalPrice[] = PRICES_FRESH) {
   const currency = MARKETS[market].currency;
-  return { currency, unit: LOCAL_VALUE_UNIT[currency], ...localValueRanking(phones, prices.filter((p) => p.market === market), LOCAL_VALUE_UNIT[currency]) };
+  const rate = FX[currency] ?? null;
+  const rows = rate ? localValueRanking(phones, prices.filter((p) => p.market === market), rate.perUSD) : { ranked: [], unscored: [] };
+  return { currency, rate, ...rows };
 }
 
 export const rateFor = (c: LocalCurrency): FxRate | null => FX[c] ?? null;

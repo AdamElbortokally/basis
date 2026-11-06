@@ -130,6 +130,12 @@ const phone: PhoneData = {
     },
     {
       group: "Build",
+      label: "Dimensions",
+      value: "161.32 x 76.57 x 8.40 mm",
+      sourceId: "oppo-specs",
+    },
+    {
+      group: "Build",
       label: "Weight",
       value: "233 g",
       sourceId: "oppo-specs",
@@ -508,12 +514,32 @@ const phone: PhoneData = {
     frame: "#5E5E60",
     back: "#8A8A8D",
     backAccent: "#3E3E40",
-    camera: "generic",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0.03, dy: 0.015, w: 0.656, h: 0.332, radius: 0.22,
+      glass: { x: 0.05, y: 0.05, w: 0.9, h: 0.9, radius: 0.2 },
+      lenses: [
+        { x: 0.325, y: 0.75, r: 0.115, ring: "double" },
+        { x: 0.317, y: 0.317, r: 0.115, ring: "double" },
+        { x: 0.74, y: 0.357, r: 0.115, ring: "double" },
+      ],
+      extras: [
+        { kind: "flash", x: 1.24, y: 0.766, r: 0.05 },
+        { kind: "sensor", x: 1.24, y: 0.3, r: 0.05 },
+      ],
+    },
+    body: { radius: 0.11, edge: "flat" },
     lenses: 3,
+    dims: { h: 161.32, w: 76.57, d: 8.4 },
     colour: "Titanium Grey",
     screen: ["#1A1410","#7A5A3A","#E8C9A0"],
-    verified: { lenses: { url: "https://www.oppo.com/uk/articles/find-x10-series/oppo-find-x10-vs-find-x10-pro-max/", checked: "2026-10" }, dims: null, colour: { url: "https://www.oppo.com/en/smartphones/series-find-x/find-x10-pro-max/specs/", checked: "2026-10" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; official dimensions are not in the data, so a default proportion is used.",
+    verified: {
+      lenses: { url: "https://www.oppo.com/uk/articles/find-x10-series/oppo-find-x10-vs-find-x10-pro-max/", checked: "2026-10" },
+      dims: { url: "https://www.oppo.com/en/smartphones/series-find-x/find-x10-pro-max/specs/", checked: "2026-11-05" },
+      colour: { url: "https://www.oppo.com/en/smartphones/series-find-x/find-x10-pro-max/specs/", checked: "2026-10" },
+      layout: { url: "https://www.oppo.com/en/smartphones/series-find-x/find-x10-pro-max/", checked: "2026-11-05", method: "visual", seen: "Back close-up: a large raised rounded-square module with a dark glass window at the top left holding three round lenses (two stacked on its left, one at its right), and a separate raised pill below it with a flash dot and a small black round sensor." },
+      body: { url: "https://www.oppo.com/en/smartphones/series-find-x/find-x10-pro-max/", checked: "2026-11-05", method: "visual", seen: "Picture shows a flat frame and rounded corners; the corner radius is estimated by eye." },
+    },
+    note: "Layout and body were checked by looking at the back picture on OPPO's global Find X10 Pro Max page (2026-11-05, visual; the picture is shown turned sideways and shows the Luna White version, the drawing keeps the Titanium Grey colour named on the specs page) and re-drawn as original art; dimensions are from the official Specifications page. Positions are estimated by eye. Not drawn because it was not clearly seen: the front camera, bezel and side keys.",
   },
 };
 

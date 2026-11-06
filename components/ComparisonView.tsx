@@ -8,7 +8,7 @@ import { PhoneIllustration } from "./PhoneIllustration.tsx";
 import { Price } from "./Price.tsx";
 import { compare } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
-import { factorName, groupName, scaleLabel } from "../lib/labels.ts";
+import { basisNote, factorName, groupName, scaleLabel } from "../lib/labels.ts";
 import { formatMonth } from "../lib/phones.ts";
 import { FACTOR_KEYS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -50,13 +50,6 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
         <p className="lede">
           {t(locale, "Answered one question at a time from computed scores. A winner is only named when the gap is at least 0.3 points and both phones have at least 60% of the evidence in.")}
         </p>
-        {c.sameClass ? null : (
-          <p className="updated">
-            {c.unclassed
-              ? t(locale, "At least one of these has no price or measured processor result to place it in a price range, so both are scored against the whole market here.")
-              : t(locale, "These two sit in different price ranges, so both are scored against the whole market here. Their own pages rate each one against phones at a similar price, so the numbers there are different.")}
-          </p>
-        )}
         <p className="updated">{t(locale, "Basis analysis updated {date}. Not live data.", { date: formatMonth(updated, locale) })}</p>
       </section>
 
@@ -80,7 +73,7 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                       ? t(locale, "overall pending ({ready} of {total} areas have enough evidence)", { ready: s.areasReady, total: s.areasTotal })
                       : t(locale, "overall")}
                   </small>
-                  <small className="scale-note">{scaleLabel(locale, s.inClass)}</small>
+                  <small className="scale-note">{scaleLabel(locale)}</small>
                 </p>
                 <EvidenceBar value={s.coverage} locale={locale} />
               </article>
@@ -188,6 +181,7 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                           <p className={`big${g.provisional ? " provisional" : ""}`}>
                             {g.score?.toFixed(1) ?? "—"}
                             {g.provisional ? <small> {t(locale, "provisional")}</small> : null}
+                            {basisNote(locale, g) ? <small> {basisNote(locale, g)}</small> : null}
                           </p>
                           <EvidenceBar value={g.coverage} locale={locale} compact />
                           {why.length || behind.length ? (

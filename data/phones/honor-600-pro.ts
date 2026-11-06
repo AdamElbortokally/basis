@@ -470,16 +470,34 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-11",
   illustration: {
-    frame: "#3B3A38",
-    back: "#1F1F22",
-    backAccent: "#3A3A40",
-    camera: "generic",
+    frame: "#CFC6B8",
+    back: "#E8E1D6",
+    backAccent: "#C9C0B0",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0.07, dy: 0.04, w: 0.86, h: 0.26, radius: 0.22,
+      lenses: [
+        { x: 0.18, y: 0.26, r: 0.1, ring: "single" },
+        { x: 0.18, y: 0.72, r: 0.1, ring: "single" },
+        { x: 0.45, y: 0.49, r: 0.1, ring: "double" },
+      ],
+      extras: [
+        { kind: "flash", x: 0.84, y: 0.22, r: 0.043 },
+        { kind: "sensor", x: 0.84, y: 0.74, r: 0.038 },
+      ],
+    },
+    body: { radius: 0.15, edge: "curved", keys: [{ side: "right", y: 0.325, len: 0.115 }, { side: "right", y: 0.47, len: 0.055 }] },
     lenses: 3,
     dims: { h: 156, w: 74.7, d: 7.8 },
-    colour: "Black",
+    colour: "Golden White",
     screen: ["#14141A","#6A5240","#E8D6C2"],
-    verified: { lenses: { url: "https://www.honor.com/global/phones/honor-600-pro/", checked: "2026-11-04" }, dims: { url: "https://www.honor.com/global/phones/honor-600-pro/spec/", checked: "2026-10" }, colour: { url: "https://www.honor.com/global/phones/honor-600-pro/", checked: "2026-11-04" }, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn.",
+    verified: {
+      lenses: { url: "https://www.honor.com/global/phones/honor-600-pro/", checked: "2026-11-04" },
+      dims: { url: "https://www.honor.com/global/phones/honor-600-pro/spec/", checked: "2026-10" },
+      colour: { url: "https://www.honor.com/global/phones/honor-600-pro/spec/", checked: "2026-11-05", method: "visual", seen: "The Colors line reads Golden White, Orange, Black and the first back picture is the creamy Golden White one." },
+      layout: { url: "https://www.honor.com/global/phones/honor-600-pro/spec/", checked: "2026-11-05", method: "visual", seen: "Straight-on back pictures: a raised rounded-rectangle module across the top left holding two round lenses stacked at its left, a slightly oval third lens in the middle, a small flash at its top right and a black sensor dot below it." },
+      body: { url: "https://www.honor.com/global/phones/honor-600-pro/spec/", checked: "2026-11-05", method: "visual", seen: "Rounded corners with the back curving into the frame, and two small keys on the edge that is the phone's right side when facing the screen." },
+    },
+    note: "Layout and body were checked by looking at the straight-on back pictures on HONOR Global's Honor 600 Pro specifications page (2026-11-05, visual) and re-drawn as original art; the colour drawn is the first one shown on that page, Golden White (it was Black before). Positions, corner radius and key positions are estimated by eye; the middle lens is slightly oval and is drawn round. Not drawn because it was not seen: the front camera and bezel.",
   },
 };
 

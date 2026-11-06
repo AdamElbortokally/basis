@@ -63,6 +63,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-us-product-page",
+      name: "Samsung US - Galaxy A57 5G product page (back, front and colour pictures, viewed)",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/us/smartphones/galaxy-a57-5g/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout and colour, by looking at the hero picture (Awesome Navy and Awesome Icyblue, back and front) and reading its picture descriptions. No figure is taken from it.",
+    },
+    {
       id: "samsung-newsroom-us",
       name: "Samsung Newsroom US — Samsung unveils Galaxy A57 5G and Galaxy A37 5G",
       publisher: "Samsung",
@@ -410,15 +419,31 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#7C8288",
-    back: "#A3A8AD",
-    backAccent: "#8A9096",
-    camera: "generic",
+    frame: "#3C4360",
+    back: "#2E3550",
+    backAccent: "#232A42",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.07, dy: 0.04, w: 0.21, h: 0.27,
+      lenses: [
+        { x: 0.5, y: 0.17, r: 0.085, ring: "single" },
+        { x: 0.5, y: 0.5, r: 0.085, ring: "single" },
+        { x: 0.5, y: 0.83, r: 0.085, ring: "single" },
+      ],
+      extras: [
+        { kind: "flash", x: 1.35, y: 0.08, r: 0.022 },
+      ],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.04 },
+    body: { radius: 0.07, bezel: 0.03, edge: "flat" },
     lenses: 3,
     dims: { h: 161.5, w: 76.8, d: 6.9 },
+    colour: "Awesome Navy",
     screen: ["#0F1B33","#3E5C9A","#A9BFEA"],
-    verified: { lenses: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-galaxy-a37-5g-pro-level-features-awesome-price/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-galaxy-a37-5g-pro-level-features-awesome-price/", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-galaxy-a37-5g-pro-level-features-awesome-price/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-unveils-galaxy-a57-5g-galaxy-a37-5g-pro-level-features-awesome-price/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/us/smartphones/galaxy-a57-5g/", checked: "2026-11-05", method: "visual", seen: "The page's picture descriptions name Awesome Navy, Awesome Lilac, Awesome Icyblue and Awesome Gray; the first listed and the dark phone in the hero is Awesome Navy." },
+      layout: { url: "https://www.samsung.com/us/smartphones/galaxy-a57-5g/", checked: "2026-11-05", method: "visual", seen: "Hero back view: a slim raised oval (capsule) outline at the top left with three round lenses stacked tightly in a column, and a tiny flash dot just above and to the right of the capsule." },
+      front: { url: "https://www.samsung.com/us/smartphones/galaxy-a57-5g/", checked: "2026-11-05", method: "visual", seen: "Hero front view: one small round punch-hole camera centred at the top of a flat screen with thin bezels." },
+      body: { url: "https://www.samsung.com/us/smartphones/galaxy-a57-5g/", checked: "2026-11-05", method: "visual", seen: "Slimmer-looking body with fairly tight rounded corners and a flat frame; corner radius and bezel estimated by eye from angled pictures. Side keys not drawn." } },
+    note: "Layout, front camera, body and colour were checked by looking at the hero picture on Samsung's US Galaxy A57 5G product page (2026-11-05, visual) and drawn as original art; fractions are estimated by eye from angled pictures and the exact hex is approximate. Side keys are not drawn.",
   },
 };
 

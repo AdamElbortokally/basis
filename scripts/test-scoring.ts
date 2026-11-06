@@ -5,7 +5,14 @@ import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { diffStates, statesOf } from "../lib/changelog.ts";
-import { LOCAL_VALUE_UNIT, MIN_COVERAGE, bestFor, classOf, localValueRanking, rateFactor, scoreGroup, scorePhone } from "../lib/scoring.ts";
+import { bestInClassSlugs } from "../lib/bestpick.ts";
+import { basisNote } from "../lib/labels.ts";
+import { MIN_COVERAGE, VALUE_POINTS_PER_OVERALL_POINT, rankScore, trust, bestFor, buildValueModel, classOf, classStanding, expectedOverall, fitPriceCurve, localValueRanking, rateFactor, registerMarket, scoreFactor, scoreGroup, scorePhone, valueAt, valueModel } from "../lib/scoring.ts";
+import { rateFor } from "../lib/prices.ts";
+import { VALUE_KEYS, explanation } from "../lib/labels.ts";
+import { VALUE_TEXT } from "../lib/scoring.ts";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import type { LocalOffer } from "../lib/scoring.ts";
 import { PRICES_FRESH, officialListing } from "../lib/prices.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
@@ -20,7 +27,7 @@ assert.equal(rateFactor(FACTORS["display-refresh-rate"], 60), 0);
 assert.equal(rateFactor(FACTORS["display-refresh-rate"], 144), 10);
 assert.equal(rateFactor(FACTORS["display-refresh-rate"], 120), 7.1);
 assert.equal(rateFactor(FACTORS["display-refresh-rate"], 200), 10, "clamped high");
-assert.equal(rateFactor(FACTORS["launch-price-usd"], 900), 5, "inverted rubric");
+assert.equal(rateFactor(FACTORS["launch-price-usd"], 900), null, "price is not rated by itself: Value is relative to the catalogue");
 assert.equal(rateFactor(FACTORS["pro-video-formats"], "log"), 8);
 assert.equal(rateFactor(FACTORS["pro-video-formats"], "bogus"), null);
 assert.equal(rateFactor(FACTORS["ram"], "12"), null, "string on numeric rubric is rejected");
@@ -56,16 +63,16 @@ console.log("✓ fixture gaming:", g.formula, `| coverage ${g.coverage}%`);
       sources: [src],
       factors: {
         "esim-support": { value: "both", measure: "physical-and-esim", evidence: "Official specification", reportedBy: "manufacturer", sourceId: "spec", date: "2026-11" },
-        "independent-endurance": { value: "20h", measure: 20, evidence: "Independent measurement", reportedBy: "independent", sourceId: "spec", date: "2026-11" },
+        "independent-endurance": { value: "27h", measure: 27, evidence: "Independent measurement", reportedBy: "independent", sourceId: "spec", date: "2026-11" },
         "satellite-messaging": satellite,
       },
     }) as unknown as PhoneData;
   const sat = (g: ReturnType<typeof scoreGroup>) => g.factors.find((f) => f.key === "satellite-messaging")!;
   const pending = scoreGroup(travel({ value: "Data pending", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null }), "travel");
   assert.equal(pending.score, 10, "a phone with the feature merely pending scores 10...");
-  assert.equal(pending.coverage, 70, "...on only 70% coverage");
+  assert.equal(pending.coverage, 85, "...on only 85% coverage");
   const confirmed = scoreGroup(travel(absent("none")), "travel");
-  assert.equal(confirmed.score, 7, "confirmed absent scores the rubric's none level (0): (35×10 + 30×0 + 35×10) ÷ 100");
+  assert.equal(confirmed.score, 8.5, "confirmed absent scores the rubric's none level (0): (55×10 + 30×10 + 15×0) ÷ 100");
   assert.equal(confirmed.coverage, 100, "confirmed absence counts as evidence for coverage");
   assert.equal(confirmed.provisional, false);
   assert.equal(sat(scoreGroup(travel(absent("none", { sourceId: "missing" })), "travel")).exclusion, "No source attached.", "still needs a source");
@@ -76,8 +83,8 @@ console.log("✓ fixture gaming:", g.formula, `| coverage ${g.coverage}%`);
   }
   assert.deepEqual(
     Object.values(FACTORS).filter((f) => f.absent !== undefined).map((f) => f.key).sort(),
-    ["esim-support", "pro-video-formats", "satellite-messaging", "wireless-charging"],
-    "the yes/no allow-list",
+    ["esim-support", "ip-rating", "pro-video-formats", "satellite-messaging", "wireless-charging"],
+    "the yes/no allow-list (ip-rating added on purpose; peak brightness is a measurement and never belongs here)",
   );
   for (const f of Object.values(FACTORS).filter((x) => x.absent !== undefined))
     assert.notEqual(rateFactor(f, f.absent as number | string), null, `${f.key}: absent measure must be rateable by its own rubric`);
@@ -89,7 +96,7 @@ const capped = scoreGroup(
   {
     ...fixture,
     factors: {
-      "gpu-benchmark": { value: "750", measure: 750, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-01" },
+      "gpu-benchmark": { value: "850", measure: 850, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-01" },
       "sustained-performance": { value: "95%", measure: 95, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-01" },
     },
   } as unknown as PhoneData,
@@ -142,15 +149,88 @@ for (const [a, b] of allPairs()) {
       assert.ok(q.a.confident !== null && q.b.confident !== null, `${pairSlug(a, b)} ${q.id}: winner named on provisional evidence`);
   }
 }
-// Missing evidence never helps: a priority without a confident score counts as 0 in the fit.
+// Ranking uses rankScore: well-evidenced scores count as shown, thin or provisional ones are pulled towards the market
+// median by how little evidence stands behind them, and an area with no score at all counts as 0 (never a guess).
 for (const id of PRIORITY_IDS) {
   const res = matchPhones(phones, { [id]: 3, battery: 1 });
   for (const r of res.ranked) {
-    const expected = Math.round((100 * r.lines.filter((l) => !res.unscored.includes(l.id)).reduce((t, l) => t + l.weight * (l.score ?? 0), 0)) /
-      (10 * r.lines.filter((l) => !res.unscored.includes(l.id)).reduce((t, l) => t + l.weight, 0) || 1));
-    assert.equal(r.fit, expected, `${r.phone.identity.slug} ${id}: unmeasured priorities must count as 0`);
+    const s = scorePhone(r.phone);
+    const used = r.lines.filter((l) => !res.unscored.includes(l.id));
+    const expected = Math.round((100 * used.reduce((t, l) => t + l.weight * rankScore(s.groups[l.id]), 0)) / (10 * used.reduce((t, l) => t + l.weight, 0) || 1));
+    assert.equal(r.fit, expected, `${r.phone.identity.slug} ${id}: the fit is the weighted mean of the counted scores`);
+    for (const l of r.lines) {
+      const g = s.groups[l.id];
+      if (g.score === null) assert.equal(l.counted, 0, `${r.phone.identity.slug} ${l.id}: no score counts as 0`);
+      else if (trust(g) === 1) assert.equal(l.counted, g.score, `${r.phone.identity.slug} ${l.id}: full trust counts the displayed score unchanged`);
+      else assert.ok(l.counted > 0, `${r.phone.identity.slug} ${l.id}: some evidence is never counted as nothing`);
+      assert.equal(l.score, g.confident, "the displayed score is never changed by ranking");
+    }
   }
   for (let i = 1; i < res.ranked.length; i++) assert.ok(res.ranked[i - 1].fit >= res.ranked[i].fit, `${id}: ranking follows fit`);
+}
+// The shrinkage ramp: no cliff, nothing at full trust moves, nothing is invented.
+{
+  const med = valueModel().medians.gaming!;
+  const g = (coverage: number, evidenced = 3, score: number | null = 9) =>
+    ({ id: "gaming", score, coverage, evidenced, factorCount: 4, thin: evidenced < 3, provisional: coverage < 60 }) as unknown as ReturnType<typeof scoreGroup>;
+  assert.equal(rankScore(g(100)), 9, "full evidence: the displayed score");
+  assert.equal(rankScore(g(80)), 9, "80% coverage and three factors already earn full trust");
+  assert.equal(rankScore(g(0, 0, null)), 0, "no score at all counts as 0");
+  let prev = rankScore(g(1));
+  for (let c = 2; c <= 100; c++) {
+    const now = rankScore(g(c));
+    assert.ok(Math.abs(now - prev) <= Math.abs(9 - med) / 80 + 1e-9, `no cliff between ${c - 1}% and ${c}% coverage`);
+    assert.ok(now >= prev - 1e-9, "above the median, more evidence never lowers the counted score");
+    prev = now;
+  }
+  assert.ok(rankScore(g(35)) > med && rankScore(g(35)) < 9, "35% coverage: between the median and the shown score, neither 0 nor full credit");
+  assert.ok(rankScore(g(70)) > rankScore(g(35)), "70% counts for more than 35%, as it should, but not 9 times more");
+  // Thin groups (fewer than 3 evidenced factors) are held back even at high coverage; a below-median score is lifted towards the median.
+  assert.ok(rankScore(g(85, 2)) < 9);
+  assert.ok(rankScore(g(40, 3, 1)) > 1, "a weak, thinly evidenced score is lifted towards the median: the deliberate neutral choice");
+  // The catalogue median is the whole catalogue's, not the filtered list's.
+  const before = valueModel().medians.gaming;
+  matchPhones(phones, { gaming: 3 }, { brands: ["samsung"] });
+  assert.equal(valueModel().medians.gaming, before);
+  // The audit case: S26 video 8.8 at 70% vs S26 Plus 5.0 at 35% used to be 88% against 0. Now both count, S26 ahead.
+  const s26 = phones.find((x) => x.identity.slug === "galaxy-s26")!, s26p = phones.find((x) => x.identity.slug === "galaxy-s26-plus")!;
+  const [a, b] = [rankScore(scorePhone(s26).groups.video), rankScore(scorePhone(s26p).groups.video)];
+  assert.ok(a > b && b > 0, `S26 video counts ${a.toFixed(1)}, S26 Plus ${b.toFixed(1)}: neither is thrown away`);
+}
+// Thin evidence: labelled, never decisive.
+{
+  let thinSeen = 0;
+  for (const p of phones) {
+    const s = scorePhone(p);
+    for (const id of PRIORITY_IDS) {
+      const g = s.groups[id];
+      assert.equal(g.thin, g.score !== null && g.factorCount >= 3 && g.evidenced < 3, `${p.identity.slug} ${id}: thin flag`);
+      assert.equal(g.solid, g.thin ? null : g.confident);
+      if (g.thin) {
+        thinSeen++;
+        assert.match(g.explanation, /based on \d of \d factors|It is based on \d of \d factors/);
+        assert.ok(basisNote("en", g) === `based on ${g.evidenced} of ${g.factorCount} factors`);
+      }
+    }
+    for (const id of s.topUseCases) assert.equal(s.groups[id].thin, false, `${p.identity.slug}: a thin area is never a top use case`);
+    assert.deepEqual(s.thinAreas, CATEGORY_IDS.filter((id) => s.groups[id].thin));
+  }
+  assert.ok(thinSeen > 20, "the real catalogue has thin groups (video, mostly)");
+  let unknowns = 0;
+  for (const [x, y] of allPairs())
+    for (const q of compare(x, y).questions) {
+      if (q.a.thin || q.b.thin) {
+        assert.equal(q.winner, "unknown", `${pairSlug(x, y)} ${q.id}: a thin score cannot win or tie a comparison`);
+        if (q.a.score !== null && q.b.score !== null && !q.a.provisional && !q.b.provisional) {
+          unknowns++;
+          assert.match(q.verdict, /evidenced factors/);
+        }
+      }
+    }
+  assert.ok(unknowns > 0);
+  // A best pick needs at least four solid areas.
+  for (const slug of bestInClassSlugs(phones)) assert.ok(scorePhone(phones.find((p) => p.identity.slug === slug)!).thinAreas.length <= 1, `${slug}: best pick on thin evidence`);
+  console.log(`✓ thin evidence: ${thinSeen} thin groups are labelled; none decides a comparison, a top use case or a best pick alone; ${unknowns} comparison questions are "not enough evidence" because of it`);
 }
 // Different priorities must be able to produce different winners (no single phone always wins).
 const winners = new Set(PRIORITY_IDS.filter((id) => id !== "ai").map((id) => matchPhones(phones, { [id]: 3 }).ranked[0].phone.identity.slug));
@@ -193,11 +273,43 @@ for (const p of phones) {
   if (classOf(p) === "flagship" || classOf(p) === null) assert.deepEqual(c.overall, m.overall, `${p.identity.slug}: flagship/unclassed overall unchanged`);
   if (p.pricing.launchPriceUSD === null) assert.ok(classOf(p) === null || p.factors["cpu-benchmark"]?.measure != null, `${p.identity.slug}: unpriced class needs a measured CPU`);
 }
+// One honest number: a comparison shows exactly the overall and area scores the phone's own page, card and library show.
 for (const [a, b] of allPairs()) {
   const r = compare(a, b);
-  if (classOf(a) !== classOf(b) || classOf(a) === null) assert.equal(r.sa.inClass || r.sb.inClass, false, `${pairSlug(a, b)}: cross-class pair must use the market scale`);
+  const [ma, mb] = [scorePhone(a), scorePhone(b)];
+  assert.equal(r.sa.inClass || r.sb.inClass, false, `${pairSlug(a, b)}: comparisons use the market scale`);
+  assert.equal(r.sa.overall, ma.overall, `${pairSlug(a, b)}: compare overall equals the phone's overall`);
+  assert.equal(r.sb.overall, mb.overall);
+  for (const id of PRIORITY_IDS) assert.equal(r.sa.groups[id].score, ma.groups[id].score, `${pairSlug(a, b)} ${id}`);
 }
-console.log("✓ price classes: only the 10/10 mark moves; cross-class comparisons use the full-market scale");
+// No surface may score on the class scale: only lib/scoring.ts (classStanding) and the history backfill do.
+{
+  const hits: string[] = [];
+  const walk = (dir: string) => {
+    for (const f of readdirSync(dir)) {
+      if (["node_modules", ".next", "out", ".git", "supabase", ".claude"].includes(f)) continue;
+      const p = join(dir, f);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (/\.(ts|tsx)$/.test(f) && !/(^|\/)(scoring\.ts|changelog-backfill\.ts|test-scoring\.ts)$/.test(p) && /scorePhone\([^)]*"class"\)/.test(readFileSync(p, "utf8"))) hits.push(p);
+    }
+  };
+  walk(new URL("..", import.meta.url).pathname);
+  assert.deepEqual(hits, [], "headline scores must not be computed on the class scale");
+}
+// The secondary read: rank among phones in the same class, on the class scale, never the headline.
+{
+  const standings = phones.map((p) => ({ p, st: classStanding(p, phones) })).filter((x) => x.st);
+  assert.ok(standings.length > 5, "some phones have a class standing");
+  for (const { p, st } of standings) {
+    assert.equal(st!.cls, classOf(p));
+    assert.equal(st!.score, scorePhone(p, "class").overall);
+    assert.ok(st!.rank >= 1 && st!.rank <= st!.of, `${p.identity.slug}: rank within the class`);
+  }
+  for (const p of phones) if (scorePhone(p).overall === null) assert.equal(classStanding(p, phones), null, `${p.identity.slug}: no overall, no standing`);
+}
+// The two lines on a phone page must not contradict: the best-pick badge and "rank 1 among phones at its price" agree.
+for (const p of phones) assert.equal(bestInClassSlugs(phones).has(p.identity.slug), classStanding(p, phones)?.rank === 1, `${p.identity.slug}: best-pick badge and class rank disagree`);
+console.log("✓ one number: comparisons, pages and cards share the market scale; the class standing is secondary only");
 
 // 8. The margin is exact: a 0.3 lead names a winner, a 0.2 lead is a tie (scores have one decimal; no float drift).
 assert.equal(withinMargin(7.0, 6.7), false, "7.0 vs 6.7 is a 0.3 lead, not a tie");
@@ -208,14 +320,84 @@ for (const [a, b] of allPairs())
       assert.notEqual(q.winner, "tie", `${pairSlug(a, b)} ${q.id}: a lead of 0.3 or more must name a winner`);
 console.log("✓ margin: leads of 0.3 or more always name a winner");
 
-// 9. Value at local prices: overall points per fixed amount, cheapest in-stock configuration, solid scores only.
+// 9. Value: what the price curve says a phone's price usually buys, and how far the phone is above or below it.
 {
-  const solid = phones.filter((p) => scorePhone(p).overall !== null);
+  // 9a. The curve: exact on synthetic data, monotone, and refuses to guess on too little data.
+  const exact = [100, 200, 400, 800, 1600].map((price) => ({ price, overall: 2 + 1.5 * Math.log(price / 100) }));
+  const c = fitPriceCurve(exact)!;
+  assert.ok(Math.abs(c.b - 1.5) < 1e-9 && Math.abs(c.a - (2 - 1.5 * Math.log(100))) < 1e-9, "least squares recovers a log-linear line");
+  assert.ok(Math.abs(expectedOverall(c, 400) - (2 + 1.5 * Math.log(4))) < 1e-9);
+  const falling = fitPriceCurve([100, 200, 400].map((price, i) => ({ price, overall: 8 - i })))!;
+  assert.equal(falling.b, 0, "the slope never goes below zero: a dearer phone is not expected to be worse");
+  assert.equal(fitPriceCurve([{ price: 100, overall: 5 }, { price: 200, overall: 6 }]), null, "two points are not a curve");
+  assert.equal(buildValueModel(phones.slice(0, 3)), null, "too few phones to fit: Value stays pending rather than invented");
+
+  // 9b. The real catalogue.
+  const model = valueModel();
+  assert.ok(model.n >= 20, "the curve is fitted on the phones with a price and a solid overall score");
+  assert.ok(model.all.b > 0, "dearer phones score higher on average");
+  const priced = phones.filter((p) => p.pricing.launchPriceUSD !== null);
+  const reads: { slug: string; overall: number | null; value: number | null; price: number }[] = [];
+  for (const p of phones) {
+    const s = scorePhone(p);
+    const v = s.groups.value;
+    const price = p.pricing.launchPriceUSD;
+    assert.equal(v.provisional, false);
+    assert.equal(v.confident, v.score);
+    if (price !== null && s.overall !== null) {
+      assert.ok(v.score !== null, `${p.identity.slug}: a priced phone with a solid overall always gets a Value`);
+      assert.ok((v.score as number) >= 0 && (v.score as number) <= 10);
+      const r = valueAt(p, price)!;
+      assert.equal(v.score, r.value);
+      assert.equal(r.value, Math.round(Math.min(10, Math.max(0, 5 + VALUE_POINTS_PER_OVERALL_POINT * (r.overall - r.expected))) * 10) / 10);
+      assert.ok(v.factors[0].counted && v.factors[0].rating === r.value);
+      assert.match(v.explanation, /typically score/);
+    } else {
+      assert.equal(v.score, null, `${p.identity.slug}: no price or no solid overall means Value is pending`);
+      assert.equal(v.coverage, 0);
+    }
+    reads.push({ slug: p.identity.slug, overall: s.overall, value: v.score, price: price ?? 0 });
+  }
+  // The point of the redesign: Value is not cheapness. It no longer moves against the overall score.
+  const both = reads.filter((r) => r.overall !== null && r.value !== null && r.price > 0);
+  const corr = (xs: number[], ys: number[]) => {
+    const mx = xs.reduce((s, x) => s + x, 0) / xs.length, my = ys.reduce((s, y) => s + y, 0) / ys.length;
+    return xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / Math.sqrt(xs.reduce((s, x) => s + (x - mx) ** 2, 0) * ys.reduce((s, y) => s + (y - my) ** 2, 0));
+  };
+  const rOverall = corr(both.map((r) => r.overall as number), both.map((r) => r.value as number));
+  const rPrice = corr(both.map((r) => Math.log(r.price)), both.map((r) => r.value as number));
+  assert.ok(rPrice > -0.5, `Value must not simply fall as price rises (it did, r = -0.88, when it was cheapness): r = ${rPrice.toFixed(2)}`);
+  assert.ok(rOverall > -0.5, `Value must not be the opposite of quality: r = ${rOverall.toFixed(2)}`);
+  assert.ok(both.some((r) => (r.value as number) > 5) && both.some((r) => (r.value as number) < 5), "some phones beat their price, some do not");
+  // A $199 phone is not a 10 for being cheap; the ranking is not price order.
+  const cheapest = [...both].sort((a, b) => a.price - b.price)[0];
+  assert.ok((cheapest.value as number) < 9.5, `${cheapest.slug}: the cheapest phone is not automatically the best value`);
+
+  // The Arabic page rebuilds the Value sentence from the same numbers: the templates must match the scorer exactly.
+  assert.deepEqual({ ...VALUE_KEYS }, { ...VALUE_TEXT }, "labels.ts and scoring.ts word Value the same");
+  for (const p of phones) {
+    const g = scorePhone(p).groups.value;
+    assert.equal(explanation("en", g, MIN_COVERAGE), g.explanation);
+    assert.ok(explanation("ar", g, MIN_COVERAGE).length > 20);
+  }
+  // 9c. Leave-one-out: a phone does not help set the line it is judged by.
+  const probe = model.points.find((q) => q.price > 1000)!;
+  const without = fitPriceCurve(model.points.filter((q) => q.slug !== probe.slug))!;
+  assert.deepEqual(model.without.get(probe.slug), without);
+  // 9d. Missing market fails loudly.
+  registerMarket([]);
+  assert.throws(() => scorePhone(phones[0]), /registerMarket/);
+  registerMarket(phones); // restore
+  assert.equal(scorePhone(phones[0], "market", { value: "skip" }).groups.value.score, null, "skip leaves Value uncomputed");
+
+  // 9e. Value at local prices: cheapest in-stock configuration, converted at the dated rate, solid scores only.
+  const solid = phones.filter((p) => scorePhone(p).overall !== null && p.pricing.launchPriceUSD !== null);
   const pending = phones.find((p) => scorePhone(p).overall === null);
   assert.ok(solid.length >= 2 && pending, "need two phones with an overall score and one without");
   const [a, b] = solid;
   const offer = (slug: string, price: number, inStock = true, variant = "256 GB") =>
     ({ slug, price, currency: "EGP", store: "Store", url: "https://example.com", variant, inStock, checked: "2026-10-01" }) as LocalOffer;
+  const perUSD = rateFor("EGP")!.perUSD;
   const offers = [
     offer(a.identity.slug, 50_000, true, "512 GB"),
     offer(a.identity.slug, 40_000), // cheapest in stock: the one used
@@ -223,24 +405,26 @@ console.log("✓ margin: leads of 0.3 or more always name a winner");
     offer(b.identity.slug, 10_000, false), // only out of stock: left out
     offer(pending!.identity.slug, 5_000), // priced but no overall score: never ranked
   ];
-  const r = localValueRanking([a, b, pending!], offers, 10_000);
+  const r = localValueRanking([a, b, pending!], offers, perUSD);
   assert.equal(r.ranked.length, 1, "only the phone with a solid overall score and an in-stock price ranks");
   assert.equal(r.ranked[0].offer.price, 40_000, "uses the cheapest in-stock configuration");
-  const oa = scorePhone(a).overall as number;
-  assert.equal(r.ranked[0].points, Math.round((100 * oa * 10_000) / 40_000) / 100, "points = overall ÷ (price ÷ unit)");
+  const at = valueAt(a, 40_000 / perUSD)!;
+  assert.equal(r.ranked[0].value, at.value, "Value at the converted local price");
+  assert.equal(r.ranked[0].priceUSD, 40_000 / perUSD);
   assert.deepEqual(r.unscored.map((u) => u.phone.identity.slug), [pending!.identity.slug], "an unscored priced phone is listed, not ranked");
-  // Halving the price doubles the points; order follows points.
-  const r2 = localValueRanking([a, b], [offer(a.identity.slug, 40_000), offer(b.identity.slug, 20_000)], 10_000);
-  for (let i = 1; i < r2.ranked.length; i++) assert.ok(r2.ranked[i - 1].points >= r2.ranked[i].points, "ranking follows points");
-  const ob = scorePhone(b).overall as number;
-  assert.equal(r2.ranked.find((x) => x.phone === b)?.points, Math.round((100 * ob * 10_000) / 20_000) / 100);
+  // The same phone at a lower price is better value; order follows Value.
+  const cheaper = valueAt(a, 20_000 / perUSD)!;
+  assert.ok(cheaper.value >= at.value, "a lower price never lowers Value");
+  const r2 = localValueRanking([a, b], [offer(a.identity.slug, 40_000), offer(b.identity.slug, 20_000)], perUSD);
+  for (let i = 1; i < r2.ranked.length; i++) assert.ok(r2.ranked[i - 1].value >= r2.ranked[i].value, "ranking follows Value");
   // Real data: every ranked phone has a solid overall score and a real in-stock price.
-  for (const unit of Object.keys(LOCAL_VALUE_UNIT)) {
-    const real = localValueRanking(phones, PRICES_FRESH.filter((p) => p.currency === unit), LOCAL_VALUE_UNIT[unit]);
-    for (const x of real.ranked) assert.ok(x.overall === scorePhone(x.phone).overall && x.offer.inStock && x.offer.currency === unit, `${x.phone.identity.slug}: local value row`);
-    for (const x of real.unscored) assert.equal(scorePhone(x.phone).overall, null);
-    console.log(`✓ value at local prices (${unit}): ${real.ranked.map((x) => `${x.phone.identity.slug} ${x.points}`).join(", ") || "none ranked"}`);
+  for (const currency of ["EGP", "SAR"] as const) {
+    const real = localValueRanking(phones, PRICES_FRESH.filter((p) => p.currency === currency), rateFor(currency)!.perUSD);
+    for (const x of real.ranked) assert.ok(x.overall === scorePhone(x.phone).overall && x.offer.inStock && x.offer.currency === currency, `${x.phone.identity.slug}: local value row`);
+    for (const x of real.unscored) assert.equal(valueAt(x.phone, x.offer.price / rateFor(currency)!.perUSD), null);
+    console.log(`✓ value at local prices (${currency}): ${real.ranked.map((x) => `${x.phone.identity.slug} ${x.value}`).join(", ") || "none ranked"}`);
   }
+  console.log(`✓ value: curve through ${model.n} phones (expected overall = ${model.all.a.toFixed(2)} + ${model.all.b.toFixed(2)}·ln price), r(value, overall) = ${rOverall.toFixed(2)}, r(value, ln price) = ${rPrice.toFixed(2)}; ${priced.length} priced phones`);
 }
 
 // 10. Official listings come only from the price-source list, with or without a current price.
@@ -325,8 +509,7 @@ console.log("✓ changelog: evidence and method changes are told apart");
   let ties = 0;
   let atTop = 0;
   for (const [a, b] of allPairs()) {
-    const same = classOf(a) !== null && classOf(a) === classOf(b);
-    const cls = same ? classOf(a) : null;
+    const cls = null;
     for (const q of compare(a, b).questions) {
       const where = `${pairSlug(a, b)} ${q.id}`;
       if (q.winner !== "tie") {
@@ -351,14 +534,112 @@ console.log("✓ changelog: evidence and method changes are told apart");
   console.log(`✓ ties: ${ties} tied questions carry their raw values; ${atTop} are both-at-the-top`);
 }
 
+
+// 12. Double counting and anchors (scoring method v2).
+{
+  const src = { id: "ok", name: "x", publisher: "Lab", url: "https://example.com", accessed: "2026-11", status: "verified" };
+  const f = (measure: number | string, extra = {}) => ({ value: String(measure), measure, evidence: "Independent measurement", reportedBy: "independent", sourceId: "ok", date: "2026-11", ...extra });
+  const pend = { value: "Data pending", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null };
+  const battery = (factors: object) => ({ sources: [src], factors }) as unknown as PhoneData;
+  const base = { "battery-capacity": f(6500), "wired-charging": f(100), "wireless-charging": f(50) };
+  const withEnd = scoreGroup(battery({ ...base, "independent-endurance": f(27) }), "battery");
+  const noEnd = scoreGroup(battery({ ...base, "independent-endurance": pend }), "battery");
+  const w = (g: ReturnType<typeof scoreGroup>, k: string) => g.factors.find((x) => x.key === k)!.weight;
+  assert.equal(w(withEnd, "battery-capacity"), 10, "capacity is a small share beside a measured endurance result");
+  assert.equal(w(noEnd, "battery-capacity"), 40, "capacity carries more when endurance is not measured");
+  assert.equal(withEnd.coverage, 100);
+  // Coverage counts the base weights: stepping in for a missing measurement never makes a score look better evidenced.
+  assert.equal(noEnd.coverage, 40, "capacity 10 + wired 20 + wireless 10 of 100: the substitute weight is not counted as evidence");
+  assert.equal(noEnd.provisional, true);
+  // Same capacity, same everything else: a measured endurance result decides the order, capacity does not.
+  const bigCellPoor = scoreGroup(battery({ ...base, "battery-capacity": f(7500), "independent-endurance": f(12) }), "battery");
+  const smallCellGood = scoreGroup(battery({ ...base, "battery-capacity": f(4500), "independent-endurance": f(22) }), "battery");
+  assert.ok((smallCellGood.score as number) > (bigCellPoor.score as number), "a 4,500mAh phone that lasts longer beats a 7,500mAh phone that does not");
+  // Travel: endurance, SIM and satellite, with satellite well under a third.
+  const tw = GROUPS.travel.factors;
+  assert.ok(tw.find((x) => x.key === "satellite-messaging")!.weight <= 20 && tw.find((x) => x.key === "independent-endurance")!.weight < 35);
+  assert.ok(tw.find((x) => x.key === "esim-support")!.weight > tw.find((x) => x.key === "satellite-messaging")!.weight);
+  // Optional factors change nothing while pending.
+  for (const [id, g] of Object.entries(GROUPS)) for (const x of g.factors) if (x.weightWithout) assert.ok(GROUPS[id as keyof typeof GROUPS].factors.some((o) => o.key === x.weightWithout!.key), `${id}: stand-in names a factor of its own group`);
+
+  // Anchors: one written rule. The 10/10 mark sits a little above the best result measured in the catalogue, so the
+  // leader reads near 9, except where the top of the scale is a real ceiling (a physical limit or the longest option
+  // the market offers). Those are listed here, and everything else must leave headroom.
+  const CEILING = new Set(["telephoto-optical-zoom", "ultrawide-resolution", "max-4k-framerate", "display-refresh-rate", "sustained-performance", "wireless-charging", "wired-charging", "main-sensor-size", "ram", "base-storage"]);
+  for (const def of Object.values(FACTORS)) {
+    if (def.rubric.kind !== "numeric") continue;
+    for (const [c, v] of Object.entries(def.rubric.classBest ?? {})) assert.ok(v <= def.rubric.best, `${def.key}: ${c} classBest must not exceed the whole-market anchor`);
+    if (CEILING.has(def.key)) continue;
+    const measures = phones.map((p) => scoreFactor(p, def.key, 1)).filter((x) => x.counted);
+    if (!measures.length) continue;
+    const ratings = measures.map((x) => x.rating as number);
+    assert.ok(Math.max(...ratings) <= 9.7, `${def.key}: the best measured phone must not saturate at 10 (best ${Math.max(...ratings)})`);
+    assert.ok(ratings.filter((r) => r >= 9.5).length / ratings.length <= 0.1, `${def.key}: no more than 10% of phones may sit at the top of the scale`);
+  }
+  console.log("✓ method v2: capacity yields to measured endurance, coverage uses base weights, anchors leave headroom except at real ceilings");
+}
+
+
+// 13. New optional factors (ip-rating, display-peak-brightness): pending changes nothing; evidenced enters the score.
+{
+  const optional = Object.values(GROUPS).flatMap((g) => g.factors.filter((f) => f.optional).map((f) => ({ group: g.id, key: f.key })));
+  assert.deepEqual(optional.map((o) => o.key).sort(), ["display-peak-brightness", "ip-rating"], "the two new factors are the optional ones");
+  const snapshot = () =>
+    phones.map((p) => {
+      const s = scorePhone(p, "market", { value: "skip" });
+      return { slug: p.identity.slug, overall: s.overall, coverage: s.coverage, groups: Object.values(s.groups).map((g) => [g.id, g.score, g.coverage, g.confident, g.evidenced, g.factorCount, g.thin, g.formula, g.explanation]) };
+    });
+  const withNew = snapshot();
+  // Remove the optional factors from the registry altogether: every score, coverage, count and sentence is identical.
+  const removed = optional.map((o) => ({ ...o, specs: GROUPS[o.group].factors.splice(GROUPS[o.group].factors.findIndex((f) => f.key === o.key), 1) }));
+  try {
+    assert.deepEqual(snapshot(), withNew, "while pending, the new factors change no score, coverage, factor count or explanation of any phone");
+  } finally {
+    for (const r of removed) GROUPS[r.group].factors.push(...r.specs);
+  }
+  for (const p of phones) for (const o of optional) assert.equal(scorePhone(p).groups[o.group].factors.find((f) => f.key === o.key)?.counted, false, `${p.identity.slug}: ${o.key} is still pending`);
+
+  // Evidenced: enters the score and the coverage, and counts as a factor.
+  const base = phones.find((p) => scorePhone(p).groups.travel.confident !== null && scorePhone(p).groups.productivity.confident !== null)!;
+  const src = { id: "maker", name: "Spec sheet", publisher: base.identity.brand, url: "https://example.com", accessed: "2026-11", status: "verified" } as const;
+  const entry = (value: string, measure: number | string, evidence = "Official specification") => ({ value, measure, evidence, reportedBy: "manufacturer", sourceId: "maker", date: "2026-11" });
+  const filled = { ...base, sources: [...base.sources, src], factors: { ...base.factors, "ip-rating": entry("IP68", "ip68"), "display-peak-brightness": entry("4,500 nits", 4500, "Manufacturer claim") } } as unknown as PhoneData;
+  const [b, a] = [scorePhone(base, "market", { value: "skip" }), scorePhone(filled, "market", { value: "skip" })];
+  assert.equal(a.groups.travel.evidenced, b.groups.travel.evidenced + 1);
+  assert.equal(a.groups.productivity.evidenced, b.groups.productivity.evidenced + 1);
+  const ip = a.groups.travel.factors.find((f) => f.key === "ip-rating")!;
+  assert.ok(ip.counted && ip.rating === 8 && ip.weight === 10);
+  const br = a.groups.productivity.factors.find((f) => f.key === "display-peak-brightness")!;
+  assert.ok(br.counted && br.rating === 10, "4,500 nits rates 10");
+  assert.notEqual(a.groups.travel.formula, b.groups.travel.formula, "an evidenced IP rating is in Travel\x27s formula");
+  assert.match(a.groups.travel.formula, /10 × 8\.0/);
+  // 'none' as an ordinary spec entry is a level too (rating 0); Confirmed absent needs a dated spec-sheet note (validate.ts).
+  const none = scoreGroup({ ...filled, factors: { ...filled.factors, "ip-rating": entry("No IP rating listed", "none") } } as unknown as PhoneData, "travel");
+  assert.equal(none.factors.find((f) => f.key === "ip-rating")!.rating, 0);
+  // Brightness can never be 'Confirmed absent'; IP rating can (a yes/no feature).
+  const absentBrightness = scoreGroup({ ...filled, factors: { ...filled.factors, "display-peak-brightness": { ...entry("none", 0, "Confirmed absent") } } } as unknown as PhoneData, "productivity");
+  assert.equal(absentBrightness.factors.find((f) => f.key === "display-peak-brightness")!.counted, false);
+  // Rubrics: levels ascend, the numeric anchor is sane, and out-of-range figures clamp.
+  const ipLevels = (FACTORS["ip-rating"].rubric as { levels: Record<string, { rating: number }> }).levels;
+  assert.deepEqual(Object.keys(ipLevels), ["none", "ip53", "ip54", "ip65", "ip67", "ip68", "ip69"]);
+  const ratings = Object.values(ipLevels).map((l) => l.rating);
+  assert.deepEqual([...ratings].sort((x, y) => x - y), ratings, "a more protected rating never scores lower");
+  assert.equal(rateFactor(FACTORS["display-peak-brightness"], 600), 0);
+  assert.equal(rateFactor(FACTORS["display-peak-brightness"], 9000), 10);
+  console.log("✓ new factors: pending changes nothing (byte-identical scores, coverage and sentences with and without them); evidenced enters Travel and Productivity");
+}
+
 console.log("\nAll scoring tests passed.");
 
-// Real phone: OPPO Find X10 no longer gets a perfect Travel score for lacking a satellite feature (market scale: 10.0 -> 7.0).
+// Real phone: OPPO Find X10 does not get a perfect Travel score for lacking a satellite feature (it was 10.0 before the
+// absence was confirmed; satellite is now 15% of Travel, not 30%).
 {
   const p = phones.find((x) => x.identity.slug === "oppo-find-x10")!;
   assert.equal(p.factors["satellite-messaging"]?.evidence, "Confirmed absent");
   const travel = scorePhone(p, "market").groups.travel;
-  assert.equal(travel.score, 7);
+  const sat = travel.factors.find((f) => f.key === "satellite-messaging")!;
+  assert.ok(sat.counted && sat.rating === 0 && sat.weight === 15, "confirmed absent scores 0 at a 15% weight");
+  assert.ok((travel.score as number) < 10 && (travel.score as number) > 7, "a missing satellite feature costs at most 1.5 points");
   assert.equal(travel.coverage, 100);
   console.log("✓ OPPO Find X10 travel with confirmed-absent satellite:", travel.formula);
 }

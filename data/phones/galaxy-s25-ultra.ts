@@ -61,6 +61,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-us-product-page",
+      name: "Samsung US - Galaxy S25 Ultra product page (back picture and colour list, viewed)",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/us/smartphones/galaxy-s25-ultra/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Used only for the drawing's layout and colour, by looking at the hero picture and reading the colour names in its picture descriptions. No figure is taken from it.",
+    },
+    {
       id: "samsung-newsroom-us",
       name: "Samsung Newsroom US — Samsung Galaxy S25 series sets the standard of AI phone as a true AI companion",
       publisher: "Samsung",
@@ -429,15 +438,31 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-10",
   illustration: {
-    frame: "#7C8288",
-    back: "#A3A8AD",
-    backAccent: "#8A9096",
-    camera: "generic",
+    frame: "#6F7C98",
+    back: "#8E9BB8",
+    backAccent: "#7885A3",
+    rear: {
+      shape: "none", anchor: "top-left", dx: 0.045, dy: 0.03, w: 0.42, h: 0.3,
+      lenses: [
+        { x: 0.25, y: 0.12, r: 0.1, ring: "double" },
+        { x: 0.25, y: 0.5, r: 0.1, ring: "double" },
+        { x: 0.25, y: 0.88, r: 0.1, ring: "double" },
+        { x: 0.78, y: 0.31, r: 0.062, ring: "single" },
+      ],
+      extras: [
+        { kind: "sensor", x: 0.78, y: 0.69, r: 0.058 },
+        { kind: "flash", x: 0.78, y: 0.5, r: 0.02 },
+      ],
+    },
+    body: { radius: 0.06, bezel: 0.025, edge: "flat" },
     lenses: 4,
     dims: { h: 162.8, w: 77.6, d: 8.2 },
+    colour: "Titanium Silverblue",
     screen: ["#0E1218","#3A4A62","#C8D2E2"],
-    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-s25-series-sets-standard-of-ai-phone-true-ai-companion-unpacked2025/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-s25-series-sets-standard-of-ai-phone-true-ai-companion-unpacked2025/", checked: "2026-10" }, colour: null, layout: null },
-    note: "No official text opened describes the camera-module layout, so it is drawn as a neutral dashed placeholder; front camera style is not stated, so no cutout is drawn; no official colour list was opened for this model, so the body is drawn neutral grey.",
+    verified: { lenses: { url: "https://news.samsung.com/us/samsung-galaxy-s25-series-sets-standard-of-ai-phone-true-ai-companion-unpacked2025/", checked: "2026-10" }, dims: { url: "https://news.samsung.com/us/samsung-galaxy-s25-series-sets-standard-of-ai-phone-true-ai-companion-unpacked2025/", checked: "2026-10" }, colour: { url: "https://www.samsung.com/us/smartphones/galaxy-s25-ultra/", checked: "2026-11-05", method: "visual", seen: "The hero picture shows the phone in a periwinkle blue titanium finish, and the page's picture descriptions name Titanium Silverblue (with Jetblack, Jadegreen, Pinkgold, Black, Gray and Whitesilver)." },
+      layout: { url: "https://www.samsung.com/us/smartphones/galaxy-s25-ultra/", checked: "2026-11-05", method: "visual", seen: "Angled back view: no raised plate, five separate camera windows with metal rings: three large lenses in a column on the left, two smaller ones to their right (one between the first and second large lens, one between the second and third), and a tiny flash dot between them." },
+      body: { url: "https://www.samsung.com/us/smartphones/galaxy-s25-ultra/", checked: "2026-11-05", method: "visual", seen: "Flat frame edges, fairly square corners and a flat screen; corner radius and bezel estimated by eye from an angled picture." } },
+    note: "Layout, body and colour were checked by looking at the hero picture on Samsung's US Galaxy S25 Ultra product page (2026-11-05, visual) and drawn as original art. The page shows five camera windows (three large, two small) but the spec lists four cameras; the upper small one is drawn as the fourth lens and the lower small one as a sensor, which is a guess. Positions are estimated by eye from an angled picture. The front camera and side keys were not clearly seen and are not drawn.",
   },
 };
 
