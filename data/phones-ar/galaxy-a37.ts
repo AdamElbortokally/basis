@@ -270,4 +270,8 @@ export const text: PhoneTextAr = {
     "ثبات 99.1% في اختبار الإجهاد يعني أن الأداء بالكاد ينخفض في الجلسات الطويلة.",
   "The base model has only 6GB of RAM, which limits how many apps stay open.":
     "الطراز الأساسي بذاكرة 6GB فقط، ما يحد من عدد التطبيقات التي تبقى مفتوحة.",
+  "Data pending":
+    "بانتظار البيانات",
+  "Samsung's Galaxy A37 5G pages do not state a brightness figure.":
+    "لا تذكر صفحات Samsung لهاتف Galaxy A37 5G رقم السطوع.",
 };

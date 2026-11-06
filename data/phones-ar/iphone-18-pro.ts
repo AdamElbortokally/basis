@@ -282,4 +282,10 @@ export const text: PhoneTextAr = {
     "الكاميرا الرئيسية ذات الفتحة المتغيرة تمنح تحكمًا بصريًا حقيقيًا في العمق، وهو ما نادرًا ما تقدمه كاميرات الهواتف.",
   "Despite Apple's larger vapor chamber claim, measured GPU stability fell versus the iPhone 17 Pro.":
     "رغم ادعاء Apple بغرفة تبخير أكبر، انخفض ثبات معالج الرسوميات المقيس مقارنة بـ iPhone 17 Pro.",
+  "IP68":
+    "IP68",
+  "3,000 nits (peak)":
+    "3,000 nits (ذروة)",
+  "Apple lists 1000 nits typical, 1600 nits peak (HDR) and 3000 nits peak (outdoor); the outdoor peak is scored.":
+    "تذكر Apple سطوعًا نموذجيًا 1000 nits وذروة 1600 nits (HDR) وذروة 3000 nits (في الخارج)؛ وتُحتسب ذروة الاستخدام الخارجي.",
 };

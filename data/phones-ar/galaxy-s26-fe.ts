@@ -244,4 +244,8 @@ export const text: PhoneTextAr = {
     "شريحة فعلية وeSIM",
   "Samsung UK product page (SM-S741B): Nano-SIM (4FF) and Embedded-SIM; slot type \"SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM\". Basis did not find a Samsung page listing a SIM-only variant in a major market.":
     "صفحة Samsung البريطانية للمنتج (SM-S741B): Nano-SIM (4FF) وEmbedded-SIM؛ نوع الفتحة \"SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM\". لم يجد Basis صفحة من Samsung تذكر طرازًا بشريحة فعلية فقط في سوق رئيسي.",
+  "1,900 nits (peak)":
+    "1,900 nits (ذروة)",
+  "Samsung's press release spec table lists '1,900 nits' for the display without the word peak.":
+    "يذكر جدول مواصفات البيان الصحفي من Samsung ‏«1,900 nits» للشاشة دون كلمة ذروة.",
 };

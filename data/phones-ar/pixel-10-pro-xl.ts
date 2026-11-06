@@ -324,4 +324,10 @@ export const text: PhoneTextAr = {
     "يجعل Pixelsnap ملحقات Qi2 المغناطيسية تعمل دون جراب مغناطيسي، بقدرة حتى 25W.",
   "The SIM setup depends on where you buy it: the US model is eSIM-only while UK and India models keep a nano SIM tray.":
     "ترتيب الشريحة يعتمد على مكان الشراء: الطراز الأمريكي يعمل بـ eSIM فقط بينما يحتفظ طرازا المملكة المتحدة والهند بدرج nano SIM.",
+  "IP68":
+    "IP68",
+  "3,300 nits (peak)":
+    "3,300 nits (ذروة)",
+  "Google lists up to 2200 nits (HDR) and up to 3300 nits (peak brightness); the peak is scored.":
+    "تذكر Google حتى 2200 nits (HDR) وحتى 3300 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
 };

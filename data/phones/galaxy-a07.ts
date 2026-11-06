@@ -122,6 +122,23 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP54",
+      measure: "ip54",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-sa",
+      date: "2026-11",
+    },
+    "display-peak-brightness": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung's Galaxy A07 pages do not state a brightness figure.",
+    },
     "main-sensor-size": {
       value: "1/2.76-inch type (named in GSMArena's review)",
       measure: 0.362,

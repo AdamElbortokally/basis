@@ -264,4 +264,8 @@ export const text: PhoneTextAr = {
     "منفذ microSD المخصص يعني أنك تحتفظ بالشريحتين وتضيف مساحة تخزين أيضًا.",
   "There is no NFC, so no contactless payments (GSMArena).":
     "لا يوجد NFC، لذا لا مدفوعات لاتلامسية (GSMArena).",
+  "Data pending":
+    "بانتظار البيانات",
+  "Samsung's Galaxy A07 pages do not state a brightness figure.":
+    "لا تذكر صفحات Samsung لهاتف Galaxy A07 رقم السطوع.",
 };

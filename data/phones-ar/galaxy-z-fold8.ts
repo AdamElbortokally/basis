@@ -268,4 +268,12 @@ export const text: PhoneTextAr = {
     "تتيح لك الشاشة الخارجية استخدام الكاميرا الرئيسية للسيلفي.",
   "IP48 means little protection against dust and sand.":
     "معيار IP48 يعني حماية ضئيلة من الغبار والرمل.",
+  "Data pending":
+    "بانتظار البيانات",
+  "Samsung's press release table rates the Galaxy Z Fold8 IP48, a level the rubric has no step for.":
+    "يصنّف جدول البيان الصحفي من Samsung هاتف Galaxy Z Fold8 بمستوى IP48، وهو مستوى لا توجد له درجة في معيار التقييم.",
+  "3,000 nits (peak)":
+    "3,000 nits (ذروة)",
+  "Samsung's page says 3000 nits of brightness on both screens, without the word peak; scored for the main (inner) screen.":
+    "تذكر صفحة Samsung سطوع 3000 nits على الشاشتين دون كلمة ذروة؛ وتُحتسب للشاشة الرئيسية (الداخلية).",
 };

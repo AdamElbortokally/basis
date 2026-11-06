@@ -240,4 +240,8 @@ export const text: PhoneTextAr = {
     "على عكس Pixel 11، يحتفظ بمنفذ شريحة nano-SIM فعلية إلى جانب eSIM في الولايات المتحدة.",
   "Its 10.5MP ultra-wide on a 1/3.4-inch sensor is smaller than the Pixel 11's.":
     "كاميرته الواسعة جدًا 10.5MP على مستشعر 1/3.4 بوصة أصغر من التي في Pixel 11.",
+  "3,600 nits (peak)":
+    "3,600 nits (ذروة)",
+  "Google lists up to 2000 nits (HDR) and up to 3600 nits (peak brightness) for the inner (main) screen; the cover screen lists the same figures.":
+    "تذكر Google حتى 2000 nits (HDR) وحتى 3600 nits (سطوع الذروة) للشاشة الداخلية (الرئيسية)؛ وتذكر الشاشة الخارجية الأرقام نفسها.",
 };

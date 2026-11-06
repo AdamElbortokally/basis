@@ -268,4 +268,8 @@ export const text: PhoneTextAr = {
     "ثبات اختبار الإجهاد (92%) يعني أن الأداء بالكاد ينخفض في الجلسات الطويلة.",
   "There is no wireless charging at all — not even slow Qi.":
     "لا يوجد شحن لاسلكي إطلاقًا — ولا حتى Qi البطيء.",
+  "Data pending":
+    "بانتظار البيانات",
+  "Samsung's Galaxy A57 5G pages do not state a brightness figure.":
+    "لا تذكر صفحات Samsung لهاتف Galaxy A57 5G رقم السطوع.",
 };

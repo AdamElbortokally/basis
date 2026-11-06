@@ -260,4 +260,10 @@ export const text: PhoneTextAr = {
     "يقف نصف مطوي على الطاولة، فيصبح حاملًا ثلاثيًا لنفسه.",
   "The Saudi model's Exynos chip differs from the US Snapdragon version, so US reviews may not match.":
     "معالج Exynos في الطراز السعودي يختلف عن نسخة Snapdragon الأمريكية، لذا قد لا تتطابق المراجعات الأمريكية.",
+  "Data pending":
+    "بانتظار البيانات",
+  "Samsung's press release table rates the Galaxy Z Flip8 IP48, a level the rubric has no step for.":
+    "يصنّف جدول البيان الصحفي من Samsung هاتف Galaxy Z Flip8 بمستوى IP48، وهو مستوى لا توجد له درجة في معيار التقييم.",
+  "Samsung's Saudi page says 2600 nits peak brightness under Display without naming the screen.":
+    "تذكر صفحة Samsung السعودية سطوع ذروة 2600 nits ضمن العرض دون تحديد الشاشة.",
 };

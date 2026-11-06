@@ -147,6 +147,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung's press release table rates the Galaxy Z Fold8 IP48, a level the rubric has no step for.",
+    },
+    "display-peak-brightness": {
+      value: "3,000 nits (peak)",
+      measure: 3000,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-sa",
+      date: "2026-11",
+      note: "Samsung's page says 3000 nits of brightness on both screens, without the word peak; scored for the main (inner) screen.",
+    },
     "main-sensor-size": {
       value: "1/1.56-inch type (named in GSMArena's review)",
       measure: 0.641,

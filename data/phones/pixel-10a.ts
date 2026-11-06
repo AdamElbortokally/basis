@@ -149,6 +149,23 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP68",
+      measure: "ip68",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "google-pixel-help-specs",
+      date: "2026-11",
+    },
+    "display-peak-brightness": {
+      value: "3,000 nits (peak)",
+      measure: 3000,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "google-pixel-help-specs",
+      date: "2026-11",
+      note: "Google lists up to 2000 nits (HDR) and up to 3000 nits (peak brightness); the peak is scored.",
+    },
     "main-sensor-size": {
       value: "1/2-inch type (48 MP)",
       measure: 0.5,

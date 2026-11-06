@@ -149,6 +149,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung rates the Galaxy A27 5G IP64 (US product page and global press release), a level the rubric has no step for.",
+    },
+    "display-peak-brightness": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung's Galaxy A27 5G pages do not state a brightness figure.",
+    },
     "main-sensor-size": {
       value: "1/2.76-inch type (named in GSMArena's review)",
       measure: 0.362,

@@ -318,4 +318,8 @@ export const text: PhoneTextAr = {
     "كل إصدار بذاكرة 16GB، لذا الطراز الأساسي غير محدود الذاكرة لميزات الجهاز.",
   "Buy a US unit abroad and you get an eSIM-only phone — awkward in countries where local eSIMs are hard to get.":
     "إن اشتريت وحدة أمريكية في الخارج فستحصل على هاتف يعمل بـ eSIM فقط — وهذا مزعج في الدول التي يصعب فيها الحصول على eSIM محلية.",
+  "3,300 nits (peak)":
+    "3,300 nits (ذروة)",
+  "Google lists up to 2200 nits (HDR) and up to 3300 nits (peak brightness); the peak is scored.":
+    "تذكر Google حتى 2200 nits (HDR) وحتى 3300 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
 };

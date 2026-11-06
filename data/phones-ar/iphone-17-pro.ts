@@ -330,4 +330,10 @@ export const text: PhoneTextAr = {
     "USB 3 بسرعة 10Gb/s والتسجيل الخارجي بصيغة ProRes يجعلانه أداة فيديو حقيقية، لا مجرد كاميرا هاتف.",
   "In the US, Japan and the Gulf states there is no SIM slot at all, which matters for travellers who rely on local physical SIMs.":
     "في الولايات المتحدة واليابان ودول الخليج لا يوجد منفذ شريحة إطلاقًا، وهذا مهم للمسافرين الذين يعتمدون على الشرائح الفعلية المحلية.",
+  "IP68":
+    "IP68",
+  "3,000 nits (peak)":
+    "3,000 nits (ذروة)",
+  "Apple lists 1000 nits typical, 1600 nits peak (HDR) and 3000 nits peak (outdoor); the outdoor peak is scored.":
+    "تذكر Apple سطوعًا نموذجيًا 1000 nits وذروة 1600 nits (HDR) وذروة 3000 nits (في الخارج)؛ وتُحتسب ذروة الاستخدام الخارجي.",
 };

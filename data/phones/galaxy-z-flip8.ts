@@ -139,6 +139,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung's press release table rates the Galaxy Z Flip8 IP48, a level the rubric has no step for.",
+    },
+    "display-peak-brightness": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung's Saudi page says 2600 nits peak brightness under Display without naming the screen.",
+    },
     "main-sensor-size": {
       value: "1/1.56-inch type (named in GSMArena's review)",
       measure: 0.641,
