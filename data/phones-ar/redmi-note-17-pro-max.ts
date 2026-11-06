@@ -280,4 +280,12 @@ export const text: PhoneTextAr = {
     "النسختان المصرية والسعودية ببطارية أكبر 10,000mAh من الوحدة الأوروبية 9,210mAh التي اختبرها GSMArena.",
   "The 128GB base model uses much slower UFS 2.2 storage than the 256GB and 512GB versions.":
     "الطراز الأساسي 128GB يستخدم تخزين UFS 2.2 الأبطأ بكثير من نسختي 256GB و512GB.",
+  "Xiaomi's global spec sheet lists IP66/IP68/IP69/IP69K; read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية IP66/IP68/IP69/IP69K؛ قُرئت في 2026-11-06.",
+  "IP66/IP68/IP69/IP69K":
+    "IP66/IP68/IP69/IP69K",
+  "Xiaomi's global spec sheet lists 3500 nits (UHBM) as the highest figure (2000 nits HBM, 1060 nits typical); read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية 3500 nits (UHBM) كأعلى رقم (2000 nits في HBM و1060 nits نموذجي)؛ قُرئت في 2026-11-06.",
+  "3,500 nits peak (UHBM)":
+    "ذروة 3,500 nits (UHBM)",
 };

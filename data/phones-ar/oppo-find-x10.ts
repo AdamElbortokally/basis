@@ -282,4 +282,10 @@ export const text: PhoneTextAr = {
     "تغطي ورقة مواصفات OPPO العالمية الكاملة الشبكة الخلوية والاتصال وتقنية تحديد الموقع (تحديد المواقع GNSS فقط) ولا تذكر أي اتصال أو مراسلة أو SOS عبر الأقمار الصناعية؛ قُرئت في 2026-11-04. هذا هو الطراز العالمي، وقد يختلف طراز السوق الصينية.",
   "Not listed":
     "غير مذكور",
+  "OPPO UK's Find X10 comparison table lists IP66, IP68 and IP69 for this model; read 2026-11-06.":
+    "يذكر جدول مقارنة Find X10 في OPPO UK الرتب IP66 وIP68 وIP69 لهذا الطراز؛ قُرئ في 2026-11-06.",
+  "OPPO UK's comparison lists up to 3600 nits local peak (2000 nits global peak); the global spec sheet lists only 800 nits typical and 2000 nits HBM; read 2026-11-06.":
+    "تذكر مقارنة OPPO UK حتى 3600 nits ذروة موضعية (2000 nits ذروة شاملة)؛ أما ورقة المواصفات العالمية فتذكر 800 nits نموذجي و2000 nits HBM فقط؛ قُرئت في 2026-11-06.",
+  "3,600 nits local peak":
+    "ذروة موضعية 3,600 nits",
 };

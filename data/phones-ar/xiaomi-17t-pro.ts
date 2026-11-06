@@ -270,4 +270,12 @@ export const text: PhoneTextAr = {
     "حتى مع خفض الأداء، تتفوق رسومياته (4,293) على أفضل تشغيل لكل هاتف متوسط في Basis.",
   "The CPU drops to around half its peak within minutes of sustained load.":
     "ينخفض المعالج إلى نحو نصف ذروته خلال دقائق من الحمل المستمر.",
+  "Xiaomi's global spec sheet lists IP68; read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية IP68؛ قُرئت في 2026-11-06.",
+  "IP68":
+    "IP68",
+  "Xiaomi's global spec sheet lists peak brightness of 3500 nits (UHBM) at 25% APL; read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية سطوعًا ذروة قدره 3500 nits (UHBM) عند APL 25%؛ قُرئت في 2026-11-06.",
+  "3,500 nits peak":
+    "ذروة 3,500 nits",
 };

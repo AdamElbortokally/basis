@@ -266,4 +266,10 @@ export const text: PhoneTextAr = {
     "الشاحن 45W مرفق في العلبة.",
   "Memory and storage are older, slower types (LPDDR4X and UFS 2.2).":
     "الذاكرة والتخزين من أنواع أقدم وأبطأ (LPDDR4X وUFS 2.2).",
+  "Xiaomi's global spec sheet lists IP66, IP68, IP69, IP69K; read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية IP66 وIP68 وIP69 وIP69K؛ قُرئت في 2026-11-06.",
+  "Xiaomi's global spec sheet lists 3200 nits peak brightness (HBM 1800 nits); read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية سطوعًا ذروة قدره 3200 nits (HBM عند 1800 nits)؛ قُرئت في 2026-11-06.",
+  "3,200 nits peak":
+    "ذروة 3,200 nits",
 };

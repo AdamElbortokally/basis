@@ -272,4 +272,12 @@ export const text: PhoneTextAr = {
     "يسجّل فيديو Log حتى 4K60؛ وبين هواتف Basis، لا يفعل ذلك إلا الهواتف الرائدة.",
   "There is no charger in the box, so budget for a 67W charger.":
     "لا يوجد شاحن في العلبة، لذا احسب حساب شاحن 67W.",
+  "Xiaomi's global spec sheet lists IP68; read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية IP68؛ قُرئت في 2026-11-06.",
+  "IP68":
+    "IP68",
+  "Xiaomi's global spec sheet lists peak brightness of 3500 nits (UHBM) at 25% APL; read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية سطوعًا ذروة قدره 3500 nits (UHBM) عند APL 25%؛ قُرئت في 2026-11-06.",
+  "3,500 nits peak":
+    "ذروة 3,500 nits",
 };
