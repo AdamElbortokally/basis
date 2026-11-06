@@ -126,6 +126,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Infinix Saudi Arabia spec sheet lists IP64 (read 2026-11-06). The rubric has no IP64 level, so it stays pending rather than being rounded.",
+    },
+    "display-peak-brightness": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Infinix Saudi Arabia spec sheet lists 4500 nits Peak Brightness (700 typical, 1600 HBM; read 2026-11-06). Held back: it sits exactly at the 4,500-nit rubric top, so the saturation test fails until the rubric range is widened.",
+    },
     "main-sensor-size": {
       value: "1/1.95-inch type (named in GSMArena's review)",
       measure: 0.513,

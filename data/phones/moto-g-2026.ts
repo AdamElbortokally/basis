@@ -108,6 +108,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Motorola's launch news lists IP52; the rubric has no IP52 level, so it stays pending. The US product page says only water-repellent design.",
+    },
+    "display-peak-brightness": {
+      value: "Up to 1,000 nits (High Brightness Mode)",
+      measure: 1000,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "motorola-product",
+      date: "2026-11-06",
+      note: "Motorola US product page: High Brightness mode boosts up to 1000 nits. This is the HBM figure, the only one listed.",
+    },
     "main-sensor-size": {
       value: "1/2.88-inch type",
       measure: 0.347,

@@ -119,8 +119,26 @@ const phone: PhoneData = {
       status: "verified",
       note: "Published 3 March 2026: Camera 146 (photo 154), video 132.",
     },
+    {
+      id: "tecno-global-product",
+      name: "TECNO global — CAMON 50 Ultra 5G product page",
+      publisher: "TECNO",
+      url: "https://www.tecno-mobile.com/phones/product-detail/product/camon-50-ultra-5g/",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Lists IP69K/IP69/IP68/IP66; no display brightness figure in text.",
+    },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP68 and IP69",
+      measure: "ip69",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "tecno-global-product",
+      date: "2026-11-06",
+      note: "TECNO global product page lists IP69K/IP69/IP68/IP66 Dust & Water Resistance. The tech-specs sheet does not list it.",
+    },
     "main-sensor-size": {
       value: "1/1.56-inch type",
       measure: 0.641,
