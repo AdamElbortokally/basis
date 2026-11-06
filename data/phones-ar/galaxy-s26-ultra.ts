@@ -308,4 +308,8 @@ export const text: PhoneTextAr = {
     "يمكن تسجيل لقطات APV مباشرة إلى تخزين USB خارجي، ما يوفر التخزين الداخلي في جلسات التصوير الطويلة.",
   "The headline Privacy Display costs brightness: GSMArena measured peak brightness falling to around 800 nits when it is on.":
     "ميزة Privacy Display الرئيسية تكلّف السطوع: قاس GSMArena انخفاض ذروة السطوع إلى نحو 800 nits عند تفعيلها.",
+  "2,600 nits (peak)":
+    "2,600 nits (ذروة)",
+  "Samsung's launch press release spec table lists 2600nits (Peak) for the main screen.":
+    "يذكر جدول المواصفات في البيان الصحفي لإطلاق Samsung ‏2600nits (ذروة) للشاشة الرئيسية.",
 };

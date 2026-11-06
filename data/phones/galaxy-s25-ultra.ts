@@ -142,6 +142,23 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP68",
+      measure: "ip68",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-newsroom-us",
+      date: "2026-11",
+    },
+    "display-peak-brightness": {
+      value: "2,600 nits (peak)",
+      measure: 2600,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-sa",
+      date: "2026-11",
+      note: "Samsung's Saudi product page FAQ states a peak brightness of 2600 nits.",
+    },
     "main-sensor-size": {
       value: "Not published by Samsung",
       measure: null,

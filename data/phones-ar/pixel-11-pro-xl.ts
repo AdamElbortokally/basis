@@ -274,4 +274,10 @@ export const text: PhoneTextAr = {
     "شحن لاسلكي مغناطيسي Qi2.2 بقدرة 25W.",
   "Base RAM is 12GB; 16GB requires stepping up to the 512GB model.":
     "الذاكرة الأساسية 12GB؛ وذاكرة 16GB تتطلب الانتقال إلى طراز 512GB.",
+  "IP68":
+    "IP68",
+  "3,600 nits (peak)":
+    "3,600 nits (ذروة)",
+  "Google lists up to 2400 nits (HDR) and up to 3600 nits (peak brightness); the peak is scored.":
+    "تذكر Google حتى 2400 nits (HDR) وحتى 3600 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
 };

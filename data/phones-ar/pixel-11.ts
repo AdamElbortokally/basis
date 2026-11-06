@@ -258,4 +258,10 @@ export const text: PhoneTextAr = {
     "مغناطيسات Pixelsnap مدمجة، لذا تعمل ملحقات Qi2 المغناطيسية دون جراب.",
   "Google gives only a '30W or higher' charger guidance, not a maximum wired charging wattage.":
     "لا تقدم Google سوى إرشاد «شاحن 30W أو أعلى»، لا قدرة قصوى للشحن السلكي.",
+  "IP68":
+    "IP68",
+  "3,000 nits (peak)":
+    "3,000 nits (ذروة)",
+  "Google lists up to 2000 nits (HDR) and up to 3000 nits (peak brightness); the peak is scored.":
+    "تذكر Google حتى 2000 nits (HDR) وحتى 3000 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
 };

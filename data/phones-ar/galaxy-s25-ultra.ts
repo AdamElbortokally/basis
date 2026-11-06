@@ -268,4 +268,8 @@ export const text: PhoneTextAr = {
     "جدول مواصفات Samsung البريطاني (مع تحديد Galaxy S25 Ultra): دقة تسجيل الفيديو UHD 8K@30fps؛ الحركة البطيئة \"240fps @FHD, 120fps @FHD, 120fps @UHD\". وUHD هي 4K، لذا تتوفر 4K حتى 120fps في الحركة البطيئة.",
   "Samsung's UK spec table lists 4K only at up to 120fps in slow motion; its standard 4K frame rates are not listed. DXOMARK's video sub-score is 150.":
     "يذكر جدول مواصفات Samsung البريطاني دقة 4K حتى 120fps في الحركة البطيئة فقط؛ ولا تُذكر معدلات إطارات 4K القياسية. ونقاط الفيديو في DXOMARK هي 150.",
+  "2,600 nits (peak)":
+    "2,600 nits (ذروة)",
+  "Samsung's Saudi product page FAQ states a peak brightness of 2600 nits.":
+    "تذكر الأسئلة الشائعة في صفحة المنتج السعودية من Samsung سطوع ذروة 2600 nits.",
 };

@@ -192,6 +192,23 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP68",
+      measure: "ip68",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-us-pr",
+      date: "2026-11",
+    },
+    "display-peak-brightness": {
+      value: "2,600 nits (peak)",
+      measure: 2600,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-us-pr",
+      date: "2026-11",
+      note: "Samsung's launch press release spec table lists 2600nits (Peak) for the main screen.",
+    },
     "main-sensor-size": {
       value: "Data pending",
       measure: null,

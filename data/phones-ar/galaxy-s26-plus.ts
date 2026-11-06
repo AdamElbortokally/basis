@@ -266,4 +266,10 @@ export const text: PhoneTextAr = {
     "تلتزم Samsung بسبع ترقيات للنظام إضافة إلى سبع سنوات من تحديثات الأمان، ما يتجاوز معظم الهواتف بهذا السعر.",
   "Which chip you get depends on where you buy it, so results from one market may not match another.":
     "المعالج الذي تحصل عليه يعتمد على مكان الشراء، لذا قد لا تتطابق نتائج سوق مع سوق آخر.",
+  "IP68":
+    "IP68",
+  "2,600 nits (peak)":
+    "2,600 nits (ذروة)",
+  "Samsung's launch press release spec table lists 2600nits (Peak) for the main screen.":
+    "يذكر جدول المواصفات في البيان الصحفي لإطلاق Samsung ‏2600nits (ذروة) للشاشة الرئيسية.",
 };

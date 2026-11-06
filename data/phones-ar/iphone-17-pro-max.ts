@@ -326,4 +326,10 @@ export const text: PhoneTextAr = {
     "طراز eSIM فقط ببطارية أكبر (Apple: ‏39 مقابل 37 ساعة فيديو)، لذا قد يقلّل الصمود الذي قاسه GSMArena على طراز nano-SIM من قدره الحقيقي.",
   "The 8× zoom is a 12MP crop from the 4× camera, not a separate lens.":
     "تقريب 8× قص 12MP من كاميرا 4×، لا عدسة منفصلة.",
+  "IP68":
+    "IP68",
+  "3,000 nits (peak)":
+    "3,000 nits (ذروة)",
+  "Apple lists 1000 nits typical, 1600 nits peak (HDR) and 3000 nits peak (outdoor); the outdoor peak is scored.":
+    "تذكر Apple سطوعًا نموذجيًا 1000 nits وذروة 1600 nits (HDR) وذروة 3000 nits (في الخارج)؛ وتُحتسب ذروة الاستخدام الخارجي.",
 };

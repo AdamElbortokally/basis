@@ -296,4 +296,10 @@ export const text: PhoneTextAr = {
     "عمر البطارية أفضل مما يوحي به حجمه الصغير: رفعت Samsung السعة إلى 4,300mAh وقاس GSMArena أكثر من 15 ساعة من الاستخدام الفعلي.",
   "Which chip you get depends on where you buy it, and the Snapdragon version's performance and battery life were not measured in Basis sources.":
     "المعالج الذي تحصل عليه يعتمد على مكان الشراء، ولم يُقَس أداء نسخة Snapdragon ولا عمر بطاريتها في مصادر Basis.",
+  "IP68":
+    "IP68",
+  "2,600 nits (peak)":
+    "2,600 nits (ذروة)",
+  "Samsung's launch press release spec table lists 2600nits (Peak) for the main screen.":
+    "يذكر جدول المواصفات في البيان الصحفي لإطلاق Samsung ‏2600nits (ذروة) للشاشة الرئيسية.",
 };
