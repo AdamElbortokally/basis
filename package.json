@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "validate": "node --experimental-strip-types --no-warnings scripts/validate.ts && node --experimental-strip-types --no-warnings scripts/check-i18n.ts && node --experimental-strip-types --no-warnings scripts/check-seo.ts && node --experimental-strip-types --no-warnings scripts/check-changelog.ts",
+    "check:css": "node scripts/check-css.mjs",
     "check:out": "node --experimental-strip-types --no-warnings scripts/check-out.ts",
     "indexnow": "node --experimental-strip-types --no-warnings scripts/indexnow.ts",
     "changelog": "node --experimental-strip-types --no-warnings scripts/changelog.ts",
     "test:scoring": "node --experimental-strip-types --no-warnings scripts/test-scoring.ts",
     "dev": "npm run sync && npm run export-data && next dev",
-    "build": "npm run prices && npm run sync && npm run validate && npm run test:scoring && npm run test:bestfor && npm run test:downgrade && npm run test:understand && npm run test:scenarios && npm run test:insights && npm run test:tested && npm run test:shortlist && npm run test:changes && npm run test:alerts && npm run test:transition && npm run test:features && npm run test:advisor && npm run export-data && next build && npm run check:out",
+    "build": "npm run prices && npm run sync && npm run validate && npm run test:scoring && npm run test:bestfor && npm run test:downgrade && npm run test:understand && npm run test:scenarios && npm run test:insights && npm run test:tested && npm run test:shortlist && npm run test:changes && npm run test:alerts && npm run test:transition && npm run test:features && npm run test:advisor && npm run export-data && next build && npm run check:out && npm run check:css",
     "serve": "npx --yes serve out -l 4173",
     "build:portable": "npm run build && node scripts/make-portable.mjs out out-portable",
     "prices": "node --experimental-strip-types --no-warnings scripts/update-fx.ts && node --experimental-strip-types --no-warnings scripts/update-prices.ts",
@@ -26,7 +27,7 @@
     "test:advisor": "node --experimental-strip-types --no-warnings scripts/test-advisor-prompt.ts && tsc -p supabase/typecheck/tsconfig.json",
     "test:scenarios": "node --experimental-strip-types --no-warnings scripts/test-matcher-scenarios.ts",
     "test:understand": "node --experimental-strip-types --no-warnings scripts/test-understand.ts",
-    "sync": "node scripts/sync-registry.mjs",
+    "sync": "node scripts/sync-registry.mjs && node scripts/build-css.mjs",
     "new-phone": "node scripts/new-phone.mjs",
     "export-data": "node --experimental-strip-types --no-warnings scripts/export-data.ts"
   },
