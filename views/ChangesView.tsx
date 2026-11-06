@@ -138,7 +138,7 @@ export function ChangesView({ locale }: { locale: Locale }) {
         <p className="updated">
           {t(locale, "{n} changes logged.", { n: CHANGELOG.length })}{" "}
           <a className="text-link" href={href(locale, "/changes/feed.xml")}>
-            {t(locale, "Follow by RSS")}
+            {t(locale, "Follow in a feed reader (RSS)")}
           </a>
         </p>
         {backfillEnd ? (

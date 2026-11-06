@@ -172,7 +172,7 @@ for (const p of pages.values()) {
   }
   feeds++;
   const rss = readFileSync(file, "utf8");
-  if (!/^<\?xml[^>]*\?>\s*<rss\b/.test(rss) || !/<\/rss>\s*$/.test(rss) || !/<title>[^<]+<\/title>/.test(rss)) fail(feedPath, "not a valid RSS document");
+  if (!/^<\?xml[^>]*\?>\s*(<\?xml-stylesheet[^>]*\?>\s*)?<rss\b/.test(rss) || !/<\/rss>\s*$/.test(rss) || !/<title>[^<]+<\/title>/.test(rss)) fail(feedPath, "not a valid RSS document");
   if (hasArabic(rss.match(/<title>([^<]*)<\/title>/)?.[1] ?? "") !== p.path.startsWith("/ar/")) fail(feedPath, "feed title language does not match the page");
   const advertised = tags(p.html, "link").some((l) => l.rel === "alternate" && l.type === "application/rss+xml" && l.href === `${ORIGIN}${feedPath}`);
   if (!advertised) fail(p.path, `does not advertise ${feedPath} with <link rel="alternate" type="application/rss+xml">`);
