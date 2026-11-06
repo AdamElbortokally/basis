@@ -300,15 +300,6 @@ const phone: PhoneData = {
       sourceId: "motorola-news",
       date: "2025-11-04",
     },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$199.99",
       measure: 199.99,

@@ -69,7 +69,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
             { chain: <b>{T("specification → hardware → capability → real-world benefit → best use case")}</b> },
           )}
         </p>
-        <p>{T("Travel, AI and value are additional reads used by Find my phone. They use the same method but are not full deep dives.")}</p>
+        <p>{T("Travel and value are additional reads used by Find my phone. They use the same method but are not full deep dives.")}</p>
       </Step>
 
       <Step n="02" title={T("How scores work")}>

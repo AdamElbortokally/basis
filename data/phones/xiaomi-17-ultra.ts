@@ -425,15 +425,6 @@ const phone: PhoneData = {
       date: "2026-02",
       note: "Xiaomi's global spec and product pages list no satellite feature ('Xiaomi Offline Communication' is short-range radio, not satellite). GSMArena's China spec page lists two-way satellite communication and PhoneArena lists emergency SOS via satellite; Basis did not confirm either on a Xiaomi page, so the China feature is not scored.",
     },
-    "ai-benchmark": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not yet adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "About $1,750 (16GB / 512GB, converted from £1,299)",
       measure: 1750,

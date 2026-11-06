@@ -304,15 +304,6 @@ const phone: PhoneData = {
       sourceId: "samsung-newsroom-us",
       date: "2025-12-30",
     },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$199.99 (4GB / 128GB)",
       measure: 199.99,

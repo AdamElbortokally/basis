@@ -374,15 +374,6 @@ const phone: PhoneData = {
       date: "2025-09",
       note: "Satellite features depend on country. Apple says they are free for two years after activation.",
     },
-    "ai-benchmark": {
-      value: "Not measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not yet adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$1,199 (256GB)",
       measure: 1199,

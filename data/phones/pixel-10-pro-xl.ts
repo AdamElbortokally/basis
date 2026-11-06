@@ -385,15 +385,6 @@ const phone: PhoneData = {
       date: "2025-08",
       note: "Listed on the US spec page; Google's US product page says Satellite SOS 'can connect to emergency services'. The UK and India spec pages fetched by Basis do not mention it, so availability outside the US is not confirmed.",
     },
-    "ai-benchmark": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$1,199 (256GB)",
       measure: 1199,

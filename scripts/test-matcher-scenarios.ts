@@ -13,12 +13,12 @@ import { understand } from "../lib/understand.ts";
 import type { LocalPrice } from "../lib/prices.ts";
 import type { PriorityId } from "../lib/types.ts";
 
-type Run = ReturnType<typeof matchPhones> & { text: string; selection: ReturnType<typeof understand>["selection"]; filters: MatchFilters };
+type Run = ReturnType<typeof matchPhones> & { text: string; selection: ReturnType<typeof understand>["selection"]; filters: MatchFilters; notes: ReturnType<typeof understand>["notes"] };
 
 function run(text: string, locale: "en" | "ar" = "en", ctx: MatchContext = DEFAULT_CONTEXT): Run {
   const u = understand(text, locale);
   const res = matchPhones(phones, u.selection, u.filters, locale, ctx);
-  return { ...res, text, selection: u.selection, filters: u.filters };
+  return { ...res, text, selection: u.selection, filters: u.filters, notes: u.notes };
 }
 
 /** Properties every answer must have, whatever the question. */
@@ -98,8 +98,9 @@ const scenarios: { text: string; locale?: "en" | "ar"; check?: (r: Run) => void 
   {
     text: "I need AI features",
     check: (r) => {
-      assert.equal(r.noEvidence, true, "nobody has AI evidence: the answer must say so");
-      assert.deepEqual(r.unscored, ["ai"]);
+      assert.ok(r.notes.some((n) => /on-device AI/.test(n.text)), "the answer says Basis does not measure AI instead of staying silent");
+      assert.equal((r.selection as Record<string, unknown>).ai, undefined, "AI is not a priority");
+      assert.equal(r.noEvidence, false, "the all-rounder ranking still answers");
     },
   },
   { text: "battery first, cheap", check: (r) => (assert.equal(r.filters.cheap, true), nearTop(r, "battery", 3, 12)) },
@@ -166,7 +167,7 @@ for (const s of scenarios) {
   assert.ok(inBudget.ranked.some((x) => x.phone.identity.slug === slug), "a priceless phone with a store price is included under a $500 budget");
   const tooSmall = matchPhones(phones, { photography: 2 }, { maxPriceUSD: 300 }, "en", ctx);
   assert.ok(tooSmall.filteredOut.some((x) => x.phone.identity.slug === slug && /official store/.test(x.reason)), "and left out, with the reason, when it is over");
-  universal({ ...inBudget, text: "injected price", selection: { photography: 2 }, filters: { maxPriceUSD: 500 } }, ctx);
+  universal({ ...inBudget, text: "injected price", selection: { photography: 2 }, filters: { maxPriceUSD: 500 }, notes: [] }, ctx);
   // A budget typed in pounds checks the real store price in pounds.
   const egp = matchPhones(phones, { photography: 2 }, { maxPriceUSD: 400, budgetLocal: { amount: 25_000, currency: "EGP" } }, "en", ctx);
   assert.ok(egp.ranked.some((x) => x.phone.identity.slug === slug) || egp.filteredOut.some((x) => x.phone.identity.slug === slug));
@@ -177,10 +178,11 @@ for (const s of scenarios) {
 
 // Asking only for something nobody has evidence for: no phone is ranked above another, and the flag is set.
 {
-  const r = matchPhones(phones, { ai: 3 });
+  const bare = phones.map((p) => ({ ...p, factors: {} }));
+  const r = matchPhones(bare, { video: 3 });
   assert.equal(r.noEvidence, true);
   assert.ok(r.ranked.every((x) => x.fit === 0));
-  assert.equal(matchPhones(phones, { ai: 3, battery: 2 }).noEvidence, false, "one measurable priority is enough to rank");
+  assert.equal(matchPhones(phones, { video: 3, battery: 2 }).noEvidence, false, "one measurable priority is enough to rank");
 }
 
 const ceiling = cheapCeilingUSD(phones) as number;

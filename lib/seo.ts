@@ -74,7 +74,7 @@ export const PAGE_META: Record<string, PageText> = {
   },
   "/find-my-phone/": {
     title: msg("Find my phone: the best one for how you use it"),
-    description: msg("Weight photography, video, gaming, battery, productivity, travel, AI and value. Basis shows the best match, the % fit, the compromise and the formula behind it."),
+    description: msg("Weight photography, video, gaming, battery, productivity, travel and value. Basis shows the best match, the % fit, the compromise and the formula behind it."),
   },
   "/ask/": {
     title: msg("AI phone advisor: ask which phone suits you"),

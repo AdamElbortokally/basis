@@ -416,15 +416,6 @@ const phone: PhoneData = {
       date: "2026-08",
       note: "Availability depends on country.",
     },
-    "ai-benchmark": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$899 (12GB + 256GB)",
       measure: 899,

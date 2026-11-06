@@ -354,6 +354,13 @@ export function registerMarket(phones: PhoneData[]): ValueModel | null {
   MARKET = buildValueModel(phones);
   return MARKET;
 }
+/**
+ * For code that receives the whole catalogue from somewhere other than data/phones/index.ts (the browser tools load it
+ * from /data/matcher.json): registers it once, if no catalogue is registered yet. Never replaces a registered one.
+ */
+export function ensureMarket(phones: PhoneData[]): void {
+  if (!MARKET) registerMarket(phones);
+}
 export function valueModel(): ValueModel {
   if (!MARKET) throw new Error("Value needs the catalogue: call registerMarket(phones) before scoring (data/phones/index.ts does this).");
   return MARKET;

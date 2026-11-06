@@ -346,15 +346,6 @@ const phone: PhoneData = {
       date: "2025-09",
       note: "Availability depends on country; Apple says some features need a carrier plan.",
     },
-    "ai-benchmark": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not yet adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$1,099 (256GB)",
       measure: 1099,

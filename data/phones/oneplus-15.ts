@@ -441,15 +441,6 @@ const phone: PhoneData = {
       date: "2026-10",
       note: "No satellite feature appears on the OnePlus US product page or in GSMArena's spec sheet.",
     },
-    "ai-benchmark": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$899.99 (12GB / 256GB)",
       measure: 899.99,

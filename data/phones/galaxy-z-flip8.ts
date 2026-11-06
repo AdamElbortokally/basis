@@ -331,15 +331,6 @@ const phone: PhoneData = {
       date: null,
       note: "Samsung supports carrier satellite services on \"select\" Galaxy models in North America, Europe and Japan, but Basis found no Samsung page naming the Z Flip8.",
     },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$1,199.99 (12GB / 256GB)",
       measure: 1199.99,

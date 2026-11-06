@@ -323,15 +323,6 @@ const phone: PhoneData = {
       date: "2026-01",
       note: "realme's spec page lists no satellite feature.",
     },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "No US launch price",
       measure: null,

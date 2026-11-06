@@ -333,15 +333,6 @@ const phone: PhoneData = {
       date: null,
       note: "Samsung's February 2026 announcement covers \"select\" Galaxy models with carriers in North America, Europe and Japan, without clearly naming the S25 Ultra. That announcement covers carriers in North America, Europe and Japan only.",
     },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$1,299.99 (12GB / 256GB)",
       measure: 1299.99,

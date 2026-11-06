@@ -556,11 +556,11 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         <div className="split">
           <div className="split-intro">
             <p className="eyebrow">{T("Matcher-only reads")}</p>
-            <h2 id="extra-title">{T("Travel, AI and value.")}</h2>
+            <h2 id="extra-title">{T("Travel and value.")}</h2>
             <p>{T("These feed Find my phone. They use the same computed method and show their gaps.")}</p>
           </div>
           <div className="extra-groups">
-            {(["travel", "ai", "value"] as const).map((id) => {
+            {(["travel", "value"] as const).map((id) => {
               const g = s.groups[id];
               return (
                 <article key={id}>

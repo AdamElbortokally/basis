@@ -393,15 +393,6 @@ const phone: PhoneData = {
       date: "2025-08",
       note: "Listed on the US spec page; the UK and India spec pages checked do not mention it. Availability depends on country.",
     },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$999 (128GB)",
       measure: 999,

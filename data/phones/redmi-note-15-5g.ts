@@ -333,15 +333,6 @@ const phone: PhoneData = {
       date: "2025-12",
       note: "Xiaomi's global spec page lists no satellite feature.",
     },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "About $334 (8GB / 256GB, converted from £249)",
       measure: 334,

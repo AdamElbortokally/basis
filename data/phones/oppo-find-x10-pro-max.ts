@@ -417,15 +417,6 @@ const phone: PhoneData = {
       date: "2026-11-04",
       note: "OPPO's full global spec sheet covers Cellular Network, Connectivity and Location Technology (GNSS positioning only) and lists no satellite communication, messaging or SOS; read 2026-11-04. This is the global model; a China-market variant may differ.",
     },
-    "ai-benchmark": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "Data pending",
       measure: null,

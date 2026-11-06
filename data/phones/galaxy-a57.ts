@@ -314,15 +314,6 @@ const phone: PhoneData = {
       date: "2026-03-25",
       note: "Neither Samsung's launch release nor its US comparison page lists a satellite feature.",
     },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$549.99 (8GB / 128GB)",
       measure: 549.99,

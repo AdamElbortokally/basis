@@ -431,15 +431,6 @@ const phone: PhoneData = {
       date: null,
       note: "No satellite feature for the base Galaxy S26 was found in the Samsung pages Basis read.",
     },
-    "ai-benchmark": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$899.99 (12GB + 256GB)",
       measure: 899.99,

@@ -341,15 +341,6 @@ const phone: PhoneData = {
       date: null,
       note: "Samsung supports carrier satellite services on \"select\" Galaxy models in North America, Europe and Japan, but Basis found no Samsung page naming the Z Fold8.",
     },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$1,899.99 (12GB / 256GB)",
       measure: 1899.99,

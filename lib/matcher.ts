@@ -262,7 +262,7 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
   const chosen = (Object.entries(selection) as [PriorityId, number][]).filter(([, w]) => w > 0);
   // Priorities no phone (in the current filter) can be scored on yet.
   const unscored = chosen.map(([id]) => id).filter((id) => phones.length > 0 && phones.every((p) => scorePhone(p).groups[id].score === null));
-  // Every priority asked for is one nobody has evidence for (AI today): there is nothing to rank, and the answer says so
+  // Every priority asked for is one nobody has evidence for: there is nothing to rank, and the answer says so
   // instead of listing every phone at 0%.
   const noEvidence = chosen.length > 0 && unscored.length === chosen.length;
   const results: MatchResult[] = phones.map((phone) => {
@@ -273,7 +273,7 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
       return { id, name: t(locale, GROUPS[id].name), weight, score: g.confident, counted, coverage: g.coverage, thin: g.thin, reason: reasonFor(g, counted, locale) };
     });
     const scored = lines.filter((l) => l.score !== null);
-    // Priorities that no phone can be scored on (e.g. AI today) are left out for everyone.
+    // Priorities that no phone can be scored on are left out for everyone.
     // Anything this phone has no score for counts as 0: Basis can't vouch for it, so it can't help
     // the phone, but it doesn't knock it out of the running either. A thin or provisional score
     // counts as its shrunk value (rankScore).

@@ -20,7 +20,7 @@ export type ReportedBy = "manufacturer" | "independent" | "basis" | "none";
 export const CATEGORY_IDS = ["photography", "video", "gaming", "productivity", "battery"] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 
-/** Matcher priorities. Travel, AI and Value are scored groups but not deep dives. */
+/** Matcher priorities. Travel and Value are scored groups but not deep dives. */
 export const PRIORITY_IDS = [
   "photography",
   "video",
@@ -28,7 +28,6 @@ export const PRIORITY_IDS = [
   "battery",
   "productivity",
   "travel",
-  "ai",
   "value",
 ] as const;
 export type PriorityId = (typeof PRIORITY_IDS)[number];
@@ -66,7 +65,6 @@ export const FACTOR_KEYS = [
   "satellite-messaging",
   "ip-rating",
   "display-peak-brightness",
-  "ai-benchmark",
   "launch-price-usd",
 ] as const;
 export type FactorKey = (typeof FACTOR_KEYS)[number];

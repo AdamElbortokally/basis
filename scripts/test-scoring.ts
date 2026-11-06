@@ -105,10 +105,10 @@ const capped = scoreGroup(
 assert.equal(capped.factors.find((f) => f.key === "sustained-performance")?.rating, 1, "stability capped at the GPU rating (1.0)");
 console.log("✓ stability cap:", capped.formula);
 
-const empty = scoreGroup(fixture, "ai");
+const empty = scoreGroup({ ...fixture, factors: {} }, "video");
 assert.equal(empty.score, null);
 assert.equal(empty.coverage, 0);
-console.log("✓ fixture ai:", empty.explanation);
+console.log("✓ a phone with no evidence:", empty.explanation);
 
 // 3. Real phones
 if (phones.length < 2) console.log(`(only ${phones.length} real phone(s) registered — add more to run the comparison check)`);
@@ -126,9 +126,9 @@ for (const p of phones.slice(0, 2)) {
 
 // 4. Matcher
 if (phones.length >= 2) {
-  const res = matchPhones(phones, { photography: 3, battery: 2, ai: 1 });
+  const res = matchPhones(phones, { photography: 3, battery: 2 });
   assert.ok(res.ranked.length === phones.length);
-  assert.ok(res.unscored.includes("ai"), "AI has no scored data and must be reported as such");
+  assert.deepEqual(res.unscored, [], "every priority offered has scored data");
   console.log(`\n✓ matcher: best ${res.ranked[0].phone.identity.model} ${res.ranked[0].fit}% — unscored priorities: ${res.unscored.join(", ")}`);
 }
 // 5. Missing evidence must never help a phone.
@@ -233,7 +233,7 @@ for (const id of PRIORITY_IDS) {
   console.log(`✓ thin evidence: ${thinSeen} thin groups are labelled; none decides a comparison, a top use case or a best pick alone; ${unknowns} comparison questions are "not enough evidence" because of it`);
 }
 // Different priorities must be able to produce different winners (no single phone always wins).
-const winners = new Set(PRIORITY_IDS.filter((id) => id !== "ai").map((id) => matchPhones(phones, { [id]: 3 }).ranked[0].phone.identity.slug));
+const winners = new Set(PRIORITY_IDS.map((id) => matchPhones(phones, { [id]: 3 }).ranked[0].phone.identity.slug));
 assert.ok(winners.size >= 3, `only ${winners.size} distinct winners across priorities`);
 // Ties: equal rounded percentages are ordered by the unrounded fit, then evidence, then name, never by file order.
 {
@@ -246,8 +246,10 @@ assert.ok(winners.size >= 3, `only ${winners.size} distinct winners across prior
   }
   const reversed = matchPhones([...phones].reverse(), sel).ranked.map((r) => r.phone.identity.slug);
   assert.deepEqual(reversed, res.map((r) => r.phone.identity.slug), "order does not depend on the order of the phone files");
-  const ai = matchPhones([...phones].reverse(), { ai: 3 }).ranked.map((r) => r.phone.identity.slug);
-  assert.deepEqual(ai, matchPhones(phones, { ai: 3 }).ranked.map((r) => r.phone.identity.slug), "all-zero results are in a stable order too");
+  // Phones with no evidence at all (every priority scores 0 for everyone) are also ordered stably, by name.
+  const bare = phones.map((p) => ({ ...p, factors: {} }));
+  const zeros = matchPhones([...bare].reverse(), { video: 3 }).ranked.map((r) => r.phone.identity.slug);
+  assert.deepEqual(zeros, matchPhones(bare, { video: 3 }).ranked.map((r) => r.phone.identity.slug), "all-zero results are in a stable order too");
   console.log("✓ matcher ties: unrounded fit, then evidence, then name; independent of file order");
 }
 console.log(`✓ provisional rule: scores under ${MIN_COVERAGE}% coverage never rank, win comparisons or build the overall score`);

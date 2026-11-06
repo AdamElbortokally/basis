@@ -25,7 +25,7 @@ const KEYS = [
   "pro-video-formats", "independent-video-score", "display-refresh-rate", "cooling-design", "gpu-benchmark",
   "sustained-performance", "display-size", "ram", "base-storage", "software-support-years", "cpu-benchmark",
   "battery-capacity", "wired-charging", "wireless-charging", "independent-endurance", "esim-support",
-  "satellite-messaging", "ai-benchmark", "launch-price-usd",
+  "satellite-messaging", "launch-price-usd",
 ];
 const pending = (k) =>
   `    "${k}": { value: "Data pending", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null, note: "Not yet researched." },`;

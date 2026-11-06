@@ -422,15 +422,6 @@ const phone: PhoneData = {
       date: null,
       note: "Not stated on the Samsung pages Basis read (checked 2026-10).",
     },
-    "ai-benchmark": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$699.99 (8GB + 128GB)",
       measure: 699.99,

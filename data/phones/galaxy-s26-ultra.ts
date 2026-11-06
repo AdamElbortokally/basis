@@ -387,15 +387,6 @@ const phone: PhoneData = {
       date: "2026-02-27",
       note: "Samsung says the Galaxy S26 series supports satellite-based messaging and data services plus emergency assistance, rolled out in phases via carriers in North America, Europe and Japan. Availability depends on your carrier and country.",
     },
-    "ai-benchmark": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
-    },
     "launch-price-usd": {
       value: "$1,299.99 (12GB / 256GB)",
       measure: 1299.99,

@@ -267,13 +267,6 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
     rubricNote:
       "600 nits rates 0; 4,500 nits rates 10; linear in between. A peak figure is a claim for a short moment, not what the screen holds for a whole outdoor afternoon, and it is not an independent measurement. An optional factor: it counts only once a phone's figure is evidenced.",
   }),
-  "ai-benchmark": d({
-    key: "ai-benchmark",
-    name: "Independent on-device AI test",
-    meaning: "A like-for-like independent measurement of on-device AI performance.",
-    rubric: { kind: "numeric", worst: 0, best: 1, unit: "not yet defined" },
-    rubricNote: "Basis has not yet adopted a cross-platform AI test it considers comparable, so this factor stays Data pending for every phone.",
-  }),
   "launch-price-usd": d({
     key: "launch-price-usd",
     name: "US launch price",
@@ -378,12 +371,6 @@ export const GROUPS: Record<PriorityId, GroupDefinition> = {
       // Rain, pools and beaches: adds weight only once a phone's rating is evidenced.
       { key: "ip-rating", weight: 10, optional: true },
     ],
-  },
-  ai: {
-    id: "ai",
-    name: "AI",
-    question: "Which is stronger for on-device AI?",
-    factors: [{ key: "ai-benchmark", weight: 100 }],
   },
   value: {
     id: "value",
