@@ -43,7 +43,7 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
 | `npm run build` | sync registry → validate → scoring tests → understand tests → export data → static build. **Must pass before any PR.** |
 | `npm run validate` | data checks only |
 | `npm run test:scoring` | scoring and matcher tests |
-| `npm run new-phone -- "Brand" "Model"` | creates a draft `data/phones/_slug.ts` |
+| `npm run new-phone -- "Brand" "Model" ["official spec URL"]` | creates a draft `data/phones/_slug.ts`; with a URL it opens the official page and pre-fills only the figures found exactly one way (launch intake) |
 | `npm run changelog` | logs score and evidence changes for `/changes/`; run after any data or rubric change |
 
 **Commit author** must be name `AdamElbortokally`, email `347063145+AdamElbortokally@users.noreply.github.com`. Vercel's free plan only deploys commits authored by the account owner.
