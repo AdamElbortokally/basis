@@ -278,4 +278,12 @@ export const text: PhoneTextAr = {
     "رغم غرفة التبخير، لا يحافظ إلا على نحو ثلث أداء رسومياته في الجلسات الطويلة.",
   "OPPO's full UAE spec sheet lists a Battery and a Fast Charge section (wired SUPERVOOC only) and no wireless charging; read 2026-11-04.":
     "تضم ورقة مواصفات OPPO الكاملة للإمارات قسمي البطارية والشحن السريع (شحن سلكي SUPERVOOC فقط) ولا تذكر الشحن اللاسلكي؛ قُرئت في 2026-11-04.",
+  "OPPO UAE's product page footnote says the Reno16 series was tested to the IP69K, IP69, IP68 and IP66 levels; read 2026-11-06.":
+    "يذكر هامش صفحة المنتج في OPPO الإمارات أن سلسلة Reno16 اختُبرت وفق مستويات IP69K وIP69 وIP68 وIP66؛ قُرئ في 2026-11-06.",
+  "IP69K (tested to IP69K, IP69, IP68 and IP66)":
+    "IP69K (اختُبر وفق IP69K وIP69 وIP68 وIP66)",
+  "OPPO UAE's spec sheet lists only 600 nits typical and 1800 nits HBM, with no separate peak figure, so HBM is used; read 2026-11-06.":
+    "تذكر ورقة مواصفات OPPO الإمارات 600 nits نموذجي و1800 nits HBM فقط دون رقم ذروة منفصل، لذا يُستخدم HBM؛ قُرئت في 2026-11-06.",
+  "1,800 nits HBM":
+    "1,800 nits في وضع السطوع العالي (HBM)",
 };

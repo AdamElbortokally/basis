@@ -320,4 +320,8 @@ export const text: PhoneTextAr = {
     "حتى البطارية العالمية الأصغر 6,000mAh سجّلت 19:09 ساعة في اختبار GSMArena.",
   "European buyers get no charger in the box, and the fastest charge times need Xiaomi's own 90W charger.":
     "لا يحصل المشترون الأوروبيون على شاحن في العلبة، وأسرع أوقات الشحن تتطلب شاحن Xiaomi نفسه بقدرة 90W.",
+  "Xiaomi's global spec sheet lists IP68; read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية IP68؛ قُرئت في 2026-11-06.",
+  "Xiaomi's global spec sheet lists 3500 nits multi-scenario peak brightness; read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية سطوعًا ذروة متعدد السيناريوهات قدره 3500 nits؛ قُرئت في 2026-11-06.",
 };
