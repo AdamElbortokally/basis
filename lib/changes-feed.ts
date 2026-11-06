@@ -41,6 +41,8 @@ export function changesFeed(locale: Locale, slug?: string): string {
     .join("\n");
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,
+    // A browser shows the feed as a readable page (public/feed.xsl); feed readers ignore this line.
+    `<?xml-stylesheet type="text/xsl" href="/feed.xsl"?>`,
     `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">`,
     "  <channel>",
     `    <title>${esc(phone ? t(locale, "{phone}: what changed | Basis", { phone: name }) : t(locale, "What changed | Basis"))}</title>`,

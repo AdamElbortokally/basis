@@ -402,6 +402,8 @@ export const AR: Record<string, string> = {
   "Flat-profile and lightly processed recording formats": "صيغ تسجيل بنمط باهت ومعالجة خفيفة",
   "Follow by RSS": "تابِع عبر RSS",
   "Follow this phone by RSS": "تابِع هذا الهاتف عبر RSS",
+  "Follow in a feed reader (RSS)": "تابِع في قارئ تغذيات (RSS)",
+  "Follow this phone in a feed reader (RSS)": "تابِع هذا الهاتف في قارئ تغذيات (RSS)",
   "Score history": "سجلّ الدرجة",
   "Search changes by phone": "ابحث في التغييرات حسب الهاتف",
   "Search by phone name": "ابحث باسم الهاتف",

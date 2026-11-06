@@ -207,7 +207,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 </a>
                 {" · "}
                 <a className="text-link" href={href(locale, feedPath(p.identity.slug))}>
-                  {T("Follow this phone by RSS")}
+                  {T("Follow this phone in a feed reader (RSS)")}
                 </a>
               </p>
             ) : null}
