@@ -126,6 +126,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP64",
+      measure: "ip64",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "infinix-sa-specs",
+      date: "2026-11",
+      note: "Infinix Saudi Arabia's spec sheet lists IP64 (read 2026-11-06): dust-tight and splash-resistant.",
+    },
+    "display-peak-brightness": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Infinix Saudi Arabia spec sheet lists 4500 nits Peak Brightness (700 typical, 1600 HBM; read 2026-11-06). Held back: it sits exactly at the 4,500-nit rubric top, so the saturation test fails until the rubric range is widened.",
+    },
     "main-sensor-size": {
       value: "1/1.95-inch type (named in GSMArena's review)",
       measure: 0.513,
@@ -320,15 +338,6 @@ const phone: PhoneData = {
       sourceId: "infinix-sa-specs",
       date: "2026-02",
       note: "Infinix's spec page lists no satellite feature.",
-    },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
       value: "No US launch price",

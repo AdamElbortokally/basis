@@ -6,8 +6,6 @@ import type { FactorKey } from "./types.ts";
 
 /**
  * Factors that only an independent test can evidence, with the short name the banner uses.
- * ai-benchmark is left out on purpose: validation keeps it Data pending until a comparable test is adopted,
- * so offering to watch it would promise an alert that can't come.
  */
 export const TESTS = {
   "independent-camera-score": msg("Independent camera test"),

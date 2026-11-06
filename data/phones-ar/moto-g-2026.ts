@@ -254,4 +254,6 @@ export const text: PhoneTextAr = {
     "قيّم GSMArena مكبرات صوته بالممتازة — أفضل من معظم هواتف Basis.",
   "With 4GB RAM and a short update window, it will feel old quickly.":
     "مع ذاكرة 4GB ونافذة تحديثات قصيرة، سيبدو قديمًا بسرعة.",
+  "Motorola's launch news lists IP52 for the Moto G (2026): dust-protected, resists light vertical drips.":
+    "تذكر أخبار إطلاق Motorola تصنيف IP52 لهاتف Moto G (2026): محمي من الغبار ويقاوم القطرات العمودية الخفيفة.",
 };

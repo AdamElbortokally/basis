@@ -300,4 +300,10 @@ export const text: PhoneTextAr = {
     "الواسعة جدًا 50MP والبيريسكوب 50MP بتقريب 3.5× يعنيان أن كل عدسة خلفية بمستشعر عالي الدقة.",
   "In the US it is listed at 80W wired charging, not the 120W used in global marketing.":
     "في الولايات المتحدة مذكور بشحن سلكي 80W، لا 120W المستخدمة في التسويق العالمي.",
+  "OnePlus's global spec sheet and the global and UK product pages (opened 2026-11-06) state no IP rating; GSMArena reports IP68/IP69K, which is not scored.":
+    "لا تذكر ورقة مواصفات OnePlus العالمية ولا صفحتا المنتج العالمية والبريطانية (فُتحت في 2026-11-06) أي رتبة IP؛ يذكر GSMArena الرتبتين IP68/IP69K ولا تُحتسبان.",
+  "OnePlus's global spec sheet lists only HBM 1800 nits and no peak figure, so HBM is used; read 2026-11-06.":
+    "تذكر ورقة مواصفات OnePlus العالمية HBM عند 1800 nits فقط دون رقم ذروة، لذا يُستخدم HBM؛ قُرئت في 2026-11-06.",
+  "1,800 nits HBM":
+    "1,800 nits في وضع السطوع العالي (HBM)",
 };

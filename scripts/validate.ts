@@ -194,7 +194,6 @@ function checkPhone(p: PhoneData) {
       if (!f.date || !/^\d{4}-\d{2}-\d{2}$/.test(f.date) || f.date > today) err(id, `${where}: "Confirmed absent" needs the full date (YYYY-MM-DD) the spec sheet was checked`);
       if (!filled(f.note)) err(id, `${where}: "Confirmed absent" needs a note saying which section of the spec sheet was read and that the feature is not in it`);
     }
-    if (key === "ai-benchmark" && f.evidence !== "Data pending") err(id, "ai-benchmark must stay Data pending until a comparable test is adopted");
     for (const v of f.variants ?? []) {
       needSource(v.sourceId, `${where} variant`);
       if (!filled(f.note)) err(id, `${where} has variants but no note saying which figure is scored`);

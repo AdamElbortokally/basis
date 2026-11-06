@@ -192,6 +192,23 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP68",
+      measure: "ip68",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-us-pr",
+      date: "2026-11",
+    },
+    "display-peak-brightness": {
+      value: "2,600 nits (peak)",
+      measure: 2600,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-us-pr",
+      date: "2026-11",
+      note: "Samsung's launch press release spec table lists 2600nits (Peak) for the main screen.",
+    },
     "main-sensor-size": {
       value: "Data pending",
       measure: null,
@@ -386,15 +403,6 @@ const phone: PhoneData = {
       sourceId: "samsung-satellite",
       date: "2026-02-27",
       note: "Samsung says the Galaxy S26 series supports satellite-based messaging and data services plus emergency assistance, rolled out in phases via carriers in North America, Europe and Japan. Availability depends on your carrier and country.",
-    },
-    "ai-benchmark": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
       value: "$1,299.99 (12GB / 256GB)",

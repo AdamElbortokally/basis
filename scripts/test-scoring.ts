@@ -105,10 +105,10 @@ const capped = scoreGroup(
 assert.equal(capped.factors.find((f) => f.key === "sustained-performance")?.rating, 1, "stability capped at the GPU rating (1.0)");
 console.log("✓ stability cap:", capped.formula);
 
-const empty = scoreGroup(fixture, "ai");
+const empty = scoreGroup({ ...fixture, factors: {} }, "video");
 assert.equal(empty.score, null);
 assert.equal(empty.coverage, 0);
-console.log("✓ fixture ai:", empty.explanation);
+console.log("✓ a phone with no evidence:", empty.explanation);
 
 // 3. Real phones
 if (phones.length < 2) console.log(`(only ${phones.length} real phone(s) registered — add more to run the comparison check)`);
@@ -126,9 +126,9 @@ for (const p of phones.slice(0, 2)) {
 
 // 4. Matcher
 if (phones.length >= 2) {
-  const res = matchPhones(phones, { photography: 3, battery: 2, ai: 1 });
+  const res = matchPhones(phones, { photography: 3, battery: 2 });
   assert.ok(res.ranked.length === phones.length);
-  assert.ok(res.unscored.includes("ai"), "AI has no scored data and must be reported as such");
+  assert.deepEqual(res.unscored, [], "every priority offered has scored data");
   console.log(`\n✓ matcher: best ${res.ranked[0].phone.identity.model} ${res.ranked[0].fit}% — unscored priorities: ${res.unscored.join(", ")}`);
 }
 // 5. Missing evidence must never help a phone.
@@ -233,7 +233,7 @@ for (const id of PRIORITY_IDS) {
   console.log(`✓ thin evidence: ${thinSeen} thin groups are labelled; none decides a comparison, a top use case or a best pick alone; ${unknowns} comparison questions are "not enough evidence" because of it`);
 }
 // Different priorities must be able to produce different winners (no single phone always wins).
-const winners = new Set(PRIORITY_IDS.filter((id) => id !== "ai").map((id) => matchPhones(phones, { [id]: 3 }).ranked[0].phone.identity.slug));
+const winners = new Set(PRIORITY_IDS.map((id) => matchPhones(phones, { [id]: 3 }).ranked[0].phone.identity.slug));
 assert.ok(winners.size >= 3, `only ${winners.size} distinct winners across priorities`);
 // Ties: equal rounded percentages are ordered by the unrounded fit, then evidence, then name, never by file order.
 {
@@ -246,8 +246,10 @@ assert.ok(winners.size >= 3, `only ${winners.size} distinct winners across prior
   }
   const reversed = matchPhones([...phones].reverse(), sel).ranked.map((r) => r.phone.identity.slug);
   assert.deepEqual(reversed, res.map((r) => r.phone.identity.slug), "order does not depend on the order of the phone files");
-  const ai = matchPhones([...phones].reverse(), { ai: 3 }).ranked.map((r) => r.phone.identity.slug);
-  assert.deepEqual(ai, matchPhones(phones, { ai: 3 }).ranked.map((r) => r.phone.identity.slug), "all-zero results are in a stable order too");
+  // Phones with no evidence at all (every priority scores 0 for everyone) are also ordered stably, by name.
+  const bare = phones.map((p) => ({ ...p, factors: {} }));
+  const zeros = matchPhones([...bare].reverse(), { video: 3 }).ranked.map((r) => r.phone.identity.slug);
+  assert.deepEqual(zeros, matchPhones(bare, { video: 3 }).ranked.map((r) => r.phone.identity.slug), "all-zero results are in a stable order too");
   console.log("✓ matcher ties: unrounded fit, then evidence, then name; independent of file order");
 }
 console.log(`✓ provisional rule: scores under ${MIN_COVERAGE}% coverage never rank, win comparisons or build the overall score`);
@@ -584,8 +586,15 @@ console.log("✓ changelog: evidence and method changes are told apart");
 {
   const optional = Object.values(GROUPS).flatMap((g) => g.factors.filter((f) => f.optional).map((f) => ({ group: g.id, key: f.key })));
   assert.deepEqual(optional.map((o) => o.key).sort(), ["display-peak-brightness", "ip-rating"], "the two new factors are the optional ones");
+  // Real phones now carry evidence for these factors, so the "pending changes nothing" property is checked on copies
+  // of the real phones with the two entries taken out (which is what "pending" means: no entry, or Data pending).
+  const pendingPhones = phones.map((p) => {
+    const factors = { ...p.factors };
+    for (const o of optional) delete factors[o.key as keyof typeof factors];
+    return { ...p, factors };
+  });
   const snapshot = () =>
-    phones.map((p) => {
+    pendingPhones.map((p) => {
       const s = scorePhone(p, "market", { value: "skip" });
       return { slug: p.identity.slug, overall: s.overall, coverage: s.coverage, groups: Object.values(s.groups).map((g) => [g.id, g.score, g.coverage, g.confident, g.evidenced, g.factorCount, g.thin, g.formula, g.explanation]) };
     });
@@ -597,10 +606,10 @@ console.log("✓ changelog: evidence and method changes are told apart");
   } finally {
     for (const r of removed) GROUPS[r.group].factors.push(...r.specs);
   }
-  for (const p of phones) for (const o of optional) assert.equal(scorePhone(p).groups[o.group].factors.find((f) => f.key === o.key)?.counted, false, `${p.identity.slug}: ${o.key} is still pending`);
+  for (const p of pendingPhones) for (const o of optional) assert.equal(scorePhone(p).groups[o.group].factors.find((f) => f.key === o.key)?.counted, false, `${p.identity.slug}: ${o.key} is pending when it has no entry`);
 
   // Evidenced: enters the score and the coverage, and counts as a factor.
-  const base = phones.find((p) => scorePhone(p).groups.travel.confident !== null && scorePhone(p).groups.productivity.confident !== null)!;
+  const base = pendingPhones.find((p) => scorePhone(p).groups.travel.confident !== null && scorePhone(p).groups.productivity.confident !== null)!;
   const src = { id: "maker", name: "Spec sheet", publisher: base.identity.brand, url: "https://example.com", accessed: "2026-11", status: "verified" } as const;
   const entry = (value: string, measure: number | string, evidence = "Official specification") => ({ value, measure, evidence, reportedBy: "manufacturer", sourceId: "maker", date: "2026-11" });
   const filled = { ...base, sources: [...base.sources, src], factors: { ...base.factors, "ip-rating": entry("IP68", "ip68"), "display-peak-brightness": entry("4,500 nits", 4500, "Manufacturer claim") } } as unknown as PhoneData;
@@ -621,7 +630,7 @@ console.log("✓ changelog: evidence and method changes are told apart");
   assert.equal(absentBrightness.factors.find((f) => f.key === "display-peak-brightness")!.counted, false);
   // Rubrics: levels ascend, the numeric anchor is sane, and out-of-range figures clamp.
   const ipLevels = (FACTORS["ip-rating"].rubric as { levels: Record<string, { rating: number }> }).levels;
-  assert.deepEqual(Object.keys(ipLevels), ["none", "ip53", "ip54", "ip65", "ip67", "ip68", "ip69"]);
+  assert.deepEqual(Object.keys(ipLevels), ["none", "ip52", "ip53", "ip54", "ip48", "ip64", "ip65", "ip66", "ip67", "ip68", "ip69"]);
   const ratings = Object.values(ipLevels).map((l) => l.rating);
   assert.deepEqual([...ratings].sort((x, y) => x - y), ratings, "a more protected rating never scores lower");
   assert.equal(rateFactor(FACTORS["display-peak-brightness"], 600), 0);

@@ -91,6 +91,15 @@ const phone: PhoneData = {
       note: "The /us/15/specs page returned only metadata to Basis's fetcher; figures were taken from the product page.",
     },
     {
+      id: "oneplus-global-specs",
+      name: "OnePlus — OnePlus 15 specifications (global)",
+      publisher: "OnePlus",
+      url: "https://www.oneplus.com/global/15/specs",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Full specification sheet; states HBM 1800 nits and no IP rating.",
+    },
+    {
       id: "oneplus-global",
       name: "OnePlus — OnePlus 15 product page (Global)",
       publisher: "OnePlus",
@@ -441,14 +450,23 @@ const phone: PhoneData = {
       date: "2026-10",
       note: "No satellite feature appears on the OnePlus US product page or in GSMArena's spec sheet.",
     },
-    "ai-benchmark": {
+    "ip-rating": {
       value: "Data pending",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
+      note: "OnePlus's global spec sheet and the global and UK product pages (opened 2026-11-06) state no IP rating; GSMArena reports IP68/IP69K, which is not scored.",
+    },
+    "display-peak-brightness": {
+      value: "1,800 nits HBM",
+      measure: 1800,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "oneplus-global-specs",
+      date: "2026-11-06",
+      note: "OnePlus's global spec sheet lists only HBM 1800 nits and no peak figure, so HBM is used; read 2026-11-06.",
     },
     "launch-price-usd": {
       value: "$899.99 (12GB / 256GB)",

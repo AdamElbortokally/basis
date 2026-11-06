@@ -36,7 +36,6 @@ const HINTS: Record<PriorityId, string> = {
   battery: msg("Measured endurance, charging"),
   productivity: msg("Screen, memory, updates, speed"),
   travel: msg("SIM flexibility, satellite, endurance"),
-  ai: msg("Independent on-device AI testing"),
   value: msg("US launch price"),
 };
 

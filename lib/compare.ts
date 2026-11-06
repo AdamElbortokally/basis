@@ -76,7 +76,7 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
   const sb = scorePhone(pb);
   const nameA = pa.identity.model;
   const nameB = pb.identity.model;
-  const ids: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity", "travel", "value", "ai"];
+  const ids: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity", "travel", "value"];
 
   const questions: QuestionResult[] = ids.map((id) => {
     const a = sa.groups[id];

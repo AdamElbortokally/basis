@@ -139,6 +139,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP48",
+      measure: "ip48",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-newsroom-us",
+      date: "2026-11",
+      note: "Samsung's press release table rates the Galaxy Z Flip8 IP48: it survives deeper immersion, but dust protection is limited.",
+    },
+    "display-peak-brightness": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung's Saudi page says 2600 nits peak brightness under Display without naming the screen.",
+    },
     "main-sensor-size": {
       value: "1/1.56-inch type (named in GSMArena's review)",
       measure: 0.641,
@@ -330,15 +348,6 @@ const phone: PhoneData = {
       sourceId: null,
       date: null,
       note: "Samsung supports carrier satellite services on \"select\" Galaxy models in North America, Europe and Japan, but Basis found no Samsung page naming the Z Flip8.",
-    },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
       value: "$1,199.99 (12GB / 256GB)",

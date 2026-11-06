@@ -292,4 +292,12 @@ export const text: PhoneTextAr = {
     "تحتاج إلى معدل إطارات 4K مؤكَّد",
   "The Redmi Note 17 Pro Max lasts much longer per charge, and Honor does not state a 4K frame rate.":
     "يصمد Redmi Note 17 Pro Max وقتًا أطول بكثير لكل شحنة، ولا تذكر Honor معدل إطارات الفيديو بدقة 4K.",
+  "Honor's global spec sheet lists IP68 and IP69 and IP69K; read 2026-11-06.":
+    "تذكر ورقة مواصفات Honor العالمية IP68 وIP69 وIP69K؛ قُرئت في 2026-11-06.",
+  "IP68 and IP69 and IP69K":
+    "IP68 وIP69 وIP69K",
+  "Honor's product page lists 8000 nits HDR peak brightness; its footnote says the figure is from Honor Labs and applies only in certain scenarios, and the spec sheet gives no brightness; read 2026-11-06.":
+    "تذكر صفحة منتج Honor سطوعًا ذروة HDR قدره 8000 nits؛ ويوضح هامشها أن الرقم من مختبرات Honor ولا ينطبق إلا في سيناريوهات معينة، ولا تذكر ورقة المواصفات سطوعًا؛ قُرئت في 2026-11-06.",
+  "Honor's product page lists 8000 nits HDR peak brightness (Honor Labs data, only in certain scenarios; the spec sheet gives no brightness), but that is far above Basis's 4,500-nit scale, so it is not scored; read 2026-11-06.":
+    "تذكر صفحة منتج Honor سطوعًا ذروة HDR قدره 8000 nits (بيانات مختبرات Honor وفي سيناريوهات معينة فقط، ولا تذكر ورقة المواصفات سطوعًا)، لكنه يفوق بكثير مقياس Basis البالغ 4,500 nits، لذا لا يُحتسب؛ قُرئت في 2026-11-06.",
 };

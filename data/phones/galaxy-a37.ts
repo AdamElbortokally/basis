@@ -140,6 +140,23 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP68",
+      measure: "ip68",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-us-product-page",
+      date: "2026-11",
+    },
+    "display-peak-brightness": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung's Galaxy A37 5G pages do not state a brightness figure.",
+    },
     "main-sensor-size": {
       value: "1/1.56-inch type (named in GSMArena's review)",
       measure: 0.641,
@@ -330,15 +347,6 @@ const phone: PhoneData = {
       sourceId: "samsung-newsroom-us",
       date: "2026-03-25",
       note: "Neither Samsung's launch release nor its US comparison page lists a satellite feature.",
-    },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
       value: "$449.99 (6GB / 128GB)",

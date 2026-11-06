@@ -270,4 +270,10 @@ export const text: PhoneTextAr = {
     "الرسائل عبر الأقمار الصناعية، لا الطوارئ SOS فقط — وهذا نادر بهذا السعر.",
   "Without an ultra-wide, group shots in small rooms and landscape vistas simply don't fit in frame.":
     "دون كاميرا واسعة جدًا، لا تتسع الصور الجماعية في الغرف الصغيرة ولا المناظر الطبيعية الواسعة في الإطار.",
+  "IP68":
+    "IP68",
+  "1,200 nits (peak)":
+    "1,200 nits (ذروة)",
+  "Apple lists 800 nits typical and 1200 nits peak (HDR) and no outdoor peak; the HDR peak is scored.":
+    "تذكر Apple سطوعًا نموذجيًا 800 nits وذروة 1200 nits (HDR) دون ذروة للاستخدام الخارجي؛ وتُحتسب ذروة HDR.",
 };

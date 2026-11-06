@@ -252,4 +252,10 @@ export const text: PhoneTextAr = {
     "تخزين قابل للتوسيع حتى 2TB، وهو ما لا يقدمه أي هاتف آخر في Basis.",
   "Update years count from the August 2025 global launch, not the January 2026 US launch.":
     "تُحسب سنوات التحديث من الإطلاق العالمي في أغسطس 2025، لا من الإطلاق الأمريكي في يناير 2026.",
+  "IP54":
+    "IP54",
+  "Data pending":
+    "بانتظار البيانات",
+  "Samsung's Galaxy A17 5G pages do not state a brightness figure.":
+    "لا تذكر صفحات Samsung لهاتف Galaxy A17 5G رقم السطوع.",
 };

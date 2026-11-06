@@ -57,7 +57,6 @@ A figure that only appears in a third-party **spec database** (not the manufactu
 | `independent-endurance` | GSMArena Active Use Score in hours (e.g. 15h 32m → `15.53`) |
 | `esim-support` | `"physical-only"` / `"esim-only"` / `"physical-and-esim"` — score the most restrictive major-market model, note the others |
 | `satellite-messaging` | `"none"` / `"emergency-only"` / `"messaging"` |
-| `ai-benchmark` | always `Data pending` for now |
 | `launch-price-usd` | USD number; must equal `pricing.launchPriceUSD`. If there was no US launch, use the brand's official launch price in another currency (press release or official launch page — never a store price), convert it, fill `pricing.converted` (`amount`, `currency`, `perUSD`, `asOf`) and say "converted" in `pricing.display` and the factor `value`. The build checks the arithmetic. |
 
 ## Writing the analysis text

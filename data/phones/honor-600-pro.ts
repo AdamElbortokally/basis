@@ -364,14 +364,23 @@ const phone: PhoneData = {
       date: "2026-04",
       note: "Honor's global spec page lists no satellite feature.",
     },
-    "ai-benchmark": {
-      value: "Not yet measured",
+    "ip-rating": {
+      value: "IP68 and IP69 and IP69K",
+      measure: "ip69",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "honor-global-spec",
+      date: "2026-11-06",
+      note: "Honor's global spec sheet lists IP68 and IP69 and IP69K; read 2026-11-06.",
+    },
+    "display-peak-brightness": {
+      value: "Data pending",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
+      note: "Honor's product page lists 8000 nits HDR peak brightness (Honor Labs data, only in certain scenarios; the spec sheet gives no brightness), but that is far above Basis's 4,500-nit scale, so it is not scored; read 2026-11-06.",
     },
     "launch-price-usd": {
       value: "About $1,226 (UK base model, converted from £899.99)",

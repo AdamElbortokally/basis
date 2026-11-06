@@ -123,6 +123,23 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP68",
+      measure: "ip68",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "apple-specs",
+      date: "2026-11",
+    },
+    "display-peak-brightness": {
+      value: "1,200 nits (peak)",
+      measure: 1200,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "apple-specs",
+      date: "2026-11",
+      note: "Apple lists 800 nits typical and 1200 nits peak (HDR) and no outdoor peak; the HDR peak is scored.",
+    },
     "main-sensor-size": {
       value: "1/2.55-inch type (named in GSMArena's review)",
       measure: 0.392,
@@ -314,15 +331,6 @@ const phone: PhoneData = {
       sourceId: "apple-specs",
       date: "2026-03",
       note: "Free for two years from activation; availability varies by country.",
-    },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
       value: "$599 (256GB)",

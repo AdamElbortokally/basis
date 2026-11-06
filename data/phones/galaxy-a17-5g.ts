@@ -116,6 +116,23 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP54",
+      measure: "ip54",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-us-product-page",
+      date: "2026-11",
+    },
+    "display-peak-brightness": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung's Galaxy A17 5G pages do not state a brightness figure.",
+    },
     "main-sensor-size": {
       value: "1/2.76-inch type",
       measure: 0.362,
@@ -303,15 +320,6 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "samsung-newsroom-us",
       date: "2025-12-30",
-    },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
       value: "$199.99 (4GB / 128GB)",

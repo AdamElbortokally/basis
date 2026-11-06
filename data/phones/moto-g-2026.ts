@@ -108,6 +108,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP52",
+      measure: "ip52",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "motorola-news",
+      date: "2026-11",
+      note: "Motorola's launch news lists IP52 for the Moto G (2026): dust-protected, resists light vertical drips.",
+    },
+    "display-peak-brightness": {
+      value: "Up to 1,000 nits (High Brightness Mode)",
+      measure: 1000,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "motorola-product",
+      date: "2026-11-06",
+      note: "Motorola US product page: High Brightness mode boosts up to 1000 nits. This is the HBM figure, the only one listed.",
+    },
     "main-sensor-size": {
       value: "1/2.88-inch type",
       measure: 0.347,
@@ -299,15 +317,6 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "motorola-news",
       date: "2025-11-04",
-    },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
       value: "$199.99",

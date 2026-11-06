@@ -5,7 +5,7 @@ import { phones } from "./phones.ts";
 import { scorePhone } from "./scoring.ts";
 import type { PriorityId } from "./types.ts";
 
-/** The six chips, in order: Photos, Video, Gaming, Battery life, Work & school, Travel. (No AI chip: no phone has verified AI evidence yet.) */
+/** The six chips, in order: Photos, Video, Gaming, Battery life, Work & school, Travel. */
 export const DEMO_PRIORITIES: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity", "travel"];
 
 /** Phones named in the closing ring, in this order (missing ones are skipped). */

@@ -268,4 +268,10 @@ export const text: PhoneTextAr = {
     "إنه من أخف الهواتف في Basis ببطارية تزيد على 5,500mAh.",
   "Adding a microSD card means giving up the second SIM.":
     "إضافة بطاقة microSD تعني التخلي عن الشريحة الثانية.",
+  "Xiaomi's global spec sheet lists IP66 only; read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية IP66 فقط؛ قُرئت في 2026-11-06.",
+  "Xiaomi's global spec sheet lists 3200 nits peak brightness (800 nits typical); read 2026-11-06.":
+    "تذكر ورقة مواصفات Xiaomi العالمية سطوعًا ذروة قدره 3200 nits (800 nits نموذجي)؛ قُرئت في 2026-11-06.",
+  "3,200 nits peak":
+    "ذروة 3,200 nits",
 };

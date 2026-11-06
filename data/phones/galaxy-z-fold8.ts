@@ -147,6 +147,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP48",
+      measure: "ip48",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-newsroom-us",
+      date: "2026-11",
+      note: "Samsung's press release table rates the Galaxy Z Fold8 IP48: it survives deeper immersion, but dust protection is limited.",
+    },
+    "display-peak-brightness": {
+      value: "3,000 nits (peak)",
+      measure: 3000,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-sa",
+      date: "2026-11",
+      note: "Samsung's page says 3000 nits of brightness on both screens, without the word peak; scored for the main (inner) screen.",
+    },
     "main-sensor-size": {
       value: "1/1.56-inch type (named in GSMArena's review)",
       measure: 0.641,
@@ -340,15 +358,6 @@ const phone: PhoneData = {
       sourceId: null,
       date: null,
       note: "Samsung supports carrier satellite services on \"select\" Galaxy models in North America, Europe and Japan, but Basis found no Samsung page naming the Z Fold8.",
-    },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
       value: "$1,899.99 (12GB / 256GB)",

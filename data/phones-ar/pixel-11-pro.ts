@@ -278,4 +278,10 @@ export const text: PhoneTextAr = {
     "الشحن اللاسلكي المغناطيسي Qi2.2 بقدرة 25W يكاد يكون بسرعة الشحن السلكي 30W.",
   "Base RAM fell from 16GB to 12GB while the price went up.":
     "انخفضت الذاكرة الأساسية من 16GB إلى 12GB بينما ارتفع السعر.",
+  "IP68":
+    "IP68",
+  "3,600 nits (peak)":
+    "3,600 nits (ذروة)",
+  "Google lists up to 2400 nits (HDR) and up to 3600 nits (peak brightness); the peak is scored.":
+    "تذكر Google حتى 2400 nits (HDR) وحتى 3600 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
 };

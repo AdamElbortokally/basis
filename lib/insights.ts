@@ -321,6 +321,5 @@ export function unlocks(all: PhoneData[]): Unlock[] {
     }
   }
   return [...byKey.values()]
-    .filter((u) => u.key !== "ai-benchmark")
     .sort((a, b) => b.overall.length - a.overall.length || b.areas - a.areas || b.pending - a.pending);
 }

@@ -270,4 +270,10 @@ export const text: PhoneTextAr = {
     "الكاميرا الرئيسية ذات الفتحة المتغيرة تمنح تحكمًا بصريًا حقيقيًا في العمق، وهو ما نادرًا ما تقدمه كاميرات الهواتف.",
   "Apple publishes neither battery capacity nor peak charging wattage, so its battery claims can't be checked against the spec sheet.":
     "لا تنشر Apple سعة البطارية ولا أقصى قدرة للشحن، لذا لا يمكن التحقق من ادعاءات البطارية مقابل ورقة المواصفات.",
+  "IP68":
+    "IP68",
+  "3,000 nits (peak)":
+    "3,000 nits (ذروة)",
+  "Apple lists 1000 nits typical, 1600 nits peak (HDR) and 3000 nits peak (outdoor); the outdoor peak is scored.":
+    "تذكر Apple سطوعًا نموذجيًا 1000 nits وذروة 1600 nits (HDR) وذروة 3000 nits (في الخارج)؛ وتُحتسب ذروة الاستخدام الخارجي.",
 };

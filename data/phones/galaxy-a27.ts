@@ -149,6 +149,24 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP64",
+      measure: "ip64",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-us-product-page",
+      date: "2026-11",
+      note: "Samsung's US product page and global press release rate the Galaxy A27 5G IP64: dust-tight and splash-resistant.",
+    },
+    "display-peak-brightness": {
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung's Galaxy A27 5G pages do not state a brightness figure.",
+    },
     "main-sensor-size": {
       value: "1/2.76-inch type (named in GSMArena's review)",
       measure: 0.362,
@@ -343,15 +361,6 @@ const phone: PhoneData = {
       sourceId: "samsung-newsroom-us",
       date: "2026-06-25",
       note: "Samsung's launch release lists no satellite feature.",
-    },
-    "ai-benchmark": {
-      value: "Not yet measured",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
       value: "$349.99 (6GB / 128GB)",

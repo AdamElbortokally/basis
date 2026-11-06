@@ -67,7 +67,6 @@ const KEYWORDS: Record<PriorityId, string[]> = {
     "two sims", "2 sims", "satellite", "hiking", "camping", "off grid", "off-grid", "roaming", "flights", "سفر", "بسافر", "أسافر",
     "رحلات", "شريحتين", "شريحة", "قمر صناعي", "تجوال",
   ],
-  ai: ["ai", "artificial intelligence", "gemini", "galaxy ai", "apple intelligence", "chatgpt", "on-device ai", "ذكاء اصطناعي", "الذكاء الاصطناعي"],
   // Value is "more phone than its price usually buys", not "cheap" (see CHEAP and CHEAPEST).
   value: ["value", "price", "worth it", "bang for buck", "bang for the buck", "best value", "good price", "سعر", "يستاهل", "سعره كويس"],
 };
@@ -236,10 +235,13 @@ export function parseBudget(input: string): { usd: number; amount: number; origi
   return { usd, amount: n, original: m[0].trim(), currency };
 }
 
+/** Words that ask for AI features. Basis does not measure on-device AI, so these never become a priority; the answer says so. */
+const AI_WORDS = ["ai", "artificial intelligence", "gemini", "galaxy ai", "apple intelligence", "chatgpt", "on-device ai", "ذكاء اصطناعي", "الذكاء الاصطناعي"];
+
 const LABEL: Record<number, string> = { 1: "Nice to have", 2: "Important", 3: "Most important" };
 export const PRIORITY_NAMES: Record<PriorityId, string> = {
   photography: "Photography", video: "Video", gaming: "Gaming", battery: "Battery", productivity: "Productivity",
-  travel: "Travel", ai: "AI", value: "Value",
+  travel: "Travel", value: "Value",
 };
 
 /** Quotation marks around the visitor's words, in the page's language. */
@@ -312,6 +314,9 @@ export function understand(input: string, locale: Locale = "en"): Understood {
     }
   }
   for (const id of Object.keys(why) as PriorityId[]) notes.push({ kind: negated.has(id) ? "info" : "priority", text: why[id]! });
+  // AI is not a score: nobody can be ranked on it, so say so instead of leaving the visitor to wonder why it changed nothing.
+  const aiHit = findAny(lower, AI_WORDS);
+  if (aiHit) notes.push({ kind: "info", text: `${q(locale, aiHit)} → ${T("Basis doesn't measure on-device AI, so it isn't used to rank phones")}` });
 
   // 3. Size and weight. Trouble reading means a bigger screen, even though it mentions "small".
   const readability = findAny(lower, [
@@ -470,7 +475,7 @@ export function understand(input: string, locale: Locale = "en"): Understood {
   // No specific use named, but they did tell us something (budget, size, brand, "best phone"…):
   // rank the best all-rounder within those limits, rather than ranking on price alone.
   const ALL: PriorityId[] = ["photography", "video", "gaming", "battery", "productivity"];
-  const namedUse = ALL.some((id) => selection[id]) || !!selection.travel || !!selection.ai;
+  const namedUse = ALL.some((id) => selection[id]) || !!selection.travel;
   const allRounderWords =
     /all[- ]?rounder|overall|best phone|good phone|best smartphone|a bit of everything|everything|balanced|best (?:iphone|samsung|galaxy|pixel|android)|أحسن موبايل|احسن موبايل|أفضل موبايل|افضل موبايل|أفضل هاتف|افضل هاتف|موبايل كويس|كويس في كل حاجة|متكامل|شامل/u.test(
       lower,

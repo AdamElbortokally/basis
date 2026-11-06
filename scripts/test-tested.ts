@@ -33,10 +33,6 @@ test("every phone is in the file, with exactly its evidenced independent tests",
   }
 });
 
-test("ai-benchmark is never offered (validation keeps it Data pending)", () => {
-  assert.ok(!(TEST_KEYS as string[]).includes("ai-benchmark"));
-});
-
 test("the file stays small", () => {
   const bytes = JSON.stringify(file).length;
   assert.ok(bytes < 60_000, `evidence.json is ${bytes} bytes`);

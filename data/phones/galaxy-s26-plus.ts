@@ -140,6 +140,23 @@ const phone: PhoneData = {
     },
   ],
   factors: {
+    "ip-rating": {
+      value: "IP68",
+      measure: "ip68",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-us-newsroom",
+      date: "2026-11",
+    },
+    "display-peak-brightness": {
+      value: "2,600 nits (peak)",
+      measure: 2600,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-us-newsroom",
+      date: "2026-11",
+      note: "Samsung's launch press release spec table lists 2600nits (Peak) for the main screen.",
+    },
     "main-sensor-size": {
       value: "1/1.56-inch type",
       measure: 0.641,
@@ -334,15 +351,6 @@ const phone: PhoneData = {
       sourceId: null,
       date: null,
       note: "No satellite feature for the S26+ was found in the Samsung pages Basis read.",
-    },
-    "ai-benchmark": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not adopted a comparable cross-platform on-device AI test.",
     },
     "launch-price-usd": {
       value: "$1,099.99 (12GB + 256GB)",

@@ -280,4 +280,8 @@ export const text: PhoneTextAr = {
     "10W (شحن لاسلكي معتمد Qi)",
   "Google's Pixel phone hardware tech-specs help page (Pixel 10a section) lists wireless charging \"up to 10W with Qi-certified EPP chargers (sold separately)\", with actual results possibly slower.":
     "تذكر صفحة مواصفات أجهزة Pixel في مركز مساعدة Google (قسم Pixel 10a) أن الشحن اللاسلكي يصل إلى 10W مع شواحن Qi-certified EPP (تُباع منفصلة)، وقد تكون النتائج الفعلية أبطأ.",
+  "3,000 nits (peak)":
+    "3,000 nits (ذروة)",
+  "Google lists up to 2000 nits (HDR) and up to 3000 nits (peak brightness); the peak is scored.":
+    "تذكر Google حتى 2000 nits (HDR) وحتى 3000 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
 };
