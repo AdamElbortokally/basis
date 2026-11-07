@@ -450,7 +450,13 @@ const phone: PhoneData = {
     frame: "#2B2B2D",
     back: "#3A3A3D",
     backAccent: "#1F1F21",
-    camera: "generic",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0.03, dy: 0.02, w: 0.31, h: 0.26, radius: 0.3,
+      lenses: [{ x: 0.5, y: 0.27, r: 0.105, ring: "single" }, { x: 0.5, y: 0.75, r: 0.105, ring: "single" }],
+      extras: [{ kind: "flash", x: 1.27, y: 0.5, r: 0.03 }, { kind: "mic", x: 1.1, y: 0.58, r: 0.01 }],
+    },
+    front: { style: "pill", x: 0.5, w: 0.27, h: 0.06 },
+    body: { radius: 0.11, bezel: 0.035, keys: [{ side: "left", y: 0.213, len: 0.045 }, { side: "left", y: 0.31, len: 0.073 }, { side: "left", y: 0.41, len: 0.075 }, { side: "right", y: 0.36, len: 0.12 }] },
     lenses: 2,
     dims: { h: 149.6, w: 71.5, d: 7.95 },
     colour: "Black",
@@ -459,9 +465,11 @@ const phone: PhoneData = {
       lenses: { url: "https://support.apple.com/en-us/125089", checked: "2026-11-07" },
       dims: { url: "https://support.apple.com/en-us/125089", checked: "2026-11-07" },
       colour: { url: "https://support.apple.com/en-us/125089", checked: "2026-11-07" },
-      layout: null,
+      layout: { url: "https://www.apple.com/iphone-17/", checked: "2026-11-07", method: "visual", seen: "A white iPhone 17 back beside the front: a rounded plate at the top left holding two large ringed lenses stacked vertically, a small round flash just to the right of the plate between the lenses and a tiny microphone dot below it; the rest of the back is smooth and plain." },
+      front: { url: "https://www.apple.com/iphone-17/", checked: "2026-11-07", method: "visual", seen: "Front view: a Dynamic Island pill centred at the top of the screen with a small camera dot to its right, thin even bezels and strongly rounded corners." },
+      body: { url: "https://www.apple.com/iphone-17/", checked: "2026-11-07", method: "visual", seen: "Three keys on the left edge (a short Action button then two longer volume keys) and one long key on the right; corner radius, bezel and key positions are estimated by eye from the picture." },
     },
-    note: "Lens count (two rear cameras; the 2x option is a crop), size and the colour name come from Apple's spec page. The camera layout, front cutout and body details were not checked against Apple's pictures, so the module is drawn as a neutral placeholder and no cutout is drawn.",
+    note: "Values are estimated by eye from Apple's pictures of the white model; the layout does not change with colour. Edge shape and back finish were not clear enough to state, so they are not drawn.",
   },
 };
 
