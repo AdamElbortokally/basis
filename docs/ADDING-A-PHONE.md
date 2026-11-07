@@ -82,3 +82,8 @@ The phone's page title and description are generated from the data (`lib/seo.ts`
 ## Availability in Egypt and Saudi Arabia
 
 `data/availability.ts` records whether each phone is officially sold in Egypt (`eg`) and Saudi Arabia (`sa`). A phone with no entry is "unknown", which is not "not sold". Use "official" only for a tracked store page in `data/price-sources.ts` (then the entry must match it) or a product page you opened on the brand's own country site (URL and date required). Use "not-sold" only when the brand's country site was opened, lists its range and clearly lacks the model (say so in `note`), and "grey-import" only with a cited source. `scripts/validate.ts` enforces the shape. Re-open the pages when reviewing a phone.
+
+
+## Launch intake (day-one drafts)
+
+`npm run new-phone -- "Brand" "Model" "https://official-spec-page"` opens the page and refuses it unless the model's name and at least one spec figure are on it (generic shells and redirects fail). It pre-fills only figures that appear exactly one way on the page (battery, wired and wireless charging, refresh rate, RAM, storage, display size, IP rating, peak brightness under 4,500 nits), each with the matched sentence in its `note` and the page as source `official-spec-page`. Anything ambiguous or missing stays Data pending, and the report says which. The draft stays unpublished (`_` prefix). Everything the script fills must still be checked by hand against the page before renaming. It never fills release date, price, tests, eSIM, use cases or the verdict. Pages that build their specs with scripts or block bots may give nothing; use the brand's full-specifications page instead.
