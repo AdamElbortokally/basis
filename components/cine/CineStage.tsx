@@ -77,8 +77,6 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
               question: t(locale, "QUESTION {n} / 03"),
               lock: t(locale, "MONDAY · CLEAR · 31°"),
               swipe: t(locale, "Swipe up"),
-              lite: t(locale, "Lite"),
-              liteOn: t(locale, "Lite on"),
             },
           });
           if (!stop) el.dataset.mode = "static";
@@ -117,9 +115,6 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
               </button>
             ))}
           </nav>
-          <button className="cn-lite" data-cn="lite" type="button" aria-pressed="false" title={t(locale, "Lighter graphics for slow devices")}>
-            {t(locale, "Lite")}
-          </button>
         </div>
 
         <section className="cn-scene" id="cn-hero" data-scene="hero" aria-label={t(locale, "Introduction")}>

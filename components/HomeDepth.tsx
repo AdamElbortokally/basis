@@ -8,7 +8,7 @@ import { useEffect } from "react";
 //  - data-rv-mode="io": everything else gets an IntersectionObserver that adds .rv-in; anything already scrolled
 //    past (scroll restoration, back button) is revealed straight away, so nothing is left invisible.
 //  - Reduced motion: nothing is switched on at all (the CSS shows the static seam only).
-//  - html[data-lite="1"] (set here for slow devices, and by the tour's Lite switch) turns the movement off in CSS.
+//  - html[data-lite="1"] (set here for low-powered devices) turns the movement off in CSS.
 
 // Keep in step with the reveal selector list in app/themes.css.
 const TARGETS = ".home-site [data-rv], .home-site .feature-row > *, .home-site .tools-grid > *, .home-site .hero-chain > li, .home-site .method-grid > *";
@@ -22,17 +22,11 @@ export function HomeDepth() {
     if (!site) return;
     const cleanups: Array<() => void> = [];
 
-    // Same default as the tour: Lite starts on for low-end devices until the visitor chooses otherwise.
+    // Low-powered devices (little memory, few cores, data saver) get calmer page movement. Nothing is stored.
     if (!root.dataset.lite) {
-      let stored: string | null = null;
-      try {
-        stored = localStorage.getItem("basis-lite");
-      } catch {
-        // storage blocked: use the device hints only
-      }
       const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
       const lowEnd = !!((n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || n.connection?.saveData);
-      if (stored === "1" || (stored === null && lowEnd)) root.dataset.lite = "1";
+      if (lowEnd) root.dataset.lite = "1";
     }
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

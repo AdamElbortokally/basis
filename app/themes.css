@@ -424,7 +424,7 @@ html:not(.js) .pstrip{display:none}
     opacity:var(--rv-o,0);transform:perspective(900px) translate3d(0,var(--rv-y,28px),var(--rv-z,-24px)) rotateX(var(--rv-tilt,3.5deg))}
   html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="io"] .rv-done{transition:border-color .2s ease,transform .2s ease}
 }
-/* Lite and reduced motion: the seam and glow stay as static decoration, a little quieter */
+/* Low-powered devices and reduced motion: the seam and glow stay as static decoration, a little quieter */
 html[data-lite="1"] .home-site::after{opacity:.35}
 @media (prefers-reduced-motion:reduce){.home-site::after{opacity:.35}.home-site .threshold::before{opacity:.4}}
 
@@ -504,7 +504,7 @@ body .site-header{background:var(--header-bg)}
    Paper gets a bright stage (page paper, deep green and a deeper amber for text, ink headlines), Navy its own cool blue. The stage
    background here is what shows before WebGL starts, so it must equal PAL[theme].col.bg in engine.ts. Colours ease over .4s
    alongside the engine's tween. AA: ink #14231d, mute #4d5d54, green #184b3a and amber #9a5200 on #f5f3ed are all above 4.5:1. */
-.cine,.cine .cn-btn,.cine .cn-chip,.cine .cn-lite,.cine .cn-nav button,.cine .cn-layers button,.cine .cn-steps li,.cine .cn-lede,.cine .cn-stepdesc,.cine .cn-fine{transition:color .4s ease,background-color .4s ease,border-color .4s ease}
+.cine,.cine .cn-btn,.cine .cn-chip,.cine .cn-nav button,.cine .cn-layers button,.cine .cn-steps li,.cine .cn-lede,.cine .cn-stepdesc,.cine .cn-fine{transition:color .4s ease,background-color .4s ease,border-color .4s ease}
 :root[data-theme="navy"] .cine{--ink:#08111f;--paper:#e6edf6;--mute:#8fa3bb;--sage:#9ccbf0;--amber:#f4b872;--line:rgba(156,203,240,.22);color-scheme:dark}
 :root[data-theme="navy"] .cine .cn-lede,:root[data-theme="navy"] .cine .cn-stepdesc,:root[data-theme="navy"] .cine .cn-plain span{color:#c3d0e0}
 :root[data-theme="navy"] .cine .cn-steps li{color:#6a809c}
@@ -520,7 +520,7 @@ body .site-header{background:var(--header-bg)}
 :root[data-theme="light"] .cine :is(.cn-layers button,.cn-chip:not([aria-pressed="true"])){background:rgba(255,255,255,.62)}
 :root[data-theme="light"] .cine .cn-chip:hover{border-color:var(--sage)}
 /* amber controls keep the bright amber fill with dark text (the --amber text colour is the deeper one) */
-:root[data-theme="light"] .cine :is(.cn-btn.amber,.cn-chip[aria-pressed="true"],.cn-lite[aria-pressed="true"]){background:#f2b36b;border-color:#e0a050;color:#1d1305}
+:root[data-theme="light"] .cine :is(.cn-btn.amber,.cn-chip[aria-pressed="true"]){background:#f2b36b;border-color:#e0a050;color:#1d1305}
 :root[data-theme="light"] .cine .cn-btn.amber:hover{background:#14231d;border-color:#14231d;color:#f5f3ed}
 :root[data-theme="light"] .cine .cn-bar{background:#e0a050}
 :root[data-theme="light"] .cine .cn-vig{background:none}

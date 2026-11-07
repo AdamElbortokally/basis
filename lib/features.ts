@@ -74,12 +74,8 @@ export function filterFeatures<T extends { hay: string }>(items: readonly T[], q
 export function calmMotion(): boolean {
   try {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
-    const stored = localStorage.getItem("basis-lite");
-    if (stored === "1") return true;
-    if (stored === null) {
-      const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-      return !!((n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || n.connection?.saveData);
-    }
+    const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    return !!((n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || n.connection?.saveData);
   } catch {
     /* storage blocked: motion stays on */
   }

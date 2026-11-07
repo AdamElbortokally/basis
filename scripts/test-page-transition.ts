@@ -9,7 +9,7 @@ const test = (name: string, fn: () => void) => {
   n++;
   if (process.argv.includes("-v")) console.log(`  ok ${name}`);
 };
-const base: TransitionInput = { from: "/", to: "/phones/", navType: "push", reducedMotion: false, stored: null, memory: 8, cores: 8 };
+const base: TransitionInput = { from: "/", to: "/phones/", navType: "push", reducedMotion: false, memory: 8, cores: 8 };
 const plan = (o: Partial<TransitionInput> = {}) => planTransition({ ...base, ...o });
 
 test("a normal link click runs, moving forward", () => assert.deepEqual(plan(), { run: true, dir: "forward" }));
@@ -24,15 +24,13 @@ test("reload, replace and the same page do not animate", () => {
   assert.equal(plan({ to: "/" }).run, false);
   assert.equal(plan({ from: "/phones", to: "/phones/" }).run, false);
 });
-test("reduced motion and Lite turn it off", () => {
+test("reduced motion turns it off", () => {
   assert.equal(plan({ reducedMotion: true }).run, false);
-  assert.equal(plan({ stored: "1" }).run, false);
 });
-test("Lite defaults on for low-powered devices until the visitor chooses", () => {
+test("low-powered devices get a plain page load", () => {
   assert.equal(plan({ memory: 2 }).run, false);
   assert.equal(plan({ cores: 4 }).run, false);
   assert.equal(plan({ saveData: true }).run, false);
-  assert.equal(plan({ memory: 2, stored: "0" }).run, true);
 });
 test("switching language is a plain load; staying in Arabic animates", () => {
   assert.equal(plan({ from: "/phones/", to: "/ar/phones/" }).run, false);
@@ -47,7 +45,7 @@ test("files that are not pages never animate", () => {
 test("the inline script embeds the same function and is valid JavaScript", () => {
   assert.ok(PAGE_TRANSITION_INIT.includes("pagereveal") && PAGE_TRANSITION_INIT.includes("pageswap"));
   new Function(PAGE_TRANSITION_INIT); // parses (not run: needs a browser)
-  const src = PAGE_TRANSITION_INIT.slice(PAGE_TRANSITION_INIT.indexOf("var plan=") + 9, PAGE_TRANSITION_INIT.indexOf(";\nfunction lite"));
+  const src = PAGE_TRANSITION_INIT.slice(PAGE_TRANSITION_INIT.indexOf("var plan=") + 9, PAGE_TRANSITION_INIT.indexOf(";\nfunction input"));
   const fn = new Function(`return ${src}`)() as typeof planTransition;
   assert.deepEqual(fn({ ...base, navType: "traverse", fromIndex: 3, toIndex: 2 }), { run: true, dir: "back" });
 });

@@ -22,12 +22,10 @@
 
 .cine .cn-top{position:absolute;inset-inline:0;top:0;z-index:5;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:12px max(18px,calc((100% - var(--shell)) / 2 + 14px)) 0;pointer-events:none}
 .cine .cn-nav{display:flex;gap:2px;pointer-events:auto}
-.cine .cn-nav button,.cine .cn-lite{background:none;border:0;cursor:pointer;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+.cine .cn-nav button{background:none;border:0;cursor:pointer;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
   color:var(--mute);padding:10px 11px;border-radius:999px;min-height:40px;pointer-events:auto}
-.cine .cn-nav button:hover,.cine .cn-lite:hover{color:var(--paper)}
+.cine .cn-nav button:hover{color:var(--paper)}
 .cine .cn-nav button.on{color:var(--ink);background:var(--sage)}
-.cine .cn-lite{border:1px solid var(--line);padding:8px 12px}
-.cine .cn-lite[aria-pressed="true"]{color:var(--ink);background:var(--amber);border-color:var(--amber)}
 .cine button:focus-visible,.cine a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 @media (max-width:760px){.cine{--head:60px}}
 @media (max-width:759px){.cine .cn-nav button{padding:10px 9px;font-size:.68rem;letter-spacing:.04em}}
