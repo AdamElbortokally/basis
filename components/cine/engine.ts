@@ -39,7 +39,7 @@ export interface StageConfig {
   ring: string[];
   /** Updated by the page as the visitor picks priorities; read every frame. */
   shared: { scores: number[]; best: number };
-  text: { question: string; lock: string; swipe: string; lite: string; liteOn: string };
+  text: { question: string; lock: string; swipe: string };
 }
 
 /** Starts the stage. Returns a function that stops it, or null if WebGL is unavailable (the page then stays static). */
@@ -219,36 +219,39 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     setCap(clamp(Math.floor((p - T.layerStart) / T.layerStep), 0, 4));
   }
 
-  /* ---------- quality tiers ---------- */
-  let stored = null;
-  try {
-    stored = localStorage.getItem("basis-lite");
-  } catch (e) {
-    // Storage blocked: decide from the device alone.
-  }
+  /* ---------- quality ----------
+     One tour for everyone: the same scene, effects and frame rate on every device. What adapts is only the resolution
+     it is drawn at (see downgrade and upgrade), so a slow device gets a slightly softer picture instead of stutter,
+     and the picture sharpens again once the device is idle. There is no Lite switch and nothing is stored. */
   const nav: any = navigator;
   const lowEnd =
     (nav.deviceMemory && nav.deviceMemory <= 4) ||
     (nav.hardwareConcurrency && nav.hardwareConcurrency <= 4) ||
     (nav.connection && nav.connection.saveData);
-  /* Lite starts on for phones that look low-powered, until the visitor chooses otherwise; it is saved only when they do. */
-  const liteSaved = stored === "1" || (stored === null && !!lowEnd);
-  const tier = liteSaved ? 0 : 2;
-  const QT = [{ dpr: 1.5, particles: 0, grid: false, tex: 1, seg: 12 }, null, { dpr: coarse ? 1.75 : 2, particles: coarse ? 900 : 1600, grid: true, tex: 1.5, seg: 24 }];
-  const Q = QT[tier],
-    HI = tier > 0 ? 2 : 1;
-  let dprCap = Q.dpr;
-  const nativeDpr = () => Math.min(window.devicePixelRatio || 1, dprCap);
+  const tier = 2;
+  const FULL = { dpr: coarse ? 1.75 : 2, particles: coarse ? 900 : 1600, grid: true, tex: 1.5, seg: 24 };
+  const QT = [null, null, FULL];
+  /* Fewer particles only on devices that look low-powered; everything else is the same everywhere. */
+  const Q = { ...FULL, particles: lowEnd ? Math.round(FULL.particles / 2) : FULL.particles };
+  const HI = 2;
+  /* The most pixels one frame may fill at the start. A retina desktop would otherwise draw about 6.7 million
+     (twice the width, twice the height), which a laptop GPU cannot repeat sixty times a second with the post effects. */
+  const PIXEL_BUDGET = lowEnd ? 1.8e6 : 4.2e6;
+  const RES_STEPS = [1, 0.86, 0.74, 0.62, 0.52]; /* resolution ladder: each step draws fewer pixels */
+  let resIdx = 0;
+  const nativeDpr = () => {
+    const w = stageEl.clientWidth || window.innerWidth,
+      h = stageEl.clientHeight || window.innerHeight;
+    const budget = Math.sqrt(PIXEL_BUDGET / Math.max(1, w * h));
+    return Math.max(0.75, Math.min(window.devicePixelRatio || 1, FULL.dpr, budget) * RES_STEPS[resIdx]);
+  };
   let dprNow = nativeDpr();
-  let fpsCap30 = tier === 0;
-  let liteOn = tier === 0 && liteSaved;
-  /* Lite renders fewer pixels; otherwise the device's own ratio, never above this tier's cap */
-  const targetDpr = () => (liteOn ? Math.min(window.devicePixelRatio || 1, 1.5, dprCap) : nativeDpr());
+  const targetDpr = nativeDpr;
 
   /* ---------- 3D ---------- */
   let renderer = null;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: tier === 0, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
   } catch (err) {
     renderer = null;
   }
@@ -1201,8 +1204,8 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
   function syncPost() {
     if (!composer) return;
     bloom.strength = cur.num.bloom;
-    bloom.enabled = !liteOn && !degraded.bloom && cur.num.bloom > 0.01;
-    grade.uniforms.uGrain.value = liteOn ? 0 : cur.num.grain;
+    bloom.enabled = !degraded.bloom && cur.num.bloom > 0.01;
+    grade.uniforms.uGrain.value = cur.num.grain;
     grade.uniforms.uExp.value = cur.num.exp;
     grade.uniforms.uTone.value = cur.num.tone;
     grade.uniforms.uVig.value = cur.num.vig;
@@ -1310,53 +1313,48 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
   mq.addEventListener("change", onScheme);
   cleanups.push(() => mq.removeEventListener("change", onScheme));
 
-  /* ---------- Lite mode and automatic slow-device downgrade ---------- */
-  function applyLite(isOn) {
-    liteOn = isOn;
-    fpsCap30 = isOn || fpsCap30;
+  /* ---------- effects state (once resolution has bottomed out, the automatic step-down can switch heavy extras off) ---------- */
+  const degraded = { bloom: false, particles: false };
+  function applyQuality() {
     dprNow = targetDpr();
     resizeBuffers();
-    particles.visible = !isOn && Q.particles > 0 && !degraded.particles;
-    grid.visible = !isOn && Q.grid && !degraded.particles;
-    if (!isOn) fpsCap30 = tier === 0 || degraded.fps;
-    /* Lite keeps the composer (it carries the edge smoothing) but drops the bloom and grain */
+    particles.visible = Q.particles > 0 && !degraded.particles;
+    grid.visible = Q.grid && !degraded.particles;
     useComposer = !!composer;
     syncPost();
     refreshTone();
     root.dataset.post = useComposer ? "1" : "0";
-    document.documentElement.dataset.lite = isOn ? "1" : "0"; /* the threshold and depth reveals below the tour read this */
-    const b = $('[data-cn="lite"]');
-    b.setAttribute("aria-pressed", isOn ? "true" : "false");
-    b.textContent = isOn ? cfg.text.liteOn : cfg.text.lite;
   }
-  on($('[data-cn="lite"]'), "click", () => {
-    const next = !liteOn;
-    try {
-      localStorage.setItem("basis-lite", next ? "1" : "0");
-    } catch (e) {
-      // Storage blocked: the choice still applies until the page is left.
-    }
-    applyLite(next);
-  });
-  /* what automatic step-down has already switched off, so Lite and the toggle don't turn it back on */
-  const degraded = { bloom: false, particles: false, fps: false };
-  applyLite(liteOn);
+  applyQuality();
   apply();
   /* the other palettes' reflections are baked while the page is idle, so a theme click never waits for them */
   const idleEnv = () => {
     if (stopped) return;
-    Object.keys(ENVS).forEach((k) => getEnv(k));
+    const k = Object.keys(ENVS).find((n) => !envTex[n]);
+    if (!k) return;
+    /* one palette per idle moment, and never while the visitor is scrolling: a bake takes tens of milliseconds */
+    if (performance.now() - lastMove < 1000 || !onScreen) {
+      setTimeout(idleEnv, 800);
+      return;
+    }
+    getEnv(k);
+    setTimeout(idleEnv, 400);
   };
   if (window.requestIdleCallback) window.requestIdleCallback(idleEnv, { timeout: 4000 });
   else setTimeout(idleEnv, 2500);
   let slow = 0,
     frames = 0,
-    ema = 16;
+    ema = 16,
+    lastStep = 0,
+    upgrades = 0,
+    locked = false;
   /* Resolution is the first thing to give: it is the cost that scales with the screen, and a slightly softer picture
-     is far less noticeable than stutter. Then the effects, then the frame rate. */
-  function downgrade() {
-    if (dprNow > 1.01) {
-      dprCap = Math.max(1, dprNow * 0.8);
+     is far less noticeable than stutter. Only when it has reached its floor do the extras (bloom, particles) go. */
+  function downgrade(now) {
+    if (upgrades > 0 && now - lastStep < 20000) locked = true; /* it went back up and could not hold: stay down */
+    lastStep = now;
+    if (resIdx < RES_STEPS.length - 1) {
+      resIdx++;
       dprNow = targetDpr();
       resizeBuffers();
     } else if (bloom && bloom.enabled) {
@@ -1366,10 +1364,16 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       particles.visible = false;
       grid.visible = false;
       degraded.particles = true;
-    } else if (!fpsCap30) {
-      fpsCap30 = true;
-      degraded.fps = true;
     }
+  }
+  /* When the device has been idle for a while, win back a step of sharpness (a few times at most, never if it did not hold). */
+  function upgrade(now) {
+    if (locked || resIdx === 0 || upgrades >= 3 || now - lastStep < 10000) return;
+    lastStep = now;
+    upgrades++;
+    resIdx--;
+    dprNow = targetDpr();
+    resizeBuffers();
   }
 
   /* only draw while the section is on screen and the tab is visible */
@@ -1429,21 +1433,23 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     if (lost) return;
     if (tw) stepTheme(step);
     /* don't draw more than about 60-90 a second (a 120 Hz screen gains nothing from more but pays double in power);
-       idle scenes and Lite draw at about 30 */
-    if (now - lastRender < ((idle || fpsCap30) ? 31 : 10.5)) return;
+       idle scenes draw at about 30 */
+    if (now - lastRender < (idle ? 31 : 10.5)) return;
     lastRender = now;
     if (redrawQ.length) redrawQ.shift()(); /* themed canvas textures are redrawn one per frame after a theme change */
     frame3(PS, (now - t0) / 1000, vel, Math.min(now - lastDraw, 100));
     lastDraw = now;
-    /* watch frame time while the user is moving; step quality down if the device can't keep up */
+    /* watch frame time while the user is moving; step the resolution down quickly if the device can't keep up */
     frames++;
-    if (frames > 45 && dt < 250 && !idle) {
-      ema += (dt - ema) * 0.08;
-      if (ema > 28 && !fpsCap30) {
-        if (++slow > 50) {
-          downgrade();
+    if (idle) {
+      if (now - lastMove > 2500) upgrade(now);
+    } else if (frames > 20 && dt < 250) {
+      ema += (dt - ema) * 0.15;
+      if (ema > 21) {
+        if (++slow > 10) {
+          downgrade(now);
           slow = 0;
-          ema = 18;
+          ema = 15;
         }
       } else slow = Math.max(0, slow - 2);
     }
