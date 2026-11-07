@@ -15,11 +15,13 @@ import { text as galaxyZFold8 } from "./galaxy-z-fold8.ts";
 import { text as honor600 } from "./honor-600.ts";
 import { text as honor600Pro } from "./honor-600-pro.ts";
 import { text as infinixNote60Pro } from "./infinix-note-60-pro.ts";
+import { text as iphone17 } from "./iphone-17.ts";
 import { text as iphone17Pro } from "./iphone-17-pro.ts";
 import { text as iphone17ProMax } from "./iphone-17-pro-max.ts";
 import { text as iphone17e } from "./iphone-17e.ts";
 import { text as iphone18Pro } from "./iphone-18-pro.ts";
 import { text as iphone18ProMax } from "./iphone-18-pro-max.ts";
+import { text as iphoneDuo } from "./iphone-duo.ts";
 import { text as motoG2026 } from "./moto-g-2026.ts";
 import { text as nothingPhone4aPro } from "./nothing-phone-4a-pro.ts";
 import { text as oneplus15 } from "./oneplus-15.ts";
@@ -62,11 +64,13 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "honor-600": honor600,
   "honor-600-pro": honor600Pro,
   "infinix-note-60-pro": infinixNote60Pro,
+  "iphone-17": iphone17,
   "iphone-17-pro": iphone17Pro,
   "iphone-17-pro-max": iphone17ProMax,
   "iphone-17e": iphone17e,
   "iphone-18-pro": iphone18Pro,
   "iphone-18-pro-max": iphone18ProMax,
+  "iphone-duo": iphoneDuo,
   "moto-g-2026": motoG2026,
   "nothing-phone-4a-pro": nothingPhone4aPro,
   "oneplus-15": oneplus15,
