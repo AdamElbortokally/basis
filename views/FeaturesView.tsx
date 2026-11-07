@@ -5,7 +5,7 @@ import { pageMeta } from "../lib/meta.ts";
 
 export const featuresMeta = (locale: Locale) => pageMeta(locale, "/features/");
 
-/** Every feature as a plain static list: the same registry as the "Explore" panel, for visitors without JavaScript, search engines and sharing. */
+/** Every feature as a plain static list: the same registry as the side menu, for visitors without JavaScript, search engines and sharing. */
 export function FeaturesView({ locale }: { locale: Locale }) {
   const items = resolveFeatures(locale);
   const groups = resolveGroups(locale);
@@ -16,7 +16,7 @@ export function FeaturesView({ locale }: { locale: Locale }) {
         <p className="eyebrow">{t(locale, "Features")}</p>
         <h1>{t(locale, "Everything Basis can do, in one place.")}</h1>
         <p className="lede">
-          {t(locale, "Each tool and page, with one plain line on what it is for. On any page, Explore in the top bar opens this same list.")}
+          {t(locale, "Each tool and page, with one plain line on what it is for. On any page, Menu in the top bar opens this same list and every other page.")}
         </p>
       </section>
       <section className="section-shell features-index" style={{ paddingBottom: 80 }}>

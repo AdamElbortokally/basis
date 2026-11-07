@@ -428,76 +428,6 @@ html:not(.js) .pstrip{display:none}
 html[data-lite="1"] .home-site::after{opacity:.35}
 @media (prefers-reduced-motion:reduce){.home-site::after{opacity:.35}.home-site .threshold::before{opacity:.4}}
 
-/* =======================================================================================   Explore menu in the header (components/ExploreMenu.tsx). Wide screens: a panel that hangs under the sticky
-   header (z-index comes from the header, so it sits above the phone strip, shortlist and home tour).
-   Up to 1000px: the nav is the phone menu and the same list expands inline as an accordion.
-   Colours are theme tokens only (Paper, Dark, Navy; "auto" resolves to Paper or Dark): panel = --paper (the
-   header's own colour), text = --ink / --body2, labels = --muted / --green, edges = --hairline, focus ring =
-   --green (--focus is too pale to be a 3:1 ring on Paper). Amber only on the New badge and the "you are here" bar.
-   ===================================================================================================== */
-.xm{display:flex}
-.xm-nojs{display:none}
-html:not(.js) .xm-nojs{display:inline-block}
-html:not(.js) .xm-btn,html:not(.js) .xm-panel{display:none}
-.site-header .xm-btn{display:inline-flex;align-items:center;gap:7px;margin:0;padding:23px 0 19px;cursor:pointer;
-  font:inherit;color:var(--ink);background:none;border:0;border-bottom:2px solid transparent}
-.site-header .xm-btn:hover,.site-header .xm-btn[aria-expanded="true"]{color:var(--green);border-bottom-color:var(--green)}
-.site-header .xm-btn:focus-visible{outline:2px solid var(--green);outline-offset:-2px;border-radius:var(--radius-sm)}
-.xm-chev{flex:none}
-.xm-btn[aria-expanded="true"] .xm-chev{transform:rotate(180deg)}
-
-.xm-panel{position:absolute;top:calc(100% + 1px);inset-inline:0;z-index:1;max-height:calc(100dvh - 68px - var(--space-4));overflow-y:auto;overscroll-behavior:contain;
-  background:var(--paper);color:var(--ink);border-bottom:1px solid var(--hairline);box-shadow:var(--shadow-2)}
-.xm-panel[hidden]{display:none}
-.xm-in{max-width:min(var(--shell),100%);margin-inline:auto;padding:var(--space-5) max(5vw,24px) var(--space-6)}
-.xm-filter{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4);padding-bottom:var(--space-4);border-bottom:1px solid var(--hairline)}
-.xm-filter label{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.xm-filter input{flex:0 1 380px;min-width:0;min-height:44px;padding:8px 12px;font:400 16px var(--sans);color:var(--ink);background:var(--white);
-  border:1px solid color-mix(in srgb,var(--muted) 75%,var(--paper));border-radius:var(--radius-sm)}
-.xm-filter input::placeholder{color:var(--muted);opacity:1}
-.xm-filter input:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-color:var(--green)}
-.xm-count{margin:0;font:400 12px var(--mono);color:var(--body2)}
-.xm-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--space-5) var(--space-6);padding-top:var(--space-4)}
-.xm-group h3{margin:0 0 var(--space-2);padding-bottom:var(--space-2);border-bottom:1px solid var(--hairline);font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
-.xm-group ul{list-style:none;margin:0;padding:0}
-.xm-group li{position:relative;padding:var(--space-2) 0}
-.site-header .xm-group li>a{display:inline;padding:0;border:0;font:600 15px/1.3 var(--sans);color:var(--ink);white-space:normal}
-.site-header .xm-group li>a:hover{color:var(--green);text-decoration:underline;text-decoration-color:var(--underline);text-underline-offset:3px}
-.site-header .xm-group li>a[aria-current="page"]{color:var(--green)}
-.xm-group li:has(>a[aria-current="page"])::before{content:"";position:absolute;inset-block:var(--space-2);inset-inline-start:calc(var(--space-3) * -1);width:2px;background:var(--amber)}
-.xm-group li p{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--body2)}
-.site-header .xm-panel .xm-all{display:inline-block;margin-top:var(--space-5);padding:0 0 2px;font:500 12px var(--mono);letter-spacing:.06em;color:var(--green);border:0;border-bottom:1px solid var(--underline)}
-.site-header .xm-panel .xm-all:hover{border-bottom-color:var(--green)}
-.xm-panel a:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
-[dir="rtl"] .xm-filter label,[dir="rtl"] .xm-group h3,[dir="rtl"] .xm-all{letter-spacing:0;text-transform:none}
-[dir="rtl"] .xm-filter label,[dir="rtl"] .xm-group h3{font-family:var(--sans);font-size:13px}
-[dir="rtl"] .xm-count,[dir="rtl"] .xm-all{font-family:var(--sans)}
-.site-header .xm-group .new-badge{margin-inline-start:var(--space-2)}
-
-@media (prefers-reduced-motion:no-preference){
-  .xm-chev{transition:transform .18s ease}
-  .xm-panel:not([hidden]){animation:xm-in .18s cubic-bezier(.22,.7,.2,1) both}
-  html[data-lite="1"] .xm-panel:not([hidden]){animation:none}
-  html[data-lite="1"] .xm-chev{transition:none}
-}
-@keyframes xm-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-
-/* phone and tablet: the nav is the dropdown menu, so Explore is one more row that expands in place */
-@media (max-width:1000px){
-  .nav-open .desktop-nav{max-height:calc(100dvh - 68px);overflow-y:auto}
-  .xm{display:block}
-  .site-header .xm-btn{width:100%;justify-content:space-between;min-height:44px;padding:10px 0}
-  .site-header .xm-btn:hover,.site-header .xm-btn[aria-expanded="true"]{border-bottom-color:transparent}
-  .xm-panel{position:static;max-height:none;overflow:visible;box-shadow:none;border-bottom:0;background:none}
-  .xm-in{max-width:none;padding:var(--space-2) 0 var(--space-3)}
-  .xm-filter input{flex:1 1 100%}
-  .xm-cols{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
-  .site-header .xm-group li>a{display:inline-block;min-height:24px;padding:4px 0}
-  .xm-group li:has(>a[aria-current="page"])::before{inset-inline-start:calc(var(--space-2) * -1)}
-}
-@media print{.xm{display:none}}
-.xm[data-calm="1"] .xm-panel{animation:none}
-.xm[data-calm="1"] .xm-chev{transition:none}
 /* the header takes its colour from the theme token even if reference.css loads after this file */
 body .site-header{background:var(--header-bg)}
 /* ===== Home tour themes (components/cine/cine.css is the dark base; the 3D palettes are PAL in components/cine/engine.ts) =====
@@ -534,3 +464,58 @@ body .site-header{background:var(--header-bg)}
 :root[data-theme="light"] .home-site .threshold::before{opacity:1;height:1px;background:linear-gradient(90deg,transparent,rgba(24,75,58,.32) 12%,rgba(24,75,58,.32) 88%,transparent);box-shadow:0 1px 14px 0 rgba(24,75,58,.10)}
 :root[data-theme="light"] .home-site::before{background:radial-gradient(60% 46% at 72% 4%,color-mix(in srgb,var(--amber-fill) 10%,transparent),transparent 72%),radial-gradient(50% 40% at 18% 0%,color-mix(in srgb,var(--green) 6%,transparent),transparent 74%)}
 @media (prefers-reduced-motion:reduce){:root[data-theme="light"] .home-site .threshold::before{opacity:.8}.cine,.cine *{transition:none!important}}
+
+/* =======================================================================================   Side menu (components/SideNav.tsx, opened from the Menu button in the top bar). The top bar is the name and one
+   button; every page, feature, the language, the country and the theme live in this panel. It slides in from the
+   start edge (the right in Arabic), over a dimmed page. Colours are theme tokens only; the "you are here" bar is
+   the one amber mark. The panel sits outside <header> because the header's blur would otherwise trap a fixed child.
+   ===================================================================================================== */
+.sn-trigger{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 2px;background:none;border:0;cursor:pointer;font:500 15px var(--sans);color:var(--ink)}
+.sn-trigger:hover{color:var(--green)}
+.sn-nojs{display:none}
+html:not(.js) .sn-nojs{display:inline-flex;align-items:center;min-height:44px;font:500 15px var(--sans);color:var(--ink)}
+html:not(.js) .sn-trigger{display:none}
+.sn-trigger:focus-visible,.sn-close:focus-visible,.sn a:focus-visible,.sn input:focus-visible,.sn select:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:var(--radius-sm)}
+
+.sn-scrim{position:fixed;inset:0;z-index:998;background:rgba(10,14,12,.5);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
+.sn-scrim[data-open="1"]{opacity:1;visibility:visible;transition-delay:0s}
+.sn{--sn-dir:1;position:fixed;z-index:999;inset-block:0;inset-inline-start:0;width:min(392px,92vw);display:flex;flex-direction:column;
+  background:var(--paper);color:var(--ink);border-inline-end:1px solid var(--hairline);box-shadow:var(--shadow-2);
+  transform:translateX(calc(var(--sn-dir) * -104%));visibility:hidden;transition:transform .34s cubic-bezier(.22,.7,.2,1),visibility 0s linear .34s}
+[dir="rtl"] .sn{--sn-dir:-1}
+.sn[data-open="1"]{transform:none;visibility:visible;transition-delay:0s}
+body.sn-open{overflow:hidden}
+
+.sn-top{display:flex;align-items:center;justify-content:space-between;flex:none;height:68px;padding:0 var(--space-5);border-bottom:1px solid var(--hairline)}
+.sn-close{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--hairline);background:none;color:var(--ink);cursor:pointer}
+.sn-close:hover{border-color:var(--green);color:var(--green)}
+.sn-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-5) var(--space-5) var(--space-6)}
+.sn-search input{width:100%;min-height:46px;padding:8px 14px;font:400 16px var(--sans);color:var(--ink);background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--radius-sm)}
+.sn-search input::placeholder{color:var(--muted);opacity:1}
+.sn-count{min-height:0;margin:var(--space-2) 0 var(--space-4);font:400 13px var(--sans);color:var(--body2)}
+.sn ul{list-style:none;margin:0;padding:0}
+.sn li{margin:0}
+.sn li>a{position:relative;display:flex;align-items:center;gap:var(--space-2);margin-inline:-12px;padding:0 12px;border-radius:var(--radius-sm);color:var(--ink);text-decoration:none}
+.sn li>a:hover{background:var(--surface-2)}
+.sn li>a[aria-current="page"]{color:var(--green)}
+.sn li>a[aria-current="page"]::before{content:"";position:absolute;inset-inline-start:0;top:50%;height:22px;margin-top:-11px;width:3px;border-radius:2px;background:var(--amber-fill)}
+.sn-main{margin-bottom:var(--space-6)}
+.sn-main li>a{min-height:54px;font:500 1.55rem/1.15 var(--serif);letter-spacing:-.012em}
+.sn-group{margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--hairline)}
+.sn-group h2{margin:0 0 var(--space-2);font:600 13px var(--sans);letter-spacing:0;text-transform:none;color:var(--body2)}
+.sn-group li>a{min-height:42px;font:500 15.5px/1.3 var(--sans)}
+.sn-more li>a{min-height:38px;font:400 14px/1.3 var(--sans);color:var(--body2)}
+.sn-more li>a:hover{color:var(--ink)}
+.sn .new-badge{margin-inline-start:var(--space-2)}
+.sn-all{display:inline-block;margin-top:var(--space-5);padding-bottom:2px;font:600 14px var(--sans);color:var(--green);text-decoration:none;border-bottom:1px solid var(--underline)}
+.sn-all:hover{border-bottom-color:var(--green)}
+.sn-tools{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);padding:var(--space-4) var(--space-5);border-top:1px solid var(--hairline);background:var(--paper)}
+.sn-tools .country-switch{flex:1 1 150px;min-width:0}
+.sn-tools .country-switch select{width:100%;max-width:none}
+.sn-tools .theme-switch{flex:1 1 100%;margin:0}
+.sn:focus{outline:0}
+@media (max-width:760px){.sn-top{height:60px}.sn{width:min(392px,100vw)}}
+@media (prefers-reduced-motion:reduce){.sn,.sn-scrim{transition:none}}
+html[data-lite="1"] .sn,html[data-lite="1"] .sn-scrim{transition:none}
+@media print{.sn,.sn-scrim,.sn-trigger{display:none}}
+body .site-header{background:var(--header-bg)}

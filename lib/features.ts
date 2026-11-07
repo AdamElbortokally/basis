@@ -1,6 +1,6 @@
-// The pure parts of the "Explore" feature index: how a typed query matches a feature, and when a feature
+// The pure parts of the side menu's feature index: how a typed query matches a feature, and when a feature
 // still counts as new. Kept free of data and React imports so scripts/test-features.ts can run it on its own.
-// The registry itself is data/features.ts; the panel is components/ExploreMenu.tsx; the full page is
+// The registry itself is data/features.ts; the menu is components/SideNav.tsx; the full page is
 // views/FeaturesView.tsx.
 
 export type FeatureGroupId = "find" | "understand" | "track" | "ask";
