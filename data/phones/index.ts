@@ -19,9 +19,11 @@ import p_honor_600 from "./honor-600.ts";
 import p_infinix_note_60_pro from "./infinix-note-60-pro.ts";
 import p_iphone_17_pro_max from "./iphone-17-pro-max.ts";
 import p_iphone_17_pro from "./iphone-17-pro.ts";
+import p_iphone_17 from "./iphone-17.ts";
 import p_iphone_17e from "./iphone-17e.ts";
 import p_iphone_18_pro_max from "./iphone-18-pro-max.ts";
 import p_iphone_18_pro from "./iphone-18-pro.ts";
+import p_iphone_duo from "./iphone-duo.ts";
 import p_moto_g_2026 from "./moto-g-2026.ts";
 import p_nothing_phone_4a_pro from "./nothing-phone-4a-pro.ts";
 import p_oneplus_15 from "./oneplus-15.ts";
@@ -67,9 +69,11 @@ export const phones: PhoneData[] = [
   p_infinix_note_60_pro,
   p_iphone_17_pro_max,
   p_iphone_17_pro,
+  p_iphone_17,
   p_iphone_17e,
   p_iphone_18_pro_max,
   p_iphone_18_pro,
+  p_iphone_duo,
   p_moto_g_2026,
   p_nothing_phone_4a_pro,
   p_oneplus_15,
