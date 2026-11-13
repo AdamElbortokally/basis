@@ -285,7 +285,7 @@ export function Matcher({
               <p className="warnline">{t(locale, "Priorities without solid evidence for this phone count as 0 in its fit and are listed above.")}</p>
             ) : null}
             {focus ? (
-              ranked[0] !== lead ? (
+              ranked[0].fit > lead.fit ? (
                 <p>
                   {t(locale, "For these priorities, the strongest match on Basis is")}{" "}
                   <a className="text-link" href={href(locale, `/phones/${ranked[0].phone.identity.slug}/`)}>
@@ -293,7 +293,11 @@ export function Matcher({
                   </a>
                 </p>
               ) : (
-                <p>{t(locale, "This is the strongest match on Basis for these priorities.")}</p>
+                <p>
+                  {ranked[0] === lead
+                    ? t(locale, "This is the strongest match on Basis for these priorities.")
+                    : t(locale, "This phone is tied for the strongest match on Basis for these priorities.")}
+                </p>
               )
             ) : (
               <>

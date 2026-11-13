@@ -1135,6 +1135,7 @@ export const AR: Record<string, string> = {
   "These terms are governed by the laws of {country}. This does not take away the protection of the mandatory laws of the country where you live.": "تخضع هذه الشروط لقوانين {country}. ولا يُسقط ذلك حماية القوانين الإلزامية في البلد الذي تعيش فيه.",
   "These two sit in different price ranges, so both are scored against the whole market here. Their own pages rate each one against phones at a similar price, so the numbers there are different.": "هذان الهاتفان في فئتين سعريتين مختلفتين، لذا يُقيَّم الاثنان هنا مقابل السوق بأكمله. أما صفحة كل منهما فتقيّمه مقارنةً بهواتف ذات سعر مشابه، لذا تختلف الأرقام هناك.",
   "This is the strongest match on Basis for these priorities.": "هذا أقوى تطابق على Basis لهذه الأولويات.",
+  "This phone is tied for the strongest match on Basis for these priorities.": "هذا الهاتف في المرتبة الأولى بالتعادل كأقوى تطابق على Basis لهذه الأولويات.",
   "This may be a slow-motion mode, which Basis does not count.": "قد يكون هذا وضع حركة بطيئة، ولا يحتسبه Basis.",
   "This page is a translation. If it differs from the {english}, the English version applies.": "هذه الصفحة مترجمة. وإذا اختلفت عن {english}، فالنسخة الإنجليزية هي المعتمدة.",
   "Three questions for every device.": "ثلاثة أسئلة لكل جهاز.",
