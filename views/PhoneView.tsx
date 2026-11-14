@@ -7,6 +7,8 @@ import { MatcherLoader } from "../components/PhoneData.tsx";
 import { PhoneStrip } from "../components/PhoneStrip.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
 import { ProofToggle, SpecProof } from "../components/Proof.tsx";
+import { StorageGuide } from "../components/StorageGuide.tsx";
+import { ShareButton } from "../components/ShareButton.tsx";
 import { ShortlistButton } from "../components/ShortlistButton.tsx";
 import { Price } from "../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/Scores.tsx";
@@ -214,6 +216,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             {/* SHORTLIST SLOT: browser-only "Save" toggle (components/ShortlistButton.tsx) */}
             <p className="hero-links shortlist-slot-page">
               <ShortlistButton slug={p.identity.slug} name={p.identity.model} variant="page" />
+              <ShareButton title={`${fullName(p)} | Basis Phones`} />
             </p>
             <p className="hero-links">
               <a className="text-link" href="#fit">
@@ -375,6 +378,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                     );
                   })}
                 </div>
+                <StorageGuide phone={p} locale={locale} />
                 {(() => {
                   // Link only: Basis reads no Amazon price and shows none (see data/sellers.ts).
                   const links = sellerLinks(p.identity.slug);

@@ -1,6 +1,7 @@
 // The full question-by-question comparison of two phones. Pure render (no hooks),
 // so it is used both by the static /vs/a-vs-b/ pages (data/featured-pairs.ts) (good for search engines)
 // and by the live picker on /compare/, which renders it in the browser.
+import { ShareButton } from "./ShareButton.tsx";
 import { Badge } from "./Evidence.tsx";
 import { EvidenceBar } from "./EvidenceBar.tsx";
 import { Fingerprint } from "./Fingerprint.tsx";
@@ -106,6 +107,10 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
           </ul>
         </div>
       </section>
+
+      <div className="section-shell share-row">
+        <ShareButton />
+      </div>
 
       <section className="section section-shell" aria-labelledby="questions-title" style={{ marginTop: 40 }}>
         <h2 id="questions-title" className="visually-hidden">
