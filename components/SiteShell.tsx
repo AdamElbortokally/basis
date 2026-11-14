@@ -7,6 +7,7 @@ import { THEME_INIT } from "../lib/theme.ts";
 import { Header } from "./Header.tsx";
 import { resolveFeatures, resolveGroups } from "../data/features.ts";
 import { mono } from "./site-fonts.ts";
+import { ShareButton } from "./ShareButton.tsx";
 import { PriceAlerts } from "./PriceAlerts.tsx";
 import { TestAlerts } from "./TestAlerts.tsx";
 
@@ -46,6 +47,9 @@ export function SiteShell({ locale, fontClass, children }: { locale: Locale; fon
                 ))}
               </nav>
             </div>
+            <p className="foot-share">
+              <ShareButton variant="footer" />
+            </p>
             <p className="disclaimer">{t(locale, SITE.disclaimer)}</p>
             <div className="foot-legal">
               <p>

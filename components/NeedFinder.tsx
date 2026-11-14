@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useCurrency } from "../lib/currency.ts";
 import type { ReactNode } from "react";
 import type { MatchFilters, Selection } from "../lib/matcher.ts";
 import type { PriorityId } from "../lib/types.ts";
@@ -24,6 +25,10 @@ const USES = [
   { label: msg("Video"), text: "I film a lot of video", ar: "بصور فيديو كتير" },
   { label: msg("Travel"), text: "I travel a lot", ar: "بسافر كتير" },
 ];
+
+const BUDGET_CURRENCIES = ["EGP", "SAR", "USD"] as const;
+type BudgetCurrency = (typeof BUDGET_CURRENCIES)[number];
+const BUDGET_AR: Record<BudgetCurrency, string> = { EGP: "جنيه", SAR: "ريال", USD: "دولار" };
 
 /**
  * The "tell us what you need" input. It turns the text into priorities and limits and hands them to
@@ -58,6 +63,27 @@ export function NeedFinder({
   }, []);
 
   const u = useMemo(() => understand(query, locale), [query, locale]);
+
+  // A budget typed as a number. It is written into the text box as plain words ("under 25000 EGP") so the same
+  // reader handles it and "How Basis read what you typed" shows it; a new amount replaces the one it wrote before.
+  const displayCurrency = useCurrency();
+  const [amount, setAmount] = useState("");
+  const [budgetCur, setBudgetCur] = useState<BudgetCurrency | null>(null);
+  const cur: BudgetCurrency = budgetCur ?? (displayCurrency === "EGP" || displayCurrency === "SAR" ? displayCurrency : "USD");
+  const written = useRef("");
+  const applyBudget = (raw: string, c: BudgetCurrency) => {
+    const n = Math.round(Number(raw.replace(/[,\s]/g, "")));
+    const base = written.current && text.includes(written.current) ? text.replace(written.current, "").trim() : text.trim();
+    const cleaned = base.replace(/[,،]\s*$/, "").replace(/^[,،]\s*/, "");
+    if (!Number.isFinite(n) || n < 1) {
+      written.current = "";
+      update(cleaned, true);
+      return;
+    }
+    const phrase = locale === "ar" ? `تحت ${n} ${BUDGET_AR[c]}` : `under ${n} ${c}`;
+    written.current = phrase;
+    update(cleaned ? `${cleaned}${locale === "ar" ? "، " : ", "}${phrase}` : phrase, true);
+  };
   useEffect(() => {
     if (!u.empty) onApply(u.selection, u.filters, u.triggers);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -70,6 +96,44 @@ export function NeedFinder({
 
   return (
     <div className="need-box">
+      <form
+        className="budget-row"
+        onSubmit={(e) => {
+          e.preventDefault();
+          applyBudget(amount, cur);
+        }}
+      >
+        <label htmlFor="budget-amount">{t(locale, "Your budget")}</label>
+        <input
+          id="budget-amount"
+          type="text"
+          inputMode="numeric"
+          maxLength={9}
+          dir="ltr"
+          value={amount}
+          placeholder={t(locale, "e.g. 25000")}
+          onChange={(e) => setAmount(e.target.value.replace(/[^0-9,\s]/g, ""))}
+          autoComplete="off"
+        />
+        <select
+          aria-label={t(locale, "Budget currency")}
+          value={cur}
+          onChange={(e) => {
+            const c = e.target.value as BudgetCurrency;
+            setBudgetCur(c);
+            if (amount) applyBudget(amount, c);
+          }}
+        >
+          {BUDGET_CURRENCIES.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+        <button type="submit" className="btn ghost">
+          {t(locale, "Set budget")}
+        </button>
+      </form>
       <label htmlFor="need-input">{t(locale, "Tell us what you need — in your own words")}</label>
       <form
         className="need-row"

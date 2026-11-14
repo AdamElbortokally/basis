@@ -464,6 +464,11 @@ strong.provisional{color:var(--muted);font-style:italic}
 /* Plain-language "describe what you need" box (sits on the dark matcher panel by default) */
 .need-box{margin:0 0 22px;padding:0 0 20px;border-bottom:1px solid var(--m-line)}
 .need-box label{display:block;font:500 20px/1.25 var(--serif);margin:0 0 10px}
+.budget-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.budget-row label{font:500 15px/1.25 var(--sans);margin:0 4px 0 0}
+.budget-row input{width:9.5em;font:16px var(--sans);padding:9px 12px;border:1px solid var(--m-line);background:var(--input-on-brand);color:var(--ink);border-radius:0}
+.budget-row select{font:16px var(--sans);padding:9px 10px;border:1px solid var(--m-line);background:var(--input-on-brand);color:var(--ink);border-radius:0}
+.budget-row input:focus-visible,.budget-row select:focus-visible{outline:3px solid var(--m-accent);outline-offset:2px}
 .need-row{display:flex;gap:8px}
 .need-row input{flex:1;min-width:0;font:16px var(--sans);padding:11px 12px;border:1px solid var(--m-line);background:var(--input-on-brand);color:var(--ink);border-radius:0}
 .need-row input:focus-visible{outline:3px solid var(--m-accent);outline-offset:2px}
@@ -995,3 +1000,21 @@ html:not(.js) .sort-strip{display:none}
 /* Arabic: keep the radar labels anchored to the side the maths put them on, and the strip price in one bidi run. */
 .fp-label{direction:ltr}
 .pstrip-price{unicode-bidi:isolate}
+
+/* Share button (components/ShareButton.tsx): a quiet pill like Save, with a small menu where there is no device share sheet. */
+.share-wrap{position:relative;display:inline-block}
+.share-btn{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--sans);color:var(--green);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;line-height:1.3}
+.share-btn:hover{border-color:var(--green)}
+.share-btn:focus-visible{outline:3px solid #9cb6a3;outline-offset:3px}
+.share-menu{position:absolute;inset-inline-start:0;top:calc(100% + 6px);z-index:30;min-width:180px;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px}
+.share-menu a,.share-menu button{display:block;text-align:start;font:14px var(--sans);color:var(--ink);background:none;border:0;padding:9px 10px;cursor:pointer;width:100%}
+.share-menu a:hover,.share-menu button:hover,.share-menu a:focus-visible,.share-menu button:focus-visible{background:rgba(24,75,58,.09);outline:none}
+.share-row{margin-top:28px}
+.foot-share{margin:0 0 18px}
+.site-footer .share-menu{top:auto;bottom:calc(100% + 6px)}
+.storage-guide{margin:22px 0 0}
+.storage-guide ul{margin:6px 0 4px;padding-inline-start:18px}
+.storage-guide li{margin:2px 0}
+.storage-guide>div{margin:0 0 14px}
+.storage-guide small{display:block;color:var(--muted)}
+.storage-card{margin:6px 0 0;font-size:14px}
