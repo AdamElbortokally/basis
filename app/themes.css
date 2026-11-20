@@ -241,6 +241,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .basis-moment,.score-strip,.section{border-top-color:var(--hairline)}
 .methodology{background:linear-gradient(180deg,var(--panel-2),color-mix(in srgb,var(--panel-2) 80%,var(--paper)));border-top:1px solid var(--hairline)}
 .btn{border-radius:var(--radius-pill);padding:12px 22px}
+/* Form controls: one corner radius (buttons are pills, fields are softly squared), 16px text so phones don't zoom */
+:is(.filters input,.filters select,.compare-picker select,.need-row input,.budget-row input,.budget-row select,.shortlist-pick select,.translator-input textarea,.advisor-form textarea){border-radius:var(--radius-sm)}
+.budget-row input,.budget-row select{min-height:44px}
 .btn.answer,.btn-answer{background:var(--amber-fill);border-color:var(--amber-fill);color:var(--on-amber)}
 .btn.answer:hover,.btn-answer:hover{background:color-mix(in srgb,var(--amber-fill) 85%,#fff);border-color:transparent}
 /* Winners, best picks and key numbers use the answer accent; --amber is AA text in every theme */
