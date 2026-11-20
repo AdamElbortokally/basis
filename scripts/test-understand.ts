@@ -138,6 +138,7 @@ for (const ex of EXAMPLES_AR) assert.equal(understand(ex, "ar").empty, false, `A
   // Lag and heat are gaming complaints when a game is named.
   assert.equal(understand("I play PUBG, it must not lag or overheat").selection.gaming, 3);
   assert.equal(understand("بلعب ببجي ومحتاج موبايل ميهنجش", "ar").selection.gaming, 3);
+  assert.deepEqual(understand("I play PUBG every day, I need a phone that doesn't lag").selection, { gaming: 3 }, "lag in another clause of a gaming request is not office work");
   assert.equal(understand("ابغى جوال للألعاب ما يعلق ولا يسخن", "ar").selection.gaming, 3);
   // "I work outdoors" is a job, not office productivity; water and dust are a hard IP67+ limit.
   const outdoor = understand("I work outdoors on construction sites, it needs to be waterproof and survive dust and rain");

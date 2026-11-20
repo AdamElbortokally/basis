@@ -302,7 +302,8 @@ export function understand(input: string, locale: Locale = "en"): Understood {
       const hit = findAny(clause, pain.phrases);
       // "slow" on its own is only a productivity complaint when no game is mentioned in the same clause.
       if (!hit || neg) continue;
-      if (pain.id === "productivity" && findAny(clause, KEYWORDS.gaming)) raise("gaming", 3, quote(clause, hit), q(locale, hit));
+      // Lag in a request that names a game ("I play PUBG, it must not lag") is a gaming complaint, even in another clause.
+      if (pain.id === "productivity" && (findAny(clause, KEYWORDS.gaming) || (/^(lag|lags|lagging|يهنج|ميهنجش|يعلق|بيعلق)$/.test(hit) && findAny(lower, KEYWORDS.gaming)))) raise("gaming", 3, quote(clause, hit), q(locale, hit));
       else raise(pain.id, 3, quote(clause, hit), `${q(locale, hit)} (${T("a problem you want fixed")})`);
     }
     for (const id of Object.keys(KEYWORDS) as PriorityId[]) {
