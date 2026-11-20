@@ -29,6 +29,7 @@ function FilterChips({ filters, onChange }: { filters: MatchFilters; onChange: (
   if (filters.cheap) chips.push({ label: t(locale, "cheapest third"), drop: () => ({ ...filters, cheap: undefined }) });
   if (filters.maxDisplayIn) chips.push({ label: t(locale, "screen ≤ {n}″", { n: String(filters.maxDisplayIn) }), drop: () => ({ ...filters, maxDisplayIn: undefined }) });
   if (filters.minDisplayIn) chips.push({ label: t(locale, "screen ≥ {n}″", { n: String(filters.minDisplayIn) }), drop: () => ({ ...filters, minDisplayIn: undefined }) });
+  if (filters.waterproof) chips.push({ label: t(locale, "IP67 or better"), drop: () => ({ ...filters, waterproof: undefined }) });
   if (filters.maxWeightG) chips.push({ label: t(locale, "≤ {n} g", { n: filters.maxWeightG }), drop: () => ({ ...filters, maxWeightG: undefined }) });
   if (filters.officialIn)
     chips.push({
@@ -82,7 +83,7 @@ export function AnswerCard({
   const locale = useLocale();
   const chosen = (Object.entries(selection) as [PriorityId, number][]).filter(([, w]) => w > 0);
   const result = useMemo(() => matchPhones(phones, selection, filters, locale), [phones, selection, filters, locale]);
-  const hasFilters = !!(filters.maxPriceUSD || filters.cheap || filters.cheapest || filters.maxDisplayIn || filters.minDisplayIn || filters.maxWeightG || filters.brands?.length || filters.excludeBrands?.length || filters.officialIn || filters.officialSaleIn);
+  const hasFilters = !!(filters.maxPriceUSD || filters.cheap || filters.cheapest || filters.maxDisplayIn || filters.minDisplayIn || filters.maxWeightG || filters.waterproof || filters.brands?.length || filters.excludeBrands?.length || filters.officialIn || filters.officialSaleIn);
   const phoneHref = (p: PhoneData) => href(locale, `/phones/${p.identity.slug}/`);
   const q = (s: string) => (locale === "ar" ? `«${s}»` : `“${s}”`);
 

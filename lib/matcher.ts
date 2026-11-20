@@ -20,7 +20,7 @@ import { t, type Locale } from "./i18n.ts";
 import { availabilityOf } from "./availability.ts";
 import { MARKETS, PRICES_FRESH, money, officialListing, rateFor, type LocalCurrency, type LocalPrice, type Market } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
-import { MIN_COVERAGE, ensureMarket, rankScore, scorePhone } from "./scoring.ts";
+import { MIN_COVERAGE, ensureMarket, rankScore, scoreFactor, scorePhone } from "./scoring.ts";
 import type { GroupScore } from "./scoring.ts";
 import type { PhoneData, PriorityId } from "./types.ts";
 
@@ -90,6 +90,11 @@ export interface MatchFilters {
    * status is unknown are left out too, and the reason says "not confirmed", not "not sold".
    */
   officialSaleIn?: Market;
+  /**
+   * "waterproof": only phones whose maker rates them IP67 or better (dust-tight and survive a dunk), read from an evidenced
+   * ip-rating factor. A phone whose rating is not on file is left out, and the reason says "not on file", not "not rated".
+   */
+  waterproof?: boolean;
   /** "cheap": only the cheapest third of the phones Basis can price. */
   cheap?: boolean;
   /** "cheapest decent phone": ordered by price among phones not in the weakest quarter overall; the fit is shown but does not order. */
@@ -106,7 +111,7 @@ export interface FilteredOut {
   phone: PhoneData;
   reason: string;
   /** Which rule left it out (the reason is the sentence shown). */
-  kind: "brand" | "official-listing" | "official-sale" | "over-budget" | "no-price" | "not-cheap" | "not-decent" | "size" | "weight";
+  kind: "brand" | "official-listing" | "official-sale" | "over-budget" | "no-price" | "not-cheap" | "not-decent" | "size" | "weight" | "water";
 }
 
 /**
@@ -282,7 +287,10 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}, lo
   return { kept, filteredOut, ceiling, floor };
 }
 
-/** Size and weight limits. Records the reason and returns false when the phone is filtered out. */
+/** IP67, IP68, and IP68 with IP69: dust-tight and rated to survive immersion (lib/rubrics.ts ip-rating levels). */
+const WATERPROOF = new Set(["ip67", "ip68", "ip69"]);
+
+/** Size, weight and water-resistance limits. Records the reason and returns false when the phone is filtered out. */
 function passesOther(phone: PhoneData, filters: MatchFilters, filteredOut: FilteredOut[], locale: Locale) {
   const size = firstNumber(phone.identity.displaySize);
   const weight = firstNumber(phone.identity.weight);
@@ -292,6 +300,14 @@ function passesOther(phone: PhoneData, filters: MatchFilters, filteredOut: Filte
     filteredOut.push({ phone, kind: "size", reason: t(locale, "{size}″ screen is smaller than you want", { size: String(size) }) });
   else if (filters.maxWeightG != null && (weight ?? 0) > filters.maxWeightG)
     filteredOut.push({ phone, kind: "weight", reason: t(locale, "{weight} g is heavier than you want", { weight: String(weight) }) });
+  else if (filters.waterproof && !WATERPROOF.has(String(scoreFactor(phone, "ip-rating", 1).counted ? phone.factors["ip-rating"]?.measure : ""))) {
+    const ip = scoreFactor(phone, "ip-rating", 1);
+    filteredOut.push({
+      phone,
+      kind: "water",
+      reason: ip.counted ? t(locale, "rated {rating}, below IP67", { rating: ip.entry!.value }) : t(locale, "IP rating not on file yet, so water resistance is not confirmed"),
+    });
+  }
   else return true;
   return false;
 }

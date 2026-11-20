@@ -20,4 +20,13 @@ export const AR_MATCHER: Record<string, string> = {
   // A dirham budget: Basis reads no store prices in dirhams (lib/understand.ts).
   "about ${usd} ({currency} at {rate}/$, {asOf}), compared with US launch prices: Basis tracks no store prices in {currency}.":
     "نحو ${usd} ({currency} بسعر {rate}/$، {asOf})، وتُقارن بأسعار الإطلاق الأمريكية: لا يتتبع Basis أسعار متاجر بـ{currency}.",
+  // Spec figures named in the box (lib/understand.ts).
+  "battery capacity is part of Battery; measured endurance counts most": "سعة البطارية جزء من البطارية؛ والتحمّل المقيس هو الأهم",
+  "screen refresh rate is part of the Gaming score": "معدل تحديث الشاشة جزء من درجة الألعاب",
+  "memory is part of Productivity": "الذاكرة جزء من الإنتاجية",
+  // Water and dust resistance (lib/understand.ts, lib/matcher.ts, the answer card's filter chip).
+  "only phones the maker rates IP67 or better: dust-tight and rated to survive a dunk in water": "الهواتف التي يصنّفها صانعها IP67 أو أفضل فقط: محكمة ضد الغبار ومصنّفة لتحمّل الغمر في الماء",
+  "rated {rating}, below IP67": "مصنّف {rating}، أقل من IP67",
+  "IP rating not on file yet, so water resistance is not confirmed": "لا يوجد تصنيف IP مسجّل بعد، لذا مقاومة الماء غير مؤكدة",
+  "IP67 or better": "IP67 أو أفضل",
 };

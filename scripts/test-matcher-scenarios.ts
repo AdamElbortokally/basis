@@ -1,4 +1,4 @@
-// 30 plain-language scenarios, run end to end on the real catalogue: understand() -> matchPhones().
+// Plain-language scenarios, run end to end on the real catalogue: understand() -> matchPhones().
 // Most checks are properties that must hold whatever data arrives next week (budgets, brands, size and weight
 // limits are respected; the order follows the stated rule; "cheapest decent" is sorted by price above a floor;
 // an ask nobody has evidence for says so). Only a handful of expectations name a phone, and those are written as
@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { DEFAULT_CONTEXT, cheapCeilingUSD, decentFloor, firstNumber, matchPhones, priceBasis } from "../lib/matcher.ts";
 import type { MatchContext, MatchFilters } from "../lib/matcher.ts";
-import { rankScore, scorePhone } from "../lib/scoring.ts";
+import { rankScore, scoreFactor, scorePhone } from "../lib/scoring.ts";
 import { understand } from "../lib/understand.ts";
 import { answerText, reasonsFor } from "../lib/explain.ts";
 import type { LocalPrice } from "../lib/prices.ts";
@@ -37,6 +37,7 @@ function universal(r: Run, ctx: MatchContext = DEFAULT_CONTEXT) {
     if (f.excludeBrands?.length) assert.ok(!f.excludeBrands.includes(brand), `${where}: ${slug} is an excluded brand`);
     if (f.maxDisplayIn != null) assert.ok((firstNumber(x.phone.identity.displaySize) ?? 0) <= f.maxDisplayIn, `${where}: ${slug} screen too big`);
     if (f.minDisplayIn != null) assert.ok((firstNumber(x.phone.identity.displaySize) ?? 99) >= f.minDisplayIn, `${where}: ${slug} screen too small`);
+    if (f.waterproof) assert.ok(scoreFactor(x.phone, "ip-rating", 1).counted && ["ip67", "ip68", "ip69"].includes(String(x.phone.factors["ip-rating"]?.measure)), `${where}: ${slug} is not confirmed IP67 or better`);
     if (f.maxWeightG != null) assert.ok((firstNumber(x.phone.identity.weight) ?? 0) <= f.maxWeightG, `${where}: ${slug} too heavy`);
     if (f.maxPriceUSD != null) {
       const local = f.budgetLocal && ctx.prices.filter((p: LocalPrice) => p.slug === slug && p.currency === f.budgetLocal!.currency && p.inStock).sort((a, b) => a.price - b.price)[0];
@@ -137,8 +138,10 @@ const scenarios: { text: string; locale?: "en" | "ar"; check?: (r: Run) => void 
   { text: "gaming and battery, no budget limit, Xiaomi or OnePlus", check: (r) => assert.ok(r.ranked.every((x) => ["Xiaomi", "OnePlus"].includes(x.phone.identity.brand))) },
   { text: "phone under $200", check: (r) => assert.ok(r.ranked.every((x) => x.price!.usd <= 200)) },
   { text: "cheap phone under 3,000 riyals", check: (r) => assert.equal(r.filters.cheap, true) },
+  { text: "I work outdoors on construction sites, it needs to be waterproof and survive dust and rain", check: (r) => (assert.equal(r.filters.waterproof, true), assert.ok(r.filteredOut.some((f) => f.kind === "water"))) },
+  { text: "ابي جوال كاميرته قوية وبطاريته تطول، ميزانيتي 2000 ريال", locale: "ar", check: (r) => (assert.equal(r.selection.photography, 3), r.ranked.length ? nearTop(r, "photography", 1, 10) : null) },
 ];
-assert.equal(scenarios.length, 30);
+assert.equal(scenarios.length, 32);
 
 for (const s of scenarios) {
   const r = run(s.text, s.locale ?? "en");
@@ -214,4 +217,4 @@ for (const s of scenarios) {
 }
 
 const ceiling = cheapCeilingUSD(phones) as number;
-console.log(`✓ 30 scenarios: budgets, brands, size, weight, order and ties hold for every answer; cheap = up to about $${Math.round(ceiling)}, decent = overall ${(decentFloor(phones) as number).toFixed(1)} or more`);
+console.log(`✓ ${scenarios.length} scenarios: budgets, brands, size, weight, order and ties hold for every answer; cheap = up to about $${Math.round(ceiling)}, decent = overall ${(decentFloor(phones) as number).toFixed(1)} or more`);

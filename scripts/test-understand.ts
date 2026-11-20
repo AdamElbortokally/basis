@@ -120,4 +120,49 @@ for (const [text, sel, filters, ask] of arCases) {
   assert.ok(u.notes.length > 0, `explains itself for: ${text}`);
 }
 for (const ex of EXAMPLES_AR) assert.equal(understand(ex, "ar").empty, false, `Arabic example must be understood: ${ex}`);
+
+// Gaps found by the synthetic customers (scripts/personas.ts, November 2026).
+{
+  // Gulf possessives and MSA tanween: the same words.
+  const gulf = understand("ابي جوال كاميرته قوية وبطاريته تطول، ميزانيتي 2000 ريال", "ar");
+  assert.equal(gulf.selection.photography, 3, "كاميرته = its camera");
+  assert.equal(gulf.selection.battery, 3, "بطاريته = its battery");
+  assert.equal(understand("أسافر كثيرًا وأحتاج شريحتين", "ar").selection.travel, 3, "كثيرًا with tanween is كثيرا (a lot)");
+  assert.equal(understand("العب ببجي وايد", "ar").selection.gaming, 3, "Gulf وايد = a lot");
+  assert.equal(understand("موبايل لجدتي", "ar").selection.photography, undefined, "جدا (very) never matches جدتي (my grandmother)");
+  assert.deepEqual(understand("موبايل لماما", "ar").selection, { battery: 2, productivity: 1, value: 1 }, "Egyptian 'for mum'");
+  // A bare "price" beside a typed budget is the budget, not a Value wish; "good price" still is.
+  assert.equal(understand("أريد هاتفًا بكاميرا ممتازة بسعر أقل من 2000 ريال", "ar").selection.value, undefined);
+  assert.equal(understand("camera at a price under $500").selection.value, undefined);
+  assert.equal(understand("good price and a good camera").selection.value, 2);
+  // Lag and heat are gaming complaints when a game is named.
+  assert.equal(understand("I play PUBG, it must not lag or overheat").selection.gaming, 3);
+  assert.equal(understand("بلعب ببجي ومحتاج موبايل ميهنجش", "ar").selection.gaming, 3);
+  assert.equal(understand("ابغى جوال للألعاب ما يعلق ولا يسخن", "ar").selection.gaming, 3);
+  // "I work outdoors" is a job, not office productivity; water and dust are a hard IP67+ limit.
+  const outdoor = understand("I work outdoors on construction sites, it needs to be waterproof and survive dust and rain");
+  assert.equal(outdoor.selection.productivity, 2, "no office-work weight from 'work outdoors' (the all-rounder sets 2 like every area)");
+  assert.ok(outdoor.notes.some((n) => /No single use named/.test(n.text)), "no use named: the all-rounder, within the water limit");
+  assert.equal(outdoor.filters.waterproof, true);
+  assert.equal(understand("بشتغل في الموقع وعايزه ضد المية والتراب", "ar").filters.waterproof, true);
+  assert.equal(understand("good camera for work").selection.productivity !== undefined, true, "'for work' still is work");
+  // "flagship" means no limit only without a budget.
+  const fl = understand("flagship camera under $300");
+  assert.equal(fl.filters.maxPriceUSD, 300);
+  assert.ok(!fl.notes.some((n) => /Price is no object/.test(n.text)), "no contradictory 'price is no object' beside a $300 budget");
+  assert.ok(understand("flagship camera").notes.some((n) => /Price is no object/.test(n.text)));
+  // Spec figures point to their area instead of "tell me more".
+  const spec = understand("120Hz and 5000mAh");
+  assert.equal(spec.empty, false);
+  assert.equal(spec.selection.battery, 2);
+  assert.equal(spec.selection.gaming, 1);
+  assert.equal(understand("at least 8GB RAM").selection.productivity, 2);
+  assert.equal(understand("5000mah").filters.maxPriceUSD, undefined, "a capacity is not a budget");
+  // One size note, never two that disagree.
+  const gran = understand("A simple phone for my grandmother with a big screen and big text");
+  assert.equal(gran.filters.minDisplayIn, 6.7);
+  assert.equal(gran.notes.filter((n) => n.tag === "bigger").length, 1);
+  // A dirham budget says it is compared with US launch prices only.
+  assert.ok(understand("under 2000 AED").notes.some((n) => /tracks no store prices/.test(n.text)));
+}
 console.log(`✓ plain-language parser: ${cases.length} sentences + ${EXAMPLES.length} examples, ${arCases.length} Arabic sentences + ${EXAMPLES_AR.length} Arabic examples`);
