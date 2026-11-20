@@ -10,6 +10,7 @@ import { DEFAULT_CONTEXT, cheapCeilingUSD, decentFloor, firstNumber, matchPhones
 import type { MatchContext, MatchFilters } from "../lib/matcher.ts";
 import { rankScore, scorePhone } from "../lib/scoring.ts";
 import { understand } from "../lib/understand.ts";
+import { answerText, reasonsFor } from "../lib/explain.ts";
 import type { LocalPrice } from "../lib/prices.ts";
 import type { PriorityId } from "../lib/types.ts";
 
@@ -183,6 +184,33 @@ for (const s of scenarios) {
   assert.equal(r.noEvidence, true);
   assert.ok(r.ranked.every((x) => x.fit === 0));
   assert.equal(matchPhones(phones, { video: 3, battery: 2 }).noEvidence, false, "one measurable priority is enough to rank");
+}
+
+// The answer says what a budget in pounds or riyals was checked against, and never contradicts the fit.
+{
+  const egp = run("good camera under 25,000 EGP");
+  const text = answerText(egp, egp.selection, egp.filters, {}, "en")!;
+  const best = egp.ranked[0];
+  if (best.budget?.against === "launch") assert.ok(text.notes.some((n) => n.kind === "budget" && /US launch price/.test(n.text) && /EGP/.test(n.text)), "the converted launch price is named");
+  if (egp.filteredOut.some((f) => f.kind === "no-price")) assert.ok(text.notes.some((n) => n.kind === "unpriced"), "phones with no price are named in the answer");
+  for (const f of egp.filteredOut.filter((f) => f.kind === "over-budget" && f.reason.startsWith("US launch price"))) assert.match(f.reason, /EGP/, "an EGP budget is answered in EGP");
+  for (const r of egp.ranked) assert.ok(r.budget, `${r.phone.identity.slug}: a ranked phone under a budget says what it was checked against`);
+  const ar = run("كاميرا كويسة تحت 25 ألف جنيه", "ar");
+  for (const f of ar.filteredOut.filter((f) => f.kind === "over-budget")) assert.doesNotMatch(f.reason, /EGP/, "Arabic reasons use جنيه");
+  // A local store price decides: injected listing for the best match.
+  const slug = best.phone.identity.slug;
+  const ctx: MatchContext = { ...DEFAULT_CONTEXT, prices: [...DEFAULT_CONTEXT.prices, { slug, market: "EG", store: "Test store", url: "https://example.com", price: 20_000, currency: "EGP", variant: "128 GB", inStock: true, checked: "2026-11-01" }] };
+  const withStore = run("good camera under 25,000 EGP", "en", ctx);
+  const hit = withStore.ranked.find((r) => r.phone.identity.slug === slug)!;
+  assert.equal(hit.budget?.against, "local-store");
+  const t2 = answerText({ ...withStore, ranked: [hit, ...withStore.ranked.filter((r) => r !== hit)] }, withStore.selection, withStore.filters, {}, "en")!;
+  assert.ok(t2.notes.some((n) => n.kind === "budget" && /Test store/.test(n.text) && /20,000 EGP/.test(n.text)));
+  // Provisional and thin reasons say how they are counted.
+  for (const p of phones)
+    for (const r of reasonsFor(p, { photography: 3, video: 3, battery: 2 })) {
+      assert.doesNotMatch(r.detail, /isn't counted/, `${p.identity.slug} ${r.id}: a provisional area is counted, pulled towards the typical phone`);
+      if (r.thin && !r.scoreText.startsWith("provisional")) assert.match(r.scoreText, /based on \d of \d factors/);
+    }
 }
 
 const ceiling = cheapCeilingUSD(phones) as number;
