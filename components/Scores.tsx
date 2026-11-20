@@ -36,7 +36,7 @@ export function ScoreGrid({ groups, locale }: { groups: GroupScore[]; locale: Lo
       {groups.map((g, i) => (
         <article className="score" key={g.id}>
           <span>{groupName(locale, g.id)}</span>
-          <ScoreNumber group={g} locale={locale} align={i >= groups.length - 2 ? (locale === "ar" ? "left" : "right") : locale === "ar" ? "right" : "left"} />
+          <ScoreNumber group={g} locale={locale} align={i >= groups.length - 2 ? "right" : "left"} />
           <small>
             {g.score === null ? t(locale, "not scored yet") : g.provisional ? t(locale, "/10 · provisional") : t(locale, "/10 · computed")}
             {basisNote(locale, g) ? ` · ${basisNote(locale, g)}` : ""}

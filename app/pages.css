@@ -22,3 +22,15 @@
 .quick-view li{font-size:14px;line-height:1.45;margin:3px 0;overflow-wrap:anywhere}
 .quick-view .qv-more{grid-column:1/-1;justify-self:start;font-size:13px;font-weight:600;color:var(--green);border-bottom:1px solid currentColor;padding-bottom:2px}
 @media (max-width:760px){.quick-view{grid-template-columns:1fr}}
+
+/* Glossary and score tips: an open tip used to hang off the right edge on a phone (the page scrolled sideways)
+   and was cut off inside scrolling tables. On narrow screens, and inside any table, it opens as a sheet pinned
+   to the bottom of the screen instead, within the 16px gutter. (html[dir] raises specificity over rtl.css.) */
+@media (max-width:760px){
+  html[dir] .tip .tip-pop{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-height:50vh;overflow:auto;z-index:60}
+}
+html[dir] .table-wrap .tip .tip-pop{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-width:520px;margin-inline:auto;max-height:50vh;overflow:auto;z-index:60}
+
+/* Opening Travel or Value "Evidence & scoring" on a phone widened the page to the table's 730px: the one-column
+   grid tracks (1fr) grew to their content. Grid items may shrink, so the table scrolls inside its own frame. */
+.split>*,.extra-groups>*{min-width:0}

@@ -7,6 +7,7 @@ import { EvidenceBar } from "./EvidenceBar.tsx";
 import { Fingerprint } from "./Fingerprint.tsx";
 import { PhoneIllustration } from "./PhoneIllustration.tsx";
 import { Price } from "./Price.tsx";
+import { TermText } from "./Term.tsx";
 import { compare } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { basisNote, factorName, groupName, scaleLabel } from "../lib/labels.ts";
@@ -183,7 +184,9 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                 ) : null}
                 <details className="sv-why">
                   <summary>{t(locale, "Why?")}</summary>
-                  <p>{q.verdict}</p>
+                  <p>
+                    <TermText text={q.verdict} locale={locale} />
+                  </p>
                   <div className="duel">
                     {(["a", "b"] as const).map((side) => {
                       const g = q[side];
@@ -203,12 +206,12 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                             <ul>
                               {why.map((e) => (
                                 <li key={e.name}>
-                                  {t(locale, "Ahead on {factor}: {value} · the {other}: {otherValue}", { factor: locale === "en" ? e.name.toLowerCase() : e.name, value: side === "a" ? e.a : e.b, other: side === "a" ? B : A, otherValue: side === "a" ? e.b : e.a })}
+                                  <TermText locale={locale} text={t(locale, "Ahead on {factor}: {value} · the {other}: {otherValue}", { factor: locale === "en" ? e.name.toLowerCase() : e.name, value: side === "a" ? e.a : e.b, other: side === "a" ? B : A, otherValue: side === "a" ? e.b : e.a })} />
                                 </li>
                               ))}
                               {behind.map((e) => (
                                 <li key={e.name}>
-                                  {t(locale, "Behind on {factor}: {value} · the {other}: {otherValue}", { factor: locale === "en" ? e.name.toLowerCase() : e.name, value: side === "a" ? e.a : e.b, other: side === "a" ? B : A, otherValue: side === "a" ? e.b : e.a })}
+                                  <TermText locale={locale} text={t(locale, "Behind on {factor}: {value} · the {other}: {otherValue}", { factor: locale === "en" ? e.name.toLowerCase() : e.name, value: side === "a" ? e.a : e.b, other: side === "a" ? B : A, otherValue: side === "a" ? e.b : e.a })} />
                                 </li>
                               ))}
                             </ul>
