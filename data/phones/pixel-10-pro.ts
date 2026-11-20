@@ -236,7 +236,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "google-store-us-specs",
       date: "2025-08",
-      note: "Camera layout and side keys were checked by looking at the pictures on Google Store's product page (2026-11-05, visual) and re-drawn as original art; Google's blog also calls it a camera bar. Lens sizes, positions, corner radius and key positions are estimated by eye from an angled picture. Front camera style was not seen on that page, so no cutout is drawn.",
+      note: "Google's \"Pro Zoom up to 100x\" is digital/processed zoom and is not counted.",
     },
     "ultrawide-resolution": {
       value: "48 MP",
@@ -570,7 +570,7 @@ const phone: PhoneData = {
     verified: { lenses: { url: "https://store.google.com/us/product/pixel_10_pro_specs?hl=en-US", checked: "2026-10" }, dims: { url: "https://store.google.com/gb/product/pixel_10_pro_specs?hl=en-GB", checked: "2026-10" }, colour: { url: "https://store.google.com/us/product/pixel_10_pro_specs?hl=en-US", checked: "2026-10" },
       layout: { url: "https://store.google.com/us/product/pixel_10_pro?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Back view: a wide raised pill-shaped metal plate across the upper back, almost edge to edge, holding a dark glass window with three lenses in a row; a flash dot and a grey sensor dot sit at its right end, one above the other." },
       body: { url: "https://store.google.com/us/product/pixel_10_pro?hl=en-US", checked: "2026-11-05", method: "visual", seen: "Two keys on the right edge, a short one above a longer one, and generously rounded corners; positions and corner radius are estimated by eye from an angled picture." } },
-    note: "Google's text names a 'camera bar' but not its exact width, lens positions or edges, so only the bar is drawn; front camera style is not stated, so no cutout is drawn.",
+    note: "Camera layout and side keys were checked by looking at the pictures on Google Store's product page (2026-11-05, visual) and re-drawn as original art; Google's blog also calls it a camera bar. Lens sizes, positions, corner radius and key positions are estimated by eye from an angled picture. Front camera style was not seen on that page, so no cutout is drawn.",
   },
 };
 
