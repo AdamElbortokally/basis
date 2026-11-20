@@ -17,6 +17,7 @@
     "qa:pages": "node scripts/qa/page-check.mjs",
     "qa:crawl": "node scripts/qa/crawl.mjs",
     "personas": "node --experimental-strip-types --no-warnings scripts/personas.ts",
+    "audit:data": "node --experimental-strip-types --no-warnings scripts/audit-data.ts",
     "serve": "npx --yes serve out -l 4173",
     "build:portable": "npm run build && node scripts/make-portable.mjs out out-portable",
     "prices": "node --experimental-strip-types --no-warnings scripts/update-fx.ts && node --experimental-strip-types --no-warnings scripts/update-prices.ts",
