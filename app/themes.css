@@ -161,14 +161,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
    ===================================================================================================== */
 
 /* --- Mono small-caps labels: the tour's voice for evidence and meta lines ----------------------------- */
-.eyebrow,.section-kicker,.detail-label,.result-label,.kicker,.use-index em,.use-index small,.score>span,.score small,.score em,
-.best-leaders dt,.region-grid dt,.filters label,.compare-picker label,.spec-group td,.cq .kicker,.cq ol li b,.glossary-list p b,
+.detail-label,.result-label,.use-index em,.use-index small,.score>span,.score small,.score em,
+.best-leaders dt,.region-grid dt,.spec-group td,.cq .kicker,.cq ol li b,.glossary-list p b,
 .q .winner,.hero .brand,.device-label,.tr-head span,.score-history-h{font-family:var(--mono);font-weight:500}
-.eyebrow,.section-kicker,.detail-label,.result-label,.kicker{font-size:11px;letter-spacing:.14em;margin-bottom:var(--space-3)}
+/* p.detail-label: a container rule such as .value-grid p{font-size:15px} must not turn a data label into a headline */
+.detail-label,.result-label,p.detail-label,p.result-label{font-size:var(--fs-label);letter-spacing:.14em;margin-bottom:var(--space-3)}
+/* Section kickers are not data, so they are not mono capitals: a quiet sentence-case line above the heading.
+   (The home page keeps its mono section numbers, .home-site .eyebrow::before.) Author them in sentence case. */
+.eyebrow,.section-kicker,.kicker{font:600 var(--fs-small)/1.3 var(--sans);letter-spacing:0;text-transform:none;margin-bottom:var(--space-3)}
+/* Form labels name a control: sentence case, sans */
+.filters label,.compare-picker label{font:600 13px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--body2)}
 .hero .brand{margin:0 0 var(--space-2);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
 .score>span,.score small,.score em,.use-index em,.use-index small{letter-spacing:.06em}
-.hero .meta,.best-meta,.count,.updated{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
-.hero .meta{color:var(--body2);margin:var(--space-3) 0 0}
+/* Sentences are never mono: the meta line and notes are sans with tabular figures; only the ranked-list meta stays mono */
+.best-meta{font-family:var(--mono);font-size:var(--fs-fine);letter-spacing:.02em}
+.hero .meta,.count,.updated{font-family:var(--sans);font-size:13px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.hero .meta{font-size:var(--fs-small);color:var(--body2);margin:var(--space-3) 0 0}
 .hero .meta .price-view{color:var(--ink);font-weight:500}
 .updated{margin:var(--space-3) 0 0}
 .meter{font-family:var(--mono);font-size:11px;letter-spacing:.04em}
@@ -212,17 +220,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 }
 
 /* --- Depth: layered surfaces, hairlines, soft gradients ---------------------------------------------- */
-.score-grid .score,.card,.tool,.choose article,.runners a,.calc,.test-watch{border-radius:var(--radius)}
-.score-grid .score{background:var(--surface-raise);border:1px solid var(--hairline);box-shadow:var(--shadow-1);padding:var(--space-4) var(--space-4) var(--space-3)}
+/* Three tiers instead of one raised card for everything (docs/DESIGN-SYSTEM.md, "Cards"):
+   1. objects you open (.card, .tool, .runners a): a flat surface with a hairline edge; depth and a green edge only on hover
+   2. figures (.score-grid .score): no box at all, a rule on top and a large number, so a row of scores reads as one line
+   3. asides (.choose article, .calc): the quiet surface, no edge, no shadow */
+.card,.tool,.runners a,.choose article,.calc,.test-watch{border-radius:var(--radius)}
+.card,.tool{background:var(--white);border-color:var(--hairline);box-shadow:none}
+.card:hover,.tool:hover,.runners a:hover{border-color:var(--card-hover);box-shadow:var(--shadow-2)}
+.score-grid .score{background:none;border:0;border-top:2px solid var(--line-strong);border-radius:0;box-shadow:none;padding:var(--space-3) 0 0}
+.score-grid .score strong{font-size:clamp(28px,2.6vw,34px)}
 .score strong{font-variant-numeric:tabular-nums}
-.card,.tool,.choose article{background:var(--surface-raise);border-color:var(--hairline);box-shadow:var(--shadow-1)}
-.card:hover,.tool:hover{box-shadow:var(--shadow-2)}
+.choose article,.calc{background:var(--surface-2);border:0;box-shadow:none}
 .tags li{font-family:var(--mono);font-size:11px;letter-spacing:.04em;border-radius:var(--radius-pill);padding:4px 11px}
 .tags li:not(:first-child){background:var(--surface-raise);border-color:var(--hairline)}
 .tags li:first-child{border:0;background:none;padding-inline-start:0}
 .tags li:nth-child(2){border-color:var(--amber)}
 .tags li:nth-child(2),.tags li:nth-child(2) b{color:var(--amber)}
 .use-case{border-top-color:var(--hairline)}
+@media (prefers-reduced-motion:no-preference){.card,.tool,.runners a{transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}}
 .basis-moment,.score-strip,.section{border-top-color:var(--hairline)}
 .methodology{background:linear-gradient(180deg,var(--panel-2),color-mix(in srgb,var(--panel-2) 80%,var(--paper)));border-top:1px solid var(--hairline)}
 .btn{border-radius:var(--radius-pill);padding:12px 22px}

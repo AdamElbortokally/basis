@@ -28,8 +28,7 @@ select:focus-visible{outline:3px solid var(--focus)}
 /* Motion: subtle and optional */
 @media (prefers-reduced-motion:no-preference){
   .fade-in{animation:fadeIn .3s var(--ease) both}
-  .lift{transition:border-color .2s var(--ease),transform .2s var(--ease)}
-  .lift:hover{transform:translateY(-2px)}
+  /* .lift no longer jumps on hover: cards answer with their edge and shadow (themes.css, "Depth"), not movement */
   .bar i,.meter i{transition:width .4s var(--ease)}
   details summary span{transition:transform .2s var(--ease)}
 }
