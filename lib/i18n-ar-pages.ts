@@ -7,4 +7,8 @@ export const AR_PAGES: Record<string, string> = {
   "Includes two areas that rest on fewer than 3 evidenced factors: {list}.": "يشمل مجالين مبنيين على أقل من 3 عوامل موثقة: {list}.",
   "Ahead on {factor}: {value} · the {other}: {otherValue}": "متفوق في {factor}: {value} · {other}: {otherValue}",
   "Behind on {factor}: {value} · the {other}: {otherValue}": "متأخر في {factor}: {value} · {other}: {otherValue}",
+  "In short": "باختصار",
+  "Great for": "مناسب لـ",
+  "Less ideal for": "أقل ملاءمة لـ",
+  "The full verdict": "الحكم الكامل",
 };
