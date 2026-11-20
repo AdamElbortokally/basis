@@ -24,7 +24,7 @@
     "test:alerts": "node --experimental-strip-types --no-warnings scripts/test-alerts.ts",
     "test:changes": "node --experimental-strip-types --no-warnings scripts/test-changes.ts",
     "test:shortlist": "node --experimental-strip-types --no-warnings scripts/test-shortlist.ts",
-    "test:tested":"node --experimental-strip-types --no-warnings scripts/test-tested.ts",
+    "test:tested": "node --experimental-strip-types --no-warnings scripts/test-tested.ts",
     "test:advisor": "node --experimental-strip-types --no-warnings scripts/test-advisor-prompt.ts && tsc -p supabase/typecheck/tsconfig.json",
     "test:scenarios": "node --experimental-strip-types --no-warnings scripts/test-matcher-scenarios.ts",
     "test:understand": "node --experimental-strip-types --no-warnings scripts/test-understand.ts",
@@ -33,7 +33,7 @@
     "export-data": "node --experimental-strip-types --no-warnings scripts/export-data.ts"
   },
   "dependencies": {
-    "next": "16.4.3",
+    "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "0.128.0"
