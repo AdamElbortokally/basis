@@ -11,4 +11,5 @@ export const AR_PAGES: Record<string, string> = {
   "Great for": "مناسب لـ",
   "Less ideal for": "أقل ملاءمة لـ",
   "The full verdict": "الحكم الكامل",
+  "Clear all filters": "مسح كل عوامل التصفية",
 };
