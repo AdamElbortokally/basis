@@ -131,8 +131,7 @@ select:focus-visible{outline:3px solid var(--focus)}
 .local-price .value-big{display:inline-block;margin-right:8px}
 .price-drop{display:inline-block;font:600 12px/1.4 var(--sans);color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .local-price .price-drop{margin-left:0}
-.watch-btn{margin-top:6px;font:500 12px var(--sans);color:var(--green);background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
-.watch-btn:hover,.watch-btn.on{border-color:var(--green)}
+.watch-btn{margin-top:6px} /* the pill itself: "Pills" near the end of this file */
 .watch-btn:disabled{opacity:.55;cursor:default}
 .watch-note{display:block;margin:6px 0 0;font-size:12px;color:var(--muted);max-width:34rem}
 .watch-panel{margin:8px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);max-width:34rem;font-size:13px;line-height:1.5}
@@ -146,7 +145,7 @@ select:focus-visible{outline:3px solid var(--focus)}
 .test-watch small{display:block;font-size:12px;color:var(--muted);margin-top:6px}
 .score-strip .test-watch{grid-column:2;margin:0}
 @media (max-width:760px){.score-strip .test-watch{grid-column:auto}}
-.price-alerts{background:color-mix(in srgb,var(--green) 10%,var(--paper,#f5f3ed));border-bottom:1px solid var(--line);padding:10px 16px;font-size:14px}
+.price-alerts{background:color-mix(in srgb,var(--green) 10%,var(--paper));border-bottom:1px solid var(--line);padding:10px 16px;font-size:14px}
 .price-alerts p{max-width:1180px;margin:4px auto}
 .price-alerts a{color:var(--green);border-bottom:1px solid var(--underline)}
 .price-alerts button{margin-left:8px;font:500 12px var(--sans);background:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer;color:inherit}
@@ -218,7 +217,7 @@ select:focus-visible{outline:3px solid var(--focus)}
 .tip{position:relative;display:inline}
 .tip-trigger{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:help;border-bottom:1px dotted currentColor;text-align:inherit;line-height:inherit;letter-spacing:inherit}
 .tip-trigger.plain{border-bottom:0}
-.tip-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:min(300px,80vw);background:var(--tip-bg);color:var(--tip-ink);font:400 13px/1.45 var(--sans);letter-spacing:0;padding:12px 14px;text-transform:none;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.tip-pop{position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:min(300px,80vw);background:var(--tip-bg);color:var(--tip-ink);font:400 13px/1.45 var(--sans);letter-spacing:0;padding:12px 14px;text-transform:none;text-align:left;border-radius:var(--radius-sm);box-shadow:var(--shadow-2)}
 .tip-pop strong{display:block;font:600 12px var(--sans);letter-spacing:.3px;margin-bottom:4px;color:var(--tip-accent)}
 .tip-pop a{color:var(--tip-accent);text-decoration:underline;display:inline-block;margin-top:6px;font-size:12px}
 .tip.right .tip-pop{left:auto;right:0}
@@ -799,7 +798,7 @@ td .learn-more{text-decoration:none}
 /* Filter on /changes/ */
 .changes-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:18px 0 0}
 .changes-filter .chip{border-color:var(--chip-line);color:var(--ink)}
-.changes-filter .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.changes-filter .chip.on{background:var(--green);border-color:var(--green);color:var(--on-accent)}
 .changes-filter input[type=search]{font:14px var(--sans);padding:7px 12px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;min-width:220px}
 .changes-filter .text-link{background:none;border:0;cursor:pointer;font:inherit;padding:0}
 .changes-filter .updated{flex-basis:100%;margin:0;min-height:1em}
@@ -822,9 +821,9 @@ td .learn-more{text-decoration:none}
 /* ===== BLOCK library-cards: sort strip and dense phone cards ===== */
 .sort-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
 .sort-strip .mono-label{margin-inline-end:4px}
-.sort-strip .chip{border-color:var(--chip-line,var(--line));color:var(--ink);font-size:13px;padding:6px 12px;min-height:32px}
+.sort-strip .chip{border-color:var(--chip-line);color:var(--ink);font-size:13px;padding:6px 12px;min-height:32px}
 .sort-strip .chip:hover{border-color:var(--green);color:var(--green);background:transparent}
-.sort-strip .chip.on{background:var(--green);border-color:var(--green);color:var(--on-accent,#fff)}
+.sort-strip .chip.on{background:var(--green);border-color:var(--green);color:var(--on-accent)}
 html:not(.js) .sort-strip{display:none}
 .card-grid-dense{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;align-items:stretch}
 .card-dense{padding:12px 14px;height:100%;min-width:0}
@@ -846,8 +845,8 @@ html:not(.js) .sort-strip{display:none}
 .card-dense .cd-areas li span{font:600 9px/1.3 var(--mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card-dense .cd-areas li b{font:500 17px/1.1 var(--serif);color:var(--ink)}
 .card-dense .cd-foot{margin:auto 0 0;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;border-top:1px solid var(--line)}
-.card-dense .cd-cov{flex-basis:100%;height:4px;background:repeating-linear-gradient(135deg,var(--evidence-hatch,var(--track)) 0 3px,transparent 3px 6px);position:relative;display:block}
-.card-dense .cd-cov::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--cov,0%);background:var(--evidence-solid,var(--green))}
+.card-dense .cd-cov{flex-basis:100%;height:4px;background:repeating-linear-gradient(135deg,var(--evidence-hatch) 0 3px,transparent 3px 6px);position:relative;display:block}
+.card-dense .cd-cov::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--cov,0%);background:var(--evidence-solid)}
 .card-dense .cd-official{font:600 9px/1.3 var(--mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--green);border:1px solid currentColor;padding:2px 6px}
 @media (max-width:760px){.card-grid-dense{grid-template-columns:1fr}.card-dense .cd-head{min-height:0}}
 /* ===== END BLOCK library-cards ===== */
@@ -869,11 +868,11 @@ html:not(.js) .sort-strip{display:none}
 .ladder-score b{font:500 20px/1 var(--serif);color:var(--ink)}
 .ladder-bar{display:block;width:100%;height:3px;background:var(--track)}
 .ladder-bar u{display:block;height:100%;background:var(--green);text-decoration:none}
-.ladder-top>li.pick{box-shadow:inset 3px 0 0 var(--amber,#d39a2b);padding-inline-start:8px}
-[dir="rtl"] .ladder-top>li.pick{box-shadow:inset -3px 0 0 var(--amber,#d39a2b)}
-.ladder-top>li.pick .ladder-bar u{background:var(--amber,#d39a2b)}
+.ladder-top>li.pick{box-shadow:inset 3px 0 0 var(--amber);padding-inline-start:8px}
+[dir="rtl"] .ladder-top>li.pick{box-shadow:inset -3px 0 0 var(--amber)}
+.ladder-top>li.pick .ladder-bar u{background:var(--amber)}
 .pick-badge,.tie-badge{display:inline-block;font:600 9px/1.3 var(--mono,ui-monospace,"SF Mono",Menlo,Consolas,monospace);letter-spacing:.07em;text-transform:uppercase;font-style:normal;margin-top:4px;padding:2px 6px}
-.pick-badge{background:var(--amber-fill,#d39a2b);color:var(--on-amber,#20241f)}
+.pick-badge{background:var(--amber-fill);color:var(--on-amber)}
 .tie-badge{color:var(--muted);border:1px solid var(--line)}
 .ladder-sub{margin:14px 0 6px}
 .ladder-leaders{list-style:none;margin:0;padding:0}
@@ -914,14 +913,11 @@ html:not(.js) .sort-strip{display:none}
 .shortlist-slot{position:relative;display:flex;flex-direction:column;min-width:0}
 .shortlist-slot>.card{flex:1 1 auto}
 .shortlist-slot>.shortlist-btn-wrap.is-card{position:absolute;inset-block-start:10px;inset-inline-end:10px;z-index:2}
-.shortlist-btn{font:500 12px var(--sans);color:var(--green);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;line-height:1.3}
-.shortlist-btn:hover,.shortlist-btn.on{border-color:var(--green)}
-.shortlist-btn.on{background:var(--green);color:var(--on-accent,#fff)}
 .shortlist-btn[aria-disabled=true]{opacity:.6;cursor:not-allowed}
-.shortlist-btn:focus-visible,.proof-toggle:focus-visible+label{outline:2px solid var(--green);outline-offset:2px}
+.proof-toggle:focus-visible+label{outline:3px solid var(--focus);outline-offset:3px}
 .shortlist-btn-wrap{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .shortlist-btn-wrap.is-card{display:flex;flex-direction:column;align-items:flex-end}
-.shortlist-note{font-size:12px;color:var(--warn,#a33);max-width:220px}
+.shortlist-note{font-size:12px;color:var(--warn);max-width:220px}
 .shortlist-page .shortlist-count{font-size:13px;color:var(--muted);margin:0 0 12px}
 .shortlist-rows{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .shortlist-row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;background:var(--white);border:1px solid var(--line);padding:16px 20px}
@@ -950,10 +946,10 @@ html:not(.js) .sort-strip{display:none}
 .proof-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:14px}
 .proof-toggle{position:absolute;opacity:0;width:1px;height:1px}
 .proof-bar label{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font:600 14px var(--sans);color:var(--ink)}
-.proof-switch{width:34px;height:20px;border-radius:999px;border:1px solid var(--line);background:var(--panel,#e8e9e1);position:relative;flex:none;transition:background .15s}
+.proof-switch{width:34px;height:20px;border-radius:var(--radius-pill);border:1px solid var(--chip-line);background:var(--panel);position:relative;flex:none;transition:background .15s}
 .proof-switch::after{content:"";position:absolute;inset-block-start:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:inset-inline-start .15s}
 .proof-toggle:checked+label .proof-switch{background:var(--green);border-color:var(--green)}
-.proof-toggle:checked+label .proof-switch::after{inset-inline-start:16px;background:var(--on-accent,#fff)}
+.proof-toggle:checked+label .proof-switch::after{inset-inline-start:16px;background:var(--on-accent)}
 .proof-help{margin:0;font-size:12px;color:var(--muted);flex:1 1 260px}
 .proof{display:none;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font:400 11px/1.5 var(--mono,ui-monospace,monospace);color:var(--muted)}
 :root:has(#proof-toggle:checked) .proof{display:flex}
@@ -1003,18 +999,30 @@ html:not(.js) .sort-strip{display:none}
 
 /* Share button (components/ShareButton.tsx): a quiet pill like Save, with a small menu where there is no device share sheet. */
 .share-wrap{position:relative;display:inline-block}
-.share-btn{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--sans);color:var(--green);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;line-height:1.3}
-.share-btn:hover{border-color:var(--green)}
-.share-btn:focus-visible{outline:3px solid #9cb6a3;outline-offset:3px}
-.share-menu{position:absolute;inset-inline-start:0;top:calc(100% + 6px);z-index:30;min-width:180px;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px}
-.share-menu a,.share-menu button{display:block;text-align:start;font:14px var(--sans);color:var(--ink);background:none;border:0;padding:9px 10px;cursor:pointer;width:100%}
-.share-menu a:hover,.share-menu button:hover,.share-menu a:focus-visible,.share-menu button:focus-visible{background:rgba(24,75,58,.09);outline:none}
+.share-btn svg{flex:none}
+.share-menu{position:absolute;inset-inline-start:0;top:calc(100% + 6px);z-index:30;min-width:184px;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--hairline);border-radius:var(--radius-sm);box-shadow:var(--shadow-2);padding:var(--space-1)}
+.share-menu a,.share-menu button{display:block;text-align:start;font:400 var(--fs-small)/1.3 var(--sans);color:var(--ink);background:none;border:0;border-radius:4px;padding:9px 10px;cursor:pointer;width:100%}
+.share-menu a:hover,.share-menu button:hover{background:color-mix(in srgb,var(--green) 10%,transparent)}
+.share-menu a:focus-visible,.share-menu button:focus-visible{background:color-mix(in srgb,var(--green) 10%,transparent);outline:3px solid var(--focus);outline-offset:-3px}
 .share-row{margin-top:28px}
 .foot-share{margin:0 0 18px}
 .site-footer .share-menu{top:auto;bottom:calc(100% + 6px)}
-.storage-guide{margin:22px 0 0}
-.storage-guide ul{margin:6px 0 4px;padding-inline-start:18px}
-.storage-guide li{margin:2px 0}
-.storage-guide>div{margin:0 0 14px}
-.storage-guide small{display:block;color:var(--muted)}
-.storage-card{margin:6px 0 0;font-size:14px}
+
+/* Pills: Save, Share and Watch this price are one control (font, edge, corners, states, focus). */
+:is(.share-btn,.shortlist-btn,.watch-btn){display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:4px 12px;font:500 var(--fs-fine)/1.3 var(--sans);color:var(--green);background:var(--paper);border:1px solid var(--chip-line);border-radius:var(--radius-pill);cursor:pointer}
+:is(.share-btn,.shortlist-btn,.watch-btn):hover,.watch-btn.on{border-color:var(--green)}
+.shortlist-btn.on{background:var(--green);border-color:var(--green);color:var(--on-accent)}
+:is(.share-btn,.shortlist-btn,.watch-btn):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* "Which storage size?" sits among the price notes, so it uses their scale: a serif market name like the price
+   blocks above, list text one step under body in --body2, the fine print in --muted. */
+.storage-guide{margin:var(--space-5) 0 0}
+.storage-guide>div{margin:0 0 var(--space-4)}
+.storage-guide>div>b{display:block;font:500 17px/1.3 var(--serif);margin:0 0 var(--space-1)}
+.storage-guide ul{margin:var(--space-1) 0;padding-inline-start:18px}
+.storage-guide li{margin:2px 0;font-size:var(--fs-small);line-height:1.5;color:var(--body2)}
+.storage-guide small{display:block;font-size:var(--fs-fine);color:var(--muted)}
+.storage-card{margin:var(--space-2) 0 0;font-size:var(--fs-small);color:var(--body2)}
+
+/* Page-end space for inner pages (replaces inline paddingBottom: 80). */
+.page-end{padding-bottom:80px}

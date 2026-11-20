@@ -25,6 +25,8 @@
   --surface-raise:linear-gradient(180deg,var(--white,#fff),color-mix(in srgb,var(--white,#fff) 55%,var(--surface-2)));
   --hairline:color-mix(in srgb,var(--line) 65%,var(--ink,#20241f) 12%);
   --strip-h:0px;
+  /* type steps for small text (docs/DESIGN-SYSTEM.md, "Type"); headings keep their clamp() sizes */
+  --fs-label:11px;--fs-fine:12px;--fs-small:14px;--fs-body:16px;
 }
 :root[data-theme="dark"]{
   --amber:#f2b36b;--amber-soft:color-mix(in srgb,#f2b36b 14%,var(--paper));
@@ -60,7 +62,7 @@
 
 :root{
   color-scheme:light;
-  --brand:#184b3a;--on-accent:#fff;--accent-hover:#0f3a2c;--focus:#9cb6a3;--underline:#91aa9d;
+  --brand:#184b3a;--on-accent:#fff;--accent-hover:#0f3a2c;--focus:#4f7a63;--underline:#91aa9d; /* --focus 4.4:1 on paper (the reference #9cb6a3 was 1.96:1) */
   --header-bg:rgba(245,243,237,.96);--surface-2:#eef0e7;--panel-2:#dedfd6;--panel-line:#bfc3b9;--tint:#e2e7d6;
   --halo:#dbe1d4;--track:#d9ded5;--body2:#4d514b;--line-strong:#cbd0c6;--chip-line:#b9bfb3;--card-hover:#9db3a5;
   --claim:#6b5b2e;--analysis:#3e4a5c;--measured-dot:#cfe0c8;--dot:#9aa39a;--dot-unknown:#8a8f86;
@@ -372,6 +374,11 @@ html:not(.js) .pstrip{display:none}
   background-size:72px 72px;transform-origin:50% 0;transform:perspective(560px) rotateX(58deg);
   -webkit-mask-image:linear-gradient(#000,transparent 55%);mask-image:linear-gradient(#000,transparent 55%);opacity:.55}
 
+/* home layout helpers (were inline styles in views/HomeView.tsx) */
+.section-heading.is-compact{margin-bottom:var(--space-6)}
+.section-more{margin-top:var(--space-6)}
+.matcher .text-link{color:var(--m-accent);border-color:var(--m-line)}
+
 /* section numbers: mono, amber only on the number */
 .home-site{counter-reset:hs}
 .home-site .eyebrow{counter-increment:hs}
@@ -475,7 +482,7 @@ body .site-header{background:var(--header-bg)}
 .sn-nojs{display:none}
 html:not(.js) .sn-nojs{display:inline-flex;align-items:center;min-height:44px;font:500 15px var(--sans);color:var(--ink)}
 html:not(.js) .sn-trigger{display:none}
-.sn-trigger:focus-visible,.sn-close:focus-visible,.sn a:focus-visible,.sn input:focus-visible,.sn select:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:var(--radius-sm)}
+.sn-trigger:focus-visible,.sn-close:focus-visible,.sn a:focus-visible,.sn input:focus-visible,.sn select:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--radius-sm)}
 
 .sn-scrim{position:fixed;inset:0;z-index:998;background:rgba(10,14,12,.5);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
 .sn-scrim[data-open="1"]{opacity:1;visibility:visible;transition-delay:0s}
@@ -512,7 +519,13 @@ body.sn-open{overflow:hidden}
 .sn-tools{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);padding:var(--space-4) var(--space-5);border-top:1px solid var(--hairline);background:var(--paper)}
 .sn-tools .country-switch{flex:1 1 150px;min-width:0}
 .sn-tools .country-switch select{width:100%;max-width:none}
-.sn-tools .theme-switch{flex:1 1 100%;margin:0}
+.sn-tools .theme-switch{flex:1 1 100%;margin:0;gap:10px}
+/* The swatches live only in the side menu now: keep them a comfortable target (WCAG 2.5.8) at every width,
+   whatever the old header-fit rules above say. */
+.sn-tools .swatch{width:30px;height:30px}
+.sn-tools .swatch::after{inset:8px}
+.sn-tools .swatch-auto{margin-inline-end:6px;margin-right:0}
+.sn-tools .lang-switch{font-size:var(--fs-small);padding:5px 12px}
 .sn:focus{outline:0}
 @media (max-width:760px){.sn-top{height:60px}.sn{width:min(392px,100vw)}}
 @media (prefers-reduced-motion:reduce){.sn,.sn-scrim{transition:none}}
