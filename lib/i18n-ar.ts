@@ -1,6 +1,10 @@
 // Arabic translations of UI strings, keyed by the English source text (see lib/i18n.ts).
 // Keep Western digits in translations: scripts/check-i18n.ts compares every number with the English.
-export const AR: Record<string, string> = {
+import { AR_DESIGN } from "./i18n-ar-design.ts";
+import { AR_MATCHER } from "./i18n-ar-matcher.ts";
+import { AR_PAGES } from "./i18n-ar-pages.ts";
+
+const CORE: Record<string, string> = {
   " and ": " و",
   " or ": " أو ",
   "#1 of {n} phones": "رقم 1 من بين {n} هاتفًا",
@@ -1898,3 +1902,8 @@ export const AR: Record<string, string> = {
   "e.g. compare, price, battery": "مثلًا: مقارنة، سعر، بطارية",
   "{n} features": "{n} ميزة",
 };
+
+/** Every Arabic UI string: the core list above plus the per-workstream lists (lib/i18n-ar-*.ts). */
+export const AR: Record<string, string> = { ...CORE, ...AR_DESIGN, ...AR_MATCHER, ...AR_PAGES };
+/** The separate lists, so scripts/check-i18n.ts can refuse a key defined twice (a spread would hide it). */
+export const AR_PARTS: Record<string, Record<string, string>> = { "lib/i18n-ar.ts": CORE, "lib/i18n-ar-design.ts": AR_DESIGN, "lib/i18n-ar-matcher.ts": AR_MATCHER, "lib/i18n-ar-pages.ts": AR_PAGES };

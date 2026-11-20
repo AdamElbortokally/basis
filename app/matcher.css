@@ -1,0 +1,4 @@
+/* Styles owned by the intelligence workstream (Find my phone, matcher UI).
+   Concatenated by scripts/build-css.mjs after globals.css, themes.css and score-visuals.css (and before rtl.css in
+   Arabic). Use theme tokens (var(--paper), var(--ink), var(--green), var(--line), var(--muted) …) rather than fixed
+   colours so Paper, Dark and Navy all work, and logical properties (inline-start/end) so Arabic mirrors itself. */
