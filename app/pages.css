@@ -2,3 +2,9 @@
    Concatenated by scripts/build-css.mjs after globals.css, themes.css and score-visuals.css (and before rtl.css in
    Arabic). Use theme tokens (var(--paper), var(--ink), var(--green), var(--line), var(--muted) …) rather than fixed
    colours so Paper, Dark and Navy all work, and logical properties (inline-start/end) so Arabic mirrors itself. */
+
+/* Library cards: the three top-area labels size to their words and the row wraps when a card is narrow, so a
+   long name ("Productivity") is never cut to "PRODUCTIVI…" at any width. */
+.card-dense .cd-areas{display:flex;flex-wrap:wrap;gap:6px 10px}
+.card-dense .cd-areas li{flex:1 1 auto}
+.card-dense .cd-areas li span{overflow:visible;text-overflow:clip}

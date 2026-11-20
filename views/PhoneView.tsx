@@ -158,7 +158,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 {T("Mean of the five use-case scores, given only when each has at least 60% evidence")}
                 <br />
                 {s.thinAreas.length
-                  ? `${T("Includes {n} areas that rest on fewer than 3 evidenced factors: {list}.", { n: s.thinAreas.length, list: s.thinAreas.map((c) => groupName(locale, c)).join(locale === "ar" ? "، " : ", ") })} `
+                  ? `${T(s.thinAreas.length === 1 ? "Includes one area that rests on fewer than 3 evidenced factors: {list}." : s.thinAreas.length === 2 ? "Includes two areas that rest on fewer than 3 evidenced factors: {list}." : "Includes {n} areas that rest on fewer than 3 evidenced factors: {list}.", { n: s.thinAreas.length, list: s.thinAreas.map((c) => groupName(locale, c)).join(locale === "ar" ? "، " : ", ") })} `
                   : ""}
                 {s.thinAreas.length ? <br /> : null}
                 {scaleLabel(locale)}{" "}
