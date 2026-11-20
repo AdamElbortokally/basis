@@ -53,7 +53,7 @@ export function FindMyPhoneView({ locale }: { locale: Locale }) {
             <h2 id="prio-title">{t(locale, "No black boxes.")}</h2>
           </div>
           <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Factors behind each priority")}>
-            <table>
+            <table className="prio-table">
               <thead>
                 <tr>
                   <th scope="col">{t(locale, "Priority")}</th>
