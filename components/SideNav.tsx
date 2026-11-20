@@ -47,7 +47,14 @@ export function SideNav({ features, groups, open, focusSearch, onClose }: { feat
     }
     // Move focus into the panel: the search box when opened from the keyboard; the panel itself otherwise, so a
     // tap on a phone does not pop the on-screen keyboard open.
-    const raf = requestAnimationFrame(() => (focusSearch ? input.current : panel.current)?.focus({ preventScroll: true }));
+    // Focus now (the panel is committed and no longer inert) and retry on the next frame if it did not land: a
+    // frame-only focus was sometimes lost, leaving keyboard users on the Menu button behind an open dialog.
+    const moveIn = () => {
+      if (panel.current?.contains(document.activeElement)) return;
+      (focusSearch ? input.current : panel.current)?.focus({ preventScroll: true });
+    };
+    moveIn();
+    const raf = requestAnimationFrame(moveIn);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();

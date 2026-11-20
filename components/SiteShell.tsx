@@ -47,9 +47,9 @@ export function SiteShell({ locale, fontClass, children }: { locale: Locale; fon
                 ))}
               </nav>
             </div>
-            <p className="foot-share">
+            <div className="foot-share">
               <ShareButton variant="footer" />
-            </p>
+            </div>
             <p className="disclaimer">{t(locale, SITE.disclaimer)}</p>
             <div className="foot-legal">
               <p>
