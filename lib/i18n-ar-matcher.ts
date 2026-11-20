@@ -12,8 +12,8 @@ export const AR_MATCHER: Record<string, string> = {
     "لا يتتبع Basis سعرًا في متجر رسمي في {country} لهذا الهاتف، لذا قورنت ميزانيتك {budget} بسعر إطلاقه الأمريكي {usd} (نحو {local} بسعر صرف {asOf}). والأسعار في {country} أعلى في الغالب، فتحقق منها قبل الشراء.",
   "Basis tracks no official-store price in {country} for this phone, so your {budget} was compared with its US launch price, {usd}.":
     "لا يتتبع Basis سعرًا في متجر رسمي في {country} لهذا الهاتف، لذا قورنت ميزانيتك {budget} بسعر إطلاقه الأمريكي {usd}.",
-  "Of the {n} phones within your budget, {atStore} were checked against an official-store price in {country} and {converted} against a converted US launch price.":
-    "من بين {n} هاتفًا ضمن ميزانيتك، قورن {atStore} بسعر متجر رسمي في {country} و{converted} بسعر إطلاق أمريكي محوَّل.",
+  "Of the {n} phones within your budget, the number checked against an official-store price in {country}: {atStore}; against a converted US launch price: {converted}.":
+    "من بين {n} هاتفًا ضمن ميزانيتك، عدد ما قورن بسعر متجر رسمي في {country}: {atStore}؛ وبسعر إطلاق أمريكي محوَّل: {converted}.",
   "Left out because Basis has no price for them: {phones}. Compare their local prices yourself.": "استُبعدت لأن Basis لا يملك سعرًا لها: {phones}. قارن أسعارها المحلية بنفسك.",
   // Left-out reason for a pounds or riyals budget checked against a converted launch price (lib/matcher.ts).
   "US launch price ${price} (about {local}), over your {budget}": "سعر الإطلاق الأمريكي ${price} (نحو {local})، أعلى من ميزانيتك {budget}",

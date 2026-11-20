@@ -68,7 +68,7 @@ function budgetLines(result: MatchOutcome, filters: MatchFilters, locale: Locale
   if (result.ranked.length > 1 && converted > 0)
     lines.push({
       kind: "budget-mix",
-      text: t(locale, "Of the {n} phones within your budget, {atStore} were checked against an official-store price in {country} and {converted} against a converted US launch price.", {
+      text: t(locale, "Of the {n} phones within your budget, the number checked against an official-store price in {country}: {atStore}; against a converted US launch price: {converted}.", {
         n: result.ranked.length,
         atStore,
         country,
