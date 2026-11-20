@@ -3,10 +3,12 @@
 // answerText() builds every sentence of the Find my phone answer card, so the card (components/AnswerCard.tsx) and the
 // synthetic-customer report (scripts/personas.ts) show exactly the same words.
 import { t, type Locale } from "./i18n.ts";
+import { basisNote } from "./labels.ts";
 import type { MatchFilters, MatchResult, matchPhones } from "./matcher.ts";
 import { fullName } from "./names.ts";
+import { MARKETS, money, rateFor } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
-import { scorePhone } from "./scoring.ts";
+import { rankScore, scorePhone } from "./scoring.ts";
 import type { PhoneData, PriorityId } from "./types.ts";
 
 export { fullName };
@@ -26,8 +28,54 @@ export const partialAreas = (r: MatchResult, unscored: PriorityId[], locale: Loc
   r.lines.filter((l) => l.score === null && l.counted > 0 && !unscored.includes(l.id)).map((l) => lower(locale, l.name));
 
 export interface AnswerLine {
-  kind: "floor" | "ceiling" | "store-priced" | "tie" | "partial" | "gaps" | "low-fit";
+  kind: "budget" | "budget-mix" | "floor" | "ceiling" | "store-priced" | "tie" | "partial" | "gaps" | "low-fit" | "unpriced";
   text: string;
+}
+
+/**
+ * What a budget typed in pounds or riyals was compared with: the real official-store price in that currency when Basis
+ * tracks one, otherwise the US launch price converted at the dated rate, which is not what a shop in Egypt or Saudi
+ * Arabia charges. Said for the best match, and counted across the list, so nobody mistakes one for the other.
+ */
+function budgetLines(result: MatchOutcome, filters: MatchFilters, locale: Locale): AnswerLine[] {
+  const best = result.ranked[0];
+  const local = filters.budgetLocal;
+  if (!best?.budget || !local) return [];
+  const market = local.currency === "EGP" ? "EG" : "SA";
+  const country = t(locale, MARKETS[market].name);
+  const budget = money(local.amount, local.currency, locale);
+  const lines: AnswerLine[] = [];
+  const b = best.budget;
+  if (b.against === "local-store")
+    lines.push({ kind: "budget", text: t(locale, "Checked against its current price at {store}: {price}.", { store: t(locale, b.store ?? ""), price: money(b.price, b.currency, locale) }) });
+  else if (b.against === "launch") {
+    const rate = rateFor(local.currency);
+    lines.push({
+      kind: "budget",
+      text: rate
+        ? t(locale, "Basis tracks no official-store price in {country} for this phone, so your {budget} was compared with its US launch price, {usd} (about {local} at the {asOf} rate). Prices in {country} are often higher, so check before you buy.", {
+            country,
+            budget,
+            usd: money(b.usd, "USD"),
+            local: money(b.usd * rate.perUSD, local.currency, locale),
+            asOf: rate.asOf,
+          })
+        : t(locale, "Basis tracks no official-store price in {country} for this phone, so your {budget} was compared with its US launch price, {usd}.", { country, budget, usd: money(b.usd, "USD") }),
+    });
+  }
+  const atStore = result.ranked.filter((r) => r.budget?.against === "local-store").length;
+  const converted = result.ranked.length - atStore;
+  if (result.ranked.length > 1 && converted > 0)
+    lines.push({
+      kind: "budget-mix",
+      text: t(locale, "Of the {n} phones within your budget, {atStore} were checked against an official-store price in {country} and {converted} against a converted US launch price.", {
+        n: result.ranked.length,
+        atStore,
+        country,
+        converted,
+      }),
+    });
+  return lines;
 }
 export interface AnswerText {
   /** The small label above the phone's name. */
@@ -61,7 +109,7 @@ export function answerText(
       : lowFit
         ? t(locale, "Best available — but a weak fit")
         : t(locale, "Your best fit on Basis");
-  const notes: AnswerLine[] = [];
+  const notes: AnswerLine[] = budgetLines(result, filters, locale);
   if (filters.cheapest && result.decentFloor !== null)
     notes.push({
       kind: "floor",
@@ -93,6 +141,10 @@ export function answerText(
       kind: "low-fit",
       text: t(locale, "Scores are measured against the best phones on the market, so a lower % at this price is normal — it's still the strongest option within your budget."),
     });
+  // Phones a price limit could not be checked against are out of the answer; say which, not only in the formula details.
+  const unpriced = result.filteredOut.filter((f) => f.kind === "no-price").map((f) => fullName(f.phone));
+  if (unpriced.length)
+    notes.push({ kind: "unpriced", text: t(locale, "Left out because Basis has no price for them: {phones}. Compare their local prices yourself.", { phones: list(locale, unpriced) }) });
   const tradeOff =
     best.compromise && best.lines.filter((l) => l.score !== null).length > 1
       ? t(locale, "{area} is its weakest area for you ({score}/10).", { area: lower(locale, best.compromise.name), score: best.compromise.score?.toFixed(1) ?? "" })
@@ -109,11 +161,13 @@ export interface Reason {
   weight: number;
   /** What the visitor wrote that made this matter, if anything. */
   trigger?: string;
-  /** Short verdict: "9.0/10", "provisional", "not measured yet". */
+  /** Short verdict: "9.0/10", "9.1/10 · based on 2 of 3 factors", "provisional 5.5", "not measured yet". */
   scoreText: string;
   /** Plain-language evidence line. */
   detail: string;
   tone: "good" | "ok" | "weak" | "unknown";
+  /** The score rests on fewer than 3 evidenced factors: shown, labelled, never the line a phone is praised for. */
+  thin: boolean;
 }
 
 export function reasonsFor(
@@ -135,23 +189,38 @@ export function reasonsFor(
           scoreText: t(locale, "not measured yet"),
           detail: t(locale, "Basis has no verified {area} evidence for this phone yet.", { area: locale === "en" ? name.toLowerCase() : name }),
           tone: "unknown" as const,
+          thin: false,
         };
       const counted = g.factors.filter((f) => f.counted).sort((a, b) => b.weight - a.weight);
       // Lead with the heaviest evidenced factor (usually the independent test), then the next one.
       const facts = counted.slice(0, 2).map((f) => `${t(locale, f.definition.name)}: ${f.entry!.value}`);
+      // What the ranking counts (lib/scoring.ts rankScore): the shown score pulled towards the typical phone by how little
+      // evidence stands behind it. Said in the same words the matcher uses, so the card never contradicts the fit.
+      const inFit = rankScore(g);
       if (g.provisional)
         return {
           id, name, weight, trigger: triggers[id],
           scoreText: t(locale, "provisional {score}", { score: g.score.toFixed(1) }),
-          detail: t(locale, "Only {c}% of the evidence is in, so this isn't counted. What's known — {facts}.", { c: g.coverage, facts: facts.join(" · ") }),
+          detail: t(locale, "Only {c}% of the evidence is in, so the fit counts it as {counted}, pulled towards the typical phone. What's known — {facts}.", {
+            c: g.coverage,
+            counted: inFit.toFixed(1),
+            facts: facts.join(" · "),
+          }),
           tone: "unknown" as const,
+          thin: g.thin,
         };
       const score = g.confident as number;
+      const basis = basisNote(locale, g);
+      const shrunk = Math.abs(inFit - score) >= 0.05;
       return {
         id, name, weight, trigger: triggers[id],
-        scoreText: `${score.toFixed(1)}/10`,
-        detail: facts.join(" · ") + ".",
+        scoreText: basis ? `${score.toFixed(1)}/10 · ${basis}` : `${score.toFixed(1)}/10`,
+        detail:
+          facts.join(" · ") +
+          "." +
+          (shrunk ? " " + t(locale, "Counted as {counted} because it rests on {n} of {m} factors.", { counted: inFit.toFixed(1), n: g.evidenced, m: g.factorCount }) : ""),
         tone: score >= 7.5 ? ("good" as const) : score >= 5.5 ? ("ok" as const) : ("weak" as const),
+        thin: g.thin,
       };
     });
 }

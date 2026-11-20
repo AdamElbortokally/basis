@@ -118,6 +118,9 @@ export function AnswerCard({
   const runners = result.ranked.slice(1, 3);
   const lowFit = !!best && best.fit < 65;
   const text = answerText(result, selection, filters, triggers, locale);
+  // Only a phone the budget left out is a stretch: judged by membership, not by comparing dollar prices, because a
+  // budget in pounds or riyals may have been checked against a store price rather than the US launch price.
+  const inBudget = new Set(result.ranked.map((r) => r.phone.identity.slug));
   const stretch =
     best && lowFit && filters.maxPriceUSD
       ? matchPhones(
@@ -129,7 +132,7 @@ export function AnswerCard({
             budgetLocal: filters.budgetLocal && { ...filters.budgetLocal, amount: Math.round(filters.budgetLocal.amount * 1.6) },
           },
           locale,
-        ).ranked.find((r) => r.fit >= best.fit + 15 && (r.price?.usd ?? 0) > (filters.maxPriceUSD as number))
+        ).ranked.find((r) => r.fit >= best.fit + 15 && !inBudget.has(r.phone.identity.slug))
       : undefined;
   const closest =
     !best && filters.maxPriceUSD
@@ -187,7 +190,8 @@ export function AnswerCard({
             <div className="need-runners">
               <p className="result-label">{t(locale, "Next best")}</p>
               {runners.map((r) => {
-                const top = reasonsFor(r.phone, selection, triggers, locale).find((x) => x.tone === "good" || x.tone === "ok");
+                // The strength named beside a runner is a well-evidenced one, never a thin score.
+                const top = reasonsFor(r.phone, selection, triggers, locale).find((x) => !x.thin && (x.tone === "good" || x.tone === "ok"));
                 const g = gapAreas(r, result.unscored, locale);
                 return (
                   <a key={r.phone.identity.slug} href={phoneHref(r.phone)}>

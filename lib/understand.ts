@@ -377,10 +377,18 @@ export function understand(input: string, locale: Locale = "en"): Understood {
       text:
         budget.currency === "USD" || !fx
           ? `${q(locale, budget.original)} → ${T("up to ${usd}: the US launch price, or for a phone without one its official-store price converted", { usd: budget.usd })}`
-          : `${q(locale, budget.original)} → ${T(
-              "about ${usd} ({currency} at {rate}/$, {asOf}). Where Basis tracks the official store price in that currency, the budget is checked against it; local shop prices are usually higher than US launch prices.",
-              { usd: budget.usd, currency: T(BUDGET_CURRENCIES[budget.currency]), rate: String(Math.round(fx.perUSD * 100) / 100), asOf: fx.asOf },
-            )}`,
+          : budget.currency === "AED"
+            ? // Basis reads store prices only in Egypt and Saudi Arabia, so a dirham budget is only ever a converted dollar figure.
+              `${q(locale, budget.original)} → ${T("about ${usd} ({currency} at {rate}/$, {asOf}), compared with US launch prices: Basis tracks no store prices in {currency}.", {
+                usd: budget.usd,
+                currency: T(BUDGET_CURRENCIES[budget.currency]),
+                rate: String(Math.round(fx.perUSD * 100) / 100),
+                asOf: fx.asOf,
+              })}`
+            : `${q(locale, budget.original)} → ${T(
+                "about ${usd} ({currency} at {rate}/$, {asOf}). Where Basis tracks the official store price in that currency, the budget is checked against it; local shop prices are usually higher than US launch prices.",
+                { usd: budget.usd, currency: T(BUDGET_CURRENCIES[budget.currency]), rate: String(Math.round(fx.perUSD * 100) / 100), asOf: fx.asOf },
+              )}`,
     });
   }
 

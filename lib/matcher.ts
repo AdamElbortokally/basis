@@ -239,18 +239,27 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}, lo
       if (own && filters.budgetLocal) {
         if (own.price > filters.budgetLocal.amount)
           reason = t(locale, "{price} at {store}, over your {budget}", {
-            price: money(own.price, own.currency),
+            price: money(own.price, own.currency, locale),
             store: t(locale, own.store),
-            budget: money(filters.budgetLocal.amount, filters.budgetLocal.currency),
+            budget: money(filters.budgetLocal.amount, filters.budgetLocal.currency, locale),
           });
       } else if (needsPrice && basis === null) {
         reason = t(locale, "no US launch price or official-store price to check against your budget — compare local prices yourself");
         kind = "no-price";
-      } else if (filters.maxPriceUSD != null && basis!.usd > filters.maxPriceUSD)
+      } else if (filters.maxPriceUSD != null && basis!.usd > filters.maxPriceUSD) {
+        // A budget typed in pounds or riyals is answered in pounds or riyals: the converted launch price beside the budget as typed.
+        const rate = filters.budgetLocal ? ctx.perUSD(filters.budgetLocal.currency) : null;
         reason =
-          basis!.source === "launch"
-            ? t(locale, "launched at ${price}, over your ${budget}", { price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) })
-            : t(locale, "about ${price} at its official store, over your ${budget}", { price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) });
+          basis!.source === "launch" && filters.budgetLocal && rate
+            ? t(locale, "US launch price ${price} (about {local}), over your {budget}", {
+                price: usd(basis!.usd),
+                local: money(basis!.usd * rate, filters.budgetLocal.currency, locale),
+                budget: money(filters.budgetLocal.amount, filters.budgetLocal.currency, locale),
+              })
+            : basis!.source === "launch"
+              ? t(locale, "launched at ${price}, over your ${budget}", { price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) })
+              : t(locale, "about ${price} at its official store, over your ${budget}", { price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) });
+      }
       if (!reason && ceiling !== null) {
         if (basis === null) {
           reason = t(locale, "no US launch price or official-store price to check against your budget — compare local prices yourself");

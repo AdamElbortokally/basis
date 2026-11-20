@@ -2,4 +2,22 @@
 // Same rules as lib/i18n-ar.ts: keyed by the exact English text, Western digits kept, and never a key that is
 // already in lib/i18n-ar.ts or another lib/i18n-ar-*.ts file (scripts/check-i18n.ts fails on duplicates).
 // Kept apart from the main list so parallel branches do not edit the same lines; merge into lib/i18n-ar.ts later.
-export const AR_MATCHER: Record<string, string> = {};
+export const AR_MATCHER: Record<string, string> = {
+  // The answer card: a provisional score is counted, pulled towards the typical phone (lib/explain.ts reasonsFor).
+  "Only {c}% of the evidence is in, so the fit counts it as {counted}, pulled towards the typical phone. What's known — {facts}.":
+    "لم يتوفر سوى {c}% من الأدلة، لذا تُحتسب في نسبة الملاءمة {counted}، مسحوبةً نحو الهاتف المعتاد. المعروف — {facts}.",
+  // What a budget in pounds or riyals was compared with (lib/explain.ts budgetLines).
+  "Checked against its current price at {store}: {price}.": "قورنت الميزانية بسعره الحالي لدى {store}: {price}.",
+  "Basis tracks no official-store price in {country} for this phone, so your {budget} was compared with its US launch price, {usd} (about {local} at the {asOf} rate). Prices in {country} are often higher, so check before you buy.":
+    "لا يتتبع Basis سعرًا في متجر رسمي في {country} لهذا الهاتف، لذا قورنت ميزانيتك {budget} بسعر إطلاقه الأمريكي {usd} (نحو {local} بسعر صرف {asOf}). والأسعار في {country} أعلى في الغالب، فتحقق منها قبل الشراء.",
+  "Basis tracks no official-store price in {country} for this phone, so your {budget} was compared with its US launch price, {usd}.":
+    "لا يتتبع Basis سعرًا في متجر رسمي في {country} لهذا الهاتف، لذا قورنت ميزانيتك {budget} بسعر إطلاقه الأمريكي {usd}.",
+  "Of the {n} phones within your budget, {atStore} were checked against an official-store price in {country} and {converted} against a converted US launch price.":
+    "من بين {n} هاتفًا ضمن ميزانيتك، قورن {atStore} بسعر متجر رسمي في {country} و{converted} بسعر إطلاق أمريكي محوَّل.",
+  "Left out because Basis has no price for them: {phones}. Compare their local prices yourself.": "استُبعدت لأن Basis لا يملك سعرًا لها: {phones}. قارن أسعارها المحلية بنفسك.",
+  // Left-out reason for a pounds or riyals budget checked against a converted launch price (lib/matcher.ts).
+  "US launch price ${price} (about {local}), over your {budget}": "سعر الإطلاق الأمريكي ${price} (نحو {local})، أعلى من ميزانيتك {budget}",
+  // A dirham budget: Basis reads no store prices in dirhams (lib/understand.ts).
+  "about ${usd} ({currency} at {rate}/$, {asOf}), compared with US launch prices: Basis tracks no store prices in {currency}.":
+    "نحو ${usd} ({currency} بسعر {rate}/$، {asOf})، وتُقارن بأسعار الإطلاق الأمريكية: لا يتتبع Basis أسعار متاجر بـ{currency}.",
+};
