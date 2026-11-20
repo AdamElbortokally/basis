@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { reasonsFor } from "../lib/explain.ts";
+import { answerText, fullName, gapAreas, reasonsFor } from "../lib/explain.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { groupName } from "../lib/labels.ts";
 import { useLocale } from "../lib/locale.tsx";
@@ -12,9 +12,7 @@ import type { MatchFilters, Selection } from "../lib/matcher.ts";
 import type { PhoneData, PriorityId } from "../lib/types.ts";
 
 const usd = (n: number) => `$${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
-const fullName = (p: PhoneData) => `${p.identity.model.startsWith(p.identity.brand) ? "" : `${p.identity.brand} `}${p.identity.model}`;
 const list = (locale: Locale, xs: string[]) => xs.join(locale === "ar" ? "، " : ", ");
-const lower = (locale: Locale, s: string) => (locale === "en" ? s.toLowerCase() : s);
 
 /** Active filters as removable chips, so it's always clear why a phone isn't listed. */
 function FilterChips({ filters, onChange }: { filters: MatchFilters; onChange: (f: MatchFilters) => void }) {
@@ -118,8 +116,8 @@ export function AnswerCard({
 
   const best = result.ranked[0];
   const runners = result.ranked.slice(1, 3);
-  const budgetSet = !!filters.maxPriceUSD;
   const lowFit = !!best && best.fit < 65;
+  const text = answerText(result, selection, filters, triggers, locale);
   const stretch =
     best && lowFit && filters.maxPriceUSD
       ? matchPhones(
@@ -140,26 +138,12 @@ export function AnswerCard({
           .sort((a, b) => (a.price as { usd: number }).usd - (b.price as { usd: number }).usd)
           .slice(0, 2)
       : [];
-  // Nothing known for the area (counts as 0), and partly known (a provisional score, counted pulled towards the typical phone).
-  const gaps = (r: (typeof result.ranked)[number]) =>
-    r.lines.filter((l) => l.score === null && l.counted === 0 && !result.unscored.includes(l.id)).map((l) => lower(locale, l.name));
-  const partial = (r: (typeof result.ranked)[number]) =>
-    r.lines.filter((l) => l.score === null && l.counted > 0 && !result.unscored.includes(l.id)).map((l) => lower(locale, l.name));
-
   return (
     <div className="need-answer" aria-live="polite">
-      {best ? (
+      {best && text ? (
         <article className="need-best">
           <FilterChips filters={filters} onChange={onFiltersChange} />
-          <p className="result-label">
-            {filters.cheapest
-              ? t(locale, "Cheapest decent phone on Basis")
-              : budgetSet
-              ? t(locale, "Best on Basis within your budget")
-              : lowFit
-                ? t(locale, "Best available — but a weak fit")
-                : t(locale, "Your best fit on Basis")}
-          </p>
+          <p className="result-label">{text.label}</p>
           <h3>
             <a href={phoneHref(best.phone)}>{fullName(best.phone)}</a>
             <span className="fit">{t(locale, "{fit}% fit", { fit: best.fit })}</span>
@@ -170,51 +154,13 @@ export function AnswerCard({
               ? ` · ${t(locale, hasFilters ? "#1 of {n} phones that match" : "#1 of {n} phones", { n: result.ranked.length })}`
               : ""}
           </p>
-          {filters.cheapest && result.decentFloor !== null ? (
-            <p className="need-scale">
-              {t(
-                locale,
-                "Ordered by price among phones whose overall score is at least {floor}, so not in the weakest quarter of phones Basis scores. The fit % is shown for reference and does not order them.",
-                { floor: result.decentFloor.toFixed(1) },
-              )}
+          {text.notes.map((n) => (
+            <p key={n.kind} className="need-scale" data-note={n.kind}>
+              {n.text}
             </p>
-          ) : null}
-          {filters.cheap && result.cheapCeilingUSD !== null ? (
-            <p className="need-scale">{t(locale, "Limited to the cheapest third of the phones Basis can price (up to about {price}).", { price: usd(result.cheapCeilingUSD) })}</p>
-          ) : null}
-          {best.price && best.price.source === "official-store" ? (
-            <p className="need-scale">
-              {t(locale, "No US launch price: priced from its official store listing, about {price}.", { price: usd(best.price.usd) })}
-            </p>
-          ) : null}
-          {best.tied && !filters.cheapest && result.ranked[1] ? (
-            <p className="need-scale">
-              {t(locale, "Tied on the same {fit}% as {other}: the order between them rests on evidence, then price.", {
-                fit: best.fit,
-                other: fullName(result.ranked[1].phone),
-              })}
-            </p>
-          ) : null}
-          {partial(best).length ? (
-            <p className="need-scale">
-              {t(locale, "Only partly measured for this phone: {areas} — counted at a value pulled towards the typical phone, not at the shown score.", { areas: list(locale, partial(best)) })}
-            </p>
-          ) : null}
-          {gaps(best).length ? (
-            <p className="need-scale">
-              {t(locale, "Not measured yet for this phone: {areas} — counted as 0 rather than guessed.", { areas: list(locale, gaps(best)) })}
-            </p>
-          ) : null}
-          {budgetSet && lowFit ? (
-            <p className="need-scale">
-              {t(
-                locale,
-                "Scores are measured against the best phones on the market, so a lower % at this price is normal — it's still the strongest option within your budget.",
-              )}
-            </p>
-          ) : null}
+          ))}
           <ul className="need-reasons">
-            {reasonsFor(best.phone, selection, triggers, locale).map((r) => (
+            {text.reasons.map((r) => (
               <li key={r.id} className={`tone-${r.tone}`}>
                 <b>
                   {r.trigger ? <>{t(locale, "You said {words} →", { words: q(r.trigger) })} </> : null}
@@ -224,25 +170,12 @@ export function AnswerCard({
               </li>
             ))}
           </ul>
-          {best.compromise && best.lines.filter((l) => l.score !== null).length > 1 ? (
+          {text.tradeOff ? (
             <p className="need-compromise">
-              <b>{t(locale, "The trade-off:")}</b>{" "}
-              {t(locale, "{area} is its weakest area for you ({score}/10).", {
-                area: lower(locale, best.compromise.name),
-                score: best.compromise.score?.toFixed(1) ?? "",
-              })}
+              <b>{t(locale, "The trade-off:")}</b> {text.tradeOff}
             </p>
           ) : null}
-          {result.unscored.length ? (
-            <p className="need-compromise">
-              {t(locale, "{areas} isn't measured for any phone yet, so it's left out of every phone's fit.", {
-                areas: list(
-                  locale,
-                  result.unscored.map((id) => groupName(locale, id)),
-                ),
-              })}
-            </p>
-          ) : null}
+          {text.unscored ? <p className="need-compromise">{text.unscored}</p> : null}
           {stretch ? (
             <p className="need-stretch">
               <b>{t(locale, "Worth knowing:")}</b> {t(locale, "stretching to")} <Price phone={stretch.phone} withNote={false} inline />{" "}
@@ -255,7 +188,7 @@ export function AnswerCard({
               <p className="result-label">{t(locale, "Next best")}</p>
               {runners.map((r) => {
                 const top = reasonsFor(r.phone, selection, triggers, locale).find((x) => x.tone === "good" || x.tone === "ok");
-                const g = gaps(r);
+                const g = gapAreas(r, result.unscored, locale);
                 return (
                   <a key={r.phone.identity.slug} href={phoneHref(r.phone)}>
                     <strong>{fullName(r.phone)}</strong>
