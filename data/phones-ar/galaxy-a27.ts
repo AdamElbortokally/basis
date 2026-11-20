@@ -286,4 +286,6 @@ export const text: PhoneTextAr = {
     "تصنّف Samsung هاتف Galaxy A27 5G بمعيار IP64 في صفحة المنتج الأمريكية وبيانها الصحفي العالمي: محكم ضد الغبار ويقاوم تناثر الماء.",
   "Samsung's Galaxy A27 5G pages do not state a brightness figure.":
     "لا تذكر صفحات Samsung لهاتف Galaxy A27 5G رقم السطوع.",
+  "IP64":
+    "IP64",
 };

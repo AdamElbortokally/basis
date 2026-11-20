@@ -20,7 +20,7 @@ import { t, type Locale } from "./i18n.ts";
 import { availabilityOf } from "./availability.ts";
 import { MARKETS, PRICES_FRESH, money, officialListing, rateFor, type LocalCurrency, type LocalPrice, type Market } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
-import { MIN_COVERAGE, ensureMarket, rankScore, scorePhone } from "./scoring.ts";
+import { MIN_COVERAGE, ensureMarket, rankScore, scoreFactor, scorePhone } from "./scoring.ts";
 import type { GroupScore } from "./scoring.ts";
 import type { PhoneData, PriorityId } from "./types.ts";
 
@@ -48,8 +48,10 @@ export interface PriorityLine {
 
 export interface MatchResult {
   phone: PhoneData;
-  /** The price a budget is checked against, and where it comes from. null when Basis has none. */
+  /** The phone's dollar price and where it comes from (US launch price, else a converted official-store price). null when Basis has none. */
   price: PriceBasis | null;
+  /** With a budget: the price the budget was actually checked against for this phone. null without a budget. */
+  budget: BudgetCheck | null;
   /** The rounded fit equals a neighbour's, so the order between them rests on the tie-break (evidence, then price, then name). */
   tied: boolean;
   fit: number;
@@ -88,6 +90,11 @@ export interface MatchFilters {
    * status is unknown are left out too, and the reason says "not confirmed", not "not sold".
    */
   officialSaleIn?: Market;
+  /**
+   * "waterproof": only phones whose maker rates them IP67 or better (dust-tight and survive a dunk), read from an evidenced
+   * ip-rating factor. A phone whose rating is not on file is left out, and the reason says "not on file", not "not rated".
+   */
+  waterproof?: boolean;
   /** "cheap": only the cheapest third of the phones Basis can price. */
   cheap?: boolean;
   /** "cheapest decent phone": ordered by price among phones not in the weakest quarter overall; the fit is shown but does not order. */
@@ -103,6 +110,23 @@ export const firstNumber = (s: string) => {
 export interface FilteredOut {
   phone: PhoneData;
   reason: string;
+  /** Which rule left it out (the reason is the sentence shown). */
+  kind: "brand" | "official-listing" | "official-sale" | "over-budget" | "no-price" | "not-cheap" | "not-decent" | "size" | "weight" | "water";
+}
+
+/**
+ * What a budget was compared with for one phone: "local-store" is the official-store price in the budget's own
+ * currency (pounds or riyals), "launch" the US launch price (a converted official launch price counts), and
+ * "official-store" an official-store price in another currency converted to dollars at the dated rate.
+ */
+export interface BudgetCheck {
+  against: "local-store" | "launch" | "official-store";
+  /** The price compared, in `currency`: the store's own figure for "local-store", dollars otherwise. */
+  price: number;
+  currency: "USD" | "EGP" | "SAR";
+  /** The same price in dollars. */
+  usd: number;
+  store?: string;
 }
 
 function reasonFor(group: GroupScore, counted: number, locale: Locale): string {
@@ -198,15 +222,17 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}, lo
     const basis = priceBasis(phone, ctx);
     const budgetLocal = filters.budgetLocal ? storePrice(phone, filters.budgetLocal.currency, ctx) : undefined;
     const needsPrice = filters.maxPriceUSD != null || filters.cheap || filters.cheapest;
-    if (filters.brands?.length && !filters.brands.includes(brand)) filteredOut.push({ phone, reason: t(locale, "not {brands}", { brands: filters.brands.map(cap).join(t(locale, " or ")) }) });
-    else if (filters.excludeBrands?.includes(brand)) filteredOut.push({ phone, reason: t(locale, "you excluded {brand}", { brand: phone.identity.brand }) });
+    if (filters.brands?.length && !filters.brands.includes(brand))
+      filteredOut.push({ phone, kind: "brand", reason: t(locale, "not {brands}", { brands: filters.brands.map(cap).join(t(locale, " or ")) }) });
+    else if (filters.excludeBrands?.includes(brand)) filteredOut.push({ phone, kind: "brand", reason: t(locale, "you excluded {brand}", { brand: phone.identity.brand }) });
     else if (filters.officialIn && !officialListing(phone.identity.slug, filters.officialIn))
-      filteredOut.push({ phone, reason: t(locale, "no official listing found in {country}", { country: t(locale, MARKETS[filters.officialIn].name) }) });
+      filteredOut.push({ phone, kind: "official-listing", reason: t(locale, "no official listing found in {country}", { country: t(locale, MARKETS[filters.officialIn].name) }) });
     else if (filters.officialSaleIn && availabilityOf(phone.identity.slug, filters.officialSaleIn).status !== "official") {
       const country = t(locale, MARKETS[filters.officialSaleIn].name);
       const status = availabilityOf(phone.identity.slug, filters.officialSaleIn).status;
       filteredOut.push({
         phone,
+        kind: "official-sale",
         reason: status === "not-sold" ? t(locale, "not officially sold in {country}", { country }) : t(locale, "official sale in {country} not confirmed", { country }),
       });
     } else {
@@ -214,47 +240,92 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}, lo
       // the dollar price), then the cheap and cheapest rules for EVERY surviving phone, then size and weight.
       const own = filters.budgetLocal && budgetLocal ? budgetLocal : null;
       let reason: string | null = null;
+      let kind: FilteredOut["kind"] = "over-budget";
       if (own && filters.budgetLocal) {
         if (own.price > filters.budgetLocal.amount)
           reason = t(locale, "{price} at {store}, over your {budget}", {
-            price: money(own.price, own.currency),
+            price: money(own.price, own.currency, locale),
             store: t(locale, own.store),
-            budget: money(filters.budgetLocal.amount, filters.budgetLocal.currency),
+            budget: money(filters.budgetLocal.amount, filters.budgetLocal.currency, locale),
           });
-      } else if (needsPrice && basis === null) reason = t(locale, "no US launch price or official-store price to check against your budget — compare local prices yourself");
-      else if (filters.maxPriceUSD != null && basis!.usd > filters.maxPriceUSD)
+      } else if (needsPrice && basis === null) {
+        reason = t(locale, "no US launch price or official-store price to check against your budget — compare local prices yourself");
+        kind = "no-price";
+      } else if (filters.maxPriceUSD != null && basis!.usd > filters.maxPriceUSD) {
+        // A budget typed in pounds or riyals is answered in pounds or riyals: the converted launch price beside the budget as typed.
+        const rate = filters.budgetLocal ? ctx.perUSD(filters.budgetLocal.currency) : null;
         reason =
-          basis!.source === "launch"
-            ? t(locale, "launched at ${price}, over your ${budget}", { price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) })
-            : t(locale, "about ${price} at its official store, over your ${budget}", { price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) });
+          basis!.source === "launch" && filters.budgetLocal && rate
+            ? t(locale, "US launch price ${price} (about {local}), over your {budget}", {
+                price: usd(basis!.usd),
+                local: money(basis!.usd * rate, filters.budgetLocal.currency, locale),
+                budget: money(filters.budgetLocal.amount, filters.budgetLocal.currency, locale),
+              })
+            : basis!.source === "launch"
+              ? t(locale, "launched at ${price}, over your ${budget}", { price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) })
+              : t(locale, "about ${price} at its official store, over your ${budget}", { price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) });
+      }
       if (!reason && ceiling !== null) {
-        if (basis === null) reason = t(locale, "no US launch price or official-store price to check against your budget — compare local prices yourself");
-        else if (basis.usd > ceiling) reason = t(locale, "about ${price}, not among the cheapest third (up to ${ceiling})", { price: usd(basis.usd), ceiling: usd(ceiling) });
+        if (basis === null) {
+          reason = t(locale, "no US launch price or official-store price to check against your budget — compare local prices yourself");
+          kind = "no-price";
+        } else if (basis.usd > ceiling) {
+          reason = t(locale, "about ${price}, not among the cheapest third (up to ${ceiling})", { price: usd(basis.usd), ceiling: usd(ceiling) });
+          kind = "not-cheap";
+        }
       }
       if (!reason && floor !== null) {
         const overall = scorePhone(phone).overall;
+        kind = "not-decent";
         if (overall === null) reason = t(locale, "no overall score yet, so Basis cannot call it decent");
         else if (overall < floor) reason = t(locale, "overall {score} is in the weakest quarter (below {floor}), so not decent", { score: overall.toFixed(1), floor: floor.toFixed(1) });
       }
-      if (reason) filteredOut.push({ phone, reason });
+      if (reason) filteredOut.push({ phone, reason, kind });
       else if (passesOther(phone, filters, filteredOut, locale)) kept.push(phone);
     }
   }
   return { kept, filteredOut, ceiling, floor };
 }
 
-/** Size and weight limits. Records the reason and returns false when the phone is filtered out. */
+/** IP67, IP68, and IP68 with IP69: dust-tight and rated to survive immersion (lib/rubrics.ts ip-rating levels). */
+const WATERPROOF = new Set(["ip67", "ip68", "ip69"]);
+
+/** Size, weight and water-resistance limits. Records the reason and returns false when the phone is filtered out. */
 function passesOther(phone: PhoneData, filters: MatchFilters, filteredOut: FilteredOut[], locale: Locale) {
   const size = firstNumber(phone.identity.displaySize);
   const weight = firstNumber(phone.identity.weight);
-  if (filters.maxDisplayIn != null && (size ?? 0) > filters.maxDisplayIn) filteredOut.push({ phone, reason: t(locale, "{size}″ screen is bigger than you want", { size: String(size) }) });
-  else if (filters.minDisplayIn != null && (size ?? 99) < filters.minDisplayIn) filteredOut.push({ phone, reason: t(locale, "{size}″ screen is smaller than you want", { size: String(size) }) });
-  else if (filters.maxWeightG != null && (weight ?? 0) > filters.maxWeightG) filteredOut.push({ phone, reason: t(locale, "{weight} g is heavier than you want", { weight: String(weight) }) });
+  if (filters.maxDisplayIn != null && (size ?? 0) > filters.maxDisplayIn)
+    filteredOut.push({ phone, kind: "size", reason: t(locale, "{size}″ screen is bigger than you want", { size: String(size) }) });
+  else if (filters.minDisplayIn != null && (size ?? 99) < filters.minDisplayIn)
+    filteredOut.push({ phone, kind: "size", reason: t(locale, "{size}″ screen is smaller than you want", { size: String(size) }) });
+  else if (filters.maxWeightG != null && (weight ?? 0) > filters.maxWeightG)
+    filteredOut.push({ phone, kind: "weight", reason: t(locale, "{weight} g is heavier than you want", { weight: String(weight) }) });
+  else if (filters.waterproof && !WATERPROOF.has(String(scoreFactor(phone, "ip-rating", 1).counted ? phone.factors["ip-rating"]?.measure : ""))) {
+    const ip = scoreFactor(phone, "ip-rating", 1);
+    filteredOut.push({
+      phone,
+      kind: "water",
+      reason: ip.counted ? t(locale, "rated {rating}, below IP67", { rating: ip.entry!.value }) : t(locale, "IP rating not on file yet, so water resistance is not confirmed"),
+    });
+  }
   else return true;
   return false;
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** The price a budget is checked against for this phone: the same order applyFilters uses. null without a budget or a price. */
+export function budgetCheck(phone: PhoneData, filters: MatchFilters, ctx: MatchContext = DEFAULT_CONTEXT): BudgetCheck | null {
+  if (filters.maxPriceUSD == null) return null;
+  const local = filters.budgetLocal ? storePrice(phone, filters.budgetLocal.currency, ctx) : undefined;
+  if (local) {
+    const rate = ctx.perUSD(local.currency);
+    return { against: "local-store", price: local.price, currency: local.currency, usd: rate ? local.price / rate : Number.NaN, store: local.store };
+  }
+  const basis = priceBasis(phone, ctx);
+  if (!basis) return null;
+  return { against: basis.source === "launch" ? "launch" : "official-store", price: basis.usd, currency: "USD", usd: basis.usd, ...(basis.local ? { store: basis.local.store } : {}) };
+}
 
 export function matchPhones(allPhones: PhoneData[], selection: Selection, filters: MatchFilters = {}, locale: Locale = "en", ctx: MatchContext = DEFAULT_CONTEXT) {
   ensureMarket(allPhones);
@@ -289,7 +360,19 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
     const compromise = [...scored].sort((a, b) => (a.score as number) - (b.score as number) || a.coverage - b.coverage)[0] ?? null;
     // Complete = confident on every selected priority that any phone can be scored on.
     const complete = chosen.length > 0 && lines.every((l) => l.score !== null || unscored.includes(l.id));
-    return { phone, price: priceBasis(phone, ctx), tied: false, fit, exactFit, dataCoverage: wAll ? Math.round((100 * wScored) / wAll) : 0, lines, formula, compromise, complete };
+    return {
+      phone,
+      price: priceBasis(phone, ctx),
+      budget: budgetCheck(phone, filters, ctx),
+      tied: false,
+      fit,
+      exactFit,
+      dataCoverage: wAll ? Math.round((100 * wScored) / wAll) : 0,
+      lines,
+      formula,
+      compromise,
+      complete,
+    };
   });
   // Equal rounded % are common (two phones at 95%): order by the unrounded fit, then evidence, then the lower price
   // (when both are known), then name, so the order never depends on the order of the data files.

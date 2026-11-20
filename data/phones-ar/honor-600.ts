@@ -300,4 +300,6 @@ export const text: PhoneTextAr = {
     "تذكر صفحة منتج Honor سطوعًا ذروة HDR قدره 8000 nits؛ ويوضح هامشها أن الرقم من مختبرات Honor ولا ينطبق إلا في سيناريوهات معينة، ولا تذكر ورقة المواصفات سطوعًا؛ قُرئت في 2026-11-06.",
   "Honor's product page lists 8000 nits HDR peak brightness (Honor Labs data, only in certain scenarios; the spec sheet gives no brightness), but that is far above Basis's 4,500-nit scale, so it is not scored; read 2026-11-06.":
     "تذكر صفحة منتج Honor سطوعًا ذروة HDR قدره 8000 nits (بيانات مختبرات Honor وفي سيناريوهات معينة فقط، ولا تذكر ورقة المواصفات سطوعًا)، لكنه يفوق بكثير مقياس Basis البالغ 4,500 nits، لذا لا يُحتسب؛ قُرئت في 2026-11-06.",
+  "Data pending":
+    "بانتظار البيانات",
 };
