@@ -131,7 +131,7 @@ To reproduce: `npm run personas -- --json out.json`.
 | Heat and lag | "overheats when charging", "heats up in the sun", "البطارية بتسخن", "no games… must not lag" all gave Gaming 3 | Heat or cross-clause lag count for Gaming only when a game is named and not negated or played down; "no games" is a negation |
 | Arabic formula | Forced LTR scrambled the Arabic words on /ar/find-my-phone/ | Follows the page direction in an isolated run |
 
-Persona results after round 1: unchanged winners in every run except the summary tie above; 0 budget violations; nothing left un-understood.
+Persona results after round 1: no persona's winner or priorities changed; the earlier win count (Xiaomi 17 Ultra 9, OnePlus 15 7) was taken before the gamer's "doesn't lag" fix and is corrected to 8 each above; 0 budget violations; every persona understood.
 
 ## Changes made on this branch (no weight, rubric, score or ranking rule changed)
 
