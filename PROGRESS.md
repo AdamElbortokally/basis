@@ -111,20 +111,18 @@ All three builders were stopped by the account's 5-hour usage limit (three times
 ### Open issues
 
 - **Adam's decisions:** the waterproof (IP67) filter; a phone may win on a provisional score (SCORING-V2 §4b vs CLAUDE.md, proposal B); proposals A, C–F in the personas report (show "Among phones at its price" in Find my phone answers, a just-over-budget band for converted prices, prices for the 8 unpriced phones and more Egyptian store pages); the typeface recommendation; Product JSON-LD `offers`.
-- Negations that come after the word ("camera isn't important to me", "waterproof is not needed") still count as asks, for every priority; "occasional games" isn't read as played down (`lib/understand.ts`).
-- The Arabic not-found page is marked English and has no side menu. Fix: take the side menu's language label from `useLocale()` instead of the address, then give the 404 frame the full shell again.
-- Phone pages on phones: an empty gap of about 175px between the radar chart and the drawing, and the top section is now longer (about 1,700px).
-- Plex Serif italic (about 50 KB) loads on every page and no tested page uses it; Arabic pages load 21 font files.
-- Find my phone reason-line colours are hard-coded instead of theme tokens.
-- Library card links use an `aria-label` that hides price and scores from screen readers.
 - Home performance (65 local, 75 live): render-blocking CSS and the tour's JavaScript.
+- The not-found page has no side menu (it offers five ways out in both languages instead); a full menu needs the side menu to stop reading the address for its language link.
+- Arabic fonts: measured on 8 Arabic pages, every loaded Plex Sans Arabic weight is in use (200–1,805 elements each), so nothing was trimmed; only Noto Naskh 400 is nearly unused (14 elements).
 - Moto G 2026 has no video evidence; a native Arabic speaker should review the new Arabic.
+
+**Fixed on 21–22 Nov (follow-up to the open issues):** negations after the word ("camera isn't important", "waterproof is not needed", Arabic "مش ضروري") and "occasional games"; the Arabic not-found page is Arabic and right-to-left on /ar/ addresses with the Arabic message first; the empty band between the radar and the drawing on phones (about 170px to 95px); Plex Serif italic no longer downloaded (phone page fonts 169 KB to 101 KB, home 223 KB to 170 KB); Find my phone reason dots use theme tokens; library card links are named by their visible text. Checks: full build, understand and scenario tests, page-check (Paper/Dark/Navy, 390/1440, 12 pages), axe 0 violations at any level on 6 pages in Paper and Navy.
 
 ### Next steps
 
 1. Merge PR #65 (Next.js 16.4.6) first, then #62 if wanted, then the integration PR. No changelog entry is needed: no score changed.
 2. Decide the open questions above, starting with Egyptian prices: they decide whether Find my phone is useful to Egyptian budget buyers at all.
-3. Next orchestration: the trailing-negation fix, the 404 side menu, the phone-page gap and the font trimming.
+3. Next orchestration: home performance, the 404 side menu, and Egyptian store prices (data work under the evidence rules).
 
 ### Related pull requests
 
