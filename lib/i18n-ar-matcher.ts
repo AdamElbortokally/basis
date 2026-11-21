@@ -29,4 +29,5 @@ export const AR_MATCHER: Record<string, string> = {
   "rated {rating}, below IP67": "مصنّف {rating}، أقل من IP67",
   "IP rating not on file yet, so water resistance is not confirmed": "لا يوجد تصنيف IP مسجّل بعد، لذا مقاومة الماء غير مؤكدة",
   "IP67 or better": "IP67 أو أفضل",
+  "not a filter: if water matters, say “waterproof” and Basis keeps only phones rated IP67 or better": "ليس شرطًا: إن كانت مقاومة الماء مهمة فاكتب «ضد المية» ليُبقي Basis الهواتف المصنّفة IP67 أو أفضل فقط",
 };
