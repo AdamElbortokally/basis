@@ -8,7 +8,7 @@
 //
 // Usage:
 //   node scripts/qa/page-check.mjs --base http://localhost:4173 --widths 390,820,1440 --theme light|dark|navy \
-//     [--shots out-dir] [--locale-country EG] [--max-height 3200] /path/ /other/path/ ...
+//     [--shots out-dir] [--locale-country EG] [--max-height 3200] [--probe "<js expression>"] /path/ /other/path/ ...
 // Serve a build first, e.g. `npx --yes serve out -l 4173` (pick a free port), or point --base at the live site.
 // Exit code is 1 when any page overflows, logs an error or a request fails (4xx/5xx), else 0.
 import { spawn } from "node:child_process";
@@ -30,6 +30,7 @@ const theme = opt("theme", "light");
 const shotsDir = opt("shots", null);
 const country = opt("locale-country", null);
 const maxHeight = Number(opt("max-height", "3200"));
+const extraProbe = opt("probe", null); // a JS expression run on every page; its JSON result is printed
 const paths = args.length ? args : ["/"];
 if (!["light", "dark", "navy"].includes(theme)) throw new Error("--theme must be light, dark or navy");
 if (shotsDir) mkdirSync(shotsDir, { recursive: true });
@@ -112,6 +113,10 @@ for (const path of paths) {
         (probe.theme !== theme ? `  (page theme: ${probe.theme})` : "") +
         (probe.mode ? `  tour=${probe.mode}` : ""),
     );
+    if (extraProbe) {
+      const r = await send("Runtime.evaluate", { expression: extraProbe, returnByValue: true });
+      console.log(`     probe: ${JSON.stringify(r.result.value ?? r.exceptionDetails?.text ?? null)}`);
+    }
     if (shotsDir) {
       const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: Math.min(probe.h, maxHeight), scale: 1 } });
       writeFileSync(join(shotsDir, `${path.replace(/\/+/g, "_").replace(/^_|_$/g, "") || "home"}-${w}-${theme}.png`), Buffer.from(shot.data, "base64"));
