@@ -7,8 +7,12 @@ import { Tip } from "./Tip.tsx";
 export function Term({ id, locale, children }: { id: string; locale: Locale; children?: ReactNode }) {
   const g = glossaryById[id];
   if (!g) return <>{children}</>;
+  // The definition is in the button's name, so a screen reader hears it on focus without opening the tip;
+  // the name starts with the visible word, as WCAG 2.5.3 asks.
+  const label = children ?? g.term;
+  const spoken = typeof label === "string" ? `${label}: ${t(locale, g.definition)}` : undefined;
   return (
-    <Tip label={children ?? g.term} title={g.full ? `${g.term} — ${t(locale, g.full)}` : g.term}>
+    <Tip label={label} ariaLabel={spoken} title={g.full ? `${g.term} — ${t(locale, g.full)}` : g.term}>
       {t(locale, g.definition)} <em>{t(locale, "Why you care:")}</em> {t(locale, g.whyYouCare)}
       <br />
       <a href={href(locale, `/glossary/#${g.id}`)}>{t(locale, "Open in glossary")}</a>

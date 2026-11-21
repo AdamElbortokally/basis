@@ -19,7 +19,7 @@ export function GlossaryView({ locale }: { locale: Locale }) {
           {t(locale, "Each term has a short definition and the practical reason it matters. Across the site, these terms open as tooltips when you tap them.")}
         </p>
       </section>
-      <section className="section-shell" style={{ paddingBottom: 80 }}>
+      <section className="section-shell page-end">
         <div className="glossary-list">
           {glossary.map((g) => (
             <article key={g.id} id={g.id}>

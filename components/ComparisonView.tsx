@@ -7,6 +7,7 @@ import { EvidenceBar } from "./EvidenceBar.tsx";
 import { Fingerprint } from "./Fingerprint.tsx";
 import { PhoneIllustration } from "./PhoneIllustration.tsx";
 import { Price } from "./Price.tsx";
+import { TermText } from "./Term.tsx";
 import { compare } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { basisNote, factorName, groupName, scaleLabel } from "../lib/labels.ts";
@@ -24,8 +25,18 @@ function specUnion(a: PhoneData, b: PhoneData) {
   }
   for (const r of b.specs) {
     const i = seen.get(key(r.group, r.label));
-    if (i !== undefined) rows[i].b = r.value;
-    else rows.push({ group: r.group, label: r.label, a: "—", b: r.value });
+    if (i !== undefined) {
+      rows[i].b = r.value;
+      continue;
+    }
+    // A row only the second phone lists goes after the last row of its own group, not at the end of the table.
+    let at = -1;
+    rows.forEach((x, j) => x.group.toLowerCase() === r.group.toLowerCase() && (at = j));
+    const row = { group: r.group, label: r.label, a: "—", b: r.value };
+    if (at < 0) rows.push(row);
+    else rows.splice(at + 1, 0, row);
+    seen.forEach((j, k) => j > at && at >= 0 && seen.set(k, j + 1));
+    seen.set(key(r.group, r.label), at < 0 ? rows.length - 1 : at + 1);
   }
   return rows;
 }
@@ -173,7 +184,9 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                 ) : null}
                 <details className="sv-why">
                   <summary>{t(locale, "Why?")}</summary>
-                  <p>{q.verdict}</p>
+                  <p>
+                    <TermText text={q.verdict} locale={locale} />
+                  </p>
                   <div className="duel">
                     {(["a", "b"] as const).map((side) => {
                       const g = q[side];
@@ -193,12 +206,12 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                             <ul>
                               {why.map((e) => (
                                 <li key={e.name}>
-                                  {t(locale, "Ahead on {factor}:", { factor: locale === "en" ? e.name.toLowerCase() : e.name })} {side === "a" ? e.a : e.b}
+                                  <TermText locale={locale} text={t(locale, "Ahead on {factor}: {value} · the {other}: {otherValue}", { factor: locale === "en" ? e.name.toLowerCase() : e.name, value: side === "a" ? e.a : e.b, other: side === "a" ? B : A, otherValue: side === "a" ? e.b : e.a })} />
                                 </li>
                               ))}
                               {behind.map((e) => (
                                 <li key={e.name}>
-                                  {t(locale, "Behind on {factor}:", { factor: locale === "en" ? e.name.toLowerCase() : e.name })} {side === "a" ? e.a : e.b}
+                                  <TermText locale={locale} text={t(locale, "Behind on {factor}: {value} · the {other}: {otherValue}", { factor: locale === "en" ? e.name.toLowerCase() : e.name, value: side === "a" ? e.a : e.b, other: side === "a" ? B : A, otherValue: side === "a" ? e.b : e.a })} />
                                 </li>
                               ))}
                             </ul>
