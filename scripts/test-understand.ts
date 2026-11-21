@@ -177,6 +177,14 @@ for (const ex of EXAMPLES_AR) assert.equal(understand(ex, "ar").empty, false, `A
   assert.equal(understand("mostly reading, no games, and it must not lag").selection.gaming, undefined, "a negated game does not make lag a gaming complaint");
   assert.equal(understand("I sometimes play games, it must not lag").selection.gaming, 1, "a played-down game stays Nice to have");
   assert.equal(understand("I play PUBG every day and my phone overheats").selection.gaming, 3, "heat with a real game still counts");
+  // Negations after the word count like negations before it, for priorities and the IP67 limit alike.
+  for (const s of ["camera isn't important to me", "a great camera is not needed", "not bothered about the camera"])
+    assert.equal(understand(s).selection.photography, undefined, `trailing negation: ${s}`);
+  for (const s of ["water resistance isn't important to me", "not bothered about water resistance", "waterproof is not needed"])
+    assert.equal(understand(s).filters.waterproof, undefined, `trailing negation: ${s}`);
+  assert.equal(understand("الكاميرا مش ضرورية", "ar").selection.photography, undefined);
+  assert.equal(understand("battery matters most, camera isn't important").selection.battery, 3, "the other clause still counts");
+  assert.equal(understand("occasional games, but the main thing is it shouldn't lag").selection.gaming, 1, "occasional games stay Nice to have");
   // A dirham budget says it is compared with US launch prices only.
   assert.ok(understand("under 2000 AED").notes.some((n) => /tracks no store prices/.test(n.text)));
 }

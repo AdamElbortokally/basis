@@ -156,7 +156,7 @@ const STRONG = [
   "أساسي", "اساسي", "لازم", "أحسن", "احسن", "أفضل", "افضل", "دايما", "دايمًا", "كل يوم", "كتير", "أوي", "اوي", "بالذات", "كثيرا", "وايد",
 ];
 const WEAK = [
-  "sometimes", "occasionally", "a bit", "a little", "bit of", "some", "casual", "casually", "light use", "light gaming", "nice to have",
+  "sometimes", "occasionally", "occasional", "now and then", "once in a while", "a bit", "a little", "bit of", "some", "casual", "casually", "light use", "light gaming", "nice to have",
   "not much", "rarely", "maybe", "bonus", "decent", "okay", "ok", "احيانا", "أحيانا", "أحيانًا", "شوية", "شويه", "مش كتير", "عادي",
 ];
 const NEGATIVE = [
@@ -164,6 +164,10 @@ const NEGATIVE = [
   "dont play", "not into", "not a gamer", "not interested", "doesn't matter", "doesnt matter", "مش مهم", "مش فارق", "مش فارقة",
   "مش بلعب", "مابلعبش", "مش مهتم", "لا يهمني", "مش محتاج", "ملوش لازمة", "no games", "no gaming", "without games", "not for games",
   "not for gaming", "مفيش ألعاب", "بدون ألعاب", "مش للألعاب",
+  // Negations that follow the word ("camera isn't important to me", "waterproof is not needed").
+  "isn't important", "isnt important", "is not important", "aren't important", "not needed", "isn't needed", "isnt needed",
+  "not necessary", "isn't necessary", "unnecessary", "not bothered", "not a priority", "isn't a priority", "not a must",
+  "مش ضروري", "مش ضرورية", "غير مهم", "غير مهمة", "غير ضروري", "مو مهم", "مو ضروري", "لا أحتاج", "لا احتاج", "ما احتاج", "ماحتاج",
 ];
 
 const BRANDS: Record<string, string[]> = {
