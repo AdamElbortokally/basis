@@ -2,7 +2,7 @@
 // Uses only computed scores and the factor values on file — never adds claims of its own.
 // answerText() builds every sentence of the Find my phone answer card, so the card (components/AnswerCard.tsx) and the
 // synthetic-customer report (scripts/personas.ts) show exactly the same words.
-import { t, type Locale } from "./i18n.ts";
+import { msg, t, type Locale } from "./i18n.ts";
 import { basisNote } from "./labels.ts";
 import type { MatchFilters, MatchResult, matchPhones } from "./matcher.ts";
 import { fullName } from "./names.ts";
@@ -48,7 +48,26 @@ function budgetLines(result: MatchOutcome, filters: MatchFilters, locale: Locale
   const b = best.budget;
   if (b.against === "local-store")
     lines.push({ kind: "budget", text: t(locale, "Checked against its current price at {store}: {price}.", { store: t(locale, b.store ?? ""), price: money(b.price, b.currency, locale) }) });
-  else if (b.against === "launch") {
+  else if (b.against === "converted-launch" || b.against === "official-store") {
+    // Not a US price at all: an official launch price from another country, or another country's store price, converted.
+    const rate = rateFor(local.currency);
+    const vars = {
+      country,
+      budget,
+      original: `${b.original!.amount.toLocaleString("en-US")} ${b.original!.currency}`,
+      store: t(locale, b.store ?? ""),
+      usd: money(b.usd, "USD"),
+      local: rate ? money(b.usd * rate.perUSD, local.currency, locale) : "",
+      asOf: rate?.asOf ?? "",
+    };
+    lines.push({
+      kind: "budget",
+      text:
+        b.against === "converted-launch"
+          ? t(locale, "Basis tracks no official-store price in {country} for this phone and it had no US launch, so your {budget} was compared with its official launch price in another country, {original}, converted to {usd} (about {local} at the {asOf} rate). Prices in {country} are often higher, so check before you buy.", vars)
+          : t(locale, "Basis tracks no official-store price in {country} for this phone, so your {budget} was compared with its price at {store}, {original}, converted to {usd} (about {local} at the {asOf} rate). Prices in {country} are often higher, so check before you buy.", vars),
+    });
+  } else if (b.against === "launch") {
     const rate = rateFor(local.currency);
     lines.push({
       kind: "budget",
@@ -63,17 +82,19 @@ function budgetLines(result: MatchOutcome, filters: MatchFilters, locale: Locale
         : t(locale, "Basis tracks no official-store price in {country} for this phone, so your {budget} was compared with its US launch price, {usd}.", { country, budget, usd: money(b.usd, "USD") }),
     });
   }
-  const atStore = result.ranked.filter((r) => r.budget?.against === "local-store").length;
-  const converted = result.ranked.length - atStore;
-  if (result.ranked.length > 1 && converted > 0)
+  // Each kind counted on its own: a converted launch price from Malaysia is not a US launch price.
+  const count = (k: string) => result.ranked.filter((r) => r.budget?.against === k).length;
+  const parts = [
+    [count("local-store"), msg("{n} against an official-store price in {country}")],
+    [count("launch"), msg("{n} against the US launch price")],
+    [count("converted-launch"), msg("{n} against an official launch price from another country, converted")],
+    [count("official-store"), msg("{n} against an official-store price in another country, converted")],
+  ] as const;
+  const shown = parts.filter(([n]) => n > 0).map(([n, en]) => t(locale, en, { n, country }));
+  if (result.ranked.length > 1 && count("local-store") < result.ranked.length)
     lines.push({
       kind: "budget-mix",
-      text: t(locale, "Of the {n} phones within your budget, the number checked against an official-store price in {country}: {atStore}; against a converted US launch price: {converted}.", {
-        n: result.ranked.length,
-        atStore,
-        country,
-        converted,
-      }),
+      text: t(locale, "Of the {n} phones within your budget, the price checked was: {parts}.", { n: result.ranked.length, parts: shown.join(locale === "ar" ? "؛ " : "; ") }),
     });
   return lines;
 }

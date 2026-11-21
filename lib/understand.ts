@@ -103,7 +103,7 @@ const PAINS: { id: PriorityId; phrases: string[] }[] = [
       "الصور ضلمة", "الصور مش واضحة", "مهزوزة",
     ],
   },
-  { id: "gaming", phrases: ["lags in games", "frame drops", "fps drops", "overheats when gaming", "gets hot gaming", "stutters", "overheat", "overheats", "overheating", "heats up", "بيهنج في الألعاب", "بيسخن", "يسخن", "تسخن", "ميسخنش", "بيقطع في اللعب"] },
+  { id: "gaming", phrases: ["lags in games", "frame drops", "fps drops", "overheats when gaming", "gets hot gaming", "stutters", "بيهنج في الألعاب", "بيسخن في الألعاب", "بيقطع في اللعب"] },
   {
     id: "productivity",
     phrases: [
@@ -113,6 +113,23 @@ const PAINS: { id: PriorityId; phrases: string[] }[] = [
   },
   { id: "travel", phrases: ["no signal abroad", "roaming is expensive", "need a local sim", "swap sims"] },
 ];
+
+/**
+ * Heat on its own says nothing about games: phones heat up charging, in the sun or filming. It is a gaming
+ * complaint only when the request names a game it does not negate or play down ("I play PUBG and it overheats").
+ */
+const HEAT = ["overheat", "overheats", "overheating", "heats up", "gets hot", "بيسخن", "يسخن", "تسخن", "ميسخنش", "سخونة"];
+/** Lag words that count for gaming across clauses when a game is named. */
+const LAG = /^(lag|lags|lagging|يهنج|ميهنجش|يعلق|بيعلق)$/;
+
+/** Explicit protection asks: a hard limit on the maker's IP rating. */
+const WATER_HARD = [
+  "waterproof", "water proof", "water resistant", "water-resistant", "water resistance", "dustproof", "dust proof", "dust resistant", "rainproof",
+  "rugged", "ip67", "ip68", "ip69", "ضد المية", "ضد الميه", "ضد الماء", "مقاوم للماء", "مقاوم للمية", "مقاومة الماء", "مقاوم للمياه", "ضد الغبار",
+  "ضد التراب", "مقاوم للغبار",
+];
+/** Places and weather: worth a hint, never an exclusion. */
+const WATER_SOFT = ["pool", "beach", "rain", "swimming", "underwater", "dust", "sand", "المطر", "البحر", "التراب", "الغبار", "تحت الماء", "تحت المية", "سباحة"];
 
 /** Who the phone is for → sensible starting priorities. Each is shown to the visitor and can be changed. */
 const PERSONAS: { words: string[]; label: string; set: Partial<Record<PriorityId, number>>; size?: "big" | "compact" }[] = [
@@ -145,7 +162,8 @@ const WEAK = [
 const NEGATIVE = [
   "don't care", "dont care", "do not care", "not important", "never", "no need", "don't need", "dont need", "don't play",
   "dont play", "not into", "not a gamer", "not interested", "doesn't matter", "doesnt matter", "مش مهم", "مش فارق", "مش فارقة",
-  "مش بلعب", "مابلعبش", "مش مهتم", "لا يهمني", "مش محتاج", "ملوش لازمة",
+  "مش بلعب", "مابلعبش", "مش مهتم", "لا يهمني", "مش محتاج", "ملوش لازمة", "no games", "no gaming", "without games", "not for games",
+  "not for gaming", "مفيش ألعاب", "بدون ألعاب", "مش للألعاب",
 ];
 
 const BRANDS: Record<string, string[]> = {
@@ -296,14 +314,18 @@ export function understand(input: string, locale: Locale = "en"): Understood {
     const c = clause.replace(/^(i|i'm|im|my|and|also|but|أنا|انا)\s+/, "").trim();
     return c.length <= 42 ? c : hit;
   };
+  // A game the request really asks about: named in a clause that neither negates it nor plays it down.
+  const gameNamed = clauses(text).some((c) => findAny(c, KEYWORDS.gaming) && !findAny(c, NEGATIVE) && !(findAny(c, WEAK) && !findAny(c, STRONG)));
   for (const clause of clauses(text)) {
     const neg = findAny(clause, NEGATIVE);
+    const heat = findAny(clause, HEAT);
+    if (heat && !neg && gameNamed) raise("gaming", 3, quote(clause, heat), q(locale, heat));
     for (const pain of PAINS) {
       const hit = findAny(clause, pain.phrases);
       // "slow" on its own is only a productivity complaint when no game is mentioned in the same clause.
       if (!hit || neg) continue;
       // Lag in a request that names a game ("I play PUBG, it must not lag") is a gaming complaint, even in another clause.
-      if (pain.id === "productivity" && (findAny(clause, KEYWORDS.gaming) || (/^(lag|lags|lagging|يهنج|ميهنجش|يعلق|بيعلق)$/.test(hit) && findAny(lower, KEYWORDS.gaming)))) raise("gaming", 3, quote(clause, hit), q(locale, hit));
+      if (pain.id === "productivity" && (findAny(clause, KEYWORDS.gaming) || (LAG.test(hit) && gameNamed))) raise("gaming", 3, quote(clause, hit), q(locale, hit));
       else raise(pain.id, 3, quote(clause, hit), `${q(locale, hit)} (${T("a problem you want fixed")})`);
     }
     for (const id of Object.keys(KEYWORDS) as PriorityId[]) {
@@ -382,15 +404,20 @@ export function understand(input: string, locale: Locale = "en"): Understood {
   }
 
   // Water and dust: a hard limit on the maker's IP rating, IP67 or better.
-  const water = findAny(lower, [
-    "waterproof", "water proof", "water resistant", "water-resistant", "water resistance", "ip67", "ip68", "ip69", "rainproof", "rain", "underwater",
-    "swimming", "pool", "beach", "dust", "dustproof", "dust proof", "rugged", "ضد المية", "ضد الميه", "ضد الماء", "مقاوم للماء", "مقاوم للمية",
-    "مقاومة الماء", "مقاوم للمياه", "تحت الماء", "تحت المية", "المطر", "ضد التراب", "ضد الغبار", "التراب", "الغبار",
-  ]);
+  // Only words that ask for protection set it; places and weather ("pool", "beach", "rain") only get a hint, and a
+  // negated clause ("I don't need waterproof") sets nothing.
+  let water: string | null = null;
+  let waterHint: string | null = null;
+  for (const clause of clauses(text)) {
+    if (findAny(clause, NEGATIVE)) continue;
+    water ??= findAny(clause, WATER_HARD);
+    waterHint ??= findAny(clause, WATER_SOFT);
+  }
   if (water) {
     filters.waterproof = true;
     notes.push({ kind: "filter", text: `${q(locale, water)} → ${T("only phones the maker rates IP67 or better: dust-tight and rated to survive a dunk in water")}` });
-  }
+  } else if (waterHint)
+    notes.push({ kind: "info", text: `${q(locale, waterHint)} → ${T("not a filter: if water matters, say “waterproof” and Basis keeps only phones rated IP67 or better")}` });
 
   // "Best money can buy" means price is no object.
   const noLimit =
@@ -414,7 +441,7 @@ export function understand(input: string, locale: Locale = "en"): Understood {
       kind: "filter",
       text:
         budget.currency === "USD" || !fx
-          ? `${q(locale, budget.original)} → ${T("up to ${usd}: the US launch price, or for a phone without one its official-store price converted", { usd: budget.usd })}`
+          ? `${q(locale, budget.original)} → ${T("up to ${usd}: the US launch price; for a phone with no US launch, its official launch price elsewhere or its official-store price, converted", { usd: budget.usd })}`
           : budget.currency === "AED"
             ? // Basis reads store prices only in Egypt and Saudi Arabia, so a dirham budget is only ever a converted dollar figure.
               `${q(locale, budget.original)} → ${T("about ${usd} ({currency} at {rate}/$, {asOf}), compared with US launch prices: Basis tracks no store prices in {currency}.", {

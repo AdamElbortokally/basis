@@ -116,11 +116,14 @@ export interface FilteredOut {
 
 /**
  * What a budget was compared with for one phone: "local-store" is the official-store price in the budget's own
- * currency (pounds or riyals), "launch" the US launch price (a converted official launch price counts), and
- * "official-store" an official-store price in another currency converted to dollars at the dated rate.
+ * currency (pounds or riyals); "launch" the US launch price; "converted-launch" an official launch price from another
+ * country (pricing.converted, e.g. RM1,999) converted to dollars; "official-store" an official-store price in another
+ * currency converted to dollars at the dated rate.
  */
 export interface BudgetCheck {
-  against: "local-store" | "launch" | "official-store";
+  against: "local-store" | "launch" | "converted-launch" | "official-store";
+  /** For "converted-launch": the official launch price as announced; for "official-store": the store's own figure. */
+  original?: { amount: number; currency: string };
   /** The price compared, in `currency`: the store's own figure for "local-store", dollars otherwise. */
   price: number;
   currency: "USD" | "EGP" | "SAR";
@@ -254,8 +257,18 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}, lo
       } else if (filters.maxPriceUSD != null && basis!.usd > filters.maxPriceUSD) {
         // A budget typed in pounds or riyals is answered in pounds or riyals: the converted launch price beside the budget as typed.
         const rate = filters.budgetLocal ? ctx.perUSD(filters.budgetLocal.currency) : null;
+        const conv = basis!.source === "launch" ? phone.pricing.converted : undefined;
+        const launch = conv ? `${conv.amount.toLocaleString("en-US")} ${conv.currency}` : "";
         reason =
-          basis!.source === "launch" && filters.budgetLocal && rate
+          conv && filters.budgetLocal && rate
+            ? t(locale, "official launch price {launch} in another country, about {local}, over your {budget}", {
+                launch,
+                local: money(basis!.usd * rate, filters.budgetLocal.currency, locale),
+                budget: money(filters.budgetLocal.amount, filters.budgetLocal.currency, locale),
+              })
+            : conv
+              ? t(locale, "official launch price {launch} in another country, about ${price}, over your ${budget}", { launch, price: usd(basis!.usd), budget: usd(filters.maxPriceUSD) })
+              : basis!.source === "launch" && filters.budgetLocal && rate
             ? t(locale, "US launch price ${price} (about {local}), over your {budget}", {
                 price: usd(basis!.usd),
                 local: money(basis!.usd * rate, filters.budgetLocal.currency, locale),
@@ -324,7 +337,11 @@ export function budgetCheck(phone: PhoneData, filters: MatchFilters, ctx: MatchC
   }
   const basis = priceBasis(phone, ctx);
   if (!basis) return null;
-  return { against: basis.source === "launch" ? "launch" : "official-store", price: basis.usd, currency: "USD", usd: basis.usd, ...(basis.local ? { store: basis.local.store } : {}) };
+  if (basis.source === "official-store" && basis.local)
+    return { against: "official-store", price: basis.usd, currency: "USD", usd: basis.usd, store: basis.local.store, original: { amount: basis.local.price, currency: basis.local.currency } };
+  const conv = phone.pricing.converted;
+  if (conv) return { against: "converted-launch", price: basis.usd, currency: "USD", usd: basis.usd, original: { amount: conv.amount, currency: conv.currency } };
+  return { against: "launch", price: basis.usd, currency: "USD", usd: basis.usd };
 }
 
 export function matchPhones(allPhones: PhoneData[], selection: Selection, filters: MatchFilters = {}, locale: Locale = "en", ctx: MatchContext = DEFAULT_CONTEXT) {

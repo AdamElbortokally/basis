@@ -27,7 +27,11 @@ export function FindMyPhoneView({ locale }: { locale: Locale }) {
         <div className="matcher-inner section-shell">
           <div className="matcher-intro">
             <h2 id="matcher-title">{t(locale, "The formula")}</h2>
-            <p dir="ltr">{t(locale, "fit % = Σ(weight × priority score) ÷ (10 × Σ weight)")}</p>
+            {/* The formula is a sentence in the page language: in Arabic its words, brackets and symbols read right to left.
+                An isolated run keeps it from mixing with the text around it; forcing LTR scrambled the Arabic words. */}
+            <p>
+              <bdi>{t(locale, "fit % = Σ(weight × priority score) ÷ (10 × Σ weight)")}</bdi>
+            </p>
             <p>{t(locale, "Most important = 3 · Important = 2 · Nice to have = 1 · Off = 0")}</p>
             <p>
               {t(

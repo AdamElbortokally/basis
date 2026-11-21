@@ -6,7 +6,7 @@
 // never turn this file into a trap.
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
-import { DEFAULT_CONTEXT, cheapCeilingUSD, decentFloor, firstNumber, matchPhones, priceBasis } from "../lib/matcher.ts";
+import { DEFAULT_CONTEXT, budgetCheck, cheapCeilingUSD, decentFloor, firstNumber, matchPhones, priceBasis } from "../lib/matcher.ts";
 import type { MatchContext, MatchFilters } from "../lib/matcher.ts";
 import { rankScore, scoreFactor, scorePhone } from "../lib/scoring.ts";
 import { understand } from "../lib/understand.ts";
@@ -214,6 +214,40 @@ for (const s of scenarios) {
       assert.doesNotMatch(r.detail, /isn't counted/, `${p.identity.slug} ${r.id}: a provisional area is counted, pulled towards the typical phone`);
       if (r.thin && !r.scoreText.startsWith("provisional")) assert.match(r.scoreText, /based on \d of \d factors/);
     }
+}
+
+// Review round 1: an official launch price from another country, converted, is never called a "US launch price",
+// and the budget split counts each kind of price on its own.
+{
+  for (const p of phones) {
+    const b = budgetCheck(p, { maxPriceUSD: 5000, budgetLocal: { amount: 1_000_000, currency: "SAR" } });
+    if (p.pricing.converted && b && b.against !== "local-store") assert.equal(b.against, "converted-launch", `${p.identity.slug}: a converted launch price has its own kind`);
+    if (!p.pricing.converted && b?.against === "converted-launch") assert.fail(`${p.identity.slug}: only pricing.converted is a converted launch`);
+  }
+  for (const [text, locale] of [["ابي جوال كاميرته قوية وبطاريته تطول، ميزانيتي 2000 ريال", "ar"], ["camera under 20000 EGP", "en"], ["camera under 20000 EGP", "ar"], ["camera under $400", "en"]] as const) {
+    const r = run(text, locale);
+    const t = answerText(r, r.selection, r.filters, {}, locale)!;
+    const best = r.ranked[0];
+    if (best.budget?.against === "converted-launch") {
+      const line = t.notes.find((n) => n.kind === "budget");
+      if (r.filters.budgetLocal) {
+        assert.ok(line, `${text}: the converted price is explained`);
+        assert.doesNotMatch(line!.text, /US launch price|الإطلاق الأمريكي/, `${text}: a converted launch price is not a US launch price`);
+        assert.ok(line!.text.includes(best.phone.pricing.converted!.currency), `${text}: the original currency is named`);
+      }
+    }
+    for (const f of r.filteredOut.filter((f) => f.kind === "over-budget" && f.phone.pricing.converted))
+      assert.doesNotMatch(f.reason, /US launch price|launched at|الإطلاق الأمريكي|طُرح بسعر/, `${text}: ${f.phone.identity.slug} reason calls a converted price a US launch price`);
+    const mix = t.notes.find((n) => n.kind === "budget-mix");
+    if (mix) {
+      const counted = [...mix.text.matchAll(/(?:^|[:;؛،]\s*)(\d+) /g)].map((m) => Number(m[1])).reduce((a, b) => a + b, 0);
+      assert.equal(counted, r.ranked.length, `${text}: every ranked phone is counted under exactly one kind of price`);
+    }
+  }
+  const gulf = run("ابي جوال كاميرته قوية وبطاريته تطول، ميزانيتي 2000 ريال", "ar");
+  const redmi = gulf.ranked.find((r) => r.phone.identity.slug === "redmi-note-17-pro-max");
+  assert.ok(redmi, "the reviewer's case is within a 2,000 SAR budget");
+  assert.equal(redmi!.budget?.against, "converted-launch", "the reviewer's case: RM1,999 converted, not a US launch price");
 }
 
 const ceiling = cheapCeilingUSD(phones) as number;

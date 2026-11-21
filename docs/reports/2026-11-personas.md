@@ -47,7 +47,7 @@ To reproduce: `npm run personas -- --json out.json`.
 | Parent, first phone | value 2, battery 2, cheapest third | Redmi Note 17 Pro Max (69%) | "tough" ignored |
 | Senior (EN and AR) | battery, productivity, value; screen ≥ 6.7″ | OnePlus 15 (80%) | Was two size notes that disagreed (6.5″ and 6.7″); now one |
 | 15,000 EGP, "best phone" | all-rounder ≤ $279 | Galaxy A17 5G (**18%**) | Every area shown 0.4–2.5/10 |
-| 25,000 EGP camera + battery (EN and AR) | photo 2, battery 2 ≤ $465 | Redmi Note 15 5G (30%) | 5 ranked, all checked against converted US prices |
+| 25,000 EGP camera + battery (EN and AR) | photo 2, battery 2 ≤ $465 | Redmi Note 15 5G (30%) | 5 ranked, all checked against a dollar price converted to pounds (US launch prices, plus the Redmi Note 15 5G at its UK launch price) |
 | 1,500 SAR | all-rounder ≤ $400 | Redmi Note 15 5G (27%) | |
 | TikTok creator | photo 3, video 3 | iPhone 18 Pro (90%) | "selfie" never isolated (no front-camera data) |
 | Work | productivity 3, battery 2 | OPPO Find X10 Pro Max (76%) | |
@@ -68,7 +68,7 @@ To reproduce: `npm run personas -- --json out.json`.
 | English camera + battery, 2,000 SAR | photo 3, battery 2 | Nothing Phone (4a) Pro (47%, **evidence 40%**) | Wins on a provisional camera score |
 | Slider runs | photography / video / gaming / battery / productivity / travel / value / all | Xiaomi 17 Ultra / iPhone 18 Pro / OnePlus 15 / OPPO X10 Pro Max / Xiaomi 17 Ultra / Pixel 11 Pro Fold / OnePlus 15 (100%) / Xiaomi 17 Ultra | |
 
-**Who wins.** Across the 44 runs, #1 is Xiaomi 17 Ultra in 9, OPPO Find X10 Pro Max in 8, OnePlus 15 in 7, then Galaxy A17 5G, Redmi Note 17 Pro Max, Redmi Note 15 5G and iPhone 18 Pro in 4 each.
+**Who wins.** Across the 44 runs, #1 is OnePlus 15, OPPO Find X10 Pro Max and Xiaomi 17 Ultra in 8 each, then Galaxy A17 5G, Redmi Note 17 Pro Max, Redmi Note 15 5G and iPhone 18 Pro in 4 each.
 
 **Who never appears.** 22 of 47 phones are never in any top 3, including:
 
@@ -83,7 +83,7 @@ To reproduce: `npm run personas -- --json out.json`.
 ## Findings, ranked by impact
 
 1. **The Egyptian budget buyer is mostly answered with phones Basis cannot price locally, and is not told so on the card.**
-   - Basis tracks official-store prices for only 4 phones in Egypt, all Galaxy S26 models from 45,950 EGP. Every EGP budget under that was checked against the US launch price converted at 53.81: in 9 of 9 EGP runs, every ranked phone (0 at a store price).
+   - Basis tracks official-store prices for only 4 phones in Egypt, all Galaxy S26 models from 45,950 EGP. Every EGP budget under that was checked against a dollar launch price converted at 53.81 EGP/$ (a US launch price, or another country's official launch price already converted to dollars): in 9 of 9 EGP runs, every ranked phone (0 at a store price).
    - The 8 phones with no price are left out of every budget, cheap and cheapest search. Several of them are exactly the budget phones people in Egypt shop for: Galaxy A07, Infinix Note 60 Pro, Tecno Camon 50 Ultra, realme 16 Pro+, vivo V70 and V70 FE.
    - Before this branch, this was visible only in the collapsed "How this % is calculated" list.
    - **Now:** the card says which price decided the budget, gives the local figure ("compared with its US launch price, $200, about 10,762 EGP at the 2026-11-20 rate; prices in Egypt are often higher"), shows how many phones were checked each way, and names the phones left out for having no price.
@@ -121,6 +121,18 @@ To reproduce: `npm run personas -- --json out.json`.
 9. **Weights differ by wording more than results do.** "student" vs "طالب" gives productivity 3 vs 2 (the English has "need" as a strength word). "for work" inside "I travel a lot for work" adds Productivity 3. Neither changes #1 here.
 10. **Report-only UI issue.** When the box understands nothing, `NeedFinder` does not apply it. The box asks "Tell me a bit more" while the card still shows the previous answer.
 
+## Review round 1 (fixes after the first merge)
+
+| Issue | Before | After |
+|---|---|---|
+| Converted launch prices | Redmi Note 17 Pro Max (RM1,999 converted) was "compared with its US launch price $494"; the split counted every non-local price as "converted US launch" | A separate `converted-launch` kind: "its official launch price in another country, 1,999 MYR, converted to $494"; the split counts store, US launch, converted launch and converted store prices separately (Gulf 2,000 SAR: 1 / 6 / 3 / 0) |
+| Negated water asks | "I don't need waterproof", "waterproof doesn't matter", "مش محتاج ضد المية" set the IP67 filter | No filter: checked clause by clause with the same negation test |
+| Everyday water words | "pool", "beach", bare "rain"/"dust", التراب, الغبار, المطر set the hard filter | Only explicit protection words do; places and weather add a hint |
+| Heat and lag | "overheats when charging", "heats up in the sun", "البطارية بتسخن", "no games… must not lag" all gave Gaming 3 | Heat or cross-clause lag count for Gaming only when a game is named and not negated or played down; "no games" is a negation |
+| Arabic formula | Forced LTR scrambled the Arabic words on /ar/find-my-phone/ | Follows the page direction in an isolated run |
+
+Persona results after round 1: no persona's winner or priorities changed; the earlier win count (Xiaomi 17 Ultra 9, OnePlus 15 7) was taken before the gamer's "doesn't lag" fix and is corrected to 8 each above; 0 budget violations; every persona understood.
+
 ## Changes made on this branch (no weight, rubric, score or ranking rule changed)
 
 - `lib/explain.ts`:
@@ -144,7 +156,7 @@ To reproduce: `npm run personas -- --json out.json`.
   - spec figures (mAh → Battery 2, Hz → Gaming 1, RAM → Productivity 2) each come with a note;
   - one size note instead of two;
   - a dirham budget says Basis tracks no store prices in dirhams.
-- **New filter, for Adam to keep or veto.** "waterproof", "dust", "rain", "pool", "IP68", "ضد المية" and similar words keep only phones whose maker's IP rating is evidenced at IP67, IP68 or IP69. Today that is 37 of 47 phones. The others are left out with "rated IP64, below IP67" or "IP rating not on file yet". It is a filter like screen size, never a weight.
+- **New filter, for Adam to keep or veto.** Explicit protection words ("waterproof", "water-resistant", "IP68", "rugged", "ضد المية", "ضد الغبار"), in a clause that does not negate them, keep only phones whose maker's IP rating is evidenced at IP67, IP68 or IP69. Today that is 37 of 47 phones. The others are left out with "rated IP64, below IP67" or "IP rating not on file yet". It is a filter like screen size, never a weight. Places and weather ("pool", "beach", "rain", "dust", "المطر", "البحر") only add a hint.
 - `app/matcher.css` and `views/FindMyPhoneView.tsx`: the "No black boxes" table fits a 390 px screen, and "Photography" no longer breaks mid-word.
 - **Tests.** `scripts/test-understand.ts` has a new block covering every gap above. `scripts/test-matcher-scenarios.ts` now has 32 scenarios. Its universal properties check the IP limit, budget-basis lines, the unpriced line, currency-correct reasons and the absence of "isn't counted".
 

@@ -163,6 +163,20 @@ for (const ex of EXAMPLES_AR) assert.equal(understand(ex, "ar").empty, false, `A
   const gran = understand("A simple phone for my grandmother with a big screen and big text");
   assert.equal(gran.filters.minDisplayIn, 6.7);
   assert.equal(gran.notes.filter((n) => n.tag === "bigger").length, 1);
+  // Review round 1: negation and everyday words never set the hard IP67 limit; heat and lag need a game that is really asked about.
+  for (const [s, loc] of [["I don't need waterproof, just a great camera", "en"], ["waterproof doesn't matter", "en"], ["مش محتاج ضد المية", "ar"]] as const)
+    assert.equal(understand(s, loc).filters.waterproof, undefined, `negated: ${s}`);
+  for (const [s, loc] of [["photos of my kids at the pool", "en"], ["beach holidays", "en"], ["rain", "en"], ["dust", "en"], ["swimming", "en"], ["التراب", "ar"], ["الغبار", "ar"], ["المطر", "ar"], ["على البحر", "ar"]] as const)
+    assert.equal(understand(s, loc).filters.waterproof, undefined, `an everyday word is not a hard filter: ${s}`);
+  assert.ok(understand("photos of my kids at the pool").notes.some((n) => n.kind === "info" && /IP67/.test(n.text)), "a place gets a hint instead");
+  for (const s of ["waterproof", "water-resistant", "IP68 please", "rugged phone"]) assert.equal(understand(s).filters.waterproof, true, `explicit: ${s}`);
+  assert.equal(understand("ضد الغبار", "ar").filters.waterproof, true);
+  assert.equal(understand("my old phone overheats when charging, need good battery").selection.gaming, undefined);
+  assert.equal(understand("my phone heats up in the sun").selection.gaming, undefined);
+  assert.equal(understand("البطارية بتسخن", "ar").selection.gaming, undefined);
+  assert.equal(understand("mostly reading, no games, and it must not lag").selection.gaming, undefined, "a negated game does not make lag a gaming complaint");
+  assert.equal(understand("I sometimes play games, it must not lag").selection.gaming, 1, "a played-down game stays Nice to have");
+  assert.equal(understand("I play PUBG every day and my phone overheats").selection.gaming, 3, "heat with a real game still counts");
   // A dirham budget says it is compared with US launch prices only.
   assert.ok(understand("under 2000 AED").notes.some((n) => /tracks no store prices/.test(n.text)));
 }
