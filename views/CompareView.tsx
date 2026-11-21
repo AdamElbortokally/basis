@@ -44,7 +44,7 @@ export function CompareView({ locale }: { locale: Locale }) {
         <p className="detail-label">{t(locale, "Pick any two phones — the comparison updates as you choose")}</p>
       </section>
       <LiveCompare phones={phones.map((p) => forCompare(localizePhone(p, locale)))} />
-      <section className="section section-shell" aria-labelledby="popular-title" style={{ paddingBottom: 80 }}>
+      <section className="section section-shell page-end" aria-labelledby="popular-title">
         <p className="eyebrow">{t(locale, "Popular comparisons")}</p>
         <h2 id="popular-title">{t(locale, "The pairs buyers weigh up most.")}</h2>
         <FeaturedPairs locale={locale} />

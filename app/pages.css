@@ -34,3 +34,12 @@ html[dir] .table-wrap .tip .tip-pop{position:fixed;left:16px;right:16px;top:auto
 /* Opening Travel or Value "Evidence & scoring" on a phone widened the page to the table's 730px: the one-column
    grid tracks (1fr) grew to their content. Grid items may shrink, so the table scrolls inside its own frame. */
 .split>*,.extra-groups>*{min-width:0}
+
+/* "About March 2033" (Supported until) is a big figure; globals' .value-grid p would shrink it to body size. */
+.value-grid p.value-big{font:500 30px/1.1 var(--serif);letter-spacing:-1px}
+/* The "Limitations" kicker on phone pages, in the warning colour (kickers are sentence-case sans by default). */
+.section-kicker.warn{color:var(--warn)}
+/* Featured phone cards: the "Illustrative rendering" note sits under the drawing instead of over it. */
+.card .device.small:not(.thumb){flex-direction:column}
+.card .device.small:not(.thumb) .stage{height:calc(100% - 18px);flex:none}
+.card .device.small:not(.thumb) .device-label{position:static;display:block;margin-top:4px;text-align:center}

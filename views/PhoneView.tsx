@@ -634,7 +634,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             </ul>
           </div>
           <div className="lim">
-            <p className="section-kicker" style={{ color: "var(--warn)" }}>
+            <p className="section-kicker warn">
               {T("Limitations")}
             </p>
             <h3>{T("Where it falls short.")}</h3>

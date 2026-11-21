@@ -12,4 +12,7 @@ export const AR_PAGES: Record<string, string> = {
   "Less ideal for": "أقل ملاءمة لـ",
   "The full verdict": "الحكم الكامل",
   "Clear all filters": "مسح كل عوامل التصفية",
+  "{b} Category score = sum of (weight × rating) ÷ sum of the weights of evidenced factors.": "{b} درجة المجال = مجموع (الوزن × التقييم) ÷ مجموع أوزان العوامل المدعومة بالأدلة.",
+  "Score = sum of (weight × factor rating) ÷ sum of the weights of evidenced factors. Each factor rating comes from a fixed rubric shared by every phone; pending factors are left out of the score and lower evidence coverage instead.":
+    "الدرجة = مجموع (الوزن × تقييم العامل) ÷ مجموع أوزان العوامل المدعومة بالأدلة. يأتي تقييم كل عامل من معيار ثابت مشترك بين كل الهواتف، وتُستبعد العوامل المعلّقة من الدرجة وتخفض تغطية الأدلة بدلًا من ذلك.",
 };
