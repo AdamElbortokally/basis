@@ -153,7 +153,6 @@ Still open, in files other workstreams own (listed, not edited):
 | views/{Methodology,Evidence,Learn,Explainer,Translate,NotFound,Vs,Compare}View.tsx | margins 22–36px, max-width 720 | `--space-*`, `.measure` |
 | components/Matcher.tsx:304, 328 | margins 14–16px | `--space-4` |
 | components/SpecTranslator.tsx:177 | `textTransform: "capitalize"` | fine (content casing) |
-| app/globals.css `.need-reasons li.tone-good/.tone-ok` | #2f7a52, #b8963a | theme tokens (Find my phone) |
 | app/globals.css `.value-grid p{font-size:15px}` | out-specifies `.value-big` ("About March 2033" renders 15px, not 30px) | phone page owner |
 | components/cine/cine.css:45, 70, 74, 120 | #c8d3ca, #63746b text tints | tour-local; leave unless the tour palette is revisited |
 | components/Skeleton.tsx | per-instance width/height inline | fine: shapes, not styling |

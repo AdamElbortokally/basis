@@ -8,3 +8,7 @@
    overflow-wrap:anywhere for long values, which let the table squeeze "Photography" into "Photograph-y" at 390px. */
 .prio-table{min-width:0}
 .prio-table th:first-child,.prio-table td:first-child{overflow-wrap:normal;word-break:normal;white-space:nowrap;padding-inline-end:16px}
+
+/* Reason-line dots: theme tokens instead of fixed hex, so Paper, Dark and Navy each use their own green and amber. */
+.need-reasons li.tone-good::before{background:var(--green)}
+.need-reasons li.tone-ok::before{background:var(--amber)}
