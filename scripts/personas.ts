@@ -128,7 +128,7 @@ export interface PersonaRun {
   seen: { label: string; headline: string; notes: string[]; reasons: string[]; tradeOff: string | null; unscored: string | null } | null;
   noEvidence: boolean;
   leftOut: { total: number; byKind: Record<string, number>; noPrice: string[] };
-  budget: null | { currency: string; amount: number; usd: number; rankedLocalStore: number; rankedLaunch: number; rankedOfficialStore: number; leftNoPrice: number; leftOverBudget: number };
+  budget: null | { currency: string; amount: number; usd: number; rankedLocalStore: number; rankedLaunch: number; rankedConvertedLaunch: number; rankedOfficialStore: number; leftNoPrice: number; leftOverBudget: number };
   /** Top phone has a thin or provisional area among the chosen ones. */
   topRestsOnWeak: boolean;
   /** The winner when every thin or provisional area tells nothing (counted at the market median for everyone); null in "cheapest" mode. */
@@ -246,6 +246,7 @@ export function runPersona(p: Persona & { group?: string }): PersonaRun {
             usd: u.filters.maxPriceUSD,
             rankedLocalStore: res.ranked.filter((r) => r.budget?.against === "local-store").length,
             rankedLaunch: res.ranked.filter((r) => r.budget?.against === "launch").length,
+            rankedConvertedLaunch: res.ranked.filter((r) => r.budget?.against === "converted-launch").length,
             rankedOfficialStore: res.ranked.filter((r) => r.budget?.against === "official-store").length,
             leftNoPrice: byKind["no-price"] ?? 0,
             leftOverBudget: byKind["over-budget"] ?? 0,
@@ -350,7 +351,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(`winner changes if thin/provisional areas tell nothing (${summary.decidedByWeakEvidence.length}):`, summary.decidedByWeakEvidence.map((d) => `${d.id} ${d.winner}→${d.neutral}`).join("; "));
   console.log(`budget violations: ${summary.budgetViolations.length}`, summary.budgetViolations.join("; "));
   for (const b of summary.budgets)
-    console.log(`budget ${b.id}: ${b.amount} ${b.currency} (≈$${b.usd}) → ${b.ranked} ranked [local store ${b.rankedLocalStore}, US launch ${b.rankedLaunch}, other store ${b.rankedOfficialStore}], left out for no price ${b.leftNoPrice}, over budget ${b.leftOverBudget}; #1 ${b.winner ?? "none"} ${b.fit ?? ""}%`);
+    console.log(`budget ${b.id}: ${b.amount} ${b.currency} (≈$${b.usd}) → ${b.ranked} ranked [local store ${b.rankedLocalStore}, US launch ${b.rankedLaunch}, converted launch ${b.rankedConvertedLaunch}, other store ${b.rankedOfficialStore}], left out for no price ${b.leftNoPrice}, over budget ${b.leftOverBudget}; #1 ${b.winner ?? "none"} ${b.fit ?? ""}%`);
   console.log(`not understood (no priority): ${summary.emptyOrUnclear.join(", ") || "none"}`);
   for (const i of summary.ignored) console.log(`not used in ${i.id}: ${i.words.join(", ")}`);
   for (const p of summary.parity)

@@ -12,8 +12,17 @@ export const AR_MATCHER: Record<string, string> = {
     "لا يتتبع Basis سعرًا في متجر رسمي في {country} لهذا الهاتف، لذا قورنت ميزانيتك {budget} بسعر إطلاقه الأمريكي {usd} (نحو {local} بسعر صرف {asOf}). والأسعار في {country} أعلى في الغالب، فتحقق منها قبل الشراء.",
   "Basis tracks no official-store price in {country} for this phone, so your {budget} was compared with its US launch price, {usd}.":
     "لا يتتبع Basis سعرًا في متجر رسمي في {country} لهذا الهاتف، لذا قورنت ميزانيتك {budget} بسعر إطلاقه الأمريكي {usd}.",
-  "Of the {n} phones within your budget, the number checked against an official-store price in {country}: {atStore}; against a converted US launch price: {converted}.":
-    "من بين {n} هاتفًا ضمن ميزانيتك، عدد ما قورن بسعر متجر رسمي في {country}: {atStore}؛ وبسعر إطلاق أمريكي محوَّل: {converted}.",
+  "Of the {n} phones within your budget, the price checked was: {parts}.": "من بين {n} هاتفًا ضمن ميزانيتك، كان السعر المقارَن: {parts}.",
+  "{n} against an official-store price in {country}": "{n} بسعر متجر رسمي في {country}",
+  "{n} against the US launch price": "{n} بسعر الإطلاق الأمريكي",
+  "{n} against an official launch price from another country, converted": "{n} بسعر إطلاق رسمي من بلد آخر بعد تحويله",
+  "{n} against an official-store price in another country, converted": "{n} بسعر متجر رسمي في بلد آخر بعد تحويله",
+  "Basis tracks no official-store price in {country} for this phone and it had no US launch, so your {budget} was compared with its official launch price in another country, {original}, converted to {usd} (about {local} at the {asOf} rate). Prices in {country} are often higher, so check before you buy.":
+    "لا يتتبع Basis سعرًا في متجر رسمي في {country} لهذا الهاتف ولم يُطرح في الولايات المتحدة، لذا قورنت ميزانيتك {budget} بسعر إطلاقه الرسمي في بلد آخر، {original}، محوَّلًا إلى {usd} (نحو {local} بسعر صرف {asOf}). والأسعار في {country} أعلى في الغالب، فتحقق منها قبل الشراء.",
+  "Basis tracks no official-store price in {country} for this phone, so your {budget} was compared with its price at {store}, {original}, converted to {usd} (about {local} at the {asOf} rate). Prices in {country} are often higher, so check before you buy.":
+    "لا يتتبع Basis سعرًا في متجر رسمي في {country} لهذا الهاتف، لذا قورنت ميزانيتك {budget} بسعره لدى {store}، {original}، محوَّلًا إلى {usd} (نحو {local} بسعر صرف {asOf}). والأسعار في {country} أعلى في الغالب، فتحقق منها قبل الشراء.",
+  "official launch price {launch} in another country, about {local}, over your {budget}": "سعر الإطلاق الرسمي {launch} في بلد آخر، نحو {local}، أعلى من ميزانيتك {budget}",
+  "official launch price {launch} in another country, about ${price}, over your ${budget}": "سعر الإطلاق الرسمي {launch} في بلد آخر، نحو ${price}، أعلى من ميزانيتك ${budget}",
   "Left out because Basis has no price for them: {phones}. Compare their local prices yourself.": "استُبعدت لأن Basis لا يملك سعرًا لها: {phones}. قارن أسعارها المحلية بنفسك.",
   // Left-out reason for a pounds or riyals budget checked against a converted launch price (lib/matcher.ts).
   "US launch price ${price} (about {local}), over your {budget}": "سعر الإطلاق الأمريكي ${price} (نحو {local})، أعلى من ميزانيتك {budget}",
@@ -30,4 +39,5 @@ export const AR_MATCHER: Record<string, string> = {
   "IP rating not on file yet, so water resistance is not confirmed": "لا يوجد تصنيف IP مسجّل بعد، لذا مقاومة الماء غير مؤكدة",
   "IP67 or better": "IP67 أو أفضل",
   "not a filter: if water matters, say “waterproof” and Basis keeps only phones rated IP67 or better": "ليس شرطًا: إن كانت مقاومة الماء مهمة فاكتب «ضد المية» ليُبقي Basis الهواتف المصنّفة IP67 أو أفضل فقط",
+  "up to ${usd}: the US launch price; for a phone with no US launch, its official launch price elsewhere or its official-store price, converted": "حتى ${usd}: سعر الإطلاق الأمريكي؛ وللهاتف الذي لم يُطرح في الولايات المتحدة، سعر إطلاقه الرسمي في بلد آخر أو سعر متجره الرسمي، محوَّلًا",
 };

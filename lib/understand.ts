@@ -441,7 +441,7 @@ export function understand(input: string, locale: Locale = "en"): Understood {
       kind: "filter",
       text:
         budget.currency === "USD" || !fx
-          ? `${q(locale, budget.original)} → ${T("up to ${usd}: the US launch price, or for a phone without one its official-store price converted", { usd: budget.usd })}`
+          ? `${q(locale, budget.original)} → ${T("up to ${usd}: the US launch price; for a phone with no US launch, its official launch price elsewhere or its official-store price, converted", { usd: budget.usd })}`
           : budget.currency === "AED"
             ? // Basis reads store prices only in Egypt and Saudi Arabia, so a dirham budget is only ever a converted dollar figure.
               `${q(locale, budget.original)} → ${T("about ${usd} ({currency} at {rate}/$, {asOf}), compared with US launch prices: Basis tracks no store prices in {currency}.", {
