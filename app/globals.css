@@ -384,8 +384,10 @@ tr.excluded td{color:var(--muted)}
 /* Footer */
 .site-footer{display:block;border-top:1px solid var(--line);padding:40px max(5vw,32px) 32px;font-size:13px;color:var(--muted)}
 .site-footer .foot-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.site-footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:4px 26px}
 .site-footer nav a:hover{color:var(--green)}
+/* At least a 24px tap target (WCAG 2.2 target size); the row gap is trimmed so the footer keeps its height. */
+.site-footer nav a{display:inline-flex;align-items:center;min-height:24px}
 .site-footer .disclaimer{max-width:640px;margin:24px 0 0;font-size:12px}
 .site-footer .foot-legal{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:18px;font-size:12px}
 .site-footer .foot-legal p{margin:0;max-width:640px}
