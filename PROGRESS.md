@@ -75,15 +75,56 @@ requests, screenshots, Paper/Dark/Navy) and `npm run qa:crawl` (`scripts/qa/craw
 
 ### Agent results
 
-_Filled in as each workstream reports._
+All three builders were stopped by the account's 5-hour usage limit (three times in all) and resumed from where they stopped; nothing was lost. The worktree tool created their worktrees from `main`, not the integration branch, so each builder created its branch at the scaffolding commit itself.
+
+**1 Experience & design** (`orch/design`, report `docs/reports/2026-11-design.md`, reference `docs/DESIGN-SYSTEM.md`)
+- Section kickers are a quiet sentence-case sans line instead of mono capitals (61 uses); mono stays only on data labels.
+- Three card tiers instead of one bordered card everywhere; the five score cards on phone pages became one ruled row of figures.
+- Contrast fixes: Paper focus ring from 1.96:1 to 4.4:1, a Dark filter chip from 1.9:1.
+- Share button, storage guide and budget box brought onto the shared tokens; form controls share one radius.
+- Side menu takes focus straight away when opened by keyboard; the Share menu closes when focus leaves it; theme swatches are 30px on phones.
+- Tour engine untouched. Typeface recommendation for Adam: move the tour to IBM Plex and swap DM Mono for Plex Mono (one family, saves about 70 KB on the home page, and Arabic tour text stops falling back to Arial).
+
+**2 Intelligence & data** (`orch/intelligence`, reports `docs/reports/2026-11-personas.md` and `2026-11-data-audit.md`)
+- 36 synthetic customers plus 8 slider runs and 32 wording variants (`npm run personas`). Budgets are always respected; 22 of 47 phones never reach a top 3.
+- Biggest finding: Egyptian-pound budgets are never checked against an Egyptian store price. Only 4 phones have one (Galaxy S26 models from 45,950 EGP), and 8 unpriced phones, including the budget models Egyptians shop for, drop out of every budget search.
+- The answer card now says which price each budget was checked against (store price, US launch price, or another country's launch price converted), which phones were left out for having no price, and labels provisional and thin scores honestly.
+- Understanding: Gulf and Modern Standard Arabic phrasing, diacritics, outdoor work, spec figures; heat and lag count for Gaming only when a game is named.
+- New filter: an explicit, un-negated "waterproof" ask limits results to IP67 or better (37 of 47 phones qualify). Adam to confirm.
+- The 20 English sentences on 10 phones' Arabic pages are translated; "Photograph-y" fixed; the Arabic formula reads right to left.
+- Data audit (report only), via `npm run audit:data`. The orchestrator restored the Pixel 10 Pro telephoto note that a 5 Nov drawing commit had overwritten.
+- No weights, rubrics or scores changed. Proposals A–F wait for Adam.
+
+**3 Pages & quality** (`orch/pages`, report `docs/reports/2026-11-pages.md`)
+- Arabic not-found hydration error #418 fixed (the 404 frame no longer depends on the address; it has no side menu for now).
+- "Includes one area / two areas" in both languages; library labels no longer cut.
+- Phone pages: a quick view near the top moves "Great for / Less ideal for" up from the verdict, and the empty right column on desktop is filled.
+- Compare: "Ahead/Behind" lines show both phones' figures; glossary terms linked; `/compare/` is 202 KB → 130 KB compressed.
+- Tooltips read by screen readers and open as a sheet on phones; library search handles "galaxy ultra", "iphone pro max" and Arabic names and digits, with a "Clear all filters" button.
+- Checks strengthened: every page must have its own share image. New `scripts/qa/axe-check.mjs`.
+
+**4 Reviewer**
+- Round 1: FAIL on four major issues in Find my phone (a converted price labelled "US launch price"; the waterproof filter ignoring negation; everyday words like pool and rain switching it on; heat words forcing Gaming). Sent back to the intelligence builder.
+- Round 2: PASS. No hard-rule breach (no invented data, scoring files untouched, no weakened check, nothing new stored or sent).
+- Measurements (local, production-like build): 144 page checks clean; axe 0 violations on 10 pages in English and Arabic; crawl 292 pages, 0 broken links; Lighthouse accessibility, best practices and SEO 100; performance 85 (phone page), 88 (Find my phone), 65 (home, versus 75 live — likely the local server).
 
 ### Open issues
 
-_Filled in after review._
+- **Adam's decisions:** the waterproof (IP67) filter; a phone may win on a provisional score (SCORING-V2 §4b vs CLAUDE.md, proposal B); proposals A, C–F in the personas report (show "Among phones at its price" in Find my phone answers, a just-over-budget band for converted prices, prices for the 8 unpriced phones and more Egyptian store pages); the typeface recommendation; Product JSON-LD `offers`.
+- Negations that come after the word ("camera isn't important to me", "waterproof is not needed") still count as asks, for every priority; "occasional games" isn't read as played down (`lib/understand.ts`).
+- The Arabic not-found page is marked English and has no side menu. Fix: take the side menu's language label from `useLocale()` instead of the address, then give the 404 frame the full shell again.
+- Phone pages on phones: an empty gap of about 175px between the radar chart and the drawing, and the top section is now longer (about 1,700px).
+- Plex Serif italic (about 50 KB) loads on every page and no tested page uses it; Arabic pages load 21 font files.
+- Find my phone reason-line colours are hard-coded instead of theme tokens.
+- Library card links use an `aria-label` that hides price and scores from screen readers.
+- Home performance (65 local, 75 live): render-blocking CSS and the tour's JavaScript.
+- Moto G 2026 has no video evidence; a native Arabic speaker should review the new Arabic.
 
 ### Next steps
 
-_Filled in at the end of the run._
+1. Merge PR #65 (Next.js 16.4.6) first, then #62 if wanted, then the integration PR. No changelog entry is needed: no score changed.
+2. Decide the open questions above, starting with Egyptian prices: they decide whether Find my phone is useful to Egyptian budget buyers at all.
+3. Next orchestration: the trailing-negation fix, the 404 side menu, the phone-page gap and the font trimming.
 
 ### Related pull requests
 
