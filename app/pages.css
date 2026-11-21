@@ -43,3 +43,20 @@ html[dir] .table-wrap .tip .tip-pop{position:fixed;left:16px;right:16px;top:auto
 .card .device.small:not(.thumb){flex-direction:column}
 .card .device.small:not(.thumb) .stage{height:calc(100% - 18px);flex:none}
 .card .device.small:not(.thumb) .device-label{position:static;display:block;margin-top:4px;text-align:center}
+
+/* Not-found frame (app/global-not-found.tsx): one static file for both languages. An inline script adds .nf-ar on
+   /ar/ addresses; the Arabic message then comes first and the header offers English instead of Arabic. */
+.nf-main{display:flex;flex-direction:column}
+html.nf-ar .nf-main{flex-direction:column-reverse}
+.nf-to-en{display:none}
+html.nf-ar .nf-to-en{display:inline}
+html.nf-ar .nf-to-ar{display:none}
+.nf-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px}
+
+/* Phone widths: the drawing's box has ~55px of transparent headroom above the tilted phones, and the radar keeps
+   a margin under it, which left an empty band of ~170px between the radar and the drawing. Pull the drawing up into
+   its own headroom; the box is transparent and nothing above it is interactive. */
+@media (max-width:760px){
+  .hero-copy .overall-fp{margin-bottom:0}
+  .hero-side .device{margin-top:-96px}
+}
