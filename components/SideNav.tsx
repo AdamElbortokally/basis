@@ -30,11 +30,16 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input,select,[tabindex]:not([t
  * (the closed panel is inert, not removed), so search engines and screen readers still find them.
  * It stores nothing; closing forgets the search.
  */
-export function SideNav({ features, groups, open, focusSearch, onClose }: { features: FeatureItem[]; groups: Group[]; open: boolean; focusSearch: boolean; onClose: () => void }) {
+export function SideNav({ features, groups, open, focusSearch, onClose, notFound = false }: { features: FeatureItem[]; groups: Group[]; open: boolean; focusSearch: boolean; onClose: () => void; notFound?: boolean }) {
   const locale = useLocale();
   const path = usePathname() || "/";
-  const here = path.replace(/([^/])$/, "$1/");
-  const other = otherPath(path);
+  // The language link's label comes from the page language, never from the address. Its target follows the path only on
+  // real pages, where the server and the browser see the same path. The not-found frame is one static file served
+  // for every missing address, so there the path would differ between build and browser (hydration error #418):
+  // it gets both languages' homes and the pre-paint .nf-ar class shows the right one (app/pages.css).
+  const here = notFound ? "" : path.replace(/([^/])$/, "$1/");
+  const otherLocale = locale === "ar" ? "en" : "ar";
+  const otherHref = otherPath(path).path;
   const panel = useRef<HTMLElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -181,9 +186,20 @@ export function SideNav({ features, groups, open, focusSearch, onClose }: { feat
           ) : null}
         </div>
         <div className="sn-tools">
-          <a className="lang-switch" href={other.path} hrefLang={LOCALE_META[other.locale].lang} lang={LOCALE_META[other.locale].lang}>
-            {LOCALE_META[other.locale].name}
-          </a>
+          {notFound ? (
+            <>
+              <a className="lang-switch nf-to-ar" href={href("ar", "/")} hrefLang="ar" lang="ar">
+                {LOCALE_META.ar.name}
+              </a>
+              <a className="lang-switch nf-to-en" href={href("en", "/")} hrefLang="en" lang="en">
+                {LOCALE_META.en.name}
+              </a>
+            </>
+          ) : (
+            <a className="lang-switch" href={otherHref} hrefLang={LOCALE_META[otherLocale].lang} lang={LOCALE_META[otherLocale].lang}>
+              {LOCALE_META[otherLocale].name}
+            </a>
+          )}
           <CountrySwitch />
           <ThemeSwitch />
         </div>

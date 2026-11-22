@@ -497,6 +497,8 @@ body .site-header{background:var(--header-bg)}
    ===================================================================================================== */
 .sn-trigger{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 2px;background:none;border:0;cursor:pointer;font:500 15px var(--sans);color:var(--ink)}
 .sn-trigger:hover{color:var(--green)}
+/* extra top-bar links (only the not-found frame passes them: its two language links) */
+.site-header .header-tools{margin-inline-start:auto;margin-inline-end:var(--space-4)}
 .sn-nojs{display:none}
 html:not(.js) .sn-nojs{display:inline-flex;align-items:center;min-height:44px;font:500 15px var(--sans);color:var(--ink)}
 html:not(.js) .sn-trigger{display:none}
