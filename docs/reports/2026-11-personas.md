@@ -133,6 +133,24 @@ To reproduce: `npm run personas -- --json out.json`.
 
 Persona results after round 1: no persona's winner or priorities changed; the earlier win count (Xiaomi 17 Ultra 9, OnePlus 15 7) was taken before the gamer's "doesn't lag" fix and is corrected to 8 each above; 0 budget violations; every persona understood.
 
+## Round 3: Adam's decisions and Egyptian store prices
+
+- **Provisional never #1** (proposal B) and **"Among phones at its price"** (proposal A): applied, see the proposals below.
+- **Water filter:** kept as is.
+- **Egyptian official-store prices (proposal E).** Basis now reads Samsung Egypt's buy pages for the Galaxy S25 Ultra, Z Fold8, A57 and A37, with the price script's own reader. That takes Egypt from **4 to 8 priced phones**, and the Saudi A57 and A37 take Saudi Arabia from 14 to 16. One `npm run prices` run read 24 of 24 pages.
+- **What did not work, and why:**
+  - **Samsung Egypt Galaxy A07, A17 5G and A27.** No buy page exists (404). Their product pages carry one structured EGP offer, but it names no memory size. The shared reader (`lib/offers.ts`, which must stay byte-identical with `supabase/functions/prices/_lib/offers.ts`) needs the size to tell configurations apart. A small change would add the three budget Samsungs: take the storage from the SKU in the URL when the offer names the model exactly. It needs both copies changed and the `prices` function redeployed, so it is left to Adam.
+  - **Galaxy Z Flip8 (Egypt):** no buy page.
+  - **OPPO Egypt:** sells through oppostore.com, which is not an approved store domain and has no reader. Its `oppo.com/eg` product paths 404.
+  - **Honor Egypt:** no store (`honor.com/eg-en` 404).
+  - **Apple:** no online store in Egypt.
+  - **Xiaomi, realme, vivo, Infinix and Tecno:** no reader exists, so none could be added without a new parser in the shared file.
+- **EGP personas after the change.**
+  - At 15,000 and 20,000 EGP nothing changes: none of the newly priced phones is that cheap.
+  - At 25,000 EGP the Galaxy A37 now drops out: it was checked against its real Samsung Egypt price (31,360 EGP), where it used to pass on its $450 US launch price. 4 phones are ranked instead of 5. That is the honest result, and the card says it.
+  - "good camera under 40,000 EGP" ranks 12 phones, 2 of them checked against an Egyptian store price.
+  - "best phone under 70,000 EGP" ranks 34 phones, 6 of them checked against an Egyptian store price.
+
 ## Changes made on this branch (no weight, rubric, score or ranking rule changed)
 
 - `lib/explain.ts`:
