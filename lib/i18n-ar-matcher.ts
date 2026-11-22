@@ -44,4 +44,5 @@ export const AR_MATCHER: Record<string, string> = {
   "{phones} has a higher fit ({fit}%), but part of it rests on a provisional score (under 60% of the evidence), so Basis never names it the best match. It is listed below.":
     "{phones} نسبة ملاءمته أعلى ({fit}%)، لكن جزءًا منها يقوم على درجة مبدئية (أقل من 60% من الأدلة)، لذا لا يسمّيه Basis أبدًا الأنسب. وهو مذكور أدناه.",
   "provisional: {areas} (under 60% of the evidence)": "مبدئية: {areas} (أقل من 60% من الأدلة)",
+  "a wish, not a must: not used as a filter (say it is a must to keep only phones rated IP67 or better)": "رغبة لا شرط: لا تُستخدم كشرط (قل إنها ضرورية ليُبقي Basis الهواتف المصنّفة IP67 أو أفضل فقط)",
 };

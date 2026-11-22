@@ -185,6 +185,31 @@ for (const ex of EXAMPLES_AR) assert.equal(understand(ex, "ar").empty, false, `A
   assert.equal(understand("الكاميرا مش ضرورية", "ar").selection.photography, undefined);
   assert.equal(understand("battery matters most, camera isn't important").selection.battery, 3, "the other clause still counts");
   assert.equal(understand("occasional games, but the main thing is it shouldn't lag").selection.gaming, 1, "occasional games stay Nice to have");
+  // Review round 3. (1) A hedge is a low priority, not a refusal: weight 1 (chosen over "left off").
+  assert.deepEqual(understand("the camera is not that important").selection, { photography: 1 });
+  assert.equal(understand("the camera is not very important, battery is").selection.photography, 1);
+  // (2) A soft wish keeps water as a note, never the hard IP67 filter.
+  for (const s of ["waterproof would be nice but not essential", "waterproof is nice to have", "IP68 if possible"]) {
+    const u = understand(s);
+    assert.equal(u.filters.waterproof, undefined, `a wish is not a filter: ${s}`);
+    assert.ok(u.notes.some((n) => n.kind === "info" && /IP67/.test(n.text)), `the wish is noted: ${s}`);
+  }
+  assert.equal(understand("it must be waterproof").filters.waterproof, true, "a must still is");
+  // (3) "now and then" is one weak phrase, not two clauses: a played-down game, so lag is not a gaming complaint.
+  const nt = understand("I play games now and then but it shouldn't lag");
+  assert.equal(nt.selection.gaming, 1);
+  assert.notEqual(nt.selection.gaming, 3);
+  assert.equal(understand("I play games now and again").selection.gaming, 1);
+  // (4) Arabic trailing negation with مهم/مهمة; "المهم" (the important thing) is not a negation.
+  assert.equal(understand("مقاومة الماء ليست مهمة", "ar").filters.waterproof, undefined);
+  const ar = understand("الألعاب مش مهمة، المهم الكاميرا", "ar");
+  assert.equal(ar.selection.gaming, undefined, "مش مهمة negates the games");
+  assert.equal(ar.selection.photography, 3, "المهم strengthens the camera");
+  assert.equal(understand("الفيديو ليس مهما", "ar").selection.video, undefined);
+  assert.equal(understand("المهم البطارية", "ar").selection.battery, 3);
+  // (5) "don't mind about X" is not a priority; "don't mind paying more" still leaves the rest alone.
+  assert.equal(understand("I don't mind about the battery").selection.battery, undefined);
+  assert.equal(understand("I don't mind paying more for a great camera").selection.photography, 3);
   // A dirham budget says it is compared with US launch prices only.
   assert.ok(understand("under 2000 AED").notes.some((n) => /tracks no store prices/.test(n.text)));
 }
