@@ -11,7 +11,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -22,7 +22,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -33,7 +33,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -44,7 +44,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -55,7 +55,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -66,7 +66,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -77,7 +77,128 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-s25-ultra",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-s25-ultra/buy/",
+    "price": 65500,
+    "currency": "EGP",
+    "variant": "256GB | 12GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-s25-ultra",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-s25-ultra/buy/",
+    "price": 73825,
+    "currency": "EGP",
+    "variant": "512GB | 12GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-s25-ultra",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-s25-ultra/buy/",
+    "price": 85225,
+    "currency": "EGP",
+    "variant": "1TB | 12GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-z-fold8",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-z-fold8/buy/",
+    "price": 128999,
+    "currency": "EGP",
+    "variant": "256 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-z-fold8",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-z-fold8/buy/",
+    "price": 142999,
+    "currency": "EGP",
+    "variant": "512 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-z-fold8",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-z-fold8/buy/",
+    "price": 168999,
+    "currency": "EGP",
+    "variant": "1 TB | 16 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 35060,
+    "currency": "EGP",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 39520,
+    "currency": "EGP",
+    "variant": "256 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 48360,
+    "currency": "EGP",
+    "variant": "512 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-a37",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g/buy/",
+    "price": 31360,
+    "currency": "EGP",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-a37",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g/buy/",
+    "price": 35815,
+    "currency": "EGP",
+    "variant": "256 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26",
@@ -88,7 +209,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26",
@@ -99,7 +220,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -110,7 +231,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -121,7 +242,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -132,7 +253,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "128 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -143,7 +264,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -154,7 +275,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -165,7 +286,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -176,7 +297,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -187,7 +308,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -198,7 +319,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256GB | 12GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -209,7 +330,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512GB | 12GB",
     "inStock": false,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -220,7 +341,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1TB | 12GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -231,7 +352,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -242,7 +363,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -253,7 +374,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB | 16 GB",
     "inStock": false,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "galaxy-z-flip8",
@@ -264,7 +385,73 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 1799,
+    "currency": "SAR",
+    "variant": "128 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 2099,
+    "currency": "SAR",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 2349,
+    "currency": "SAR",
+    "variant": "256 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 2949,
+    "currency": "SAR",
+    "variant": "512GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-a37",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a37-5g/buy/",
+    "price": 1599,
+    "currency": "SAR",
+    "variant": "128 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
+  },
+  {
+    "slug": "galaxy-a37",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a37-5g/buy/",
+    "price": 1899,
+    "currency": "SAR",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-22"
   },
   {
     "slug": "iphone-18-pro",
@@ -275,7 +462,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "iphone-18-pro",
@@ -286,7 +473,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "iphone-18-pro",
@@ -297,7 +484,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "iphone-18-pro",
@@ -308,7 +495,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "2 TB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -319,7 +506,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -330,7 +517,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -341,7 +528,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -352,7 +539,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "2 TB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "iphone-17e",
@@ -363,7 +550,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "iphone-17e",
@@ -374,7 +561,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "honor-600-pro",
@@ -385,7 +572,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "honor-600",
@@ -396,7 +583,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "honor-600",
@@ -407,7 +594,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "oppo-reno16",
@@ -418,7 +605,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "oppo-reno16",
@@ -429,7 +616,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   },
   {
     "slug": "oppo-reno16-pro",
@@ -440,6 +627,6 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-11-20"
+    "checked": "2026-11-22"
   }
 ];

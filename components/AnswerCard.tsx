@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { answerText, fullName, gapAreas, reasonsFor } from "../lib/explain.ts";
+import { answerText, fullName, gapAreas, partialAreas, reasonsFor } from "../lib/explain.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { groupName } from "../lib/labels.ts";
 import { useLocale } from "../lib/locale.tsx";
@@ -115,10 +115,11 @@ export function AnswerCard({
       </div>
     );
 
-  const best = result.ranked[0];
-  const runners = result.ranked.slice(1, 3);
+  // The best match is never decided by a provisional score (lib/matcher.ts top); phones held back are the next ones shown.
+  const best = result.top ?? undefined;
+  const runners = result.ranked.filter((r) => r !== best).slice(0, 2);
   const lowFit = !!best && best.fit < 65;
-  const text = answerText(result, selection, filters, triggers, locale);
+  const text = answerText(result, selection, filters, triggers, locale, phones);
   // Only a phone the budget left out is a stretch: judged by membership, not by comparing dollar prices, because a
   // budget in pounds or riyals may have been checked against a store price rather than the US launch price.
   const inBudget = new Set(result.ranked.map((r) => r.phone.identity.slug));
@@ -158,6 +159,8 @@ export function AnswerCard({
               ? ` · ${t(locale, hasFilters ? "#1 of {n} phones that match" : "#1 of {n} phones", { n: result.ranked.length })}`
               : ""}
           </p>
+          {/* The phone page's labelled second line: how it ranks among phones at its price. The fit above stays whole-market. */}
+          {text.atItsPrice ? <p className="need-scale need-class">{text.atItsPrice}</p> : null}
           {text.notes.map((n) => (
             <p key={n.kind} className="need-scale" data-note={n.kind}>
               {n.text}
@@ -194,6 +197,7 @@ export function AnswerCard({
                 // The strength named beside a runner is a well-evidenced one, never a thin score.
                 const top = reasonsFor(r.phone, selection, triggers, locale).find((x) => !x.thin && (x.tone === "good" || x.tone === "ok"));
                 const g = gapAreas(r, result.unscored, locale);
+                const part = r.leansOnProvisional ? partialAreas(r, result.unscored, locale) : [];
                 return (
                   <a key={r.phone.identity.slug} href={phoneHref(r.phone)}>
                     <strong>{fullName(r.phone)}</strong>
@@ -207,6 +211,7 @@ export function AnswerCard({
                       ) : null}
                       {top ? ` · ${top.name} ${top.scoreText}` : ""}
                       {g.length ? ` · ${t(locale, "{areas} not measured", { areas: list(locale, g) })}` : ""}
+                      {part.length ? ` · ${t(locale, "provisional: {areas} (under 60% of the evidence)", { areas: list(locale, part) })}` : ""}
                     </span>
                   </a>
                 );

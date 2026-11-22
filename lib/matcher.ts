@@ -62,6 +62,8 @@ export interface MatchResult {
   compromise: PriorityLine | null;
   /** Every selected priority has a confident score for this phone. */
   complete: boolean;
+  /** Part of this fit rests on a provisional score (under MIN_COVERAGE evidence): it may be listed, never named the best match. */
+  leansOnProvisional: boolean;
   /** The fit before rounding, used only to order phones whose rounded % is equal. */
   exactFit: number;
 }
@@ -389,6 +391,7 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
       formula,
       compromise,
       complete,
+      leansOnProvisional: lines.some((l) => l.score === null && l.counted > 0 && !unscored.includes(l.id)),
     };
   });
   // Equal rounded % are common (two phones at 95%): order by the unrounded fit, then evidence, then the lower price
@@ -404,5 +407,12 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
   ranked.forEach((r, i) => {
     r.tied = (i > 0 && ranked[i - 1].fit === r.fit) || (i < ranked.length - 1 && ranked[i + 1].fit === r.fit);
   });
-  return { ranked, unscored, noEvidence, filteredOut, cheapCeilingUSD: ceiling, decentFloor: floor };
+  // The best match is never decided by a provisional score (CLAUDE.md: provisional scores never rank). The list keeps
+  // its fit order; #1 is the first phone whose fit rests on no provisional area, and the phones ranked above it are
+  // returned as heldBack so the answer can say why. With nothing but provisional phones, the first one stays (labelled).
+  // "Cheapest decent" orders by price, so no score decides its #1.
+  const firstSolid = filters.cheapest ? 0 : Math.max(0, ranked.findIndex((r) => !r.leansOnProvisional));
+  const top = (ranked[firstSolid] as MatchResult | undefined) ?? null;
+  const heldBack = ranked.slice(0, firstSolid);
+  return { ranked, top, heldBack, unscored, noEvidence, filteredOut, cheapCeilingUSD: ceiling, decentFloor: floor };
 }

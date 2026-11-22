@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { DEFAULT_CONTEXT, budgetCheck, cheapCeilingUSD, decentFloor, firstNumber, matchPhones, priceBasis } from "../lib/matcher.ts";
 import type { MatchContext, MatchFilters } from "../lib/matcher.ts";
-import { rankScore, scoreFactor, scorePhone } from "../lib/scoring.ts";
+import { classStanding, rankScore, scoreFactor, scorePhone } from "../lib/scoring.ts";
 import { understand } from "../lib/understand.ts";
 import { answerText, reasonsFor } from "../lib/explain.ts";
 import type { LocalPrice } from "../lib/prices.ts";
@@ -248,6 +248,44 @@ for (const s of scenarios) {
   const redmi = gulf.ranked.find((r) => r.phone.identity.slug === "redmi-note-17-pro-max");
   assert.ok(redmi, "the reviewer's case is within a 2,000 SAR budget");
   assert.equal(redmi!.budget?.against, "converted-launch", "the reviewer's case: RM1,999 converted, not a US launch price");
+}
+
+// Round 3 (Adam: "never #1"): the best match is never decided by a provisional score. The list keeps its fit order;
+// the phones above the best match are exactly the ones leaning on a provisional area, and the answer says so.
+{
+  const texts = [...scenarios.map((x) => [x.text, x.locale ?? "en"] as const), ["great camera and a long-lasting battery under 2000 riyals", "en"] as const, ["backup phone, cheap", "en"] as const];
+  let held = 0;
+  for (const [text, locale] of texts) {
+    const r = run(text, locale);
+    if (!r.top) continue;
+    const i = r.ranked.indexOf(r.top);
+    assert.deepEqual(r.heldBack, r.ranked.slice(0, i), `${text}: heldBack is what ranks above the best match`);
+    for (const h of r.heldBack) assert.ok(h.leansOnProvisional, `${text}: only provisional phones are held back`);
+    if (r.ranked.some((x) => !x.leansOnProvisional) && !r.filters.cheapest) assert.equal(r.top.leansOnProvisional, false, `${text}: #1 rests on a provisional score`);
+    const t = answerText(r, r.selection, r.filters, {}, locale)!;
+    if (r.heldBack.length) {
+      held++;
+      assert.ok(t.notes.some((n) => n.kind === "held-back"), `${text}: the answer says why the higher fit is not first`);
+    }
+  }
+  const sar = run("great camera and a long-lasting battery under 2000 riyals");
+  assert.notEqual(sar.top!.phone.identity.slug, "nothing-phone-4a-pro", "the reviewer\x27s case: a provisional camera score never wins");
+  assert.ok(sar.heldBack.some((h) => h.phone.identity.slug === "nothing-phone-4a-pro"), "and it is still listed, labelled");
+  assert.ok(held >= 1, "the rule is exercised on the real catalogue");
+}
+
+// Round 3 (Adam: add it): the answer shows the phone page's "Among phones at its price" line, from classStanding, as a
+// labelled second line; the headline fit is unchanged and stays on the whole-market scale.
+{
+  const r = run("best phone under 15,000 EGP");
+  const t = answerText(r, r.selection, r.filters, {}, "en", phones)!;
+  const st = classStanding(r.top!.phone, phones);
+  if (st) assert.equal(t.atItsPrice, `Among phones at its price: ${st.score.toFixed(1)}/10, rank ${st.rank} of ${st.of}`);
+  assert.equal(answerText(r, r.selection, r.filters, {}, "en")!.atItsPrice, null, "no catalogue, no class line");
+  const ar = answerText(r, r.selection, r.filters, {}, "ar", phones)!;
+  if (st) assert.ok(ar.atItsPrice && !/Among phones/.test(ar.atItsPrice), "Arabic has its own wording");
+  const shown = run("great camera, battery");
+  assert.equal(answerText(shown, shown.selection, shown.filters, {}, "en", phones)!.label, answerText(shown, shown.selection, shown.filters, {}, "en")!.label, "the class line changes nothing else");
 }
 
 const ceiling = cheapCeilingUSD(phones) as number;

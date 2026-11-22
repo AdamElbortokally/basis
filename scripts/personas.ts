@@ -149,8 +149,8 @@ export function runPersona(p: Persona & { group?: string }): PersonaRun {
   const list = CATALOGUE[locale];
   const u = p.text !== undefined ? understand(p.text, locale) : { selection: p.sliders ?? {}, filters: {}, triggers: {}, notes: [], ask: [], empty: false };
   // As on the page: when nothing is understood, the box asks "What will you use it for most?" and nothing is ranked.
-  const res = u.empty ? { ...matchPhones(list, {}, {}, locale), ranked: [] } : matchPhones(list, u.selection, u.filters, locale);
-  const text = res.noEvidence || u.empty ? null : answerText(res, u.selection, u.filters, u.triggers, locale);
+  const res = u.empty ? { ...matchPhones(list, {}, {}, locale), ranked: [], top: null, heldBack: [] } : matchPhones(list, u.selection, u.filters, locale);
+  const text = res.noEvidence || u.empty ? null : answerText(res, u.selection, u.filters, u.triggers, locale, list);
   const medians = valueModel().medians;
   const chosen = (Object.entries(u.selection) as [PriorityId, number][]).filter(([, w]) => w > 0);
   // Counterfactual: thin and provisional areas count as the market median for everyone (they tell nothing apart).
@@ -193,7 +193,9 @@ export function runPersona(p: Persona & { group?: string }): PersonaRun {
       : [...new Set(p.text.toLowerCase().replace(/[’`]/g, "'").split(/[^\p{L}\p{N}'$]+/u))].filter(
           (w) => w.length > 1 && !STOP.has(w) && !/^\d/.test(w) && !quoted.includes(w) && !meansSomething(w),
         );
-  const top = res.ranked.slice(0, 3).map((r) => ({
+  // As on the card: the best match first (never one resting on a provisional score), then the rest in fit order.
+  const shownOrder = res.top ? [res.top, ...res.ranked.filter((r) => r !== res.top)] : res.ranked;
+  const top = shownOrder.slice(0, 3).map((r) => ({
     slug: r.phone.identity.slug,
     name: fullName(r.phone),
     fit: r.fit,
@@ -212,7 +214,7 @@ export function runPersona(p: Persona & { group?: string }): PersonaRun {
       state: stateOf(r.phone.identity.slug, l.id),
     })),
   }));
-  const best = res.ranked[0];
+  const best = res.top;
   return {
     id: p.id,
     who: p.who,
@@ -229,7 +231,7 @@ export function runPersona(p: Persona & { group?: string }): PersonaRun {
       text && best
         ? {
             label: text.label,
-            headline: `${fullName(best.phone)} — ${best.fit}%`,
+            headline: `${fullName(best.phone)} — ${best.fit}%${text.atItsPrice ? ` (${text.atItsPrice})` : ""}`,
             notes: text.notes.map((n) => n.text),
             reasons: text.reasons.map((r) => `${r.trigger ? `“${r.trigger}” → ` : ""}${r.name}: ${r.scoreText} — ${r.detail}`),
             tradeOff: text.tradeOff,

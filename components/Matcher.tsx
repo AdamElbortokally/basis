@@ -113,9 +113,9 @@ export function Matcher({
   const [adjusted, setAdjusted] = useState(false);
   const chosen = PRIORITY_IDS.filter((id) => (sel[id] ?? 0) > 0);
   const focus = focusSlug ? phones.find((p) => p.identity.slug === focusSlug) : undefined;
-  const { ranked, unscored, filteredOut } = useMemo(() => matchPhones(phones, sel, focus ? {} : { ...filters, ...(officialSaleIn ? { officialSaleIn } : {}) }, locale), [phones, sel, filters, officialSaleIn, focus, locale]);
+  const { ranked, top, unscored, filteredOut } = useMemo(() => matchPhones(phones, sel, focus ? {} : { ...filters, ...(officialSaleIn ? { officialSaleIn } : {}) }, locale), [phones, sel, filters, officialSaleIn, focus, locale]);
   const focusScores = useMemo(() => (focus ? scorePhone(focus) : null), [focus]);
-  const lead = focus ? ranked.find((r) => r.phone.identity.slug === focusSlug) : ranked[0];
+  const lead = focus ? ranked.find((r) => r.phone.identity.slug === focusSlug) : (top ?? undefined);
   const others = ranked.filter((r) => r !== lead).slice(0, 3);
   const hasScoredSelection = chosen.length > 0 && !!lead && lead.dataCoverage > 0;
 
@@ -285,16 +285,16 @@ export function Matcher({
               <p className="warnline">{t(locale, "Priorities without solid evidence for this phone count as 0 in its fit and are listed above.")}</p>
             ) : null}
             {focus ? (
-              ranked[0].fit > lead.fit ? (
+              top && top.fit > lead.fit ? (
                 <p>
                   {t(locale, "For these priorities, the strongest match on Basis is")}{" "}
-                  <a className="text-link" href={href(locale, `/phones/${ranked[0].phone.identity.slug}/`)}>
-                    {ranked[0].phone.identity.model} ({ranked[0].fit}%)
+                  <a className="text-link" href={href(locale, `/phones/${top.phone.identity.slug}/`)}>
+                    {top.phone.identity.model} ({top.fit}%)
                   </a>
                 </p>
               ) : (
                 <p>
-                  {ranked[0] === lead
+                  {top === lead
                     ? t(locale, "This is the strongest match on Basis for these priorities.")
                     : t(locale, "This phone is tied for the strongest match on Basis for these priorities.")}
                 </p>

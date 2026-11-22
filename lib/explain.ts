@@ -8,7 +8,7 @@ import type { MatchFilters, MatchResult, matchPhones } from "./matcher.ts";
 import { fullName } from "./names.ts";
 import { MARKETS, money, rateFor } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
-import { rankScore, scorePhone } from "./scoring.ts";
+import { classStanding, rankScore, scorePhone } from "./scoring.ts";
 import type { PhoneData, PriorityId } from "./types.ts";
 
 export { fullName };
@@ -28,7 +28,7 @@ export const partialAreas = (r: MatchResult, unscored: PriorityId[], locale: Loc
   r.lines.filter((l) => l.score === null && l.counted > 0 && !unscored.includes(l.id)).map((l) => lower(locale, l.name));
 
 export interface AnswerLine {
-  kind: "budget" | "budget-mix" | "floor" | "ceiling" | "store-priced" | "tie" | "partial" | "gaps" | "low-fit" | "unpriced";
+  kind: "budget" | "budget-mix" | "held-back" | "floor" | "ceiling" | "store-priced" | "tie" | "partial" | "gaps" | "low-fit" | "unpriced";
   text: string;
 }
 
@@ -38,7 +38,7 @@ export interface AnswerLine {
  * Arabia charges. Said for the best match, and counted across the list, so nobody mistakes one for the other.
  */
 function budgetLines(result: MatchOutcome, filters: MatchFilters, locale: Locale): AnswerLine[] {
-  const best = result.ranked[0];
+  const best = result.top;
   const local = filters.budgetLocal;
   if (!best?.budget || !local) return [];
   const market = local.currency === "EGP" ? "EG" : "SA";
@@ -109,6 +109,12 @@ export interface AnswerText {
   tradeOff: string | null;
   /** Priorities no phone can be scored on yet. */
   unscored: string | null;
+  /**
+   * The phone page's labelled second line, "Among phones at its price: X/10, rank N of M" (lib/scoring.ts classStanding).
+   * Never the headline: the fit and every score stay on the whole-market scale. null without a catalogue, a price class
+   * or an overall score.
+   */
+  atItsPrice: string | null;
 }
 
 /** Every sentence the answer card shows about the best match; null when nothing matches. */
@@ -118,9 +124,11 @@ export function answerText(
   filters: MatchFilters,
   triggers: Partial<Record<PriorityId, string>> = {},
   locale: Locale = "en",
+  catalogue: PhoneData[] = [],
 ): AnswerText | null {
-  const best = result.ranked[0];
+  const best = result.top;
   if (!best) return null;
+  const others = result.ranked.filter((r) => r !== best);
   const budgetSet = !!filters.maxPriceUSD;
   const lowFit = best.fit < 65;
   const label = filters.cheapest
@@ -144,10 +152,19 @@ export function answerText(
     notes.push({ kind: "ceiling", text: t(locale, "Limited to the cheapest third of the phones Basis can price (up to about {price}).", { price: usd(result.cheapCeilingUSD) }) });
   if (best.price && best.price.source === "official-store")
     notes.push({ kind: "store-priced", text: t(locale, "No US launch price: priced from its official store listing, about {price}.", { price: usd(best.price.usd) }) });
-  if (best.tied && !filters.cheapest && result.ranked[1])
+  if (result.heldBack.length)
+    notes.push({
+      kind: "held-back",
+      text: t(locale, "{phones} has a higher fit ({fit}%), but part of it rests on a provisional score (under 60% of the evidence), so Basis never names it the best match. It is listed below.", {
+        phones: list(locale, result.heldBack.map((r) => fullName(r.phone))),
+        fit: result.heldBack[0].fit,
+      }),
+    });
+  const twin = others.find((r) => r.fit === best.fit);
+  if (twin && !filters.cheapest && !result.heldBack.length)
     notes.push({
       kind: "tie",
-      text: t(locale, "Tied on the same {fit}% as {other}: the order between them rests on evidence, then price.", { fit: best.fit, other: fullName(result.ranked[1].phone) }),
+      text: t(locale, "Tied on the same {fit}% as {other}: the order between them rests on evidence, then price.", { fit: best.fit, other: fullName(twin.phone) }),
     });
   const partial = partialAreas(best, result.unscored, locale);
   if (partial.length)
@@ -173,7 +190,11 @@ export function answerText(
   const unscored = result.unscored.length
     ? t(locale, "{areas} isn't measured for any phone yet, so it's left out of every phone's fit.", { areas: list(locale, result.unscored.map((id) => t(locale, GROUPS[id].name))) })
     : null;
-  return { label, notes, reasons: reasonsFor(best.phone, selection, triggers, locale), tradeOff, unscored };
+  const standing = catalogue.length ? classStanding(best.phone, catalogue) : null;
+  const atItsPrice = standing
+    ? t(locale, "Among phones at its price: {score}/10, rank {rank} of {of}", { score: standing.score.toFixed(1), rank: standing.rank, of: standing.of })
+    : null;
+  return { label, notes, reasons: reasonsFor(best.phone, selection, triggers, locale), tradeOff, unscored, atItsPrice };
 }
 
 export interface Reason {

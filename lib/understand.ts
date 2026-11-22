@@ -156,9 +156,13 @@ const STRONG = [
   "أساسي", "اساسي", "لازم", "أحسن", "احسن", "أفضل", "افضل", "دايما", "دايمًا", "كل يوم", "كتير", "أوي", "اوي", "بالذات", "كثيرا", "وايد",
 ];
 const WEAK = [
-  "sometimes", "occasionally", "occasional", "now and then", "once in a while", "a bit", "a little", "bit of", "some", "casual", "casually", "light use", "light gaming", "nice to have",
+  "sometimes", "occasionally", "occasional", "now and then", "now and again", "once in a while", "a bit", "a little", "bit of", "some", "casual", "casually", "light use", "light gaming", "nice to have",
   "not much", "rarely", "maybe", "bonus", "decent", "okay", "ok", "احيانا", "أحيانا", "أحيانًا", "شوية", "شويه", "مش كتير", "عادي",
 ];
+/** "not that important": the person plays it down rather than ruling it out, so it weighs 1 (Nice to have), never 3. */
+const HEDGED = ["not that important", "not very important", "not so important", "not too important", "not that big a deal", "not a big deal"];
+/** A wish, not a must: enough for a priority word, never for a hard filter. */
+const SOFT_WISH = ["would be nice", "nice to have", "not essential", "isn't essential", "not a must", "if possible", "bonus", "optional", "لو ينفع", "مش شرط", "مش ضروري", "ليس ضروريا"];
 const NEGATIVE = [
   "don't care", "dont care", "do not care", "not important", "never", "no need", "don't need", "dont need", "don't play",
   "dont play", "not into", "not a gamer", "not interested", "doesn't matter", "doesnt matter", "مش مهم", "مش فارق", "مش فارقة",
@@ -167,7 +171,8 @@ const NEGATIVE = [
   // Negations that follow the word ("camera isn't important to me", "waterproof is not needed").
   "isn't important", "isnt important", "is not important", "aren't important", "not needed", "isn't needed", "isnt needed",
   "not necessary", "isn't necessary", "unnecessary", "not bothered", "not a priority", "isn't a priority", "not a must",
-  "مش ضروري", "مش ضرورية", "غير مهم", "غير مهمة", "غير ضروري", "مو مهم", "مو ضروري", "لا أحتاج", "لا احتاج", "ما احتاج", "ماحتاج",
+  "مش ضروري", "مش ضرورية", "غير مهم", "غير مهمة", "مش مهمة", "مش مهمين", "ليست مهمة", "ليس مهما", "ليس مهم", "ليست مهم", "مو مهمة",
+  "don't mind about", "dont mind about", "do not mind about", "don't really mind about", "غير ضروري", "مو مهم", "مو ضروري", "لا أحتاج", "لا احتاج", "ما احتاج", "ماحتاج",
 ];
 
 const BRANDS: Record<string, string[]> = {
@@ -222,7 +227,7 @@ const normalise = (text: string) =>
 /** Split into clauses so "great camera but I don't care about games" treats each part separately. */
 function clauses(text: string): string[] {
   return normalise(text)
-    .split(/[.;!?\n،؛]+|,(?!\d{3})|\bbut\b|\balso\b|\band\b|\bplus\b|\bwhile\b|\bthough\b|(?<=^|\s)(?:لكن|بس|كمان|و)(?=\s|$)/u)
+    .split(/[.;!?\n،؛]+|,(?!\d{3})|\bbut\b|\balso\b|(?<!\bnow )\band\b(?! (?:then|again)\b)|\bplus\b|\bwhile\b|\bthough\b|(?<=^|\s)(?:لكن|بس|كمان|و)(?=\s|$)/u)
     .map((c) => c.trim())
     .filter(Boolean);
 }
@@ -349,8 +354,9 @@ export function understand(input: string, locale: Locale = "en"): Understood {
       }
       const strong = findAny(clause, STRONG);
       const weak = findAny(clause, WEAK);
-      const weight = weak && !strong ? 1 : strong ? 3 : 2;
-      raise(id, weight, quote(clause, hit), `${q(locale, hit)}${weight === 3 && strong ? ` + ${q(locale, strong)}` : weight === 1 ? ` + ${q(locale, weak!)}` : ""}`);
+      const hedged = findAny(clause, HEDGED);
+      const weight = hedged || (weak && !strong) ? 1 : strong ? 3 : 2;
+      raise(id, weight, quote(clause, hit), `${q(locale, hit)}${weight === 3 && strong ? ` + ${q(locale, strong)}` : weight === 1 ? ` + ${q(locale, (hedged ?? weak)!)}` : ""}`);
     }
   }
   const SPECS: { re: RegExp; id: PriorityId; weight: number; note: string }[] = [
@@ -412,15 +418,23 @@ export function understand(input: string, locale: Locale = "en"): Understood {
   // negated clause ("I don't need waterproof") sets nothing.
   let water: string | null = null;
   let waterHint: string | null = null;
+  let waterWish: string | null = null;
   for (const clause of clauses(text)) {
     if (findAny(clause, NEGATIVE)) continue;
+    const wish = findAny(clause, SOFT_WISH) || findAny(clause, HEDGED);
+    if (wish && findAny(clause, WATER_HARD)) {
+      waterWish ??= findAny(clause, WATER_HARD);
+      continue;
+    }
     water ??= findAny(clause, WATER_HARD);
     waterHint ??= findAny(clause, WATER_SOFT);
   }
   if (water) {
     filters.waterproof = true;
     notes.push({ kind: "filter", text: `${q(locale, water)} → ${T("only phones the maker rates IP67 or better: dust-tight and rated to survive a dunk in water")}` });
-  } else if (waterHint)
+  } else if (waterWish)
+    notes.push({ kind: "info", text: `${q(locale, waterWish)} → ${T("a wish, not a must: not used as a filter (say it is a must to keep only phones rated IP67 or better)")}` });
+  else if (waterHint)
     notes.push({ kind: "info", text: `${q(locale, waterHint)} → ${T("not a filter: if water matters, say “waterproof” and Basis keeps only phones rated IP67 or better")}` });
 
   // "Best money can buy" means price is no object.

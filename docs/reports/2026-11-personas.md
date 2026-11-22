@@ -133,6 +133,24 @@ To reproduce: `npm run personas -- --json out.json`.
 
 Persona results after round 1: no persona's winner or priorities changed; the earlier win count (Xiaomi 17 Ultra 9, OnePlus 15 7) was taken before the gamer's "doesn't lag" fix and is corrected to 8 each above; 0 budget violations; every persona understood.
 
+## Round 3: Adam's decisions and Egyptian store prices
+
+- **Provisional never #1** (proposal B) and **"Among phones at its price"** (proposal A): applied, see the proposals below.
+- **Water filter:** kept as is.
+- **Egyptian official-store prices (proposal E).** Basis now reads Samsung Egypt's buy pages for the Galaxy S25 Ultra, Z Fold8, A57 and A37, with the price script's own reader. That takes Egypt from **4 to 8 priced phones**, and the Saudi A57 and A37 take Saudi Arabia from 14 to 16. One `npm run prices` run read 24 of 24 pages.
+- **What did not work, and why:**
+  - **Samsung Egypt Galaxy A07, A17 5G and A27.** No buy page exists (404). Their product pages carry one structured EGP offer, but it names no memory size. The shared reader (`lib/offers.ts`, which must stay byte-identical with `supabase/functions/prices/_lib/offers.ts`) needs the size to tell configurations apart. A small change would add the three budget Samsungs: take the storage from the SKU in the URL when the offer names the model exactly. It needs both copies changed and the `prices` function redeployed, so it is left to Adam.
+  - **Galaxy Z Flip8 (Egypt):** no buy page.
+  - **OPPO Egypt:** sells through oppostore.com, which is not an approved store domain and has no reader. Its `oppo.com/eg` product paths 404.
+  - **Honor Egypt:** no store (`honor.com/eg-en` 404).
+  - **Apple:** no online store in Egypt.
+  - **Xiaomi, realme, vivo, Infinix and Tecno:** no reader exists, so none could be added without a new parser in the shared file.
+- **EGP personas after the change.**
+  - At 15,000 and 20,000 EGP nothing changes: none of the newly priced phones is that cheap.
+  - At 25,000 EGP the Galaxy A37 now drops out: it was checked against its real Samsung Egypt price (31,360 EGP), where it used to pass on its $450 US launch price. 4 phones are ranked instead of 5. That is the honest result, and the card says it.
+  - "good camera under 40,000 EGP" ranks 12 phones, 2 of them checked against an Egyptian store price.
+  - "best phone under 70,000 EGP" ranks 34 phones, 6 of them checked against an Egyptian store price.
+
 ## Changes made on this branch (no weight, rubric, score or ranking rule changed)
 
 - `lib/explain.ts`:
@@ -156,20 +174,18 @@ Persona results after round 1: no persona's winner or priorities changed; the ea
   - spec figures (mAh → Battery 2, Hz → Gaming 1, RAM → Productivity 2) each come with a note;
   - one size note instead of two;
   - a dirham budget says Basis tracks no store prices in dirhams.
-- **New filter, for Adam to keep or veto.** Explicit protection words ("waterproof", "water-resistant", "IP68", "rugged", "ضد المية", "ضد الغبار"), in a clause that does not negate them, keep only phones whose maker's IP rating is evidenced at IP67, IP68 or IP69. Today that is 37 of 47 phones. The others are left out with "rated IP64, below IP67" or "IP rating not on file yet". It is a filter like screen size, never a weight. Places and weather ("pool", "beach", "rain", "dust", "المطر", "البحر") only add a hint.
+- **New filter — kept as is (Adam's decision, round 3).** Explicit protection words ("waterproof", "water-resistant", "IP68", "rugged", "ضد المية", "ضد الغبار"), in a clause that does not negate them, keep only phones whose maker's IP rating is evidenced at IP67, IP68 or IP69. Today that is 37 of 47 phones. The others are left out with "rated IP64, below IP67" or "IP rating not on file yet". It is a filter like screen size, never a weight. Places and weather ("pool", "beach", "rain", "dust", "المطر", "البحر") only add a hint.
 - `app/matcher.css` and `views/FindMyPhoneView.tsx`: the "No black boxes" table fits a 390 px screen, and "Photography" no longer breaks mid-word.
 - **Tests.** `scripts/test-understand.ts` has a new block covering every gap above. `scripts/test-matcher-scenarios.ts` now has 32 scenarios. Its universal properties check the IP limit, budget-basis lines, the unpriced line, currency-correct reasons and the absence of "isn't counted".
 
 ## Proposals — not applied, for Adam to decide
 
-- **A. Show the price-class standing in the answer (proposal — not applied).**
-  - Under the fit %, add the phone page's existing line: "Among phones at its price: X/10, rank N of M" (`classStanding`, already computed in `lib/scoring.ts`).
-  - Expected effect: the 15,000 EGP buyer reads that the Galaxy A17 5G is the best option at its price, not only "18% fit, camera 0.4/10".
-  - It reverses SCORING-V2 §1's choice to keep the class read on phone pages only, so it is a policy call.
-- **B. A floor on evidence for the #1 slot in Find my phone (proposal — not applied).**
-  - Like the Best pages, do not put a phone first when under 50% of the selected weight rests on solid evidence and a fully evidenced phone is within 2 fit points. Show it second with "partly measured".
-  - Expected effect: in today's runs it changes 1 of 44: Redmi Note 17 Pro Max over Nothing Phone (4a) Pro for camera + battery at 2,000 SAR.
-  - Cost: it adds a second ranking rule beside the fit.
+- **A. "Among phones at its price" in the answer — decided by Adam (add it), applied in round 3.**
+  - Under the price, the best match now shows the phone page's own labelled line, "Among phones at its price: X/10, rank N of M", from `classStanding` in `lib/scoring.ts` (existing wording and Arabic). The fit % and every score stay on the whole-market scale; the scoring test that forbids class-scale surfaces still passes.
+  - Effect today: "best phone under 15,000 EGP" reads Galaxy A17 5G, 18% fit, then "Among phones at its price: 2.8/10, rank 3 of 4". That is honest rather than flattering: it is the best Basis can price under that budget, not the best in its class.
+- **B. Provisional never #1 — decided by Adam ("Never #1"), applied in round 3.**
+  - Stricter than proposed: no margin. The best match is the first phone in fit order whose fit leans on no provisional area. Phones above it stay in the list, next in line, labelled "provisional: … (under 60% of the evidence)", and the card says why the higher fit is not first. The fit order itself is unchanged; "cheapest decent" is ordered by price and is unaffected.
+  - Effect today: Redmi Note 17 Pro Max (46%) is #1 for "great camera and a long-lasting battery under 2000 riyals"; Nothing Phone (4a) Pro (47%, provisional camera) is listed second with the reason.
 - **C. Budget tolerance and a near-miss line (proposal — not applied).**
   - When a budget is checked against a converted price, show phones within 3% over it as "just over your budget at today's rate" instead of dropping them.
   - Expected effect: the 25,000 vs 25,200 EGP flip becomes one stable list with a labelled near miss.
