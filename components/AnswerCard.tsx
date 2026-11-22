@@ -119,7 +119,7 @@ export function AnswerCard({
   const best = result.top ?? undefined;
   const runners = result.ranked.filter((r) => r !== best).slice(0, 2);
   const lowFit = !!best && best.fit < 65;
-  const text = answerText(result, selection, filters, triggers, locale);
+  const text = answerText(result, selection, filters, triggers, locale, phones);
   // Only a phone the budget left out is a stretch: judged by membership, not by comparing dollar prices, because a
   // budget in pounds or riyals may have been checked against a store price rather than the US launch price.
   const inBudget = new Set(result.ranked.map((r) => r.phone.identity.slug));
@@ -159,6 +159,8 @@ export function AnswerCard({
               ? ` · ${t(locale, hasFilters ? "#1 of {n} phones that match" : "#1 of {n} phones", { n: result.ranked.length })}`
               : ""}
           </p>
+          {/* The phone page's labelled second line: how it ranks among phones at its price. The fit above stays whole-market. */}
+          {text.atItsPrice ? <p className="need-scale need-class">{text.atItsPrice}</p> : null}
           {text.notes.map((n) => (
             <p key={n.kind} className="need-scale" data-note={n.kind}>
               {n.text}

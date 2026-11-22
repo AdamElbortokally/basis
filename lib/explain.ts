@@ -8,7 +8,7 @@ import type { MatchFilters, MatchResult, matchPhones } from "./matcher.ts";
 import { fullName } from "./names.ts";
 import { MARKETS, money, rateFor } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
-import { rankScore, scorePhone } from "./scoring.ts";
+import { classStanding, rankScore, scorePhone } from "./scoring.ts";
 import type { PhoneData, PriorityId } from "./types.ts";
 
 export { fullName };
@@ -109,6 +109,12 @@ export interface AnswerText {
   tradeOff: string | null;
   /** Priorities no phone can be scored on yet. */
   unscored: string | null;
+  /**
+   * The phone page's labelled second line, "Among phones at its price: X/10, rank N of M" (lib/scoring.ts classStanding).
+   * Never the headline: the fit and every score stay on the whole-market scale. null without a catalogue, a price class
+   * or an overall score.
+   */
+  atItsPrice: string | null;
 }
 
 /** Every sentence the answer card shows about the best match; null when nothing matches. */
@@ -118,6 +124,7 @@ export function answerText(
   filters: MatchFilters,
   triggers: Partial<Record<PriorityId, string>> = {},
   locale: Locale = "en",
+  catalogue: PhoneData[] = [],
 ): AnswerText | null {
   const best = result.top;
   if (!best) return null;
@@ -183,7 +190,11 @@ export function answerText(
   const unscored = result.unscored.length
     ? t(locale, "{areas} isn't measured for any phone yet, so it's left out of every phone's fit.", { areas: list(locale, result.unscored.map((id) => t(locale, GROUPS[id].name))) })
     : null;
-  return { label, notes, reasons: reasonsFor(best.phone, selection, triggers, locale), tradeOff, unscored };
+  const standing = catalogue.length ? classStanding(best.phone, catalogue) : null;
+  const atItsPrice = standing
+    ? t(locale, "Among phones at its price: {score}/10, rank {rank} of {of}", { score: standing.score.toFixed(1), rank: standing.rank, of: standing.of })
+    : null;
+  return { label, notes, reasons: reasonsFor(best.phone, selection, triggers, locale), tradeOff, unscored, atItsPrice };
 }
 
 export interface Reason {

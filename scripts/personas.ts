@@ -150,7 +150,7 @@ export function runPersona(p: Persona & { group?: string }): PersonaRun {
   const u = p.text !== undefined ? understand(p.text, locale) : { selection: p.sliders ?? {}, filters: {}, triggers: {}, notes: [], ask: [], empty: false };
   // As on the page: when nothing is understood, the box asks "What will you use it for most?" and nothing is ranked.
   const res = u.empty ? { ...matchPhones(list, {}, {}, locale), ranked: [], top: null, heldBack: [] } : matchPhones(list, u.selection, u.filters, locale);
-  const text = res.noEvidence || u.empty ? null : answerText(res, u.selection, u.filters, u.triggers, locale);
+  const text = res.noEvidence || u.empty ? null : answerText(res, u.selection, u.filters, u.triggers, locale, list);
   const medians = valueModel().medians;
   const chosen = (Object.entries(u.selection) as [PriorityId, number][]).filter(([, w]) => w > 0);
   // Counterfactual: thin and provisional areas count as the market median for everyone (they tell nothing apart).
@@ -231,7 +231,7 @@ export function runPersona(p: Persona & { group?: string }): PersonaRun {
       text && best
         ? {
             label: text.label,
-            headline: `${fullName(best.phone)} — ${best.fit}%`,
+            headline: `${fullName(best.phone)} — ${best.fit}%${text.atItsPrice ? ` (${text.atItsPrice})` : ""}`,
             notes: text.notes.map((n) => n.text),
             reasons: text.reasons.map((r) => `${r.trigger ? `“${r.trigger}” → ` : ""}${r.name}: ${r.scoreText} — ${r.detail}`),
             tradeOff: text.tradeOff,

@@ -162,10 +162,9 @@ Persona results after round 1: no persona's winner or priorities changed; the ea
 
 ## Proposals — not applied, for Adam to decide
 
-- **A. Show the price-class standing in the answer (proposal — not applied).**
-  - Under the fit %, add the phone page's existing line: "Among phones at its price: X/10, rank N of M" (`classStanding`, already computed in `lib/scoring.ts`).
-  - Expected effect: the 15,000 EGP buyer reads that the Galaxy A17 5G is the best option at its price, not only "18% fit, camera 0.4/10".
-  - It reverses SCORING-V2 §1's choice to keep the class read on phone pages only, so it is a policy call.
+- **A. "Among phones at its price" in the answer — decided by Adam (add it), applied in round 3.**
+  - Under the price, the best match now shows the phone page's own labelled line, "Among phones at its price: X/10, rank N of M", from `classStanding` in `lib/scoring.ts` (existing wording and Arabic). The fit % and every score stay on the whole-market scale; the scoring test that forbids class-scale surfaces still passes.
+  - Effect today: "best phone under 15,000 EGP" reads Galaxy A17 5G, 18% fit, then "Among phones at its price: 2.8/10, rank 3 of 4". That is honest rather than flattering: it is the best Basis can price under that budget, not the best in its class.
 - **B. Provisional never #1 — decided by Adam ("Never #1"), applied in round 3.**
   - Stricter than proposed: no margin. The best match is the first phone in fit order whose fit leans on no provisional area. Phones above it stay in the list, next in line, labelled "provisional: … (under 60% of the evidence)", and the card says why the higher fit is not first. The fit order itself is unchanged; "cheapest decent" is ordered by price and is unaffected.
   - Effect today: Redmi Note 17 Pro Max (46%) is #1 for "great camera and a long-lasting battery under 2000 riyals"; Nothing Phone (4a) Pro (47%, provisional camera) is listed second with the reason.

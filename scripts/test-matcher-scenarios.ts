@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { DEFAULT_CONTEXT, budgetCheck, cheapCeilingUSD, decentFloor, firstNumber, matchPhones, priceBasis } from "../lib/matcher.ts";
 import type { MatchContext, MatchFilters } from "../lib/matcher.ts";
-import { rankScore, scoreFactor, scorePhone } from "../lib/scoring.ts";
+import { classStanding, rankScore, scoreFactor, scorePhone } from "../lib/scoring.ts";
 import { understand } from "../lib/understand.ts";
 import { answerText, reasonsFor } from "../lib/explain.ts";
 import type { LocalPrice } from "../lib/prices.ts";
@@ -272,6 +272,20 @@ for (const s of scenarios) {
   assert.notEqual(sar.top!.phone.identity.slug, "nothing-phone-4a-pro", "the reviewer\x27s case: a provisional camera score never wins");
   assert.ok(sar.heldBack.some((h) => h.phone.identity.slug === "nothing-phone-4a-pro"), "and it is still listed, labelled");
   assert.ok(held >= 1, "the rule is exercised on the real catalogue");
+}
+
+// Round 3 (Adam: add it): the answer shows the phone page's "Among phones at its price" line, from classStanding, as a
+// labelled second line; the headline fit is unchanged and stays on the whole-market scale.
+{
+  const r = run("best phone under 15,000 EGP");
+  const t = answerText(r, r.selection, r.filters, {}, "en", phones)!;
+  const st = classStanding(r.top!.phone, phones);
+  if (st) assert.equal(t.atItsPrice, `Among phones at its price: ${st.score.toFixed(1)}/10, rank ${st.rank} of ${st.of}`);
+  assert.equal(answerText(r, r.selection, r.filters, {}, "en")!.atItsPrice, null, "no catalogue, no class line");
+  const ar = answerText(r, r.selection, r.filters, {}, "ar", phones)!;
+  if (st) assert.ok(ar.atItsPrice && !/Among phones/.test(ar.atItsPrice), "Arabic has its own wording");
+  const shown = run("great camera, battery");
+  assert.equal(answerText(shown, shown.selection, shown.filters, {}, "en", phones)!.label, answerText(shown, shown.selection, shown.filters, {}, "en")!.label, "the class line changes nothing else");
 }
 
 const ceiling = cheapCeilingUSD(phones) as number;
