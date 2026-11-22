@@ -40,4 +40,8 @@ export const AR_MATCHER: Record<string, string> = {
   "IP67 or better": "IP67 أو أفضل",
   "not a filter: if water matters, say “waterproof” and Basis keeps only phones rated IP67 or better": "ليس شرطًا: إن كانت مقاومة الماء مهمة فاكتب «ضد المية» ليُبقي Basis الهواتف المصنّفة IP67 أو أفضل فقط",
   "up to ${usd}: the US launch price; for a phone with no US launch, its official launch price elsewhere or its official-store price, converted": "حتى ${usd}: سعر الإطلاق الأمريكي؛ وللهاتف الذي لم يُطرح في الولايات المتحدة، سعر إطلاقه الرسمي في بلد آخر أو سعر متجره الرسمي، محوَّلًا",
+  // The best match is never decided by a provisional score (lib/matcher.ts top, lib/explain.ts).
+  "{phones} has a higher fit ({fit}%), but part of it rests on a provisional score (under 60% of the evidence), so Basis never names it the best match. It is listed below.":
+    "{phones} نسبة ملاءمته أعلى ({fit}%)، لكن جزءًا منها يقوم على درجة مبدئية (أقل من 60% من الأدلة)، لذا لا يسمّيه Basis أبدًا الأنسب. وهو مذكور أدناه.",
+  "provisional: {areas} (under 60% of the evidence)": "مبدئية: {areas} (أقل من 60% من الأدلة)",
 };

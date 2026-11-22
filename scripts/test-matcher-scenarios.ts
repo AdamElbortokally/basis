@@ -250,5 +250,29 @@ for (const s of scenarios) {
   assert.equal(redmi!.budget?.against, "converted-launch", "the reviewer's case: RM1,999 converted, not a US launch price");
 }
 
+// Round 3 (Adam: "never #1"): the best match is never decided by a provisional score. The list keeps its fit order;
+// the phones above the best match are exactly the ones leaning on a provisional area, and the answer says so.
+{
+  const texts = [...scenarios.map((x) => [x.text, x.locale ?? "en"] as const), ["great camera and a long-lasting battery under 2000 riyals", "en"] as const, ["backup phone, cheap", "en"] as const];
+  let held = 0;
+  for (const [text, locale] of texts) {
+    const r = run(text, locale);
+    if (!r.top) continue;
+    const i = r.ranked.indexOf(r.top);
+    assert.deepEqual(r.heldBack, r.ranked.slice(0, i), `${text}: heldBack is what ranks above the best match`);
+    for (const h of r.heldBack) assert.ok(h.leansOnProvisional, `${text}: only provisional phones are held back`);
+    if (r.ranked.some((x) => !x.leansOnProvisional) && !r.filters.cheapest) assert.equal(r.top.leansOnProvisional, false, `${text}: #1 rests on a provisional score`);
+    const t = answerText(r, r.selection, r.filters, {}, locale)!;
+    if (r.heldBack.length) {
+      held++;
+      assert.ok(t.notes.some((n) => n.kind === "held-back"), `${text}: the answer says why the higher fit is not first`);
+    }
+  }
+  const sar = run("great camera and a long-lasting battery under 2000 riyals");
+  assert.notEqual(sar.top!.phone.identity.slug, "nothing-phone-4a-pro", "the reviewer\x27s case: a provisional camera score never wins");
+  assert.ok(sar.heldBack.some((h) => h.phone.identity.slug === "nothing-phone-4a-pro"), "and it is still listed, labelled");
+  assert.ok(held >= 1, "the rule is exercised on the real catalogue");
+}
+
 const ceiling = cheapCeilingUSD(phones) as number;
 console.log(`✓ ${scenarios.length} scenarios: budgets, brands, size, weight, order and ties hold for every answer; cheap = up to about $${Math.round(ceiling)}, decent = overall ${(decentFloor(phones) as number).toFixed(1)} or more`);

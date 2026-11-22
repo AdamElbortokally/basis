@@ -166,10 +166,9 @@ Persona results after round 1: no persona's winner or priorities changed; the ea
   - Under the fit %, add the phone page's existing line: "Among phones at its price: X/10, rank N of M" (`classStanding`, already computed in `lib/scoring.ts`).
   - Expected effect: the 15,000 EGP buyer reads that the Galaxy A17 5G is the best option at its price, not only "18% fit, camera 0.4/10".
   - It reverses SCORING-V2 §1's choice to keep the class read on phone pages only, so it is a policy call.
-- **B. A floor on evidence for the #1 slot in Find my phone (proposal — not applied).**
-  - Like the Best pages, do not put a phone first when under 50% of the selected weight rests on solid evidence and a fully evidenced phone is within 2 fit points. Show it second with "partly measured".
-  - Expected effect: in today's runs it changes 1 of 44: Redmi Note 17 Pro Max over Nothing Phone (4a) Pro for camera + battery at 2,000 SAR.
-  - Cost: it adds a second ranking rule beside the fit.
+- **B. Provisional never #1 — decided by Adam ("Never #1"), applied in round 3.**
+  - Stricter than proposed: no margin. The best match is the first phone in fit order whose fit leans on no provisional area. Phones above it stay in the list, next in line, labelled "provisional: … (under 60% of the evidence)", and the card says why the higher fit is not first. The fit order itself is unchanged; "cheapest decent" is ordered by price and is unaffected.
+  - Effect today: Redmi Note 17 Pro Max (46%) is #1 for "great camera and a long-lasting battery under 2000 riyals"; Nothing Phone (4a) Pro (47%, provisional camera) is listed second with the reason.
 - **C. Budget tolerance and a near-miss line (proposal — not applied).**
   - When a budget is checked against a converted price, show phones within 3% over it as "just over your budget at today's rate" instead of dropping them.
   - Expected effect: the 25,000 vs 25,200 EGP flip becomes one stable list with a labelled near miss.
