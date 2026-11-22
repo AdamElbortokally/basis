@@ -3,20 +3,24 @@ import { IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
 import { mono } from "../components/site-fonts.ts";
 import { arrow, href, t } from "../lib/i18n.ts";
 import { THEME_INIT } from "../lib/theme.ts";
+import { LocaleProvider } from "../lib/locale.tsx";
+import { Header } from "../components/Header.tsx";
+import { resolveFeatures, resolveGroups } from "../data/features.ts";
 import "./styles.generated.css";
 
 // With two root layouts (English and Arabic), an address that matches neither gets this frame. It is ONE static
 // file (out/404.html) served for every missing address in both languages, so it cannot know the visitor's
 // language or path when it is built. Anything that renders from the path (the side menu's language link reads
 // usePathname) would render one thing here and another in the browser on /ar/… addresses, and React threw
-// hydration error #418. So this frame renders nothing that depends on the path: no side menu, and the message
-// and links in both languages. Client components are left out on purpose.
+// hydration error #418. So this frame renders nothing that depends on the path: the message and links come in both
+// languages, and the side menu runs in its not-found mode (SideNav `notFound`: no path-based link or "you are here";
+// both language links rendered, the pre-paint .nf-ar class shows the right one).
 const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
 const serif = IBM_Plex_Serif({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-serif", display: "swap" });
 
 const NOT_FOUND_LOCALE = `(function(){if(/^\\/ar(\\/|$)/.test(location.pathname)){var d=document.documentElement;d.lang="ar";d.dir="rtl";d.classList.add("nf-ar")}})()`;
 
-/** The main ways out, in both languages (this frame has no side menu). */
+/** The main ways out, in both languages (the side menu has the rest). */
 const WAYS_OUT = [
   ["/phones/", "Browse the phones"],
   ["/find-my-phone/", "Find my phone"],
@@ -39,17 +43,23 @@ export default function GlobalNotFound() {
         <script dangerouslySetInnerHTML={{ __html: NOT_FOUND_LOCALE }} />
       </head>
       <body>
-        <header className="site-header">
-          <a className="logo" href="/" aria-label={t("en", "Basis home")}>
-            Basis<span>.</span>
-          </a>
-          <a className="lang-switch nf-to-ar" href="/ar/" hrefLang="ar" lang="ar">
-            العربية
-          </a>
-          <a className="lang-switch nf-to-en" href="/" hrefLang="en" lang="en">
-            English
-          </a>
-        </header>
+        <LocaleProvider locale="en">
+          <Header
+            features={resolveFeatures("en")}
+            groups={resolveGroups("en")}
+            notFound
+            extra={
+              <>
+                <a className="lang-switch nf-to-ar" href="/ar/" hrefLang="ar" lang="ar">
+                  العربية
+                </a>
+                <a className="lang-switch nf-to-en" href="/" hrefLang="en" lang="en">
+                  English
+                </a>
+              </>
+            }
+          />
+        </LocaleProvider>
         <main id="main" className="nf-main">
           {(["en", "ar"] as const).map((locale) => (
             <section key={locale} className="page-head section-shell" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>

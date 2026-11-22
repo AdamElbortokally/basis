@@ -11,7 +11,7 @@ import { TermText } from "./Term.tsx";
 import { compare } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { basisNote, factorName, groupName, scaleLabel } from "../lib/labels.ts";
-import { formatMonth } from "../lib/phones.ts";
+import { formatMonth } from "../lib/dates.ts"; // not lib/phones.ts: that would ship the whole catalogue to the browser
 import { FACTOR_KEYS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
 
