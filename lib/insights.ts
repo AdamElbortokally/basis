@@ -2,7 +2,7 @@
 // Everything here is computed from factor evidence and lib/scoring.ts — nothing is typed by hand,
 // and a factor that isn't counted (pending, unverified) is never used.
 import { t, type Locale } from "./i18n.ts";
-import { formatMonth } from "./phones.ts";
+import { formatMonth } from "./dates.ts"; // not ./phones.ts: that would ship the whole catalogue to the browser
 import { FACTORS, GROUPS } from "./rubrics.ts";
 import { MARGIN, withinMargin } from "./compare.ts";
 import { MIN_COVERAGE, scoreFactor, scorePhone } from "./scoring.ts";
