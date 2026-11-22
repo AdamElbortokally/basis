@@ -156,7 +156,7 @@ Persona results after round 1: no persona's winner or priorities changed; the ea
   - spec figures (mAh → Battery 2, Hz → Gaming 1, RAM → Productivity 2) each come with a note;
   - one size note instead of two;
   - a dirham budget says Basis tracks no store prices in dirhams.
-- **New filter, for Adam to keep or veto.** Explicit protection words ("waterproof", "water-resistant", "IP68", "rugged", "ضد المية", "ضد الغبار"), in a clause that does not negate them, keep only phones whose maker's IP rating is evidenced at IP67, IP68 or IP69. Today that is 37 of 47 phones. The others are left out with "rated IP64, below IP67" or "IP rating not on file yet". It is a filter like screen size, never a weight. Places and weather ("pool", "beach", "rain", "dust", "المطر", "البحر") only add a hint.
+- **New filter — kept as is (Adam's decision, round 3).** Explicit protection words ("waterproof", "water-resistant", "IP68", "rugged", "ضد المية", "ضد الغبار"), in a clause that does not negate them, keep only phones whose maker's IP rating is evidenced at IP67, IP68 or IP69. Today that is 37 of 47 phones. The others are left out with "rated IP64, below IP67" or "IP rating not on file yet". It is a filter like screen size, never a weight. Places and weather ("pool", "beach", "rain", "dust", "المطر", "البحر") only add a hint.
 - `app/matcher.css` and `views/FindMyPhoneView.tsx`: the "No black boxes" table fits a 390 px screen, and "Photography" no longer breaks mid-word.
 - **Tests.** `scripts/test-understand.ts` has a new block covering every gap above. `scripts/test-matcher-scenarios.ts` now has 32 scenarios. Its universal properties check the IP limit, budget-basis lines, the unpriced line, currency-correct reasons and the absence of "isn't counted".
 
