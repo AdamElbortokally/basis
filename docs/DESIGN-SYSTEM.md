@@ -73,9 +73,10 @@ own theme.
 ## Type
 
 Faces: `--serif` IBM Plex Serif (headlines, figures, ledes), `--sans` IBM Plex Sans (everything else), `--mono`
-DM Mono (`components/site-fonts.ts`; data labels only). Arabic swaps in IBM Plex Sans Arabic and Noto Naskh Arabic
-(`app/(ar)/ar/layout.tsx`), `--mono` falls back to `--sans`, and `rtl.css` removes letter-spacing everywhere. The
-home tour alone uses Bricolage Grotesque + Instrument Sans (`components/cine/fonts.ts`).
+IBM Plex Mono (`components/site-fonts.ts`; data labels only). Arabic swaps in IBM Plex Sans Arabic and Noto Naskh
+Arabic (`app/(ar)/layout.tsx`), `--mono` falls back to `--sans`, and `rtl.css` removes letter-spacing everywhere. The
+home tour uses the same faces (`--f-display` = the layout's serif, `--f-body` = its sans, `--f-mono` = Plex Mono then
+the sans for Arabic; `components/cine/cine.css`), with its own sizes and weights.
 
 The scale in use is fragmented (44 distinct px sizes across the stylesheets). Use these steps for new work:
 

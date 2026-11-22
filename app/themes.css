@@ -6,7 +6,7 @@
                     Theme-aware and always AA as TEXT or a line on --paper / --white / --surface-2.
    --amber-fill     The bright tour amber for solid fills (bars, dots, buttons). Put --on-amber text on it.
    --on-amber       Text on --amber-fill.   --amber-soft  A faint amber wash for a winning row or card.
-   --mono           The tour's mono face (DM Mono via next/font) for evidence labels and meta lines. Arabic
+   --mono           IBM Plex Mono (next/font, components/site-fonts.ts) for evidence labels; data only. Arabic
                     falls back to --sans (rtl.css), since the face has no Arabic glyphs.
    --evidence-solid / --evidence-hatch   Fill convention for evidence coverage in bars: solid = verified share,
                     hatched = pending / unverified share. Use .ev-bar > .ev-solid + .ev-hatch (globals.css) or
