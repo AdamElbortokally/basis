@@ -1,14 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteShell } from "../../components/SiteShell.tsx";
+import { sans, serif } from "../../components/site-fonts.ts";
 import { siteShare } from "../../lib/meta.ts";
 import { SITE } from "../../lib/site.ts";
 import "../styles.generated.css";
 
-// Downloaded at build time and served from Basis itself, so visitors never contact Google Fonts.
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
-const serif = IBM_Plex_Serif({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-serif", display: "swap" });
+// Fonts: declared once in components/site-fonts.ts (shared with the 404 frame, so there is one font stylesheet).
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
