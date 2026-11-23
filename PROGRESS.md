@@ -108,11 +108,17 @@ All three builders were stopped by the account's 5-hour usage limit (three times
 - Round 2: PASS. No hard-rule breach (no invented data, scoring files untouched, no weakened check, nothing new stored or sent).
 - Measurements (local, production-like build): 144 page checks clean; axe 0 violations on 10 pages in English and Arabic; crawl 292 pages, 0 broken links; Lighthouse accessibility, best practices and SEO 100; performance 85 (phone page), 88 (Find my phone), 65 (home, versus 75 live — likely the local server).
 
+**Round 3 (22–23 Nov, after Adam's decisions: keep the waterproof filter, provisional never #1, price line in Find my phone, Plex tour)**
+- Intelligence: a provisional score never decides Find my phone's best match (the phones it holds back are named); the answer adds "Among phones at its price: X/10, rank N of M" (`classStanding`); Egyptian store prices 4 → 8 phones (Samsung Egypt pages for Galaxy S25 Ultra, Z Fold8, A57, A37, all read by `npm run prices`); Saudi 14 → 16; understanding of hedges, soft wishes, "now and then", "don't mind about" and Arabic "مش/ليست مهمة".
+- Design: the 404 frame has the side menu back (no hydration error); the tour uses IBM Plex (Arabic: Noto Naskh and Plex Sans Arabic) and Plex Mono replaces DM Mono site-wide (home fonts 173 → 106 KB); `formatMonth`/`formatDate` moved to `lib/dates.ts`, so the full phone catalogue is no longer in browser bundles (164 KB less gzipped JS on home, phone, compare and Find my phone pages). Home Lighthouse stayed at 63 locally: the remaining blocking time is one long task in the tour's scene build.
+- Review (done in the foreground by the orchestrator): PASS. All 15 test suites and validate pass; A37 Egyptian prices match Samsung Egypt's live page; page-check clean on 404, home, compare in en/ar, Paper/Dark/Navy, 390/1440; value comparison and Arabic text intact.
+
 ### Open issues
 
-- **Adam's decisions:** the waterproof (IP67) filter; a phone may win on a provisional score (SCORING-V2 §4b vs CLAUDE.md, proposal B); proposals A, C–F in the personas report (show "Among phones at its price" in Find my phone answers, a just-over-budget band for converted prices, prices for the 8 unpriced phones and more Egyptian store pages); the typeface recommendation; Product JSON-LD `offers`.
-- Home performance (65 local, 75 live): render-blocking CSS and the tour's JavaScript.
-- The not-found page has no side menu (it offers five ways out in both languages instead); a full menu needs the side menu to stop reading the address for its language link.
+- **Egyptian prices for Galaxy A07, A17 5G, A27:** Samsung Egypt has no buy page and the product-page offer has no memory size, so the price reader cannot attribute it. Reading them needs a `lib/offers.ts` change, kept byte-identical with the Supabase `prices` function, and a redeploy. Other brands' Egyptian stores have no reader yet.
+- **Adam's remaining decisions:** personas proposals C–F (a just-over-budget band for converted prices, more Egyptian store pages); Product JSON-LD `offers`.
+- Home performance (63 local): split the tour's scene build into smaller tasks (engine work, needs the frame-time procedure); render-blocking CSS (needs `scripts/build-css.mjs`); a 12 KB duplicate English font stylesheet from `app/global-not-found.tsx`.
+- The Arabic text on the 404 frame uses the system Arabic font (the frame loads only the English fonts).
 - Arabic fonts: measured on 8 Arabic pages, every loaded Plex Sans Arabic weight is in use (200–1,805 elements each), so nothing was trimmed; only Noto Naskh 400 is nearly unused (14 elements).
 - Moto G 2026 has no video evidence; a native Arabic speaker should review the new Arabic.
 
@@ -121,8 +127,8 @@ All three builders were stopped by the account's 5-hour usage limit (three times
 ### Next steps
 
 1. Merge PR #65 (Next.js 16.4.6) first, then #62 if wanted, then the integration PR. No changelog entry is needed: no score changed.
-2. Decide the open questions above, starting with Egyptian prices: they decide whether Find my phone is useful to Egyptian budget buyers at all.
-3. Next orchestration: home performance, the 404 side menu, and Egyptian store prices (data work under the evidence rules).
+2. Decide the remaining open questions above.
+3. Next orchestration: the tour's scene build in smaller tasks, render-blocking CSS, and the remaining Egyptian store prices.
 
 ### Related pull requests
 
