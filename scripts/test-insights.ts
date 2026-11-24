@@ -6,7 +6,7 @@ import { scorePhone } from "../lib/scoring.ts";
 import { findChips, translate } from "../lib/translate.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
 import { PRICES } from "../data/prices.ts";
-import { DROP_SHOW_DAYS, priceDrop } from "../lib/prices.ts";
+import { DROP_MAX_GAP_DAYS, DROP_SHOW_DAYS, priceDrop } from "../lib/prices.ts";
 
 // 1. Translator reads only what is there.
 const get = (text: string) => Object.fromEntries(translate(text).map((f) => [f.key, f.measure]));
@@ -106,5 +106,7 @@ console.log("✓ evidence ledger: unlock maths only counts phones still missing 
   assert.equal(priceDrop({ ...now, variant: "1 TB | 16 GB" }, hist), null, "another configuration is never compared");
   assert.equal(priceDrop(now, hist.map((h) => ({ ...h, checked: h.price === 72490 ? day(DROP_SHOW_DAYS + 2) : day(DROP_SHOW_DAYS + 5) }))), null, "old drops stop being flagged");
   assert.equal(priceDrop(now, []), null, "no history, no drop");
+  const gap = [{ ...base, variant: "256 GB | 12 GB", price: 76490, checked: day(DROP_MAX_GAP_DAYS + 2) }];
+  assert.equal(priceDrop(now, gap), null, "a gap in the readings is never called a drop since today");
   console.log("✓ price drops: same configuration and store only, recent only, never on a rise");
 }
