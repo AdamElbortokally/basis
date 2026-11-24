@@ -31,11 +31,19 @@ export function ShareButton({ variant = "page", title }: { variant?: "page" | "f
         button.current?.focus();
       }
     };
+    // Tabbing past the last item (or anywhere outside) closes the menu, so it never stays open behind the focus.
+    const leave = (e: FocusEvent) => {
+      const next = e.relatedTarget as Node | null;
+      if (next && !wrap.current?.contains(next)) setOpen(false);
+    };
+    const el = wrap.current;
     document.addEventListener("pointerdown", away);
     document.addEventListener("keydown", key);
+    el?.addEventListener("focusout", leave);
     return () => {
       document.removeEventListener("pointerdown", away);
       document.removeEventListener("keydown", key);
+      el?.removeEventListener("focusout", leave);
     };
   }, [open]);
 
@@ -83,7 +91,8 @@ export function ShareButton({ variant = "page", title }: { variant?: "page" | "f
         {t(locale, "Share")}
       </button>
       {open ? (
-        <div className="share-menu" id={menuId} role="group" aria-label={t(locale, "Share this page")}>
+        // A <span>, not a <div>: the button sits inside a <p> on phone pages, where a block element is invalid.
+        <span className="share-menu" id={menuId} role="group" aria-label={t(locale, "Share this page")}>
           {targets.map((x) => (
             <a key={x.id} href={x.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
               {x.label}
@@ -95,7 +104,7 @@ export function ShareButton({ variant = "page", title }: { variant?: "page" | "f
           <span className="visually-hidden" role="status">
             {copied ? t(locale, "Link copied") : ""}
           </span>
-        </div>
+        </span>
       ) : null}
     </span>
   );

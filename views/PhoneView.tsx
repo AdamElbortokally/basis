@@ -149,6 +149,33 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 <li>{T("Not enough evidence yet")}</li>
               )}
             </ul>
+            {p.verdict.bestFor.length || p.verdict.avoidIf.length ? (
+              <div className="quick-view" aria-label={T("In short")} role="group">
+                {p.verdict.bestFor.length ? (
+                  <div>
+                    <p className="qv-h">{T("Great for")}</p>
+                    <ul>
+                      {p.verdict.bestFor.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {p.verdict.avoidIf.length ? (
+                  <div className="qv-warn">
+                    <p className="qv-h">{T("Less ideal for")}</p>
+                    <ul>
+                      {p.verdict.avoidIf.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                <a className="qv-more" href="#verdict-title">
+                  {T("The full verdict")} <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            ) : null}
             <div className="overall-fp">
             <div className="overall">
               <strong className={best ? "best-pick" : undefined}>{s.overall?.toFixed(1) ?? "—"}</strong>
@@ -158,7 +185,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 {T("Mean of the five use-case scores, given only when each has at least 60% evidence")}
                 <br />
                 {s.thinAreas.length
-                  ? `${T("Includes {n} areas that rest on fewer than 3 evidenced factors: {list}.", { n: s.thinAreas.length, list: s.thinAreas.map((c) => groupName(locale, c)).join(locale === "ar" ? "، " : ", ") })} `
+                  ? `${T(s.thinAreas.length === 1 ? "Includes one area that rests on fewer than 3 evidenced factors: {list}." : s.thinAreas.length === 2 ? "Includes two areas that rest on fewer than 3 evidenced factors: {list}." : "Includes {n} areas that rest on fewer than 3 evidenced factors: {list}.", { n: s.thinAreas.length, list: s.thinAreas.map((c) => groupName(locale, c)).join(locale === "ar" ? "، " : ", ") })} `
                   : ""}
                 {s.thinAreas.length ? <br /> : null}
                 {scaleLabel(locale)}{" "}
@@ -181,6 +208,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             </div>
             <Fingerprint series={[{ name: p.identity.model, score: s }]} locale={locale} size="md" />
             </div>
+          </div>
+          <div className="hero-side">
+            <PhoneIllustration phone={p} locale={locale} />
             {history.length ? (
               <div className="score-history">
                 <p className="score-history-h">{T("Score history")}</p>
@@ -227,7 +257,6 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
               </a>
             </p>
           </div>
-          <PhoneIllustration phone={p} locale={locale} />
         </div>
       </section>
 
@@ -605,7 +634,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             </ul>
           </div>
           <div className="lim">
-            <p className="section-kicker" style={{ color: "var(--warn)" }}>
+            <p className="section-kicker warn">
               {T("Limitations")}
             </p>
             <h3>{T("Where it falls short.")}</h3>
@@ -635,22 +664,6 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             <h2 id="verdict-title">{T("The short answer.")}</h2>
           </div>
           <div className="verdict-grid">
-            <article>
-              <h3>{T("Best for")}</h3>
-              <ul>
-                {p.verdict.bestFor.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </article>
-            <article className="warn">
-              <h3>{T("Avoid if")}</h3>
-              <ul>
-                {p.verdict.avoidIf.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </article>
             <article>
               <h3>{T("Reason to buy")}</h3>
               <p>{p.verdict.reasonToBuy}</p>

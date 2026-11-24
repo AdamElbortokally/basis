@@ -86,6 +86,15 @@ for (const path of htmlFiles(OUT)) {
   for (const l of tags(html, "link")) if (l.rel === "alternate" && l.hreflang) alternates[l.hreflang] = l.href;
   for (const k of ["en", "ar", "x-default"]) if (!alternates[k] || !absolute(alternates[k])) fail(at, `hreflang ${k} missing or not absolute: ${alternates[k]}`);
   const noindex = tags(html, "meta").some((m) => m.name === "robots" && /noindex/.test(m.content ?? ""));
+  // Share previews: one og:image and one twitter:image, absolute on the site's origin, and the file is built
+  // (phone and /vs/ pages each have their own card.png, in the page's language).
+  for (const [attr, key] of [["property", "og:image"], ["name", "twitter:image"]] as const) {
+    const imgs = tags(html, "meta").filter((m) => m[attr] === key).map((m) => m.content ?? "");
+    if (imgs.length !== 1) fail(at, `expected one ${key}, found ${imgs.length}`);
+    else if (!absolute(imgs[0])) fail(at, `${key} is not absolute on ${ORIGIN}: ${imgs[0]}`);
+    else if (!existsSync(join(OUT, new URL(imgs[0]).pathname))) fail(at, `${key} ${imgs[0]} is not in the built site`);
+    else if (/^\/(ar\/)?(phones|vs)\/[^/]+\/$/.test(at) && new URL(imgs[0]).pathname !== `${at}card.png`) fail(at, `${key} should be the page's own card (${at}card.png), not ${imgs[0]}`);
+  }
 
   const types = new Set<string>();
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {

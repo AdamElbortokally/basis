@@ -276,4 +276,10 @@ export const text: PhoneTextAr = {
     "حصولك على eSIM يعتمد على الدولة: تذكره السعودية؛ ولا تذكره مصر.",
   "vivo's full Saudi spec page lists a Battery section (capacity, 90W charging power, battery type) and no wireless charging; read 2026-11-04.":
     "تضم صفحة مواصفات vivo الكاملة للسعودية قسم البطارية (السعة وقدرة الشحن 90W ونوع البطارية) ولا تذكر الشحن اللاسلكي؛ قُرئت في 2026-11-04.",
+  "vivo Saudi Arabia spec page lists IP68; IP69.":
+    "تذكر صفحة مواصفات vivo السعودية IP68؛ IP69.",
+  "1,900 nits (local peak)":
+    "1,900 nits (ذروة موضعية)",
+  "vivo Saudi Arabia spec page lists Local Peak Brightness 1900 nits; no HBM or typical figure listed.":
+    "تذكر صفحة مواصفات vivo السعودية سطوع ذروة موضعيًا (Local Peak Brightness) قدره 1900 nits؛ ولا تذكر رقمًا لوضع السطوع العالي (HBM) ولا رقمًا نموذجيًا.",
 };

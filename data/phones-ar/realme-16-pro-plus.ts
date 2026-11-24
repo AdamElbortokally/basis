@@ -272,4 +272,12 @@ export const text: PhoneTextAr = {
     "النسخة الأوروبية وحدها تدعم eSIM؛ والطراز المصري لا يدعمها.",
   "realme's full global spec page lists a Battery section (capacity and 80W wired fast charge) and no wireless charging; read 2026-11-04.":
     "تضم صفحة مواصفات realme العالمية الكاملة قسم البطارية (السعة وشحن سريع سلكي 80W) ولا تذكر الشحن اللاسلكي؛ قُرئت في 2026-11-04.",
+  "IP68 and IP69":
+    "IP68 وIP69",
+  "realme global product page headlines IP69 water resistance; the full rating list is IP66/IP68/IP69/IP69K.":
+    "تُبرز صفحة المنتج العالمية من realme مقاومة الماء IP69؛ والقائمة الكاملة للتصنيفات هي IP66/IP68/IP69/IP69K.",
+  "Data pending":
+    "بانتظار البيانات",
+  "realme global product page lists Peak Brightness 6500nit (spec sheet: Normal 600, HBM 1800, APL 6500; read 2026-11-06). Held back: above the 4,500-nit rubric top, the saturation test fails until the rubric range is widened.":
+    "تذكر صفحة المنتج العالمية من realme سطوع ذروة قدره 6500nit ‏(ورقة المواصفات: العادي 600، ووضع السطوع العالي HBM ‏1800، وAPL ‏6500؛ قُرئت في 2026-11-06). لم يُحتسب: فهو فوق أعلى المقياس البالغ 4,500 nits، ويفشل اختبار التشبّع إلى أن يُوسَّع نطاق المقياس.",
 };

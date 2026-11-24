@@ -82,7 +82,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       <section className="section section-shell" aria-labelledby="cq-title">
-        <div className="section-heading" data-rv style={{ marginBottom: 32 }}>
+        <div className="section-heading is-compact" data-rv>
           <p className="eyebrow">{t(locale, "Spec to consequence")}</p>
           <h2 id="cq-title">{t(locale, "Open a spec. See what it changes.")}</h2>
           <p>{t(locale, "Each card follows one common specification through to its practical effect, and says where the effect stops being reliable.")}</p>
@@ -90,7 +90,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         <div data-rv>
           <ConsequenceCards />
         </div>
-        <p style={{ marginTop: 28 }}>
+        <p className="section-more">
           <a className="text-link" href={href(locale, "/learn/")}>
             {t(locale, "Read the full explainers, with every phone on Basis measured")} <span aria-hidden="true">{arrow(locale)}</span>
           </a>
@@ -98,7 +98,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       <section className="section section-shell" aria-labelledby="tools-title">
-        <div className="section-heading" data-rv style={{ marginBottom: 32 }}>
+        <div className="section-heading is-compact" data-rv>
           <p className="eyebrow">{t(locale, "Ways to decide")}</p>
           <h2 id="tools-title">{t(locale, "Tools that start from you, not the spec sheet.")}</h2>
         </div>
@@ -113,7 +113,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       <section className="section section-shell" aria-labelledby="featured-title">
-        <div className="section-heading" data-rv style={{ marginBottom: 32 }}>
+        <div className="section-heading is-compact" data-rv>
           <p className="eyebrow">{t(locale, "Featured phones")}</p>
           <h2 id="featured-title">{t(locale, "Read a phone in two minutes.")}</h2>
           <p>{t(locale, "The verdict up top for buyers. The factors, sources and formulas underneath for anyone who wants to check the work.")}</p>
@@ -123,7 +123,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             <PhoneCard key={p.identity.slug} phone={p} locale={locale} compact />
           ))}
         </div>
-        <p style={{ marginTop: 24 }}>
+        <p className="section-more">
           <a className="text-link" href={href(locale, "/phones/")}>
             {t(locale, "All {n} phones", { n: phones.length })} <span>{a}</span>
           </a>
@@ -167,7 +167,7 @@ export function HomeView({ locale }: { locale: Locale }) {
               )}
             </p>
             <p>
-              <a className="text-link" href={href(locale, "/find-my-phone/")} style={{ color: "var(--m-accent)", borderColor: "var(--m-line)" }}>
+              <a className="text-link" href={href(locale, "/find-my-phone/")}>
                 {t(locale, "Open the full matcher")} <span>{a}</span>
               </a>
             </p>
@@ -190,7 +190,7 @@ export function HomeView({ locale }: { locale: Locale }) {
               </article>
             ))}
           </div>
-          <p style={{ marginTop: 32 }}>
+          <p className="section-more">
             <a className="text-link" href={href(locale, "/methodology/")}>
               {t(locale, "Read the full methodology")} <span>{a}</span>
             </a>

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { href, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import type { FeatureGroupId, FeatureItem } from "../lib/features.ts";
@@ -12,7 +12,7 @@ import { SideNav } from "./SideNav.tsx";
  * theme live in the side menu (SideNav), which slides in from the start edge. Without JavaScript the button
  * is a plain link to the /features/ page, which lists everything.
  */
-export function Header({ features, groups }: { features: FeatureItem[]; groups: { id: FeatureGroupId; label: string; intro: string }[] }) {
+export function Header({ features, groups, notFound = false, extra }: { features: FeatureItem[]; groups: { id: FeatureGroupId; label: string; intro: string }[]; notFound?: boolean; extra?: ReactNode }) {
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [byKeyboard, setByKeyboard] = useState(false);
@@ -29,6 +29,7 @@ export function Header({ features, groups }: { features: FeatureItem[]; groups: 
         <a className="logo" href={href(locale, "/")} aria-label={t(locale, "Basis home")}>
           Basis<span>.</span>
         </a>
+        {extra ? <span className="header-tools">{extra}</span> : null}
         <a className="sn-nojs" href={href(locale, "/features/")}>
           {t(locale, "Menu")}
         </a>
@@ -55,6 +56,7 @@ export function Header({ features, groups }: { features: FeatureItem[]; groups: 
         groups={groups}
         open={open}
         focusSearch={byKeyboard}
+        notFound={notFound}
         onClose={() => {
           setOpen(false);
           button.current?.focus();

@@ -1,0 +1,62 @@
+/* Styles owned by the pages workstream (phone pages, library, compare, glossary, methodology).
+   Concatenated by scripts/build-css.mjs after globals.css, themes.css and score-visuals.css (and before rtl.css in
+   Arabic). Use theme tokens (var(--paper), var(--ink), var(--green), var(--line), var(--muted) …) rather than fixed
+   colours so Paper, Dark and Navy all work, and logical properties (inline-start/end) so Arabic mirrors itself. */
+
+/* Library cards: the three top-area labels size to their words and the row wraps when a card is narrow, so a
+   long name ("Productivity") is never cut to "PRODUCTIVI…" at any width. */
+.card-dense .cd-areas{display:flex;flex-wrap:wrap;gap:6px 10px}
+.card-dense .cd-areas li{flex:1 1 auto}
+.card-dense .cd-areas li span{overflow:visible;text-overflow:clip}
+
+/* Phone hero: the quick view (great for / less ideal for, from the phone's verdict) sits under the verdict line,
+   and the score history, provenance and actions sit under the drawing, so the desktop's right column is no longer
+   empty and a phone shows the short answer before the long tail. */
+.hero-side{display:flex;flex-direction:column;gap:var(--space-3,16px);min-width:0}
+.hero-side .device{width:100%}
+.hero-side .score-history{margin-top:0}
+.quick-view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:0 0 var(--space-4,24px);padding:14px 0 12px;border-block:1px solid var(--line)}
+.quick-view .qv-h{margin:0 0 6px;font:600 13px/1.3 var(--sans);color:var(--green)}
+.quick-view .qv-warn .qv-h{color:var(--warn)}
+.quick-view ul{margin:0;padding-inline-start:18px}
+.quick-view li{font-size:14px;line-height:1.45;margin:3px 0;overflow-wrap:anywhere}
+.quick-view .qv-more{grid-column:1/-1;justify-self:start;font-size:13px;font-weight:600;color:var(--green);border-bottom:1px solid currentColor;padding-bottom:2px}
+@media (max-width:760px){.quick-view{grid-template-columns:1fr}}
+
+/* Glossary and score tips: an open tip used to hang off the right edge on a phone (the page scrolled sideways)
+   and was cut off inside scrolling tables. On narrow screens, and inside any table, it opens as a sheet pinned
+   to the bottom of the screen instead, within the 16px gutter. (html[dir] raises specificity over rtl.css.) */
+@media (max-width:760px){
+  html[dir] .tip .tip-pop{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-height:50vh;overflow:auto;z-index:60}
+}
+html[dir] .table-wrap .tip .tip-pop{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-width:520px;margin-inline:auto;max-height:50vh;overflow:auto;z-index:60}
+
+/* Opening Travel or Value "Evidence & scoring" on a phone widened the page to the table's 730px: the one-column
+   grid tracks (1fr) grew to their content. Grid items may shrink, so the table scrolls inside its own frame. */
+.split>*,.extra-groups>*{min-width:0}
+
+/* "About March 2033" (Supported until) is a big figure; globals' .value-grid p would shrink it to body size. */
+.value-grid p.value-big{font:500 30px/1.1 var(--serif);letter-spacing:-1px}
+/* The "Limitations" kicker on phone pages, in the warning colour (kickers are sentence-case sans by default). */
+.section-kicker.warn{color:var(--warn)}
+/* Featured phone cards: the "Illustrative rendering" note sits under the drawing instead of over it. */
+.card .device.small:not(.thumb){flex-direction:column}
+.card .device.small:not(.thumb) .stage{height:calc(100% - 18px);flex:none}
+.card .device.small:not(.thumb) .device-label{position:static;display:block;margin-top:4px;text-align:center}
+
+/* Not-found frame (app/global-not-found.tsx): one static file for both languages. An inline script adds .nf-ar on
+   /ar/ addresses; the Arabic message then comes first and the header offers English instead of Arabic. */
+.nf-main{display:flex;flex-direction:column}
+html.nf-ar .nf-main{flex-direction:column-reverse}
+.nf-to-en{display:none}
+html.nf-ar .nf-to-en{display:inline}
+html.nf-ar .nf-to-ar{display:none}
+.nf-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px}
+
+/* Phone widths: the drawing's box has ~55px of transparent headroom above the tilted phones, and the radar keeps
+   a margin under it, which left an empty band of ~170px between the radar and the drawing. Pull the drawing up into
+   its own headroom; the box is transparent and nothing above it is interactive. */
+@media (max-width:760px){
+  .hero-copy .overall-fp{margin-bottom:0}
+  .hero-side .device{margin-top:-96px}
+}

@@ -7,7 +7,7 @@ import { explainers, explainerTexts } from "../data/explainers.ts";
 import { EXPLAINERS_AR } from "../data/explainers-ar.ts";
 import { phones } from "../data/phones/index.ts";
 import { PHONES_AR } from "../data/phones-ar/index.ts";
-import { AR } from "../lib/i18n-ar.ts";
+import { AR, AR_PARTS } from "../lib/i18n-ar.ts";
 import { phoneTexts } from "../lib/localize.ts";
 import { allKeys } from "./i18n-keys.ts";
 
@@ -28,6 +28,13 @@ export function sameFigures(en: string, ar: string, where: string) {
 // 1. UI dictionary
 const keys = allKeys();
 for (const k of keys) if (!(k in AR)) problems.push(`missing Arabic for: ${JSON.stringify(k)}`);
+// A key may live in only one list: the merged AR is built with spreads, which would silently keep one of two.
+const owner = new Map<string, string>();
+for (const [file, list] of Object.entries(AR_PARTS))
+  for (const k of Object.keys(list)) {
+    if (owner.has(k)) problems.push(`Arabic key defined twice (${owner.get(k)} and ${file}): ${JSON.stringify(k)}`);
+    else owner.set(k, file);
+  }
 for (const [en, ar] of Object.entries(AR)) {
   if (!ar.trim()) problems.push(`empty Arabic for: ${JSON.stringify(en)}`);
   sameFigures(en, ar, `ui ${JSON.stringify(en.slice(0, 60))}`);

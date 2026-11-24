@@ -8,3 +8,4 @@ public/data
 scripts/shots/
 app/styles.generated.css
 app/styles-ar.generated.css
+.claude/worktrees/

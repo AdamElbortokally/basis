@@ -24,6 +24,17 @@ const samsung = (market: Market, path: string, list: [string, string][]): PriceS
     match,
   }));
 
+/** A Samsung product page (an address ending in its model code), for a model with no buy page in that market. */
+const samsungProduct = (market: Market, path: string, slug: string, match: string): PriceSource[] => [
+  {
+    slug,
+    market,
+    store: market === "EG" ? "Samsung Egypt" : "Samsung Saudi Arabia",
+    url: `https://www.samsung.com/${market === "EG" ? "eg" : "sa_en"}/smartphones/${path}/`,
+    match,
+  },
+];
+
 const SA = (store: string, url: string, list: [string, string][]): PriceSource[] =>
   list.map(([slug, match]) => ({ slug, market: "SA", store: `${store} Saudi Arabia`, url, match }));
 
@@ -34,6 +45,17 @@ export const PRICE_SOURCES: PriceSource[] = [
     ["galaxy-s26-fe", "Galaxy S26 FE"],
   ]),
   ...samsung("EG", "galaxy-s26-ultra", [["galaxy-s26-ultra", "Galaxy S26 Ultra"]]),
+  // Opened 2026-11-22 and read with the price reader (each lists that model's configurations in EGP). Samsung Egypt has
+  // no buy page for the Galaxy A07, A17 5G, A27 or Z Flip8 (404).
+  ...samsung("EG", "galaxy-s25-ultra", [["galaxy-s25-ultra", "Galaxy S25 Ultra"]]),
+  ...samsung("EG", "galaxy-z-fold8", [["galaxy-z-fold8", "Galaxy Z Fold8"]]),
+  ...samsung("EG", "galaxy-a/galaxy-a57-5g", [["galaxy-a57", "Galaxy A57 5G"]]),
+  ...samsung("EG", "galaxy-a/galaxy-a37-5g", [["galaxy-a37", "Galaxy A37 5G"]]),
+  // No buy page: one product page per model code. Its single offer is tied to a configuration by the page's own
+  // buying-options table (lib/offers.ts samsungProductPrice). Opened 2026-11-24.
+  ...samsungProduct("EG", "galaxy-a/galaxy-a07-light-violet-128gb-sm-a075flvhegy", "galaxy-a07", "Galaxy A07"),
+  ...samsungProduct("EG", "galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzagmea", "galaxy-a17-5g", "Galaxy A17 5G"),
+  ...samsungProduct("EG", "galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea", "galaxy-a27", "Galaxy A27 5G"),
   ...samsung("SA", "galaxy-s26", [
     ["galaxy-s26", "Galaxy S26"],
     ["galaxy-s26-plus", "Galaxy S26+"],
@@ -43,6 +65,8 @@ export const PRICE_SOURCES: PriceSource[] = [
   ...samsung("SA", "galaxy-s25-ultra", [["galaxy-s25-ultra", "Galaxy S25 Ultra"]]),
   ...samsung("SA", "galaxy-z-fold8", [["galaxy-z-fold8", "Galaxy Z Fold8"]]),
   ...samsung("SA", "galaxy-z-flip8", [["galaxy-z-flip8", "Galaxy Z Flip8"]]),
+  ...samsung("SA", "galaxy-a/galaxy-a57-5g", [["galaxy-a57", "Galaxy A57 5G"]]),
+  ...samsung("SA", "galaxy-a/galaxy-a37-5g", [["galaxy-a37", "Galaxy A37 5G"]]),
   // Apple has no online store in Egypt. iPhone 17 Pro and Pro Max are no longer sold on apple.com/sa.
   ...SA("Apple", "https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro", [
     ["iphone-18-pro", "iPhone 18 Pro"],
