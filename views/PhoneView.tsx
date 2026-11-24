@@ -24,6 +24,7 @@ import { entrySummary, historyOf, latestChange, scoreText, typeLabel } from "../
 import { feedPath } from "../lib/changes-feed.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { giveUps, sameForLess, supportOf } from "../lib/insights.ts";
+import { shopChecklist } from "../lib/checklist.ts";
 import { assessment, explanation, groupName, scaleLabel } from "../lib/labels.ts";
 import { fullyArabic, localizePhone } from "../lib/localize.ts";
 import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
@@ -786,6 +787,43 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             );
           })}
         </div>
+      </section>
+
+      <section id="checklist" className="section section-shell shop-check" aria-labelledby="checklist-title">
+        <div className="section-heading" style={{ marginBottom: 28 }}>
+          <p className="eyebrow">{T("Before you buy")}</p>
+          <h2 id="checklist-title">{T("A checklist for the shop.")}</h2>
+          <p>{T("Tick the lines off on your phone in the store. Ticks stay on this page only and are not saved.")}</p>
+        </div>
+        {(() => {
+          const list = shopChecklist(base, locale, fullName(p), p);
+          const group = (title: string, note: string, lines: typeof list.data) => (
+            <article>
+              <h3>{title}</h3>
+              <p className="shop-check-note">{note}</p>
+              <ul>
+                {lines.map((l) => (
+                  <li key={l.text}>
+                    <label>
+                      <input type="checkbox" /> <span>{l.text}</span>
+                    </label>
+                    {l.url ? (
+                      <a className="shop-check-src" href={l.url} target="_blank" rel="noopener noreferrer">
+                        {T("Source")}
+                      </a>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          );
+          return (
+            <div className="shop-check-grid">
+              {group(T("Check it's this phone"), T("From this phone's evidence on Basis. A line is missing when Basis doesn't have the figure."), list.data)}
+              {group(T("Test it before you pay"), T("Basis analysis: general checks for any new phone, not claims about this one."), list.basis)}
+            </div>
+          );
+        })()}
       </section>
 
       <section className="compare section-shell" aria-labelledby="cmp-title">

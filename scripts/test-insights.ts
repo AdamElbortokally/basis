@@ -115,3 +115,22 @@ console.log("✓ evidence ledger: unlock maths only counts phones still missing 
   assert.equal(priceDrop(now, gap), null, "a gap in the readings is never called a drop since today");
   console.log("✓ price drops: same configuration and store only, recent only, never on a rise");
 }
+
+// 7. Shop checklist: only figures Basis holds, the same lines in both languages, product codes only from store addresses.
+{
+  const { codeFromUrl, shopChecklist } = await import("../lib/checklist.ts");
+  const { PRICE_SOURCES } = await import("../data/price-sources.ts");
+  assert.equal(codeFromUrl("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzagmea/buy/"), "SM-A176BZAGMEA");
+  assert.equal(codeFromUrl("https://www.samsung.com/eg/smartphones/galaxy-s26/buy/"), null, "a buy page carries no code");
+  assert.equal(codeFromUrl("https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro"), null);
+  for (const p of phones) {
+    const en = shopChecklist(p), ar = shopChecklist(p, "ar");
+    assert.equal(en.data.length, ar.data.length, `${p.identity.slug}: checklist lines match across languages`);
+    const codes = en.data.filter((l) => /product page/.test(l.text));
+    assert.equal(codes.length, PRICE_SOURCES.filter((s) => s.slug === p.identity.slug && codeFromUrl(s.url)).length);
+    for (const l of en.data.filter((l) => l.text.startsWith("Official price"))) assert.ok(l.url && /^https:\/\//.test(l.url), "every price line links its store page");
+    if (supportOf(p) === null) assert.ok(!en.data.some((l) => /updates promised/.test(l.text)), `${p.identity.slug}: no update line without a counted promise`);
+    assert.ok(!en.data.some((l) => /not confirmed|pending/i.test(l.text)), `${p.identity.slug}: unconfirmed SIM notes stay out`);
+  }
+  console.log("✓ shop checklist: evidenced lines only, product codes only from store addresses");
+}

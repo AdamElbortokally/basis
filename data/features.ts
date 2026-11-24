@@ -128,6 +128,14 @@ export const FEATURES: Feature[] = [
     where: ON_PHONE_PAGE,
   },
   {
+    id: "shop-checklist",
+    group: "track",
+    name: msg("Shop checklist"),
+    blurb: msg("What to check in the store: this phone's name, official price and update promise from its evidence, then the tests to run before you pay."),
+    href: phoneHref("#checklist"),
+    where: ON_PHONE_PAGE,
+  },
+  {
     id: "last-year",
     group: "track",
     name: msg("Compared with last year's model"),
