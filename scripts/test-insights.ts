@@ -149,3 +149,22 @@ console.log("✓ evidence ledger: unlock maths only counts phones still missing 
   }
   console.log("✓ shop checklist: evidenced lines only, product codes only from store addresses");
 }
+
+// 8. Follow a phone: only changes after the one the visitor saw, and the same lines in both languages.
+{
+  const { followFile, newSince, FOLLOW_KEEP } = await import("../lib/follow-file.ts");
+  const file = followFile();
+  for (const [slug, row] of Object.entries(file.phones)) {
+    assert.ok(row.items.length >= 1 && row.items.length <= FOLLOW_KEEP, `${slug}: kept entries`);
+    assert.ok(row.items.every((x) => x.en && x.ar), `${slug}: every line in both languages`);
+    for (let i = 1; i < row.items.length; i++) assert.ok(row.items[i - 1].date >= row.items[i].date, `${slug}: newest first`);
+    assert.deepEqual(newSince([{ slug, seen: row.items[0].id, since: "2000-01-01" }], file), [], "nothing new after the newest");
+    if (row.items.length > 1) {
+      const got = newSince([{ slug, seen: row.items[1].id, since: "2000-01-01" }], file);
+      assert.deepEqual(got[0].items.map((x) => x.id), [row.items[0].id], "only what came after the seen entry");
+    }
+    assert.deepEqual(newSince([{ slug, seen: null, since: "9999-12-31" }], file), [], "nothing before following");
+  }
+  assert.deepEqual(newSince([{ slug: "no-such-phone", seen: null, since: "2000-01-01" }], file), []);
+  console.log("✓ follow a phone: only changes after the last one seen");
+}

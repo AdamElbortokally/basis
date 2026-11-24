@@ -136,6 +136,14 @@ export const FEATURES: Feature[] = [
     where: ON_PHONE_PAGE,
   },
   {
+    id: "follow-phone",
+    group: "track",
+    name: msg("Follow a phone"),
+    blurb: msg("Follow a phone and Basis shows a banner on a later visit when its scores or evidence change. Saved on your device only."),
+    href: phoneHref(""),
+    where: ON_PHONE_PAGE,
+  },
+  {
     id: "last-year",
     group: "track",
     name: msg("Compared with last year's model"),

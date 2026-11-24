@@ -39,6 +39,11 @@ const ROWS: [string, string, string][] = [
     msg("The independent tests you asked to hear about (phone, which pending tests, and the date you asked), so Basis can show a banner once a result is published. Saved only when you press “Tell me when it's tested”, removed when you dismiss the result or stop watching, and never sent to Basis or anyone else."),
     msg("Until you stop watching or clear this site's data in your browser"),
   ],
+  [
+    "basis-follow",
+    msg("The phones you follow (phone, the latest change you have seen, and the date you followed it), so Basis can show a banner when their scores or evidence change. Saved only when you press “Follow this phone”, removed when you unfollow, and never sent to Basis or anyone else."),
+    msg("Until you unfollow or clear this site's data in your browser"),
+  ],
 ];
 
 const NOT_USED = [
@@ -58,7 +63,7 @@ export function CookiesView({ locale }: { locale: Locale }) {
         locale={locale}
         eyebrow={T("Cookie policy")}
         title={T("No cookies. No trackers.")}
-        lede={T("Basis sets no cookies. The only things it saves on your device are choices you make: your colour theme, your country (and so your currency), your graphics setting for the home page tour, the phones you save to your shortlist, and any prices or tests you ask it to watch.")}
+        lede={T("Basis sets no cookies. The only things it saves on your device are choices you make: your colour theme, your country (and so your currency), your graphics setting for the home page tour, the phones you save to your shortlist, the phones you follow, and any prices or tests you ask it to watch.")}
       />
       <section className="section section-shell">
         <div className="prose">

@@ -124,6 +124,15 @@ export function PrivacyView({ locale }: { locale: Locale }) {
             )}
           </p>
 
+          <h3>{T("Phones you follow")}</h3>
+          <p>
+            {rich(
+              locale,
+              "If you press “Follow this phone”, your browser saves that phone, the latest change you have seen and the date you pressed it, on your device (local storage, named {name}). While you follow a phone, pages download a public list of each phone's latest score and evidence changes from Basis ({file}) and compare it with your list on your device. That download is an ordinary file request, the same for every visitor, and carries nothing about what you follow. Nothing is sent to Basis or anyone else and there is no account or email. “Got it” marks the change as seen; “Unfollow” or the button again removes the phone; when nothing is left, the saved entry is deleted.",
+              { name: code("basis-follow"), file: code("/data/follow.json") },
+            )}
+          </p>
+
           <h3>{T("Your language")}</h3>
           <p>{T("Basis is available in English and Arabic. The language is part of the page address (/ar/ for Arabic); nothing is saved to remember it.")}</p>
 

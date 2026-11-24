@@ -15,6 +15,7 @@ import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/
 import { TermText } from "../components/Term.tsx";
 import { Usd } from "../components/Usd.tsx";
 import { WhatChanged } from "../components/WhatChanged.tsx";
+import { FollowPhone } from "../components/FollowPhone.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
 import { WatchTests } from "../components/WatchTests.tsx";
 import { ranksOf } from "../lib/best-for.ts";
@@ -248,6 +249,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             <p className="hero-links shortlist-slot-page">
               <ShortlistButton slug={p.identity.slug} name={p.identity.model} variant="page" />
               <ShareButton title={`${fullName(p)} | Basis Phones`} />
+              <FollowPhone slug={p.identity.slug} latest={change?.id ?? null} />
             </p>
             <p className="hero-links">
               <a className="text-link" href="#fit">
