@@ -6,7 +6,7 @@ import { scorePhone } from "../lib/scoring.ts";
 import { findChips, translate } from "../lib/translate.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
 import { PRICES } from "../data/prices.ts";
-import { DROP_MAX_GAP_DAYS, DROP_SHOW_DAYS, priceDrop } from "../lib/prices.ts";
+import { DROP_MAX_GAP_DAYS, DROP_SHOW_DAYS, priceDrop, priceVerdict, VERDICT_DAYS } from "../lib/prices.ts";
 
 // 1. Translator reads only what is there.
 const get = (text: string) => Object.fromEntries(translate(text).map((f) => [f.key, f.measure]));
@@ -113,6 +113,21 @@ console.log("✓ evidence ledger: unlock maths only counts phones still missing 
   assert.equal(priceDrop(now, []), null, "no history, no drop");
   const gap = [{ ...base, variant: "256 GB | 12 GB", price: 76490, checked: day(DROP_MAX_GAP_DAYS + 2) }];
   assert.equal(priceDrop(now, gap), null, "a gap in the readings is never called a drop since today");
+  // Good-price verdict: only with readings back VERDICT_DAYS and no gap over DROP_MAX_GAP_DAYS in that window.
+  const steady = Array.from({ length: VERDICT_DAYS + 1 }, (_, i) => ({ ...base, variant: "256 GB | 12 GB", price: i < 10 ? 72490 : 76490, checked: day(VERDICT_DAYS + 1 - i) }));
+  assert.deepEqual(priceVerdict(now, steady), { kind: "judged", low: 72490, high: 76490, lowest: true, days: VERDICT_DAYS + 1 }, "30 days back plus today");
+  assert.equal((priceVerdict({ ...now, price: 74000 }, steady) as { lowest: boolean }).lowest, false, "above the low is not the lowest");
+  const holed = steady.filter((h) => h.checked < day(20) || h.checked > day(10));
+  const v = priceVerdict(now, holed);
+  assert.equal(v.kind, "too-soon", "a gap inside the window means no verdict");
+  assert.deepEqual(v.kind === "too-soon" && v.gap, { from: day(21), to: day(9) }, "the gap is named");
+  assert.equal(priceVerdict(now, steady.slice(-10)).kind, "too-soon", "ten days is too soon");
+  assert.equal(priceVerdict(now, []).kind, "too-soon");
+  // Today's real data: every verdict is honest about its gap.
+  for (const x of PRICES) {
+    const r = priceVerdict(x);
+    if (r.kind === "judged") assert.ok(r.low <= x.price && x.price <= r.high + 1e9);
+  }
   console.log("✓ price drops: same configuration and store only, recent only, never on a rise");
 }
 

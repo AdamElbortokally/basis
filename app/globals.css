@@ -155,6 +155,8 @@ select:focus-visible{outline:3px solid var(--focus)}
 .same-less li{font-size:15px;margin-bottom:8px}
 .same-less a{color:var(--green);border-bottom:1px solid var(--underline)}
 .same-less-cost{display:block;margin-top:3px;font-size:14px;color:var(--muted);line-height:1.5}
+.price-verdict{display:block;margin-top:4px;font-size:13px;color:var(--muted);line-height:1.45}
+.price-verdict.good{color:var(--green);font-weight:600}
 .shop-check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
 .shop-check article{border:1px solid var(--line);border-radius:14px;padding:22px 22px 14px}
 .shop-check h3{margin:0 0 4px;font-size:19px}

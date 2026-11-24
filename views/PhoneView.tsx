@@ -32,7 +32,7 @@ import { publisherRef } from "../lib/jsonld.ts";
 import { rawMeta } from "../lib/meta.ts";
 import { phoneText } from "../lib/seo.ts";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
-import { COUNTRIES, MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
+import { COUNTRIES, MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceVerdict, rateFor, VERDICT_DAYS } from "../lib/prices.ts";
 import { availabilityOf, availabilityText } from "../lib/availability.ts";
 import { sellerLinks } from "../data/sellers.ts";
 import { rich } from "../lib/rich.tsx";
@@ -354,7 +354,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                         {list.length ? (
                           list.map((x) => {
                             const drop = priceDrop(x);
-                            const series = priceSeries(x);
+                            const verdict = priceVerdict(x);
                             return (
                               <div className="local-price" key={`${x.url}|${x.variant}`}>
                                 <span className="value-big">{money(x.price, cur, locale)}</span>
@@ -374,19 +374,32 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                                     ),
                                   })}{" "}
                                   · {T("checked {date}", { date: formatDate(x.checked, locale) })}
-                                  {series.length > 1
-                                    ? ` · ${T("tracked since {date}: low {low}, high {high}", {
-                                        date: formatDate(series[0].checked, locale),
-                                        low: money(Math.min(...series.map((h) => h.price)), cur, locale),
-                                        high: money(Math.max(...series.map((h) => h.price)), cur, locale),
-                                      })}`
-                                    : ""}
                                 </small>
+                                {verdict.kind === "judged" ? (
+                                  <small className={`price-verdict${verdict.lowest ? " good" : ""}`}>
+                                    {verdict.lowest
+                                      ? T("Lowest price at this store in the last {n} days (range {low} to {high}).", { n: VERDICT_DAYS, low: money(verdict.low, cur, locale), high: money(verdict.high, cur, locale) })
+                                      : T("{over} above this store's lowest in the last {n} days ({low}).", { over: money(x.price - verdict.low, cur, locale), n: VERDICT_DAYS, low: money(verdict.low, cur, locale) })}
+                                  </small>
+                                ) : null}
                                 <WatchPrice price={x} name={p.identity.model} />
                               </div>
                             );
                           })
-                        ) : (
+                        ) : null}
+                        {(() => {
+                          // One note per country while Basis can't judge yet, rather than the same sentence under every option.
+                          const wait = list.map((x) => priceVerdict(x)).find((v) => v.kind === "too-soon");
+                          if (!wait || wait.kind !== "too-soon") return null;
+                          return (
+                            <small className="price-verdict">
+                              {wait.gap
+                                ? T("Is it a good price? Not enough readings yet: recorded since {since}, with none from {from} to {to}. Basis needs {n} days without a gap longer than a week.", { since: formatDate(wait.since, locale), from: formatDate(wait.gap.from, locale), to: formatDate(wait.gap.to, locale), n: VERDICT_DAYS })
+                                : T("Is it a good price? Not enough readings yet: recorded since {since}. Basis needs {n} days of readings.", { since: formatDate(wait.since, locale), n: VERDICT_DAYS })}
+                            </small>
+                          );
+                        })()}
+                        {list.length ? null : (
                           <p>
                             {T("No official-store price tracked yet.")}
                             {p.pricing.launchPriceUSD !== null && rate ? (
