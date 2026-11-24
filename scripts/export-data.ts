@@ -8,6 +8,7 @@ import { phones } from "../data/phones/index.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { advisorArabicFile } from "../lib/advisor-ar.ts";
 import { evidenceFile } from "../lib/evidence-file.ts";
+import { followFile } from "../lib/follow-file.ts";
 import { matcherPhones, matcherPhonesFor } from "../lib/phones.ts";
 
 const out = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "data", "phones.json");
@@ -26,4 +27,7 @@ writeFileSync(join(dirname(out), "price-sources.json"), JSON.stringify({ sources
 // Which independent tests each phone has (value and date only), for the "Tell me when it's tested" banner.
 // Kept tiny: the browser downloads it only when the visitor watches a test (components/TestAlerts.tsx).
 writeFileSync(join(dirname(out), "evidence.json"), JSON.stringify(evidenceFile(phones)));
+// Each phone's latest changelog lines, for the "Follow this phone" banner (components/FollowAlerts.tsx),
+// downloaded only when the visitor follows a phone.
+writeFileSync(join(dirname(out), "follow.json"), JSON.stringify(followFile()));
 console.log(`Exported ${phones.length} phones to public/data/phones.json phones-ar.json matcher.json and evidence.json, ${PRICE_SOURCES.length} price sources`);

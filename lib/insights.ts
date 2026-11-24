@@ -80,16 +80,17 @@ export function sameForLess(p: PhoneData, all: PhoneData[]): Saving[] {
     .map((o) => ({ o, s: scorePhone(o) }));
   const out: Saving[] = [];
   for (const area of CATEGORY_IDS) {
-    const mine = own.groups[area].confident;
+    // `solid`: confident and not thin, the only kind of score that may decide a comparison.
+    const mine = own.groups[area].solid;
     if (mine === null) continue;
     const match = others
-      .filter(({ s }) => s.groups[area].confident !== null && ((s.groups[area].confident as number) >= mine || withinMargin(s.groups[area].confident as number, mine)))
+      .filter(({ s }) => s.groups[area].solid !== null && ((s.groups[area].solid as number) >= mine || withinMargin(s.groups[area].solid as number, mine)))
       .sort((a, b) => (a.o.pricing.launchPriceUSD as number) - (b.o.pricing.launchPriceUSD as number))[0];
     if (match)
       out.push({
         area,
         phone: match.o,
-        score: match.s.groups[area].confident as number,
+        score: match.s.groups[area].solid as number,
         ownScore: mine,
         saving: Math.round(price - (match.o.pricing.launchPriceUSD as number)),
       });
@@ -322,4 +323,11 @@ export function unlocks(all: PhoneData[]): Unlock[] {
   }
   return [...byKey.values()]
     .sort((a, b) => b.overall.length - a.overall.length || b.areas - a.areas || b.pending - a.pending);
+}
+
+// ---------- What you'd give up ----------
+
+/** The counted specs that are worse on the cheaper phone, biggest first (at most `max`). Never a guess: factorChanges uses counted evidence only. */
+export function giveUps(p: PhoneData, cheaper: PhoneData, locale: Locale = "en", max = 3): Change[] {
+  return factorChanges(p, cheaper, locale).filter((c) => c.tone === "loss" && c.key !== "price").slice(0, max);
 }

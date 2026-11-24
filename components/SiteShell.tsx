@@ -10,6 +10,7 @@ import { mono } from "./site-fonts.ts";
 import { ShareButton } from "./ShareButton.tsx";
 import { PriceAlerts } from "./PriceAlerts.tsx";
 import { TestAlerts } from "./TestAlerts.tsx";
+import { FollowAlerts } from "./FollowAlerts.tsx";
 
 /** The document frame shared by the English and Arabic root layouts. */
 export function SiteShell({ locale, fontClass, children }: { locale: Locale; fontClass: string; children: ReactNode }) {
@@ -30,6 +31,7 @@ export function SiteShell({ locale, fontClass, children }: { locale: Locale; fon
           <Header features={resolveFeatures(locale)} groups={resolveGroups(locale)} />
           <PriceAlerts />
           <TestAlerts />
+          <FollowAlerts />
           <main id="main">{children}</main>
           <footer className="site-footer">
             <div className="foot-top">
