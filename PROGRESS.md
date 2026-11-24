@@ -113,11 +113,15 @@ All three builders were stopped by the account's 5-hour usage limit (three times
 - Design: the 404 frame has the side menu back (no hydration error); the tour uses IBM Plex (Arabic: Noto Naskh and Plex Sans Arabic) and Plex Mono replaces DM Mono site-wide (home fonts 173 → 106 KB); `formatMonth`/`formatDate` moved to `lib/dates.ts`, so the full phone catalogue is no longer in browser bundles (164 KB less gzipped JS on home, phone, compare and Find my phone pages). Home Lighthouse stayed at 63 locally: the remaining blocking time is one long task in the tour's scene build.
 - Review (done in the foreground by the orchestrator): PASS. All 15 test suites and validate pass; A37 Egyptian prices match Samsung Egypt's live page; page-check clean on 404, home, compare in en/ar, Paper/Dark/Navy, 390/1440; value comparison and Arabic text intact.
 
+**Follow-up 24 Nov (orchestrator, in the foreground)**
+- Egyptian prices 8 → 11 phones: Galaxy A07, A17 5G and A27 are read from their Samsung Egypt product pages. `samsungProductPrice` in `lib/offers.ts` takes the model code and storage from the page address and the memory from the page's buying-options table, and gives no price when any of them disagree (RAM is left unstated when the table gives storage only). New `npm run test:offers` (in the build). **At launch, redeploy the Supabase `prices` function** with the new `_lib/offers.ts`; it reads the live `/data/price-sources.json`, so the new pages count only after the merge.
+- Home tour start-up: the shader programs were compiled for the screen but the scene is drawn into the composer's float buffer, so the first frame compiled them all a second time. They are now compiled for the real target, a few materials per ~10 ms task. The first draw waits for the driver's background compile (`KHR_parallel_shader_compile`), and the scene build pauses between its phases (`startStage` is now async). Local Lighthouse (3 runs each): performance 70–73 → 82, total blocking time about 710 → 275 ms, longest tour task 314 → under 60 ms. The first tour frame comes slightly earlier (about 475 → 415 ms). Scrolling during start-up ends in the same state as before (en/ar). Headless scroll frame gaps are unchanged (median 16.7 ms in Paper, Dark and Navy, en and ar); that is a headless check, not a real-device GPU measurement.
+
 ### Open issues
 
-- **Egyptian prices for Galaxy A07, A17 5G, A27:** Samsung Egypt has no buy page and the product-page offer has no memory size, so the price reader cannot attribute it. Reading them needs a `lib/offers.ts` change, kept byte-identical with the Supabase `prices` function, and a redeploy. Other brands' Egyptian stores have no reader yet.
+- **Other brands' Egyptian stores** have no price reader yet.
 - **Adam's remaining decisions:** personas proposals C–F (a just-over-budget band for converted prices, more Egyptian store pages); Product JSON-LD `offers`.
-- Home performance (63 local): split the tour's scene build into smaller tasks (engine work, needs the frame-time procedure); render-blocking CSS (needs `scripts/build-css.mjs`); a 12 KB duplicate English font stylesheet from `app/global-not-found.tsx`.
+- Home performance (82 local after the tour start-up fix): render-blocking CSS (needs `scripts/build-css.mjs`); a 12 KB duplicate English font stylesheet from `app/global-not-found.tsx`; re-measure tour frame times on a real device (headless can't judge GPU cost).
 - The Arabic text on the 404 frame uses the system Arabic font (the frame loads only the English fonts).
 - Arabic fonts: measured on 8 Arabic pages, every loaded Plex Sans Arabic weight is in use (200–1,805 elements each), so nothing was trimmed; only Noto Naskh 400 is nearly unused (14 elements).
 - Moto G 2026 has no video evidence; a native Arabic speaker should review the new Arabic.
@@ -126,9 +130,9 @@ All three builders were stopped by the account's 5-hour usage limit (three times
 
 ### Next steps
 
-1. Merge PR #65 (Next.js 16.4.6) first, then #62 if wanted, then the integration PR. No changelog entry is needed: no score changed.
+1. Merge PR #65 (Next.js 16.4.6) first, then #62 if wanted, then the integration PR, then redeploy the Supabase `prices` function. No changelog entry is needed: no score changed.
 2. Decide the remaining open questions above.
-3. Next orchestration: the tour's scene build in smaller tasks, render-blocking CSS, and the remaining Egyptian store prices.
+3. Next orchestration: render-blocking CSS, and Egyptian store prices for other brands.
 
 ### Related pull requests
 
