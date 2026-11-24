@@ -83,6 +83,9 @@ export function localPrices(slug: string, market: Market): LocalPrice[] {
 
 /** A price drop is flagged for this many days after it happens. */
 export const DROP_SHOW_DAYS = 14;
+/** The higher reading must be at most this many days before the lower one, so a gap in the readings (none were
+ * saved from 28 Oct to 24 Nov 2026) is never reported as a drop "since" the first day after it. */
+export const DROP_MAX_GAP_DAYS = 7;
 
 export interface PriceDrop {
   was: number;
@@ -113,6 +116,7 @@ export function priceDrop(x: LocalPrice, history = PRICE_HISTORY): PriceDrop | n
   if (i < 0 || series[i].price <= x.price) return null;
   const since = series[i + 1].checked;
   if (ageDays(since) > DROP_SHOW_DAYS) return null;
+  if ((Date.parse(since) - Date.parse(series[i].checked)) / 86_400_000 > DROP_MAX_GAP_DAYS) return null;
   return { was: series[i].price, now: x.price, since, lowest: series.every((h) => h.price >= x.price) };
 }
 
