@@ -23,7 +23,7 @@ import { pendingTests } from "../lib/evidence-file.ts";
 import { entrySummary, historyOf, latestChange, scoreText, typeLabel } from "../lib/changelog-text.ts";
 import { feedPath } from "../lib/changes-feed.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
-import { sameForLess, supportOf } from "../lib/insights.ts";
+import { giveUps, sameForLess, supportOf } from "../lib/insights.ts";
 import { assessment, explanation, groupName, scaleLabel } from "../lib/labels.ts";
 import { fullyArabic, localizePhone } from "../lib/localize.ts";
 import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
@@ -484,6 +484,22 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                           b: x.ownScore.toFixed(1),
                           saving: <Usd amount={x.saving} about={!!(x.phone.pricing.converted || p.pricing.converted)} />,
                         })}
+                        {(() => {
+                          const lose = giveUps(p, x.phone, locale);
+                          return (
+                            <span className="same-less-cost">
+                              {lose.length ? (
+                                <>
+                                  {T("You'd give up:")}{" "}
+                                  {lose.map((c) => c.text.replace(/\.$/, "")).join(locale === "ar" ? "؛ " : "; ")}.
+                                </>
+                              ) : (
+                                T("No counted spec is worse on it.")
+                              )}{" "}
+                              <a href={href(locale, `/upgrade/?from=${p.identity.slug}&to=${x.phone.identity.slug}`)}>{T("See the whole trade-off")}</a>
+                            </span>
+                          );
+                        })()}
                       </li>
                     ))}
                   </ul>
@@ -494,7 +510,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                       : T("No cheaper phone on Basis matches it in any area it is scored in.")}
                   </p>
                 )}
-                <small>{T("Full-market scores, like comparisons. A phone only counts as a match within 0.3 points.")}</small>
+                <small>{T("Full-market scores, like comparisons. A phone only counts as a match within 0.3 points, and areas scored on too few factors are left out. What you'd give up lists counted specs only.")}</small>
               </article>
             </div>
           </div>

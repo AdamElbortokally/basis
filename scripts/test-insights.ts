@@ -1,7 +1,7 @@
 // Tests for the spec translator and the derived reads (support, same for less, upgrade, evidence ledger).
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
-import { counted, factorChanges, MARGIN, MIN_SAVING, sameForLess, supportOf, unlocks, upgrade } from "../lib/insights.ts";
+import { counted, factorChanges, giveUps, MARGIN, MIN_SAVING, sameForLess, supportOf, unlocks, upgrade } from "../lib/insights.ts";
 import { scorePhone } from "../lib/scoring.ts";
 import { findChips, translate } from "../lib/translate.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
@@ -62,12 +62,17 @@ for (const p of phones) {
   else assert.equal(s!.untilYear, Number(p.identity.released.slice(0, 4)) + (years as number));
 }
 
-// 3. Same for less: always cheaper, never more than the margin below, and never on provisional scores.
+// 3. Same for less: always cheaper, never more than the margin below, and never on provisional or thin scores.
 for (const p of phones)
   for (const x of sameForLess(p, phones)) {
     assert.ok(x.saving >= MIN_SAVING, `${p.identity.slug}: match must be meaningfully cheaper`);
     assert.ok(Math.round((x.ownScore - x.score) * 10) < Math.round(MARGIN * 10), `${p.identity.slug} ${x.area}: match must score within the margin`);
-    assert.equal(scorePhone(x.phone).groups[x.area].confident, x.score);
+    assert.equal(scorePhone(x.phone).groups[x.area].solid, x.score, "never on provisional or thin scores");
+    assert.notEqual(scorePhone(p).groups[x.area].solid, null, "the phone's own area must be solid too");
+    // What you'd give up: only losses, only counted factors, at most three, and the same in both languages.
+    const en = giveUps(p, x.phone), ar = giveUps(p, x.phone, "ar");
+    assert.ok(en.length <= 3 && en.every((c) => c.tone === "loss" && c.key !== "price" && counted(p, c.key as never) !== null && counted(x.phone, c.key as never) !== null));
+    assert.deepEqual(en.map((c) => c.key), ar.map((c) => c.key));
   }
 
 // 4. Upgrade: symmetric and evidence-only.

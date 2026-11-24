@@ -154,6 +154,7 @@ select:focus-visible{outline:3px solid var(--focus)}
 .same-less{margin:6px 0 0;padding-left:18px}
 .same-less li{font-size:15px;margin-bottom:8px}
 .same-less a{color:var(--green);border-bottom:1px solid var(--underline)}
+.same-less-cost{display:block;margin-top:3px;font-size:14px;color:var(--muted);line-height:1.5}
 /* Evidence ledger */
 .ledger-bar{display:flex;height:14px;background:var(--line);margin:4px 0 8px}
 .ledger-bar i{display:block;height:100%}
