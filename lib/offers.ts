@@ -106,6 +106,8 @@ export interface Offer {
   currency: string;
   inStock: boolean;
   sku?: string;
+  /** The offer's own url, when the page gives one. */
+  url?: string;
 }
 
 export function offers(html: string): Offer[] {
@@ -132,6 +134,7 @@ export function offers(html: string): Offer[] {
             currency: f.priceCurrency,
             inStock: /InStock|LimitedAvailability|PreOrder/i.test(String(f.availability ?? "")),
             ...(typeof f.sku === "string" ? { sku: f.sku } : {}),
+            ...(typeof f.url === "string" ? { url: f.url } : {}),
           });
       }
       for (const v of Object.values(o)) if (v && typeof v === "object") walk(v, own);
@@ -178,6 +181,70 @@ function keepBest(all: VariantPrice[]): VariantPrice[] {
 }
 
 const size = (n: string, unit: string) => `${Number(n)} ${unit.toUpperCase()}`;
+
+const unescapeAttr = (s: string) => s.replace(/&#34;|&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const sameUrl = (a: string, b: string) => {
+  const n = (u: string) => {
+    try {
+      const x = new URL(u);
+      return `${x.host}${x.pathname.replace(/\/?$/, "/")}`.toLowerCase();
+    } catch {
+      return "";
+    }
+  };
+  return n(a) !== "" && n(a) === n(b);
+};
+const gb = (v: string) => {
+  const m = /^(\d+)\s*(GB|TB)$/i.exec(v.trim());
+  return m ? Number(m[1]) * (m[2].toUpperCase() === "TB" ? 1024 : 1) : null;
+};
+
+/**
+ * A Samsung product page, for a model with no buy page in that market (e.g. Samsung Egypt's Galaxy A07,
+ * A17 5G and A27): its address ends in one model code ("…-256gb-sm-a276bzkjmea/"), its structured data has
+ * one Offer whose url is that page, and the page's own buying-options table (the hidden #BV-buyingOptionData
+ * input) gives each model code's colour, RAM and storage. The price is attributed to a configuration only
+ * when all of these agree: the Offer's url is this page, the model name is the offer's name (an Arabic word
+ * such as "هاتف" may come first; "Galaxy A07" never matches "Galaxy A07 5G"), the table lists the address's
+ * model code with its storage (and RAM, when given: the smaller of two sizes), and the storage equals the one in
+ * the address. Anything
+ * else returns no price, never a guess.
+ */
+export function samsungProductPrice(url: string, html: string, match: string, currency: string): VariantPrice[] {
+  let path = "";
+  try {
+    path = new URL(url).pathname;
+  } catch {
+    return [];
+  }
+  const code = /-(sm-[a-z0-9]+)\/?$/i.exec(path)?.[1]?.toUpperCase();
+  const inPath = /-(\d+)(gb|tb)-sm-[a-z0-9]+\/?$/i.exec(path);
+  if (!code || !inPath) return [];
+  const tag = /<input\b[^>]*\bid="BV-buyingOptionData"[^>]*>/i.exec(html)?.[0];
+  const raw = tag && /\bvalue="([^"]*)"/i.exec(tag)?.[1];
+  if (!raw) return [];
+  let table: unknown;
+  try {
+    table = JSON.parse(unescapeAttr(raw));
+  } catch {
+    return [];
+  }
+  const entry = table && typeof table === "object" ? (table as Record<string, unknown>)[code] : undefined;
+  if (!entry || typeof entry !== "object") return [];
+  const sizes = Object.values(entry as Record<string, unknown>)
+    .map((v) => (typeof v === "string" ? gb(v) : null))
+    .filter((v): v is number => v !== null);
+  // Two sizes are RAM and storage; one is the storage alone (the RAM is then left unstated, as some buy pages do).
+  if (sizes.length < 1 || sizes.length > 2 || (sizes.length === 2 && sizes[0] === sizes[1])) return [];
+  const storage = Math.max(...sizes);
+  const ram = sizes.length === 2 ? Math.min(...sizes) : null;
+  if (storage !== gb(`${inPath[1]} ${inPath[2]}`)) return [];
+  const name = new RegExp(`(^|\\s)${esc(match)}$`, "i");
+  const hits = offers(html).filter((o) => o.currency === currency && o.url !== undefined && sameUrl(o.url, url) && name.test(clean(o.name)));
+  if (hits.length !== 1) return [];
+  const label = (n: number) => (n >= 1024 && n % 1024 === 0 ? `${n / 1024} TB` : `${n} GB`);
+  return [{ variant: ram === null ? label(storage) : `${label(storage)} | ${label(ram)}`, price: hits[0].price, inStock: hits[0].inStock }];
+}
 
 /**
  * "HONOR 600 12GB+512GB Black", "Reno16 5G 8GB + 256GB Pop White" → "512 GB | 12 GB" (storage | RAM,
@@ -315,7 +382,8 @@ export async function storePrices(url: string, match: string, currency: string, 
     return cache.get(key)!;
   };
   const host = new URL(url).host;
-  if (host === "www.samsung.com") return variantPrices(await fetchOnce(url), match, currency);
+  if (host === "www.samsung.com")
+    return /\/buy\/?$/.test(new URL(url).pathname) ? variantPrices(await fetchOnce(url), match, currency) : samsungProductPrice(url, await fetchOnce(url), match, currency);
   if (host === "www.apple.com") return applePrices(await fetchOnce(url), match, currency);
   if (host === "www.honor.com") return honorPrices(url, await fetchOnce(url), match, currency, fetchOnce);
   if (host === "www.oppo.com") {
