@@ -1,0 +1,14 @@
+/* Styles owned by the intelligence workstream (Find my phone, matcher UI).
+   Concatenated by scripts/build-css.mjs after globals.css, themes.css and score-visuals.css (and before rtl.css in
+   Arabic). Use theme tokens (var(--paper), var(--ink), var(--green), var(--line), var(--muted) …) rather than fixed
+   colours so Paper, Dark and Navy all work, and logical properties (inline-start/end) so Arabic mirrors itself. */
+
+/* Find my phone, "No black boxes" table. Two short columns, so it fits the screen instead of taking the 730px minimum
+   every data table has (it scrolled sideways on a phone), and an area name never breaks mid-word: td sets
+   overflow-wrap:anywhere for long values, which let the table squeeze "Photography" into "Photograph-y" at 390px. */
+.prio-table{min-width:0}
+.prio-table th:first-child,.prio-table td:first-child{overflow-wrap:normal;word-break:normal;white-space:nowrap;padding-inline-end:16px}
+
+/* Reason-line dots: theme tokens instead of fixed hex, so Paper, Dark and Navy each use their own green and amber. */
+.need-reasons li.tone-good::before{background:var(--green)}
+.need-reasons li.tone-ok::before{background:var(--amber)}

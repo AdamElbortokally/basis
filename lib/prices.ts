@@ -83,6 +83,9 @@ export function localPrices(slug: string, market: Market): LocalPrice[] {
 
 /** A price drop is flagged for this many days after it happens. */
 export const DROP_SHOW_DAYS = 14;
+/** The higher reading must be at most this many days before the lower one, so a gap in the readings (none were
+ * saved from 28 Oct to 24 Nov 2026) is never reported as a drop "since" the first day after it. */
+export const DROP_MAX_GAP_DAYS = 7;
 
 export interface PriceDrop {
   was: number;
@@ -113,7 +116,39 @@ export function priceDrop(x: LocalPrice, history = PRICE_HISTORY): PriceDrop | n
   if (i < 0 || series[i].price <= x.price) return null;
   const since = series[i + 1].checked;
   if (ageDays(since) > DROP_SHOW_DAYS) return null;
+  if ((Date.parse(since) - Date.parse(series[i].checked)) / 86_400_000 > DROP_MAX_GAP_DAYS) return null;
   return { was: series[i].price, now: x.price, since, lowest: series.every((h) => h.price >= x.price) };
+}
+
+/** "Is today's price a good price?" needs this many days of readings, with no gap longer than DROP_MAX_GAP_DAYS. */
+export const VERDICT_DAYS = 30;
+
+export type PriceVerdict =
+  | { kind: "judged"; low: number; high: number; lowest: boolean; days: number }
+  | { kind: "too-soon"; since: string; days: number; gap: { from: string; to: string } | null };
+
+const dayGap = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 86_400_000;
+
+/**
+ * Whether Basis can say how today's price compares with the last VERDICT_DAYS days at this store. It judges
+ * only when readings reach back that far and none of the gaps between them in that window is longer than
+ * DROP_MAX_GAP_DAYS; otherwise it says when recording began and shows the longest gap, never a guess.
+ */
+export function priceVerdict(x: LocalPrice, history = PRICE_HISTORY): PriceVerdict {
+  const series = priceSeries(x, history);
+  const start = new Date(Date.parse(x.checked) - VERDICT_DAYS * 86_400_000).toISOString().slice(0, 10);
+  let gap: { from: string; to: string } | null = null;
+  for (let i = 1; i < series.length; i++)
+    if (dayGap(series[i - 1].checked, series[i].checked) > DROP_MAX_GAP_DAYS && (!gap || dayGap(series[i - 1].checked, series[i].checked) > dayGap(gap.from, gap.to)))
+      gap = { from: series[i - 1].checked, to: series[i].checked };
+  const days = new Set(series.map((h) => h.checked)).size;
+  const anchor = series.filter((h) => h.checked <= start).pop();
+  const window = series.filter((h) => h.checked >= start);
+  const windowGap = [anchor, ...window].filter(Boolean).some((h, i, a) => i > 0 && dayGap(a[i - 1]!.checked, h!.checked) > DROP_MAX_GAP_DAYS);
+  if (!anchor || windowGap) return { kind: "too-soon", since: series[0].checked, days, gap };
+  const prices = [anchor, ...window].map((h) => h!.price);
+  const low = Math.min(...prices), high = Math.max(...prices);
+  return { kind: "judged", low, high, lowest: x.price <= low, days: new Set(window.map((h) => h.checked)).size };
 }
 
 /** Every configuration with a fresh tracked price (what alerts for watched prices compare against). */

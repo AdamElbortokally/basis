@@ -16,6 +16,7 @@ name: Daily price refresh
 on:
   schedule:
     - cron: "15 4 * * *" # 04:15 UTC = 07:15 in Cairo and Riyadh
+    - cron: "15 11 * * *" # backup: GitHub sometimes drops scheduled runs; the prices function records at most once an hour
   workflow_dispatch:
 
 permissions: {}
@@ -24,18 +25,42 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
+      # Each step keeps going on failure so the others still run, then the job fails at the end, so a broken
+      # step shows as a failed run (until 24 Nov 2026 failures were swallowed and went unseen for weeks).
       - name: Record today's prices in the price history
+        id: prices
+        continue-on-error: true
         run: |
-          curl -fsS -X POST https://kyerqqlwkusedouyhkex.supabase.co/functions/v1/prices || echo "Price history not updated today; the site keeps the last readings."
+          code=$(curl -sS -o body.json -w '%{http_code}' --retry 2 --retry-connrefused --connect-timeout 20 -m 180 -X POST https://kyerqqlwkusedouyhkex.supabase.co/functions/v1/prices) || code=000
+          cat body.json 2>/dev/null; echo
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then echo "::error::Price history not updated (HTTP $code). The site keeps the last readings."; exit 1; fi
+          if grep -q '"recorded":0' body.json; then echo "::warning::No prices were read from any store today."; fi
       - name: Send price-drop notifications
+        id: notify
+        continue-on-error: true
         env:
           NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
         run: |
           if [ -z "$NOTIFY_SECRET" ]; then echo "NOTIFY_SECRET is not set; skipping."; exit 0; fi
-          curl -fsS -X POST -H "x-notify-secret: $NOTIFY_SECRET" https://kyerqqlwkusedouyhkex.supabase.co/functions/v1/notify || echo "Notifications not sent today."
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -m 120 -X POST -H "x-notify-secret: $NOTIFY_SECRET" https://kyerqqlwkusedouyhkex.supabase.co/functions/v1/notify) || code=000
+          echo "HTTP $code"
+          if [ "$code" = "401" ]; then echo "::error::The GitHub NOTIFY_SECRET does not match the Supabase NOTIFY_SECRET."; exit 1; fi
+          if [ "$code" != "200" ]; then echo "::error::Notifications not sent (HTTP $code)."; exit 1; fi
       - name: Trigger a Vercel production build
+        id: deploy
+        continue-on-error: true
         env:
           HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
           if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK is not set; skipping."; exit 0; fi
-          curl -fsS -X POST "$HOOK" > /dev/null && echo "Rebuild triggered."
+          code=$(curl -sS -o body.json -w '%{http_code}' -m 60 -X POST "$HOOK") || code=000
+          echo "HTTP $code"
+          # Vercel's error text names no secret; show it so a broken hook is easy to diagnose.
+          if [ "$code" != "200" ] && [ "$code" != "201" ]; then sed -e 's/"url":"[^"]*"//g' body.json 2>/dev/null | head -c 500; echo; echo "::error::The Vercel deploy hook was refused (HTTP $code). Recreate it (see the setup notes at the top of this file)."; exit 1; fi
+          echo "Rebuild triggered."
+      - name: Fail the run if any step failed
+        if: steps.prices.outcome == 'failure' || steps.notify.outcome == 'failure' || steps.deploy.outcome == 'failure'
+        run: |
+          echo "prices: ${{ steps.prices.outcome }}, notify: ${{ steps.notify.outcome }}, deploy: ${{ steps.deploy.outcome }}"
+          exit 1

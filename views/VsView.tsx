@@ -30,7 +30,7 @@ export function VsView({ locale, pair }: { locale: Locale; pair: string }) {
     <>
       <BreadcrumbLd locale={locale} trail={["/compare/", "/vs/", { name: t(locale, "{a} vs {b}", { a: a.identity.model, b: b.identity.model }), path: `/vs/${pair}/` }]} />
       <ComparisonView a={a} b={b} locale={locale} />
-      <section className="section section-shell" aria-labelledby="more-title" style={{ paddingBottom: 80 }}>
+      <section className="section section-shell page-end" aria-labelledby="more-title">
         <p className="eyebrow">{t(locale, "Keep comparing")}</p>
         <h2 id="more-title">{t(locale, "Other comparisons with these phones.")}</h2>
         <FeaturedPairs locale={locale} only={[a.identity.slug, b.identity.slug]} skip={pair} />

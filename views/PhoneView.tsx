@@ -7,12 +7,15 @@ import { MatcherLoader } from "../components/PhoneData.tsx";
 import { PhoneStrip } from "../components/PhoneStrip.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
 import { ProofToggle, SpecProof } from "../components/Proof.tsx";
+import { StorageGuide } from "../components/StorageGuide.tsx";
+import { ShareButton } from "../components/ShareButton.tsx";
 import { ShortlistButton } from "../components/ShortlistButton.tsx";
 import { Price } from "../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/Scores.tsx";
 import { TermText } from "../components/Term.tsx";
 import { Usd } from "../components/Usd.tsx";
 import { WhatChanged } from "../components/WhatChanged.tsx";
+import { FollowPhone } from "../components/FollowPhone.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
 import { WatchTests } from "../components/WatchTests.tsx";
 import { ranksOf } from "../lib/best-for.ts";
@@ -21,7 +24,8 @@ import { pendingTests } from "../lib/evidence-file.ts";
 import { entrySummary, historyOf, latestChange, scoreText, typeLabel } from "../lib/changelog-text.ts";
 import { feedPath } from "../lib/changes-feed.ts";
 import { arrow, href, msg, t, type Locale } from "../lib/i18n.ts";
-import { sameForLess, supportOf } from "../lib/insights.ts";
+import { giveUps, sameForLess, supportOf } from "../lib/insights.ts";
+import { shopChecklist } from "../lib/checklist.ts";
 import { assessment, explanation, groupName, scaleLabel } from "../lib/labels.ts";
 import { fullyArabic, localizePhone } from "../lib/localize.ts";
 import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
@@ -29,7 +33,7 @@ import { publisherRef } from "../lib/jsonld.ts";
 import { rawMeta } from "../lib/meta.ts";
 import { phoneText } from "../lib/seo.ts";
 import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone, phones } from "../lib/phones.ts";
-import { COUNTRIES, MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceSeries, rateFor } from "../lib/prices.ts";
+import { COUNTRIES, MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceVerdict, rateFor, VERDICT_DAYS } from "../lib/prices.ts";
 import { availabilityOf, availabilityText } from "../lib/availability.ts";
 import { sellerLinks } from "../data/sellers.ts";
 import { rich } from "../lib/rich.tsx";
@@ -147,6 +151,33 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 <li>{T("Not enough evidence yet")}</li>
               )}
             </ul>
+            {p.verdict.bestFor.length || p.verdict.avoidIf.length ? (
+              <div className="quick-view" aria-label={T("In short")} role="group">
+                {p.verdict.bestFor.length ? (
+                  <div>
+                    <p className="qv-h">{T("Great for")}</p>
+                    <ul>
+                      {p.verdict.bestFor.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {p.verdict.avoidIf.length ? (
+                  <div className="qv-warn">
+                    <p className="qv-h">{T("Less ideal for")}</p>
+                    <ul>
+                      {p.verdict.avoidIf.map((x) => (
+                        <li key={x}>{x}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                <a className="qv-more" href="#verdict-title">
+                  {T("The full verdict")} <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            ) : null}
             <div className="overall-fp">
             <div className="overall">
               <strong className={best ? "best-pick" : undefined}>{s.overall?.toFixed(1) ?? "—"}</strong>
@@ -156,7 +187,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 {T("Mean of the five use-case scores, given only when each has at least 60% evidence")}
                 <br />
                 {s.thinAreas.length
-                  ? `${T("Includes {n} areas that rest on fewer than 3 evidenced factors: {list}.", { n: s.thinAreas.length, list: s.thinAreas.map((c) => groupName(locale, c)).join(locale === "ar" ? "، " : ", ") })} `
+                  ? `${T(s.thinAreas.length === 1 ? "Includes one area that rests on fewer than 3 evidenced factors: {list}." : s.thinAreas.length === 2 ? "Includes two areas that rest on fewer than 3 evidenced factors: {list}." : "Includes {n} areas that rest on fewer than 3 evidenced factors: {list}.", { n: s.thinAreas.length, list: s.thinAreas.map((c) => groupName(locale, c)).join(locale === "ar" ? "، " : ", ") })} `
                   : ""}
                 {s.thinAreas.length ? <br /> : null}
                 {scaleLabel(locale)}{" "}
@@ -179,6 +210,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             </div>
             <Fingerprint series={[{ name: p.identity.model, score: s }]} locale={locale} size="md" />
             </div>
+          </div>
+          <div className="hero-side">
+            <PhoneIllustration phone={p} locale={locale} />
             {history.length ? (
               <div className="score-history">
                 <p className="score-history-h">{T("Score history")}</p>
@@ -214,6 +248,8 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             {/* SHORTLIST SLOT: browser-only "Save" toggle (components/ShortlistButton.tsx) */}
             <p className="hero-links shortlist-slot-page">
               <ShortlistButton slug={p.identity.slug} name={p.identity.model} variant="page" />
+              <ShareButton title={`${fullName(p)} | Basis Phones`} />
+              <FollowPhone slug={p.identity.slug} latest={change?.id ?? null} />
             </p>
             <p className="hero-links">
               <a className="text-link" href="#fit">
@@ -224,7 +260,6 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
               </a>
             </p>
           </div>
-          <PhoneIllustration phone={p} locale={locale} />
         </div>
       </section>
 
@@ -321,7 +356,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                         {list.length ? (
                           list.map((x) => {
                             const drop = priceDrop(x);
-                            const series = priceSeries(x);
+                            const verdict = priceVerdict(x);
                             return (
                               <div className="local-price" key={`${x.url}|${x.variant}`}>
                                 <span className="value-big">{money(x.price, cur, locale)}</span>
@@ -341,19 +376,32 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                                     ),
                                   })}{" "}
                                   · {T("checked {date}", { date: formatDate(x.checked, locale) })}
-                                  {series.length > 1
-                                    ? ` · ${T("tracked since {date}: low {low}, high {high}", {
-                                        date: formatDate(series[0].checked, locale),
-                                        low: money(Math.min(...series.map((h) => h.price)), cur, locale),
-                                        high: money(Math.max(...series.map((h) => h.price)), cur, locale),
-                                      })}`
-                                    : ""}
                                 </small>
+                                {verdict.kind === "judged" ? (
+                                  <small className={`price-verdict${verdict.lowest ? " good" : ""}`}>
+                                    {verdict.lowest
+                                      ? T("Lowest price at this store in the last {n} days (range {low} to {high}).", { n: VERDICT_DAYS, low: money(verdict.low, cur, locale), high: money(verdict.high, cur, locale) })
+                                      : T("{over} above this store's lowest in the last {n} days ({low}).", { over: money(x.price - verdict.low, cur, locale), n: VERDICT_DAYS, low: money(verdict.low, cur, locale) })}
+                                  </small>
+                                ) : null}
                                 <WatchPrice price={x} name={p.identity.model} />
                               </div>
                             );
                           })
-                        ) : (
+                        ) : null}
+                        {(() => {
+                          // One note per country while Basis can't judge yet, rather than the same sentence under every option.
+                          const wait = list.map((x) => priceVerdict(x)).find((v) => v.kind === "too-soon");
+                          if (!wait || wait.kind !== "too-soon") return null;
+                          return (
+                            <small className="price-verdict">
+                              {wait.gap
+                                ? T("Is it a good price? Not enough readings yet: recorded since {since}, with none from {from} to {to}. Basis needs {n} days without a gap longer than a week.", { since: formatDate(wait.since, locale), from: formatDate(wait.gap.from, locale), to: formatDate(wait.gap.to, locale), n: VERDICT_DAYS })
+                                : T("Is it a good price? Not enough readings yet: recorded since {since}. Basis needs {n} days of readings.", { since: formatDate(wait.since, locale), n: VERDICT_DAYS })}
+                            </small>
+                          );
+                        })()}
+                        {list.length ? null : (
                           <p>
                             {T("No official-store price tracked yet.")}
                             {p.pricing.launchPriceUSD !== null && rate ? (
@@ -375,6 +423,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                     );
                   })}
                 </div>
+                <StorageGuide phone={p} locale={locale} />
                 {(() => {
                   // Link only: Basis reads no Amazon price and shows none (see data/sellers.ts).
                   const links = sellerLinks(p.identity.slug);
@@ -451,6 +500,22 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                           b: x.ownScore.toFixed(1),
                           saving: <Usd amount={x.saving} about={!!(x.phone.pricing.converted || p.pricing.converted)} />,
                         })}
+                        {(() => {
+                          const lose = giveUps(p, x.phone, locale);
+                          return (
+                            <span className="same-less-cost">
+                              {lose.length ? (
+                                <>
+                                  {T("You'd give up:")}{" "}
+                                  {lose.map((c) => c.text.replace(/\.$/, "")).join(locale === "ar" ? "؛ " : "; ")}.
+                                </>
+                              ) : (
+                                T("No counted spec is worse on it.")
+                              )}{" "}
+                              <a href={href(locale, `/upgrade/?from=${p.identity.slug}&to=${x.phone.identity.slug}`)}>{T("See the whole trade-off")}</a>
+                            </span>
+                          );
+                        })()}
                       </li>
                     ))}
                   </ul>
@@ -461,7 +526,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                       : T("No cheaper phone on Basis matches it in any area it is scored in.")}
                   </p>
                 )}
-                <small>{T("Full-market scores, like comparisons. A phone only counts as a match within 0.3 points.")}</small>
+                <small>{T("Full-market scores, like comparisons. A phone only counts as a match within 0.3 points, and areas scored on too few factors are left out. What you'd give up lists counted specs only.")}</small>
               </article>
             </div>
           </div>
@@ -601,7 +666,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             </ul>
           </div>
           <div className="lim">
-            <p className="section-kicker" style={{ color: "var(--warn)" }}>
+            <p className="section-kicker warn">
               {T("Limitations")}
             </p>
             <h3>{T("Where it falls short.")}</h3>
@@ -631,22 +696,6 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             <h2 id="verdict-title">{T("The short answer.")}</h2>
           </div>
           <div className="verdict-grid">
-            <article>
-              <h3>{T("Best for")}</h3>
-              <ul>
-                {p.verdict.bestFor.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </article>
-            <article className="warn">
-              <h3>{T("Avoid if")}</h3>
-              <ul>
-                {p.verdict.avoidIf.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </article>
             <article>
               <h3>{T("Reason to buy")}</h3>
               <p>{p.verdict.reasonToBuy}</p>
@@ -753,6 +802,43 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             );
           })}
         </div>
+      </section>
+
+      <section id="checklist" className="section section-shell shop-check" aria-labelledby="checklist-title">
+        <div className="section-heading" style={{ marginBottom: 28 }}>
+          <p className="eyebrow">{T("Before you buy")}</p>
+          <h2 id="checklist-title">{T("A checklist for the shop.")}</h2>
+          <p>{T("Tick the lines off on your phone in the store. Ticks stay on this page only and are not saved.")}</p>
+        </div>
+        {(() => {
+          const list = shopChecklist(base, locale, fullName(p), p);
+          const group = (title: string, note: string, lines: typeof list.data) => (
+            <article>
+              <h3>{title}</h3>
+              <p className="shop-check-note">{note}</p>
+              <ul>
+                {lines.map((l) => (
+                  <li key={l.text}>
+                    <label>
+                      <input type="checkbox" /> <span>{l.text}</span>
+                    </label>
+                    {l.url ? (
+                      <a className="shop-check-src" href={l.url} target="_blank" rel="noopener noreferrer">
+                        {T("Source")}
+                      </a>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          );
+          return (
+            <div className="shop-check-grid">
+              {group(T("Check it's this phone"), T("From this phone's evidence on Basis. A line is missing when Basis doesn't have the figure."), list.data)}
+              {group(T("Test it before you pay"), T("Basis analysis: general checks for any new phone, not claims about this one."), list.basis)}
+            </div>
+          );
+        })()}
       </section>
 
       <section className="compare section-shell" aria-labelledby="cmp-title">

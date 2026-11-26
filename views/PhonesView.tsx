@@ -21,7 +21,7 @@ export function PhonesView({ locale }: { locale: Locale }) {
           {t(locale, "Only verifiably released phones are listed. Each one shows its computed overall read and how much of it rests on verified evidence.")}
         </p>
       </section>
-      <section className="section-shell" style={{ paddingBottom: 80 }} aria-labelledby="library-title">
+      <section className="section-shell page-end" aria-labelledby="library-title">
         <h2 id="library-title" className="visually-hidden">
           {t(locale, "All phones")}
         </h2>

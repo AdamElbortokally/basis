@@ -27,6 +27,7 @@ export type PhoneAvailability = Partial<Record<AvailabilityCountry, Availability
 
 const T = "2026-10-27"; // last price reading from the tracked store pages
 const D = "2026-11-04"; // product page opened for this entry
+const R = "2026-11-22"; // Samsung Egypt pages opened and read with the price reader (round 3)
 const official = (url: string, checked = D, note?: string): AvailabilityClaim => ({ status: "official", url, checked, ...(note ? { note } : {}) });
 
 const sEg = "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/";
@@ -42,9 +43,12 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
     eg: official("https://www.samsung.com/eg/smartphones/galaxy-s26-ultra/buy/", T),
     sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-s26-ultra/buy/", T),
   },
-  "galaxy-s25-ultra": { sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-s25-ultra/buy/", T) },
+  "galaxy-s25-ultra": {
+    eg: official("https://www.samsung.com/eg/smartphones/galaxy-s25-ultra/buy/", R),
+    sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-s25-ultra/buy/", T),
+  },
   "galaxy-z-fold8": {
-    eg: official("https://www.samsung.com/eg/smartphones/galaxy-z-fold8/", D, "Product page on Samsung Egypt with pre-order and buy buttons."),
+    eg: official("https://www.samsung.com/eg/smartphones/galaxy-z-fold8/buy/", R),
     sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-z-fold8/buy/", T),
   },
   "galaxy-z-flip8": { sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/", T) },
@@ -61,8 +65,17 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "oppo-reno16": { sa: official("https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991", T) },
   "oppo-reno16-pro": { sa: official("https://www.oppo.com/sa-en/product/reno16-pro.P.P1100992", T) },
   // Product pages opened on the brand's own country site.
-  "galaxy-a57": { sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/", D, "Buy page on Samsung Saudi Arabia.") },
-  "galaxy-a37": { sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a37-5g/buy/", D, "Buy page on Samsung Saudi Arabia.") },
+  "galaxy-a57": {
+    eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/", R),
+    sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/", D, "Buy page on Samsung Saudi Arabia."),
+  },
+  "galaxy-a37": {
+    eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g/buy/", R),
+    sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a37-5g/buy/", D, "Buy page on Samsung Saudi Arabia."),
+  },
+  "galaxy-a07": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07-light-violet-128gb-sm-a075flvhegy/", R, "Product page on Samsung Egypt (SM-A075F) with an in-stock EGP offer for the Galaxy A07.") },
+  "galaxy-a17-5g": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzagmea/", R, "Product page on Samsung Egypt (SM-A176B) with an in-stock EGP offer for the Galaxy A17 5G.") },
+  "galaxy-a27": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/", R, "Product page on Samsung Egypt (SM-A276B) with an in-stock EGP offer for the Galaxy A27 5G.") },
   "vivo-v70": { sa: official("https://www.vivo.com/sa/en/products/v70", D, "Product page on vivo Saudi Arabia with a Buy now button.") },
   "vivo-v70-fe": { sa: official("https://www.vivo.com/sa/en/products/v70-fe", D, "Product page on vivo Saudi Arabia with a Buy now button.") },
   "realme-16-pro-plus": {

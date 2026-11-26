@@ -46,7 +46,7 @@ export function VsIndexView({ locale }: { locale: Locale }) {
           </ul>
         </section>
       ))}
-      <section className="section section-shell" style={{ paddingBottom: 80 }}>
+      <section className="section section-shell page-end">
         <a className="text-link" href={href(locale, "/compare/")}>
           {t(locale, "Compare any two phones")} <span>{arrow(locale)}</span>
         </a>
