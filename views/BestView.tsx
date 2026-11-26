@@ -76,7 +76,9 @@ export function BestView({ locale }: { locale: Locale }) {
                   <h2 id={`range-${tier.id}`}>
                     <TierLabel tier={{ label: tier.label, min: tier.min, max: tier.max }} />
                   </h2>
-                  <p className="mono-label">{t(locale, rows.length === 1 ? "{n} phone on Basis" : "{n} phones on Basis", { n: rows.length })}</p>
+                  <p className="mono-label">{overall.length > 3
+                      ? t(locale, "Top 3 of {n} phones on Basis", { n: rows.length })
+                      : t(locale, rows.length === 1 ? "{n} phone on Basis" : "{n} phones on Basis", { n: rows.length })}</p>
                 </header>
                 {overall.length ? (
                   <ol className="ladder-top">
