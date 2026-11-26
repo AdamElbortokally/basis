@@ -270,4 +270,10 @@ export const text: PhoneTextAr = {
     "ينخفض أداء الرسوميات بنحو الثلث في الجلسات الطويلة، رغم غرفة التبخير.",
   "vivo's full Saudi spec page lists a Battery section (capacity, 90W charging power, battery type) and no wireless charging; read 2026-11-04.":
     "تضم صفحة مواصفات vivo الكاملة للسعودية قسم البطارية (السعة وقدرة الشحن 90W ونوع البطارية) ولا تذكر الشحن اللاسلكي؛ قُرئت في 2026-11-04.",
+  "vivo Saudi Arabia spec page, Ingress Protection Rating row: IP68 & IP69.":
+    "صفحة مواصفات vivo السعودية، صف تصنيف الحماية من الغبار والماء (Ingress Protection Rating): IP68 وIP69.",
+  "Data pending":
+    "بانتظار البيانات",
+  "vivo Saudi Arabia spec page lists Local Peak Brightness 5000 nits (read 2026-11-06). Held back: above the 4,500-nit rubric top, the saturation test fails until the rubric range is widened.":
+    "تذكر صفحة مواصفات vivo السعودية سطوع ذروة موضعيًا (Local Peak Brightness) قدره 5000 nits ‏(قُرئت في 2026-11-06). لم يُحتسب: فهو فوق أعلى المقياس البالغ 4,500 nits، ويفشل اختبار التشبّع إلى أن يُوسَّع نطاق المقياس.",
 };

@@ -42,8 +42,10 @@ export interface StageConfig {
   text: { question: string; lock: string; swipe: string };
 }
 
-/** Starts the stage. Returns a function that stops it, or null if WebGL is unavailable (the page then stays static). */
-export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | null {
+/** Starts the stage. Resolves to a function that stops it, or null if WebGL is unavailable (the page then stays static).
+ *  The scene is built in a few pieces with a pause between them (see breathe), so building it never holds the page
+ *  in one long task. */
+export async function startStage(root: HTMLElement, cfg: StageConfig): Promise<(() => void) | null> {
   const $ = (s: string) => root.querySelector(s) as HTMLElement;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const coarse = window.matchMedia("(pointer: coarse)").matches;
@@ -56,6 +58,15 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
   const win = (p: number, a: number, b: number, f = 0.025) => clamp(Math.min((p - a) / f, (b - p) / f));
   const dir = cfg.rtl ? -1 : 1;
   const cleanups: (() => void)[] = [];
+  let stopped = false;
+  /* Lets the browser handle input and paint between pieces of the build. Only listeners that use what is already
+     built are added before a pause; the ones that need the whole scene (resize, theme) come after the last one. */
+  const breathe = () => {
+    const s = (window as any).scheduler;
+    return s && typeof s.yield === "function" ? s.yield() : new Promise((r) => setTimeout(r, 0));
+  };
+  let markBuilt: () => void = () => {};
+  const built = new Promise<void>((r) => (markBuilt = r));
   const on = (target: any, type: string, fn: any, opts?: any) => {
     target.addEventListener(type, fn, opts);
     cleanups.push(() => target.removeEventListener(type, fn, opts));
@@ -316,6 +327,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     lost = false;
   });
 
+  await breathe();
   /* reflections: a small studio built from a gradient dome and soft boxes */
   /* one baked studio per palette family; the others are built once the page is idle and swapped in mid-tween */
   const ENVS = {
@@ -358,6 +370,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     return envTex[kind];
   }
   scene.environment = getEnv(PAL[themeName].env);
+  await breathe();
   const key = new THREE.DirectionalLight(0xfff1dc, 0.9);
   key.position.set(3, 4, 3);
   key.target.position.set(0, 0, -10);
@@ -425,14 +438,19 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     if (themed) themedRedraws.push(fn);
     return t;
   }
-  if (document.fonts && document.fonts.ready)
+  /* The warm-up (see warmUp) runs in a task of its own so it never adds to the task that builds the scene. If the
+     fonts were already loaded when the textures were drawn, they are right as they are and need no second draw. */
+  const later = (f) => built.then(() => shadersReady).then(() => !stopped && f());
+  if (document.fonts && document.fonts.ready && document.fonts.status !== "loaded")
     document.fonts.ready.then(function () {
+      if (stopped) return;
       redraws.forEach(function (f) {
         f();
       });
       /* the redraw marks every canvas texture for upload again, so warm up after it, not before */
-      if (!stopped) warmUp();
+      later(warmUp);
     });
+  else later(() => warmUp());
   const std = (o) => new THREE.MeshStandardMaterial(o);
 
   function stage(z) {
@@ -496,6 +514,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     scene.add(grid);
   })();
 
+  await breathe();
   /* ===== phone ===== */
   const PW = 1.7,
     PH = 3.5,
@@ -686,6 +705,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     phone.add(new THREE.Mesh(geo, fm));
   })();
 
+  await breathe();
   /* ===== question cards (tunnel) ===== */
   const tunnel = new THREE.Group();
   stTunnel.add(tunnel);
@@ -860,6 +880,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
     });
   })();
 
+  await breathe();
   /* ---------- glow and light ---------- */
   const glowTex = canvasTex(
     256,
@@ -899,6 +920,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
   fill.position.set(-2.2, 1.6, 2.6);
   phone.add(fill);
 
+  await breathe();
   /* ---------- cinematic finish: bloom, filmic grade, grain ---------- */
   let composer = null,
     bloom = null,
@@ -1021,6 +1043,7 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
   streak.position.z = 0.03;
   layerGroups[0].add(streak);
 
+  await breathe();
   /* ---------- layout adapts to any screen shape ---------- */
   /* one place that sizes the canvas and every render target together, so they can never disagree */
   function resizeBuffers() {
@@ -1404,19 +1427,73 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       // Warm-up is an optimisation only.
     }
   }
-  try {
-    renderer.compile(scene, camera);
-  } catch (e) {
-    // Warm-up is an optimisation only.
-  }
-  if (!(document.fonts && document.fonts.ready)) warmUp();
-
   const t0 = performance.now();
   let lastRender = 0,
     lastDraw = t0,
     lastNow = t0,
-    raf = 0,
-    stopped = false;
+    raf = 0;
+  /* Shader programs are prepared before the first draw so none is left for the middle of the tour, in two steps
+     that each give the page back to the browser between pieces:
+     1. three.js builds each material's program (renderer.compile), a few materials per task of about 10 ms rather
+        than all of them in one long task. The materials not in the current piece are set aside for that call, so
+        the lights and scene settings each program depends on stay the same. It compiles for the target the scene is
+        really drawn into: with the composer that is its float buffer, whose colour encoding differs from the
+        screen's, and three.js keys each program on it (compiling for the screen built programs the first frame could
+        not use, and then everything was compiled a second time).
+     2. The driver finishes them in the background where it can (KHR_parallel_shader_compile); the first draw that
+        uses an unfinished one would wait for it on the main thread, so the first draw and the warm-up wait until the
+        driver reports all of them done, checking every 16 ms (at most 4 s, then it draws anyway). Without the
+        extension it draws as soon as step 1 is done. */
+  const shadersReady = new Promise((done) => {
+    const owners = [];
+    scene.traverse((o) => o.material && owners.push(o));
+    const target = useComposer ? composer.readBuffer : null;
+    let next = 0;
+    const compileSome = () => {
+      if (stopped) return done();
+      const began = performance.now();
+      while (next < owners.length && performance.now() - began < 10) {
+        const from = next;
+        next = Math.min(owners.length, next + 4);
+        const kept = owners.map((o) => o.material);
+        owners.forEach((o, i) => (i < from || i >= next) && (o.material = null));
+        try {
+          renderer.setRenderTarget(target);
+          renderer.compile(scene, camera);
+        } catch (e) {
+          // Preparing programs early is an optimisation only; the first draw prepares any that are missing.
+        } finally {
+          owners.forEach((o, i) => (o.material = kept[i]));
+          renderer.setRenderTarget(null);
+        }
+      }
+      if (next < owners.length) setTimeout(compileSome, 0);
+      else waitForDriver();
+    };
+    const waitForDriver = () => {
+      let gl = null;
+      try {
+        if (renderer.extensions.has("KHR_parallel_shader_compile")) gl = renderer.getContext();
+      } catch (e) {
+        gl = null;
+      }
+      if (!gl) return done();
+      const since = performance.now();
+      const check = () => {
+        let busy = false;
+        try {
+          busy = renderer.info.programs.some((pr) => !gl.getProgramParameter(pr.program, 0x91b1 /* COMPLETION_STATUS_KHR */));
+        } catch (e) {
+          busy = false;
+        }
+        if (!busy || stopped || performance.now() - since > 4000) done();
+        else setTimeout(check, 16);
+      };
+      check();
+    };
+    setTimeout(compileSome, 0);
+  });
+
   function tick(now) {
     if (stopped) return;
     raf = requestAnimationFrame(tick);
@@ -1454,7 +1531,10 @@ export function startStage(root: HTMLElement, cfg: StageConfig): (() => void) | 
       } else slow = Math.max(0, slow - 2);
     }
   }
-  raf = requestAnimationFrame(tick);
+  shadersReady.then(() => {
+    if (!stopped) raf = requestAnimationFrame(tick);
+  });
+  markBuilt();
 
   return () => {
     stopped = true;

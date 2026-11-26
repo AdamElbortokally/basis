@@ -385,6 +385,20 @@ for (const p of phones) {
   const shared = readFileSync(join(here, "..", "lib", "offers.ts"), "utf8");
   if (readFileSync(join(here, "..", "supabase", "functions", "prices", "_lib", "offers.ts"), "utf8") !== shared)
     err("prices", "supabase/functions/prices/_lib/offers.ts differs from lib/offers.ts — copy it and redeploy the prices function");
+  // The price_history table only accepts the store addresses its newest url_check migration lists. A store
+  // missing there makes Supabase reject the whole day's save (no prices were recorded from 28 Oct to 24 Nov 2026).
+  const migDir = join(here, "..", "supabase", "migrations");
+  const urlCheck = readdirSync(migDir)
+    .filter((f) => f.endsWith(".sql"))
+    .sort()
+    .map((f) => readFileSync(join(migDir, f), "utf8"))
+    .filter((s) => s.includes("price_history_url_check"))
+    .pop();
+  for (const [brand, re] of Object.entries(OFFICIAL_STORES)) {
+    const prefix = re.source.replace(/^\^/, "").replace(/\\/g, "");
+    if (!urlCheck?.includes(`'${prefix}%'`))
+      err("prices", `${brand} store (${prefix}) is missing from price_history_url_check — add a migration that allows it, apply it in Supabase`);
+  }
   const alerts = readFileSync(join(here, "..", "lib", "alerts.ts"), "utf8");
   for (const fn of ["watch", "notify"])
     if (readFileSync(join(here, "..", "supabase", "functions", fn, "_lib", "alerts.ts"), "utf8") !== alerts)

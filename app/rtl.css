@@ -18,11 +18,9 @@
 [dir="rtl"] .page-head h1 {
   line-height: 1.2;
 }
-[dir="rtl"] .eyebrow,
-[dir="rtl"] .section-kicker,
+/* Data labels lose the capitals and get a little larger; section kickers are already sentence case at 14px. */
 [dir="rtl"] .detail-label,
-[dir="rtl"] .result-label,
-[dir="rtl"] .kicker {
+[dir="rtl"] .result-label {
   text-transform: none;
   font-size: 12px;
 }

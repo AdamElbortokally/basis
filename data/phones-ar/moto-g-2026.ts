@@ -256,4 +256,8 @@ export const text: PhoneTextAr = {
     "مع ذاكرة 4GB ونافذة تحديثات قصيرة، سيبدو قديمًا بسرعة.",
   "Motorola's launch news lists IP52 for the Moto G (2026): dust-protected, resists light vertical drips.":
     "تذكر أخبار إطلاق Motorola تصنيف IP52 لهاتف Moto G (2026): محمي من الغبار ويقاوم القطرات العمودية الخفيفة.",
+  "Up to 1,000 nits (High Brightness Mode)":
+    "حتى 1,000 nits (وضع السطوع العالي)",
+  "Motorola US product page: High Brightness mode boosts up to 1000 nits. This is the HBM figure, the only one listed.":
+    "صفحة منتج Motorola الأمريكية: يرفع وضع السطوع العالي السطوع حتى 1000 nits. هذا رقم وضع السطوع العالي (HBM)، وهو الرقم الوحيد المذكور.",
 };

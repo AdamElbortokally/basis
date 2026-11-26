@@ -322,4 +322,6 @@ export const text: PhoneTextAr = {
     "3,300 nits (ذروة)",
   "Google lists up to 2200 nits (HDR) and up to 3300 nits (peak brightness); the peak is scored.":
     "تذكر Google حتى 2200 nits (HDR) وحتى 3300 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
+  "Camera layout and side keys were checked by looking at the pictures on Google Store's product page (2026-11-05, visual) and re-drawn as original art; Google's blog also calls it a camera bar. Lens sizes, positions, corner radius and key positions are estimated by eye from an angled picture. Front camera style was not seen on that page, so no cutout is drawn.":
+    "تم التحقق من ترتيب الكاميرات والأزرار الجانبية بالنظر إلى الصور في صفحة المنتج على Google Store ‏(2026-11-05، فحص بصري) وأُعيد رسمها رسمًا أصليًا؛ وتسمّيها مدونة Google أيضًا شريط الكاميرا (camera bar). أحجام العدسات ومواضعها ونصف قطر الزوايا ومواضع الأزرار مقدَّرة بالعين من صورة مائلة. ولم يظهر شكل الكاميرا الأمامية في تلك الصفحة، لذا لا تُرسم لها فتحة.",
 };

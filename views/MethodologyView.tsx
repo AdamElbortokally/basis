@@ -81,7 +81,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
             })}
           </li>
           <li>
-            {rich(locale, "{b} Category score = Σ(weight × rating) ÷ Σ(weights of evidenced factors).", { b: <b>{T("Weight and average.")}</b> })}
+            {rich(locale, "{b} Category score = sum of (weight × rating) ÷ sum of the weights of evidenced factors.", { b: <b>{T("Weight and average.")}</b> })}
           </li>
           <li>
             {rich(locale, "{b} Evidence coverage = evidenced weight ÷ total weight (base weights; an optional factor counts only once evidenced). It sits next to every score.", { b: <b>{T("Report coverage.")}</b> })}

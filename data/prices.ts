@@ -7,121 +7,286 @@ export const PRICES: LocalPrice[] = [
     "market": "EG",
     "store": "Samsung Egypt",
     "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
-    "price": 53550,
+    "price": 57700,
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-plus",
     "market": "EG",
     "store": "Samsung Egypt",
     "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
-    "price": 62980,
+    "price": 67800,
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-fe",
     "market": "EG",
     "store": "Samsung Egypt",
     "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
-    "price": 41620,
+    "price": 45950,
     "currency": "EGP",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-fe",
     "market": "EG",
     "store": "Samsung Egypt",
     "url": "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
-    "price": 52100,
+    "price": 57500,
     "currency": "EGP",
     "variant": "512 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-ultra",
     "market": "EG",
     "store": "Samsung Egypt",
     "url": "https://www.samsung.com/eg/smartphones/galaxy-s26-ultra/buy/",
-    "price": 76490,
+    "price": 79300,
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-ultra",
     "market": "EG",
     "store": "Samsung Egypt",
     "url": "https://www.samsung.com/eg/smartphones/galaxy-s26-ultra/buy/",
-    "price": 86220,
+    "price": 90500,
     "currency": "EGP",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-ultra",
     "market": "EG",
     "store": "Samsung Egypt",
     "url": "https://www.samsung.com/eg/smartphones/galaxy-s26-ultra/buy/",
-    "price": 102640,
+    "price": 112700,
     "currency": "EGP",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-s25-ultra",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-s25-ultra/buy/",
+    "price": 65500,
+    "currency": "EGP",
+    "variant": "256GB | 12GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-s25-ultra",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-s25-ultra/buy/",
+    "price": 73825,
+    "currency": "EGP",
+    "variant": "512GB | 12GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-s25-ultra",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-s25-ultra/buy/",
+    "price": 85225,
+    "currency": "EGP",
+    "variant": "1TB | 12GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-z-fold8",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-z-fold8/buy/",
+    "price": 128999,
+    "currency": "EGP",
+    "variant": "256 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-z-fold8",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-z-fold8/buy/",
+    "price": 142999,
+    "currency": "EGP",
+    "variant": "512 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-z-fold8",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-z-fold8/buy/",
+    "price": 168999,
+    "currency": "EGP",
+    "variant": "1 TB | 16 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 35060,
+    "currency": "EGP",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 39520,
+    "currency": "EGP",
+    "variant": "256 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 48360,
+    "currency": "EGP",
+    "variant": "512 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a37",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g/buy/",
+    "price": 31360,
+    "currency": "EGP",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a37",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g/buy/",
+    "price": 35815,
+    "currency": "EGP",
+    "variant": "256 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a07",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07-light-violet-128gb-sm-a075flvhegy/",
+    "price": 11700,
+    "currency": "EGP",
+    "variant": "128 GB | 6 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a17-5g",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzagmea/",
+    "price": 23850,
+    "currency": "EGP",
+    "variant": "256 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a27",
+    "market": "EG",
+    "store": "Samsung Egypt",
+    "url": "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/",
+    "price": 26800,
+    "currency": "EGP",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26/buy/",
-    "price": 4499,
+    "price": 4050,
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26/buy/",
-    "price": 5299,
+    "price": 4770,
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-plus",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26/buy/",
-    "price": 5049,
+    "price": 4545,
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-plus",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26/buy/",
-    "price": 5849,
+    "price": 5265,
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-s26-fe",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26/buy/",
+    "price": 2399,
+    "currency": "SAR",
+    "variant": "128 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -130,152 +295,196 @@ export const PRICES: LocalPrice[] = [
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26/buy/",
     "price": 2599,
     "currency": "SAR",
-    "variant": "128 GB | 8 GB",
-    "inStock": true,
-    "checked": "2026-10-27"
-  },
-  {
-    "slug": "galaxy-s26-fe",
-    "market": "SA",
-    "store": "Samsung Saudi Arabia",
-    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26/buy/",
-    "price": 2799,
-    "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-fe",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26/buy/",
-    "price": 3599,
+    "price": 3199,
     "currency": "SAR",
     "variant": "512 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-ultra",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26-ultra/buy/",
-    "price": 4599,
+    "price": 5310,
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-ultra",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26-ultra/buy/",
-    "price": 5099,
+    "price": 6030,
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s26-ultra",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s26-ultra/buy/",
-    "price": 6299,
+    "price": 7470,
     "currency": "SAR",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s25-ultra",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s25-ultra/buy/",
-    "price": 3499,
+    "price": 3399,
     "currency": "SAR",
     "variant": "256GB | 12GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s25-ultra",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s25-ultra/buy/",
-    "price": 3799,
+    "price": 3749,
     "currency": "SAR",
     "variant": "512GB | 12GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-s25-ultra",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-s25-ultra/buy/",
-    "price": 5299,
+    "price": 4999,
     "currency": "SAR",
     "variant": "1TB | 12GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-z-fold8",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-fold8/buy/",
-    "price": 7399,
+    "price": 7199,
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-z-fold8",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-fold8/buy/",
-    "price": 8199,
+    "price": 7799,
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-z-fold8",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-fold8/buy/",
-    "price": 9799,
+    "price": 9314,
     "currency": "SAR",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "galaxy-z-flip8",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
-    "price": 4799,
+    "price": 4564,
+    "currency": "SAR",
+    "variant": "256 GB | 12 GB",
+    "inStock": false,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 1799,
+    "currency": "SAR",
+    "variant": "128 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 2099,
+    "currency": "SAR",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a57",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 2349,
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
-    "slug": "galaxy-z-flip8",
+    "slug": "galaxy-a57",
     "market": "SA",
     "store": "Samsung Saudi Arabia",
-    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
-    "price": 5599,
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+    "price": 2949,
     "currency": "SAR",
-    "variant": "512 GB | 12 GB",
+    "variant": "512GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a37",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a37-5g/buy/",
+    "price": 1599,
+    "currency": "SAR",
+    "variant": "128 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
+  },
+  {
+    "slug": "galaxy-a37",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a37-5g/buy/",
+    "price": 1899,
+    "currency": "SAR",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-11-24"
   },
   {
     "slug": "iphone-18-pro",
@@ -286,7 +495,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "iphone-18-pro",
@@ -297,7 +506,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "iphone-18-pro",
@@ -308,7 +517,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "iphone-18-pro",
@@ -319,7 +528,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "2 TB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -330,7 +539,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -341,7 +550,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -352,7 +561,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -363,7 +572,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "2 TB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "iphone-17e",
@@ -374,7 +583,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "iphone-17e",
@@ -385,7 +594,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "honor-600-pro",
@@ -396,7 +605,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "honor-600",
@@ -407,7 +616,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "honor-600",
@@ -418,7 +627,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "oppo-reno16",
@@ -429,7 +638,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "oppo-reno16",
@@ -440,7 +649,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   },
   {
     "slug": "oppo-reno16-pro",
@@ -451,6 +660,6 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-10-27"
+    "checked": "2026-11-24"
   }
 ];

@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { assessment, groupName, scaleLabel } from "../lib/labels.ts";
-import { fullName } from "../lib/names.ts";
 import { scorePhone } from "../lib/scoring.ts";
 import type { PhoneData } from "../lib/types.ts";
 import { EvidenceBar } from "./EvidenceBar.tsx";
@@ -40,7 +39,6 @@ export function PhoneCardView({
       <a
         href={href(locale, `/phones/${phone.identity.slug}/`)}
         className="card card-dense lift"
-        aria-label={t(locale, "{name} — open analysis", { name: fullName(phone) })}
       >
         <div className="cd-head">
           <PhoneIllustration phone={phone} locale={locale} size="thumb" />
@@ -84,7 +82,6 @@ export function PhoneCardView({
     <a
       href={href(locale, `/phones/${phone.identity.slug}/`)}
       className="card lift"
-      aria-label={t(locale, "{name} — open analysis", { name: fullName(phone) })}
     >
       <PhoneIllustration phone={phone} locale={locale} size="small" />
       {phone.identity.model.toLowerCase().startsWith(phone.identity.brand.toLowerCase()) ? null : <p className="brandline">{phone.identity.brand}</p>}

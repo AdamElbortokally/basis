@@ -282,4 +282,8 @@ export const text: PhoneTextAr = {
     "بطارية الطراز المصري 6,000mAh، لا 6,500mAh التي تتناولها معظم المراجعات.",
   "Infinix Saudi Arabia's spec sheet lists IP64 (read 2026-11-06): dust-tight and splash-resistant.":
     "تذكر ورقة مواصفات Infinix السعودية تصنيف IP64 (قُرئت في 2026-11-06): محكم ضد الغبار ويقاوم تناثر الماء.",
+  "Data pending":
+    "بانتظار البيانات",
+  "Infinix Saudi Arabia spec sheet lists 4500 nits Peak Brightness (700 typical, 1600 HBM; read 2026-11-06). Held back: it sits exactly at the 4,500-nit rubric top, so the saturation test fails until the rubric range is widened.":
+    "تذكر ورقة مواصفات Infinix السعودية سطوع ذروة قدره 4500 nits ‏(700 نموذجي، و1600 في وضع السطوع العالي HBM؛ قُرئت في 2026-11-06). لم يُحتسب: فهو يساوي تمامًا أعلى المقياس البالغ 4,500 nits، لذا يفشل اختبار التشبّع إلى أن يُوسَّع نطاق المقياس.",
 };

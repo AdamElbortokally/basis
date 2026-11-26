@@ -256,4 +256,8 @@ export const text: PhoneTextAr = {
     "يجمع عدسة تقريب 3× حقيقية وكاميرا سيلفي 50MP بسعر متوسط.",
   "Basis could not confirm Egypt availability on Tecno's Egypt site.":
     "لم يتمكن Basis من تأكيد التوفر في مصر على موقع Tecno مصر.",
+  "IP68 and IP69":
+    "IP68 وIP69",
+  "TECNO global product page lists IP69K/IP69/IP68/IP66 Dust & Water Resistance. The tech-specs sheet does not list it.":
+    "تذكر صفحة المنتج العالمية من TECNO مقاومة الغبار والماء IP69K/IP69/IP68/IP66. ولا تذكرها ورقة المواصفات التقنية.",
 };

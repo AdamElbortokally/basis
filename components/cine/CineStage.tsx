@@ -55,8 +55,9 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
     }
     let stop: (() => void) | null = null;
     let cancelled = false;
-    // The engine downloads straight away, but building the scene is a few hundred milliseconds of work in one go,
-    // so that waits for the browser to be idle (at most 1.5 s) instead of competing with first paint and hydration.
+    // The engine downloads straight away, but building the scene is a few hundred milliseconds of work (split into
+    // short steps), so that waits for the browser to be idle (at most 1.5 s) instead of competing with first paint
+    // and hydration.
     const loading = import("./engine.ts");
     loading.catch(() => {}); // handled in begin(); this only stops an unhandled-rejection report if we are cancelled first
     // While a page transition is still playing, wait for it so building the scene never shares frames with it.
@@ -66,7 +67,7 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
         .then(([m]) => m)
         .then(({ startStage }) => {
           if (cancelled) return;
-          stop = startStage(el, {
+          return startStage(el, {
             rtl: locale === "ar",
             layers,
             steps,
@@ -78,8 +79,12 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
               lock: t(locale, "MONDAY · CLEAR · 31°"),
               swipe: t(locale, "Swipe up"),
             },
+          }).then((s) => {
+            // The build takes a few short steps; if the page went away meanwhile, stop what was built.
+            if (cancelled) s?.();
+            else if (!s) el.dataset.mode = "static";
+            else stop = s;
           });
-          if (!stop) el.dataset.mode = "static";
         })
         .catch(() => {
           el.dataset.mode = "static";
