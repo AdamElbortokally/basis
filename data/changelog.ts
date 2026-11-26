@@ -168,4 +168,5 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"evidence","date":"2026-11-06","phone":"xiaomi-17t-pro","name":"Xiaomi 17T Pro","factors":[{"key":"ip-rating","from":null,"to":"ip68"},{"key":"display-peak-brightness","from":null,"to":3500}],"scores":[{"field":"productivity","from":5.9,"to":6.1}]},
   {"type":"added","date":"2026-11-07","phone":"iphone-17","name":"Apple iPhone 17","scores":[{"field":"photography","from":null,"to":5.5},{"field":"video","from":null,"to":5.4},{"field":"productivity","from":null,"to":5.2},{"field":"travel","from":null,"to":7.7},{"field":"coverage","from":0,"to":53}]},
   {"type":"added","date":"2026-11-07","phone":"iphone-duo","name":"Apple iPhone Duo","scores":[{"field":"video","from":null,"to":6.8},{"field":"travel","from":null,"to":7.7},{"field":"coverage","from":0,"to":34}]},
+  {"type":"added","date":"2026-11-14","phone":"vivo-x500-pro","name":"vivo X500 Pro","scores":[{"field":"video","from":null,"to":9.1},{"field":"travel","from":null,"to":4},{"field":"coverage","from":0,"to":42}]},
 ];
