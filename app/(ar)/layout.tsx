@@ -17,6 +17,10 @@ export const metadata: Metadata = {
   description: "يشرح Basis ما تتيحه لك مواصفات الهاتف فعلًا، بالأدلة، مع إظهار منطق كل درجة ومصادرها.",
   openGraph: { siteName: SITE.brand, type: "website", locale: "ar_EG", images: siteShare("ar") },
   twitter: { card: "summary_large_image", images: siteShare("ar") },
+  // "Install as app": the manifest per language (the Arabic app opens at /ar/, right to left), and the
+  // iPhone Home Screen settings. Icons are made by scripts/make-icons.mjs.
+  manifest: "/ar/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "Basis", statusBarStyle: "default" },
   verification: { google: "aOIeP2i9YgjjCAA17W9nh3iiHBj1oh7mGeK1Gd___AM" },
 };
 

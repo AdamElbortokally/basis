@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: siteShare("en") },
   // Google Search Console ownership check (a public token, not a secret). Remove it only if the
   // property is deleted in Search Console; it must stay for the site to remain verified.
+  // "Install as app": the manifest per language (the Arabic app opens at /ar/, right to left), and the
+  // iPhone Home Screen settings. Icons are made by scripts/make-icons.mjs.
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "Basis", statusBarStyle: "default" },
   verification: { google: "aOIeP2i9YgjjCAA17W9nh3iiHBj1oh7mGeK1Gd___AM" },
 };
 

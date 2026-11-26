@@ -144,6 +144,14 @@ export const FEATURES: Feature[] = [
     where: ON_PHONE_PAGE,
   },
   {
+    id: "install-app",
+    group: "track",
+    name: msg("Install Basis as an app"),
+    blurb: msg("Add Basis to your Home Screen or app list so it opens like an app. Nothing extra is stored, and on iPhone it is what lets price-drop notifications arrive."),
+    href: "/",
+    where: msg("In the menu, on browsers that can install it"),
+  },
+  {
     id: "last-year",
     group: "track",
     name: msg("Compared with last year's model"),
