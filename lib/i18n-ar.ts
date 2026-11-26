@@ -1946,6 +1946,13 @@ const CORE: Record<string, string> = {
   "Why Basis exists and what it will and will not do.": "لماذا وُجد Basis، وما الذي سيفعله وما الذي لن يفعله.",
   "e.g. compare, price, battery": "مثلًا: مقارنة، سعر، بطارية",
   "{n} features": "{n} ميزة",
+  "Install Basis as an app": "ثبّت Basis كتطبيق",
+  "In Safari, tap Share, then Add to Home Screen. Price-drop notifications on iPhone work only from the Home Screen app.": "في Safari، اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية». لا تصل إشعارات انخفاض الأسعار على iPhone إلا عبر تطبيق الشاشة الرئيسية.",
+  "Watched on this device. To get a notification when it drops, add Basis to your Home Screen (Share, then Add to Home Screen), open it from there and watch this price again.": "تتم مراقبة السعر على هذا الجهاز. لتصلك إشعارات عند انخفاضه، أضف Basis إلى الشاشة الرئيسية («مشاركة» ثم «إضافة إلى الشاشة الرئيسية»)، وافتحه من هناك وراقب هذا السعر مجددًا.",
+  "Add Basis to your Home Screen or app list so it opens like an app. Nothing extra is stored, and on iPhone it is what lets price-drop notifications arrive.": "أضف Basis إلى الشاشة الرئيسية أو قائمة التطبيقات ليفتح كتطبيق. لا يُحفظ أي شيء إضافي، وعلى iPhone هذا ما يسمح بوصول إشعارات انخفاض الأسعار.",
+  "In the menu, on browsers that can install it": "في القائمة، في المتصفحات التي تدعم التثبيت",
+  "Installing Basis as an app": "تثبيت Basis كتطبيق",
+  "If you install Basis from the menu, or add it to your Home Screen, your device adds an icon that opens the same pages without the browser's address bar. Basis stores nothing for it and learns nothing about who installed it. On iPhone the Home Screen app keeps its own saved settings, so prices you watch and phones you follow in Safari are not carried into it. Remove it like any other app.": "إذا ثبّتّ Basis من القائمة أو أضفته إلى الشاشة الرئيسية، يضيف جهازك أيقونة تفتح الصفحات نفسها دون شريط عنوان المتصفح. لا يحفظ Basis شيئًا لذلك ولا يعرف شيئًا عمّن ثبّته. على iPhone يحتفظ تطبيق الشاشة الرئيسية بإعداداته المحفوظة الخاصة، فلا تنتقل إليه الأسعار التي تراقبها ولا الهواتف التي تتابعها في Safari. احذفه كأي تطبيق آخر.",
 };
 
 /** Every Arabic UI string: the core list above plus the per-workstream lists (lib/i18n-ar-*.ts). */

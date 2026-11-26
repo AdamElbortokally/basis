@@ -4,6 +4,7 @@ import { LocaleProvider } from "../lib/locale.tsx";
 import { FOOTER_NAV, LEGAL_NAV, SITE } from "../lib/site.ts";
 import { PAGE_TRANSITION_INIT } from "../lib/page-transition.ts";
 import { THEME_INIT } from "../lib/theme.ts";
+import { INSTALL_INIT } from "../lib/install-init.ts";
 import { Header } from "./Header.tsx";
 import { resolveFeatures, resolveGroups } from "../data/features.ts";
 import { mono } from "./site-fonts.ts";
@@ -22,6 +23,8 @@ export function SiteShell({ locale, fontClass, children }: { locale: Locale; fon
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         {/* Skips the page transition for Lite, reduced motion and language switches; see lib/page-transition.ts */}
         <script dangerouslySetInnerHTML={{ __html: PAGE_TRANSITION_INIT }} />
+        {/* Keeps the browser's "install as app" offer for the menu button; see lib/install.ts */}
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_INIT }} />
       </head>
       <body>
         <LocaleProvider locale={locale}>

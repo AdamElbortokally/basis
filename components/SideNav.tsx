@@ -8,6 +8,7 @@ import { FOOTER_NAV, LEGAL_NAV, NAV } from "../lib/site.ts";
 import { matchesQuery, normalize, type FeatureGroupId, type FeatureItem } from "../lib/features.ts";
 import { CountrySwitch } from "./CountrySwitch.tsx";
 import { ThemeSwitch } from "./ThemeSwitch.tsx";
+import { InstallApp } from "./InstallApp.tsx";
 
 interface Group {
   id: FeatureGroupId;
@@ -202,6 +203,7 @@ export function SideNav({ features, groups, open, focusSearch, onClose, notFound
           )}
           <CountrySwitch />
           <ThemeSwitch />
+          <InstallApp />
         </div>
       </aside>
     </>

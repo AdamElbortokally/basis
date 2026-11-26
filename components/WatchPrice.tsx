@@ -4,6 +4,8 @@ import { useId, useState } from "react";
 import { href, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { MARKETS, money, type LocalPrice } from "../lib/prices.ts";
+import { VAPID_PUBLIC_KEY } from "../lib/backend.ts";
+import { isInstalled, isIOS } from "../lib/install.ts";
 import { enableAlerts, pushAvailable } from "../lib/push.ts";
 import { unwatch, useWatches, watch, watchKey } from "../lib/watch.ts";
 
@@ -24,7 +26,13 @@ export function WatchPrice({ price, name }: { price: LocalPrice; name: string })
   function onClick() {
     setNote(null);
     if (mine) return unwatch(watchKey(price));
-    if (!pushAvailable()) return watch(price, name);
+    if (!pushAvailable()) {
+      watch(price, name);
+      // iPhone and iPad Safari offer web notifications only to a site opened from the Home Screen.
+      if (VAPID_PUBLIC_KEY && isIOS() && !isInstalled())
+        setNote(t(locale, "Watched on this device. To get a notification when it drops, add Basis to your Home Screen (Share, then Add to Home Screen), open it from there and watch this price again."));
+      return;
+    }
     setOpen((o) => !o);
   }
 

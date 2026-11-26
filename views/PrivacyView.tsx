@@ -133,6 +133,9 @@ export function PrivacyView({ locale }: { locale: Locale }) {
             )}
           </p>
 
+          <h3>{T("Installing Basis as an app")}</h3>
+          <p>{T("If you install Basis from the menu, or add it to your Home Screen, your device adds an icon that opens the same pages without the browser's address bar. Basis stores nothing for it and learns nothing about who installed it. On iPhone the Home Screen app keeps its own saved settings, so prices you watch and phones you follow in Safari are not carried into it. Remove it like any other app.")}</p>
+
           <h3>{T("Your language")}</h3>
           <p>{T("Basis is available in English and Arabic. The language is part of the page address (/ar/ for Arabic); nothing is saved to remember it.")}</p>
 

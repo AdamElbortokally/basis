@@ -546,6 +546,12 @@ body.sn-open{overflow:hidden}
 .sn-tools .swatch::after{inset:8px}
 .sn-tools .swatch-auto{margin-inline-end:6px;margin-right:0}
 .sn-tools .lang-switch{font-size:var(--fs-small);padding:5px 12px}
+/* "Install Basis as an app" (components/InstallApp.tsx): a full-width row under the theme dots. */
+.sn-tools .install-app{flex:1 1 100%;margin:0}
+.sn-tools button.install-app{font:inherit;font-size:var(--fs-small);font-weight:600;color:var(--paper);background:var(--green);border:1px solid var(--green);border-radius:var(--radius-pill);padding:8px 14px;cursor:pointer}
+.sn-tools button.install-app:hover{filter:brightness(1.12)}
+.sn-tools .install-ios{font-size:var(--fs-small);line-height:1.5;color:var(--muted)}
+.sn-tools .install-ios b{display:block;color:var(--ink);font-weight:600}
 .sn:focus{outline:0}
 @media (max-width:760px){.sn-top{height:60px}.sn{width:min(392px,100vw)}}
 @media (prefers-reduced-motion:reduce){.sn,.sn-scrim{transition:none}}
