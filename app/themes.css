@@ -558,3 +558,7 @@ body.sn-open{overflow:hidden}
 html[data-lite="1"] .sn,html[data-lite="1"] .sn-scrim{transition:none}
 @media print{.sn,.sn-scrim,.sn-trigger{display:none}}
 body .site-header{background:var(--header-bg)}
+
+/* Home tour: links to the real phone pages behind the demo and the spec lines. */
+.cine .cn-fine a,.cine .cn-result a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.cine .cn-fine a:hover,.cine .cn-result a:hover{text-decoration-thickness:2px}

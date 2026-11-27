@@ -29,6 +29,8 @@ for (const file of walk(dst)) {
     // Boot: chunk base path, and full-page navigation for in-site links. Links rendered in the browser
     // (matcher results, filtered cards) still carry absolute paths, so translate those at click time.
     const boot = `<script>window.TURBOPACK_CHUNK_BASE_PATH="${p}nx/";addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target)return;var h=a.getAttribute("href");if(/^[a-z]+:/i.test(h)||h.charAt(0)==="#")return;e.stopImmediatePropagation();if(/^\\/(?!\\/)/.test(h)){e.preventDefault();var m=h.match(/^\\/([^#]*)(#.*)?$/),q=m[1];if(q===""||q.slice(-1)==="/")q+="index.html";location.href="${p}"+q+(m[2]||"")}},true);</script>`;
+    // The page's Content-Security-Policy lists hashes of the original inline scripts, which this rewrites.
+    s = s.replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*"\/>/, "");
     s = s.replace("<head>", `<head>${boot}`);
   }
   writeFileSync(file, s);

@@ -124,11 +124,11 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
 
         <section className="cn-scene" id="cn-hero" data-scene="hero" aria-label={t(locale, "Introduction")}>
           <div className="cn-col">
-            <p className="cn-eyebrow">{t(locale, "Basis · Technology made simple")}</p>
+            <p className="cn-eyebrow">{t(locale, "Basis Phones \u00b7 Smartphones, explained")}</p>
             <h1>
               {first} <em>{rest.join(" ")}</em>
             </h1>
-            <p className="cn-lede">{t(locale, "The world of technology is complicated. Basis exists to simplify it, starting with smartphones.")}</p>
+            <p className="cn-lede">{t(locale, "Find the phone that fits how you use it. Every spec is turned into what it lets you do, with its source, and anything unproven is marked Data pending.")}</p>
             <div className="cn-row">
               <a className="cn-btn amber" href={href(locale, "/find-my-phone/")}>
                 {t(locale, "Find my phone")} <span aria-hidden="true">{a}</span>
@@ -146,8 +146,8 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
 
         <section className="cn-scene" id="cn-layers" data-scene="layers" aria-label={t(locale, "Simplifying specs")}>
           <div className="cn-col">
-            <p className="cn-eyebrow">{t(locale, "Complexity, simplified")}</p>
-            <h2>{t(locale, "Tech is complicated. Basis makes it simple.")}</h2>
+            <p className="cn-eyebrow">{t(locale, "Specs, translated")}</p>
+            <h2>{t(locale, "A spec sheet says what's inside. Basis says what it does.")}</h2>
             <div className="cn-cap cn-live" aria-live="polite">
               <p className="cn-cap-n" data-cn="capN">{layers[0].n}</p>
               <p className="cn-cap-l">{t(locale, "The sheet says")}</p>
@@ -174,7 +174,20 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
                 </li>
               ))}
             </ul>
-            <p className="cn-fine">{t(locale, "Illustrative examples. On the real site, every claim comes with its evidence.")}</p>
+            {demo[0] && (
+              <p className="cn-fine">
+                {(() => {
+                  const [before, after] = t(locale, "What each spec usually means. On every phone page, these lines come with that phone's own figures and sources, for example {name}.", { name: "\u0000" }).split("\u0000");
+                  return (
+                    <>
+                      {before}
+                      <a href={href(locale, `/phones/${demo[0].slug}/`)}>{demo[0].name}</a>
+                      {after}
+                    </>
+                  );
+                })()}
+              </p>
+            )}
           </div>
         </section>
 
@@ -223,7 +236,9 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
               {result ? (
                 <>
                   {result[0]}
-                  <b>{demo[best].name}</b>
+                  <b>
+                    <a href={href(locale, `/phones/${demo[best].slug}/`)}>{demo[best].name}</a>
+                  </b>
                   {result[1]}
                 </>
               ) : (
@@ -236,7 +251,7 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
               </a>
             </div>
             <p className="cn-fine">
-              {t(locale, "Real scores from Basis's own data, shown for {shown} of the {n} phones. A phone's score here is the simple average of the priorities you pick; the full matcher uses every phone and your own weights.", {
+              {t(locale, "Real scores from Basis's own data for {shown} sample phones. All {n} phones have a page with their scores and evidence. This demo averages the areas you pick; the full matcher weighs every phone by your own priorities.", {
                 shown: demo.length,
                 n: total,
               })}
@@ -248,9 +263,9 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
         <section className="cn-scene" id="cn-go" data-scene="go" aria-label={t(locale, "Get started")}>
           <div className="cn-col">
             <p className="cn-eyebrow">{t(locale, "Ready?")}</p>
-            <h2>{t(locale, "Technology, made simple for everyone.")}</h2>
+            <h2>{t(locale, "The right phone, with the proof.")}</h2>
             <p className="cn-lede">
-              {t(locale, "Basis is built to simplify the world of technology. Every phone is explained the same way, with the evidence behind it. Anything we can't verify is marked Data pending, never guessed.")}
+              {t(locale, "Every phone is explained the same way, with the evidence behind it. Anything we can't verify is marked Data pending, never guessed.")}
             </p>
             <div className="cn-row">
               <a className="cn-btn amber" href={href(locale, "/phones/")}>

@@ -23,7 +23,7 @@ export interface FeatureItem {
 }
 
 /** How many days after its `added` date a feature carries the "New" badge. */
-export const NEW_DAYS = 30;
+export const NEW_DAYS = 14; // short, so "New" marks only the last two weeks and stays rare
 
 const DAY = 86_400_000;
 
@@ -32,7 +32,7 @@ export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY);
 }
 
-/** True for the 30 days starting on `added`; false before it and from day 30 on. `today` is the build date. */
+/** True for the NEW_DAYS days starting on `added`; false before it and from then on. `today` is the build date. */
 export function isNew(added: string | undefined, today: string): boolean {
   if (!added) return false;
   const d = daysBetween(added, today);

@@ -9,7 +9,7 @@
 //  - `href` is an English site path (optionally with a #fragment). The fragment must be an id in the built
 //    page; the build fails otherwise. For features that live on every phone page, use phoneHref() so the
 //    link goes to a real sample phone page.
-//  - `added` (YYYY-MM-DD, the day the feature went live) is optional. A feature shows a "New" badge for 30
+//  - `added` (YYYY-MM-DD, the day the feature went live) is optional. A feature shows a "New" badge for 14
 //    days from it, decided at build time. Only features added since 2026-11-01 carry one, so the badge
 //    stays rare; set it from the merge date, never a guess, and never in the future.
 import { t, msg, href as localHref, type Locale, type Msg } from "../lib/i18n.ts";
@@ -126,6 +126,7 @@ export const FEATURES: Feature[] = [
     blurb: msg("Cheaper phones that score as well in the same areas."),
     href: phoneHref("#value-title"),
     where: ON_PHONE_PAGE,
+    added: "2026-11-24",
   },
   {
     id: "shop-checklist",
@@ -134,6 +135,7 @@ export const FEATURES: Feature[] = [
     blurb: msg("What to check in the store: this phone's name, official price and update promise from its evidence, then the tests to run before you pay."),
     href: phoneHref("#checklist"),
     where: ON_PHONE_PAGE,
+    added: "2026-11-24",
   },
   {
     id: "follow-phone",
@@ -142,6 +144,7 @@ export const FEATURES: Feature[] = [
     blurb: msg("Follow a phone and Basis shows a banner on a later visit when its scores or evidence change. Saved on your device only."),
     href: phoneHref(""),
     where: ON_PHONE_PAGE,
+    added: "2026-11-24",
   },
   {
     id: "install-app",
@@ -150,6 +153,7 @@ export const FEATURES: Feature[] = [
     blurb: msg("Add Basis to your Home Screen or app list so it opens like an app. Nothing extra is stored, and on iPhone it is what lets price-drop notifications arrive."),
     href: "/",
     where: msg("In the menu, on browsers that can install it"),
+    added: "2026-11-26",
   },
   {
     id: "last-year",
