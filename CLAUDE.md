@@ -36,6 +36,7 @@ Full data rules are in `docs/ADDING-A-PHONE.md`. Update rules are in `docs/UPDAT
 
 - **Framework:** Next.js 16 with React 19 and TypeScript, built as a **static export** to `out/`.
 - **Hosting:** Vercel at **basis-phones.vercel.app**. It auto-deploys from `main` on GitHub.
+  - Vercel serves `out/` as plain static files (`vercel.json`: `framework: null`, `outputDirectory: "out"`, `trailingSlash`, immutable cache for `/_next/static/`). Don't switch it back to the Next.js preset: that serves Next's own copy of the pages, which skips the post-build CSP step.
 - **Node:** 22.18 or newer, pinned in `.nvmrc`.
 
 | Command | What it does |

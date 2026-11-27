@@ -1,10 +1,15 @@
 {
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "out",
+  "trailingSlash": true,
   "redirects": [
     { "source": "/compare/:pair/", "destination": "/compare/?pair=:pair", "permanent": true },
     { "source": "/compare/:pair", "destination": "/compare/?pair=:pair", "permanent": true }
   ],
   "headers": [
     { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/_next/static/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     {
       "source": "/(.*)",
       "headers": [
