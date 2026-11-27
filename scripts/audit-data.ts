@@ -61,7 +61,9 @@ for (const p of phones) {
   for (const s of p.sources) if (!used.has(s.id) && !(s.url && illus.includes(s.url))) add("source never cited", p, `sources.${s.id}`, s.name);
 
   // Dates.
-  if (p.identity.announced && p.identity.released && p.identity.released < p.identity.announced) add("released before announced", p, "identity", `${p.identity.announced} → ${p.identity.released}`);
+  // Compare at the precision both dates share: "2026-03" (month only) is not before "2026-03-02".
+  const shared = Math.min(p.identity.announced?.length ?? 0, p.identity.released?.length ?? 0);
+  if (p.identity.announced && p.identity.released && p.identity.released.slice(0, shared) < p.identity.announced.slice(0, shared)) add("released before announced", p, "identity", `${p.identity.announced} → ${p.identity.released}`);
 
   // Display size: identity, factor, spec row.
   const sizeId = num(p.identity.displaySize);

@@ -80,8 +80,14 @@ export const text: PhoneTextAr = {
     "4K بمعدل 60fps",
   "Samsung's US spec table lists \"Video 4K @ 60fps, 8K @ 30fps\" for the S26 and S26+.":
     "يذكر جدول مواصفات Samsung الأمريكي «Video 4K @ 60fps, 8K @ 30fps» لـ S26 وS26+.",
-  "Samsung names APV as an S26 Ultra feature; no log or RAW video for the S26+ was found in the Samsung pages Basis read.":
-    "تسمّي Samsung صيغة APV كميزة في S26 Ultra؛ ولم يُعثر على فيديو Log أو RAW لـ S26+ في صفحات Samsung التي قرأها Basis.",
+  "Samsung UK's spec table for the S26+ lists video up to UHD 8K at 30fps and slow motion, with no log or RAW format; Samsung names APV as an S26 Ultra feature.":
+    "يذكر جدول مواصفات Samsung UK لـ S26+ فيديو حتى UHD 8K بمعدل 30fps والحركة البطيئة، دون صيغة Log أو RAW؛ وتسمّي Samsung صيغة APV كميزة في S26 Ultra.",
+  "No log or RAW video listed":
+    "لا يوجد فيديو Log أو RAW مدرج",
+  "Physical SIM and eSIM":
+    "شريحة فعلية وشريحة إلكترونية",
+  "Samsung UK spec table (S26+ tab): Nano-SIM (4FF) and Embedded-SIM; slot type \"SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM\".":
+    "جدول مواصفات Samsung UK ‏(تبويب S26+): ‏Nano-SIM ‏(4FF) وEmbedded-SIM؛ ونوع الفتحة «SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM».",
   "No DXOMARK test of the S26+ could be confirmed (checked 2026-10).":
     "تعذّر تأكيد اختبار من DXOMARK لـ S26+ (تحقق في 2026-10).",
   "120Hz adaptive (1–120Hz)":
@@ -130,8 +136,6 @@ export const text: PhoneTextAr = {
     "نقاط الاستخدام الفعلي في GSMArena: ‏16:25 ساعة",
   "Figure from the Tests section of GSMArena's spec page (checked 25 October 2026); the date is when Basis read it.":
     "الرقم من قسم الاختبارات في صفحة مواصفات GSMArena (تحقق في 25 أكتوبر 2026)؛ والتاريخ هو وقت قراءة Basis له.",
-  "SIM configuration for the S26+ was not confirmed on a Samsung page Basis read.":
-    "لم تُؤكَّد إعدادات الشريحة لـ S26+ في صفحة Samsung قرأها Basis.",
   "No satellite feature for the S26+ was found in the Samsung pages Basis read.":
     "لم يُعثر على ميزة أقمار صناعية لـ S26+ في صفحات Samsung التي قرأها Basis.",
   "Basis has not adopted a comparable cross-platform on-device AI test.":
