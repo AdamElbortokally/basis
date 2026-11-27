@@ -13,6 +13,8 @@ const RING = ["iphone-17-pro", "iphone-17-pro-max", "galaxy-s26-ultra", "galaxy-
 
 export interface CineDemoPhone {
   name: string;
+  /** Its page, where every score is shown with its evidence. */
+  slug: string;
   /** One 0–10 score per DEMO_PRIORITIES entry (full-market scale, evidence coverage at least the minimum). */
   s: number[];
 }
@@ -26,7 +28,7 @@ export function cineDemo(count = 4): CineDemoPhone[] {
     .map((p) => {
       const groups = scorePhone(p, "market").groups;
       const s = DEMO_PRIORITIES.map((id) => groups[id].confident);
-      return { name: p.identity.model, s: s as (number | null)[] };
+      return { name: p.identity.model, slug: p.identity.slug, s: s as (number | null)[] };
     })
     .filter((x): x is CineDemoPhone => x.s.every((n) => n !== null));
   if (pool.length <= count) return pool;

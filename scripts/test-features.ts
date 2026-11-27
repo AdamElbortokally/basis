@@ -62,11 +62,11 @@ test("days between dates", () => {
   assert.equal(daysBetween("2026-11-04", "2026-12-04"), 30);
   assert.equal(daysBetween("2026-12-31", "2027-01-01"), 1);
 });
-test("New shows from the added date for 30 days, then stops", () => {
+test("New shows from the added date for 14 days, then stops", () => {
   assert.equal(isNew("2026-11-04", "2026-11-04"), true);
-  assert.equal(isNew("2026-11-04", "2026-12-03"), true); // day 29
-  assert.equal(isNew("2026-11-04", "2026-12-04"), false); // day 30
-  assert.equal(NEW_DAYS, 30);
+  assert.equal(isNew("2026-11-04", "2026-11-17"), true); // day 13
+  assert.equal(isNew("2026-11-04", "2026-11-18"), false); // day 14
+  assert.equal(NEW_DAYS, 14);
 });
 test("New is off for a missing, future or malformed date", () => {
   assert.equal(isNew(undefined, "2026-11-04"), false);
