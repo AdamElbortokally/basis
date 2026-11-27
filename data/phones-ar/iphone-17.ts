@@ -92,8 +92,10 @@ export const text: PhoneTextAr = {
     "لا تصف Apple أي تصميم حراري لهاتف iPhone 17. وتقول مراجعة GSMArena إنه «لا يحتوي على غرفة تبخير للتبريد»، على عكس طرازات Pro. لا يُحتسب.",
   "Not confirmed":
     "غير مؤكد",
-  "GSMArena's performance page has a 3DMark Wild Life Extreme chart (about 4,803 appears for the iPhone 17), but the page text does not tie the number to the test, and Notebookcheck's review text gives no Wild Life Extreme figure. Not scored until confirmed.":
-    "تتضمن صفحة الأداء في GSMArena مخططًا لاختبار 3DMark Wild Life Extreme (يظهر نحو 4,803 لهاتف iPhone 17)، لكن نص الصفحة لا يربط الرقم بالاختبار، ولا يذكر نص مراجعة Notebookcheck أي رقم لاختبار Wild Life Extreme. لا يُحتسب حتى يتأكد.",
+  "3DMark Wild Life Extreme: 4,803 points":
+    "3DMark Wild Life Extreme: ‏4,803 نقطة",
+  "GSMArena's spec page Tests section reads \"3DMark: 4803 (Wild Life Extreme)\" (checked 27 November 2026); the date is when Basis read it.":
+    "يذكر قسم الاختبارات في صفحة مواصفات GSMArena «3DMark: 4803 (Wild Life Extreme)» (تحقق في 27 نوفمبر 2026)؛ والتاريخ هو وقت قراءة Basis له.",
   "Not measured in a form Basis can use":
     "لم يُقَس بصيغة يمكن لـ Basis استخدامها",
   "GSMArena says \"Stability isn't great, but at least the drop in performance is gradual\" but gives no percentage in its text.":
@@ -118,10 +120,10 @@ export const text: PhoneTextAr = {
     "تدّعي Apple حتى 50% في 20 دقيقة بشاحن 40W أو أعلى؛ وهذه قدرة الشاحن، لا ذروة الهاتف. وقاس GSMArena ‏63% في 30 دقيقة و1:25 ساعة حتى الامتلاء بشاحن 35W.",
   "25 W (MagSafe and Qi2)":
     "25 W ‏(MagSafe وQi2)",
-  "No exact Active Use Score in the text":
-    "لا توجد نتيجة دقيقة للاستخدام الفعلي في النص",
-  "GSMArena's review says \"around fifteen hours\" in its Active Use Score but gives no exact figure in the page text. Not scored.":
-    "تقول مراجعة GSMArena «نحو خمس عشرة ساعة» في نتيجة الاستخدام الفعلي، لكنها لا تذكر رقمًا دقيقًا في نص الصفحة. لا يُحتسب.",
+  "GSMArena Active Use Score: 14:59h":
+    "نتيجة الاستخدام الفعلي في GSMArena: ‏14:59 ساعة",
+  "Figure from the Tests section of GSMArena's spec page (checked 27 November 2026); the date is when Basis read it.":
+    "الرقم من قسم الاختبارات في صفحة مواصفات GSMArena (تحقق في 27 نوفمبر 2026)؛ والتاريخ هو وقت قراءة Basis له.",
   "US: eSIM only":
     "الولايات المتحدة: eSIM فقط",
   "Scored on the most restrictive major-market model (US). Apple's newsroom says the eSIM-only model is sold in several countries; Basis has not confirmed SIM options elsewhere.":
@@ -204,8 +206,8 @@ export const text: PhoneTextAr = {
     "التنقل بين البريد والمستندات ومكالمات الفيديو",
   "Storing years of photos without upgrading storage":
     "تخزين سنوات من الصور دون ترقية التخزين",
-  "Apple claims up to 30 hours of video playback; GSMArena measured around fifteen hours of active use but gives no exact figure.":
-    "تدّعي Apple حتى 30 ساعة من تشغيل الفيديو؛ وقاس GSMArena نحو خمس عشرة ساعة من الاستخدام الفعلي لكنه لا يذكر رقمًا دقيقًا.",
+  "Apple claims up to 30 hours of video playback; GSMArena measured an Active Use Score of 14:59h.":
+    "تدّعي Apple حتى 30 ساعة من تشغيل الفيديو؛ وقاس GSMArena نتيجة استخدام فعلي قدرها 14:59 ساعة.",
   "No exact independent battery test, and Apple does not publish capacity or peak wired wattage, so the battery score rests on wireless charging only.":
     "لا يوجد اختبار بطارية مستقل دقيق، ولا تنشر Apple السعة ولا أقصى قدرة للشحن السلكي، لذا تستند درجة البطارية إلى الشحن اللاسلكي وحده.",
   "Capacity unpublished; up to 30 h video (Apple); 25W MagSafe/Qi2":

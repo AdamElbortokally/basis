@@ -63,6 +63,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "motorola-support-specs",
+      name: "Motorola Support US — moto g 2026 specifications",
+      publisher: "Motorola",
+      url: "https://en-us.support.motorola.com/app/answers/detail/a_id/189798",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Motorola's own support spec page (written in French): SIM line reads \"1 carte nano SIM physique + carte eSIM + 1 carte microSD\". It lists no camera or video modes.",
+    },
+    {
       id: "motorola-news",
       name: "Motorola News — Meet the new moto g and moto g play",
       publisher: "Motorola",
@@ -302,13 +311,13 @@ const phone: PhoneData = {
       date: "2026-02",
     },
     "esim-support": {
-      value: "Not confirmed on a Motorola page",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena's spec database lists nano-SIM + eSIM — not a manufacturer figure, not scored.",
+      value: "Physical SIM and eSIM",
+      measure: "physical-and-esim",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "motorola-support-specs",
+      date: "2026-11-27",
+      note: "Motorola US support spec page (in French): one physical nano-SIM plus an eSIM, and a microSD slot.",
     },
     "satellite-messaging": {
       value: "No satellite feature listed",

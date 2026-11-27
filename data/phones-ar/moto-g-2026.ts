@@ -118,10 +118,10 @@ export const text: PhoneTextAr = {
     "لا تذكر صفحات Motorola التي فُحصت الشحن اللاسلكي، ولا يذكره GSMArena.",
   "GSMArena Active Use Score 16:48h":
     "نقاط الاستخدام الفعلي في GSMArena ‏16:48 ساعة",
-  "Not confirmed on a Motorola page":
-    "غير مؤكد في صفحة من Motorola",
-  "GSMArena's spec database lists nano-SIM + eSIM — not a manufacturer figure, not scored.":
-    "تذكر قاعدة بيانات مواصفات GSMArena ‏nano-SIM وeSIM — وهو ليس رقم الشركة المصنّعة، ولا يُحتسب.",
+  "Physical SIM and eSIM":
+    "شريحة فعلية وشريحة إلكترونية",
+  "Motorola US support spec page (in French): one physical nano-SIM plus an eSIM, and a microSD slot.":
+    "صفحة مواصفات دعم Motorola الأمريكية (بالفرنسية): شريحة nano-SIM فعلية واحدة مع شريحة eSIM، وفتحة microSD.",
   "No satellite feature listed":
     "لا توجد ميزة أقمار صناعية مذكورة",
   "Not yet measured":

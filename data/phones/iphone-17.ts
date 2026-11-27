@@ -64,6 +64,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "gsmarena-specs",
+      name: "GSMArena — Apple iPhone 17 specifications (Tests section)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/apple_iphone_17-14050.php",
+      accessed: "2026-11",
+      status: "verified",
+      note: "Only the Tests section (GSMArena's own measurements) is used. Its spec-database figures (3692 mAh, 8GB RAM) are not manufacturer figures and are not scored.",
+    },
+    {
       id: "apple-specs",
       name: "Apple Support — iPhone 17 technical specifications",
       publisher: "Apple",
@@ -239,13 +248,13 @@ const phone: PhoneData = {
       note: "Apple describes no thermal design for the iPhone 17. GSMArena's review says it \"does not have a vapor chamber for cooling\", unlike the Pro models. Not scored.",
     },
     "gpu-benchmark": {
-      value: "Not confirmed",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena's performance page has a 3DMark Wild Life Extreme chart (about 4,803 appears for the iPhone 17), but the page text does not tie the number to the test, and Notebookcheck's review text gives no Wild Life Extreme figure. Not scored until confirmed.",
+      value: "3DMark Wild Life Extreme: 4,803 points",
+      measure: 4803,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-specs",
+      date: "2026-11",
+      note: "GSMArena's spec page Tests section reads \"3DMark: 4803 (Wild Life Extreme)\" (checked 27 November 2026); the date is when Basis read it.",
     },
     "sustained-performance": {
       value: "Not measured in a form Basis can use",
@@ -326,13 +335,13 @@ const phone: PhoneData = {
       date: "2025-09",
     },
     "independent-endurance": {
-      value: "No exact Active Use Score in the text",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena's review says \"around fifteen hours\" in its Active Use Score but gives no exact figure in the page text. Not scored.",
+      value: "GSMArena Active Use Score: 14:59h",
+      measure: 14.98,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-specs",
+      date: "2026-11",
+      note: "Figure from the Tests section of GSMArena's spec page (checked 27 November 2026); the date is when Basis read it.",
     },
     "esim-support": {
       value: "US: eSIM only",
@@ -411,7 +420,7 @@ const phone: PhoneData = {
       limitations: "Apple publishes neither RAM nor a written update commitment, so both are pending.",
     },
     battery: {
-      summary: "Apple claims up to 30 hours of video playback; GSMArena measured around fifteen hours of active use but gives no exact figure.",
+      summary: "Apple claims up to 30 hours of video playback; GSMArena measured an Active Use Score of 14:59h.",
       chain: {
         spec: "Capacity unpublished; up to 30 h video (Apple); 25W MagSafe/Qi2",
         hardware: "A19 in a 177g body",
