@@ -252,13 +252,13 @@ const phone: PhoneData = {
       note: "UFS 4.1; 512GB and 16GB + 1TB versions are also listed.",
     },
     "software-support-years": {
-      value: "No Xiaomi page with a written commitment found",
+      value: "No OS upgrade count published (security updates until November 2032)",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Xiaomi's global specs, overview and launch pages name HyperOS 4 but no number of years of OS or security updates (checked 2026-11-21). Not scored.",
+      note: "Xiaomi's Trust Center support list (trust.mi.com) gives the Xiaomi 18 Pro Max a security-update end date of 17 November 2032, 6 years after its 17 November 2026 listing, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored.",
     },
     "cpu-benchmark": {
       value: "Not yet tested",

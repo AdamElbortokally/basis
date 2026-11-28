@@ -271,13 +271,13 @@ const phone: PhoneData = {
       note: "UFS 3.1; no microSD. GSMArena lists a 128GB version in India.",
     },
     "software-support-years": {
-      value: "No realme page with a written commitment found",
+      value: "No OS upgrade count published (security updates until April 2032)",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "realme's spec and overview pages checked state no OS or security update period for this model. Not scored.",
+      note: "realme's UK PSTI table lists security updates for the realme 16 Pro+ until 1 April 2032 (statement of compliance for model RMX5131), but no number of OS upgrades. Basis scores the period covered by both, so this is not scored.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 3,982 points",

@@ -102,10 +102,6 @@ export const text: PhoneTextAr = {
     "256 GB",
   "UFS 3.1; no microSD. GSMArena lists a 128GB version in India.":
     "UFS 3.1؛ لا يوجد microSD. ويذكر GSMArena نسخة 128GB في الهند.",
-  "No realme page with a written commitment found":
-    "لم يُعثر على صفحة من realme بالتزام مكتوب",
-  "realme's spec and overview pages checked state no OS or security update period for this model. Not scored.":
-    "لا تذكر صفحات المواصفات والنظرة العامة من realme التي فُحصت أي مدة لتحديثات النظام أو الأمان لهذا الطراز. لا يُحتسب.",
   "Geekbench 6 multi-core: 3,982 points":
     "Geekbench 6 متعدد الأنوية: ‏3,982 نقطة",
   "Single-core 1,305.":
@@ -280,4 +276,8 @@ export const text: PhoneTextAr = {
     "بانتظار البيانات",
   "realme global product page lists Peak Brightness 6500nit (spec sheet: Normal 600, HBM 1800, APL 6500; read 2026-11-06). Held back: above the 4,500-nit rubric top, the saturation test fails until the rubric range is widened.":
     "تذكر صفحة المنتج العالمية من realme سطوع ذروة قدره 6500nit ‏(ورقة المواصفات: العادي 600، ووضع السطوع العالي HBM ‏1800، وAPL ‏6500؛ قُرئت في 2026-11-06). لم يُحتسب: فهو فوق أعلى المقياس البالغ 4,500 nits، ويفشل اختبار التشبّع إلى أن يُوسَّع نطاق المقياس.",
+  "No OS upgrade count published (security updates until April 2032)":
+    "لا يُنشر عدد ترقيات النظام (تحديثات الأمان حتى أبريل 2032)",
+  "realme's UK PSTI table lists security updates for the realme 16 Pro+ until 1 April 2032 (statement of compliance for model RMX5131), but no number of OS upgrades. Basis scores the period covered by both, so this is not scored.":
+    "يذكر جدول PSTI من realme في المملكة المتحدة أن تحديثات الأمان لهاتف realme 16 Pro+ مستمرة حتى 1 أبريل 2032 (بيان الامتثال للطراز RMX5131)، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه.",
 };

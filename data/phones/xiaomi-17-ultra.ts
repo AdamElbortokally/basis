@@ -350,13 +350,13 @@ const phone: PhoneData = {
       date: "2026-02",
     },
     "software-support-years": {
-      value: "No Xiaomi page with a written commitment found",
+      value: "No OS upgrade count published (security updates until February 2032)",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "GSMArena's review says Xiaomi promises 5 major OS upgrades and 6 years of security patches, but Basis could not open a Xiaomi page stating this for the 17 Ultra. Xiaomi's product pages mention only a 24-month warranty; Xiaomi's general support FAQ promises security updates for at least 2 years after first shipment. Not scored.",
+      note: "Xiaomi's Trust Center support list (trust.mi.com) gives the Xiaomi 17 Ultra a security-update end date of 28 February 2032, 6 years after its 28 February 2026 listing, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored. GSMArena's review says Xiaomi promises 5 major OS upgrades, but Basis could not open a Xiaomi page stating this.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 10,896 points (GSMArena, global unit)",

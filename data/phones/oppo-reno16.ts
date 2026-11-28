@@ -285,13 +285,13 @@ const phone: PhoneData = {
       note: "UFS 3.1; no microSD. OPPO UK lists 512GB.",
     },
     "software-support-years": {
-      value: "No OPPO page with a written commitment found",
+      value: "No OS upgrade count published (6 years of security updates)",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "OPPO's pages claim \"smooth after 6 years of use\" (a smoothness test claim), not a number of OS or security updates. Not scored.",
+      note: "OPPO's UK PSTI statement for model CPH2865 (OPPO Reno16 5G on oppo.com/uk/pstisoc) gives a defined security support period of 6 years, until 3 July 2032, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 4,006 points",

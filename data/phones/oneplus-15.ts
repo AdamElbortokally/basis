@@ -374,13 +374,13 @@ const phone: PhoneData = {
       note: "OnePlus press release: \"OnePlus 15 (12 + 256GB)\" is the base model; 16GB/512GB is also sold. UFS 4.1.",
     },
     "software-support-years": {
-      value: "Data pending",
+      value: "No OS upgrade count published (6 years of security updates)",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Basis could not find a written OnePlus commitment on a OnePlus page. Android Authority and Notebookcheck report that OnePlus promises four major Android updates and six years of security updates; PhoneArena says four years of major OS updates. Notebookcheck notes the EU EPREL entry lists at least five years. Not scored until seen on a OnePlus source.",
+      note: "OnePlus's UK PSTI statement for model CPH2747 (OnePlus 15 on oneplus.com/uk/pstisoc) gives a defined security support period of 6 years, until 13 November 2031, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored. Android Authority and Notebookcheck report four major Android updates; Basis has not seen that on a OnePlus page.",
     },
     "cpu-benchmark": {
       value: "10,645 points — Geekbench 6 multi-core (Notebookcheck)",

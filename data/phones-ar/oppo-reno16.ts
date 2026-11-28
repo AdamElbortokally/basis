@@ -104,10 +104,6 @@ export const text: PhoneTextAr = {
     "256 GB",
   "UFS 3.1; no microSD. OPPO UK lists 512GB.":
     "UFS 3.1؛ لا يوجد microSD. وتذكر OPPO UK ‏512GB.",
-  "No OPPO page with a written commitment found":
-    "لم يُعثر على صفحة من OPPO بالتزام مكتوب",
-  "OPPO's pages claim \"smooth after 6 years of use\" (a smoothness test claim), not a number of OS or security updates. Not scored.":
-    "تدّعي صفحات OPPO أنه «سلس بعد 6 سنوات من الاستخدام» (ادعاء من اختبار سلاسة)، لا عددًا من تحديثات النظام أو الأمان. لا يُحتسب.",
   "Geekbench 6 multi-core: 4,006 points":
     "Geekbench 6 متعدد الأنوية: ‏4,006 نقطة",
   "Single-core 1,261.":
@@ -290,4 +286,8 @@ export const text: PhoneTextAr = {
     "تذكر ورقة مواصفات OPPO الإمارات 600 nits نموذجي و1800 nits HBM فقط دون رقم ذروة منفصل، لذا يُستخدم HBM؛ قُرئت في 2026-11-06.",
   "1,800 nits HBM":
     "1,800 nits في وضع السطوع العالي (HBM)",
+  "No OS upgrade count published (6 years of security updates)":
+    "لا يُنشر عدد ترقيات النظام (6 سنوات من تحديثات الأمان)",
+  "OPPO's UK PSTI statement for model CPH2865 (OPPO Reno16 5G on oppo.com/uk/pstisoc) gives a defined security support period of 6 years, until 3 July 2032, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored.":
+    "يحدد بيان الامتثال PSTI من OPPO في المملكة المتحدة للطراز CPH2865 (OPPO Reno16 5G في oppo.com/uk/pstisoc) فترة دعم أمني مدتها 6 سنوات حتى 3 يوليو 2032، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه.",
 };

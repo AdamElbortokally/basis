@@ -134,10 +134,6 @@ export const text: PhoneTextAr = {
     "12GB",
   "512GB":
     "512GB",
-  "No Xiaomi page with a written commitment found":
-    "لم يُعثر على صفحة من Xiaomi بالتزام مكتوب",
-  "GSMArena's review says Xiaomi promises 5 major OS upgrades and 6 years of security patches, but Basis could not open a Xiaomi page stating this for the 17 Ultra. Xiaomi's product pages mention only a 24-month warranty; Xiaomi's general support FAQ promises security updates for at least 2 years after first shipment. Not scored.":
-    "تقول مراجعة GSMArena إن Xiaomi تعد بـ 5 ترقيات رئيسية للنظام و6 سنوات من تصحيحات الأمان، لكن Basis لم يتمكن من فتح صفحة من Xiaomi تذكر ذلك لـ 17 Ultra. ولا تذكر صفحات منتجات Xiaomi سوى ضمان 24 شهرًا؛ وتعد الأسئلة الشائعة العامة لدعم Xiaomi بتحديثات أمان لمدة 2 سنة على الأقل بعد أول شحن. لا يُحتسب.",
   "Geekbench 6 multi-core: 10,896 points (GSMArena, global unit)":
     "Geekbench 6 متعدد الأنوية: ‏10,896 نقطة (GSMArena، وحدة عالمية)",
   "Scored on GSMArena's global-unit result (the lower of the two). Notebookcheck measured 11,411 on a China unit.":
@@ -324,4 +320,8 @@ export const text: PhoneTextAr = {
     "تذكر ورقة مواصفات Xiaomi العالمية IP68؛ قُرئت في 2026-11-06.",
   "Xiaomi's global spec sheet lists 3500 nits multi-scenario peak brightness; read 2026-11-06.":
     "تذكر ورقة مواصفات Xiaomi العالمية سطوعًا ذروة متعدد السيناريوهات قدره 3500 nits؛ قُرئت في 2026-11-06.",
+  "No OS upgrade count published (security updates until February 2032)":
+    "لا يُنشر عدد ترقيات النظام (تحديثات الأمان حتى فبراير 2032)",
+  "Xiaomi's Trust Center support list (trust.mi.com) gives the Xiaomi 17 Ultra a security-update end date of 28 February 2032, 6 years after its 28 February 2026 listing, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored. GSMArena's review says Xiaomi promises 5 major OS upgrades, but Basis could not open a Xiaomi page stating this.":
+    "تحدد قائمة الدعم في مركز الثقة لدى Xiaomi ‏(trust.mi.com) لهاتف Xiaomi 17 Ultra تاريخ انتهاء لتحديثات الأمان هو 28 فبراير 2032، أي بعد 6 سنوات من إدراجه في 28 فبراير 2026، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه. ويقول GSMArena في مراجعته إن Xiaomi تعد بـ5 ترقيات رئيسية للنظام، لكن Basis لم تتمكن من فتح صفحة من Xiaomi تذكر ذلك.",
 };

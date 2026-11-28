@@ -241,7 +241,7 @@ const phone: PhoneData = {
       url: "https://news.samsung.com/us/samsung-unveils-galaxy-s26-series-most-intuitive-galaxy-ai-phone-yet/",
       accessed: "2026-11",
       status: "verified",
-      note: "Press release with a specification table: water resistance IP68 and 2600nits (Peak) for the Galaxy S26 series.",
+      note: "Press release with a specification table: water resistance IP68 and 2600nits (Peak) for the Galaxy S26 series. States seven generations of OS upgrades and seven years of security updates for the series.",
     },
   ],
   factors: {
@@ -385,13 +385,13 @@ const phone: PhoneData = {
       note: "Samsung lists 256GB and 512GB. GSMArena also lists a 128GB Enterprise Edition, not a consumer configuration — not scored.",
     },
     "software-support-years": {
-      value: "7 years of security updates",
+      value: "7 OS upgrades and 7 years of security updates",
       measure: 7,
       evidence: "Manufacturer claim",
       reportedBy: "manufacturer",
-      sourceId: "samsung-newsroom",
+      sourceId: "samsung-us-pr",
       date: "2026-02-25",
-      note: "Samsung's launch release states seven years of security updates. Seven major OS upgrades are reported by Notebookcheck and GSMArena but were not stated on the Samsung page Basis read.",
+      note: "Samsung's US launch release: \"Galaxy S26 series will be supported with seven generations of OS upgrades and seven years of security updates from the global launch date.\"",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 10,388 (Exynos 2600)",

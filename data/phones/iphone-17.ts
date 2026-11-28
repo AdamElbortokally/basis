@@ -291,13 +291,13 @@ const phone: PhoneData = {
       date: "2025-09",
     },
     "software-support-years": {
-      value: "No device-specific written commitment found",
+      value: "No OS upgrade count published (at least 5 years of security support)",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Apple's iPhone 17 pages give no number of years of updates.",
+      note: "Apple's UK PSTI statement for model A3520 (the iPhone 17 sold outside the US, China and the Gulf, per Apple's model-number page) gives a defined support period of a minimum of 5 years from 19 September 2025, but no number of iOS upgrades. Basis scores the period covered by both, so this is not scored.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 9,456 (Notebookcheck)",

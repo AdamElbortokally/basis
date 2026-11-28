@@ -106,10 +106,6 @@ export const text: PhoneTextAr = {
     "لا تنشر Apple حجم الذاكرة. ويصف مخطط GSMArena وحدة الاختبار بأنها «8GB RAM» — وهو ليس رقم الشركة المصنّعة، ولا يُحتسب.",
   "256 GB":
     "256 GB",
-  "No device-specific written commitment found":
-    "لم يُعثر على التزام مكتوب خاص بالجهاز",
-  "Apple's iPhone 17 pages give no number of years of updates.":
-    "لا تذكر صفحات iPhone 17 لدى Apple عدد سنوات التحديثات.",
   "Geekbench 6 multi-core: 9,456 (Notebookcheck)":
     "Geekbench 6 متعدد الأنوية: ‏9,456 ‏(Notebookcheck)",
   "GSMArena's chart shows a similar result (9,360).":
@@ -264,4 +260,8 @@ export const text: PhoneTextAr = {
     "الرسائل عبر الأقمار الصناعية، لا الطوارئ SOS فقط.",
   "Without a vapor chamber, long gaming sessions are the part least covered by evidence.":
     "دون غرفة تبخير، تبقى جلسات اللعب الطويلة الجانب الأقل تغطية بالأدلة.",
+  "No OS upgrade count published (at least 5 years of security support)":
+    "لا يُنشر عدد ترقيات النظام (دعم أمني لمدة 5 سنوات على الأقل)",
+  "Apple's UK PSTI statement for model A3520 (the iPhone 17 sold outside the US, China and the Gulf, per Apple's model-number page) gives a defined support period of a minimum of 5 years from 19 September 2025, but no number of iOS upgrades. Basis scores the period covered by both, so this is not scored.":
+    "يحدد بيان الامتثال PSTI من Apple في المملكة المتحدة للطراز A3520 (هاتف iPhone 17 المبيع خارج الولايات المتحدة والصين والخليج، وفق صفحة أرقام الطرازات لدى Apple) فترة دعم لا تقل عن 5 سنوات من 19 سبتمبر 2025، دون ذكر عدد ترقيات iOS. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه.",
 };

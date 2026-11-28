@@ -122,8 +122,6 @@ export const text: PhoneTextAr = {
     "256 GB",
   "OnePlus press release: \"OnePlus 15 (12 + 256GB)\" is the base model; 16GB/512GB is also sold. UFS 4.1.":
     "البيان الصحفي من OnePlus: ‏«OnePlus 15 ‏(12 + 256GB)» هو الطراز الأساسي؛ ويُباع أيضًا 16GB/512GB. ‏UFS 4.1.",
-  "Basis could not find a written OnePlus commitment on a OnePlus page. Android Authority and Notebookcheck report that OnePlus promises four major Android updates and six years of security updates; PhoneArena says four years of major OS updates. Notebookcheck notes the EU EPREL entry lists at least five years. Not scored until seen on a OnePlus source.":
-    "لم يتمكن Basis من العثور على التزام مكتوب من OnePlus في صفحة من OnePlus. ويذكر Android Authority وNotebookcheck أن OnePlus تعد بأربعة تحديثات رئيسية لنظام Android وست سنوات من تحديثات الأمان؛ ويقول PhoneArena أربع سنوات من التحديثات الرئيسية للنظام. ويلاحظ Notebookcheck أن قيد EPREL الأوروبي يذكر خمس سنوات على الأقل. لا يُحتسب حتى يُرى في مصدر من OnePlus.",
   "10,645 points — Geekbench 6 multi-core (Notebookcheck)":
     "10,645 نقطة — Geekbench 6 متعدد الأنوية (Notebookcheck)",
   "Notebookcheck tested a Chinese import (16GB/512GB). Scored figure is Notebookcheck's; other independent results are shown as variants.":
@@ -306,4 +304,8 @@ export const text: PhoneTextAr = {
     "تذكر ورقة مواصفات OnePlus العالمية HBM عند 1800 nits فقط دون رقم ذروة، لذا يُستخدم HBM؛ قُرئت في 2026-11-06.",
   "1,800 nits HBM":
     "1,800 nits في وضع السطوع العالي (HBM)",
+  "No OS upgrade count published (6 years of security updates)":
+    "لا يُنشر عدد ترقيات النظام (6 سنوات من تحديثات الأمان)",
+  "OnePlus's UK PSTI statement for model CPH2747 (OnePlus 15 on oneplus.com/uk/pstisoc) gives a defined security support period of 6 years, until 13 November 2031, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored. Android Authority and Notebookcheck report four major Android updates; Basis has not seen that on a OnePlus page.":
+    "يحدد بيان الامتثال PSTI من OnePlus في المملكة المتحدة للطراز CPH2747 ‏(OnePlus 15 في oneplus.com/uk/pstisoc) فترة دعم أمني مدتها 6 سنوات حتى 13 نوفمبر 2031، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه. ويذكر Android Authority وNotebookcheck أربعة تحديثات رئيسية لنظام Android، لكن Basis لم تر ذلك في صفحة من OnePlus.",
 };

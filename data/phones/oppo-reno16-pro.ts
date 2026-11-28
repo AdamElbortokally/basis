@@ -282,13 +282,13 @@ const phone: PhoneData = {
       note: "OPPO Saudi Arabia, UAE and UK list only 12GB/512GB; GSMArena reviewed a 256GB unit sold elsewhere.",
     },
     "software-support-years": {
-      value: "No OPPO page with a written commitment found",
+      value: "No OS upgrade count published (6 years of security updates)",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "OPPO's spec and overview pages checked state no OS or security update period. Not scored.",
+      note: "OPPO's UK PSTI statement for model CPH2863 (OPPO Reno16 Pro 5G on oppo.com/uk/pstisoc) gives a defined security support period of 6 years, until 1 July 2032, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 6,208 points",
