@@ -104,10 +104,6 @@ export const text: PhoneTextAr = {
     "256 GB",
   "UFS 4.1; 512GB and 1TB versions also listed.":
     "UFS 4.1؛ ونسختا 512GB و1TB مذكورتان أيضًا.",
-  "No Xiaomi page with a written commitment found":
-    "لم يُعثر على صفحة من Xiaomi بالتزام مكتوب",
-  "GSMArena's review lists \"5 years of major OS updates\" as a pro, but Basis did not find this on a Xiaomi page. Not scored.":
-    "تذكر مراجعة GSMArena «5 سنوات من التحديثات الرئيسية للنظام» ضمن المزايا، لكن Basis لم يجد ذلك في صفحة من Xiaomi. لا يُحتسب.",
   "Geekbench 6 multi-core: 9,766 points":
     "Geekbench 6 متعدد الأنوية: ‏9,766 نقطة",
   "Single-core 3,158.":
@@ -278,4 +274,8 @@ export const text: PhoneTextAr = {
     "تذكر ورقة مواصفات Xiaomi العالمية سطوعًا ذروة قدره 3500 nits (UHBM) عند APL 25%؛ قُرئت في 2026-11-06.",
   "3,500 nits peak":
     "ذروة 3,500 nits",
+  "No OS upgrade count published (security updates until May 2032)":
+    "لا يُنشر عدد ترقيات النظام (تحديثات الأمان حتى مايو 2032)",
+  "Xiaomi's Trust Center support list (trust.mi.com) gives the Xiaomi 17T Pro a security-update end date of 28 May 2032, 6 years after its 28 May 2026 listing, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored. GSMArena's review lists \"5 years of major OS updates\", but Basis did not find this on a Xiaomi page.":
+    "تحدد قائمة الدعم في مركز الثقة لدى Xiaomi ‏(trust.mi.com) لهاتف Xiaomi 17T Pro تاريخ انتهاء لتحديثات الأمان هو 28 مايو 2032، أي بعد 6 سنوات من إدراجه في 28 مايو 2026، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه. ويذكر GSMArena في مراجعته «5 سنوات من التحديثات الرئيسية للنظام»، لكن Basis لم تجد ذلك في صفحة من Xiaomi.",
 };

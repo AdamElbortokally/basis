@@ -348,13 +348,13 @@ const phone: PhoneData = {
       date: "2026-10",
     },
     "software-support-years": {
-      value: "Data pending",
+      value: "No OS upgrade count published (6 years of security updates)",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "OPPO's pages Basis read give no written OS or security update commitment; OPPO UK says 'Smooth for 6 Years' is a laboratory smoothness test, not six years of OS updates.",
+      note: "OPPO's UK PSTI statement for model CPH2913 (OPPO Find X10 Pro Max on oppo.com/uk/pstisoc) gives a defined security support period of 6 years, until 23 October 2032, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored. OPPO UK says 'Smooth for 6 Years' is a laboratory smoothness test, not 6 years of OS updates.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 10,614",

@@ -263,13 +263,13 @@ const phone: PhoneData = {
       note: "UFS 4.1; 512GB and 1TB versions also listed.",
     },
     "software-support-years": {
-      value: "No Xiaomi page with a written commitment found",
+      value: "No OS upgrade count published (security updates until May 2032)",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "GSMArena's review lists \"5 years of major OS updates\" as a pro, but Basis did not find this on a Xiaomi page. Not scored.",
+      note: "Xiaomi's Trust Center support list (trust.mi.com) gives the Xiaomi 17T Pro a security-update end date of 28 May 2032, 6 years after its 28 May 2026 listing, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored. GSMArena's review lists \"5 years of major OS updates\", but Basis did not find this on a Xiaomi page.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 9,766 points",

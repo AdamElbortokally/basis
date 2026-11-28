@@ -92,8 +92,6 @@ export const text: PhoneTextAr = {
     "12GB",
   "256GB":
     "256GB",
-  "OPPO's pages Basis read give no written OS or security update commitment; OPPO UK says 'Smooth for 6 Years' is a laboratory smoothness test, not six years of OS updates.":
-    "لا تقدم صفحات OPPO التي قرأها Basis أي التزام مكتوب بتحديثات النظام أو الأمان؛ وتقول OPPO UK إن «Smooth for 6 Years» اختبار مخبري للسلاسة، وليس ست سنوات من تحديثات النظام.",
   "7,150mAh (Europe, typical)":
     "7,150mAh (أوروبا، نموذجية)",
   "Global models list 8,000mAh typical; the lower European figure is scored.":
@@ -288,4 +286,8 @@ export const text: PhoneTextAr = {
     "تذكر مقارنة OPPO UK حتى 3600 nits ذروة موضعية (2000 nits ذروة شاملة)؛ أما ورقة المواصفات العالمية فتذكر 800 nits نموذجي و2000 nits HBM فقط؛ قُرئت في 2026-11-06.",
   "3,600 nits local peak":
     "ذروة موضعية 3,600 nits",
+  "No OS upgrade count published (6 years of security updates)":
+    "لا يُنشر عدد ترقيات النظام (6 سنوات من تحديثات الأمان)",
+  "OPPO's UK PSTI statement for model CPH2911 (OPPO Find X10 on oppo.com/uk/pstisoc) gives a defined security support period of 6 years, until 23 October 2032, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored. OPPO UK says 'Smooth for 6 Years' is a laboratory smoothness test, not 6 years of OS updates.":
+    "يحدد بيان الامتثال PSTI من OPPO في المملكة المتحدة للطراز CPH2911 (OPPO Find X10 في oppo.com/uk/pstisoc) فترة دعم أمني مدتها 6 سنوات حتى 23 أكتوبر 2032، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه. وتقول OPPO UK إن «Smooth for 6 Years» اختبار سلاسة مخبري، وليس 6 سنوات من تحديثات النظام.",
 };

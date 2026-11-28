@@ -102,10 +102,6 @@ export const text: PhoneTextAr = {
     "512 GB",
   "OPPO Saudi Arabia, UAE and UK list only 12GB/512GB; GSMArena reviewed a 256GB unit sold elsewhere.":
     "تذكر OPPO السعودية والإمارات والمملكة المتحدة نسخة 12GB/512GB فقط؛ وراجع GSMArena وحدة 256GB مبيعة في مكان آخر.",
-  "No OPPO page with a written commitment found":
-    "لم يُعثر على صفحة من OPPO بالتزام مكتوب",
-  "OPPO's spec and overview pages checked state no OS or security update period. Not scored.":
-    "لا تذكر صفحات المواصفات والنظرة العامة من OPPO التي فُحصت أي مدة لتحديثات النظام أو الأمان. لا يُحتسب.",
   "Geekbench 6 multi-core: 6,208 points":
     "Geekbench 6 متعدد الأنوية: ‏6,208 نقطة",
   "Single-core 1,560.":
@@ -286,4 +282,8 @@ export const text: PhoneTextAr = {
     "تذكر ورقة مواصفات OPPO الإمارات 600 nits نموذجي و1800 nits HBM فقط دون رقم ذروة منفصل، لذا يُستخدم HBM؛ قُرئت في 2026-11-06.",
   "1,800 nits HBM":
     "1,800 nits في وضع السطوع العالي (HBM)",
+  "No OS upgrade count published (6 years of security updates)":
+    "لا يُنشر عدد ترقيات النظام (6 سنوات من تحديثات الأمان)",
+  "OPPO's UK PSTI statement for model CPH2863 (OPPO Reno16 Pro 5G on oppo.com/uk/pstisoc) gives a defined security support period of 6 years, until 1 July 2032, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored.":
+    "يحدد بيان الامتثال PSTI من OPPO في المملكة المتحدة للطراز CPH2863 (OPPO Reno16 Pro 5G في oppo.com/uk/pstisoc) فترة دعم أمني مدتها 6 سنوات حتى 1 يوليو 2032، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه.",
 };

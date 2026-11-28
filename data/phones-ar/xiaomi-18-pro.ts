@@ -104,10 +104,6 @@ export const text: PhoneTextAr = {
     "256 GB",
   "UFS 4.1; a 512GB version is also listed.":
     "UFS 4.1؛ وتوجد أيضًا نسخة 512GB.",
-  "No Xiaomi page with a written commitment found":
-    "لم يُعثر على صفحة من Xiaomi بالتزام مكتوب",
-  "Xiaomi's global specs, overview and launch pages name HyperOS 4 but no number of years of OS or security updates (checked 2026-11-21). Not scored.":
-    "تذكر صفحات المواصفات والنظرة العامة والإطلاق العالمية من Xiaomi نظام HyperOS 4 دون عدد سنوات لتحديثات النظام أو الأمان (تم التحقق في 2026-11-21). لا يُحتسب.",
   "No GSMArena or Notebookcheck review of the global Xiaomi 18 Pro with Geekbench 6 results found (checked 2026-11-21).":
     "لم يُعثر على مراجعة من GSMArena أو Notebookcheck للنسخة العالمية من Xiaomi 18 Pro تتضمن نتائج Geekbench 6 (تم التحقق في 2026-11-21).",
   "6,000 mAh (typical)":
@@ -268,4 +264,8 @@ export const text: PhoneTextAr = {
     "تتيح الشاشة الخلفية تأطير صور السيلفي بالكاميرا الرئيسية 200MP بدلًا من الكاميرا الأمامية.",
   "The global model's battery is 1,000mAh smaller than the China model's.":
     "بطارية النسخة العالمية أصغر بـ 1,000mAh من بطارية النسخة الصينية.",
+  "No OS upgrade count published (security updates until November 2032)":
+    "لا يُنشر عدد ترقيات النظام (تحديثات الأمان حتى نوفمبر 2032)",
+  "Xiaomi's Trust Center support list (trust.mi.com) gives the Xiaomi 18 Pro a security-update end date of 17 November 2032, 6 years after its 17 November 2026 listing, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored.":
+    "تحدد قائمة الدعم في مركز الثقة لدى Xiaomi ‏(trust.mi.com) لهاتف Xiaomi 18 Pro تاريخ انتهاء لتحديثات الأمان هو 17 نوفمبر 2032، أي بعد 6 سنوات من إدراجه في 17 نوفمبر 2026، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه.",
 };

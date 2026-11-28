@@ -126,10 +126,10 @@ export const text: PhoneTextAr = {
     "256GB",
   "Samsung lists 256GB and 512GB. GSMArena also lists a 128GB Enterprise Edition, not a consumer configuration — not scored.":
     "تذكر Samsung ‏256GB و512GB. ويذكر GSMArena أيضًا نسخة Enterprise Edition بسعة 128GB، وهي ليست إصدارًا استهلاكيًا — ولا تُحتسب.",
-  "7 years of security updates":
-    "7 سنوات من تحديثات الأمان",
-  "Samsung's launch release states seven years of security updates. Seven major OS upgrades are reported by Notebookcheck and GSMArena but were not stated on the Samsung page Basis read.":
-    "يذكر بيان الإطلاق من Samsung سبع سنوات من تحديثات الأمان. ويذكر Notebookcheck وGSMArena سبع ترقيات رئيسية للنظام لكنها لم تُذكر في صفحة Samsung التي قرأها Basis.",
+  "7 OS upgrades and 7 years of security updates":
+    "7 ترقيات للنظام و7 سنوات من تحديثات الأمان",
+  "Samsung's US launch release: \"Galaxy S26 series will be supported with seven generations of OS upgrades and seven years of security updates from the global launch date.\"":
+    "بيان الإطلاق الأمريكي من Samsung: «ستحظى سلسلة Galaxy S26 بسبعة أجيال من ترقيات النظام وسبع سنوات من تحديثات الأمان بدءًا من تاريخ الإطلاق العالمي».",
   "Geekbench 6 multi-core: 10,388 (Exynos 2600)":
     "Geekbench 6 متعدد الأنوية: ‏10,388 ‏(Exynos 2600)",
   "Notebookcheck's Geekbench 6.7 result is scored. GSMArena measured 10,824 on its own Exynos 2600 unit. Snapdragon units not tested by Basis sources.":
