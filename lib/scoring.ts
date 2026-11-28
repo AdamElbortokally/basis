@@ -248,13 +248,17 @@ export function classStanding(phone: PhoneData, phones: PhoneData[]): { cls: Cla
   if (cls === null) return null;
   const own = scorePhone(phone, "class").overall;
   if (own === null) return null;
-  const peers: number[] = [];
+  // Ties on the class scale are broken by the headline (market) score, the order the best-pick badge uses,
+  // so "rank 1 among phones at its price" and the badge never disagree.
+  const ownMarket = scorePhone(phone).overall ?? -1;
+  const peers: { o: number; m: number }[] = [];
   for (const p of phones) {
     if (classOf(p) !== cls) continue;
     const o = scorePhone(p, "class").overall;
-    if (o !== null) peers.push(o);
+    if (o !== null) peers.push({ o, m: scorePhone(p).overall ?? -1 });
   }
-  return { cls, score: own, rank: peers.filter((o) => o > own).length + 1, of: peers.length };
+  const ahead = peers.filter((x) => x.o > own || (x.o === own && x.m > ownMarket)).length;
+  return { cls, score: own, rank: ahead + 1, of: peers.length };
 }
 
 export function assessmentLabel(score: number | null, ready?: { areasReady: number; areasTotal: number }): string {

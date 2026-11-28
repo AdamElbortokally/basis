@@ -96,10 +96,12 @@ export const text: PhoneTextAr = {
     "3DMark Wild Life Extreme: ‏4,803 نقطة",
   "GSMArena's spec page Tests section reads \"3DMark: 4803 (Wild Life Extreme)\" (checked 27 November 2026); the date is when Basis read it.":
     "يذكر قسم الاختبارات في صفحة مواصفات GSMArena «3DMark: 4803 (Wild Life Extreme)» (تحقق في 27 نوفمبر 2026)؛ والتاريخ هو وقت قراءة Basis له.",
-  "Not measured in a form Basis can use":
-    "لم يُقَس بصيغة يمكن لـ Basis استخدامها",
-  "GSMArena says \"Stability isn't great, but at least the drop in performance is gradual\" but gives no percentage in its text.":
-    "يقول GSMArena: «الثبات ليس رائعًا، لكن انخفاض الأداء تدريجي على الأقل»، دون ذكر أي نسبة مئوية في نصه.",
+  "65.4% GPU stress-test stability":
+    "ثبات معالج الرسوميات في اختبار الإجهاد: ‏65.4%",
+  "Notebookcheck's 3DMark Wild Life Extreme Stress Test table lists the iPhone 17 at 65.4%; its text says the phone \"loses a third of its maximum performance\" in the stress tests.":
+    "يذكر جدول اختبار الإجهاد 3DMark Wild Life Extreme في Notebookcheck هاتف iPhone 17 عند 65.4%؛ ويقول نصه إن الهاتف «يفقد ثلث أقصى أدائه» في اختبارات الإجهاد.",
+  "Smooth 120Hz games; keeps about two thirds of its peak graphics speed under long load":
+    "ألعاب سلسة بتردد 120 هرتز؛ يحتفظ بنحو ثلثي أقصى سرعة رسومية تحت الحمل الطويل",
   "Apple does not publish RAM. GSMArena's chart labels the test unit \"8GB RAM\" — not a manufacturer figure, not scored.":
     "لا تنشر Apple حجم الذاكرة. ويصف مخطط GSMArena وحدة الاختبار بأنها «8GB RAM» — وهو ليس رقم الشركة المصنّعة، ولا يُحتسب.",
   "256 GB":
@@ -172,14 +174,12 @@ export const text: PhoneTextAr = {
     "مقاطع سفر تتنقل بين الزاوية الواسعة والواسعة جدًا",
   "A 120Hz screen and a fast chip, but no vapor chamber and no confirmed GPU or stress-test figure yet.":
     "شاشة 120Hz ومعالج سريع، لكن دون غرفة تبخير ودون رقم مؤكد لمعالج الرسوميات أو لاختبار الإجهاد بعد.",
-  "GPU benchmark and stress-test stability are pending, so the gaming score rests on the screen and chip specs only. GSMArena says stability \"isn't great\".":
-    "اختبار معالج الرسوميات وثبات اختبار الإجهاد بانتظار البيانات، لذا تستند درجة الألعاب إلى مواصفات الشاشة والمعالج وحدها. ويقول GSMArena إن الثبات «ليس رائعًا».",
+  "It has no vapor chamber and keeps 65.4% of its peak in Notebookcheck's Wild Life Extreme stress test, so long gaming sessions slow down.":
+    "لا يحتوي على غرفة تبخير، ويحتفظ بنسبة 65.4% من ذروة أدائه في اختبار الإجهاد Wild Life Extreme لدى Notebookcheck، لذا تتباطأ جلسات اللعب الطويلة.",
   "A19 with 5-core GPU, 6.3-inch 120Hz ProMotion":
     "A19 بمعالج رسوميات بـ5 أنوية، شاشة ProMotion مقاس 6.3 بوصة بمعدل 120Hz",
   "No vapor chamber, per GSMArena's review":
     "لا توجد غرفة تبخير، وفق مراجعة GSMArena",
-  "Smooth 120Hz games; sustained load not measured in a form Basis can use":
-    "ألعاب سلسة بمعدل 120Hz؛ ولم يُقَس الحمل المستمر بصيغة يمكن لـ Basis استخدامها",
   "A smooth screen for most games":
     "شاشة سلسة لمعظم الألعاب",
   "Casual to moderate gamers":
@@ -208,8 +208,8 @@ export const text: PhoneTextAr = {
     "تخزين سنوات من الصور دون ترقية التخزين",
   "Apple claims up to 30 hours of video playback; GSMArena measured an Active Use Score of 14:59h.":
     "تدّعي Apple حتى 30 ساعة من تشغيل الفيديو؛ وقاس GSMArena نتيجة استخدام فعلي قدرها 14:59 ساعة.",
-  "No exact independent battery test, and Apple does not publish capacity or peak wired wattage, so the battery score rests on wireless charging only.":
-    "لا يوجد اختبار بطارية مستقل دقيق، ولا تنشر Apple السعة ولا أقصى قدرة للشحن السلكي، لذا تستند درجة البطارية إلى الشحن اللاسلكي وحده.",
+  "Apple does not publish capacity or peak wired wattage, so the battery score rests on GSMArena's Active Use test and wireless charging.":
+    "لا تنشر Apple السعة ولا أقصى قدرة للشحن السلكي، لذا تستند درجة البطارية إلى اختبار الاستخدام الفعلي في GSMArena والشحن اللاسلكي.",
   "Capacity unpublished; up to 30 h video (Apple); 25W MagSafe/Qi2":
     "السعة غير منشورة؛ حتى 30 ساعة فيديو (Apple)؛ 25W MagSafe/Qi2",
   "A19 in a 177g body":
