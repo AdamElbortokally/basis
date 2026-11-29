@@ -1040,3 +1040,15 @@ html:not(.js) .sort-strip{display:none}
 
 /* Page-end space for inner pages (replaces inline paddingBottom: 80). */
 .page-end{padding-bottom:80px}
+
+/* Price history chart on a phone page (components/PriceChart.tsx): static SVG, step line, dashed gaps. */
+.price-chart{margin:8px 0 6px;max-width:360px}
+.price-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.price-chart .pc-line{fill:none;stroke:var(--green);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.price-chart .pc-gap{stroke:var(--muted);stroke-width:1.25;stroke-dasharray:3 4;opacity:.7}
+.price-chart .pc-now{fill:var(--green)}
+.price-chart .pc-low{fill:var(--paper);stroke:var(--green);stroke-width:1.5}
+.price-chart figcaption{display:flex;justify-content:space-between;gap:8px;margin-top:3px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.price-chart .pc-range{color:var(--ink)}
+.price-chart .pc-note{display:block;margin-top:2px;font-size:11px;color:var(--muted)}
+[dir="rtl"] .price-chart svg{transform:scaleX(-1)}
