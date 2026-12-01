@@ -70,10 +70,6 @@ export const text: PhoneTextAr = {
     "4K حتى 120fps (حركة بطيئة)",
   "Samsung UK spec table (Galaxy Z Fold 8): Video Recording Resolution UHD 8K@30fps; Slow Motion \"240fps @FHD, 120fps @FHD, 120fps @UHD\". UHD is 4K, so 4K is available at up to 120fps in slow motion.":
     "جدول مواصفات Samsung UK ‏(Galaxy Z Fold 8): دقة تسجيل الفيديو UHD 8K@30fps؛ الحركة البطيئة «240fps @FHD, 120fps @FHD, 120fps @UHD». ودقة UHD هي 4K، لذا يتوفر 4K حتى 120fps في الحركة البطيئة.",
-  "Not stated clearly by Samsung":
-    "لا تذكره Samsung بوضوح",
-  "Samsung mentions 8K recording through the APV codec, but its Z Fold8 materials do not list log or RAW video.":
-    "تذكر Samsung التسجيل بدقة 8K عبر ترميز APV، لكن مواد Z Fold8 لا تذكر فيديو Log أو RAW.",
   "No DXOMARK test for the Galaxy Z Fold8 found (October 2026).":
     "لم يُعثر على اختبار من DXOMARK لهاتف Galaxy Z Fold8 ‏(أكتوبر 2026).",
   "120 Hz":
@@ -276,4 +272,6 @@ export const text: PhoneTextAr = {
     "3,000 nits (ذروة)",
   "Samsung's page says 3000 nits of brightness on both screens, without the word peak; scored for the main (inner) screen.":
     "تذكر صفحة Samsung سطوع 3000 nits على الشاشتين دون كلمة ذروة؛ وتُحتسب للشاشة الرئيسية (الداخلية).",
+  "Samsung's 8K APV recording is described for the Galaxy Z Fold8 Ultra, not this model. Samsung's Log support table (developer.samsung.com, checked 2026-12-01) names the Z Fold 7/6 but not the Z Fold8, and Samsung's spec tables list no Log for any model.":
+    "تَصِف Samsung تسجيل 8K بترميز APV لهاتف Galaxy Z Fold8 Ultra، لا لهذا الطراز. ويذكر جدول دعم Log من Samsung ‏(developer.samsung.com، تم التحقق في 2026-12-01) هاتفي Z Fold 7/6 لكن ليس Z Fold8، ولا تذكر جداول مواصفات Samsung صيغة Log لأي طراز.",
 };

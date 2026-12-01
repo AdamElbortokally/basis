@@ -68,10 +68,6 @@ export const text: PhoneTextAr = {
     "لم يُعثر على اختبار كاميرا من DXOMARK لهاتف Galaxy Z Flip8 ‏(أكتوبر 2026).",
   "4K at 60 fps":
     "4K بمعدل 60 fps",
-  "No log or RAW video listed":
-    "لا يوجد فيديو Log أو RAW مذكور",
-  "Samsung UK's spec page lists 4K at 60fps and slow-motion modes but no log or RAW video; the US launch release lists none either.":
-    "تذكر صفحة مواصفات Samsung UK تصوير 4K بمعدل 60fps وأوضاع الحركة البطيئة لكن دون فيديو Log أو RAW؛ ولا يذكر بيان الإطلاق الأمريكي أيًّا منهما كذلك.",
   "No DXOMARK test for the Galaxy Z Flip8 found (October 2026).":
     "لم يُعثر على اختبار من DXOMARK لهاتف Galaxy Z Flip8 ‏(أكتوبر 2026).",
   "120 Hz":
@@ -152,8 +148,6 @@ export const text: PhoneTextAr = {
     "صور جماعية والهاتف واقف نصف مطوي",
   "4K at 60fps, with the folding hinge as a built-in stand.":
     "4K بمعدل 60fps، مع المفصل كحامل مدمج.",
-  "No log or RAW listed and no independent video test.":
-    "لا يوجد Log أو RAW مذكور ولا اختبار فيديو مستقل.",
   "Stabilised main camera":
     "كاميرا رئيسية مثبّتة",
   "Smooth 4K and hands-free recording when half-folded":
@@ -266,4 +260,8 @@ export const text: PhoneTextAr = {
     "يصنّف جدول بيان Samsung الصحفي هاتف Galaxy Z Flip8 بمعيار IP48: يتحمل الغمر الأعمق، لكن الحماية من الغبار محدودة.",
   "Samsung's Saudi page says 2600 nits peak brightness under Display without naming the screen.":
     "تذكر صفحة Samsung السعودية سطوع ذروة 2600 nits ضمن العرض دون تحديد الشاشة.",
+  "Samsung's spec tables do not list Log even for models that have it, so the UK table's silence is not evidence. Samsung's Log support table (developer.samsung.com, checked 2026-12-01) names the Z Flip 7/6 and Z Flip 7 FE but not the Z Flip8.":
+    "لا تذكر جداول مواصفات Samsung صيغة Log حتى للطرازات التي تدعمها، لذا فغيابها عن الجدول البريطاني ليس دليلًا. ويذكر جدول دعم Log من Samsung ‏(developer.samsung.com، تم التحقق في 2026-12-01) هاتفي Z Flip 7/6 وZ Flip 7 FE لكن ليس Z Flip8.",
+  "Samsung does not say whether it records Log, and there is no independent video test.":
+    "لا تذكر Samsung ما إذا كان يسجّل بصيغة Log، ولا يوجد اختبار فيديو مستقل.",
 };

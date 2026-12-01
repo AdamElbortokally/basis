@@ -80,6 +80,14 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-dev-log",
+      name: "Samsung Developers — Samsung Log Video: Support Information",
+      publisher: "Samsung",
+      url: "https://developer.samsung.com/mobile/samsung-log-video.html",
+      accessed: "2026-12",
+      status: "verified",
+    },
+    {
       id: "samsung-newsroom",
       name: "Samsung Newsroom — Samsung Unveils Galaxy S26 Series: The Most Intuitive Galaxy AI Phone Yet",
       publisher: "Samsung",
@@ -308,13 +316,13 @@ const phone: PhoneData = {
       note: "Samsung UK spec table (Galaxy S26 selected): Video Recording Resolution UHD 8K@30fps; Slow Motion \"240fps @FHD, 120fps @FHD, 120fps @UHD\". UHD is 4K, so 4K is available at up to 120fps in slow motion.",
     },
     "pro-video-formats": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung's launch release names APV as an S26 Ultra feature only; no log profile for the base S26 was found in Basis sources.",
+      value: "Samsung Log (10-bit HEVC)",
+      measure: "log",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-dev-log",
+      date: "2026-12-01",
+      note: "Samsung's Log support table lists the filming devices as \"Galaxy S26/S25/S24 series\" with 10-bit HEVC (APV on the S26 Ultra only); Samsung's launch release names the S26 series as the S26 Ultra, S26+ and S26. Samsung's spec tables do not list Log for any model, so their silence is not evidence of absence. No RAW video listed.",
     },
     "independent-video-score": {
       value: "DXOMARK Video 151",
@@ -488,7 +496,7 @@ const phone: PhoneData = {
         "The 12MP ultra-wide is low resolution by the Basis rubric, the telephoto stops at 3×, and Samsung does not publish the main sensor size, so that factor is pending.",
     },
     video: {
-      summary: "DXOMARK rates its video at 151, a respectable result, but Basis could not confirm 4K frame rates or a log profile from Samsung.",
+      summary: "DXOMARK rates its video at 151, a respectable result, and Samsung lists Samsung Log for the S26 series; no RAW video is listed.",
       chain: {
         spec: "DXOMARK Video 151",
         hardware: "Same three-camera system; APV recording is an Ultra-only feature per Samsung",

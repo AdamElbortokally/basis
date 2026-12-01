@@ -67,6 +67,14 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-dev-log",
+      name: "Samsung Developers — Samsung Log Video: Support Information",
+      publisher: "Samsung",
+      url: "https://developer.samsung.com/mobile/samsung-log-video.html",
+      accessed: "2026-12",
+      status: "verified",
+    },
+    {
       id: "samsung-uk-specs",
       name: "Samsung UK — Galaxy S26 & S26+ specs (S26+ tab)",
       publisher: "Samsung",
@@ -211,13 +219,13 @@ const phone: PhoneData = {
       note: "Samsung's US spec table lists \"Video 4K @ 60fps, 8K @ 30fps\" for the S26 and S26+.",
     },
     "pro-video-formats": {
-      value: "No log or RAW video listed",
-      measure: "none",
+      value: "Samsung Log (10-bit HEVC)",
+      measure: "log",
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "samsung-uk-specs",
-      date: "2026-11-27",
-      note: "Samsung UK's spec table for the S26+ lists video up to UHD 8K at 30fps and slow motion, with no log or RAW format; Samsung names APV as an S26 Ultra feature.",
+      sourceId: "samsung-dev-log",
+      date: "2026-12-01",
+      note: "Samsung's Log support table lists the filming devices as \"Galaxy S26/S25/S24 series\" with 10-bit HEVC (APV on the S26 Ultra only); Samsung's launch release names the S26 series as the S26 Ultra, S26+ and S26. Samsung's spec tables do not list Log for any model, so their silence is not evidence of absence. No RAW video listed.",
     },
     "independent-video-score": {
       value: "Data pending",
@@ -384,7 +392,7 @@ const phone: PhoneData = {
       limitations: "The 12MP ultra-wide is low resolution by the Basis rubric, the telephoto stops at 3×, and no independent camera test (DXOMARK) is available yet.",
     },
     video: {
-      summary: "4K at 60fps and 8K at 30fps per Samsung; no log or RAW format listed and no independent video test yet.",
+      summary: "4K at 60fps and 8K at 30fps per Samsung, with Samsung Log; no RAW format listed and no independent video test yet.",
       chain: {
         spec: "4K 60fps, 8K 30fps",
         hardware: "Same three-camera system as the S26",

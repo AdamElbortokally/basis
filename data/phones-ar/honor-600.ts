@@ -74,8 +74,8 @@ export const text: PhoneTextAr = {
     "لم يُعثر على اختبار كاميرا من DXOMARK لهاتف Honor 600 ‏(أكتوبر 2026).",
   "4K frame rate not stated by Honor":
     "معدل إطارات 4K لا تذكره Honor",
-  "Honor lists video up to 3840 x 2160 but no frame rate. GSMArena's spec database lists 4K@30fps — not a manufacturer figure, not scored.":
-    "تذكر Honor الفيديو حتى 3840 x 2160 دون معدل إطارات. وتذكر قاعدة بيانات مواصفات GSMArena ‏4K@30fps — وهو ليس رقم الشركة المصنّعة، ولا يُحتسب.",
+  "Honor lists video up to 3840 x 2160 but no frame rate; the global, UK, Egypt, Saudi and China spec pages were checked again on 2026-12-01. GSMArena's spec database lists 4K@30fps — not a manufacturer figure, not scored.":
+    "تذكر Honor تصوير فيديو حتى 3840 x 2160 لكن دون معدل إطارات؛ وأُعيد التحقق من صفحات المواصفات العالمية والبريطانية والمصرية والسعودية والصينية في 2026-12-01. وتذكر قاعدة بيانات GSMArena ‏4K@30fps — وهو ليس رقمًا من الشركة المصنّعة، فلا يُحتسب.",
   "No log or RAW video listed":
     "لا يوجد فيديو Log أو RAW مذكور",
   "Honor's list of capture modes includes Pro mode but no log or RAW video.":
