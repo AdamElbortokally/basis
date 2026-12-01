@@ -17,6 +17,7 @@ import { Usd } from "../components/Usd.tsx";
 import { WhatChanged } from "../components/WhatChanged.tsx";
 import { FollowPhone } from "../components/FollowPhone.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
+import { PriceChart } from "../components/PriceChart.tsx";
 import { WatchTests } from "../components/WatchTests.tsx";
 import { ranksOf } from "../lib/best-for.ts";
 import { tierPhrase } from "../lib/best-for-meta.ts";
@@ -384,6 +385,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                                       : T("{over} above this store's lowest in the last {n} days ({low}).", { over: money(x.price - verdict.low, cur, locale), n: VERDICT_DAYS, low: money(verdict.low, cur, locale) })}
                                   </small>
                                 ) : null}
+                                <PriceChart price={x} locale={locale} />
                                 <WatchPrice price={x} name={p.identity.model} />
                               </div>
                             );
