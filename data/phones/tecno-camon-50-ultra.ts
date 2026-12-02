@@ -180,7 +180,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Tecno's spec pages list no video modes. GSMArena's spec database lists rear 4K@30fps — not a manufacturer figure, not scored.",
+      note: "Tecno's spec pages list no video modes (checked again on 2026-12-01). GSMArena's spec database lists rear 4K@30fps — not a manufacturer figure, not scored.",
     },
     "pro-video-formats": {
       value: "Not stated by Tecno",

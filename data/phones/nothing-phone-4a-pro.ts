@@ -123,7 +123,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Nothing lists the ultra-wide's aperture, sensor (1/4\") and field of view but not its resolution. GSMArena's spec database lists 8MP — not a manufacturer figure, not scored.",
+      note: "Nothing lists the ultra-wide's aperture, sensor (1/4\") and field of view but not its resolution; its product pages and community launch posts were checked again on 2026-12-01. GSMArena's spec database lists 8MP — not a manufacturer figure, not scored.",
     },
     "independent-camera-score": {
       value: "Not tested",

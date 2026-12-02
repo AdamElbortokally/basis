@@ -72,8 +72,8 @@ export const text: PhoneTextAr = {
     "«7x in-sensor zoom» و«140x ultra zoom» من Nothing قص وتقريب رقمي، ولا يُحتسبان.",
   "Not listed by Nothing":
     "لا تذكره Nothing",
-  "Nothing lists the ultra-wide's aperture, sensor (1/4\") and field of view but not its resolution. GSMArena's spec database lists 8MP — not a manufacturer figure, not scored.":
-    "تذكر Nothing فتحة الكاميرا الواسعة جدًا ومستشعرها (1/4\") ومجال رؤيتها لكن دون دقتها. وتذكر قاعدة بيانات مواصفات GSMArena ‏8MP — وهو ليس رقم الشركة المصنّعة، ولا يُحتسب.",
+  "Nothing lists the ultra-wide's aperture, sensor (1/4\") and field of view but not its resolution; its product pages and community launch posts were checked again on 2026-12-01. GSMArena's spec database lists 8MP — not a manufacturer figure, not scored.":
+    "تذكر Nothing فتحة الكاميرا الواسعة جدًا ومستشعرها (1/4\") ومجال رؤيتها لكن دون دقتها؛ وأُعيد التحقق من صفحات المنتج ومنشورات الإطلاق في مجتمعها في 2026-12-01. وتذكر قاعدة بيانات مواصفات GSMArena ‏8MP — وهو ليس رقم الشركة المصنّعة، ولا يُحتسب.",
   "Not tested":
     "لم يُختبر",
   "No DXOMARK camera test found.":

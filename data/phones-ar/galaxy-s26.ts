@@ -102,8 +102,6 @@ export const text: PhoneTextAr = {
     "جدول مواصفات Samsung UK (مع اختيار Galaxy S26): دقة تسجيل الفيديو UHD 8K@30fps؛ الحركة البطيئة «240fps @FHD, 120fps @FHD, 120fps @UHD». ودقة UHD هي 4K، لذا يتوفر 4K حتى 120fps في الحركة البطيئة.",
   "Data pending":
     "بانتظار البيانات",
-  "Samsung's launch release names APV as an S26 Ultra feature only; no log profile for the base S26 was found in Basis sources.":
-    "يذكر بيان الإطلاق من Samsung صيغة APV كميزة في S26 Ultra فقط؛ ولم يُعثر على ملف Log لطراز S26 الأساسي في مصادر Basis.",
   "DXOMARK Video 151":
     "DXOMARK للفيديو 151",
   "120Hz adaptive (1–120Hz)":
@@ -186,8 +184,6 @@ export const text: PhoneTextAr = {
     "صور جماعية وأماكن داخلية بالكاميرا الواسعة جدًا 12MP",
   "Daily photos where a compact phone matters more than the last bit of image quality":
     "صور يومية يكون فيها الهاتف الصغير أهم من آخر ذرة في جودة الصورة",
-  "DXOMARK rates its video at 151, a respectable result, but Basis could not confirm 4K frame rates or a log profile from Samsung.":
-    "يقيّم DXOMARK الفيديو بـ 151، وهي نتيجة محترمة، لكن Basis لم يتمكن من تأكيد معدلات إطارات 4K أو ملف Log من Samsung.",
   "Samsung lists 4K at up to 120fps in slow motion; pro formats are Data pending, and APV is limited to the S26 Ultra.":
     "تذكر Samsung تصوير 4K حتى 120fps في الحركة البطيئة؛ والصيغ الاحترافية بانتظار البيانات، وAPV مقتصرة على S26 Ultra.",
   "Same three-camera system; APV recording is an Ultra-only feature per Samsung":
@@ -302,4 +298,10 @@ export const text: PhoneTextAr = {
     "2,600 nits (ذروة)",
   "Samsung's launch press release spec table lists 2600nits (Peak) for the main screen.":
     "يذكر جدول المواصفات في البيان الصحفي لإطلاق Samsung ‏2600nits (ذروة) للشاشة الرئيسية.",
+  "Samsung Log (10-bit HEVC)":
+    "Samsung Log ‏(HEVC بعمق 10-bit)",
+  "Samsung's Log support table lists the filming devices as \"Galaxy S26/S25/S24 series\" with 10-bit HEVC (APV on the S26 Ultra only); Samsung's launch release names the S26 series as the S26 Ultra, S26+ and S26. Samsung's spec tables do not list Log for any model, so their silence is not evidence of absence. No RAW video listed.":
+    "يذكر جدول دعم Log من Samsung أجهزة التصوير «Galaxy S26/S25/S24 series» بترميز HEVC بعمق 10-bit (وAPV في S26 Ultra فقط)؛ ويحدد بيان إطلاق Samsung سلسلة S26 بأنها S26 Ultra وS26+ وS26. ولا تذكر جداول مواصفات Samsung صيغة Log لأي طراز، لذا فغيابها عنها ليس دليلًا على عدم وجودها. لا يوجد فيديو RAW مدرج.",
+  "DXOMARK rates its video at 151, a respectable result, and Samsung lists Samsung Log for the S26 series; no RAW video is listed.":
+    "يقيّم DXOMARK الفيديو بـ 151، وهي نتيجة محترمة، وتذكر Samsung دعم Samsung Log لسلسلة S26؛ ولا يوجد فيديو RAW مدرج.",
 };

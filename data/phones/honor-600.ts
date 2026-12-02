@@ -209,7 +209,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Honor lists video up to 3840 x 2160 but no frame rate. GSMArena's spec database lists 4K@30fps — not a manufacturer figure, not scored.",
+      note: "Honor lists video up to 3840 x 2160 but no frame rate; the global, UK, Egypt, Saudi and China spec pages were checked again on 2026-12-01. GSMArena's spec database lists 4K@30fps — not a manufacturer figure, not scored.",
     },
     "pro-video-formats": {
       value: "No log or RAW video listed",

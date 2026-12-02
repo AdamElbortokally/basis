@@ -210,13 +210,13 @@ const phone: PhoneData = {
       note: "Samsung UK spec table (Galaxy Z Fold 8): Video Recording Resolution UHD 8K@30fps; Slow Motion \"240fps @FHD, 120fps @FHD, 120fps @UHD\". UHD is 4K, so 4K is available at up to 120fps in slow motion.",
     },
     "pro-video-formats": {
-      value: "Not stated clearly by Samsung",
+      value: "Data pending",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Samsung mentions 8K recording through the APV codec, but its Z Fold8 materials do not list log or RAW video.",
+      note: "Samsung's 8K APV recording is described for the Galaxy Z Fold8 Ultra, not this model. Samsung's Log support table (developer.samsung.com, checked 2026-12-01) names the Z Fold 7/6 but not the Z Fold8, and Samsung's spec tables list no Log for any model.",
     },
     "independent-video-score": {
       value: "Not tested",

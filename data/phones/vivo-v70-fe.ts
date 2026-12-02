@@ -182,7 +182,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "vivo lists 4K recording but no frame rate.",
+      note: "vivo lists 4K recording but no frame rate; the Saudi, Egypt, India, Malaysia, Pakistan and global spec pages and the launch news were checked again on 2026-12-01.",
     },
     "pro-video-formats": {
       value: "No log or RAW video listed",

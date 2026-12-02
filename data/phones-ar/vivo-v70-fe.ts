@@ -74,8 +74,8 @@ export const text: PhoneTextAr = {
     "لم يُعثر على اختبار كاميرا من DXOMARK لهاتف vivo V70 FE ‏(أكتوبر 2026).",
   "4K frame rate not stated by vivo":
     "معدل إطارات 4K لا تذكره vivo",
-  "vivo lists 4K recording but no frame rate.":
-    "تذكر vivo تسجيل 4K دون معدل إطارات.",
+  "vivo lists 4K recording but no frame rate; the Saudi, Egypt, India, Malaysia, Pakistan and global spec pages and the launch news were checked again on 2026-12-01.":
+    "تذكر vivo التسجيل بدقة 4K لكن دون معدل إطارات؛ وأُعيد التحقق من صفحات المواصفات السعودية والمصرية والهندية والماليزية والباكستانية والعالمية وخبر الإطلاق في 2026-12-01.",
   "No log or RAW video listed":
     "لا يوجد فيديو Log أو RAW مذكور",
   "GSMArena lists \"limited video recording features and quality\" as a con.":

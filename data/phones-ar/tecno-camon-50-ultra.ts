@@ -62,8 +62,8 @@ export const text: PhoneTextAr = {
     "النتيجة الفرعية للصور 154.",
   "Not stated by Tecno":
     "لا تذكره Tecno",
-  "Tecno's spec pages list no video modes. GSMArena's spec database lists rear 4K@30fps — not a manufacturer figure, not scored.":
-    "لا تذكر صفحات مواصفات Tecno أي أوضاع فيديو. وتذكر قاعدة بيانات مواصفات GSMArena ‏4K@30fps للكاميرا الخلفية — وهو ليس رقم الشركة المصنّعة، ولا يُحتسب.",
+  "Tecno's spec pages list no video modes (checked again on 2026-12-01). GSMArena's spec database lists rear 4K@30fps — not a manufacturer figure, not scored.":
+    "لا تذكر صفحات مواصفات Tecno أي أوضاع فيديو (أُعيد التحقق في 2026-12-01). وتذكر قاعدة بيانات GSMArena تصويرًا خلفيًا بدقة 4K@30fps — وهو ليس رقمًا من الشركة المصنّعة، فلا يُحتسب.",
   "Tecno's spec pages list no video formats.":
     "لا تذكر صفحات مواصفات Tecno أي صيغ فيديو.",
   "DXOMARK Camera video sub-score 132":
