@@ -36,7 +36,7 @@ export function CompareView({ locale }: { locale: Locale }) {
         <p className="lede">
           {t(
             locale,
-            "Choose any two phones below. Not two spec sheets side by side. Each comparison answers one question at a time and says why each phone wins or loses.",
+            "Choose any two phones below, or add a third. Not two spec sheets side by side. Each comparison answers one question at a time and says why each phone wins or loses.",
           )}
         </p>
       </section>

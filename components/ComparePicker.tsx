@@ -53,9 +53,12 @@ export function PhoneSelects({
   );
 }
 
-/** Address of the live comparison for two phones, worked out from where we are now so it works on any host or sub-path. */
-export function compareHref(a: string, b: string, locale: Locale = "en") {
-  const query = `?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`;
+/**
+ * Address of the live comparison for two phones (or three, with `c`), worked out from where we are now so it works
+ * on any host or sub-path.
+ */
+export function compareHref(a: string, b: string, locale: Locale = "en", c?: string) {
+  const query = `?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}${c ? `&c=${encodeURIComponent(c)}` : ""}`;
   // During the static build there is no browser: use the plain site path.
   if (typeof window === "undefined") return `${href(locale, "/compare/")}${query}`;
   const path = window.location.pathname;
