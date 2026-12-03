@@ -728,6 +728,14 @@ td .learn-more{text-decoration:none}
 .change-scores{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
 .change-scores li.move-up{color:var(--green)}
 .change-scores li.move-down{color:var(--warn)}
+/* Method history on /methodology/ (views/MethodologyView.tsx): the method entries of the /changes/ log as a dated line. */
+.method-history{list-style:none;margin:0;padding:0;max-width:860px;border-inline-start:1px solid var(--line)}
+.method-history li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:0 0 26px 24px;padding-inline:24px 0;position:relative}
+.method-history li:before{content:"";position:absolute;inset-inline-start:-4px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.method-history time{font-size:13px;color:var(--muted);padding-top:2px}
+.method-history p{font:400 17px/1.45 var(--serif);margin:0 0 6px}
+.method-history a{font-size:14px}
+@media(max-width:640px){.method-history li{grid-template-columns:1fr;gap:4px}}
 .change details{margin-top:10px;border-bottom:0;border-top:1px solid var(--line)}
 .change summary{padding:10px 0;font-size:13px}
 .change-phones{list-style:none;padding:0;margin:0 0 6px}
