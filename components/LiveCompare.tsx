@@ -36,7 +36,7 @@ export function LiveCompare({ phones }: { phones: PhoneData[] }) {
     if (known(qa)) setA(qa);
     if (known(qb)) setB(qb);
     // Only one phone given (e.g. "compare with any phone" from a phone page): pair it with the first other phone.
-    else if (known(qa)) setB(options.find((o) => o.slug !== qa)?.slug ?? "");
+    else if (known(qa)) setB(options.find((o) => o.slug !== qa && o.slug !== qc)?.slug ?? "");
     if (known(qc)) setC(qc);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
