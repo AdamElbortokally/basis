@@ -23,6 +23,7 @@ import { text as iphone18Pro } from "./iphone-18-pro.ts";
 import { text as iphone18ProMax } from "./iphone-18-pro-max.ts";
 import { text as iphoneDuo } from "./iphone-duo.ts";
 import { text as motoG2026 } from "./moto-g-2026.ts";
+import { text as motorolaSignature27 } from "./motorola-signature-27.ts";
 import { text as nothingPhone4aPro } from "./nothing-phone-4a-pro.ts";
 import { text as oneplus15 } from "./oneplus-15.ts";
 import { text as oppoFindX10 } from "./oppo-find-x10.ts";
@@ -75,6 +76,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "iphone-18-pro-max": iphone18ProMax,
   "iphone-duo": iphoneDuo,
   "moto-g-2026": motoG2026,
+  "motorola-signature-27": motorolaSignature27,
   "nothing-phone-4a-pro": nothingPhone4aPro,
   "oneplus-15": oneplus15,
   "oppo-find-x10": oppoFindX10,
