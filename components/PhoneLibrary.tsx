@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { fullName } from "../lib/names.ts";
 import { PRICE_TIERS } from "../lib/tiers.ts";
 import { useCountry, useCurrency } from "../lib/currency.ts";
 import { COUNTRIES, tierLabel } from "../lib/prices.ts";
@@ -12,7 +11,7 @@ import { ensureMarket, scorePhone } from "../lib/scoring.ts";
 import type { PhoneData } from "../lib/types.ts";
 import { CATEGORY_IDS } from "../lib/types.ts";
 import { availabilityOf } from "../lib/availability.ts";
-import { matchesQuery, normalize } from "../lib/features.ts";
+import { libraryMatch } from "../lib/library-search.ts";
 import { OfficialSaleToggle, useSaleMarket } from "./OfficialSaleToggle.tsx";
 import { bestInClassSlugs } from "../lib/bestpick.ts";
 import { PhoneCardView } from "./PhoneCardView.tsx";
@@ -51,35 +50,6 @@ function sortPhones(list: PhoneData[], sort: Sort): PhoneData[] {
   const dir = sort === "price-low" ? 1 : -1;
   rows.sort((a, b) => (a.v === null ? (b.v === null ? 0 : 1) : b.v === null ? -1 : dir * (a.v - b.v)));
   return rows.map((r) => r.p);
-}
-
-/** Arabic spellings of brand and model words (after normalize()), mapped to the Latin word in the phone names. */
-const AR_WORDS: Record<string, string> = {
-  سامسونج: "samsung", سامسونغ: "samsung", جالاكسي: "galaxy", جالكسي: "galaxy", جلاكسي: "galaxy", غالاكسي: "galaxy",
-  ابل: "apple", ايفون: "iphone", جوجل: "google", غوغل: "google", بكسل: "pixel", بيكسل: "pixel",
-  شاومي: "xiaomi", شياومي: "xiaomi", ريدمي: "redmi", بوكو: "poco", هونر: "honor", هونور: "honor", اوبو: "oppo",
-  رينو: "reno", فايند: "find", ريلمي: "realme", انفينكس: "infinix", تكنو: "tecno", تيكنو: "tecno", فيفو: "vivo",
-  موتورولا: "motorola", موتو: "moto", ونبلس: "oneplus", نثنج: "nothing", نوثينج: "nothing",
-  برو: "pro", ماكس: "max", الترا: "ultra", الترى: "ultra", بلس: "plus", لايت: "lite", فولد: "fold", فليب: "flip",
-  نوت: "note", ميني: "mini", نيو: "neo", سبارك: "spark", كامون: "camon", هوت: "hot",
-};
-
-/**
- * Every word of the query must appear in the phone's name or brand, in any order ("galaxy ultra", "iphone pro max"),
- * with Arabic digits and the common Arabic spellings of brand and model words understood.
- */
-function libraryMatch(p: PhoneData, query: string): boolean {
-  const q = normalize(query)
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
-    .replace(/(^| )(?:ون|وان) بلس(?= |$)/g, "$1oneplus")
-    .split(" ")
-    .filter(Boolean)
-    .map((w) => AR_WORDS[w] ?? AR_WORDS[w.replace(/^ال/, "")] ?? w)
-    .join(" ");
-  const name = fullName(p);
-  // "s26" and "s 26", "17pro" and "17 pro" all match: the name is also searched without spaces and with letters and digits apart.
-  const hay = normalize(`${name} ${p.identity.brand} ${name.replace(/\s+/g, "")} ${name.replace(/([a-z])(\d)/gi, "$1 $2")}`);
-  return matchesQuery(hay, q);
 }
 
 /** `phones` must already be in the page's language (lib/phones.ts matcherPhonesFor). */
