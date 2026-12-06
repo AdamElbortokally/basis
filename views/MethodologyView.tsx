@@ -1,4 +1,7 @@
 import { BreadcrumbLd } from "../components/JsonLd.tsx";
+import { CHANGELOG } from "../data/changelog.ts";
+import { entryIds } from "../lib/changelog.ts";
+import { formatDate } from "../lib/dates.ts";
 import { EvidenceLegend } from "../components/Evidence.tsx";
 import { LearnMore } from "../components/Scores.tsx";
 import { href, msg, t, type Locale } from "../lib/i18n.ts";
@@ -208,7 +211,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         </p>
         <p>
           {T(
-            "Find my phone ranks with the displayed scores, except that a thinly or partly evidenced area is pulled towards the typical phone (the market median for that area) by how little evidence stands behind it: full trust at 80% coverage and three evidenced factors, in proportion below that. An area with no score at all counts as 0, and an area nobody has evidence for (AI today) is left out of every phone's fit; if that is all you ask for, Basis says so instead of listing phones. The scores you see are never changed by this, and the % shown is computed from the same counted scores, so it always agrees with the order.",
+            "Find my phone ranks with the displayed scores, except that a thinly or partly evidenced area is pulled towards the typical phone (the market median for that area) by how little evidence stands behind it: full trust at 80% coverage and three evidenced factors, in proportion below that. An area with no score at all counts as 0, and an area nobody has evidence for is left out of every phone's fit; if that is all you ask for, Basis says so instead of listing phones. The scores you see are never changed by this, and the % shown is computed from the same counted scores, so it always agrees with the order.",
           )}
         </p>
       </Step>
@@ -320,6 +323,43 @@ export function MethodologyView({ locale }: { locale: Locale }) {
           )}
         </p>
       </section>
+
+      <MethodHistory locale={locale} />
     </>
+  );
+}
+
+/**
+ * Every method change from the /changes/ log, newest first, linked to its full entry there (which lists each
+ * phone's scores before and after). Nothing is written here by hand: the dates and notes are the log's own.
+ */
+function MethodHistory({ locale }: { locale: Locale }) {
+  const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
+  const ids = entryIds(CHANGELOG);
+  const rows = CHANGELOG.map((e, i) => ({ e, id: ids[i] }))
+    .filter((r): r is { e: Extract<(typeof CHANGELOG)[number], { type: "method" }>; id: string } => r.e.type === "method")
+    .reverse();
+  if (!rows.length) return null;
+  return (
+    <section className="section section-shell page-end" aria-labelledby="method-history-title">
+      <div className="section-heading" style={{ marginBottom: 24 }}>
+        <p className="eyebrow">{T("08 · Method history")}</p>
+        <h2 id="method-history-title">{T("How the method has changed.")}</h2>
+        <p>{T("Every change to the rubrics or the scoring that moved a phone's score, newest first, as logged on What changed. Each one links to the scores it moved, before and after.")}</p>
+      </div>
+      <ol className="method-history">
+        {rows.map(({ e, id }) => (
+          <li key={id}>
+            <time dateTime={e.date}>{formatDate(e.date, locale)}</time>
+            <div>
+              <p>{e.note ? T(e.note) : T("Method change")}</p>
+              <a className="text-link" href={`${href(locale, "/changes/")}#${id}`}>
+                {e.phones.length === 1 ? T("{n} phone's scores moved", { n: 1 }) : T("{n} phones' scores moved", { n: e.phones.length })}
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
