@@ -3,12 +3,14 @@
 //   - every title and description exists, ends in the brand, and stays inside the length limits;
 //   - Arabic pages have Arabic titles, English pages have none (the old bug: Arabic pages in English);
 //   - no two pages share a title or a description, per language;
-//   - a phone title only says "battery test" when the phone has a counted independent battery result.
+//   - a phone title only says "battery test" when the phone has a counted independent battery result;
+//   - a phone title only names a price in Egypt or Saudi Arabia when the page shows a fresh official-store price there.
 // The built pages themselves (one h1, canonical and hreflang pairs, JSON-LD, sitemap) are checked after
 // `next build` by scripts/check-out.ts.
 import { explainers } from "../data/explainers.ts";
 import { featuredPairs, phones } from "../lib/phones.ts";
 import { pairSlug } from "../lib/phones.ts";
+import { localPrices } from "../lib/prices.ts";
 import { BRAND, PAGE_META, batteryTested, explainerText, pageText, phoneText, vsText } from "../lib/seo.ts";
 
 /** Hard limits. Titles aim at 60 (see TITLE_TARGET); Google cuts at about 600px, roughly 60-70 characters. */
@@ -60,6 +62,11 @@ for (const locale of ["en", "ar"] as const) {
     // The title may only mention a battery test the phone page can show.
     const claims = /battery test|اختبار البطارية/.test(title);
     if (claims && !batteryTested(p)) problems.push(`${locale} /phones/${p.identity.slug}/: title claims a battery test but the phone has no counted independent battery evidence`);
+    const at = `${locale} /phones/${p.identity.slug}/`;
+    if (/(^|\s)سعر\s|\bprice\b/i.test(title)) {
+      if (/مصر|egypt/i.test(title) && !localPrices(p.identity.slug, "EG").length) problems.push(`${at}: title names a price in Egypt but no fresh official-store price is tracked there`);
+      if (/السعودية|saudi/i.test(title) && !localPrices(p.identity.slug, "SA").length) problems.push(`${at}: title names a price in Saudi Arabia but no fresh official-store price is tracked there`);
+    }
     pages++;
   }
   for (const [a, b] of featuredPairs()) {

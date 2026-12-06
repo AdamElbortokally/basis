@@ -10,6 +10,7 @@ import { msg, t, type Locale, type Msg } from "./i18n.ts";
 import { xt } from "./learn.ts";
 import { localizePhone } from "./localize.ts";
 import { fullName } from "./names.ts";
+import { localPrices } from "./prices.ts";
 import { scoreFactor } from "./scoring.ts";
 import type { PhoneData } from "./types.ts";
 import { explainerBySlug } from "../data/explainers.ts";
@@ -149,10 +150,30 @@ export const batteryTested = (p: PhoneData) => {
 const PHONE_TESTED = [msg("{name} specs & battery test: scores explained"), msg("{name} specs & battery test"), msg("{name} specs and scores")];
 const PHONE_UNTESTED = [msg("{name} specs & scores explained"), msg("{name} specs and scores")];
 
+/**
+ * Arabic phone titles lead with "سعر … في مصر" (the way the phone is searched in Egypt and Saudi Arabia), but only
+ * for a market where the page shows a fresh official-store price at build time. Without one, the title never
+ * promises a price. English titles are unchanged.
+ */
+const PRICE_BOTH = msg("{name} price and specs in Egypt and Saudi Arabia");
+const PRICE_ONE = msg("{name} price and specs in {country}");
+const PRICE_BOTH_SHORT = msg("{name} price in Egypt and Saudi Arabia");
+const PRICE_ONE_SHORT = msg("{name} price in {country}");
+const COUNTRY_NAMES = { EG: msg("Egypt"), SA: msg("Saudi Arabia") } as const;
+
+function priceTitles(base: PhoneData, locale: Locale, name: string): string[] {
+  if (locale !== "ar") return [];
+  const priced = (["EG", "SA"] as const).filter((m) => localPrices(base.identity.slug, m).length > 0);
+  const one = (o: Msg) => priced.map((m) => t(locale, o, { name, country: t(locale, COUNTRY_NAMES[m]) }));
+  const both = priced.length === 2 ? [t(locale, PRICE_BOTH, { name }), t(locale, PRICE_BOTH_SHORT, { name })] : [];
+  return [...both, ...one(PRICE_ONE), ...one(PRICE_ONE_SHORT)];
+}
+
 export function phoneText(base: PhoneData, locale: Locale): { title: string; description: string } {
   const p = localizePhone(base, locale);
   const name = fullName(p);
-  const title = fit((batteryTested(base) ? PHONE_TESTED : PHONE_UNTESTED).map((o) => t(locale, o, { name })));
+  const priceFirst = priceTitles(base, locale, name).filter((o) => fullTitle(o).length <= TITLE_TARGET);
+  const title = fit([...priceFirst, ...(batteryTested(base) ? PHONE_TESTED : PHONE_UNTESTED).map((o) => t(locale, o, { name }))]);
   // The verdict, then the longest closing line that still fits in 160 characters.
   const closers = [t(locale, "Evidence-led Basis analysis of the {name}: computed scores, sources and limits.", { name }), t(locale, "Computed scores, sources and limits.")];
   const description = closers.map((c) => `${p.verdict.headline} ${c}`).find((d) => d.length <= 160) ?? clamp(p.verdict.headline);

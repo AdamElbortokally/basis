@@ -18,6 +18,7 @@ import { PRICES_FRESH, officialListing } from "../lib/prices.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { matchPhones } from "../lib/matcher.ts";
 import { AT_TOP, compare, withinMargin } from "../lib/compare.ts";
+import { compareThree } from "../lib/compare3.ts";
 import { allPairs, pairSlug } from "../lib/phones.ts";
 import { CATEGORY_IDS, PRIORITY_IDS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -651,4 +652,42 @@ console.log("\nAll scoring tests passed.");
   assert.ok((travel.score as number) < 10 && (travel.score as number) > 7, "a missing satellite feature costs at most 1.5 points");
   assert.equal(travel.coverage, 100);
   console.log("✓ OPPO Find X10 travel with confirmed-absent satellite:", travel.formula);
+}
+
+// Three-way comparison (lib/compare3.ts) never contradicts the two-phone comparison, over every triple of real phones:
+// a named leader wins that area against each of the other two in compare(); a shared lead beats the third phone both
+// times and ties with its partner; a provisional, thin or pending score never lets an area be called.
+{
+  const win = new Map<string, Map<string, string>>();
+  const key = (x: PhoneData, y: PhoneData) => `${x.identity.slug}|${y.identity.slug}`;
+  for (let i = 0; i < phones.length; i++)
+    for (let j = i + 1; j < phones.length; j++) {
+      const m = new Map<string, string>();
+      for (const q of compare(phones[i], phones[j]).questions) m.set(q.id, q.winner === "a" ? phones[i].identity.slug : q.winner === "b" ? phones[j].identity.slug : q.winner);
+      win.set(key(phones[i], phones[j]), m);
+      win.set(key(phones[j], phones[i]), m);
+    }
+  let triples = 0;
+  let called = 0;
+  for (let i = 0; i < phones.length; i++)
+    for (let j = i + 1; j < phones.length; j++)
+      for (let k = j + 1; k < phones.length; k++) {
+        const three: [PhoneData, PhoneData, PhoneData] = [phones[i], phones[j], phones[k]];
+        triples++;
+        for (const row of compareThree(three).rows) {
+          const at = `${three.map((p) => p.identity.slug).join(" / ")} ${row.id}`;
+          if (row.scores.some((g) => g.solid === null)) assert.equal(row.outcome, "unknown", `${at}: a provisional or thin score decided a three-way area`);
+          if (row.outcome !== "lead" && row.outcome !== "shared") continue;
+          called++;
+          for (const l of row.leaders)
+            for (let o = 0; o < 3; o++) {
+              if (o === l) continue;
+              const w = win.get(key(three[l], three[o]))!.get(row.id);
+              if (row.leaders.includes(o)) assert.equal(w, "tie", `${at}: shared leaders must tie with each other in compare()`);
+              else assert.equal(w, three[l].identity.slug, `${at}: three-way leader ${three[l].identity.slug} must beat ${three[o].identity.slug} in compare()`);
+            }
+        }
+      }
+  assert.ok(called > 0, "some three-way areas are called");
+  console.log(`✓ Three-way comparisons agree with the two-phone comparison: ${triples} triples, ${called} areas called`);
 }
