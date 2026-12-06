@@ -130,9 +130,9 @@ const phone: PhoneData = {
       measure: 0.781,
       evidence: "Independent report",
       reportedBy: "independent",
-      sourceId: "dxomark-camera",
-      date: "2026-11",
-      note: "Motorola names the 50MP Sony LYTIA L910 but not its size; DXOMARK's camera test and TechRadar's review give 1/1.28\".",
+      sourceId: "techradar-review",
+      date: "2026-11-21",
+      note: "Motorola names the 50MP Sony LYTIA L910 but not its size. TechRadar's full review gives a \"1/1.28-inch\" main sensor; DXOMARK's camera test gives the same.",
     },
     "telephoto-optical-zoom": {
       value: "3× periscope",
