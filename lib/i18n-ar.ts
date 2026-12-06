@@ -239,6 +239,7 @@ const CORE: Record<string, string> = {
   "Bright skies and shadowed faces can both keep detail. HDR video also needs an HDR-capable screen to look as intended.": "تحتفظ السماء الساطعة والوجوه المظللة بتفاصيلها معًا. ويحتاج فيديو HDR أيضًا إلى شاشة تدعم HDR ليظهر كما يجب.",
   "Brightness": "السطوع",
   "Brightness (Xiaomi)": "السطوع (Xiaomi)",
+  "Brightness (Motorola)": "السطوع (Motorola)",
   "Brightness (claimed)": "السطوع (حسب الادعاء)",
   "Brightness (spec)": "السطوع (المواصفات)",
   "Browse researched smartphones by brand, price and best use, with specs, computed scores and how much of each score rests on verified evidence.": "تصفّح هواتف مدروسة حسب الماركة والسعر وأفضل استخدام، مع المواصفات والدرجات المحسوبة ونسبة ما يستند إلى أدلة موثقة في كل درجة.",
