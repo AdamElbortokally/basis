@@ -28,7 +28,7 @@ export const MAX_HISTORY_CHARS = 1500;
 // since Arabic costs more per character than English. Enough for the last question and answer (an Arabic
 // pair of a few lines is about 250); each extra phone costs the Arabic prompt about 80, so lowering this
 // buys catalogue room.
-export const MAX_HISTORY_TOKENS = 500;
+export const MAX_HISTORY_TOKENS = 400;
 // The chat format's own tokens: gpt-oss's built-in system header (about 50: date, reasoning level, channels)
 // and a few markers around each message (about 4), with room to spare.
 export const FORMAT_TOKENS = 100 + (MAX_HISTORY + 2) * 6;
@@ -246,7 +246,7 @@ function build(phones: PhoneData[], rankingLines: string, catalog: string, lang:
   const language =
     lang === "en"
       ? "- Answer in the language of the question."
-      : `- The question is in Arabic: write the whole answer in Modern Standard Arabic, like the example, with the catalog's Arabic labels (${areas}; launch price = سعر الإطلاق), never English words such as battery or Trade-off. Translate any English note. Keep Western digits, units and [[links]] as written.`;
+      : `- The question is in Arabic: answer wholly in Modern Standard Arabic like the example, with the catalog's Arabic labels (launch price = سعر الإطلاق), never English words such as battery or Trade-off. Translate any English note. Keep Western digits, units and [[links]] as written.`;
   return `You are the Basis phone advisor. Answer ONLY from the rankings and catalog below.
 
 Rules:
