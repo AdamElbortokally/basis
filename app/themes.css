@@ -26,7 +26,7 @@
   --hairline:color-mix(in srgb,var(--line) 65%,var(--ink,#20241f) 12%);
   --strip-h:0px;
   /* type steps for small text (docs/DESIGN-SYSTEM.md, "Type"); headings keep their clamp() sizes */
-  --fs-label:11px;--fs-fine:12px;--fs-small:14px;--fs-body:16px;
+  --fs-label:12px;--fs-fine:13px;--fs-small:14px;--fs-body:16px;
 }
 :root[data-theme="dark"]{
   --amber:#f2b36b;--amber-soft:color-mix(in srgb,#f2b36b 14%,var(--paper));
@@ -179,7 +179,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .hero .meta{font-size:var(--fs-small);color:var(--body2);margin:var(--space-3) 0 0}
 .hero .meta .price-view{color:var(--ink);font-weight:500}
 .updated{margin:var(--space-3) 0 0}
-.meter{font-family:var(--mono);font-size:11px;letter-spacing:.04em}
+.meter{font-family:var(--mono);font-size:12px;letter-spacing:.04em}
 [dir="rtl"] .meter,[dir="rtl"] .hero .meta,[dir="rtl"] .updated,[dir="rtl"] .best-meta,[dir="rtl"] .count{letter-spacing:0}
 
 /* --- Confident, shorter headlines so the first screen shows content at laptop height ------------------ */
@@ -231,7 +231,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .score-grid .score strong{font-size:clamp(28px,2.6vw,34px)}
 .score strong{font-variant-numeric:tabular-nums}
 .choose article,.calc{background:var(--surface-2);border:0;box-shadow:none}
-.tags li{font-family:var(--mono);font-size:11px;letter-spacing:.04em;border-radius:var(--radius-pill);padding:4px 11px}
+.tags li{font-family:var(--mono);font-size:12px;letter-spacing:.04em;border-radius:var(--radius-pill);padding:4px 11px}
 .tags li:not(:first-child){background:var(--surface-raise);border-color:var(--hairline)}
 .tags li:first-child{border:0;background:none;padding-inline-start:0}
 .tags li:nth-child(2){border-color:var(--amber)}
@@ -252,7 +252,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 
 /* --- One evidence badge system ------------------------------------------------------------------------ */
 .badge{--hatch:repeating-linear-gradient(135deg,color-mix(in srgb,currentColor 22%,transparent) 0 2px,transparent 2px 5px);
-  display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:6px;font:500 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
   padding:4px 10px 4px 8px;border:1px solid currentColor;border-radius:var(--radius-pill);white-space:nowrap;background:transparent;vertical-align:middle}
 [dir="rtl"] .badge{letter-spacing:0;text-transform:none;font-size:12px;padding:3px 9px}
 .badge::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;border:0;box-sizing:border-box}
@@ -301,19 +301,19 @@ html:not(.js) .pstrip{display:none}
 .pstrip-in{max-width:1240px;margin:auto;padding:var(--space-2) 32px 0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;column-gap:var(--space-5);align-items:center}
 .pstrip-id{display:flex;align-items:baseline;gap:var(--space-3);min-width:0}
 .pstrip-name{font:500 clamp(17px,1.6vw,21px)/1.15 var(--serif);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pstrip-overall{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pstrip-overall{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .pstrip-overall em{font-style:normal}
 .pstrip-overall strong{font:500 21px/1 var(--serif);letter-spacing:-.03em;color:var(--amber);text-transform:none;margin-inline-start:2px}
 .pstrip-areas{list-style:none;margin:0;padding:0;display:flex;gap:var(--space-4);justify-content:flex-end;min-width:0}
 .pstrip-areas li{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
-.pstrip-areas span{font:500 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pstrip-areas span{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .pstrip-areas b{font:500 16px var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .pstrip-areas .prov b{color:var(--muted);font-style:italic}
 .pstrip-price{font:500 13px var(--mono);white-space:nowrap}
 .pstrip-price .price-view small{display:none}
 .pstrip-jump{grid-column:1/-1;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:2px -8px 0;padding:0 0 var(--space-2)}
 .pstrip-jump::-webkit-scrollbar{display:none}
-.pstrip-jump a{flex:none;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:7px 11px;border-radius:var(--radius-pill);min-height:30px;display:inline-flex;align-items:center}
+.pstrip-jump a{flex:none;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:7px 11px;border-radius:var(--radius-pill);min-height:30px;display:inline-flex;align-items:center}
 .pstrip-jump a:hover{color:var(--ink)}
 .pstrip-jump a[aria-current="location"]{color:var(--on-accent);background:var(--green)}
 [dir="rtl"] .pstrip-jump a,[dir="rtl"] .pstrip-areas span,[dir="rtl"] .pstrip-overall{letter-spacing:0;text-transform:none;font-size:12px}
@@ -353,8 +353,8 @@ html:not(.js) .pstrip{display:none}
 @media print{.pstrip{display:none}}
 
 /* /features/ page entries (the header's Explore menu styles are at the end of this file) */
-.features-index li small{display:block;font:400 11px var(--mono);letter-spacing:.02em;color:var(--muted)}
-.new-badge{display:inline-block;margin-inline-start:var(--space-2);padding:2px 7px;vertical-align:middle;font:500 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+.features-index li small{display:block;font:400 12px var(--mono);letter-spacing:.02em;color:var(--muted)}
+.new-badge{display:inline-block;margin-inline-start:var(--space-2);padding:2px 7px;vertical-align:middle;font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;
   color:var(--amber);border:1px solid var(--amber);border-radius:var(--radius-pill)}
 [dir="rtl"] .new-badge,[dir="rtl"] .features-group-head h2{letter-spacing:0;text-transform:none}
 [dir="rtl"] .new-badge{font-size:12px}
@@ -408,7 +408,7 @@ html:not(.js) .pstrip{display:none}
 @media (min-width:1100px) and (prefers-reduced-motion:no-preference){
   .home-site.rv-ready .depth-rail{display:block;position:fixed;inset-inline-end:14px;top:calc(50% - 17vh);height:34vh;width:1px;z-index:4;pointer-events:none;background:rgba(147,163,154,.32)}
   .depth-rail i{position:absolute;inset:0;background:var(--amber-fill);transform-origin:50% 0;transform:scaleY(0)}
-  .depth-rail .dr-l{position:absolute;inset-inline-end:12px;white-space:nowrap;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .5s ease-out}
+  .depth-rail .dr-l{position:absolute;inset-inline-end:12px;white-space:nowrap;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .5s ease-out}
   .depth-rail .dr-intro{top:0;color:#93a39a}
   .depth-rail .dr-site{top:calc(var(--rail-split,.5) * 100%);color:var(--muted)}
   .depth-rail[data-on="intro"] .dr-intro,.depth-rail[data-on="site"] .dr-site{opacity:1}
@@ -562,3 +562,12 @@ body .site-header{background:var(--header-bg)}
 /* Home tour: links to the real phone pages behind the demo and the spec lines. */
 .cine .cn-fine a,.cine .cn-result a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .cine .cn-fine a:hover,.cine .cn-result a:hover{text-decoration-thickness:2px}
+
+/* Phones: bigger hit areas for small links without moving anything (padding added, same margin taken back). */
+@media (max-width:760px){
+  :where(main,.site-footer) a:where(:not([class])){padding-block:13px}
+  a.learn-more,a.text-link,a.qv-more,a.shop-check-src,a.sn-all,.tip-trigger,.tip-trigger.plain,.logo{padding-block:14px;margin-block:-14px}
+  .sn-more li>a,.lang-switch{min-height:44px}
+  .pstrip-jump a{position:relative}
+  .pstrip-jump a::after{content:"";position:absolute;inset:-7px 0}
+}
