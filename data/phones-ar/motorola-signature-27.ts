@@ -98,8 +98,8 @@ export const text: PhoneTextAr = {
     "7,000mAh نموذجية (6,790mAh مقنّنة)؛ شحن سلكي 90W ولاسلكي 50W",
   "7 OS updates and up to 7 years of security updates from the global launch date":
     "7 تحديثات لنظام التشغيل وحتى 7 سنوات من التحديثات الأمنية بدءًا من تاريخ الإطلاق العالمي",
-  "Motorola names the 50MP Sony LYTIA L910 but not its size; DXOMARK's camera test and TechRadar's review give 1/1.28\".":
-    "تذكر Motorola مستشعر 50MP Sony LYTIA L910 دون حجمه؛ ويذكر اختبار كاميرا DXOMARK ومراجعة TechRadar أنه 1/1.28\".",
+  "Motorola names the 50MP Sony LYTIA L910 but not its size. TechRadar's full review gives a \"1/1.28-inch\" main sensor; DXOMARK's camera test gives the same.":
+    "تذكر Motorola مستشعر 50MP Sony LYTIA L910 دون حجمه. تذكر مراجعة TechRadar الكاملة مستشعرًا رئيسيًا \"1/1.28-inch\"؛ ويذكر اختبار كاميرا DXOMARK الرقم نفسه.",
   "3× periscope":
     "بيريسكوب 3×",
   "Motorola: \"The 3x periscope telephoto lens\" (200MP); DXOMARK also gives 3x optical zoom. GSMArena's database lists 5x, which conflicts with Motorola; Motorola's figure is used. The \"up to 100x\" Super Zoom is digital and generative, not scored.":

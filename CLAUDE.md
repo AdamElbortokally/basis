@@ -19,6 +19,7 @@ It is **not** a GSMArena clone, and it is not in a race to have the biggest data
 
 1. **Never invent** a spec, benchmark, battery test, temperature, price, release date, update promise or URL. Unverified data is **Data pending**.
 2. **Only released phones** go in. Leaks and announcements don't count, and the build enforces this.
+   - A phone sold **only in China** waits until it launches somewhere else (see `docs/ADDING-A-PHONE.md`).
 3. **Every source URL must be one actually opened** and confirmed to contain the figure.
    - A figure found only in a spec database counts as Data pending, with the reported figure mentioned in `note`.
 4. **Scores are never typed by hand.** They are computed in `lib/scoring.ts` from the factors, using `lib/rubrics.ts`.
