@@ -240,6 +240,7 @@ const CORE: Record<string, string> = {
   "Brightness": "السطوع",
   "Brightness (Xiaomi)": "السطوع (Xiaomi)",
   "Brightness (Motorola)": "السطوع (Motorola)",
+  "Brightness (OnePlus)": "السطوع (OnePlus)",
   "Brightness (claimed)": "السطوع (حسب الادعاء)",
   "Brightness (spec)": "السطوع (المواصفات)",
   "Browse researched smartphones by brand, price and best use, with specs, computed scores and how much of each score rests on verified evidence.": "تصفّح هواتف مدروسة حسب الماركة والسعر وأفضل استخدام، مع المواصفات والدرجات المحسوبة ونسبة ما يستند إلى أدلة موثقة في كل درجة.",
