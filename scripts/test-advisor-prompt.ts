@@ -38,6 +38,9 @@ const MEASURED: [string, number][] = [
   ["[[iphone-18-pro-max]] | $1299 | 6.9 | overall 8.4 | photo 7.7, video 10.0, gaming 7.1, battery 8.7, work 8.6, travel 8.7, value 2.2 | weakness: Heavy at 249 g.", 73],
   ["[[iphone-18-pro-max]] | $1299 | 6.9 | إجمالي 8.4 | تصوير 7.7، فيديو 10.0، ألعاب 7.1، بطارية 8.7، إنتاجية 8.6، سفر 8.7، قيمة 2.2 | نقطة الضعف: ثقيل بوزن 249 غ.", 82],
   ["ثقيل بوزن 249 غ.", 9],
+  // The Arabic catalog line since December 2026 (space-separated area scores, one-word weakness label).
+  ["[[galaxy-a27]] | $350 | 6.7 | إجمالي 2.7 | تصوير 0.4 فيديو 2.7 ألعاب 2.2 بطارية 3.3 إنتاجية 4.7 سفر 2.8 قيمة 8.9 | ضعف: معالج بطيء (Geekbench 6 متعدد الأنوية 2,973؛ Wild Life Extreme ‏911).", 86],
+  ["[[iphone-18-pro-max]] | $1299 | 6.9 | إجمالي 8.4 | تصوير 7.7 فيديو 10.0 ألعاب 7.1 بطارية 8.7 إنتاجية 8.6 سفر 8.7 قيمة 2.2 | ضعف: ثقيل بوزن 249 غ.", 73],
   ["battery — under $400: [[moto-g-2026]], [[redmi-note-15-5g]], [[galaxy-a27]] | $400-799: [[redmi-note-17-pro-max]], [[honor-600]], [[redmi-note-15-pro-plus]] | $800-1099: [[xiaomi-17t-pro]], [[oneplus-15]], [[xiaomi-17t]] | $1100+: [[iphone-18-pro-max]], [[xiaomi-17-ultra]], [[oppo-reno16-pro]] | no price: [[oppo-find-x10-pro-max]], [[vivo-v70-fe]], [[realme-16-pro-plus]]", 144],
   ["بطارية — أقل من $400: [[moto-g-2026]], [[redmi-note-15-5g]], [[galaxy-a27]] | $400-799: [[redmi-note-17-pro-max]], [[honor-600]], [[redmi-note-15-pro-plus]] | $800-1099: [[xiaomi-17t-pro]], [[oneplus-15]], [[xiaomi-17t]] | $1100 فأكثر: [[iphone-18-pro-max]], [[xiaomi-17-ultra]], [[oppo-reno16-pro]] | لا يوجد سعر: [[oppo-find-x10-pro-max]], [[vivo-v70-fe]], [[realme-16-pro-plus]]", 149],
   ["هل [[redmi-note-17-pro-max]] أفضل من [[galaxy-s26]] للتصوير الليلي؟ أريد بطارية تدوم يومين وشاشة 120Hz وسعر أقل من 15000 جنيه.", 46],
@@ -147,7 +150,7 @@ for (const [lang, p] of [["en", en], ["ar", arP]] as [Lang, typeof en][]) {
     assert.equal(line.endsWith(`: ${weak}`), has, `${lang} ${ph.identity.slug}: weakness ${has ? "missing or cut" : "not expected"}`);
   }
   if (!p.detail.bestFor) assert.ok(!example.includes("Best for") && !example.includes("الأفضل لـ"), `${lang}: no best-for line in the example`);
-  if (!p.detail.weaknesses.size) assert.ok(!/weakness|نقطة الضعف/.test(p.system.slice(p.system.lastIndexOf("Catalog ("))), `${lang}: no weakness column`);
+  if (!p.detail.weaknesses.size) assert.ok(!/weakness|\| ضعف:/.test(p.system.slice(p.system.lastIndexOf("Catalog ("))), `${lang}: no weakness column`);
 }
 const missing = phones.filter((p) => !ar[p.identity.slug]?.bestFor || !ar[p.identity.slug]?.weakness).map((p) => p.identity.slug);
 if (missing.length) console.warn(`Advisor: no Arabic best-for or weakness yet for ${missing.join(", ")} (the English is used).`);

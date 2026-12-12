@@ -122,7 +122,9 @@ const SHORT: Record<Lang, Record<string, string>> = {
 };
 const LABEL = {
   en: { na: "n/a", overall: "overall", bestFor: "best for", weakness: "weakness", sep: ", ", noPrice: "no price", about: "about", from: "converted from", tradeOff: "Trade-off:" },
-  ar: { na: "؟", overall: "إجمالي", bestFor: "الأفضل لـ", weakness: "نقطة الضعف", sep: "، ", noPrice: "لا يوجد سعر", about: "نحو", from: "محوّل من", tradeOff: "المقابل:" },
+  // Arabic labels cost more than English ones, so the Arabic line is kept lean: area scores are separated by
+  // a space only (each "، " was a real token, about 300 over the catalogue) and the weakness label is one word.
+  ar: { na: "؟", overall: "إجمالي", bestFor: "الأفضل لـ", weakness: "ضعف", sep: " ", noPrice: "لا يوجد سعر", about: "نحو", from: "محوّل من", tradeOff: "المقابل:" },
 };
 
 const priceOf = (p: PhoneData, lang: Lang) => {
@@ -246,7 +248,7 @@ function build(phones: PhoneData[], rankingLines: string, catalog: string, lang:
   const language =
     lang === "en"
       ? "- Answer in the language of the question."
-      : `- The question is in Arabic: answer wholly in Modern Standard Arabic like the example, with the catalog's Arabic labels (launch price = سعر الإطلاق), never English words such as battery or Trade-off. Translate any English note. Keep Western digits, units and [[links]] as written.`;
+      : `- Arabic question: answer wholly in Modern Standard Arabic like the example, using the catalog's Arabic labels (launch price = سعر الإطلاق), no English words such as battery or Trade-off; translate English notes. Keep Western digits, units and [[links]] as written.`;
   return `You are the Basis phone advisor. Answer ONLY from the rankings and catalog below.
 
 Rules:
