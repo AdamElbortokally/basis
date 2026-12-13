@@ -12,6 +12,7 @@ That's all. The registry (`data/phones/index.ts`) is regenerated before every bu
 
 - Never invent a spec, benchmark, battery test, temperature, price, release date, update guarantee or URL.
 - Only released phones. `identity.released` must be a past date backed by `releaseSourceId`.
+- Only phones on sale outside China. A phone sold only in China (for example the OnePlus 16 in December 2026) waits until it launches in at least one other market, then goes in scoring that model. A China launch first is fine; the China model can be noted in `variants`. Decided by Adam on 12 Dec 2026: nobody in Egypt or Saudi Arabia can buy a China-only phone, and its price and evidence are usually too thin to score.
 - Research order: the manufacturer's own pages first, then GSMArena, PhoneArena, Notebookcheck, NanoReview, DXOMARK.
 - Every URL in `sources` must be one you actually opened and confirmed contains the figure. If you can't confirm a link, set `status: "unavailable"`, `url: null` and explain in `note`. Factors citing an unavailable source are excluded from scoring automatically.
 - If sources or regions disagree (battery capacity by region is common), put the scored figure in `value`/`measure` (the lower figure for capacity), add the other in `variants`, and say which one is scored in `note`.
