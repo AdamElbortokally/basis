@@ -52,7 +52,12 @@ if [ "${QA_LIVE:-0}" = "1" ]; then
   echo "QA session closed (exit $?). Report: QA_REPORT.md  Log: $LOG" | tee -a "$LOG"
 else
   # Headless (default, used by the automatic handoff).
-  # agy -p can drop output or hang without a real terminal, so give it one with `script`.
-  script -q /dev/null agy $AGY_FLAGS -p "$PROMPT" >> "$LOG" 2>&1
+  # agy -p can drop output or hang without a real terminal, so run it inside a pseudo-terminal.
+  # Python's pty works with no terminal at all (nohup, Claude, Devin) and never sends agy an
+  # end-of-input, unlike `script`, which fails without a terminal or quits agy early with ^D.
+  python3 -c 'import os,pty,sys
+st=pty.spawn(sys.argv[1:])
+sys.exit(os.waitstatus_to_exitcode(st) if hasattr(os,"waitstatus_to_exitcode") else st>>8)' \
+    agy $AGY_FLAGS -p "$PROMPT" < /dev/null >> "$LOG" 2>&1
   echo "QA finished (exit $?). Report: QA_REPORT.md  Log: $LOG" | tee -a "$LOG"
 fi
