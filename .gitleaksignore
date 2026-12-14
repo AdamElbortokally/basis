@@ -1,0 +1,2 @@
+# Placeholder web-push subscription in a test fixture, not a real secret.
+9a553e21221e5c2881eea5b10f163029b8bd6aec:scripts/test-alerts.ts:generic-api-key:13
