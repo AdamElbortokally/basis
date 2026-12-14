@@ -152,8 +152,7 @@ const SLUG_LINK = /\[\[([a-z0-9][a-z0-9-]*)\]\]/g;
 // Arabic-Indic (٠-٩) and Extended Arabic-Indic (۰-۹) digits become Western ones before matching.
 const AR_DIGITS = /[٠-٩۰-۹]/g;
 // Arabic words for brands, model tiers and "note"/"s" that users type instead of the Latin name. Longer
-// phrases come first so "ون بلس" is read as oneplus before "بلس" is read as plus. Matching is on word
-// boundaries, so "برو" inside another word never counts.
+// phrases come first so "ون بلس" is read as oneplus before "بلس" is read as plus.
 const AR_TERMS: [string, string][] = [
   ["ون بلس", "oneplus"],
   ["ونبلس", "oneplus"],
@@ -161,13 +160,19 @@ const AR_TERMS: [string, string][] = [
   ["ايفون", "iphone"],
   ["آيفون", "iphone"],
   ["جالكسي", "galaxy"],
+  ["جالاكسي", "galaxy"],
+  ["جلاكسي", "galaxy"],
   ["سامسونج", "samsung"],
+  ["سامسونغ", "samsung"],
   ["بكسل", "pixel"],
+  ["بيكسل", "pixel"],
   ["شاومي", "xiaomi"],
+  ["شاومى", "xiaomi"],
   ["ريدمي", "redmi"],
   ["انفنكس", "infinix"],
   ["تكنو", "tecno"],
   ["اوبو", "oppo"],
+  ["أوبو", "oppo"],
   ["فيفو", "vivo"],
   ["هونر", "honor"],
   ["ريلمي", "realme"],
@@ -182,9 +187,12 @@ const AR_TERMS: [string, string][] = [
   ["بلس", "plus"],
   ["ميني", "mini"],
 ];
+// Names of four letters or more may carry an attached "ال", "و", "ب", "ل" or "لل" ("الايفون", "بالايفون",
+// "للجالكسي"); shorter words ("اس", "برو", "نوت") must stand alone, so they never match inside other words.
+const AR_PREFIX = "(?:وال|بال|لل|ال|و|ب|ل)?";
 const AR_RES = AR_TERMS.map(
   ([term, latin]) =>
-    [new RegExp(`(?<![\\p{Script=Arabic}])${term}(?![\\p{Script=Arabic}])`, "gu"), ` ${latin} `] as const,
+    [new RegExp(`(?<![\\p{Script=Arabic}])${term.length >= 4 ? AR_PREFIX : ""}${term}(?![\\p{Script=Arabic}])`, "gu"), ` ${latin} `] as const,
 );
 
 /**

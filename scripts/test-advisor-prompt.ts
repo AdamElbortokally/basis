@@ -171,6 +171,7 @@ assert.deepEqual(mentions("S26 Ultra or Reno 16 or Z Flip 8?"), ["galaxy-s26-ult
 assert.deepEqual(mentions("Redmi Note 15 Pro+ or iPhone 17 Pro Max"), ["redmi-note-15-pro-plus", "iphone-17-pro-max"], "+ reads as plus");
 assert.deepEqual(mentions("هل جالكسي اس ٢٦ الترا أفضل من ايفون ١٧ برو ماكس؟", [], pres.ar), ["galaxy-s26-ultra", "iphone-17-pro-max"], "Arabic spellings and digits");
 assert.deepEqual(mentions("Best phone under 10 and a half thousand?"), [], "no match inside other words (10a)");
+assert.deepEqual(mentions("هل بالايفون ١٧ برو ماكس أفضل أم سامسونغ جالاكسي اس ٢٦؟", [], pres.ar), ["iphone-17-pro-max", "galaxy-s26"], "Arabic prefixes and other spellings");
 assert.deepEqual(mentions("Best battery phone under $400?"), []);
 assert.deepEqual(
   mentions("وماذا عن بطاريته؟", [{ role: "user", content: "ما أفضل هاتف للتصوير؟" }, { role: "assistant", content: "[[iphone-duo]] يملك أعلى تقييم." }], pres.ar),
@@ -244,25 +245,53 @@ const withCopies = (lang: Lang, n: number) => {
   const pre = prepare([...list, ...extra], lang, ar2);
   return systemPrompt(pre, costliest(pre).question, []);
 };
-const headroom = (lang: Lang) => {
+// Two numbers: how many more phones before a plain question loses a detail level (ranking scores, then "best
+// for", then weaknesses), and before the costliest question no longer fits (the build would fail). Copies tie
+// with the phones they copy, so they model the index growing better than new phones entering the rankings.
+const plainWith = (lang: Lang, n: number) => {
+  const pre = withPre(lang, n);
+  return systemPrompt(pre, QUESTIONS.battery.q, []);
+};
+const withPre = (lang: Lang, n: number) => {
+  const extra = Array.from({ length: n }, (_, i) => {
+    const p: PhoneData = JSON.parse(JSON.stringify(list[i % list.length]));
+    p.identity.slug = `${p.identity.slug}-copy-${i}`;
+    return p;
+  });
+  const ar2 = { ...ar, ...Object.fromEntries(extra.map((p, i) => [p.identity.slug, ar[list[i % list.length].identity.slug]])) };
+  return prepare([...list, ...extra], lang, ar2);
+};
+const level = (d: PromptResult["detail"]) => (d.scores ? 3 : 0) + (d.bestFor ? 2 : 0) + (d.weaknesses.size ? 1 : 0);
+const search = (ok: (n: number) => boolean) => {
   let lo = 0;
   let hi = 2000;
-  if (withCopies(lang, hi).fits) return `${hi}+`;
-  while (hi - lo > 10) {
+  if (ok(hi)) return `${hi}+`;
+  while (hi - lo > 5) {
     const mid = Math.floor((lo + hi) / 2);
-    if (withCopies(lang, mid).fits) lo = mid;
+    if (ok(mid)) lo = mid;
     else hi = mid;
   }
   return `about ${lo}`;
 };
+const headroom = (lang: Lang) => {
+  const now = level(results[lang].battery.detail);
+  return { detail: search((n) => level(plainWith(lang, n).detail) >= now), fail: search((n) => withCopies(lang, n).fits) };
+};
 const room = { en: headroom("en"), ar: headroom("ar") };
+// Far past the last-resort trim, named phones and every phone first in a ranking still get lines.
+for (const lang of ["en", "ar"] as Lang[]) {
+  const pre = withPre(lang, 150);
+  const c = costliest(pre);
+  const r = systemPrompt(pre, c.question, []);
+  for (const s of [...c.named, ...pre.firsts]) assert.ok(lineFor(r, s), `${lang} +150 phones: ${s} lost its catalog line`);
+}
 
 const show = (k: Lang) => {
   const b = results[k].battery;
   const c = results[k].costliest;
   return (
     `${k} ~${b.tokens} tokens for a plain question (${b.chosen.length}/${phones.length} catalog lines, weaknesses on ${b.chosen.filter((x) => b.detail.weaknesses.has(x)).length}${b.detail.bestFor ? " + best for" : ""}${b.detail.scores ? " + ranking scores" : ""}), ` +
-    `costliest ~${c.tokens} (largest request ~${worst(c.tokens)} of ${REQUEST_LIMIT}); fits ${room[k]} more phones`
+    `costliest ~${c.tokens} (largest request ~${worst(c.tokens)} of ${REQUEST_LIMIT}); keeps this detail for ${room[k].detail} more phones, fits ${room[k].fail} more`
   );
 };
 console.log(`Advisor prompts OK (estimated): ${show("en")}; ${show("ar")}.`);
