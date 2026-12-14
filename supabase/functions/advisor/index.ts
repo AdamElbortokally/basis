@@ -11,12 +11,12 @@
 // the platform (used for rate limiting only).
 //
 // Groq's free tier allows roughly 8,000 tokens a minute per model, and a single request must fit inside that.
-// prompt.ts builds the compact prompts (English, or Arabic labels for an Arabic question) and caps the
-// question and history so the largest possible request fits; scripts/test-advisor-prompt.ts checks it on
+// prompt.ts builds the compact prompts (English, or Arabic labels for an Arabic question) with catalog lines
+// only for the phones each question needs, and caps the question and history so the largest possible request fits; scripts/test-advisor-prompt.ts checks it on
 // every build. If one model hits its limit the next one in MODELS is tried.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import type { PhoneData } from "./_lib/types.ts";
-import { ANSWER_TOKENS, type ArabicText, isArabic, type Lang, questionError, systemPrompt, trimHistory } from "./prompt.ts";
+import { ANSWER_TOKENS, type ArabicText, isArabic, type Lang, type Message, prepare, type Prepared, questionError, systemPrompt, trimHistory } from "./prompt.ts";
 
 const DATA_URL = Deno.env.get("BASIS_DATA_URL") || "https://basis-phones.vercel.app/data/phones.json";
 // The Arabic notes for the Arabic prompt, published beside phones.json (scripts/export-data.ts).
@@ -39,10 +39,12 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
   auth: { persistSession: false },
 });
 
-// Both prompts are built from one fetch and kept for 10 minutes. If phones-ar.json can't be loaded, the
-// Arabic prompt still works, with the phones' English notes.
-let cached: { at: number; phones: PhoneData[]; ar: ArabicText; system: Partial<Record<Lang, string>> } | null = null;
-async function systemPromptFor(lang: Lang): Promise<string> {
+// The phones are fetched once and kept for 10 minutes, with everything per language that doesn't depend on the
+// question (rankings, catalog line pieces, the index line). The prompt itself is built per question, since it
+// carries catalog lines only for the phones that question needs. If phones-ar.json can't be loaded, the Arabic
+// prompt still works, with the phones' English notes.
+let cached: { at: number; phones: PhoneData[]; ar: ArabicText; pre: Partial<Record<Lang, Prepared>> } | null = null;
+async function systemPromptFor(lang: Lang, question: string, history: Message[]): Promise<string> {
   if (!cached || Date.now() - cached.at >= 10 * 60_000) {
     const res = await fetch(DATA_URL, { headers: { accept: "application/json" } });
     if (!res.ok) throw new Error(`Could not load ${DATA_URL}: ${res.status}`);
@@ -55,13 +57,11 @@ async function systemPromptFor(lang: Lang): Promise<string> {
     } catch (e) {
       console.error(e);
     }
-    cached = { at: Date.now(), phones, ar, system: {} };
+    cached = { at: Date.now(), phones, ar, pre: {} };
   }
-  const hit = cached.system[lang];
-  if (hit) return hit;
-  const { system, fits, tokens } = systemPrompt(cached.phones, lang, cached.ar);
+  const pre = (cached.pre[lang] ??= prepare(cached.phones, lang, cached.ar));
+  const { system, fits, tokens } = systemPrompt(pre, question, history);
   if (!fits) console.error(`The ${lang} system prompt (about ${tokens} tokens) is over its budget.`);
-  cached.system[lang] = system;
   return system;
 }
 
@@ -113,7 +113,7 @@ Deno.serve(async (req) => {
 
   let system: string;
   try {
-    system = await systemPromptFor(isArabic(question) ? "ar" : "en");
+    system = await systemPromptFor(isArabic(question) ? "ar" : "en", question, history);
   } catch (e) {
     console.error(e);
     return json({ error: "The advisor couldn't load the phone data. Please try again shortly." }, 503);
