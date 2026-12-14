@@ -9,3 +9,8 @@ scripts/shots/
 app/styles.generated.css
 app/styles-ar.generated.css
 .claude/worktrees/
+
+# Agent loop (scripts/agent-loop)
+.agent-lock
+.agent-loop/
+QA_REPORT.md
