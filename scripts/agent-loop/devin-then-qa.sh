@@ -16,7 +16,18 @@ fi
 
 lock_take devin $$
 trap 'lock_clear' INT TERM
-"$HOME/.claude/scripts/devin-handoff.sh" "$file" >> "$LOG" 2>&1
+
+# Devin runs non-interactively, where git commands that need approval are rejected.
+# So set up its branch here, and tell it to leave git to Claude.
+branch="$(git branch --show-current)"
+if [ "$branch" = "main" ] || [ -z "$branch" ]; then
+  branch="devin/$(date +%Y%m%d-%H%M)"
+  git switch -c "$branch" >> "$LOG" 2>&1 || { echo "Could not create $branch" | tee -a "$LOG"; lock_clear; exit 1; }
+fi
+brief="$LOGDIR/brief-$(date +%Y%m%d-%H%M%S).md"
+{ printf 'You are on branch `%s`, already created for you. Do not create branches, commit, push or open PRs: edit files and run builds and tests only. Claude Code commits your work afterwards. End with a short summary of what you changed and what is left.\n\n' "$branch"
+  cat "$file"; } > "$brief"
+"$HOME/.claude/scripts/devin-handoff.sh" "$brief" >> "$LOG" 2>&1
 status=$?
 lock_clear
 trap - INT TERM
