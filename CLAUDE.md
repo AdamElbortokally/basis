@@ -151,6 +151,15 @@ When working locally, check for open PRs from these before starting overlapping 
 - Launch analysis and news
 - Later: laptops, tablets, earbuds, watches and cameras, using the same framework
 
+## Agent loop (Claude Code -> Devin -> Antigravity)
+
+Full rules: `AGENTS.md`. In short:
+
+- **Start of every session:** if `.agent-lock` names `devin` or `antigravity`, another agent owns the folder. Read only; don't edit, commit or start servers until it's gone. Then, if `QA_REPORT.md` says `Status: ISSUES`, fix those issues first, and when they're all fixed, delete the issues from the report or set `Status: PASS`.
+- **Near your usage limit in this repo:** write the `.devin-handoff.md` brief as usual (commit a checkpoint first), but launch `nohup scripts/agent-loop/devin-then-qa.sh .devin-handoff.md >/dev/null 2>&1 &` instead of `~/.claude/scripts/devin-handoff.sh`. It runs Devin, then Antigravity's QA pass.
+- **Finished a feature yourself (not near the limit):** after `npm run build` passes, launch `nohup scripts/agent-loop/qa.sh >/dev/null 2>&1 &` and stop editing until the lock is gone.
+- Port 3100 is the QA server's. Use another port for your own dev server.
+
 ## How to work with Adam
 
 - Act as product strategist, UX designer, researcher, architect and developer combined.
