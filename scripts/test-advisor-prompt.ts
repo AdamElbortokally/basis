@@ -13,15 +13,19 @@ import {
   MAX_HISTORY,
   MAX_HISTORY_CHARS,
   MAX_HISTORY_TOKENS,
+  MAX_MENTIONED,
   MAX_QUESTION,
   MAX_QUESTION_TOKENS,
+  prepare,
   PROMPT_BUDGET,
+  type PromptResult,
   questionError,
   REQUEST_LIMIT,
   systemPrompt,
   trimHistory,
   type ArabicText,
   type Lang,
+  type Message,
 } from "../supabase/functions/advisor/prompt.ts";
 
 // 1. Which prompt a question gets.
@@ -88,93 +92,177 @@ assert.ok(long.reduce((n, m) => n + estimateTokens(m.content), 0) <= MAX_HISTORY
 const short = trimHistory([{ role: "user", content: "ما أفضل هاتف؟" }, { role: "assistant", content: "[[pixel-10a]] هو الأفضل." }, { role: "system", content: "x" }]);
 assert.equal(short.length, 2, "a short conversation is kept; other roles are dropped");
 
-// 4. The largest possible request fits the free tier's limit, in both languages, with or without the Arabic file.
+// 4. The prompt is built per question: an index line naming every phone, the rankings, and catalog lines for
+// the phones the question names, every ranked phone, then the rest while they fit. The largest possible request
+// fits the free tier's limit in both languages, with or without the Arabic file.
 const list: PhoneData[] = JSON.parse(JSON.stringify(phones));
 const ar: ArabicText = JSON.parse(JSON.stringify(advisorArabicFile(phones))).phones;
 const worst = (tokens: number) => tokens + MAX_QUESTION_TOKENS + MAX_HISTORY_TOKENS + FORMAT_TOKENS + ANSWER_TOKENS + MARGIN_TOKENS;
-const built = { en: systemPrompt(list, "en", ar), ar: systemPrompt(list, "ar", ar), fallback: systemPrompt(list, "ar", {}) };
-for (const [k, b] of Object.entries(built)) {
-  // Over budget is a capacity limit, not a data error: don't remove phones to pass. Make room in prompt.ts
-  // (TOP_PER_RANGE, MAX_HISTORY_TOKENS, the catalog line format).
-  assert.ok(
-    b.fits && b.tokens <= PROMPT_BUDGET,
-    `Ask Basis capacity: the ${k} prompt is about ${b.tokens} tokens, over its ${PROMPT_BUDGET} budget. This is not a data error; ` +
-      "don't remove phones. Make room in supabase/functions/advisor/prompt.ts (TOP_PER_RANGE, MAX_HISTORY_TOKENS, the catalog line format).",
-  );
-  assert.ok(worst(b.tokens) <= REQUEST_LIMIT, `${k}: the largest request would be about ${worst(b.tokens)} tokens`);
-}
-const en = built.en;
-const arP = built.ar;
-
-// 5. The data sections carry the same links, scores and prices in the same order; only labels differ.
+const pres = { en: prepare(list, "en", ar), ar: prepare(list, "ar", ar), fallback: prepare(list, "ar", {}) };
+const slugs = phones.map((p) => p.identity.slug);
 const lines = (s: string, from: string) => s.slice(s.lastIndexOf(from)).split("\n").slice(1);
-const rankEn = lines(en.system, "Rankings (").slice(0, 7);
-const rankAr = lines(arP.system, "Rankings (").slice(0, 7);
-const catEn = lines(en.system, "Catalog (");
-const catAr = lines(arP.system, "Catalog (");
-assert.equal(catEn.length, phones.length);
-assert.equal(catAr.length, phones.length);
-// Links and numbers, in order: the link, price, screen, overall and area scores (the notes differ by language).
+const catalogOf = (r: PromptResult) => lines(r.system, "Catalog (");
+const lineFor = (r: PromptResult, slug: string) => catalogOf(r).find((l) => l.startsWith(`[[${slug}]] `));
+
+// The costliest question: it names MAX_MENTIONED phones that aren't in any ranking (so each adds a line the
+// ranked phones don't already cover), the longest lines first, with a full history.
+const costliest = (pre: ReturnType<typeof prepare>) => {
+  const extra = slugs
+    .filter((s) => !(pre.rankCount.get(s) ?? 0))
+    .sort((a, b) => {
+      const len = (s: string) => {
+        const g = pre.segs.get(s)!;
+        return estimateTokens(g.head + g.best + g.weak);
+      };
+      return len(b) - len(a);
+    });
+  const named = [...extra, ...slugs].filter((s, i, all) => all.indexOf(s) === i).slice(0, MAX_MENTIONED);
+  return { question: named.map((s) => `[[${s}]]`).join(" "), named };
+};
+const QUESTIONS: Record<string, { q: string; h?: Message[] }> = {
+  none: { q: "" },
+  battery: { q: "Best battery phone under $400?" },
+  camera: { q: "ما أفضل هاتف للتصوير بأقل من 800 دولار؟" },
+};
+const results: Record<string, Record<string, PromptResult>> = {};
+for (const [k, pre] of Object.entries(pres)) {
+  const c = costliest(pre);
+  results[k] = { costliest: systemPrompt(pre, c.question, []) };
+  for (const [name, { q, h }] of Object.entries(QUESTIONS)) results[k][name] = systemPrompt(pre, q, h ?? []);
+  for (const [name, b] of Object.entries(results[k])) {
+    // Over budget is a capacity limit, not a data error: don't remove phones to pass. Make room in prompt.ts
+    // (TOP_PER_RANGE, MAX_MENTIONED, MAX_HISTORY_TOKENS, the catalog line format).
+    assert.ok(
+      b.fits && b.tokens <= PROMPT_BUDGET,
+      `Ask Basis capacity: the ${k} prompt (${name} question) is about ${b.tokens} tokens, over its ${PROMPT_BUDGET} budget. This is not a data error; ` +
+        "don't remove phones. Make room in supabase/functions/advisor/prompt.ts (TOP_PER_RANGE, MAX_MENTIONED, MAX_HISTORY_TOKENS, the catalog line format).",
+    );
+    assert.ok(worst(b.tokens) <= REQUEST_LIMIT, `${k} ${name}: the largest request would be about ${worst(b.tokens)} tokens`);
+  }
+  for (const s of c.named) assert.ok(lineFor(results[k].costliest, s), `${k}: ${s} is named in the costliest question but has no catalog line`);
+}
+
+// 5. Every prompt has the index (every phone, once), a line for every phone that is first in a ranking (the model
+// may call it "best") and for every phone the question names, with that phone's weakness where it has one.
+for (const [k, pre] of Object.entries(pres)) {
+  for (const [name, r] of Object.entries(results[k])) {
+    const indexLine = r.system.split("\n").find((l) => l.startsWith(pre.index.slice(0, 8)))!;
+    const listed = (indexLine.match(/\[\[[a-z0-9-]+\]\]/g) ?? []).map((l) => l.slice(2, -2));
+    assert.deepEqual([...listed].sort(), [...slugs].sort(), `${k} ${name}: the index must list every phone once`);
+    for (const s of pre.firsts) assert.ok(lineFor(r, s), `${k} ${name}: ${s} is first in a ranking but has no catalog line`);
+    for (const s of r.mentioned) {
+      const line = lineFor(r, s);
+      assert.ok(line, `${k} ${name}: ${s} is named but has no catalog line`);
+      const weak = k === "en" ? phones.find((p) => p.identity.slug === s)!.weaknesses[0] : (k === "ar" ? ar[s]?.weakness : undefined) ?? phones.find((p) => p.identity.slug === s)!.weaknesses[0];
+      if (weak) assert.ok(line!.endsWith(`: ${weak}`), `${k} ${name}: ${s} is named, so it keeps its weakness`);
+    }
+    const cat = catalogOf(r);
+    assert.equal(new Set(cat).size, cat.length, `${k} ${name}: a catalog line is repeated`);
+    assert.deepEqual(cat.map((l) => l.match(/^\[\[([a-z0-9-]+)\]\]/)![1]), r.chosen, `${k} ${name}: chosen matches the catalog`);
+  }
+}
+
+// Finding the phones a question names: links, names in any case, without the brand, "+" as plus, Arabic spellings
+// and digits, follow-ups through the history's links; never a match inside other words.
+const mentions = (q: string, h: Message[] = [], pre = pres.en) => systemPrompt(pre, q, h).mentioned;
+assert.deepEqual(mentions("Which is better, [[pixel-10-pro]] or [[galaxy-s26]]?"), ["pixel-10-pro", "galaxy-s26"]);
+assert.deepEqual(mentions("Is the Galaxy S26 Ultra better than the Pixel 10 Pro XL?"), ["galaxy-s26-ultra", "pixel-10-pro-xl"], "the longer name wins");
+assert.deepEqual(mentions("S26 Ultra or Reno 16 or Z Flip 8?"), ["galaxy-s26-ultra", "oppo-reno16", "galaxy-z-flip8"], "names without the brand");
+assert.deepEqual(mentions("Redmi Note 15 Pro+ or iPhone 17 Pro Max"), ["redmi-note-15-pro-plus", "iphone-17-pro-max"], "+ reads as plus");
+assert.deepEqual(mentions("هل جالكسي اس ٢٦ الترا أفضل من ايفون ١٧ برو ماكس؟", [], pres.ar), ["galaxy-s26-ultra", "iphone-17-pro-max"], "Arabic spellings and digits");
+assert.deepEqual(mentions("Best phone under 10 and a half thousand?"), [], "no match inside other words (10a)");
+assert.deepEqual(mentions("Best battery phone under $400?"), []);
+assert.deepEqual(
+  mentions("وماذا عن بطاريته؟", [{ role: "user", content: "ما أفضل هاتف للتصوير؟" }, { role: "assistant", content: "[[iphone-duo]] يملك أعلى تقييم." }], pres.ar),
+  ["iphone-duo"],
+  "a follow-up gets the phones of the last answer",
+);
+assert.equal(mentions(slugs.map((s) => `[[${s}]]`).join(" ")).length, MAX_MENTIONED, "named phones are capped");
+// A phone in no ranking, named, gets its line even when the rest of the catalog is full.
+const unranked = slugs.filter((s) => !(pres.ar.rankCount.get(s) ?? 0));
+for (const s of unranked) assert.ok(lineFor(systemPrompt(pres.ar, `[[${s}]]`, []), s), `ar: named unranked ${s} gets a line`);
+
+// 6. The data sections carry the same links, scores and prices in the same order; only labels differ.
 const facts = (line: string) => line.match(/\[\[[a-z0-9-]+\]\]|\d+(?:\.\d+)?/g) ?? [];
 const head = (line: string) => line.split(" | ").slice(0, 5).join(" | ");
-rankEn.forEach((l, i) => assert.deepEqual(facts(rankAr[i]), facts(l), `ranking line ${i + 1} differs`));
-catEn.forEach((l, i) => assert.deepEqual(facts(head(catAr[i])), facts(head(l)), `catalog line ${i + 1} differs`));
-const all = (ls: string[]) => new Set(ls.flatMap((l) => facts(head(l))));
-const arFacts = all([...rankAr, ...catAr]);
-for (const f of all([...rankEn, ...catEn])) assert.ok(arFacts.has(f), `${f} is missing from the Arabic prompt`);
+for (const name of Object.keys(QUESTIONS)) {
+  const en = results.en[name];
+  const arP = results.ar[name];
+  // Rankings carry scores only at the richest detail, so compare links when the two differ.
+  const rank = (r: PromptResult) => lines(r.system, "Rankings (").slice(0, 7).map((l) => (en.detail.scores === arP.detail.scores ? facts(l) : l.match(/\[\[[a-z0-9-]+\]\]/g)));
+  assert.deepEqual(rank(arP), rank(en), `${name}: the rankings differ between English and Arabic`);
+  const enCat = catalogOf(en);
+  const arCat = catalogOf(arP);
+  const both = en.chosen.filter((s) => arP.chosen.includes(s));
+  assert.deepEqual(arP.chosen.filter((s) => both.includes(s)), both, `${name}: catalog order differs`);
+  for (const s of both) assert.deepEqual(facts(head(arCat.find((l) => l.startsWith(`[[${s}]] `))!)), facts(head(enCat.find((l) => l.startsWith(`[[${s}]] `))!)), `${name}: ${s} differs`);
+}
 
-// 6. The Arabic prompt has no English labels to copy into an answer. Only what this code writes is checked: the
+// 7. The Arabic prompt has no English labels to copy into an answer. Only what this code writes is checked: the
 // rankings (links taken out), each catalog line's price, screen, overall and area scores and its note labels,
 // and the example answer. Note text isn't (a note not yet translated stays in English by design).
 const labels = /\b(photo|photography|video|gaming|battery|work|productivity|travel|value|overall|best for|weakness|n\/a|no price|about|converted from|under|in|Trade-off)\b/i;
 const noLinks = (s: string) => s.replace(/\[\[[a-z0-9-]+\]\]/g, "");
-for (const p of [arP, built.fallback]) {
+for (const p of [...Object.values(results.ar), ...Object.values(results.fallback)]) {
   for (const l of lines(p.system, "Rankings (").slice(0, 7)) assert.doesNotMatch(noLinks(l), labels, `English label in Arabic ranking: ${l}`);
-  for (const l of lines(p.system, "Catalog (")) {
+  for (const l of catalogOf(p)) {
     const fields = l.split(" | ").slice(1);
     assert.doesNotMatch([...fields.slice(0, 4), ...fields.slice(4).map((f) => f.split(":")[0])].join(" | "), labels, `English label in Arabic catalog: ${l}`);
   }
-  const example = p.system.slice(p.system.indexOf("Example answer:") + 15, p.system.lastIndexOf("Rankings ("));
+  const example = p.system.slice(p.system.indexOf("Example answer:") + 15, p.system.indexOf("الفهرس ("));
   assert.doesNotMatch(noLinks(example), labels, "English in the Arabic example answer");
   assert.ok(example.trim().split("\n").at(-1)!.startsWith("المقابل:"), "the Arabic example ends with المقابل:");
 }
 
-// 7. Notes are whole sentences, only where the prompt says they are, and the example only shows what the catalog has.
-for (const [lang, p] of [["en", en], ["ar", arP]] as [Lang, typeof en][]) {
-  const cat = lines(p.system, "Catalog (");
-  const example = p.system.slice(p.system.indexOf("Example answer:"), p.system.lastIndexOf("Rankings ("));
-  for (const ph of phones) {
-    const line = cat.find((l) => l.startsWith(`[[${ph.identity.slug}]] `))!;
-    const weak = lang === "ar" ? ar[ph.identity.slug]?.weakness ?? ph.weaknesses[0] : ph.weaknesses[0];
-    const has = p.detail.weaknesses.has(ph.identity.slug);
-    assert.equal(line.endsWith(`: ${weak}`), has, `${lang} ${ph.identity.slug}: weakness ${has ? "missing or cut" : "not expected"}`);
+// 8. Notes are whole sentences, only where the prompt says they are, and the example only shows what the catalog has.
+for (const [k, rs] of Object.entries(results)) {
+  for (const [name, p] of Object.entries(rs)) {
+    const example = p.system.slice(p.system.indexOf("Example answer:"), p.system.lastIndexOf("Rankings ("));
+    for (const s of p.chosen) {
+      const ph = phones.find((x) => x.identity.slug === s)!;
+      const line = lineFor(p, s)!;
+      const weak = (k === "ar" && ar[s]?.weakness) || ph.weaknesses[0];
+      const has = p.detail.weaknesses.has(s) && !!weak;
+      assert.equal(line.endsWith(`: ${weak}`), has, `${k} ${name} ${s}: weakness ${has ? "missing or cut" : "not expected"}`);
+    }
+    if (!p.detail.bestFor) assert.ok(!example.includes("Best for") && !example.includes("الأفضل لـ"), `${k}: no best-for line in the example`);
+    if (!p.detail.weaknesses.size) assert.ok(!/weakness|\| ضعف:/.test(p.system.slice(p.system.lastIndexOf("Catalog ("))), `${k}: no weakness column`);
   }
-  if (!p.detail.bestFor) assert.ok(!example.includes("Best for") && !example.includes("الأفضل لـ"), `${lang}: no best-for line in the example`);
-  if (!p.detail.weaknesses.size) assert.ok(!/weakness|\| ضعف:/.test(p.system.slice(p.system.lastIndexOf("Catalog ("))), `${lang}: no weakness column`);
 }
 const missing = phones.filter((p) => !ar[p.identity.slug]?.bestFor || !ar[p.identity.slug]?.weakness).map((p) => p.identity.slug);
 if (missing.length) console.warn(`Advisor: no Arabic best-for or weakness yet for ${missing.join(", ")} (the English is used).`);
 
-// 8. Headroom: how many more phones (copies of the current ones) fit before notes start to go and before the
-// build would fail.
+// 9. Headroom: how many more phones (copies of the current ones) the costliest Arabic and English questions
+// still fit with. Each phone now costs only its index entry; the rankings stay at most 3 per area and range.
+const withCopies = (lang: Lang, n: number) => {
+  const extra = Array.from({ length: n }, (_, i) => {
+    const p: PhoneData = JSON.parse(JSON.stringify(list[i % list.length]));
+    p.identity.slug = `${p.identity.slug}-copy-${i}`;
+    return p;
+  });
+  const ar2 = { ...ar, ...Object.fromEntries(extra.map((p, i) => [p.identity.slug, ar[list[i % list.length].identity.slug]])) };
+  const pre = prepare([...list, ...extra], lang, ar2);
+  return systemPrompt(pre, costliest(pre).question, []);
+};
 const headroom = (lang: Lang) => {
-  let full = -1;
-  for (let n = 0; n <= 40; n++) {
-    const extra = Array.from({ length: n }, (_, i) => {
-      const p: PhoneData = JSON.parse(JSON.stringify(list[i % list.length]));
-      p.identity.slug = `${p.identity.slug}-copy-${i}`;
-      return p;
-    });
-    const ar2 = { ...ar, ...Object.fromEntries(extra.map((p, i) => [p.identity.slug, ar[list[i % list.length].identity.slug]])) };
-    const b = systemPrompt([...list, ...extra], lang, ar2);
-    if (full < 0 && b.detail.weaknesses.size < list.length + n) full = n;
-    if (!b.fits) return { full, fail: n };
+  let lo = 0;
+  let hi = 2000;
+  if (withCopies(lang, hi).fits) return `${hi}+`;
+  while (hi - lo > 10) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (withCopies(lang, mid).fits) lo = mid;
+    else hi = mid;
   }
-  return { full, fail: 41 };
+  return `about ${lo}`;
 };
 const room = { en: headroom("en"), ar: headroom("ar") };
 
-const show = (k: string, b: typeof en) =>
-  `${k} ~${b.tokens} tokens (largest request ~${worst(b.tokens)} of ${REQUEST_LIMIT}), weaknesses for ${b.detail.weaknesses.size}/${phones.length}` +
-  `${b.detail.bestFor ? " + best for" : ""}${b.detail.scores ? " + ranking scores" : ""}; all weaknesses kept for ${room[k as Lang].full - 1} more phones, fits for ${room[k as Lang].fail - 1} more`;
-console.log(`Advisor prompts OK (estimated): ${show("en", en)}; ${show("ar", arP)}.`);
+const show = (k: Lang) => {
+  const b = results[k].battery;
+  const c = results[k].costliest;
+  return (
+    `${k} ~${b.tokens} tokens for a plain question (${b.chosen.length}/${phones.length} catalog lines, weaknesses on ${b.chosen.filter((x) => b.detail.weaknesses.has(x)).length}${b.detail.bestFor ? " + best for" : ""}${b.detail.scores ? " + ranking scores" : ""}), ` +
+    `costliest ~${c.tokens} (largest request ~${worst(c.tokens)} of ${REQUEST_LIMIT}); fits ${room[k]} more phones`
+  );
+};
+console.log(`Advisor prompts OK (estimated): ${show("en")}; ${show("ar")}.`);

@@ -1,11 +1,13 @@
 // The advisor's system prompts, English and Arabic, and the size guarantees for a whole request.
 //
 // Kept free of Deno-only APIs (it only imports ./_lib/*) so scripts/test-advisor-prompt.ts runs it in Node;
-// index.ts only handles HTTP, rate limits and Groq. Both prompts carry the same rankings and catalog (the
-// same [[slug]] links, scores and prices, in the same order) and the same rules, in English. An Arabic
-// question gets Arabic labels and an Arabic example to copy, so its answer has no English "battery 9.6" or
-// "Trade-off" in it.
-import { registerMarket, scorePhone } from "./_lib/scoring.ts";
+// index.ts only handles HTTP, rate limits and Groq. Both prompts carry the same rankings and the same rules,
+// in English, and the same catalog policy: an index line names every phone on Basis, and catalog lines give
+// details only for the phones the question needs (the ones it names, the ones the rankings feature, and as
+// many of the rest as fit). That keeps the prompt inside Groq's free tier as the catalogue grows, where
+// sending every phone's full line would not. An Arabic question gets Arabic labels and an Arabic example to
+// copy, so its answer has no English "battery 9.6" or "Trade-off" in it.
+import { registerMarket, scorePhone, type PhoneScore } from "./_lib/scoring.ts";
 import type { PhoneData, PriorityId } from "./_lib/types.ts";
 
 export type Lang = "en" | "ar";
@@ -26,8 +28,7 @@ export const MAX_HISTORY = 6;
 export const MAX_HISTORY_CHARS = 1500;
 // All history together, so a long conversation can't push a request past the limit. Counted in tokens,
 // since Arabic costs more per character than English. Enough for the last question and answer (an Arabic
-// pair of a few lines is about 250); each extra phone costs the Arabic prompt about 80, so lowering this
-// buys catalogue room.
+// pair of a few lines is about 250).
 export const MAX_HISTORY_TOKENS = 400;
 // The chat format's own tokens: gpt-oss's built-in system header (about 50: date, reasoning level, channels)
 // and a few markers around each message (about 4), with room to spare.
@@ -140,28 +141,146 @@ const priceOf = (p: PhoneData, lang: Lang) => {
  */
 export type Detail = { bestFor: boolean; weaknesses: Set<string>; scores: boolean };
 
-/** One compact line per phone (kept small to fit the free tier). The [[link]] shows the name, so it isn't repeated. */
-function digest(p: PhoneData, detail: Detail, lang: Lang, ar: ArabicText) {
-  const s = scorePhone(p);
-  const L = LABEL[lang];
-  // Arabic notes come from the site's translations; one not yet translated stays in English.
-  const t = ar[p.identity.slug] ?? {};
-  const bestFor = (lang === "ar" && t.bestFor) || p.verdict.bestFor[0];
-  const weakness = (lang === "ar" && t.weakness) || p.weaknesses[0];
-  const extra =
-    (detail.bestFor && bestFor ? ` | ${L.bestFor}: ${bestFor}` : "") +
-    (detail.weaknesses.has(p.identity.slug) && weakness ? ` | ${L.weakness}: ${weakness}` : "");
-  // "~" marks a score resting on fewer than 3 evidenced factors (lib/scoring.ts "thin"): the site labels it "based on N of M factors".
-  const areas = AREAS.map((id) => `${SHORT[lang][id]} ${s.groups[id].thin ? "~" : ""}${s.groups[id].confident?.toFixed(1) ?? L.na}`).join(L.sep);
-  return `[[${p.identity.slug}]] | ${priceOf(p, lang)} | ${parseFloat(p.identity.displaySize)} | ${L.overall} ${s.overall ?? L.na} | ${areas}${extra}`;
+// ---- Finding the phones a question names.
+// Phones are named three ways: an explicit [[slug]] (what past answers use, so follow-ups resolve), the model
+// name in any case ("Pixel 10 Pro", "galaxy z flip 8", "Redmi Note 15 Pro+"), and common Arabic spellings
+// ("آيفون ١٨ برو ماكس", "جالكسي اس ٢٦"). Matching is deliberately generous — a few extra phones cost a few
+// lines, a missed one costs the answer — and capped at MAX_MENTIONED.
+export const MAX_MENTIONED = 6;
+
+const SLUG_LINK = /\[\[([a-z0-9][a-z0-9-]*)\]\]/g;
+// Arabic-Indic (٠-٩) and Extended Arabic-Indic (۰-۹) digits become Western ones before matching.
+const AR_DIGITS = /[٠-٩۰-۹]/g;
+// Arabic words for brands, model tiers and "note"/"s" that users type instead of the Latin name. Longer
+// phrases come first so "ون بلس" is read as oneplus before "بلس" is read as plus. Matching is on word
+// boundaries, so "برو" inside another word never counts.
+const AR_TERMS: [string, string][] = [
+  ["ون بلس", "oneplus"],
+  ["ونبلس", "oneplus"],
+  ["أيفون", "iphone"],
+  ["ايفون", "iphone"],
+  ["آيفون", "iphone"],
+  ["جالكسي", "galaxy"],
+  ["سامسونج", "samsung"],
+  ["بكسل", "pixel"],
+  ["شاومي", "xiaomi"],
+  ["ريدمي", "redmi"],
+  ["انفنكس", "infinix"],
+  ["تكنو", "tecno"],
+  ["اوبو", "oppo"],
+  ["فيفو", "vivo"],
+  ["هونر", "honor"],
+  ["ريلمي", "realme"],
+  ["موتورولا", "motorola"],
+  ["نوكيا", "nokia"],
+  ["سوني", "sony"],
+  ["نوت", "note"],
+  ["اس", "s"],
+  ["برو", "pro"],
+  ["الترا", "ultra"],
+  ["ماكس", "max"],
+  ["بلس", "plus"],
+  ["ميني", "mini"],
+];
+const AR_RES = AR_TERMS.map(
+  ([term, latin]) =>
+    [new RegExp(`(?<![\\p{Script=Arabic}])${term}(?![\\p{Script=Arabic}])`, "gu"), ` ${latin} `] as const,
+);
+
+/**
+ * The text as one run of lowercase letters and digits, with Arabic spellings and digits translated and "+" read
+ * as "plus", plus where its words start and end, so a name only matches whole words ("10a" never matches
+ * inside "under 10 and").
+ */
+function matchStream(text: string) {
+  let s = text.replace(AR_DIGITS, (c) => String(c.charCodeAt(0) & 15)).replace(/\+/g, " plus ");
+  for (const [re, latin] of AR_RES) s = s.replace(re, latin);
+  const words = s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const starts = new Set<number>();
+  const ends = new Set<number>();
+  let at = 0;
+  for (const w of words) {
+    starts.add(at);
+    at += w.length;
+    ends.add(at);
+  }
+  return { stream: words.join(""), starts, ends };
 }
+
+/** Where `key` first appears in the stream as whole words, or -1. */
+function findWhole({ stream, starts, ends }: ReturnType<typeof matchStream>, key: string) {
+  for (let pos = stream.indexOf(key); pos !== -1; pos = stream.indexOf(key, pos + 1))
+    if (starts.has(pos) && ends.has(pos + key.length)) return pos;
+  return -1;
+}
+
+/**
+ * The phones the question or its history names, in order of mention (the question first, then the most
+ * recent history back), capped at MAX_MENTIONED. [[slug]] links count directly; names are matched against
+ * each slug's letters-and-digits form (and the form without the brand), so "Pixel 10 Pro XL" also catches
+ * "pixel-10-pro" — the longer match wins and the shorter inside it is dropped.
+ */
+function mentionedPhones(pre: Prepared, question: string, history: Message[]): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  const texts = [question, ...[...history].reverse().map((m) => m.content)];
+  for (const text of texts) {
+    if (!text) continue;
+    const ordered: string[] = [];
+    for (const m of text.matchAll(SLUG_LINK)) if (pre.segs.has(m[1]) && !ordered.includes(m[1])) ordered.push(m[1]);
+    // Name matches in the reduced stream (links taken out), each slug at its longest key found.
+    const ms = matchStream(text.replace(SLUG_LINK, " "));
+    const spans: { slug: string; pos: number; len: number }[] = [];
+    for (const [slug, keys] of pre.keys) {
+      let best: { slug: string; pos: number; len: number } | null = null;
+      for (const key of keys) {
+        const pos = findWhole(ms, key);
+        if (pos !== -1 && (!best || key.length > best.len)) best = { slug, pos, len: key.length };
+      }
+      if (best) spans.push(best);
+    }
+    // Drop a match sitting entirely inside a longer one ("pixel 10 pro" inside "pixel 10 pro xl").
+    const named = spans
+      .filter((a) => !spans.some((b) => b.slug !== a.slug && b.pos <= a.pos && b.pos + b.len >= a.pos + a.len && b.len > a.len))
+      .sort((a, b) => a.pos - b.pos || b.len - a.len);
+    for (const { slug } of named) if (!ordered.includes(slug)) ordered.push(slug);
+    for (const slug of ordered) {
+      if (seen.has(slug)) continue;
+      seen.add(slug);
+      out.push(slug);
+      if (out.length >= MAX_MENTIONED) return out;
+    }
+  }
+  return out;
+}
+
+/**
+ * Everything the prompt needs that doesn't depend on the question, built once per fetched catalogue (index.ts
+ * caches it per language for 10 minutes). The catalog lines themselves are assembled per request in
+ * systemPrompt(), which is what keeps the prompt inside the token budget as phones are added.
+ */
+export type Prepared = {
+  lang: Lang;
+  total: number;
+  /** One line naming every phone on Basis as [[slug]], so any phone can be linked even without a catalog line. */
+  index: string;
+  rankings: { scores: string; plain: string };
+  /** Per phone: the fixed head of its catalog line and its two optional notes, each with the leading " | ". */
+  segs: Map<string, { head: string; best: string; weak: string }>;
+  /** Every phone by slug, most-ranked first (ties by slug); phones in no ranking last, in slug order. */
+  priority: string[];
+  rankCount: Map<string, number>;
+  /** Phones that are #1 in at least one ranking range: the model may call them "best", so they must have a line. */
+  firsts: ReadonlySet<string>;
+  /** Each slug's letters-and-digits forms (with and without the brand), for finding phone names in questions. */
+  keys: ReadonlyMap<string, string[]>;
+};
 
 /**
  * Rankings are worked out here, not by the model: per area and price range, the top phones by solid
  * (neither provisional nor thin) score, best first. Scores come from the same code the site uses.
  */
-function ranked(phones: PhoneData[]) {
-  const scored = phones.map((p) => ({ p, s: scorePhone(p) }));
+function ranked(scored: { p: PhoneData; s: PhoneScore }[]) {
   return AREAS.map((id) => {
     const rows = scored
       .filter(({ s }) => s.groups[id].solid !== null)
@@ -180,48 +299,189 @@ function rankings(table: ReturnType<typeof ranked>, lang: Lang, scores: boolean)
     .join("\n");
 }
 
+/** One phone's catalog line in three pieces: the always-present head and the two optional notes. */
+function segments(p: PhoneData, s: PhoneScore, lang: Lang, ar: ArabicText) {
+  const L = LABEL[lang];
+  // Arabic notes come from the site's translations; one not yet translated stays in English.
+  const t = ar[p.identity.slug] ?? {};
+  const bestFor = (lang === "ar" && t.bestFor) || p.verdict.bestFor[0];
+  const weakness = (lang === "ar" && t.weakness) || p.weaknesses[0];
+  // "~" marks a score resting on fewer than 3 evidenced factors (lib/scoring.ts "thin"): the site labels it "based on N of M factors".
+  const areas = AREAS.map((id) => `${SHORT[lang][id]} ${s.groups[id].thin ? "~" : ""}${s.groups[id].confident?.toFixed(1) ?? L.na}`).join(L.sep);
+  return {
+    head: `[[${p.identity.slug}]] | ${priceOf(p, lang)} | ${parseFloat(p.identity.displaySize)} | ${L.overall} ${s.overall ?? L.na} | ${areas}`,
+    best: bestFor ? ` | ${L.bestFor}: ${bestFor}` : "",
+    weak: weakness ? ` | ${L.weakness}: ${weakness}` : "",
+  };
+}
+
 /**
- * The system prompt for one language, kept within PROMPT_BUDGET. As the catalogue grows, ranking scores go
- * first, then "best for" notes; then weaknesses are left out one phone at a time, starting with phones that appear in no ranking
- * (the ones least likely to be recommended), since every answer's last line restates the weakness.
+ * A slug's match keys: all of it ("galaxys26ultra"), and without the brand ("s26ultra", "reno16", "zflip8")
+ * when that still has a letter and a digit, so "S26 Ultra" or "Reno 16" match but a bare "17" or "pro" never does.
  */
-export function systemPrompt(list: PhoneData[], lang: Lang, ar: ArabicText = {}) {
+function nameKeys(slug: string) {
+  const full = slug.replace(/[^a-z0-9]/g, "");
+  const rest = slug.split("-").slice(1).join("");
+  return /[a-z]/.test(rest) && /\d/.test(rest) && rest.length >= 3 ? [full, rest] : [full];
+}
+
+export function prepare(list: PhoneData[], lang: Lang, ar: ArabicText = {}): Prepared {
   const phones = [...list].sort((a, b) => a.identity.slug.localeCompare(b.identity.slug));
   // Value is judged against the whole catalogue (lib/scoring.ts), so register it before any phone is scored.
   registerMarket(phones);
-  const table = ranked(phones);
-  const seen = new Map<string, number>();
-  for (const { parts } of table) for (const { top } of parts) for (const { slug } of top) seen.set(slug, (seen.get(slug) ?? 0) + 1);
-  // Most-ranked first; ties in slug order, so the choice is stable.
-  const keep = phones.map((p) => p.identity.slug).sort((a, b) => (seen.get(b) ?? 0) - (seen.get(a) ?? 0) || a.localeCompare(b));
-  const make = (detail: Detail) => {
-    const system = build(phones, rankings(table, lang, detail.scores), phones.map((p) => digest(p, detail, lang, ar)).join("\n"), lang, detail);
-    return { system, detail, tokens: estimateTokens(system) };
+  const scored = phones.map((p) => ({ p, s: scorePhone(p) }));
+  const table = ranked(scored);
+  const rankCount = new Map<string, number>();
+  const firsts = new Set<string>();
+  for (const { parts } of table)
+    for (const { top } of parts)
+      top.forEach(({ slug }, i) => {
+        rankCount.set(slug, (rankCount.get(slug) ?? 0) + 1);
+        if (i === 0) firsts.add(slug);
+      });
+  const priority = phones
+    .map((p) => p.identity.slug)
+    .sort((a, b) => (rankCount.get(b) ?? 0) - (rankCount.get(a) ?? 0) || a.localeCompare(b));
+  const indexSlugs = phones.map((p) => `[[${p.identity.slug}]]`).join(" ");
+  return {
+    lang,
+    total: phones.length,
+    index: `${lang === "ar" ? "الفهرس" : "Index"} (${lang === "ar" ? "كل هواتف Basis" : "every phone on Basis"}): ${indexSlugs}`,
+    rankings: { scores: rankings(table, lang, true), plain: rankings(table, lang, false) },
+    segs: new Map(scored.map(({ p, s }) => [p.identity.slug, segments(p, s, lang, ar)])),
+    priority,
+    rankCount,
+    firsts,
+    keys: new Map(phones.map((p) => [p.identity.slug, nameKeys(p.identity.slug)])),
   };
-  const all = new Set(keep);
-  // Richest first; what is given up first is what matters least: ranking scores, then "best for", then weaknesses.
+}
+
+export type PromptResult = {
+  system: string;
+  tokens: number;
+  fits: boolean;
+  detail: Detail;
+  /** The phones that got a catalog line, in catalog order. */
+  chosen: string[];
+  /** The phones the question or history named (capped at MAX_MENTIONED). */
+  mentioned: string[];
+};
+
+/**
+ * The system prompt for one question. Catalog lines go in priority order: phones the question or history
+ * names, then every phone in the rankings (most-ranked first), then the rest while they fit. The fit ladder
+ * is the old one — ranking scores go first, then "best for", then weaknesses (mentioned phones keep theirs
+ * longest) — but it now only has to fit the phones that must have lines; the rest fill what room is left.
+ */
+export function systemPrompt(pre: Prepared, question = "", history: Message[] = []): PromptResult {
+  const mentioned = mentionedPhones(pre, question, history);
+  const mset = new Set(mentioned);
+  // Catalog order: mentioned phones first (in mention order), then pre.priority (ranked, then the rest).
+  const order = [...mentioned, ...pre.priority.filter((s) => !mset.has(s))];
+  const rankedSet = new Set(pre.priority.filter((s) => (pre.rankCount.get(s) ?? 0) > 0));
+  // Phones that must have a line: the mentioned ones and every ranked phone. Phones #1 in a ranking are
+  // protected even from the last-resort trim, since the model may call them "best".
+  const must = new Set([...mentioned, ...rankedSet]);
+  const mustOrdered = order.filter((s) => must.has(s));
+  const weakAll = new Set(pre.segs.keys());
+
+  const seg = (slug: string, bestFor: boolean, weakOn: boolean) => {
+    const g = pre.segs.get(slug)!;
+    return g.head + (bestFor ? g.best : "") + (weakOn ? g.weak : "");
+  };
+  const lineOf = (slug: string, d: Detail) => seg(slug, d.bestFor, d.weaknesses.has(slug));
+  const render = (d: Detail, catalog: string) => build(pre, d, catalog, d.scores ? pre.rankings.scores : pre.rankings.plain);
+  const headTok = (d: Detail) => estimateTokens(render(d, ""));
+
+  // Chosen lines for a detail level: every must phone, then the rest in priority order while they fit.
+  // Tokens are additive here — the catalog is the last section and lines join with "\n", which the estimate
+  // always counts as its own run — so the running total is exact.
+  const assemble = (d: Detail, ord: string[], mst: Set<string>) => {
+    const catalog: string[] = [];
+    const inCat = new Set<string>();
+    let tok = headTok(d);
+    const add = (slug: string, force: boolean) => {
+      if (inCat.has(slug)) return true;
+      const line = lineOf(slug, d);
+      const cost = estimateTokens(line) + (catalog.length ? 1 : 0);
+      if (!force && tok + cost > PROMPT_BUDGET) return false;
+      catalog.push(line);
+      inCat.add(slug);
+      tok += cost;
+      return true;
+    };
+    for (const s of ord) if (mst.has(s)) add(s, true);
+    for (const s of ord) if (!mst.has(s) && !add(s, false)) break;
+    const system = render(d, catalog.join("\n"));
+    const tokens = estimateTokens(system);
+    return { system, tokens, fits: tokens <= PROMPT_BUDGET, detail: d, chosen: ord.filter((s) => inCat.has(s)) };
+  };
+
+  // What the must phones alone cost at a detail level (the catalog is just their lines).
+  const mustTok = (d: Detail) => {
+    let n = headTok(d) + Math.max(0, mustOrdered.length - 1);
+    for (const s of mustOrdered) n += estimateTokens(lineOf(s, d));
+    return n;
+  };
+
+  // Richest first; detail is only given up when the phones that must have lines don't fit.
   const ladder: Detail[] = [
-    { bestFor: true, weaknesses: all, scores: true },
-    { bestFor: true, weaknesses: all, scores: false },
-    { bestFor: false, weaknesses: all, scores: false },
+    { bestFor: true, weaknesses: weakAll, scores: true },
+    { bestFor: true, weaknesses: weakAll, scores: false },
+    { bestFor: false, weaknesses: weakAll, scores: false },
   ];
-  let best = make(ladder[0]);
-  for (const d of ladder.slice(1)) if (best.tokens > PROMPT_BUDGET) best = make(d);
-  if (best.tokens > PROMPT_BUDGET) {
-    // The most weaknesses that fit (the size grows with each one kept, so a binary search finds it).
-    let lo = 0;
-    let hi = keep.length - 1;
-    best = make({ bestFor: false, weaknesses: new Set(), scores: false });
-    while (lo < hi) {
-      const mid = Math.ceil((lo + hi) / 2);
-      const tryIt = make({ bestFor: false, weaknesses: new Set(keep.slice(0, mid)), scores: false });
-      if (tryIt.tokens <= PROMPT_BUDGET) {
-        lo = mid;
-        best = tryIt;
-      } else hi = mid - 1;
+  for (const d of ladder) {
+    if (mustTok(d) <= PROMPT_BUDGET) {
+      const r = assemble(d, order, must);
+      return { ...r, mentioned };
     }
   }
-  return { ...best, fits: best.tokens <= PROMPT_BUDGET };
+
+  // Last resort: no ranking scores, no "best for", and weaknesses kept for the longest prefix of the
+  // priority order that still fits the must phones — mentioned phones are first in that order, so they
+  // keep theirs longest. If even bare lines don't fit, the lowest-ranked non-essential phones lose theirs.
+  const M = mustOrdered.length;
+  const base = mustOrdered.map((slug) => {
+    const g = pre.segs.get(slug)!;
+    return { slug, head: estimateTokens(g.head), extra: estimateTokens(g.head + g.weak) - estimateTokens(g.head) };
+  });
+  const headNoWeak = headTok({ bestFor: false, weaknesses: new Set(), scores: false });
+  const headWeak = headTok({ bestFor: false, weaknesses: weakAll, scores: false });
+  const baseSum = base.reduce((n, b) => n + b.head, 0);
+  const seps = Math.max(0, M - 1);
+  // cost(k): must phones in order positions < k also carry their weakness note.
+  let cum = 0;
+  let bestK = -1;
+  for (let k = 0; k <= M; k++) {
+    const cost = (k > 0 ? headWeak : headNoWeak) + seps + baseSum + cum;
+    if (cost > PROMPT_BUDGET) break;
+    bestK = k;
+    cum += base[k]?.extra ?? 0;
+  }
+  let ord2 = order;
+  let mst2 = must;
+  let mo2 = mustOrdered;
+  let sum2 = baseSum;
+  if (bestK < 0) {
+    // Even with no weaknesses the must phones are too many: drop the lowest-ranked ones that aren't
+    // mentioned or first in a ranking, until the rest fit.
+    const safe = new Set([...mentioned, ...pre.firsts]);
+    const rankOf = (s: string) => pre.rankCount.get(s) ?? 0;
+    const trimmable = mo2.filter((s) => !safe.has(s)).sort((a, b) => rankOf(a) - rankOf(b) || b.localeCompare(a));
+    const baseOf = new Map(base.map((b) => [b.slug, b.head]));
+    for (const slug of trimmable) {
+      if (headNoWeak + Math.max(0, mo2.length - 1) + sum2 <= PROMPT_BUDGET) break;
+      mo2 = mo2.filter((s) => s !== slug);
+      sum2 -= baseOf.get(slug) ?? 0;
+      ord2 = ord2.filter((s) => s !== slug);
+      mst2 = new Set([...mst2].filter((s) => s !== slug));
+    }
+    bestK = 0;
+  }
+  const weakSet = new Set(ord2.slice(0, bestK));
+  const d: Detail = { bestFor: false, weaknesses: weakSet, scores: false };
+  const r = assemble(d, ord2, mst2);
+  return { ...r, mentioned };
 }
 
 // The example answer the model copies the shape of. It only shows notes the catalog carries, so the model
@@ -240,7 +500,8 @@ ${d.bestFor ? "- الأفضل لـ: الأيام الطويلة بعيدًا ع�
 ${d.weaknesses.size ? "المقابل: يسخن تحت ضغط الألعاب الثقيلة." : "المقابل: نقاط ضعفه غير مذكورة هنا؛ راجع صفحته على Basis."}`;
 }
 
-function build(phones: PhoneData[], rankingLines: string, catalog: string, lang: Lang, d: Detail) {
+function build(pre: Prepared, d: Detail, catalog: string, rankingLines: string) {
+  const lang = pre.lang;
   const L = LABEL[lang];
   const q = (s: string) => `"${s}"`;
   const areas = AREAS.map((id) => SHORT[lang][id]).join(", ");
@@ -252,22 +513,24 @@ function build(phones: PhoneData[], rankingLines: string, catalog: string, lang:
   return `You are the Basis phone advisor. Answer ONLY from the rankings and catalog below.
 
 Rules:
-- Recommend only catalog phones, and use only facts written here: never add specs, tests, prices or features from memory.
+- Recommend only phones that have a catalog line, and use only facts written here: never add specs, tests, prices or features from memory.
 - Rankings give, per area and launch-price range, the top phones best first. Use the range that fits the budget (or the best overall if none). A phone absent from an area's ranking has too little evidence there or isn't top of its range: never recommend it for that area. If nothing fits, say so and name the closest ranked option.
 - Catalog lines give each phone's area scores (${areas}) out of 10, measured against the best phones on the market, so cheap phones score low; still recommend the best that fits. ${q(L.na)} means too little evidence: say not measured, not weak. "~" marks a score from under 3 factors: say it is thinly evidenced. ${SHORT[lang].value} 5 is fair for the price, higher is more than its price usually buys.
 - Say a phone is the best, highest or top ONLY if it is FIRST in that area's ranking for the budget; otherwise say it is among the top three there. Quote scores only as written on its catalog line; never work out or compare numbers yourself. If a question mixes two areas (e.g. value and battery), prefer phones in BOTH rankings and say so.
 - Prices are US launch prices in dollars. ${q(L.noPrice)}: no official launch price, so it can't be checked against a budget. ${q(`${L.about} $X (${L.from} GBP)`)}: an official non-US price converted, including local taxes. Local shop prices differ.
 - Name a phone only by copying its [[link]] exactly, e.g. [[pixel-10-pro]]; the link shows the name, so don't write the name or the word "link".
-- For a phone not in the catalog, say Basis hasn't analysed it yet and offer the closest catalog phone. For questions not about phones, say you only help with phones Basis has analysed.
+- The index lists every phone on Basis; catalog lines carry details only for the phones this answer needs. For a phone in the index without a catalog line, link it with its [[slug]] and say Basis has analysed it but its details are not in this answer. For a phone missing from the index, say Basis hasn't analysed it yet and offer the closest catalog phone. For questions not about phones, say you only help with phones Basis has analysed.
 - Format: one short answer sentence, 2–4 lines starting "- ", then one line starting ${q(L.tradeOff)} that restates the phone's listed weakness (if its line shows none, say its weaknesses aren't listed here and to see its page on Basis; never imply it has none). Never state a weakness the catalog doesn't. Plain text: no bold, asterisks, headings or tables.
 ${language}
 
 Example answer:
 ${example(lang, d)}
 
+${pre.index}
+
 Rankings (best first in each launch-price range):
 ${rankingLines}
 
-Catalog (${phones.length} phones: ${fields.join(" | ")}):
+Catalog (${pre.total} phones on Basis; lines for the ones this question needs: ${fields.join(" | ")}):
 ${catalog}`;
 }
