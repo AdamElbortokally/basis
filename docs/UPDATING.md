@@ -35,6 +35,10 @@ Scores move whenever evidence or the method changes, so every move is logged wit
 - **Options:** `--date YYYY-MM-DD` (default: today, UTC). Entries are append-only; never edit the figures in them.
 - **History:** entries up to 25 October 2026 were rebuilt from the git history by `scripts/changelog-backfill.ts` (one-off; needs the full history). Its evidence entries are re-scored on the current rubric; its method entries use each version's own scoring code just before and after the change.
 
+## Warranty and local buying facts
+
+Warranty pages change rarely but without notice. When reviewing a brand, re-open its warranty pages in `data/warranty.ts` and update `checked`; when reviewing a phone, re-open the country pages in `data/local-buy.ts`. If a page no longer states a fact, remove it (it becomes Data pending) rather than keeping an old figure.
+
 ## Doing it by hand
 
 `npm run new-phone -- "Brand" "Model"`, fill it in, rename, `npm run changelog`, build. See `ADDING-A-PHONE.md`.
@@ -52,3 +56,10 @@ The public name is **Basis Phones**, because plain "Basis" is also a cordless of
 ### IndexNow (Bing, Yandex, DuckDuckGo)
 
 Google ignores IndexNow; it learns from the sitemap in Search Console. For the others, `npm run indexnow` (or the manual **IndexNow ping** workflow in the Actions tab) sends every URL in the live sitemap to `api.indexnow.org`. It is opt-in, is not part of `npm run build`, sends only public page addresses, and never fails (problems are printed, exit code stays 0). Run it after a deploy that added or changed pages. The key file `public/<key>.txt` is public on purpose, like the Search Console token; don't delete it. Also add the site once in **Bing Webmaster Tools** (it can import from Search Console).
+
+## EU energy label (data/eu-label.ts)
+
+Display only, never scored. Open the phone's record in EPREL's normal website (https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669, search by "Model identifier" or "Brand or trademark"), confirm the model identifier is this exact phone from an official brand page (Samsung: the model code on its EU buy page; Apple: https://support.apple.com/en-us/108044, the "other countries and regions" number), and copy only the figures the record shows. Class letters are images on the list card; the detail page gives the endurance, cycles, falls, IP, update years and repair index. The card shows nothing for phones without an entry. Pixel records in EPREL carry only codes (e.g. G4HCD) with no product names, so Pixels wait for an official Google page that maps them.
+## Easy picks (/easy/)
+
+`lib/easy.ts` lists a phone when all three hold: its brand has an entry in `data/easy-modes.ts` (an official help page, opened, that documents a simplified mode), `software-support-years` is evidenced at 5 years or more, and its battery group is solid and at least the market median. Nothing is typed by hand: picks change as evidence changes. Validate checks every entry (`checkEasyModes`). Opened 2026-12-15: Samsung Easy mode, Google Simple View, Honor Simple mode, Apple Assistive Access. Other brands (Xiaomi, OPPO, realme, vivo, Motorola, Nothing, Infinix, Tecno) have no entry yet, so the page says Basis has not opened their page yet; add one only after opening the brand's own page.
