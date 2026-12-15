@@ -38,6 +38,7 @@ import { compareUrl, featuredPairs, formatDate, formatMonth, fullName, getPhone,
 import { COUNTRIES, MARKETS, MAX_PRICE_AGE_DAYS, listingText, localPrices, money, officialListing, priceDrop, priceVerdict, rateFor, VERDICT_DAYS } from "../lib/prices.ts";
 import { availabilityOf, availabilityText } from "../lib/availability.ts";
 import { sellerLinks } from "../data/sellers.ts";
+import { EuLabelCard } from "../components/EuLabelCard.tsx";
 import { rich } from "../lib/rich.tsx";
 import { MIN_COVERAGE, classOf, classStanding, scorePhone } from "../lib/scoring.ts";
 import { SITE } from "../lib/site.ts";
@@ -532,6 +533,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 )}
                 <small>{T("Full-market scores, like comparisons. A phone only counts as a match within 0.3 points, and areas scored on too few factors are left out. What you'd give up lists counted specs only.")}</small>
               </article>
+              <EuLabelCard phone={p} locale={locale} />
             </div>
           </div>
         </section>

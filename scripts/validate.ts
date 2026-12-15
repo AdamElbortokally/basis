@@ -23,6 +23,8 @@ import { checkAvailability } from "../lib/availability.ts";
 import { LOCAL_BUY } from "../data/local-buy.ts";
 import { WARRANTY } from "../data/warranty.ts";
 import { checkLocalBuy, checkWarranty } from "../lib/local-buy.ts";
+import { EU_LABELS } from "../data/eu-label.ts";
+import { checkEuLabel } from "../lib/eu-label.ts";
 
 /** Currencies pegged to the dollar, and the peg. */
 const PEGS: Record<string, number> = { SAR: 3.75, AED: 3.6725, QAR: 3.64 };
@@ -450,6 +452,8 @@ for (const m of checkAvailability(AVAILABILITY, phones.map((p) => p.identity.slu
 // Local buying card (data/warranty.ts, data/local-buy.ts): official pages only, dated, well-formed.
 for (const m of checkWarranty(WARRANTY, [...new Set(phones.map((p) => p.identity.brand))], today)) err("warranty", m);
 for (const m of checkLocalBuy(LOCAL_BUY, phones.map((p) => p.identity.slug), today)) err("local-buy", m);
+// EU energy label (data/eu-label.ts): EPREL records only, manufacturer-declared, display only.
+for (const m of checkEuLabel(EU_LABELS, phones.map((p) => p.identity.slug), today)) err("eu-label", m);
 
 // glossary
 for (const g of glossary) {

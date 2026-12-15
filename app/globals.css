@@ -1086,3 +1086,9 @@ html:not(.js) .sort-strip{display:none}
 .price-chart .pc-range{color:var(--ink)}
 .price-chart .pc-note{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
 [dir="rtl"] .price-chart svg{transform:scaleX(-1)}
+
+/* EU energy label card on phone pages (components/EuLabelCard.tsx): manufacturer-declared, display only */
+.eu-label-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 20px;margin:10px 0 12px}
+.eu-label-grid div{border-top:1px solid var(--line);padding-top:8px}
+.eu-label-grid dt{font-size:12px;color:var(--muted)}
+.eu-label-grid dd{margin:2px 0 0;font-family:var(--serif);font-size:17px;color:var(--ink)}
