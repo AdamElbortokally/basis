@@ -57,6 +57,7 @@ export const FOOTER_NAV = [
   { href: "/find-my-phone/", label: "Find my phone" },
   ...ASK,
   { href: "/upgrade/", label: "Upgrade check" },
+  { href: "/easy/", label: "Easy picks" },
   { href: "/translate/", label: "Spec translator" },
   { href: "/evidence/", label: "Evidence ledger" },
   { href: "/changes/", label: "What changed" },

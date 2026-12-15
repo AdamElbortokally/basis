@@ -52,3 +52,7 @@ The public name is **Basis Phones**, because plain "Basis" is also a cordless of
 ### IndexNow (Bing, Yandex, DuckDuckGo)
 
 Google ignores IndexNow; it learns from the sitemap in Search Console. For the others, `npm run indexnow` (or the manual **IndexNow ping** workflow in the Actions tab) sends every URL in the live sitemap to `api.indexnow.org`. It is opt-in, is not part of `npm run build`, sends only public page addresses, and never fails (problems are printed, exit code stays 0). Run it after a deploy that added or changed pages. The key file `public/<key>.txt` is public on purpose, like the Search Console token; don't delete it. Also add the site once in **Bing Webmaster Tools** (it can import from Search Console).
+
+## Easy picks (/easy/)
+
+`lib/easy.ts` lists a phone when all three hold: its brand has an entry in `data/easy-modes.ts` (an official help page, opened, that documents a simplified mode), `software-support-years` is evidenced at 5 years or more, and its battery group is solid and at least the market median. Nothing is typed by hand: picks change as evidence changes. Validate checks every entry (`checkEasyModes`). Opened 2026-12-15: Samsung Easy mode, Google Simple View, Honor Simple mode, Apple Assistive Access. Other brands (Xiaomi, OPPO, realme, vivo, Motorola, Nothing, Infinix, Tecno) have no entry yet, so the page says Basis has not opened their page yet; add one only after opening the brand's own page.

@@ -15,4 +15,29 @@ export interface EasyMode {
 }
 
 /** Keyed by identity.brand, exactly as written in data/phones. */
-export const EASY_MODES: Record<string, EasyMode> = {};
+export const EASY_MODES: Record<string, EasyMode> = {
+  Apple: {
+    name: "Assistive Access",
+    url: "https://support.apple.com/en-eg/guide/assistive-access-iphone/welcome/ios",
+    checked: "2026-12-15",
+    note: "Apple's Assistive Access User Guide for iPhone: a simplified interface a trusted supporter can set up.",
+  },
+  Google: {
+    name: "Simple View",
+    url: "https://support.google.com/pixelphone/answer/15683160",
+    checked: "2026-12-15",
+    note: "Pixel Phone Help: larger text and icons, simplified home screen, 3-button navigation; Settings > Accessibility > Simple View.",
+  },
+  Honor: {
+    name: "Simple mode",
+    url: "https://www.honor.com/uk/support/content/en-us15887778/",
+    checked: "2026-12-15",
+    note: "HONOR support: Settings > System & updates > Simple mode; larger icons and fonts, louder volume.",
+  },
+  Samsung: {
+    name: "Easy mode",
+    url: "https://www.samsung.com/ae/support/mobile-devices/using-easy-mode-on-my-samsung-phone/",
+    checked: "2026-12-15",
+    note: "Samsung Gulf support (last updated 2026-06-24): enlarges icons, fonts and spacing on Galaxy phones.",
+  },
+};

@@ -72,6 +72,7 @@ export const FEATURES: Feature[] = [
   { id: "vs", group: "find", name: msg("Popular comparisons"), blurb: msg("Ready-made head-to-heads, grouped by the question you are asking."), href: "/vs/", added: "2026-11-04" },
   { id: "phones", group: "find", name: msg("Phone library"), blurb: msg("Browse every researched phone and sort the list by score, price or newest."), href: "/phones/", added: "2026-11-04" },
   { id: "shortlist", group: "find", name: msg("Shortlist"), blurb: msg("Save phones with one tap and see them side by side. Kept in this browser only."), href: "/shortlist/", added: "2026-11-04" },
+  { id: "easy", group: "find", name: msg("Easy picks"), blurb: msg("Phones for a parent or a first-time buyer: a simplified mode, long updates and good battery life, all evidenced."), href: "/easy/", added: "2026-12-15" },
   { id: "upgrade", group: "find", name: msg("Upgrade check"), blurb: msg("Pick your phone and a new one to see what you gain and what you give up."), href: "/upgrade/" },
 
   // UNDERSTAND
