@@ -1092,3 +1092,10 @@ html:not(.js) .sort-strip{display:none}
 .eu-label-grid div{border-top:1px solid var(--line);padding-top:8px}
 .eu-label-grid dt{font-size:12px;color:var(--muted)}
 .eu-label-grid dd{margin:2px 0 0;font-family:var(--serif);font-size:17px;color:var(--ink)}
+/* Easy picks (/easy/) */
+.easy-criteria{margin:18px 0 0;padding-inline-start:22px;display:grid;gap:6px;max-width:68ch}
+.easy-list{list-style:none;padding:0;margin:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.easy-why{list-style:none;padding:10px 2px 0;margin:0;display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.easy-miss h3{font-size:16px;margin:18px 0 6px}
+.easy-miss p{margin:0;line-height:1.7}
+.easy-modes{padding-inline-start:20px;display:grid;gap:6px}

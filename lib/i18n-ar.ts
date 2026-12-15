@@ -5,6 +5,7 @@ import { AR_DESIGN } from "./i18n-ar-design.ts";
 import { AR_MATCHER } from "./i18n-ar-matcher.ts";
 import { AR_PAGES } from "./i18n-ar-pages.ts";
 import { AR_EU } from "./i18n-ar-eu.ts";
+import { AR_EASY } from "./i18n-ar-easy.ts";
 
 const CORE: Record<string, string> = {
   " and ": " و",
@@ -1987,6 +1988,6 @@ const CORE: Record<string, string> = {
 };
 
 /** Every Arabic UI string: the core list above plus the per-workstream lists (lib/i18n-ar-*.ts). */
-export const AR: Record<string, string> = { ...CORE, ...AR_DESIGN, ...AR_MATCHER, ...AR_PAGES, ...AR_BUY, ...AR_EU };
+export const AR: Record<string, string> = { ...CORE, ...AR_DESIGN, ...AR_MATCHER, ...AR_PAGES, ...AR_BUY, ...AR_EU, ...AR_EASY };
 /** The separate lists, so scripts/check-i18n.ts can refuse a key defined twice (a spread would hide it). */
-export const AR_PARTS: Record<string, Record<string, string>> = { "lib/i18n-ar.ts": CORE, "lib/i18n-ar-design.ts": AR_DESIGN, "lib/i18n-ar-matcher.ts": AR_MATCHER, "lib/i18n-ar-pages.ts": AR_PAGES, "lib/i18n-ar-buy.ts": AR_BUY, "lib/i18n-ar-eu.ts": AR_EU };
+export const AR_PARTS: Record<string, Record<string, string>> = { "lib/i18n-ar.ts": CORE, "lib/i18n-ar-design.ts": AR_DESIGN, "lib/i18n-ar-matcher.ts": AR_MATCHER, "lib/i18n-ar-pages.ts": AR_PAGES, "lib/i18n-ar-buy.ts": AR_BUY, "lib/i18n-ar-eu.ts": AR_EU, "lib/i18n-ar-easy.ts": AR_EASY };
