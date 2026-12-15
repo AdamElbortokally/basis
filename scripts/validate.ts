@@ -20,6 +20,8 @@ import { COUNTRIES, MARKETS } from "../lib/prices.ts";
 import { SELLER_LINKS, SELLER_URL } from "../data/sellers.ts";
 import { AVAILABILITY } from "../data/availability.ts";
 import { checkAvailability } from "../lib/availability.ts";
+import { EU_LABELS } from "../data/eu-label.ts";
+import { checkEuLabel } from "../lib/eu-label.ts";
 
 /** Currencies pegged to the dollar, and the peg. */
 const PEGS: Record<string, number> = { SAR: 3.75, AED: 3.6725, QAR: 3.64 };
@@ -443,6 +445,9 @@ for (const p of phones) {
 
 // Availability (data/availability.ts): shape, sources, and agreement with the tracked official-store pages.
 for (const m of checkAvailability(AVAILABILITY, phones.map((p) => p.identity.slug), PRICE_SOURCES, today)) err("availability", m);
+
+// EU energy label (data/eu-label.ts): EPREL records only, manufacturer-declared, display only.
+for (const m of checkEuLabel(EU_LABELS, phones.map((p) => p.identity.slug), today)) err("eu-label", m);
 
 // glossary
 for (const g of glossary) {
