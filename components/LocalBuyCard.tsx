@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Fact } from "../data/local-buy.ts";
 import type { WarrantyPart, WarrantyTerm } from "../data/warranty.ts";
-import { t, type Locale } from "../lib/i18n.ts";
+import { msg, t, type Locale } from "../lib/i18n.ts";
 import { localBuyOf, warrantyOf } from "../lib/local-buy.ts";
 import { formatDate } from "../lib/phones.ts";
 import { MARKETS, type Market } from "../lib/prices.ts";
@@ -64,6 +64,15 @@ export function LocalBuyCard({ phone, locale }: { phone: PhoneData; locale: Loca
               </FactLine>,
             );
           if (b.cable) facts.push(<FactLine key="k" fact={b.cable}>{b.cable.value ? T("Cable in the box: yes") : T("Cable in the box: no")}</FactLine>);
+          // Once a country page has been read, every field it didn't state still gets its own "Data pending" row.
+          if (facts.length) {
+            const pending = (key: string, en: string) => facts.push(<li key={key} className="local-buy-pending">{T(en)}</li>);
+            if (!b.variants) pending("pv", msg("Storage options: Data pending"));
+            if (!b.simSlots) pending("ps", msg("Physical SIM slots: Data pending"));
+            if (!b.esim) pending("pe", msg("eSIM: Data pending"));
+            if (!b.charger) pending("pc", msg("Charger in the box: Data pending"));
+            if (!b.cable) pending("pk", msg("Cable in the box: Data pending"));
+          }
           const dates = [b.variants, b.simSlots, b.esim, b.charger, b.cable].flatMap((f) => (f ? [f.checked] : [])).sort();
           return (
             <div key={m}>

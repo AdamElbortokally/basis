@@ -37,7 +37,7 @@ export function EasyView({ locale }: { locale: Locale }) {
         <p className="eyebrow">{T("Easy picks")}</p>
         <h1>{T("Phones for a parent or a first-time buyer.")}</h1>
         <p className="lede">
-          {T("A phone is listed only when all three checks below are backed by evidence. It isn't a score or a ranking: the list is ordered by battery life, and a phone missing from it may simply have evidence still pending.")}
+          {T("A phone is listed only when all three checks below are backed by evidence. It isn't a score or a ranking: the list is ordered by battery score, with a small allowance for how much of that score is measured, and a phone missing from it may simply have evidence still pending.")}
         </p>
         <ol className="easy-criteria">
           <li>{T("Its brand documents a simplified mode (bigger text and icons, fewer screens) on its own official help page.")}</li>

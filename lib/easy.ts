@@ -5,6 +5,7 @@
 //   2. "software-support-years" is evidenced (counted) with a measure of at least MIN_SUPPORT_YEARS;
 //   3. its battery group is solid (confident and not thin) and at least the market median.
 import { EASY_MODES, type EasyMode } from "../data/easy-modes.ts";
+import { isOfficialUrl } from "./official-domains.ts";
 import { rankScore, scoreFactor, scorePhone, valueModel } from "./scoring.ts";
 import type { PhoneData } from "./types.ts";
 
@@ -21,7 +22,8 @@ export type EasyMiss = "no-mode" | "support-pending" | "support-short" | "batter
 
 /** Why a phone is not an easy pick, or null when it is one. */
 export function easyMiss(p: PhoneData, modes: Record<string, EasyMode> = EASY_MODES): EasyMiss | null {
-  if (!modes[p.identity.brand]) return "no-mode";
+  const mode = modes[p.identity.brand];
+  if (!mode || (mode.only && !mode.only.includes(p.identity.slug))) return "no-mode";
   const sup = scoreFactor(p, "software-support-years", 1);
   if (!sup.counted || typeof sup.entry?.measure !== "number") return "support-pending";
   if (sup.entry.measure < MIN_SUPPORT_YEARS) return "support-short";
@@ -46,14 +48,17 @@ export function easyPicks(phones: PhoneData[], modes: Record<string, EasyMode> =
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 /** Problems with data/easy-modes.ts (empty = fine). */
-export function checkEasyModes(modes: Record<string, EasyMode>, brands: string[], today: string): string[] {
+export function checkEasyModes(modes: Record<string, EasyMode>, brands: string[], today: string, slugs?: string[]): string[] {
   const out: string[] = [];
   const known = new Set(brands);
+  const phoneSlugs = slugs ? new Set(slugs) : null;
   for (const [brand, m] of Object.entries(modes)) {
     const id = `easy-mode ${brand}`;
     if (!known.has(brand)) out.push(`${id}: no published phone has this brand`);
     if (!m?.name?.trim()) out.push(`${id}: needs the mode's name as the page writes it`);
     if (typeof m?.url !== "string" || !/^https:\/\/[^\s]+$/.test(m.url)) out.push(`${id}: needs the https URL of the official page`);
+    else if (known.has(brand) && !isOfficialUrl(brand, m.url)) out.push(`${id}: ${m.url} is not on ${brand}'s official domain (lib/official-domains.ts)`);
+    if (m?.only !== undefined && (!Array.isArray(m.only) || !m.only.length || (phoneSlugs && m.only.some((s) => !phoneSlugs.has(s))))) out.push(`${id}: only must list published phone slugs`);
     if (typeof m?.checked !== "string" || !DAY.test(m.checked) || m.checked > today) out.push(`${id}: needs a past YYYY-MM-DD check date`);
   }
   return out;

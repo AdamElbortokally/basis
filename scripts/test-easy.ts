@@ -4,6 +4,7 @@
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { EASY_MODES, type EasyMode } from "../data/easy-modes.ts";
+import { OFFICIAL_DOMAINS } from "../lib/official-domains.ts";
 import { MIN_SUPPORT_YEARS, checkEasyModes, easyMiss, easyPicks, type EasyMiss } from "../lib/easy.ts";
 import { rankScore, scoreFactor, scorePhone, valueModel } from "../lib/scoring.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -13,12 +14,14 @@ const TODAY = "2026-12-15";
 
 // A modes table that gives every brand in the catalogue a documented mode.
 const MODE: EasyMode = { name: "Easy mode", url: "https://example.com/x", checked: "2026-12-01" };
-const ALL_MODES: Record<string, EasyMode> = Object.fromEntries(BRANDS.map((b) => [b, MODE]));
+const modeFor = (b: string): EasyMode => ({ ...MODE, url: `https://www.${OFFICIAL_DOMAINS[b][0]}/help/easy` });
+const ALL_MODES: Record<string, EasyMode> = Object.fromEntries(BRANDS.map((b) => [b, modeFor(b)]));
 
 // The spec, independently: null exactly when support is evidenced with measure >= MIN_SUPPORT_YEARS and the
 // battery group is solid and at least the market median; otherwise the first failing reason in order.
 function expectedMiss(p: PhoneData, modes: Record<string, EasyMode>): EasyMiss | null {
-  if (!modes[p.identity.brand]) return "no-mode";
+  const m = modes[p.identity.brand];
+  if (!m || (m.only && !m.only.includes(p.identity.slug))) return "no-mode";
   const sup = scoreFactor(p, "software-support-years", 1);
   if (!sup.counted || typeof sup.entry?.measure !== "number") return "support-pending";
   if (sup.entry.measure < MIN_SUPPORT_YEARS) return "support-short";
@@ -88,11 +91,20 @@ const oneMessage = (modes: Record<string, EasyMode>, brands: string[] = BRANDS) 
   const messages = checkEasyModes(modes, brands, TODAY);
   assert.equal(messages.length, 1, `one message, got ${JSON.stringify(messages)}`);
 };
-oneMessage({ NoSuchBrand: MODE });
-oneMessage({ [REAL_BRAND]: { ...MODE, name: "  " } });
-oneMessage({ [REAL_BRAND]: { ...MODE, url: "http://example.com/x" } });
-oneMessage({ [REAL_BRAND]: { ...MODE, checked: "2999-01-01" } });
-oneMessage({ [REAL_BRAND]: { ...MODE, checked: "2026/12/01" } });
+const GOOD = modeFor(REAL_BRAND);
+oneMessage({ NoSuchBrand: GOOD });
+oneMessage({ [REAL_BRAND]: { ...GOOD, name: "  " } });
+oneMessage({ [REAL_BRAND]: { ...GOOD, url: "http://example.com/x" } });
+oneMessage({ [REAL_BRAND]: MODE }); // https, but not the brand's official domain
+oneMessage({ [REAL_BRAND]: { ...GOOD, checked: "2999-01-01" } });
+oneMessage({ [REAL_BRAND]: { ...GOOD, checked: "2026/12/01" } });
+oneMessage({ [REAL_BRAND]: { ...GOOD, only: [] } });
+assert.equal(checkEasyModes({ [REAL_BRAND]: { ...GOOD, only: ["no-such-phone"] } }, BRANDS, TODAY, phones.map((p) => p.identity.slug)).length, 1);
+
+// 5b. `only` limits a mode to the listed phones.
+const brandPhones = phones.filter((p) => p.identity.brand === REAL_BRAND);
+const limited = { ...ALL_MODES, [REAL_BRAND]: { ...GOOD, only: [brandPhones[0].identity.slug] } };
+for (const p of brandPhones.slice(1)) assert.equal(easyMiss(p, limited), "no-mode", `${p.identity.slug}: not in only`);
 
 // 6. The real EASY_MODES table passes checkEasyModes against the real brands.
 assert.deepEqual(checkEasyModes(EASY_MODES, BRANDS, TODAY), []);

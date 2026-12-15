@@ -453,11 +453,11 @@ for (const m of checkAvailability(AVAILABILITY, phones.map((p) => p.identity.slu
 
 // Local buying card (data/warranty.ts, data/local-buy.ts): official pages only, dated, well-formed.
 for (const m of checkWarranty(WARRANTY, [...new Set(phones.map((p) => p.identity.brand))], today)) err("warranty", m);
-for (const m of checkLocalBuy(LOCAL_BUY, phones.map((p) => p.identity.slug), today)) err("local-buy", m);
+for (const m of checkLocalBuy(LOCAL_BUY, Object.fromEntries(phones.map((p) => [p.identity.slug, p.identity.brand])), today)) err("local-buy", m);
 // EU energy label (data/eu-label.ts): EPREL records only, manufacturer-declared, display only.
 for (const m of checkEuLabel(EU_LABELS, phones.map((p) => p.identity.slug), today)) err("eu-label", m);
 // Easy picks (data/easy-modes.ts): official help pages only, dated.
-for (const m of checkEasyModes(EASY_MODES, [...new Set(phones.map((p) => p.identity.brand))], today)) err("easy-modes", m);
+for (const m of checkEasyModes(EASY_MODES, [...new Set(phones.map((p) => p.identity.brand))], today, phones.map((p) => p.identity.slug))) err("easy-modes", m);
 
 // glossary
 for (const g of glossary) {

@@ -50,6 +50,9 @@ test("warranty rejects each kind of bad data", () => {
   one(wcheck({ Nope: { eg: wEntry([phone]) } }), /no published phone has this brand/, "unknown brand");
   one(wcheck({ Samsung: { ae: wEntry([phone]) } }), /unknown country/, "country ae");
   one(wcheck({ Samsung: { eg: wEntry([phone], { url: "http://www.samsung.com/eg/support/warranty/" }) } }), /https URL/, "http url");
+  one(wcheck({ Samsung: { eg: wEntry([phone], { url: "https://example.com/samsung-warranty/" }) } }), /official domain/, "not the brand's domain");
+  one(wcheck({ Samsung: { eg: wEntry([phone], { url: "https://www.apple.com/eg/support/" }) } }), /official domain/, "another brand's domain");
+  one(wcheck({ Samsung: { eg: wEntry([phone], { url: "https://samsung.com.example.net/eg/" }) } }), /official domain/, "look-alike host");
   one(wcheck({ Samsung: { eg: wEntry([phone], { checked: "2999-01-01" }) } }), /past YYYY-MM-DD/, "future check date");
   one(wcheck({ Samsung: { eg: wEntry([phone], { checked: "01/01/2026" }) } }), /past YYYY-MM-DD/, "bad date format");
   one(wcheck({ Samsung: { eg: wEntry([]) } }), /at least one term/, "empty terms");
@@ -64,7 +67,7 @@ test("warranty rejects each kind of bad data", () => {
 const fact = (value: unknown, patch: Record<string, unknown> = {}) =>
   ({ value, url: "https://www.samsung.com/eg/phones/x/", checked: "2026-01-01", ...patch }) as never;
 const lb = (fields: Record<string, unknown>) => ({ "test-phone": { eg: fields } });
-const lcheck = (table: object, slugs = ["test-phone"]) => checkLocalBuy(lt(table), slugs, TODAY);
+const lcheck = (table: object, brandOf: Record<string, string> = { "test-phone": "Samsung" }) => checkLocalBuy(lt(table), brandOf, TODAY);
 
 test("a valid local-buy table passes", () => {
   assert.deepEqual(
@@ -94,6 +97,7 @@ test("local-buy rejects each kind of bad data", () => {
   one(lcheck(lb({ charger: fact({ watts: 45 }) })), /needs included true or false/, "charger without included");
   one(lcheck(lb({ frobnicate: fact(1) })), /unknown field/, "unknown field");
   one(lcheck(lb({ esim: { value: true, checked: "2026-01-01" } })), /https URL/, "fact with no url");
+  one(lcheck(lb({ esim: fact(true, { url: "https://example.com/x" }) })), /official domain/, "fact not on the brand's domain");
 });
 
 // --- lookups on the real tables ---
@@ -109,9 +113,9 @@ test("warrantyOf and localBuyOf return the right entries", () => {
 
 test("the real warranty and local-buy tables pass", () => {
   const brands = [...new Set(phones.map((p) => p.identity.brand))];
-  const slugs = phones.map((p) => p.identity.slug);
+  const brandOf = Object.fromEntries(phones.map((p) => [p.identity.slug, p.identity.brand]));
   assert.deepEqual(checkWarranty(WARRANTY, brands, TODAY), []);
-  assert.deepEqual(checkLocalBuy(LOCAL_BUY, slugs, TODAY), []);
+  assert.deepEqual(checkLocalBuy(LOCAL_BUY, brandOf, TODAY), []);
 });
 
 console.log(`✓ Local buying card: ${n} tests passed`);

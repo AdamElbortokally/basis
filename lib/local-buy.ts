@@ -2,6 +2,7 @@
 import { LOCAL_BUY, type Fact, type LocalBuy } from "../data/local-buy.ts";
 import { WARRANTY, WARRANTY_CONDITIONS, WARRANTY_PARTS, type WarrantyEntry } from "../data/warranty.ts";
 import { COUNTRY_KEY_OF } from "./availability.ts";
+import { isOfficialUrl } from "./official-domains.ts";
 import type { Market } from "./prices.ts";
 
 type Country = "eg" | "sa";
@@ -16,8 +17,9 @@ export function localBuyOf(slug: string, market: Market, table: Record<string, P
   return table[slug]?.[COUNTRY_KEY_OF[market]] ?? {};
 }
 
-const checkSource = (id: string, url: unknown, checked: unknown, today: string, out: string[]) => {
+const checkSource = (id: string, brand: string, url: unknown, checked: unknown, today: string, out: string[]) => {
   if (typeof url !== "string" || !HTTPS.test(url)) out.push(`${id}: needs the https URL of the page that was opened`);
+  else if (!isOfficialUrl(brand, url)) out.push(`${id}: ${url} is not on ${brand}'s official domain (lib/official-domains.ts)`);
   if (typeof checked !== "string" || !DAY.test(checked) || checked > today) out.push(`${id}: needs a past YYYY-MM-DD check date`);
 };
 
@@ -31,7 +33,7 @@ export function checkWarranty(table: Record<string, Partial<Record<string, Warra
       const id = `warranty ${brand} ${c}`;
       if (c !== "eg" && c !== "sa") { out.push(`${id}: unknown country (only eg and sa)`); continue; }
       if (!e) continue;
-      checkSource(id, e.url, e.checked, today, out);
+      checkSource(id, brand, e.url, e.checked, today, out);
       if (!Array.isArray(e.terms) || !e.terms.length) out.push(`${id}: needs at least one term`);
       for (const t of e.terms ?? []) {
         if (!Number.isInteger(t.months) || t.months < 1 || t.months > 120) out.push(`${id}: bad months ${String(t.months)}`);
@@ -45,18 +47,19 @@ export function checkWarranty(table: Record<string, Partial<Record<string, Warra
 }
 
 /** Problems with the local-buy table (empty = fine). */
-export function checkLocalBuy(table: Record<string, Partial<Record<string, LocalBuy>>>, slugs: string[], today: string): string[] {
+/** brandOf maps each published phone's slug to its brand. */
+export function checkLocalBuy(table: Record<string, Partial<Record<string, LocalBuy>>>, brandOf: Record<string, string>, today: string): string[] {
   const out: string[] = [];
-  const known = new Set(slugs);
   for (const [slug, byCountry] of Object.entries(table)) {
-    if (!known.has(slug)) out.push(`local-buy ${slug}: not a published phone`);
+    const brand = brandOf[slug];
+    if (!brand) out.push(`local-buy ${slug}: not a published phone`);
     for (const [c, lb] of Object.entries(byCountry ?? {})) {
       const id = `local-buy ${slug} ${c}`;
       if (c !== "eg" && c !== "sa") { out.push(`${id}: unknown country (only eg and sa)`); continue; }
       for (const [k, f] of Object.entries(lb ?? {}) as [keyof LocalBuy, Fact<unknown>][]) {
         const fid = `${id} ${k}`;
         if (!f) continue;
-        checkSource(fid, f.url, f.checked, today, out);
+        checkSource(fid, brand ?? "", f.url, f.checked, today, out);
         const v = f.value as unknown;
         if (k === "variants" && (!Array.isArray(v) || !v.length || v.some((x) => typeof x !== "string" || !x.trim()))) out.push(`${fid}: needs a list of options as the page shows them`);
         if (k === "simSlots" && (!Number.isInteger(v) || (v as number) < 0 || (v as number) > 2)) out.push(`${fid}: physical SIM slots must be 0, 1 or 2`);

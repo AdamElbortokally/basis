@@ -18,6 +18,11 @@ export const AR_BUY: Record<string, string> = {
   "Charger in the box: no": "الشاحن في العلبة: لا",
   "Cable in the box: yes": "الكابل في العلبة: نعم",
   "Cable in the box: no": "الكابل في العلبة: لا",
+  "Storage options: Data pending": "خيارات السعة: بانتظار البيانات",
+  "Physical SIM slots: Data pending": "منافذ الشريحة الفعلية: بانتظار البيانات",
+  "eSIM: Data pending": "الشريحة الإلكترونية eSIM: بانتظار البيانات",
+  "Charger in the box: Data pending": "الشاحن في العلبة: بانتظار البيانات",
+  "Cable in the box: Data pending": "الكابل في العلبة: بانتظار البيانات",
   "As stated on the official page for this country, checked {date}.": "كما تذكر الصفحة الرسمية لهذا البلد، فُحص في {date}.",
   "Data pending: not yet read from an official page for this country.": "بانتظار البيانات: لم تُقرأ بعد من صفحة رسمية لهذا البلد.",
   "The warranty is the brand's own published promise for phones sold through its official channels in that country; consumer law can add rights on top. Grey-market imports may not be covered.":
