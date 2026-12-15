@@ -20,6 +20,8 @@ import { COUNTRIES, MARKETS } from "../lib/prices.ts";
 import { SELLER_LINKS, SELLER_URL } from "../data/sellers.ts";
 import { AVAILABILITY } from "../data/availability.ts";
 import { checkAvailability } from "../lib/availability.ts";
+import { EASY_MODES } from "../data/easy-modes.ts";
+import { checkEasyModes } from "../lib/easy.ts";
 
 /** Currencies pegged to the dollar, and the peg. */
 const PEGS: Record<string, number> = { SAR: 3.75, AED: 3.6725, QAR: 3.64 };
@@ -443,6 +445,9 @@ for (const p of phones) {
 
 // Availability (data/availability.ts): shape, sources, and agreement with the tracked official-store pages.
 for (const m of checkAvailability(AVAILABILITY, phones.map((p) => p.identity.slug), PRICE_SOURCES, today)) err("availability", m);
+
+// Easy picks (data/easy-modes.ts): official help pages only, dated.
+for (const m of checkEasyModes(EASY_MODES, [...new Set(phones.map((p) => p.identity.brand))], today)) err("easy-modes", m);
 
 // glossary
 for (const g of glossary) {
