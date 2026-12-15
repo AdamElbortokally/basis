@@ -20,6 +20,9 @@ import { COUNTRIES, MARKETS } from "../lib/prices.ts";
 import { SELLER_LINKS, SELLER_URL } from "../data/sellers.ts";
 import { AVAILABILITY } from "../data/availability.ts";
 import { checkAvailability } from "../lib/availability.ts";
+import { LOCAL_BUY } from "../data/local-buy.ts";
+import { WARRANTY } from "../data/warranty.ts";
+import { checkLocalBuy, checkWarranty } from "../lib/local-buy.ts";
 
 /** Currencies pegged to the dollar, and the peg. */
 const PEGS: Record<string, number> = { SAR: 3.75, AED: 3.6725, QAR: 3.64 };
@@ -443,6 +446,10 @@ for (const p of phones) {
 
 // Availability (data/availability.ts): shape, sources, and agreement with the tracked official-store pages.
 for (const m of checkAvailability(AVAILABILITY, phones.map((p) => p.identity.slug), PRICE_SOURCES, today)) err("availability", m);
+
+// Local buying card (data/warranty.ts, data/local-buy.ts): official pages only, dated, well-formed.
+for (const m of checkWarranty(WARRANTY, [...new Set(phones.map((p) => p.identity.brand))], today)) err("warranty", m);
+for (const m of checkLocalBuy(LOCAL_BUY, phones.map((p) => p.identity.slug), today)) err("local-buy", m);
 
 // glossary
 for (const g of glossary) {
