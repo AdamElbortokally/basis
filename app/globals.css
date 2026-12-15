@@ -1061,7 +1061,7 @@ html:not(.js) .sort-strip{display:none}
 .local-buy-sub{margin:var(--space-2) 0 2px;font-size:var(--fs-small);font-weight:600;color:var(--body2)}
 .local-buy ul{margin:0;padding-inline-start:18px}
 .local-buy li{margin:2px 0;font-size:var(--fs-small);line-height:1.5;color:var(--body2)}
-.local-buy li a,.local-buy small a{color:var(--green);border-bottom:1px solid var(--underline)}
+.local-buy li a,.local-buy small a{color:var(--green);border-bottom:0;text-decoration:underline;text-decoration-color:var(--underline);text-decoration-thickness:1px;text-underline-offset:3px}
 .local-buy small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .local-buy-pending{margin:0;font-size:var(--fs-small);color:var(--muted)}
 .storage-guide{margin:var(--space-5) 0 0}
