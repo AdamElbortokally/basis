@@ -25,4 +25,158 @@ export interface LocalBuy {
   cable?: Fact<boolean>;
 }
 
-export const LOCAL_BUY: Record<string, Partial<Record<"eg" | "sa", LocalBuy>>> = {};
+// Storage lists are every storage / RAM option the country buy page offered on the day (in or out of stock).
+// Charger "no" lines come from the buy page's footnote ("travel adapter not included"); a page that is silent stays out.
+export const LOCAL_BUY: Record<
+  string,
+  Partial<Record<"eg" | "sa", LocalBuy>>
+> = {
+  "galaxy-s26-ultra": {
+    eg: {
+      variants: {
+        value: ["256 GB / 12 GB", "512 GB / 12 GB", "1 TB / 16 GB"],
+        url: "https://www.samsung.com/eg/smartphones/galaxy-s26-ultra/buy/",
+        checked: "2026-12-15",
+      },
+    },
+    sa: {
+      variants: {
+        value: ["256 GB / 12 GB", "512 GB / 12 GB", "1 TB / 16 GB"],
+        url: "https://www.samsung.com/sa_en/smartphones/galaxy-s26-ultra/buy/",
+        checked: "2026-12-15",
+      },
+    },
+  },
+  "galaxy-s25-ultra": {
+    eg: {
+      variants: {
+        value: ["256 GB / 12 GB", "512 GB / 12 GB", "1 TB / 12 GB"],
+        url: "https://www.samsung.com/eg/smartphones/galaxy-s25-ultra/buy/",
+        checked: "2026-12-15",
+      },
+    },
+    sa: {
+      variants: {
+        value: ["256 GB / 12 GB", "512 GB / 12 GB", "1 TB / 12 GB"],
+        url: "https://www.samsung.com/sa_en/smartphones/galaxy-s25-ultra/buy/",
+        checked: "2026-12-15",
+      },
+    },
+  },
+  "galaxy-z-fold8": {
+    eg: {
+      variants: {
+        value: ["256 GB / 12 GB", "512 GB / 12 GB", "1 TB / 16 GB"],
+        url: "https://www.samsung.com/eg/smartphones/galaxy-z-fold8/buy/",
+        checked: "2026-12-15",
+      },
+    },
+    sa: {
+      variants: {
+        value: ["256 GB / 12 GB", "512 GB / 12 GB", "1 TB / 16 GB"],
+        url: "https://www.samsung.com/sa_en/smartphones/galaxy-z-fold8/buy/",
+        checked: "2026-12-15",
+      },
+    },
+  },
+  "galaxy-z-flip8": {
+    sa: {
+      variants: {
+        value: ["256 GB / 12 GB", "512 GB / 12 GB"],
+        url: "https://www.samsung.com/sa_en/smartphones/galaxy-z-flip8/buy/",
+        checked: "2026-12-15",
+      },
+    },
+  },
+  "galaxy-a57": {
+    eg: {
+      variants: {
+        value: ["256 GB / 8 GB", "256 GB / 12 GB", "512 GB / 12 GB"],
+        url: "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+        checked: "2026-12-15",
+      },
+    },
+    sa: {
+      variants: {
+        value: [
+          "128 GB / 8 GB",
+          "256 GB / 8 GB",
+          "256 GB / 12 GB",
+          "512 GB / 12 GB",
+        ],
+        url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a57-5g/buy/",
+        checked: "2026-12-15",
+      },
+    },
+  },
+  "galaxy-a37": {
+    eg: {
+      variants: {
+        value: ["128 GB / 8 GB", "256 GB / 8 GB", "256 GB / 12 GB"],
+        url: "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g/buy/",
+        checked: "2026-12-15",
+      },
+    },
+    sa: {
+      variants: {
+        value: ["128 GB / 8 GB", "256 GB / 8 GB"],
+        url: "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a37-5g/buy/",
+        checked: "2026-12-15",
+      },
+    },
+  },
+  "galaxy-s26": {
+    sa: {
+      charger: {
+        value: { included: false },
+        url: "https://www.samsung.com/sa_en/smartphones/galaxy-s26/buy/",
+        checked: "2026-12-15",
+      },
+    },
+  },
+  "galaxy-s26-plus": {
+    sa: {
+      charger: {
+        value: { included: false },
+        url: "https://www.samsung.com/sa_en/smartphones/galaxy-s26/buy/",
+        checked: "2026-12-15",
+      },
+    },
+  },
+  "galaxy-s26-fe": {
+    eg: {
+      charger: {
+        value: { included: false },
+        url: "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/",
+        checked: "2026-12-15",
+      },
+    },
+  },
+  "honor-600-pro": {
+    sa: {
+      variants: {
+        value: ["512 GB / 12 GB"],
+        url: "https://www.honor.com/sa-en/phones/honor-600-pro/buy/",
+        checked: "2026-12-15",
+      },
+    },
+  },
+  "oppo-reno16": {
+    sa: {
+      variants: {
+        value: ["256 GB / 8 GB", "256 GB / 12 GB"],
+        url: "https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991",
+        checked: "2026-12-15",
+      },
+    },
+  },
+  "oppo-reno16-pro": {
+    sa: {
+      variants: {
+        value: ["512 GB / 12 GB"],
+        url: "https://www.oppo.com/sa-en/product/reno16-pro.P.P1100992",
+        checked: "2026-12-15",
+      },
+    },
+  },
+};

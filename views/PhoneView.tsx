@@ -8,6 +8,7 @@ import { PhoneStrip } from "../components/PhoneStrip.tsx";
 import { PhoneIllustration } from "../components/PhoneIllustration.tsx";
 import { ProofToggle, SpecProof } from "../components/Proof.tsx";
 import { StorageGuide } from "../components/StorageGuide.tsx";
+import { LocalBuyCard } from "../components/LocalBuyCard.tsx";
 import { ShareButton } from "../components/ShareButton.tsx";
 import { ShortlistButton } from "../components/ShortlistButton.tsx";
 import { Price } from "../components/Price.tsx";
@@ -464,6 +465,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                   <a href={href(locale, "/methodology/#prices")}>{T("How prices are tracked")}</a>
                 </small>
               </article>
+              <LocalBuyCard phone={p} locale={locale} />
               <article>
                 <p className="detail-label">{T("Supported until")}</p>
                 {support ? (

@@ -35,6 +35,10 @@ Scores move whenever evidence or the method changes, so every move is logged wit
 - **Options:** `--date YYYY-MM-DD` (default: today, UTC). Entries are append-only; never edit the figures in them.
 - **History:** entries up to 25 October 2026 were rebuilt from the git history by `scripts/changelog-backfill.ts` (one-off; needs the full history). Its evidence entries are re-scored on the current rubric; its method entries use each version's own scoring code just before and after the change.
 
+## Warranty and local buying facts
+
+Warranty pages change rarely but without notice. When reviewing a brand, re-open its warranty pages in `data/warranty.ts` and update `checked`; when reviewing a phone, re-open the country pages in `data/local-buy.ts`. If a page no longer states a fact, remove it (it becomes Data pending) rather than keeping an old figure.
+
 ## Doing it by hand
 
 `npm run new-phone -- "Brand" "Model"`, fill it in, rename, `npm run changelog`, build. See `ADDING-A-PHONE.md`.

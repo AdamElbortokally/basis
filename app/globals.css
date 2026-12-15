@@ -1056,6 +1056,14 @@ html:not(.js) .sort-strip{display:none}
 
 /* "Which storage size?" sits among the price notes, so it uses their scale: a serif market name like the price
    blocks above, list text one step under body in --body2, the fine print in --muted. */
+.local-buy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4) var(--space-5);margin:0 0 var(--space-3)}
+.local-buy-grid>div>b{display:block;font:500 17px/1.3 var(--serif);margin:0 0 var(--space-1)}
+.local-buy-sub{margin:var(--space-2) 0 2px;font-size:var(--fs-small);font-weight:600;color:var(--body2)}
+.local-buy ul{margin:0;padding-inline-start:18px}
+.local-buy li{margin:2px 0;font-size:var(--fs-small);line-height:1.5;color:var(--body2)}
+.local-buy li a,.local-buy small a{color:var(--green);border-bottom:1px solid var(--underline)}
+.local-buy small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.local-buy-pending{margin:0;font-size:var(--fs-small);color:var(--muted)}
 .storage-guide{margin:var(--space-5) 0 0}
 .storage-guide>div{margin:0 0 var(--space-4)}
 .storage-guide>div>b{display:block;font:500 17px/1.3 var(--serif);margin:0 0 var(--space-1)}

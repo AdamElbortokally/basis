@@ -85,6 +85,15 @@ The phone's page title and description are generated from the data (`lib/seo.ts`
 `data/availability.ts` records whether each phone is officially sold in Egypt (`eg`) and Saudi Arabia (`sa`). A phone with no entry is "unknown", which is not "not sold". Use "official" only for a tracked store page in `data/price-sources.ts` (then the entry must match it) or a product page you opened on the brand's own country site (URL and date required). Use "not-sold" only when the brand's country site was opened, lists its range and clearly lacks the model (say so in `note`), and "grey-import" only with a cited source. `scripts/validate.ts` enforces the shape. Re-open the pages when reviewing a phone.
 
 
+## Local buying card (warranty, storage, SIM, box)
+
+The "Buying it in Egypt and Saudi Arabia" card on a phone page reads two files:
+
+- `data/warranty.ts`, per brand and country. Open the brand's own warranty page for that country and copy each term as a whole number of months, with its part (phone, battery, charger, accessories). If the page attaches a condition (for example "only when bought on the brand's online store"), keep it as `condition`; never shorten a conditional term into a plain one. A term that applies only to some models goes in `note` and the country stays pending until it is clear which Basis phones it covers. Consumer-law pages are not a brand warranty.
+- `data/local-buy.ts`, per phone and country: storage options, physical SIM slots, eSIM, charger and cable in the box, each with the official country page it came from and the day it was opened. Never copy a fact from another country's page, a global page, or a shared page where you can't tell which model a line belongs to.
+
+Whether the phone is officially sold stays in `data/availability.ts`. Anything missing shows as Data pending. `npm run validate` checks the shape; `npm run test:localbuy` tests the checks.
+
 ## Launch intake (day-one drafts)
 
 `npm run new-phone -- "Brand" "Model" "https://official-spec-page"` opens the page and refuses it unless the model's name and at least one spec figure are on it (generic shells and redirects fail). It pre-fills only figures that appear exactly one way on the page (battery, wired and wireless charging, refresh rate, RAM, storage, display size, IP rating, peak brightness under 4,500 nits), each with the matched sentence in its `note` and the page as source `official-spec-page`. Anything ambiguous or missing stays Data pending, and the report says which. The draft stays unpublished (`_` prefix). Everything the script fills must still be checked by hand against the page before renaming. It never fills release date, price, tests, eSIM, use cases or the verdict. Pages that build their specs with scripts or block bots may give nothing; use the brand's full-specifications page instead.

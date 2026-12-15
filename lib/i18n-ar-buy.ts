@@ -1,0 +1,25 @@
+// Arabic for the local buying card on phone pages (components/LocalBuyCard.tsx).
+export const AR_BUY: Record<string, string> = {
+  "Buying it in Egypt and Saudi Arabia": "شراؤه في مصر والسعودية",
+  "Warranty": "الضمان",
+  "Charger and cable": "الشاحن والكابل",
+  "In-box accessories": "ملحقات العلبة",
+  "{part}: {n} months": "{part}: {n} شهرًا",
+  "{part}: {n} months when bought on the brand's own online store": "{part}: {n} شهرًا عند الشراء من متجر العلامة الرسمي على الإنترنت",
+  "{brand}'s warranty page for this country": "صفحة ضمان {brand} لهذا البلد",
+  "Data pending: Basis has not found {brand}'s official warranty page for this country.": "بانتظار البيانات: لم تجد Basis صفحة الضمان الرسمية من {brand} لهذا البلد.",
+  "Storage, SIM and what's in the box": "السعة والشريحة ومحتويات العلبة",
+  "Storage options: {list}": "خيارات السعة: {list}",
+  "Physical SIM slots: {n}": "منافذ الشريحة الفعلية: {n}",
+  "eSIM: supported": "الشريحة الإلكترونية eSIM: مدعومة",
+  "eSIM: not supported": "الشريحة الإلكترونية eSIM: غير مدعومة",
+  "Charger in the box: yes, {w} W": "الشاحن في العلبة: نعم، {w} واط",
+  "Charger in the box: yes": "الشاحن في العلبة: نعم",
+  "Charger in the box: no": "الشاحن في العلبة: لا",
+  "Cable in the box: yes": "الكابل في العلبة: نعم",
+  "Cable in the box: no": "الكابل في العلبة: لا",
+  "As stated on the official page for this country, checked {date}.": "كما تذكر الصفحة الرسمية لهذا البلد، فُحص في {date}.",
+  "Data pending: not yet read from an official page for this country.": "بانتظار البيانات: لم تُقرأ بعد من صفحة رسمية لهذا البلد.",
+  "The warranty is the brand's own published promise for phones sold through its official channels in that country; consumer law can add rights on top. Grey-market imports may not be covered.":
+    "الضمان هو تعهد العلامة المنشور للهواتف المبيعة عبر قنواتها الرسمية في ذلك البلد، وقد يضيف قانون حماية المستهلك حقوقًا أخرى. الأجهزة المستوردة من خارج القنوات الرسمية قد لا يشملها الضمان.",
+};
