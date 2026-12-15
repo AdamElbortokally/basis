@@ -52,3 +52,7 @@ The public name is **Basis Phones**, because plain "Basis" is also a cordless of
 ### IndexNow (Bing, Yandex, DuckDuckGo)
 
 Google ignores IndexNow; it learns from the sitemap in Search Console. For the others, `npm run indexnow` (or the manual **IndexNow ping** workflow in the Actions tab) sends every URL in the live sitemap to `api.indexnow.org`. It is opt-in, is not part of `npm run build`, sends only public page addresses, and never fails (problems are printed, exit code stays 0). Run it after a deploy that added or changed pages. The key file `public/<key>.txt` is public on purpose, like the Search Console token; don't delete it. Also add the site once in **Bing Webmaster Tools** (it can import from Search Console).
+
+## EU energy label (data/eu-label.ts)
+
+Display only, never scored. Open the phone's record in EPREL's normal website (https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669, search by "Model identifier" or "Brand or trademark"), confirm the model identifier is this exact phone from an official brand page (Samsung: the model code on its EU buy page; Apple: https://support.apple.com/en-us/108044, the "other countries and regions" number), and copy only the figures the record shows. Class letters are images on the list card; the detail page gives the endurance, cycles, falls, IP, update years and repair index. The card shows nothing for phones without an entry. Pixel records in EPREL carry only codes (e.g. G4HCD) with no product names, so Pixels wait for an official Google page that maps them.
