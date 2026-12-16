@@ -28,6 +28,7 @@ export type PhoneAvailability = Partial<Record<AvailabilityCountry, Availability
 const T = "2026-10-27"; // last price reading from the tracked store pages
 const D = "2026-11-04"; // product page opened for this entry
 const R = "2026-11-22"; // Samsung Egypt pages opened and read with the price reader (round 3)
+const B4 = "2026-12-16"; // batch B4 product pages opened
 const official = (url: string, checked = D, note?: string): AvailabilityClaim => ({ status: "official", url, checked, ...(note ? { note } : {}) });
 
 const sEg = "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/";
@@ -82,4 +83,5 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
     eg: official("https://www.realme.com/eg/realme-16-pro-plus-5g", D, "Product page on realme Egypt with a Buy now button."),
     sa: official("https://www.realme.com/sa-en/realme-16-pro-plus-5g", D, "Product page on realme Saudi Arabia with a Buy Now button."),
   },
+  "vivo-x300-pro": { sa: official("https://www.vivo.com/sa/en/products/x300-pro", B4, "Product page on vivo Saudi Arabia with a Buy now button.") },
 };
