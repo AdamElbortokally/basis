@@ -55,6 +55,9 @@ import { text as galaxyA18 } from "./galaxy-a18.ts";
 import { text as galaxyS25Fe } from "./galaxy-s25-fe.ts";
 import { text as galaxyZFold8Ultra } from "./galaxy-z-fold8-ultra.ts";
 import { text as iphoneAir } from "./iphone-air.ts";
+import { text as galaxyA08 } from "./galaxy-a08.ts";
+import { text as galaxyA07s } from "./galaxy-a07s.ts";
+import { text as galaxyA174g } from "./galaxy-a17-4g.ts";
 
 export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-a07": galaxyA07,
@@ -112,4 +115,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-s25-fe": galaxyS25Fe,
   "galaxy-z-fold8-ultra": galaxyZFold8Ultra,
   "iphone-air": iphoneAir,
+  "galaxy-a08": galaxyA08,
+  "galaxy-a07s": galaxyA07s,
+  "galaxy-a17-4g": galaxyA174g,
 };
