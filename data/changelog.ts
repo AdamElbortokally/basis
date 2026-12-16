@@ -182,4 +182,5 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"added","date":"2026-12-16","phone":"infinix-hot-60-pro-plus","name":"Infinix Hot 60 Pro+","scores":[{"field":"video","from":null,"to":1.4},{"field":"gaming","from":null,"to":4.1},{"field":"productivity","from":null,"to":3},{"field":"travel","from":null,"to":3.4},{"field":"coverage","from":0,"to":60}]},
   {"type":"added","date":"2026-12-16","phone":"infinix-note-50-pro-plus","name":"Infinix Note 50 Pro+ 5G","scores":[{"field":"video","from":null,"to":4.1},{"field":"productivity","from":null,"to":2.8},{"field":"travel","from":null,"to":3.3},{"field":"coverage","from":0,"to":54}]},
   {"type":"added","date":"2026-12-16","phone":"infinix-smart-10","name":"Infinix Smart 10","scores":[{"field":"photography","from":null,"to":0},{"field":"video","from":null,"to":1.4},{"field":"travel","from":null,"to":3.3},{"field":"coverage","from":0,"to":51}]},
+  {"type":"added","date":"2026-12-16","phone":"tecno-camon-50-pro","name":"Tecno Camon 50 Pro","scores":[{"field":"photography","from":null,"to":4.1},{"field":"productivity","from":null,"to":4.1},{"field":"coverage","from":0,"to":37}]},
 ];
