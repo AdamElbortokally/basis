@@ -39,6 +39,7 @@ import p_pixel_11_pro_fold from "./pixel-11-pro-fold.ts";
 import p_pixel_11_pro_xl from "./pixel-11-pro-xl.ts";
 import p_pixel_11_pro from "./pixel-11-pro.ts";
 import p_pixel_11 from "./pixel-11.ts";
+import p_poco_x8_pro from "./poco-x8-pro.ts";
 import p_realme_16_pro_plus from "./realme-16-pro-plus.ts";
 import p_redmi_note_15_5g from "./redmi-note-15-5g.ts";
 import p_redmi_note_15_pro_5g from "./redmi-note-15-pro-5g.ts";
@@ -94,6 +95,7 @@ export const phones: PhoneData[] = [
   p_pixel_11_pro_xl,
   p_pixel_11_pro,
   p_pixel_11,
+  p_poco_x8_pro,
   p_realme_16_pro_plus,
   p_redmi_note_15_5g,
   p_redmi_note_15_pro_5g,

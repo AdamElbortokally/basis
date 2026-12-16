@@ -25,3 +25,11 @@
 - https://www.mi.com/uk/support/terms/xiaomi-15t-series-first-sale/ — UK original price £549 (12/256), promotion from 24 September 2025. ECB rates 2025-09-24 (USD 1.1756, GBP 0.8731 per EUR) give 0.74268 GBP/USD → $739.
 - Pending: DXOMARK camera and video (no DXOMARK page at /smartphones/Xiaomi/15T or /Xiaomi-15T), cooling design (IceLoop type unstated), software support (no period on the pages read).
 - Uncertain: the Notebookcheck review's publication month is recorded as 2025-10 from context (review of a September 2025 launch); GSMArena's review benchmark pages could not be opened (HTTP 429).
+
+### poco-x8-pro (POCO X8 Pro)
+- https://www.mi.com/global/product/poco-x8-pro/specs/ — memory, dimensions/weight, chip, 6.59" 1.5K 120Hz, 3500 nits peak, 50MP 1/1.95" IMX882 main with OIS, 8MP ultra-wide, 4K 30/60 (no log listed), 6,500mAh, 100W, 27W wired reverse (no wireless in the charging section), dual nano SIM (no eSIM), IP68, package with adapter.
+- https://www.mi.com/global/product/poco-x8-pro/ — "3D dual-layer IceLoop cooling system" (type not stated).
+- https://www.mi.com/sa-en/product/poco-x8-pro/ — Buy Now (Saudi availability).
+- https://www.gsmarena.com/xiaomi_poco_x8_pro_5g-14506.php — released 2026-03-17, Active use score 16:52h.
+- https://www.notebookcheck.net/Amazing-price-performance-for-an-inexpensive-smartphone-Xiaomi-Poco-X8-Pro-review.1277617.0.html — Geekbench 6.7 multi 6,478; Wild Life Extreme Unlimited 4,304; WLE Stress Test 74.4% (review dated April 2026).
+- Pending: launch price (no official launch-price page found; news prices of $299/$329 not used; Xiaomi UK has no first-sale terms page for it), DXOMARK camera/video, cooling design, software support.
