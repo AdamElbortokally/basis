@@ -17,6 +17,7 @@ import p_galaxy_z_fold8 from "./galaxy-z-fold8.ts";
 import p_honor_600_pro from "./honor-600-pro.ts";
 import p_honor_600 from "./honor-600.ts";
 import p_infinix_hot_60_pro_plus from "./infinix-hot-60-pro-plus.ts";
+import p_infinix_note_50_pro_plus from "./infinix-note-50-pro-plus.ts";
 import p_infinix_note_60_pro from "./infinix-note-60-pro.ts";
 import p_iphone_17_pro_max from "./iphone-17-pro-max.ts";
 import p_iphone_17_pro from "./iphone-17-pro.ts";
@@ -72,6 +73,7 @@ export const phones: PhoneData[] = [
   p_honor_600_pro,
   p_honor_600,
   p_infinix_hot_60_pro_plus,
+  p_infinix_note_50_pro_plus,
   p_infinix_note_60_pro,
   p_iphone_17_pro_max,
   p_iphone_17_pro,
