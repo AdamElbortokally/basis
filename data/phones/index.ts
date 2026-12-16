@@ -4,6 +4,7 @@ import { registerMarket } from "../../lib/scoring.ts";
 import type { PhoneData } from "../../lib/types.ts";
 import p_galaxy_a07 from "./galaxy-a07.ts";
 import p_galaxy_a17_5g from "./galaxy-a17-5g.ts";
+import p_galaxy_a18 from "./galaxy-a18.ts";
 import p_galaxy_a27 from "./galaxy-a27.ts";
 import p_galaxy_a37 from "./galaxy-a37.ts";
 import p_galaxy_a57 from "./galaxy-a57.ts";
@@ -58,6 +59,7 @@ import p_xiaomi_18_pro from "./xiaomi-18-pro.ts";
 export const phones: PhoneData[] = [
   p_galaxy_a07,
   p_galaxy_a17_5g,
+  p_galaxy_a18,
   p_galaxy_a27,
   p_galaxy_a37,
   p_galaxy_a57,
