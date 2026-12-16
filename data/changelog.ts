@@ -180,4 +180,5 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"evidence","date":"2026-12-01","phone":"galaxy-z-flip8","name":"Samsung Galaxy Z Flip8","factors":[{"key":"pro-video-formats","from":"none","to":null}],"scores":[{"field":"overall","from":4.1,"to":null},{"field":"video","from":4.1,"to":null},{"field":"coverage","from":84,"to":78}]},
   {"type":"added","date":"2026-12-06","phone":"motorola-signature-27","name":"Motorola Signature 27","scores":[{"field":"photography","from":null,"to":7.7},{"field":"productivity","from":null,"to":6.2},{"field":"coverage","from":0,"to":50}]},
   {"type":"added","date":"2026-12-16","phone":"vivo-x300-pro","name":"vivo X300 Pro","scores":[{"field":"photography","from":null,"to":8.5},{"field":"video","from":null,"to":8.9},{"field":"gaming","from":null,"to":8.4},{"field":"productivity","from":null,"to":7.9},{"field":"travel","from":null,"to":8.1},{"field":"coverage","from":0,"to":71}]},
+  {"type":"added","date":"2026-12-16","phone":"vivo-x300-fe","name":"vivo X300 FE","scores":[{"field":"productivity","from":null,"to":5.2},{"field":"travel","from":null,"to":4},{"field":"coverage","from":0,"to":46}]},
 ];

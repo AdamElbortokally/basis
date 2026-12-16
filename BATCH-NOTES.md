@@ -34,3 +34,23 @@ Research dates: 2026-12-15 and 2026-12-16. Pages were read in Basis's own Chrome
   - Notebookcheck reports a smaller battery in the European model (5,440mAh), but Basis did not open that report. The Saudi typical figure is scored.
   - The illustration is neutral (`verified: null`).
 - **Evidenced:** 20 of 25 factors.
+
+### vivo-x300-fe
+
+- **URLs opened:**
+  - `https://www.vivo.com/sa/products/param/x300-fe`: full spec sheet. IP68 & IP69, Snapdragon 8 Gen 5, 12GB + 256/512GB, 6500mAh typical / 6350mAh rated, 90W + 40W wireless, 6.31" 1-120Hz, 5000 nits local peak, 2 nano SIMs, rear 50 + 8 + 50MP, video 4K/8K/1080P, no satellite feature.
+  - `https://www.vivo.com/sa/en/products/x300-fe`: product page with a Buy now button. 50MP IMX882 1/1.95" "3x Optical Zoom", 8MP ultra-wide, IMX921 ƒ/1.57 main, "5-Year OS Upgrades / 7-Year Security Maintenance".
+  - `https://www.notebookcheck.net/The-mini-version-of-one-of-the-best-camera-smartphones-saves-a-lot-of-money-Vivo-X300-FE-Smartphone-Review.1335709.0.html`: published 2026-07-06. GB6 multi 9,276, Wild Life Extreme Stress Test 77%, 24:45h Wi-Fi runtime (not scored), USB 2.0 only.
+  - `https://www.dxomark.com/smartphones/vivo/X300-FE`: 404 (not tested).
+- **Pending:**
+  - main-sensor-size: no size printed.
+  - independent camera and video scores: not tested.
+  - max-4k-framerate: no fps listed.
+  - pro-video-formats: not mentioned, and not marked absent.
+  - cooling-design: no claim.
+  - gpu-benchmark: not in Notebookcheck's review; GSMArena was rate limited.
+  - display-peak-brightness: 5000 nits is above the rubric top.
+  - independent-endurance: GSMArena was rate limited.
+  - launch-price-usd: no official price.
+- **Uncertain:** The release month (July 2026) rests on the Notebookcheck review date (6 July 2026) of a retail unit. Basis found no official launch date. The illustration is neutral.
+- **Evidenced:** 16 of 25 factors.
