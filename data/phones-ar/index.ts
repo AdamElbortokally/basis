@@ -47,6 +47,7 @@ import { text as vivoV70 } from "./vivo-v70.ts";
 import { text as vivoV70Fe } from "./vivo-v70-fe.ts";
 import { text as vivoX300Fe } from "./vivo-x300-fe.ts";
 import { text as vivoX300Pro } from "./vivo-x300-pro.ts";
+import { text as vivoX300Ultra } from "./vivo-x300-ultra.ts";
 import { text as vivoX500Pro } from "./vivo-x500-pro.ts";
 import { text as xiaomi17Ultra } from "./xiaomi-17-ultra.ts";
 import { text as xiaomi18Pro } from "./xiaomi-18-pro.ts";
@@ -102,6 +103,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "vivo-v70-fe": vivoV70Fe,
   "vivo-x300-fe": vivoX300Fe,
   "vivo-x300-pro": vivoX300Pro,
+  "vivo-x300-ultra": vivoX300Ultra,
   "vivo-x500-pro": vivoX500Pro,
   "xiaomi-17-ultra": xiaomi17Ultra,
   "xiaomi-18-pro": xiaomi18Pro,

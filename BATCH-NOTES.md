@@ -54,3 +54,21 @@ Research dates: 2026-12-15 and 2026-12-16. Pages were read in Basis's own Chrome
   - launch-price-usd: no official price.
 - **Uncertain:** The release month (July 2026) rests on the Notebookcheck review date (6 July 2026) of a retail unit. Basis found no official launch date. The illustration is neutral.
 - **Evidenced:** 16 of 25 factors.
+
+### vivo-x300-ultra
+
+- **URLs opened:**
+  - `https://www.vivo.com/sa/products/param/x300-ultra`: full spec sheet. IP68 & IP69, Snapdragon 8 Elite Gen 5, 16GB + 512GB, 6600mAh typical / 6395mAh rated, 100W + 40W wireless, 6.82" 1-144Hz, 4500 nits local peak, SIM1+SIM2 / SIM1+eSIM1 / eSIM1+eSIM2, USB 3.2, no satellite feature.
+  - `https://www.vivo.com/sa/en/products/x300-ultra`: product page with a Buy now button. 14mm 50MP 1/1.28" ultra-wide, 35mm 200MP 1/1.12" main, 85mm 200MP 1/1.4" telephoto, "Multi-Focal 4K 120 fps 10-Bit Log Video", "Liquid Cooling Vapor Chamber" 5800 mm².
+  - `https://www.dxomark.com/smartphones/vivo/X300-Ultra`: "Released April 2026", Camera 170, Photo 174, Video 162.
+  - `https://www.notebookcheck.net/Vivo-X300-Ultra-Review-Best-2026-camera-smartphone-with-a-surprising-number-of-weaknesses.1293093.0.html`: published 2026-05-12. GB6 multi 10,733, WLE Unlimited 7,432, WLE Stress Test 60.4%.
+- **Pending:**
+  - telephoto-optical-zoom: no zoom factor stated.
+  - software-support-years: no written years found.
+  - independent-endurance: GSMArena was rate limited.
+  - launch-price-usd.
+- **Uncertain:**
+  - Dates are month-only (April 2026, from DXOMARK).
+  - The main sensor is the 35mm "Documentary" camera, as vivo labels it.
+  - The illustration is neutral.
+- **Evidenced:** 21 of 25 factors.
