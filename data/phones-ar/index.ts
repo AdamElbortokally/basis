@@ -46,6 +46,7 @@ import { text as redmiNote15Pro5g } from "./redmi-note-15-pro-5g.ts";
 import { text as redmiNote15ProPlus } from "./redmi-note-15-pro-plus.ts";
 import { text as redmiNote17ProMax } from "./redmi-note-17-pro-max.ts";
 import { text as tecnoCamon50Pro } from "./tecno-camon-50-pro.ts";
+import { text as tecnoSpark50 } from "./tecno-spark-50.ts";
 import { text as tecnoCamon50Ultra } from "./tecno-camon-50-ultra.ts";
 import { text as vivoV70 } from "./vivo-v70.ts";
 import { text as vivoV70Fe } from "./vivo-v70-fe.ts";
@@ -103,6 +104,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "redmi-note-15-pro-plus": redmiNote15ProPlus,
   "redmi-note-17-pro-max": redmiNote17ProMax,
   "tecno-camon-50-pro": tecnoCamon50Pro,
+  "tecno-spark-50": tecnoSpark50,
   "tecno-camon-50-ultra": tecnoCamon50Ultra,
   "vivo-v70": vivoV70,
   "vivo-v70-fe": vivoV70Fe,

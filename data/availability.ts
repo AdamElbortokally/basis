@@ -78,6 +78,9 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "galaxy-a27": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/", R, "Product page on Samsung Egypt (SM-A276B) with an in-stock EGP offer for the Galaxy A27 5G.") },
   "vivo-v70": { sa: official("https://www.vivo.com/sa/en/products/v70", D, "Product page on vivo Saudi Arabia with a Buy now button.") },
   "vivo-v70-fe": { sa: official("https://www.vivo.com/sa/en/products/v70-fe", D, "Product page on vivo Saudi Arabia with a Buy now button.") },
+  "tecno-spark-50": {
+    eg: official("https://www.tecno.com/eg/phones/product-detail/product/spark-50/", "2026-12-16", "Product page on Tecno Egypt."),
+  },
   "tecno-camon-50-pro": {
     eg: official("https://www.tecno.com/eg/phones/product-detail/product/camon-50-pro/", "2026-12-16", "Product page on Tecno Egypt."),
   },
