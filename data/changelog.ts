@@ -179,4 +179,5 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"evidence","date":"2026-12-01","phone":"galaxy-s26-plus","name":"Samsung Galaxy S26+","factors":[{"key":"pro-video-formats","from":"none","to":"log"}],"scores":[{"field":"overall","from":4.9,"to":5.4},{"field":"video","from":4.1,"to":6.4}]},
   {"type":"evidence","date":"2026-12-01","phone":"galaxy-z-flip8","name":"Samsung Galaxy Z Flip8","factors":[{"key":"pro-video-formats","from":"none","to":null}],"scores":[{"field":"overall","from":4.1,"to":null},{"field":"video","from":4.1,"to":null},{"field":"coverage","from":84,"to":78}]},
   {"type":"added","date":"2026-12-06","phone":"motorola-signature-27","name":"Motorola Signature 27","scores":[{"field":"photography","from":null,"to":7.7},{"field":"productivity","from":null,"to":6.2},{"field":"coverage","from":0,"to":50}]},
+  {"type":"added","date":"2026-12-16","phone":"infinix-hot-60-pro-plus","name":"Infinix Hot 60 Pro+","scores":[{"field":"video","from":null,"to":1.4},{"field":"gaming","from":null,"to":4.1},{"field":"productivity","from":null,"to":3},{"field":"travel","from":null,"to":3.4},{"field":"coverage","from":0,"to":60}]},
 ];
