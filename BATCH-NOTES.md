@@ -22,10 +22,9 @@ Research dates: 2026-12-15 and 2026-12-16. Pages were read in Basis's own Chrome
   - `https://www.vivo.com/sa/products/param/x300-pro`: full spec sheet. IP68 & IP69, Dimensity 9500, 16GB + 512GB, 6510mAh typical / 6375mAh rated, 90W wired + 40W wireless, 6.78" LTPO 1-120Hz, 4500 nits local peak, SIM1 + SIM2 / SIM1 + eSIM1 / eSIM1 + eSIM2, dimensions and weight, no satellite feature.
   - `https://www.vivo.com/sa/en/products/x300-pro`: product page with a Buy now button. Camera table (1/1.28" main, 200MP 1/1.4" telephoto, 50MP ultra-wide, 50MP AF selfie), "4K 120 fps 10-Bit Log Video", the VC (vapor chamber) footnote, and "seven years of security updates and system maintenance".
   - `https://www.dxomark.com/smartphones/vivo/X300-Pro`: "Released October 2025", Camera 171, Video 169.
-  - `https://www.notebookcheck.net/More-than-just-an-unusual-camera-setup-Vivo-X300-Pro-review.1184298.0.html`: published 2025-12-14. Geekbench 6.7 multi 10,615 (single 3,562), Wild Life Extreme Unlimited 7,629, "throttled significantly" verdict, the "around $1,600" retail price (not used as a launch price).
+  - `https://www.notebookcheck.net/More-than-just-an-unusual-camera-setup-Vivo-X300-Pro-review.1184298.0.html`: published 2025-12-14. Geekbench 6.7 multi 10,615 (single 3,562), Wild Life Extreme Unlimited 7,629, Wild Life Extreme Stress Test 50.3%, "throttled significantly" verdict, the "around $1,600" retail price (not used as a launch price).
 - **Pending:**
   - telephoto-optical-zoom: vivo states no zoom factor.
-  - sustained-performance: Basis could not read one stability % from Notebookcheck's chart, and GSMArena was rate limited.
   - software-support-years: security years only, with no OS upgrade count.
   - independent-endurance: GSMArena was rate limited.
   - launch-price-usd: no official launch price found.
@@ -33,7 +32,7 @@ Research dates: 2026-12-15 and 2026-12-16. Pages were read in Basis's own Chrome
   - Release and announce dates are month-only (October 2025, from DXOMARK).
   - Notebookcheck reports a smaller battery in the European model (5,440mAh), but Basis did not open that report. The Saudi typical figure is scored.
   - The illustration is neutral (`verified: null`).
-- **Evidenced:** 20 of 25 factors.
+- **Evidenced:** 21 of 25 factors (sustained performance was added later from the same Notebookcheck chart: 50.3%).
 
 ### vivo-x300-fe
 

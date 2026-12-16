@@ -92,10 +92,10 @@ export const text: PhoneTextAr = {
     "نظام «Efficient Cooling System» من vivo؛ وتشير حاشيته إلى «the VC (Vapor Chamber) and graphite sheet». ومع ذلك وجد Notebookcheck خفضًا كبيرًا للأداء تحت الحمل المستمر.",
   "3DMark Wild Life Extreme Unlimited: 7,629 points":
     "3DMark Wild Life Extreme Unlimited: ‏7,629 نقطة",
-  "Notebookcheck's review charts the Wild Life Extreme Stress Test but Basis could not read a single stability % for the X300 Pro from it; the review says performance \"is throttled significantly\" under continuous load. GSMArena could not be opened (rate limited) on 2026-12-16.":
-    "تعرض مراجعة Notebookcheck مخطط Wild Life Extreme Stress Test، لكن Basis لم يتمكن من قراءة نسبة ثبات % واحدة لهاتف X300 Pro منه؛ وتقول المراجعة إن الأداء «يُخفَّض بشكل كبير» تحت الحمل المستمر. ولم يُفتح GSMArena (تقييد عدد الطلبات) في 2026-12-16.",
-  "6.78 inches.":
-    "6.78 بوصة.",
+  "50.3% GPU stress-test stability":
+    "ثبات 50.3% في اختبار إجهاد معالج الرسوميات",
+  "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart: Vivo X300 Pro 50.3%. The review says performance \"is throttled significantly\" under continuous load.":
+    "مخطط 3DMark Wild Life Extreme Stress Test لدى Notebookcheck: ‏Vivo X300 Pro ‏50.3%. وتقول المراجعة إن الأداء «يُخفَّض بشكل كبير» تحت الحمل المستمر.",
   "16 GB (Saudi Arabia)":
     "16 GB (السعودية)",
   "vivo Saudi Arabia lists one version, 16GB + 512GB.":
@@ -136,6 +136,8 @@ export const text: PhoneTextAr = {
     "لم يجد Basis قائمة أمريكية رسمية ولا صفحة من vivo بسعر إطلاق. وعبارة Notebookcheck ‏«نحو $1,600» ليست سعر إطلاق رسميًا.",
   "One of the best-tested cameras on Basis: a large 1/1.28-inch main sensor, a 200MP telephoto and a DXOMARK score of 171.":
     "من أفضل الكاميرات اختبارًا في Basis: مستشعر رئيسي كبير مقاس 1/1.28 بوصة، وعدسة تقريب 200MP، ونتيجة 171 في DXOMARK.",
+  "vivo states no optical zoom factor for the telephoto, so Basis leaves that factor pending; DXOMARK notes contrast instabilities in strongly backlit scenes.":
+    "لا تذكر vivo معامل تقريب بصري لعدسة التقريب، لذا يترك Basis هذا العامل بانتظار البيانات؛ ويلاحظ DXOMARK عدم ثبات التباين في المشاهد ذات الإضاءة الخلفية القوية.",
   "50MP 1/1.28\" main with OIS, 200MP 1/1.4\" telephoto with OIS, 50MP ultra-wide, 50MP AF selfie":
     "رئيسية 50MP مقاس 1/1.28\" مع OIS، تقريب 200MP مقاس 1/1.4\" مع OIS، واسعة جدًا 50MP، سيلفي 50MP بتركيز تلقائي",
   "ZEISS-branded optics with a large main sensor and a large-sensor telephoto":
@@ -152,10 +154,10 @@ export const text: PhoneTextAr = {
     "صور ليلية بالمستشعر الرئيسي الكبير",
   "Landscapes with the 50MP ultra-wide":
     "مناظر طبيعية بالواسعة جدًا 50MP",
-  "vivo states no optical zoom factor for the telephoto, so Basis leaves that factor pending; DXOMARK notes contrast instabilities in strongly backlit scenes.":
-    "لا تذكر vivo معامل تقريب بصري لعدسة التقريب، لذا يترك Basis هذا العامل بانتظار البيانات؛ ويلاحظ DXOMARK عدم ثبات التباين في المشاهد ذات الإضاءة الخلفية القوية.",
   "4K at 120fps with 10-bit Log and a DXOMARK video score of 169.":
     "4K بمعدل 120fps مع Log بعمق 10-bit ونتيجة فيديو 169 في DXOMARK.",
+  "No RAW video listed; DXOMARK notes occasional ghosting and colour fringing.":
+    "لا يوجد فيديو RAW مذكور؛ ويلاحظ DXOMARK أحيانًا ظلالًا مزدوجة وهوامش لونية.",
   "Main and telephoto cameras with OIS":
     "كاميرا رئيسية وعدسة تقريب مع OIS",
   "Smooth, stabilised 4K clips with room for colour grading":
@@ -170,10 +172,10 @@ export const text: PhoneTextAr = {
     "لقطات Log لتدريج الألوان",
   "Stabilised walking shots":
     "لقطات مشي مثبّتة",
-  "No RAW video listed; DXOMARK notes occasional ghosting and colour fringing.":
-    "لا يوجد فيديو RAW مذكور؛ ويلاحظ DXOMARK أحيانًا ظلالًا مزدوجة وهوامش لونية.",
   "Very high peak graphics performance, but Notebookcheck says it throttles significantly under continuous load.":
     "أداء رسوميات مرتفع جدًا في الذروة، لكن Notebookcheck يقول إنه يخفض أداءه بشكل كبير تحت الحمل المستمر.",
+  "50.3% GPU stability in Notebookcheck's stress test: frame rates roughly halve in long sessions.":
+    "ثبات 50.3% لمعالج الرسوميات في اختبار الإجهاد لدى Notebookcheck: تنخفض معدلات الإطارات إلى النصف تقريبًا في الجلسات الطويلة.",
   "Dimensity 9500, 120Hz LTPO AMOLED, vapor chamber":
     "Dimensity 9500، شاشة LTPO AMOLED بمعدل 120Hz، غرفة تبخير",
   "Mali G1-Ultra GPU scoring 7,629 in Wild Life Extreme Unlimited":
@@ -188,10 +190,10 @@ export const text: PhoneTextAr = {
     "جلسات قصيرة من ألعاب 3D الثقيلة",
   "Fast-paced games at 120Hz":
     "ألعاب سريعة الإيقاع بمعدل 120Hz",
-  "Long-session stability is not yet measured in a form Basis can score; Notebookcheck lists throttling as a con.":
-    "لم يُقَس الثبات في الجلسات الطويلة بعد بصيغة يمكن لـ Basis احتسابها؛ ويذكر Notebookcheck خفض الأداء ضمن العيوب.",
   "16GB RAM, 512GB storage and one of the fastest CPUs on Basis.":
     "ذاكرة 16GB وتخزين 512GB وأحد أسرع المعالجات في Basis.",
+  "vivo promises seven years of security updates but no number of OS upgrades.":
+    "تعد vivo بسبع سنوات من تحديثات الأمان دون ذكر عدد ترقيات النظام.",
   "6.78-inch 120Hz, 16GB RAM, 512GB UFS 4.1":
     "6.78 بوصة بمعدل 120Hz، ذاكرة 16GB، ‏512GB UFS 4.1",
   "Dimensity 9500 with Geekbench 6 multi-core 10,615":
@@ -206,10 +208,10 @@ export const text: PhoneTextAr = {
     "تحرير الصور وفيديو 4K على الهاتف",
   "Keeping many apps open":
     "إبقاء تطبيقات كثيرة مفتوحة",
-  "vivo promises seven years of security updates but no number of OS upgrades.":
-    "تعد vivo بسبع سنوات من تحديثات الأمان دون ذكر عدد ترقيات النظام.",
   "A large 6,510mAh battery with 90W wired and 40W wireless charging; endurance not yet measured by Basis.":
     "بطارية كبيرة 6,510mAh مع شحن سلكي 90W ولاسلكي 40W؛ ولم يُقَس الصمود بعد في Basis.",
+  "No independent endurance score yet; Notebookcheck calls runtimes average for the capacity.":
+    "لا توجد نتيجة صمود مستقلة بعد؛ ويصف Notebookcheck مدة التشغيل بأنها متوسطة بالنسبة إلى السعة.",
   "6,510mAh typical, 90W FlashCharge, 40W wireless":
     "6,510mAh نموذجية، 90W FlashCharge، لاسلكي 40W",
   "Large single-cell battery":
@@ -224,8 +226,6 @@ export const text: PhoneTextAr = {
     "شحنة سريعة قبل الخروج",
   "Charging on a wireless stand at the desk":
     "الشحن على حامل لاسلكي على المكتب",
-  "No independent endurance score yet; Notebookcheck calls runtimes average for the capacity.":
-    "لا توجد نتيجة صمود مستقلة بعد؛ ويصف Notebookcheck مدة التشغيل بأنها متوسطة بالنسبة إلى السعة.",
   "DXOMARK Camera 171 and Video 169.":
     "DXOMARK Camera ‏171 وVideo ‏169.",
   "1/1.28-inch main camera and a 200MP 1/1.4-inch telephoto, both with OIS.":
@@ -236,8 +236,8 @@ export const text: PhoneTextAr = {
     "Geekbench 6 متعدد الأنوية 10,615 وWild Life Extreme ‏7,629 (Notebookcheck).",
   "90W wired and 40W wireless charging, IP68/IP69 and eSIM in Saudi Arabia.":
     "شحن سلكي 90W ولاسلكي 40W، وIP68/IP69، وeSIM في السعودية.",
-  "Notebookcheck: performance is throttled significantly under continuous load.":
-    "Notebookcheck: يُخفَّض الأداء بشكل كبير تحت الحمل المستمر.",
+  "50.3% GPU stability in Notebookcheck's stress test.":
+    "ثبات 50.3% لمعالج الرسوميات في اختبار الإجهاد لدى Notebookcheck.",
   "No OS upgrade count stated, only seven years of security updates.":
     "لا يُذكر عدد ترقيات النظام، فقط سبع سنوات من تحديثات الأمان.",
   "Heavy at 226 g.":
@@ -266,6 +266,4 @@ export const text: PhoneTextAr = {
     "تحصل السعودية على ذاكرة 16GB و512GB كنسخة وحيدة.",
   "vivo promises security updates for seven years but does not say how many Android versions it will get.":
     "تعد vivo بتحديثات الأمان لسبع سنوات لكنها لا تذكر عدد إصدارات Android التي سيحصل عليها.",
-  "Neutral placeholder: the layout, colour and size were not checked visually for this phone, so nothing is drawn from the real design.":
-    "رسم محايد مؤقت: لم يُتحقَّق بصريًا من التصميم واللون والمقاس لهذا الهاتف، لذا لا يُرسم شيء من التصميم الحقيقي.",
 };

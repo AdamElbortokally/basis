@@ -94,7 +94,7 @@ const phone: PhoneData = {
       url: "https://www.notebookcheck.net/More-than-just-an-unusual-camera-setup-Vivo-X300-Pro-review.1184298.0.html",
       accessed: "2026-12",
       status: "verified",
-      note: "Published 14 December 2025. Geekbench 6.7 multi-core 10,615, single-core 3,562; 3DMark Wild Life Extreme Unlimited 7,629. Verdict: performance \"is throttled significantly\" under continuous load.",
+      note: "Published 14 December 2025. Geekbench 6.7 multi-core 10,615, single-core 3,562; 3DMark Wild Life Extreme Unlimited 7,629; Wild Life Extreme Stress Test 50.3%. Verdict: performance \"is throttled significantly\" under continuous load.",
     },
   ],
   factors: {
@@ -203,13 +203,13 @@ const phone: PhoneData = {
       date: "2025-12-14",
     },
     "sustained-performance": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Notebookcheck's review charts the Wild Life Extreme Stress Test but Basis could not read a single stability % for the X300 Pro from it; the review says performance \"is throttled significantly\" under continuous load. GSMArena could not be opened (rate limited) on 2026-12-16.",
+      value: "50.3% GPU stress-test stability",
+      measure: 50.3,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2025-12-14",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart: Vivo X300 Pro 50.3%. The review says performance \"is throttled significantly\" under continuous load.",
     },
     "display-size": {
       value: "6.78 inches",
@@ -353,7 +353,7 @@ const phone: PhoneData = {
         bestFor: "Gamers who play in short bursts",
       },
       scenarios: ["Short sessions of demanding 3D games", "Fast-paced games at 120Hz"],
-      limitations: "Long-session stability is not yet measured in a form Basis can score; Notebookcheck lists throttling as a con.",
+      limitations: "50.3% GPU stability in Notebookcheck's stress test: frame rates roughly halve in long sessions.",
     },
     productivity: {
       summary: "16GB RAM, 512GB storage and one of the fastest CPUs on Basis.",
@@ -388,7 +388,7 @@ const phone: PhoneData = {
     "90W wired and 40W wireless charging, IP68/IP69 and eSIM in Saudi Arabia.",
   ],
   weaknesses: [
-    "Notebookcheck: performance is throttled significantly under continuous load.",
+    "50.3% GPU stability in Notebookcheck's stress test.",
     "No OS upgrade count stated, only seven years of security updates.",
     "Heavy at 226 g.",
     "No official US launch price, so Value stays pending.",
