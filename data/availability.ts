@@ -84,4 +84,5 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
     sa: official("https://www.realme.com/sa-en/realme-16-pro-plus-5g", D, "Product page on realme Saudi Arabia with a Buy Now button."),
   },
   "galaxy-a18": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkegy/", B1, "Product page on Samsung Egypt for the Galaxy A18."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkmea/", B1, "Product page on Samsung Saudi Arabia (SM-A185G) for the Galaxy A18.") },
+  "galaxy-s25-fe": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s25-fe-white-512gb-sm-s731bzwwmea/", B1, "Product page on Samsung Egypt for the Galaxy S25 FE (512GB)."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-s/galaxy-s25-fe-jetblack-512gb-sm-s731bzkwmea/", B1, "Product page on Samsung Saudi Arabia (SM-S731B) for the Galaxy S25 FE.") },
 };
