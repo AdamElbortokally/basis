@@ -149,6 +149,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
+      note: "No independent camera score (e.g. DXOMARK) is available for this model.",
     },
     "max-4k-framerate": {
       value: "Data pending",
@@ -175,6 +176,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
+      note: "No independent video score (e.g. DXOMARK) is available for this model.",
     },
     "display-refresh-rate": {
       value: "120 Hz",
@@ -307,6 +309,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
+      note: "No opened Samsung page lists satellite messaging for this model.",
     },
     "launch-price-usd": {
       value: "$2,099.99 (12GB / 256GB)",

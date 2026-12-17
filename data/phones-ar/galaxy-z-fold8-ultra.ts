@@ -64,12 +64,16 @@ export const text: PhoneTextAr = {
     "50 MP",
   "Not checked yet":
     "لم يُتحقق منه بعد",
+  "No independent camera score (e.g. DXOMARK) is available for this model.":
+    "لا يتوفر تقييم مستقل للكاميرا (مثل DXOMARK) لهذا الطراز.",
   "Data pending":
     "بانتظار البيانات",
   "Samsung's specification table lists rear video only as 8K at 30fps. GSMArena's spec database lists 4K at up to 120fps, but that figure is not on an official page Basis opened.":
     "يذكر جدول مواصفات Samsung الفيديو الخلفي بدقة 8K بمعدل 30fps فقط. وتذكر قاعدة مواصفات GSMArena دقة 4K حتى 120fps، لكن هذا الرقم غير موجود في صفحة رسمية فتحها Basis.",
   "Samsung describes 8K recording with the APV codec for this model but does not state a Log option, so neither Basis level fits yet.":
     "تصف Samsung تسجيل 8K بترميز APV لهذا الطراز لكنها لا تذكر خيار Log، لذا لا ينطبق أي من مستويَي Basis بعد.",
+  "No independent video score (e.g. DXOMARK) is available for this model.":
+    "لا يتوفر تقييم مستقل للفيديو (مثل DXOMARK) لهذا الطراز.",
   "120 Hz":
     "120 Hz",
   "Graphite cooling structure":
@@ -122,6 +126,8 @@ export const text: PhoneTextAr = {
     "لم تكن خيارات الشريحة موجودة في الصفحات الرسمية التي تمكّن Basis من قراءتها لهذا الطراز.",
   "Not confirmed for this model":
     "غير مؤكد لهذا الطراز",
+  "No opened Samsung page lists satellite messaging for this model.":
+    "لا تذكر أي صفحة Samsung تم فتحها خاصية مراسلات الأقمار الصناعية لهذا الطراز.",
   "$2,099.99 (12GB / 256GB)":
     "$2,099.99 ‏(12GB / 256GB)",
   "The full flagship trio in a foldable: 200MP main, 50MP ultra-wide and a 3× telephoto.":

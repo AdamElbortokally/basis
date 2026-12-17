@@ -139,6 +139,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
+      note: "No independent camera score (e.g. DXOMARK) is available for this model.",
     },
     "max-4k-framerate": {
       value: "4K at up to 120fps (slow motion)",
@@ -165,6 +166,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
+      note: "No independent video score (e.g. DXOMARK) is available for this model.",
     },
     "display-refresh-rate": {
       value: "120 Hz",

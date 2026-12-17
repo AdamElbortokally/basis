@@ -65,7 +65,7 @@ const phone: PhoneData = {
     {
       "group": "Performance",
       "label": "Chip",
-      "value": "Octa-core, 2.2GHz and 2GHz (MediaTek Helio G99 per GSMArena)",
+      "value": "Octa-core, 2.2GHz and 2GHz",
       "sourceId": "samsung-sa"
     },
     {
@@ -184,7 +184,8 @@ const phone: PhoneData = {
       "evidence": "Data pending",
       "reportedBy": "none",
       "sourceId": null,
-      "date": null
+      "date": null,
+      "note": "No independent camera score (e.g. DXOMARK) has been published for this model."
     },
     "max-4k-framerate": {
       "value": "No 4K recording",
@@ -196,12 +197,13 @@ const phone: PhoneData = {
       "note": "Samsung's spec table lists FHD (1920 x 1080) at 30fps as the top video resolution."
     },
     "pro-video-formats": {
-      "value": "No log or RAW video listed",
-      "measure": "none",
-      "evidence": "Official specification",
-      "reportedBy": "manufacturer",
-      "sourceId": "samsung-sa",
-      "date": "2026-09"
+      "value": "Data pending",
+      "measure": null,
+      "evidence": "Data pending",
+      "reportedBy": "none",
+      "sourceId": null,
+      "date": null,
+      "note": "Samsung's Saudi spec table lists the video recording options but Basis could not confirm a full official spec sheet's video section, so log/RAW absence is unscored."
     },
     "independent-video-score": {
       "value": "Not tested yet",
@@ -209,7 +211,8 @@ const phone: PhoneData = {
       "evidence": "Data pending",
       "reportedBy": "none",
       "sourceId": null,
-      "date": null
+      "date": null,
+      "note": "No independent video score (e.g. DXOMARK) has been published for this model."
     },
     "display-refresh-rate": {
       "value": "Data pending",
@@ -226,7 +229,8 @@ const phone: PhoneData = {
       "evidence": "Data pending",
       "reportedBy": "none",
       "sourceId": null,
-      "date": null
+      "date": null,
+      "note": "Samsung's Saudi page does not describe a cooling system."
     },
     "gpu-benchmark": {
       "value": "Not tested yet",
@@ -312,7 +316,8 @@ const phone: PhoneData = {
       "evidence": "Data pending",
       "reportedBy": "none",
       "sourceId": null,
-      "date": null
+      "date": null,
+      "note": "Samsung's Saudi page does not list wireless charging."
     },
     "independent-endurance": {
       "value": "Not tested yet",
@@ -333,13 +338,13 @@ const phone: PhoneData = {
       "note": "SIM slot type \"SIM 1 + SIM 2 + MicroSD\"."
     },
     "satellite-messaging": {
-      "value": "Not listed",
-      "measure": "none",
-      "evidence": "Official specification",
-      "reportedBy": "manufacturer",
-      "sourceId": "samsung-sa",
-      "date": "2026-09",
-      "note": "Samsung's Saudi page lists no satellite feature, and the phone is 4G only."
+      "value": "Data pending",
+      "measure": null,
+      "evidence": "Data pending",
+      "reportedBy": "none",
+      "sourceId": null,
+      "date": null,
+      "note": "Samsung's Saudi page lists no satellite feature and the phone is 4G only, but Basis could not confirm a full official spec sheet, so this stays unscored."
     },
     "launch-price-usd": {
       "value": "No US launch price",
@@ -385,7 +390,7 @@ const phone: PhoneData = {
     "gaming": {
       "summary": "An entry-level chip for light games; no independent benchmark yet.",
       "chain": {
-        "spec": "MediaTek Helio G99 (per GSMArena)",
+        "spec": "Octa-core chip",
         "hardware": "Entry-level octa-core chip",
         "capability": "Simple 2D games",
         "benefit": "Casual play",
@@ -395,7 +400,7 @@ const phone: PhoneData = {
         "Puzzle and card games",
         "Simple 2D games"
       ],
-      "limitations": "Basis has no independent benchmark for it yet, so gaming is unscored; 3D games will struggle on this class of chip."
+      "limitations": "Basis has no independent benchmark for it yet, so real gaming performance is unconfirmed."
     },
     "productivity": {
       "summary": "Six years of updates and a big screen on a budget, with 4GB of RAM.",
@@ -416,7 +421,7 @@ const phone: PhoneData = {
       "summary": "A 6,000mAh battery, but no independent endurance test yet.",
       "chain": {
         "spec": "6,000mAh",
-        "hardware": "Efficient 6nm chip (per GSMArena)",
+        "hardware": "Octa-core chip",
         "capability": "Likely a full day for light users (not yet measured)",
         "benefit": "Fewer charges for light users",
         "bestFor": "People who charge overnight"

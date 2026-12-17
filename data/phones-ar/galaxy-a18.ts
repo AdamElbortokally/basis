@@ -32,8 +32,8 @@ export const text: PhoneTextAr = {
     "164.4 x 77.9 x 7.7 mm، ‏196 غ",
   "IP64":
     "IP64",
-  "Octa-core, 2.2GHz and 2GHz (Exynos 1610 per GSMArena)":
-    "ثماني النوى، 2.2GHz و2GHz ‏(Exynos 1610 بحسب GSMArena)",
+  "Octa-core, 2.2GHz and 2GHz":
+    "ثماني النواة، بتردد 2.2GHz و2GHz",
   "4GB RAM, 128GB; microSD up to 2TB (hybrid slot)":
     "ذاكرة 4GB و128GB؛ microSD حتى 2TB (منفذ هجين)",
   "50MP ƒ/1.8 main, 5MP ƒ/2.2 ultra-wide, 2MP":
@@ -62,16 +62,22 @@ export const text: PhoneTextAr = {
     "الكاميرات الخلفية 50MP + 5MP ‏(ƒ/2.2) + 2MP.",
   "Not tested":
     "لم يُختبر",
+  "No independent camera score (e.g. DXOMARK) is available for this model.":
+    "لا يتوفر تقييم مستقل للكاميرا (مثل DXOMARK) لهذا الطراز.",
   "No 4K recording":
     "لا يوجد تسجيل 4K",
   "Samsung's spec table lists FHD (1920 x 1080) at 30fps as the top video resolution.":
     "يذكر جدول مواصفات Samsung أن أعلى دقة فيديو هي FHD ‏(1920 x 1080) بمعدل 30fps.",
-  "No log or RAW video listed":
-    "لا يوجد فيديو Log أو RAW مذكور",
+  "Samsung's Saudi spec table lists the video recording options but Basis could not confirm a full official spec sheet's video section, so log/RAW absence is unscored.":
+    "يعرض الجدول المواصفاتي السعودي من Samsung خيارات تسجيل الفيديو، لكن Basis لم يتمكن من تأكيد قسم الفيديو في صفحة مواصفات رسمية كاملة، لذا يبقى تقييم غياب Log/RAW معلقًا.",
+  "No independent video score (e.g. DXOMARK) is available for this model.":
+    "لا يتوفر تقييم مستقل للفيديو (مثل DXOMARK) لهذا الطراز.",
   "Samsung's Saudi page does not state the refresh rate.":
     "لا تذكر صفحة Samsung السعودية معدل التحديث.",
   "Not stated by Samsung":
     "لا تذكره Samsung",
+  "Samsung's page does not describe a cooling system for this model.":
+    "لا يصف موقع Samsung نظام تبريد لهذا الطراز.",
   "3DMark Wild Life Extreme: 384 points":
     "3DMark Wild Life Extreme: ‏384 نقطة",
   "Best run.":
@@ -98,16 +104,16 @@ export const text: PhoneTextAr = {
     "لا تذكر صفحة Samsung السعودية قدرة الشحن.",
   "Not listed by Samsung":
     "لا تذكره Samsung",
+  "Samsung's page does not list wireless charging for this model.":
+    "لا يذكر موقع Samsung الشحن اللاسلكي لهذا الطراز.",
   "GSMArena Active Use Score 13:10h":
     "درجة الاستخدام النشط في GSMArena ‏13:10h",
   "Physical SIM only":
     "شريحة فعلية فقط",
   "SIM slot type \"SIM 1 + Hybrid (SIM or MicroSD)\".":
     "نوع منفذ الشريحة \"SIM 1 + Hybrid (SIM or MicroSD)\".",
-  "Not listed":
-    "غير مذكور",
-  "Samsung's Saudi page lists no satellite feature, and the phone is 4G only.":
-    "لا تذكر صفحة Samsung السعودية أي ميزة اتصال بالأقمار الصناعية، والهاتف يدعم 4G فقط.",
+  "Samsung's Saudi page lists no satellite feature and the phone is 4G only, but Basis could not confirm a full official spec sheet, so this stays unscored.":
+    "لا يذكر موقع Samsung السعودي أي خاصية أقمار صناعية والهاتف بتقنية 4G فقط، لكن Basis لم يتمكن من تأكيد صفحة مواصفات رسمية كاملة، لذا يبقى التقييم معلقًا.",
   "No US launch price":
     "لا يوجد سعر إطلاق أمريكي",
   "Basis found no official US listing for the 4G Galaxy A18.":
@@ -143,7 +149,7 @@ export const text: PhoneTextAr = {
   "Fine for messaging apps":
     "مناسب لتطبيقات المراسلة",
   "Occasional short clips":
-    "مقاطع قصيرة من حين لآخر",
+    "مقاطع قصيرة أحيانًا",
   "Short clips for messaging":
     "مقاطع قصيرة للرسائل",
   "Video calls":
@@ -152,8 +158,8 @@ export const text: PhoneTextAr = {
     "أداء رسومي منخفض جدًا — للألعاب الخفيفة فقط، لكنه يحافظ على هذا المستوى بثبات.",
   "384 in Wild Life Extreme is near the bottom of Basis; 3D games will struggle.":
     "نتيجة 384 في Wild Life Extreme قريبة من أدنى ما في Basis؛ وستعاني ألعاب 3D.",
-  "Exynos 1610 (per GSMArena)":
-    "Exynos 1610 ‏(بحسب GSMArena)",
+  "Octa-core chip":
+    "شريحة ثمانية النواة",
   "GPU scoring 384 in Wild Life Extreme":
     "معالج رسوميات يسجل 384 في Wild Life Extreme",
   "Simple 2D games":
@@ -179,9 +185,9 @@ export const text: PhoneTextAr = {
   "First phones and light users":
     "الهواتف الأولى والمستخدمون الخفيفون",
   "Messaging and calls":
-    "الرسائل والمكالمات",
+    "المراسلة والمكالمات",
   "A long-supported phone for a parent or child":
-    "هاتف بدعم طويل لأحد الوالدين أو لطفل",
+    "هاتف مدعوم طويلًا لأحد الوالدين أو لطفل",
   "Strong endurance for the price.":
     "قدرة تحمّل قوية مقارنة بالسعر.",
   "Charging wattage is not stated by Samsung's Saudi page, and no wireless charging is listed.":

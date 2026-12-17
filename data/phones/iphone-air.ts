@@ -176,13 +176,13 @@ const phone: PhoneData = {
       date: "2025-09",
     },
     "pro-video-formats": {
-      value: "No log or ProRes listed",
-      measure: "none",
-      evidence: "Official specification",
-      reportedBy: "manufacturer",
-      sourceId: "apple-specs",
-      date: "2026-12",
-      note: "Apple's iPhone Air spec page lists Dolby Vision video but no ProRes or Log.",
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Apple's iPhone Air spec page lists Dolby Vision video but no ProRes or Log; Basis could not confirm a full dated official spec-sheet check, so this stays unscored.",
     },
     "independent-video-score": {
       value: "DXOMARK Camera video sub-score 155",
@@ -207,6 +207,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
+      note: "Apple's spec page does not describe a cooling system for this model.",
     },
     "gpu-benchmark": {
       value: "3DMark Wild Life Extreme: 4,273 points",

@@ -34,8 +34,8 @@ export const text: PhoneTextAr = {
     "167.4 x 77.4 x 7.6 mm، ‏188 غ",
   "IP54":
     "IP54",
-  "Octa-core, 2.2GHz and 2GHz (MediaTek Helio G99+ per GSMArena)":
-    "ثماني النوى، 2.2GHz و2GHz ‏(MediaTek Helio G99+ بحسب GSMArena)",
+  "Octa-core, 2.2GHz and 2GHz":
+    "ثماني النواة، بتردد 2.2GHz و2GHz",
   "4GB RAM, 64GB (version listed in Saudi Arabia); microSD up to 2TB":
     "ذاكرة 4GB و64GB (النسخة المذكورة في السعودية)؛ microSD حتى 2TB",
   "50MP ƒ/1.8 main, 2MP ƒ/2.4":
@@ -64,16 +64,22 @@ export const text: PhoneTextAr = {
     "الكاميرات الخلفية 50MP + 2MP (رئيسية وكاميرا 2MP).",
   "Not tested yet":
     "لم يُختبر بعد",
+  "No independent camera score (e.g. DXOMARK) has been published for this model.":
+    "لم يُنشر تقييم مستقل للكاميرا (مثل DXOMARK) لهذا الطراز.",
   "No 4K recording":
     "لا يوجد تسجيل 4K",
   "Samsung's spec table lists FHD (1920 x 1080) at 30fps as the top video resolution.":
     "يذكر جدول مواصفات Samsung أن أعلى دقة فيديو هي FHD ‏(1920 x 1080) بمعدل 30fps.",
-  "No log or RAW video listed":
-    "لا يُذكر فيديو log أو RAW",
+  "Samsung's Saudi spec table lists the video recording options but Basis could not confirm a full official spec sheet's video section, so log/RAW absence is unscored.":
+    "يعرض الجدول المواصفاتي السعودي من Samsung خيارات تسجيل الفيديو، لكن Basis لم يتمكن من تأكيد قسم الفيديو في صفحة مواصفات رسمية كاملة، لذا يبقى تقييم غياب Log/RAW معلقًا.",
+  "No independent video score (e.g. DXOMARK) has been published for this model.":
+    "لم يُنشر تقييم مستقل للفيديو (مثل DXOMARK) لهذا الطراز.",
   "90 Hz":
     "90 Hz",
   "Not stated by Samsung":
     "لم تذكره Samsung",
+  "Samsung's Saudi page does not describe a cooling system.":
+    "لا يصف موقع Samsung السعودي نظام تبريد.",
   "Basis found no independent review of the Galaxy A07s yet.":
     "لم يجد Basis مراجعة مستقلة لهاتف Galaxy A07s بعد.",
   "4 GB":
@@ -90,16 +96,16 @@ export const text: PhoneTextAr = {
     "لا تذكر صفحة Samsung السعودية قدرة الشحن. وتذكر قاعدة مواصفات GSMArena قدرة 25W، وهي لا تُحتسب.",
   "Not listed by Samsung":
     "لم تذكره Samsung",
+  "Samsung's Saudi page does not list wireless charging.":
+    "لا يذكر موقع Samsung السعودي الشحن اللاسلكي.",
   "GSMArena has not published an Active Use Score for this phone yet.":
     "لم تنشر GSMArena درجة استخدام نشط لهذا الهاتف بعد.",
   "Physical SIM only":
     "شريحة فعلية فقط",
   "SIM slot type \"SIM 1 + SIM 2 + MicroSD\".":
     "نوع منفذ الشريحة \"SIM 1 + SIM 2 + MicroSD\".",
-  "Not listed":
-    "غير مذكور",
-  "Samsung's Saudi page lists no satellite feature, and the phone is 4G only.":
-    "لا تذكر صفحة Samsung السعودية أي ميزة اتصال بالأقمار الصناعية، والهاتف يدعم 4G فقط.",
+  "Samsung's Saudi page lists no satellite feature and the phone is 4G only, but Basis could not confirm a full official spec sheet, so this stays unscored.":
+    "لا يذكر موقع Samsung السعودي أي خاصية أقمار صناعية والهاتف بتقنية 4G فقط، لكن Basis لم يتمكن من تأكيد صفحة مواصفات رسمية كاملة، لذا يبقى التقييم معلقًا.",
   "No US launch price":
     "لا يوجد سعر إطلاق أمريكي",
   "Basis found no official US listing for the Galaxy A07s.":
@@ -142,10 +148,10 @@ export const text: PhoneTextAr = {
     "مكالمات الفيديو",
   "An entry-level chip for light games; no independent benchmark yet.":
     "معالج للفئة الاقتصادية للألعاب الخفيفة؛ ولا يوجد اختبار أداء مستقل بعد.",
-  "Basis has no independent benchmark for it yet, so gaming is unscored; 3D games will struggle on this class of chip.":
-    "لا يوجد لدى Basis اختبار أداء مستقل له بعد، لذا لا تُقيَّم الألعاب؛ وستعاني ألعاب 3D على هذه الفئة من المعالجات.",
-  "MediaTek Helio G99+ (per GSMArena), 90Hz":
-    "MediaTek Helio G99+ ‏(بحسب GSMArena)، 90Hz",
+  "Basis has no independent benchmark for it yet, so real gaming performance is unconfirmed.":
+    "لا يملك Basis بعد اختبارًا مستقلًا له، لذا يبقى أداء الألعاب الفعلي غير مؤكد.",
+  "Octa-core chip, 90Hz":
+    "شريحة ثمانية النواة، 90Hz",
   "Entry-level octa-core chip":
     "معالج ثماني النوى للفئة الاقتصادية",
   "Simple 2D games":
@@ -178,8 +184,8 @@ export const text: PhoneTextAr = {
     "لا يوجد اختبار تحمّل مستقل بعد، ولا تذكر صفحة Samsung السعودية قدرة الشحن، ولا يُذكر شحن لاسلكي.",
   "5,000mAh":
     "5,000mAh",
-  "Efficient 6nm chip (per GSMArena)":
-    "معالج موفّر للطاقة بتقنية 6nm ‏(بحسب GSMArena)",
+  "Octa-core chip":
+    "شريحة ثمانية النواة",
   "Likely a full day for light users (not yet measured)":
     "يومًا كاملًا على الأرجح للمستخدمين الخفيفين (لم يُقَس بعد)",
   "Fewer charges for light users":

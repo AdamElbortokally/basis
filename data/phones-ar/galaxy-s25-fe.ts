@@ -62,12 +62,16 @@ export const text: PhoneTextAr = {
     "12 MP",
   "Not checked yet":
     "لم يُتحقق منه بعد",
+  "No independent camera score (e.g. DXOMARK) is available for this model.":
+    "لا يتوفر تقييم مستقل للكاميرا (مثل DXOMARK) لهذا الطراز.",
   "4K at up to 120fps (slow motion)":
     "4K حتى 120fps (حركة بطيئة)",
   "Samsung Saudi Arabia spec table: Video Recording Resolution UHD 8K (7680 x 4320) @30fps; Slow Motion \"240fps @FHD, 120fps @FHD, 120fps @UHD\". UHD is 4K, so 4K is available at up to 120fps in slow motion.":
     "جدول مواصفات Samsung السعودية: دقة تسجيل الفيديو UHD 8K ‏(7680 x 4320) @30fps؛ التصوير البطيء \"240fps @FHD, 120fps @FHD, 120fps @UHD\". ودقة UHD هي 4K، لذا يتوفر 4K حتى 120fps في التصوير البطيء.",
   "Samsung's Saudi page does not mention log or RAW video.":
     "لا تذكر صفحة Samsung السعودية فيديو log أو RAW.",
+  "No independent video score (e.g. DXOMARK) is available for this model.":
+    "لا يتوفر تقييم مستقل للفيديو (مثل DXOMARK) لهذا الطراز.",
   "120 Hz":
     "120 Hz",
   "Vapor chamber":

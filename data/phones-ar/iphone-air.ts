@@ -70,16 +70,18 @@ export const text: PhoneTextAr = {
     "درجة الصور الفرعية 134.",
   "4K at 60 fps":
     "4K بمعدل 60 fps",
-  "No log or ProRes listed":
-    "لا يوجد Log أو ProRes مذكور",
-  "Apple's iPhone Air spec page lists Dolby Vision video but no ProRes or Log.":
-    "تذكر صفحة مواصفات iPhone Air من Apple فيديو Dolby Vision لكن دون ProRes أو Log.",
+  "Data pending":
+    "بانتظار البيانات",
+  "Apple's iPhone Air spec page lists Dolby Vision video but no ProRes or Log; Basis could not confirm a full dated official spec-sheet check, so this stays unscored.":
+    "تذكر صفحة مواصفات iPhone Air من Apple فيديو Dolby Vision دون ProRes أو Log؛ لم يتمكن Basis من تأكيد فحص مؤرخ في صفحة المواصفات الرسمية، لذا يبقى التقييم معلقًا.",
   "DXOMARK Camera video sub-score 155":
     "درجة الفيديو الفرعية لكاميرا DXOMARK ‏155",
   "120 Hz (ProMotion)":
     "120 Hz ‏(ProMotion)",
   "Not stated by Apple":
     "لم تذكره Apple",
+  "Apple's spec page does not describe a cooling system for this model.":
+    "لا تصف صفحة مواصفات Apple نظام تبريد لهذا الطراز.",
   "3DMark Wild Life Extreme: 4,273 points":
     "3DMark Wild Life Extreme: ‏4,273 نقطة",
   "61% GPU stress-test stability (GSMArena)":
