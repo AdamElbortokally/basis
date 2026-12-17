@@ -11,13 +11,16 @@ import p_galaxy_a18 from "./galaxy-a18.ts";
 import p_galaxy_a27 from "./galaxy-a27.ts";
 import p_galaxy_a37 from "./galaxy-a37.ts";
 import p_galaxy_a57 from "./galaxy-a57.ts";
+import p_galaxy_s25_edge from "./galaxy-s25-edge.ts";
 import p_galaxy_s25_fe from "./galaxy-s25-fe.ts";
 import p_galaxy_s25_ultra from "./galaxy-s25-ultra.ts";
+import p_galaxy_s25 from "./galaxy-s25.ts";
 import p_galaxy_s26_fe from "./galaxy-s26-fe.ts";
 import p_galaxy_s26_plus from "./galaxy-s26-plus.ts";
 import p_galaxy_s26_ultra from "./galaxy-s26-ultra.ts";
 import p_galaxy_s26 from "./galaxy-s26.ts";
 import p_galaxy_z_flip8 from "./galaxy-z-flip8.ts";
+import p_galaxy_z_fold7 from "./galaxy-z-fold7.ts";
 import p_galaxy_z_fold8_ultra from "./galaxy-z-fold8-ultra.ts";
 import p_galaxy_z_fold8 from "./galaxy-z-fold8.ts";
 import p_honor_600_pro from "./honor-600-pro.ts";
@@ -72,13 +75,16 @@ export const phones: PhoneData[] = [
   p_galaxy_a27,
   p_galaxy_a37,
   p_galaxy_a57,
+  p_galaxy_s25_edge,
   p_galaxy_s25_fe,
   p_galaxy_s25_ultra,
+  p_galaxy_s25,
   p_galaxy_s26_fe,
   p_galaxy_s26_plus,
   p_galaxy_s26_ultra,
   p_galaxy_s26,
   p_galaxy_z_flip8,
+  p_galaxy_z_fold7,
   p_galaxy_z_fold8_ultra,
   p_galaxy_z_fold8,
   p_honor_600_pro,
