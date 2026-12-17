@@ -28,6 +28,7 @@ export type PhoneAvailability = Partial<Record<AvailabilityCountry, Availability
 const T = "2026-10-27"; // last price reading from the tracked store pages
 const D = "2026-11-04"; // product page opened for this entry
 const R = "2026-11-22"; // Samsung Egypt pages opened and read with the price reader (round 3)
+const B1 = "2026-12-16"; // Samsung EG/SA product pages opened for the December 2026 batch
 const official = (url: string, checked = D, note?: string): AvailabilityClaim => ({ status: "official", url, checked, ...(note ? { note } : {}) });
 
 const sEg = "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/";
@@ -82,4 +83,14 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
     eg: official("https://www.realme.com/eg/realme-16-pro-plus-5g", D, "Product page on realme Egypt with a Buy now button."),
     sa: official("https://www.realme.com/sa-en/realme-16-pro-plus-5g", D, "Product page on realme Saudi Arabia with a Buy Now button."),
   },
+  "galaxy-a18": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkegy/", B1, "Product page on Samsung Egypt for the Galaxy A18."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkmea/", B1, "Product page on Samsung Saudi Arabia (SM-A185G) for the Galaxy A18.") },
+  "galaxy-s25-fe": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s25-fe-white-512gb-sm-s731bzwwmea/", B1, "Product page on Samsung Egypt for the Galaxy S25 FE (512GB)."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-s/galaxy-s25-fe-jetblack-512gb-sm-s731bzkwmea/", B1, "Product page on Samsung Saudi Arabia (SM-S731B) for the Galaxy S25 FE.") },
+  "galaxy-z-fold8-ultra": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-z-fold8-ultra/", B1, "Product page on Samsung Egypt for the Galaxy Z Fold8 Ultra."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-z-fold8-ultra/", B1, "Product page on Samsung Saudi Arabia for the Galaxy Z Fold8 Ultra.") },
+  "iphone-air": { sa: official("https://www.apple.com/sa-en/shop/buy-iphone/iphone-air", B1, "Apple Saudi Arabia online store lists the iPhone Air with SAR prices.") },
+  "galaxy-a08": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a08-dark-blue-128gb-sm-a085fdbhegy/", B1, "Product page on Samsung Egypt for the Galaxy A08."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a08-dark-blue-64gb-sm-a085fdbdmea/", B1, "Product page on Samsung Saudi Arabia (SM-A085F) for the Galaxy A08.") },
+  "galaxy-a07s": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07s-light-violet-64gb-sm-a077flvdegy/", B1, "Product page on Samsung Egypt for the Galaxy A07s."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a07s-light-violet-64gb-sm-a077flvdmea/", B1, "Product page on Samsung Saudi Arabia (SM-A077F) for the Galaxy A07s.") },
+  "galaxy-a17-4g": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-light-blue-256gb-sm-a175flbomea/", B1, "Product page on Samsung Egypt for the 4G Galaxy A17 (SM-A175F)."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzknmea/", B1, "Product page on Samsung Saudi Arabia (SM-A175F) for the 4G Galaxy A17.") },
+  "galaxy-s25": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-s25/", B1, "Product page on Samsung Egypt for the Galaxy S25."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-s25/", B1, "Product page on Samsung Saudi Arabia for the Galaxy S25.") },
+  "galaxy-s25-edge": { sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-s25-edge/", B1, "Product page on Samsung Saudi Arabia for the Galaxy S25 Edge.") },
+  "galaxy-z-fold7": { sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-z-fold7/", B1, "Product page on Samsung Saudi Arabia for the Galaxy Z Fold7.") },
 };
