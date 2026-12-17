@@ -42,8 +42,8 @@ export const text: PhoneTextAr = {
     "8GB LPDDR4X + 256GB UFS 2.2 (القائمة المصرية)؛ وتذكر السعودية أيضًا نسخة 128GB",
   "11 layers of thermal materials with 220mm² ultra-conductive crystal graphite (Infinix claim)":
     "11 طبقة من مواد التبريد مع 220mm² جرافيت فائق التوصيل (ادعاء Infinix)",
-  "50MP Sony IMX882 main, f/1.79, with autofocus; auxiliary lens per GSMArena's spec database":
-    "رئيسية 50MP بمعالج Sony IMX882 بمفتت f/1.79 مع تركيز تلقائي؛ وعدسة مساعدة وفق قاعدة بيانات GSMArena",
+  "50MP Sony IMX882 main, f/1.79, with autofocus; a second auxiliary module (depth helper per Gizguide's review)":
+    "رئيسية 50MP بمعالج Sony IMX882 بمفتت f/1.79 مع تركيز تلقائي؛ ووحدة مساعدة ثانية (مساعدة عمق وفق مراجعة Gizguide)",
   "13MP, f/2.0":
     "13MP بمفتت f/2.0",
   "2K at 30fps; 1080p at 60/30fps; 720p at 30fps; slow motion 720p120 front":
@@ -96,8 +96,6 @@ export const text: PhoneTextAr = {
     "لم يُقَس",
   "Gizguide's review gives no stress-test stability figure.":
     "لا تقدم مراجعة Gizguide رقمًا لثبات اختبار الضغط.",
-  "6.78 inches":
-    "6.78 بوصة",
   "8 GB (base model)":
     "8 GB (الطراز الأساسي)",
   "Saudi Arabia also lists 128GB + 8GB. Infinix's \"Extended RAM\" uses storage and is not counted.":

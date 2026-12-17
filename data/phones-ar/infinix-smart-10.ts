@@ -140,8 +140,6 @@ export const text: PhoneTextAr = {
     "تذكر Infinix سطوعًا نموذجيًا 560 nits وHBM 700 nits دون رقم لذروة السطوع.",
   "No US launch price":
     "لا يوجد سعر إطلاق أمريكي",
-  "Basis found no official US listing or an Infinix page with a US launch price; Infinix's India launch price was ₹6,799.":
-    "لم يجد Basis قائمة أمريكية رسمية أو صفحة Infinix بسعر إطلاق أمريكي؛ وكان سعر الإطلاق في الهند ₹6,799.",
   "A single 8MP camera front and back; basic point-and-shoot only.":
     "كاميرا 8MP واحدة أمامية وخلفية؛ تصوير point-and-shoot أساسي فقط.",
   "8MP f/2.0 main, 1/4\" sensor; 8MP front":

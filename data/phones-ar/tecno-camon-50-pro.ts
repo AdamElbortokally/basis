@@ -28,12 +28,12 @@ export const text: PhoneTextAr = {
     "شحن سلكي 45W Super Charge؛ لا يوجد شحن لاسلكي مذكور.",
   "Listed on Tecno Egypt. Tecno Saudi Arabia's site does not list this model (checked December 2026).":
     "مذكور في Tecno مصر. وموقع Tecno السعودية لا يذكر هذا الطراز (تُحقق في ديسمبر 2026).",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "Pre-orders opened in Kenya in February 2026 at KES 38,999; a separate 5G variant with a Dimensity 7400 Ultimate chip launched in Indonesia in March 2026.":
     "فُتحت الحجوزات المسبقة في كينيا في فبراير 2026 بسعر KES 38,999؛ وأُطلقت نسخة 5G منفصلة بمعالج Dimensity 7400 Ultimate في إندونيسيا في مارس 2026.",
-  "162.37 x 76.97 x 7.38 mm; ≈179 g reported (Tecno publishes no weight)":
-    "162.37 x 76.97 x 7.38 mm؛ و≈179 غ مُبلَّغ عنها (لا تنشر Tecno وزنًا)",
+  "162.37 x 76.97 x 7.38 mm":
+    "162.37 x 76.97 x 7.38 mm",
+  "≈179 g (reported by third-party spec sheets; Tecno publishes no weight)":
+    "≈179 غ (مُبلَّغ عنها في جداول مواصفات طرف ثالث؛ ولا تنشر Tecno وزنًا)",
   "IP68/IP69/IP69K (Tecno product page; IEC 60529 and ISO 20653 claims)":
     "IP68/IP69/IP69K (صفحة منتج Tecno؛ ادعاءات IEC 60529 وISO 20653)",
   "6.78-inch curved AMOLED, 1.5K (1208 x 2644)":
@@ -136,8 +136,6 @@ export const text: PhoneTextAr = {
     "لا تذكر Tecno رقم nits لذروة السطوع لهاتف Camon 50 Pro.",
   "No US launch price":
     "لا يوجد سعر إطلاق أمريكي",
-  "Basis found no official US listing or Tecno page with a US launch price; Kenya pre-orders were KES 38,999 (~$302) per Notebookcheck.":
-    "لم يجد Basis قائمة أمريكية رسمية أو صفحة Tecno بسعر إطلاق أمريكي؛ وكانت الحجوزات المسبقة في كينيا بسعر KES 38,999 ‏(نحو 302 دولار) وفق Notebookcheck.",
   "A 50MP main, a real 50MP 3x telephoto and an 8MP ultra-wide — a rare zoom set at this price.":
     "كاميرا رئيسية 50MP وكاميرا تقريب حقيقية 50MP بـ 3x وواسعة جدًا 8MP — مجموعة تقريب نادرة بهذا السعر.",
   "No independent camera score, and the ultra-wide is only 8MP.":

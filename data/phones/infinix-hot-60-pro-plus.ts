@@ -53,7 +53,7 @@ const phone: PhoneData = {
     { group: "Performance", label: "Chip", value: "MediaTek Helio G200 (6 nm), Mali-G57 MC2", sourceId: "infinix-eg-specs" },
     { group: "Performance", label: "Memory and storage", value: "8GB LPDDR4X + 256GB UFS 2.2 (Egypt listing); Saudi Arabia also lists 128GB", sourceId: "infinix-eg-specs" },
     { group: "Performance", label: "Cooling", value: "11 layers of thermal materials with 220mm² ultra-conductive crystal graphite (Infinix claim)", sourceId: "infinix-pr" },
-    { group: "Camera", label: "Rear", value: "50MP Sony IMX882 main, f/1.79, with autofocus; auxiliary lens per GSMArena's spec database", sourceId: "infinix-eg-specs" },
+    { group: "Camera", label: "Rear", value: "50MP Sony IMX882 main, f/1.79, with autofocus; a second auxiliary module (depth helper per Gizguide's review)", sourceId: "gizguide-review" },
     { group: "Camera", label: "Front", value: "13MP, f/2.0", sourceId: "infinix-eg-specs" },
     { group: "Video", label: "Rear and front video", value: "2K at 30fps; 1080p at 60/30fps; 720p at 30fps; slow motion 720p120 front", sourceId: "infinix-eg-specs" },
     { group: "Battery", label: "Capacity", value: "5,160mAh typical", sourceId: "infinix-eg-specs" },
@@ -417,7 +417,7 @@ const phone: PhoneData = {
     lenses: 2,
     screen: ["#173e3a", "#2f5f55", "#071c20"],
     verified: null,
-    note: "Nothing verified visually: no browser picture check was possible in this batch, so the drawing stays neutral. Lens count 2 follows the phone's two rear cameras (50MP main plus an auxiliary unit per GSMArena's spec database).",
+    note: "Nothing verified visually: no browser picture check was possible in this batch, so the drawing stays neutral. Lens count 2 follows the phone's two rear camera modules (50MP main plus an auxiliary depth-helper unit per Gizguide's review).",
   },
 };
 

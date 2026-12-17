@@ -90,8 +90,6 @@ export const text: PhoneTextAr = {
     "لم يُعثر على نتيجة 3DMark لمعالج Helio G81 ‏Mali-G57 MC2.",
   "No stress-test stability figure published.":
     "لم يُنشر رقم لثبات اختبار الضغط.",
-  "6.78 inches":
-    "6.78 بوصة",
   "4 GB (base variant)":
     "4 GB (الطراز الأساسي)",
   "Pinoy Tech Guide lists 4GB for the ₱6,999 variant; JustMobile reports 6GB for the Pakistani 6GB + 128GB variant. Tecno's extended-RAM tiers add up to 12GB virtual.":
@@ -110,8 +108,6 @@ export const text: PhoneTextAr = {
     "18 W",
   "Reviews call 18W slow for a 7,000mAh battery (~3 hours for a full charge per JustMobile).":
     "تصف المراجعات الشحن 18W بأنه بطيء لبطارية 7,000mAh ‏(نحو 3 ساعات لشحن كامل وفق JustMobile).",
-  "None":
-    "لا يوجد",
   "No wireless charging listed.":
     "لا يوجد شحن لاسلكي مذكور.",
   "Not measured by GSMArena":
@@ -152,8 +148,6 @@ export const text: PhoneTextAr = {
     "التقاطات FlashSnap للحظات المتحركة",
   "Basic video recording; sources disagree on the maximum resolution.":
     "تسجيل فيديو أساسي؛ وتختلف المصادر حول أقصى دقة.",
-  "Video modes not published by Tecno (1080p per Pinoy Tech Guide, 1440p@30fps per JustMobile)":
-    "أوضاع الفيديو غير منشورة من Tecno ‏(1080p وفق Pinoy Tech Guide و1440p@30fps وفق JustMobile)",
   "50MP main camera":
     "كاميرا رئيسية 50MP",
   "Casual clips only":

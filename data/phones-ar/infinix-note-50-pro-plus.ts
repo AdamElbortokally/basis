@@ -280,6 +280,4 @@ export const text: PhoneTextAr = {
     "الشحن اللاسلكي 50W غير شائع دون أسعار الرائدين.",
   "209g and 7.99mm make it one of the heavier, thicker phones in its segment.":
     "وزن 209 غ وسماكة 7.99mm يجعلانها من أثقل الهواتف وأكثرها سماكة في فئتها.",
-  "Basis found no official US listing.":
-    "لم يجد Basis قائمة أمريكية رسمية.",
 };
