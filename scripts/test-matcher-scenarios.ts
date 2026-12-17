@@ -193,7 +193,9 @@ for (const s of scenarios) {
 {
   const egp = run("good camera under 25,000 EGP");
   const text = answerText(egp, egp.selection, egp.filters, {}, "en")!;
-  const best = egp.ranked[0];
+  // answerText names result.top (the first ranked phone whose fit rests on no provisional score) as the best
+  // match, so the budget line describes top's price basis — not necessarily ranked[0]'s.
+  const best = egp.top!;
   if (best.budget?.against === "launch") assert.ok(text.notes.some((n) => n.kind === "budget" && /US launch price/.test(n.text) && /EGP/.test(n.text)), "the converted launch price is named");
   if (egp.filteredOut.some((f) => f.kind === "no-price")) assert.ok(text.notes.some((n) => n.kind === "unpriced"), "phones with no price are named in the answer");
   for (const f of egp.filteredOut.filter((f) => f.kind === "over-budget" && f.reason.startsWith("US launch price"))) assert.match(f.reason, /EGP/, "an EGP budget is answered in EGP");
