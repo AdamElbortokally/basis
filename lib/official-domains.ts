@@ -6,6 +6,7 @@ export const OFFICIAL_DOMAINS: Record<string, readonly string[]> = {
   Google: ["google.com", "blog.google"],
   Honor: ["honor.com"],
   Infinix: ["infinixmobility.com", "carlcare.com"],
+  iQOO: ["iqoo.com"],
   Motorola: ["motorola.com"],
   Nothing: ["nothing.tech"],
   OnePlus: ["oneplus.com", "oneplus.in"],
