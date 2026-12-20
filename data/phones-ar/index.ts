@@ -12,6 +12,7 @@ import { text as galaxyS26Plus } from "./galaxy-s26-plus.ts";
 import { text as galaxyS26Ultra } from "./galaxy-s26-ultra.ts";
 import { text as galaxyZFlip8 } from "./galaxy-z-flip8.ts";
 import { text as galaxyZFold8 } from "./galaxy-z-fold8.ts";
+import { text as honor400 } from "./honor-400.ts";
 import { text as honor600 } from "./honor-600.ts";
 import { text as honor600Pro } from "./honor-600-pro.ts";
 import { text as infinixNote60Pro } from "./infinix-note-60-pro.ts";
@@ -66,6 +67,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-s26-ultra": galaxyS26Ultra,
   "galaxy-z-flip8": galaxyZFlip8,
   "galaxy-z-fold8": galaxyZFold8,
+  "honor-400": honor400,
   "honor-600": honor600,
   "honor-600-pro": honor600Pro,
   "infinix-note-60-pro": infinixNote60Pro,
