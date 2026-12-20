@@ -200,4 +200,5 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"evidence","date":"2026-12-20","phone":"honor-magic7-pro","name":"Honor Magic7 Pro","factors":[{"key":"gpu-benchmark","from":6521,"to":5933},{"key":"sustained-performance","from":57.6,"to":null}],"scores":[{"field":"overall","from":5.9,"to":null},{"field":"gaming","from":5.7,"to":null},{"field":"coverage","from":98,"to":91}]},
   {"type":"evidence","date":"2026-12-20","phone":"honor-x9c","name":"Honor X9c","factors":[{"key":"launch-price-usd","from":359,"to":null}],"scores":[]},
   {"type":"evidence","date":"2026-12-20","phone":"oneplus-13","name":"OnePlus 13","factors":[{"key":"launch-price-usd","from":758,"to":null}],"scores":[]},
+  {"type":"evidence","date":"2026-12-20","phone":"oppo-find-x9-pro","name":"OPPO Find X9 Pro","factors":[{"key":"independent-camera-score","from":null,"to":166},{"key":"independent-video-score","from":null,"to":159}],"scores":[{"field":"photography","from":6.8,"to":7.4},{"field":"video","from":9.1,"to":8.5},{"field":"coverage","from":81,"to":95}]},
 ];

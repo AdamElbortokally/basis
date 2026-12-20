@@ -74,10 +74,10 @@ export const text: PhoneTextAr = {
     "50 MP",
   "OPPO UAE's spec sheet lists a 50MP ƒ/2.0 ultra-wide with autofocus.":
     "تدرج ورقة مواصفات OPPO الإمارات كاميرا واسعة 50MP بفتحة ƒ/2.0 مع تركيز تلقائي.",
-  "Data pending":
-    "بانتظار البيانات",
-  "No DXOMARK camera test exists for the Find X9 Pro as of 2026-12.":
-    "لا يوجد اختبار DXOMARK للكاميرا لهاتف Find X9 Pro حتى 2026-12.",
+  "DXOMARK Camera 166":
+    "DXOMARK للكاميرا 166",
+  "Photo sub-score 169 (main 174, bokeh 170, ultra-wide 151, tele 158).":
+    "النتيجة الفرعية للصور 169 (الرئيسية 174، والبوكيه 170، وفائقة الاتساع 151، والمقربة 158).",
   "120 fps":
     "120 إطارًا في الثانية",
   "OPPO's spec sheet lists rear 4K video at 120fps, 60fps and 30fps.":
@@ -86,8 +86,10 @@ export const text: PhoneTextAr = {
     "4K ‏120 إطارًا في الثانية Log ‏(BT.2020، 10-bit)",
   "OPPO UAE's product page advertises \"4K 120 fps Log\" shooting in the wide BT.2020 colour space up to 10-bit with Dolby Vision. No RAW or ProRes-class video format is listed (RAW Max/JPG Max on the page are photo modes).":
     "تعلن صفحة منتج OPPO الإمارات تصوير «4K ‏120 إطارًا في الثانية Log» بنطاق الألوان الواسع BT.2020 حتى 10-bit مع Dolby Vision. ولا تُدرج صيغة فيديو RAW أو من فئة ProRes ‏(‏RAW Max/JPG Max في الصفحة أوضاع تصوير فوتوغرافي).",
-  "No DXOMARK video test exists for the Find X9 Pro.":
-    "لا يوجد اختبار DXOMARK للفيديو لهاتف Find X9 Pro.",
+  "DXOMARK Camera video sub-score 159":
+    "النتيجة الفرعية للفيديو في DXOMARK Camera ‏159",
+  "DXOMARK's video sub-scores: main camera 166, ultra-wide 148, tele 131.":
+    "النتائج الفرعية للفيديو في DXOMARK: الكاميرا الرئيسية 166، وفائقة الاتساع 148، والمقربة 131.",
   "120 Hz":
     "120 Hz",
   "Vapor chamber + graphite (OPPO claim)":
@@ -110,6 +112,8 @@ export const text: PhoneTextAr = {
     "512 GB",
   "UFS 4.1; no microSD. GSMArena's review confirms 16GB+512GB is the only global configuration; a 1TB China variant exists.":
     "UFS 4.1؛ لا توجد بطاقة microSD. تؤكد مراجعة GSMArena أن 16GB+512GB هو الإعداد العالمي الوحيد؛ وتوجد نسخة 1TB في الصين.",
+  "Data pending":
+    "بانتظار البيانات",
   "GSMArena's review reports that Oppo promises 5 OS version updates and 6 years of ongoing patches, but no OPPO page found states the commitment, so it is not scored.":
     "تذكر مراجعة GSMArena أن OPPO تعد بـ5 تحديثات نظام و6 سنوات من الرقع المستمرة، لكن لم يُعثر على صفحة OPPO تذكر هذا الالتزام، لذا لا يُحسب.",
   "Geekbench 6 multi-core: 9,697":
@@ -152,8 +156,8 @@ export const text: PhoneTextAr = {
     "يذكر بيان إطلاق OPPO الإمارات ‏AED 4,499 لطراز 16GB+512GB؛ وبدأ بيع الإمارات في 14 نوفمبر 2025. حُوّل بسعر 3.6725 درهمًا/دولار (ExchangeRate-API، 2026-11-24). يشمل ضريبة القيمة المضافة؛ وتشمل الإضافات المجمعة البالغة AED 1,999 ضمن السعر.",
   "A Hasselblad-tuned camera system with a 1/1.28-inch main sensor and a large-sensor 200MP 3× periscope telephoto.":
     "نظام كاميرات مضبوط من Hasselblad مع مستشعر رئيسي 1/1.28 بوصة وتليفوتو بيريسكوب 200MP بمستشعر كبير وتقريب 3×.",
-  "No DXOMARK camera score exists; the ultra-wide is unchanged from the previous generation.":
-    "لا يوجد تقييم DXOMARK للكاميرا؛ والواسعة لم تتغير عن الجيل السابق.",
+  "DXOMARK scored the camera 166, with its weakest sub-score on the ultra-wide (151); the ultra-wide is unchanged from the previous generation.":
+    "منحت DXOMARK الكاميرا 166، وأضعف نتيجة فرعية كانت للكاميرا فائقة الاتساع (151)؛ والكاميرا فائقة الاتساع لم تتغير عن الجيل السابق.",
   "50MP ƒ/1.5 main (Sony LYT-828, 1/1.28\"), 200MP ƒ/2.1 periscope telephoto (3× optical), 50MP ƒ/2.0 ultra-wide, 2MP monochrome":
     "الرئيسية 50MP بفتحة ƒ/1.5 ‏(Sony LYT-828، 1/1.28 بوصة)، وتليفوتو بيريسكوب 200MP بفتحة ƒ/2.1 ‏(تقريب بصري 3×)، وواسعة 50MP بفتحة ƒ/2.0، وأحادية اللون 2MP",
   "OIS on main and telephoto; laser AF and spectral sensor; Hasselblad colour calibration":
@@ -170,8 +174,8 @@ export const text: PhoneTextAr = {
     "لقطات 1× في الإضاءة الخافتة من المستشعر 1/1.28 بوصة",
   "4K at up to 120fps with 10-bit BT.2020 Log, Dolby Vision and Hasselblad tuning.":
     "4K حتى 120 إطارًا في الثانية مع Log ‏10-bit بنطاق BT.2020 وDolby Vision وضبط Hasselblad.",
-  "No DXOMARK video score exists yet.":
-    "لا يوجد تقييم DXOMARK للفيديو بعد.",
+  "DXOMARK's video sub-score is 159; the telephoto is the weakest video camera (131).":
+    "النتيجة الفرعية للفيديو في DXOMARK هي 159؛ والعدسة المقربة هي الأضعف في الفيديو (131).",
   "4K120/60/30fps, Log in BT.2020 up to 10-bit, Dolby Vision, Pro Video, HDR":
     "4K120/60/30fps، وLog بنطاق BT.2020 حتى 10-bit، وDolby Vision، وPro Video، وHDR",
   "OIS on main and telephoto; dedicated video processing":
@@ -256,8 +260,6 @@ export const text: PhoneTextAr = {
     "512GB تخزين فقط عالميًا.",
   "Software-update commitment not stated on any OPPO page Basis could read.":
     "التزام تحديثات البرامج غير مذكور في أي صفحة OPPO قرأها Basis.",
-  "No DXOMARK camera or video score.":
-    "لا يوجد تقييم DXOMARK للكاميرا أو الفيديو.",
   "224g is heavy for its size class.":
     "وزن 224 غرامًا ثقيل لفئة حجمه.",
   "A battery-monster flagship with a genuinely large-sensor telephoto and pro video — held back by severe sustained-performance throttling.":
@@ -272,12 +274,10 @@ export const text: PhoneTextAr = {
     "تلعب على فترات طويلة",
   "You need the biggest storage option":
     "تحتاج إلى أكبر خيار تخزين",
-  "You want proven camera-test scores":
-    "تريد تقييمات كاميرا مثبتة",
   "Record-breaking battery life, a 200MP 3× periscope and 4K120 Log at flagship level.":
     "عمر بطارية قياسي، وبيريسكوب 200MP بتقريب 3×، و4K120 Log بمستوى الرائدين.",
-  "Sustained performance drops to about half under load, and there's no DXOMARK validation yet.":
-    "الأداء المستدام ينخفض إلى نحو النصف تحت الحمل، ولا يوجد تحقق DXOMARK بعد.",
+  "Sustained performance drops to about half under load.":
+    "ينخفض الأداء المستمر إلى نحو النصف تحت الحمل.",
   "Reverse wireless charging and a dedicated 2MP monochrome sensor for Hasselblad True Color.":
     "شحن لاسلكي عكسي ومستشعر أحادي اللون 2MP مخصص لـ Hasselblad True Color.",
   "Only one memory configuration is sold globally.":
