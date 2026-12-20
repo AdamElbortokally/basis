@@ -194,4 +194,5 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"added","date":"2026-12-20","phone":"tecno-spark-50-5g","name":"Tecno Spark 50 5G","scores":[{"field":"coverage","from":0,"to":25}]},
   {"type":"evidence","date":"2026-12-20","phone":"tecno-pova-8-5g","name":"Tecno Pova 8 5G","factors":[{"key":"ip-rating","from":"ip64","to":null}],"scores":[]},
   {"type":"evidence","date":"2026-12-20","phone":"tecno-pova-curve-2-5g","name":"Tecno Pova Curve 2 5G","factors":[{"key":"ip-rating","from":"ip64","to":null}],"scores":[]},
+  {"type":"evidence","date":"2026-12-20","phone":"tecno-pova-slim-5g","name":"Tecno Pova Slim 5G","factors":[{"key":"gpu-benchmark","from":372,"to":363},{"key":"sustained-performance","from":99.5,"to":null}],"scores":[{"field":"gaming","from":2.6,"to":3.8},{"field":"coverage","from":49,"to":42}]},
 ];

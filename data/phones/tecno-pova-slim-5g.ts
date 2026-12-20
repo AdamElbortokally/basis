@@ -152,7 +152,7 @@ const phone: PhoneData = {
       "url": "https://www.notebookcheck.net/Slim-smartphone-large-battery-small-price-Tecno-Slim-5G-review.1168168.0.html",
       "accessed": "2026-12",
       "status": "verified",
-      "note": "Review of the Tecno Slim 5G (sold in Asia as Pova Slim 5G; published 22 November 2025): 158 g, €250, Geekbench 6 multi-core 1,983 (single-core 763), 3DMark Wild Life Extreme 372, Wild Life Stress Test stability 99.5%, 16 h 39 min Wi-Fi battery test, max video 2K at 30fps, no eSIM, Android 16 update planned and two years of security patches."
+      "note": "Review of the Tecno Slim 5G (sold in Asia as Pova Slim 5G; published 22 November 2025): 158 g, €250, Geekbench 6 multi-core 1,983 (single-core 763), 3DMark Wild Life Extreme Unlimited 363 (on-screen 372), Wild Life Stress Test stability 99.5%, 16 h 39 min Wi-Fi battery test, max video 2K at 30fps, no eSIM, Android 16 update planned and two years of security patches."
     }
   ],
   "factors": {
@@ -237,22 +237,22 @@ const phone: PhoneData = {
       "note": "Tecno's product page says the ultra-slim body still uses a vapor chamber plus a new graphite layer."
     },
     "gpu-benchmark": {
-      "value": "3DMark Wild Life Extreme: 372 points",
-      "measure": 372,
+      "value": "3DMark Wild Life Extreme Unlimited: 363 points",
+      "measure": 363,
       "evidence": "Independent measurement",
       "reportedBy": "independent",
       "sourceId": "notebookcheck-review",
       "date": "2025-11",
-      "note": "Notebookcheck's review of the Tecno Slim 5G (the Pova Slim 5G in Asia)."
+      "note": "Notebookcheck's review of the Tecno Slim 5G (the Pova Slim 5G in Asia): the phone's own row in the Wild Life Extreme Unlimited chart. Its on-screen Wild Life Extreme run gave 372."
     },
     "sustained-performance": {
-      "value": "Wild Life Stress Test stability: 99.5%",
-      "measure": 99.5,
-      "evidence": "Independent measurement",
-      "reportedBy": "independent",
-      "sourceId": "notebookcheck-review",
-      "date": "2025-11",
-      "note": "Notebookcheck's 3DMark Wild Life Stress Test stability for the Tecno Slim 5G; its Steel Nomad Light stress test gave 98.6%."
+      "value": "Data pending",
+      "measure": null,
+      "evidence": "Data pending",
+      "reportedBy": "none",
+      "sourceId": null,
+      "date": null,
+      "note": "Notebookcheck's review gives no Wild Life Extreme stress-test result for this phone, and Basis scores only that test. Its standard Wild Life stress test showed 99.5% stability, and Steel Nomad Light 98.6%."
     },
     "display-size": {
       "value": "6.78 inches",
@@ -422,7 +422,7 @@ const phone: PhoneData = {
         "Casual and mid-weight games",
         "Short sessions at high refresh"
       ],
-      "limitations": "Notebookcheck measured 372 Wild Life Extreme points, so demanding games will need low settings."
+      "limitations": "Notebookcheck measured 363 points in Wild Life Extreme Unlimited, so demanding games will need low settings."
     },
     "productivity": {
       "summary": "Android 15 with HiOS 15, 8GB base RAM and a 6.78-inch 1.5K curved screen.",
@@ -459,7 +459,7 @@ const phone: PhoneData = {
     "Only 5.95mm thick with a 5,160mAh battery.",
     "144Hz 1.5K curved AMOLED.",
     "45W charging and IP64 resistance.",
-    "Very stable graphics in Notebookcheck's stress test.",
+    "Very stable graphics in Notebookcheck's standard Wild Life stress test (99.5%).",
     "Vapor chamber listed by Tecno."
   ],
   "weaknesses": [
@@ -481,8 +481,8 @@ const phone: PhoneData = {
     ],
     "reasonToBuy": "5.95mm thin, 5,160mAh battery, 144Hz AMOLED and IP64.",
     "reasonNotTo": "No ultra-wide or telephoto and no update commitment.",
-    "overlookedAdvantage": "Notebookcheck measured 99.5% stress-test stability, so performance stays steady.",
-    "overlookedWeakness": "Graphics power is low at 372 Wild Life Extreme points."
+    "overlookedAdvantage": "Notebookcheck measured 99.5% stability in the standard Wild Life stress test; the Extreme stress test is not yet measured.",
+    "overlookedWeakness": "Graphics power is low at 363 points in Wild Life Extreme Unlimited."
   },
   "analysisUpdated": "2026-12",
   "illustration": {

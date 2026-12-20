@@ -84,14 +84,14 @@ export const text: PhoneTextAr = {
     "غرفة بخار مدرجة",
   "Tecno's product page says the ultra-slim body still uses a vapor chamber plus a new graphite layer.":
     "تقول صفحة المنتج لدى Tecno إن الجسم فائق النحافة ما زال يستخدم غرفة بخار مع طبقة جرافيت جديدة.",
-  "3DMark Wild Life Extreme: 372 points":
-    "3DMark Wild Life Extreme: ‏372 نقطة",
-  "Notebookcheck's review of the Tecno Slim 5G (the Pova Slim 5G in Asia).":
-    "مراجعة Notebookcheck لهاتف Tecno Slim 5G (وهو Pova Slim 5G في آسيا).",
-  "Wild Life Stress Test stability: 99.5%":
-    "ثبات اختبار الإجهاد Wild Life: ‏99.5%",
-  "Notebookcheck's 3DMark Wild Life Stress Test stability for the Tecno Slim 5G; its Steel Nomad Light stress test gave 98.6%.":
-    "ثبات اختبار الإجهاد Wild Life في 3DMark لدى Notebookcheck لهاتف Tecno Slim 5G؛ وأعطى اختبار Steel Nomad Light للإجهاد 98.6%.",
+  "3DMark Wild Life Extreme Unlimited: 363 points":
+    "3DMark Wild Life Extreme Unlimited: ‏363 نقطة",
+  "Notebookcheck's review of the Tecno Slim 5G (the Pova Slim 5G in Asia): the phone's own row in the Wild Life Extreme Unlimited chart. Its on-screen Wild Life Extreme run gave 372.":
+    "مراجعة Notebookcheck لهاتف Tecno Slim 5G (يُباع في آسيا باسم Pova Slim 5G): صف الهاتف نفسه في مخطط Wild Life Extreme Unlimited. وأعطى تشغيل Wild Life Extreme على الشاشة 372.",
+  "Data pending":
+    "بانتظار البيانات",
+  "Notebookcheck's review gives no Wild Life Extreme stress-test result for this phone, and Basis scores only that test. Its standard Wild Life stress test showed 99.5% stability, and Steel Nomad Light 98.6%.":
+    "لا تقدم مراجعة Notebookcheck نتيجة لاختبار الإجهاد Wild Life Extreme لهذا الهاتف، وBasis لا تحتسب سوى هذا الاختبار. أظهر اختبار الإجهاد Wild Life العادي ثباتًا بنسبة 99.5%، وSteel Nomad Light نسبة 98.6%.",
   "8 GB (base variant)":
     "8 GB (النسخة الأساسية)",
   "Tecno lists 128GB + 16GB RAM as 8GB physical + 8GB extended (virtual).":
@@ -120,8 +120,6 @@ export const text: PhoneTextAr = {
     "لم تتوفر درجة الاستخدام الفعلي من GSMArena لهذا الهاتف؛ واستمر اختبار Wi-Fi الخاص بـ Notebookcheck 16 ساعة و39 دقيقة لكنه اختبار مختلف.",
   "Notebookcheck lists 'no eSIM' as a drawback, but Tecno's spec pages do not state the SIM type, so it stays unscored.":
     "تذكر Notebookcheck «بلا eSIM» كعيب، لكن صفحات المواصفات لدى Tecno لا تذكر نوع الشريحة، لذلك يبقى غير محتسب.",
-  "Data pending":
-    "بانتظار البيانات",
   "Tecno's pages list no satellite feature, but no full official spec sheet confirms its absence.":
     "لا تذكر صفحات Tecno ميزة اتصال بالأقمار الصناعية، لكن لا توجد ورقة مواصفات رسمية كاملة تؤكد غيابها.",
   "IP64":
@@ -172,8 +170,8 @@ export const text: PhoneTextAr = {
     "مكالمات الفيديو",
   "Dimensity 6400 5G+ with a 144Hz AMOLED screen and a vapor chamber; stable but modest graphics.":
     "معالج Dimensity 6400 5G+ مع شاشة AMOLED بتردد 144Hz وغرفة بخار؛ أداء مستقر لكن رسوميات متواضعة.",
-  "Notebookcheck measured 372 Wild Life Extreme points, so demanding games will need low settings.":
-    "قاست Notebookcheck نتيجة 372 نقطة في Wild Life Extreme، لذلك ستحتاج الألعاب الثقيلة إلى إعدادات منخفضة.",
+  "Notebookcheck measured 363 points in Wild Life Extreme Unlimited, so demanding games will need low settings.":
+    "قاست Notebookcheck نتيجة 363 نقطة في Wild Life Extreme Unlimited، لذلك ستحتاج الألعاب الثقيلة إلى إعدادات منخفضة.",
   "Dimensity 6400 5G+, 144Hz AMOLED, vapor chamber with graphite":
     "Dimensity 6400 5G+، وشاشة AMOLED بتردد 144Hz، وغرفة بخار مع جرافيت",
   "Entry-level 5G chipset in a very thin body":
@@ -230,8 +228,8 @@ export const text: PhoneTextAr = {
     "شاشة AMOLED منحنية بدقة 1.5K وتردد 144Hz.",
   "45W charging and IP64 resistance.":
     "شحن 45W ومقاومة IP64.",
-  "Very stable graphics in Notebookcheck's stress test.":
-    "رسوميات مستقرة جدًا في اختبار الإجهاد لدى Notebookcheck.",
+  "Very stable graphics in Notebookcheck's standard Wild Life stress test (99.5%).":
+    "رسوميات مستقرة جدًا في اختبار الإجهاد Wild Life العادي لدى Notebookcheck ‏(99.5%).",
   "Vapor chamber listed by Tecno.":
     "غرفة بخار مذكورة لدى Tecno.",
   "No ultra-wide or telephoto camera.":
@@ -258,8 +256,8 @@ export const text: PhoneTextAr = {
     "سُمك 5.95 مم، وبطارية 5,160mAh، وشاشة AMOLED بتردد 144Hz، ومقاومة IP64.",
   "No ultra-wide or telephoto and no update commitment.":
     "بلا كاميرا واسعة جدًا أو تيليفوتو وبلا وعد بالتحديثات.",
-  "Notebookcheck measured 99.5% stress-test stability, so performance stays steady.":
-    "قاست Notebookcheck ثبات 99.5% في اختبار الإجهاد، فيبقى الأداء مستقرًا.",
-  "Graphics power is low at 372 Wild Life Extreme points.":
-    "قوة الرسوميات منخفضة عند 372 نقطة في Wild Life Extreme.",
+  "Notebookcheck measured 99.5% stability in the standard Wild Life stress test; the Extreme stress test is not yet measured.":
+    "قاست Notebookcheck ثباتًا بنسبة 99.5% في اختبار الإجهاد Wild Life العادي؛ أما اختبار الإجهاد Extreme فلم يُقَس بعد.",
+  "Graphics power is low at 363 points in Wild Life Extreme Unlimited.":
+    "قوة الرسوميات منخفضة عند 363 نقطة في Wild Life Extreme Unlimited.",
 };
