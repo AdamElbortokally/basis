@@ -60,6 +60,7 @@ import { text as tecnoPova8Pro5g } from "./tecno-pova-8-pro-5g.ts";
 import { text as tecnoPovaSlim5g } from "./tecno-pova-slim-5g.ts";
 import { text as tecnoPovaCurve25g } from "./tecno-pova-curve-2-5g.ts";
 import { text as tecnoSpark505g } from "./tecno-spark-50-5g.ts";
+import { text as tecnoPova85g } from "./tecno-pova-8-5g.ts";
 
 export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-a07": galaxyA07,
@@ -122,4 +123,5 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "tecno-pova-slim-5g": tecnoPovaSlim5g,
   "tecno-pova-curve-2-5g": tecnoPovaCurve25g,
   "tecno-spark-50-5g": tecnoSpark505g,
+  "tecno-pova-8-5g": tecnoPova85g,
 };

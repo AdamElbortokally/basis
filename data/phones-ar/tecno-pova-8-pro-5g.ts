@@ -260,8 +260,8 @@ export const text: PhoneTextAr = {
     "بطارية 6,500mAh وشحن 45W وشاشة AMOLED بتردد 144Hz وغرفة بخار ومقاومة IP69K في جسم وزنه 189 جم.",
   "Update promise is short and independent tests are still missing.":
     "مدة وعد التحديثات قصيرة والاختبارات المستقلة ما زالت غائبة.",
-  "A listed vapor chamber is rare at this class.":
-    "غرفة البخار المذكورة نادرة في هذه الفئة.",
+  "Tecno lists a 5000mm² vapor chamber to spread heat during long sessions.":
+    "تذكر Tecno غرفة بخار بمساحة 5000mm² لتوزيع الحرارة أثناء الجلسات الطويلة.",
   "Video capability is not documented by Tecno.":
     "قدرات الفيديو غير موثقة لدى Tecno.",
 };

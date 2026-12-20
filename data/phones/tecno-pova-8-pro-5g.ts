@@ -472,7 +472,7 @@ const phone: PhoneData = {
     ],
     "reasonToBuy": "6,500mAh, 45W, 144Hz AMOLED, vapor chamber and IP69K in a 189 g body.",
     "reasonNotTo": "Update promise is short and independent tests are still missing.",
-    "overlookedAdvantage": "A listed vapor chamber is rare at this class.",
+    "overlookedAdvantage": "Tecno lists a 5000mm² vapor chamber to spread heat during long sessions.",
     "overlookedWeakness": "Video capability is not documented by Tecno."
   },
   "analysisUpdated": "2026-12",
