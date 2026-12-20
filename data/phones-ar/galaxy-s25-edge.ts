@@ -88,10 +88,10 @@ export const text: PhoneTextAr = {
     "12 GB",
   "256 GB":
     "256 GB",
-  "7 OS upgrades and 7 years of security updates":
-    "7 ترقيات للنظام و7 سنوات من تحديثات الأمان",
-  "GSMArena's review states the S25 Edge is entitled to 7 major OS updates and 7 years of security patches. Samsung UK lists security updates valid until 31 May 2032. Counted from the May 2025 launch.":
-    "يذكر تقييم GSMArena أن S25 Edge يستحق 7 ترقيات كبرى للنظام و7 سنوات من تصحيحات الأمان. وتذكر Samsung المملكة المتحدة تحديثات أمان سارية حتى 31 مايو 2032. وتُحتسب من إطلاق مايو 2025.",
+  "No OS upgrade count published (security updates until May 2032)":
+    "لا يُنشر عدد ترقيات النظام (تحديثات الأمان حتى مايو 2032)",
+  "Samsung UK lists security updates valid until 31 May 2032, but no Samsung page Basis opened gives a number of OS upgrades for the S25 Edge. GSMArena's review reports 7 major OS updates; that is a report, not a manufacturer page. Basis scores the period covered by both, so this is not scored.":
+    "تذكر Samsung UK أن التحديثات الأمنية سارية حتى 31 مايو 2032، لكن لا توجد صفحة من Samsung فتحتها Basis تذكر عدد ترقيات النظام لهاتف S25 Edge. وتذكر مراجعة GSMArena سبعة (7) تحديثات رئيسية للنظام؛ وهذا تقرير وليس صفحة من الشركة المصنّعة. وتحتسب Basis المدة التي يغطيها الاثنان معًا، لذا لا يُحتسب هذا.",
   "Geekbench 6 multi-core: 9,391 points":
     "Geekbench 6 متعدد النوى: 9,391 نقطة",
   "Single-core 3,131.":
@@ -178,12 +178,12 @@ export const text: PhoneTextAr = {
     "ألعاب 3D شائعة بإعدادات عالية",
   "Fast 120Hz scrolling":
     "تمرير سريع بمعدل 120Hz",
-  "A 6.7-inch QHD+ 120Hz screen in a 5.8mm frame with seven years of updates.":
-    "شاشة QHD+ ‏6.7 بوصة بـ120Hz في إطار بسماكة 5.8mm مع سبع سنوات من التحديثات.",
+  "A 6.7-inch QHD+ 120Hz screen in a 5.8mm frame with security updates until May 2032.":
+    "شاشة QHD+ مقاس 6.7 بوصة بتردد 120Hz في هيكل بسماكة 5.8mm مع تحديثات أمنية حتى مايو 2032.",
   "Only 12GB of RAM and a small 3,900mAh battery for the screen size.":
     "ذاكرة 12GB فقط وبطارية صغيرة 3,900mAh لحجم الشاشة.",
-  "6.7-inch QHD+ 120Hz, 12GB RAM, 256–512GB, 7 years of updates":
-    "شاشة QHD+ ‏6.7 بوصة بـ120Hz، وذاكرة 12GB، وتخزين 256–512GB، و7 سنوات من التحديثات",
+  "6.7-inch QHD+ 120Hz, 12GB RAM, 256–512GB, security updates until 2032":
+    "شاشة QHD+ مقاس 6.7 بوصة بتردد 120Hz، و12GB RAM، و256–512GB، وتحديثات أمنية حتى 2032",
   "Snapdragon 8 Elite with Geekbench 6 multi-core 9,391":
     "Snapdragon 8 Elite مع Geekbench 6 متعدد النوى 9,391",
   "Fast multitasking on a sharp big screen":

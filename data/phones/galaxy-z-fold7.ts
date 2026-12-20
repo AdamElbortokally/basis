@@ -259,13 +259,13 @@ const phone: PhoneData = {
       note: "256GB, 512GB and 1TB options.",
     },
     "software-support-years": {
-      value: "7 years of security updates",
-      measure: 7,
-      evidence: "Official specification",
-      reportedBy: "manufacturer",
-      sourceId: "samsung-uk-specs",
-      date: "2026-12",
-      note: "Samsung UK lists security updates valid until 31 July 2032. Counted from the July 2025 launch.",
+      value: "No OS upgrade count published (security updates until July 2032)",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung UK lists security updates valid until 31 July 2032, but no Samsung page Basis opened gives a number of OS upgrades for the Z Fold7. Basis scores the period covered by both, so this is not scored.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 9,152 points",
@@ -377,7 +377,7 @@ const phone: PhoneData = {
       limitations: "GSMArena reports heavy thermal throttling under sustained load — expect frame drops in long sessions.",
     },
     productivity: {
-      summary: "An 8-inch tablet screen that folds to phone size, with 7 years of updates.",
+      summary: "An 8-inch tablet screen that folds to phone size, with security updates until July 2032.",
       chain: {
         spec: "8.0-inch QXGA+ 120Hz main + 6.5-inch cover, 12GB RAM, 256GB–1TB",
         hardware: "Snapdragon 8 Elite with Geekbench 6 multi-core 9,152",
@@ -419,7 +419,7 @@ const phone: PhoneData = {
     headline: "The best-balanced Galaxy foldable: flagship cameras, an 8-inch 120Hz screen and 4,400mAh in a 215g body — now one generation old.",
     bestFor: ["People who want a tablet and a phone in one", "Mobile photographers and videographers", "Buyers who find it discounted"],
     avoidIf: ["You need IP68 water resistance", "You game for hours at a time", "You want the newest foldable"],
-    reasonToBuy: "DXOMARK 145 camera, huge sharp screens and 7 years of updates for under $2,000 at launch.",
+    reasonToBuy: "DXOMARK 145 camera, huge sharp screens and security updates until 2032, for under $2,000 at launch.",
     reasonNotTo: "The Fold8 has replaced it with a thinner design and a newer chip; its update clock started in July 2025.",
     overlookedAdvantage: "Both screens get a 10MP selfie camera, so video calls work the same folded or unfolded.",
     overlookedWeakness: "IP48 water resistance is a step down from the IP68 on the S25 and Edge.",

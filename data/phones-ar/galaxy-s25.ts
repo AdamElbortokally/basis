@@ -98,8 +98,8 @@ export const text: PhoneTextAr = {
     "خيارات 128GB و256GB و512GB؛ وتستخدم نسخ 256GB و512GB تخزين UFS 4.0 الأسرع بحسب GSMArena.",
   "7 OS upgrades and 7 years of security updates":
     "7 ترقيات للنظام و7 سنوات من تحديثات الأمان",
-  "Samsung UK lists security updates valid until 31 January 2032. Counted from the January 2025 launch.":
-    "تذكر Samsung المملكة المتحدة تحديثات أمان سارية حتى 31 يناير 2032. وتُحتسب من إطلاق يناير 2025.",
+  "Samsung's US launch release: \"Galaxy S25 series will be supported with seven generations of OS upgrades and seven years of security updates from the global launch date.\" Samsung UK lists security updates valid until 31 January 2032.":
+    "خبر الإطلاق الأمريكي من Samsung: \"ستحصل سلسلة Galaxy S25 على سبعة أجيال من ترقيات النظام وسبع سنوات من التحديثات الأمنية بدءًا من تاريخ الإطلاق العالمي.\" وتذكر Samsung UK أن التحديثات الأمنية سارية حتى 31 يناير 2032.",
   "Geekbench 6 multi-core: 10,050 points":
     "Geekbench 6 متعدد النوى: 10,050 نقطة",
   "Single-core 3,175.":

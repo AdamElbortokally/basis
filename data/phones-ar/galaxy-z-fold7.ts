@@ -92,10 +92,10 @@ export const text: PhoneTextAr = {
     "256 GB",
   "256GB, 512GB and 1TB options.":
     "خيارات 256GB و512GB و1TB.",
-  "7 years of security updates":
-    "7 سنوات من تحديثات الأمان",
-  "Samsung UK lists security updates valid until 31 July 2032. Counted from the July 2025 launch.":
-    "تذكر Samsung المملكة المتحدة تحديثات أمان سارية حتى 31 يوليو 2032. وتُحتسب من إطلاق يوليو 2025.",
+  "No OS upgrade count published (security updates until July 2032)":
+    "لم يُنشر عدد ترقيات النظام (تحديثات أمنية حتى يوليو 2032)",
+  "Samsung UK lists security updates valid until 31 July 2032, but no Samsung page Basis opened gives a number of OS upgrades for the Z Fold7. Basis scores the period covered by both, so this is not scored.":
+    "تذكر Samsung UK أن التحديثات الأمنية سارية حتى 31 يوليو 2032، لكن لا توجد صفحة من Samsung فتحتها Basis تذكر عدد ترقيات النظام لهاتف Z Fold7. وتحتسب Basis المدة التي يغطيها الاثنان معًا، لذا لا يُحتسب هذا.",
   "Geekbench 6 multi-core: 9,152 points":
     "Geekbench 6 متعدد النوى: 9,152 نقطة",
   "AnTuTu 1,995,132. Single-core 2,801.":
@@ -180,8 +180,8 @@ export const text: PhoneTextAr = {
     "ألعاب متطلّبة رسوميًا",
   "Multitasking while gaming":
     "تعدد مهام أثناء اللعب",
-  "An 8-inch tablet screen that folds to phone size, with 7 years of updates.":
-    "شاشة جهاز لوحي 8 بوصات تُطوى إلى مقاس هاتف، مع 7 سنوات من التحديثات.",
+  "An 8-inch tablet screen that folds to phone size, with security updates until July 2032.":
+    "شاشة بحجم جهاز لوحي مقاس 8 بوصات تنطوي إلى حجم الهاتف، مع تحديثات أمنية حتى يوليو 2032.",
   "4:3 aspect ratio suits documents more than video; the crease is visible.":
     "نسبة أبعاد 4:3 تناسب المستندات أكثر من الفيديو؛ والطيّة واضحة.",
   "8.0-inch QXGA+ 120Hz main + 6.5-inch cover, 12GB RAM, 256GB–1TB":
@@ -248,8 +248,8 @@ export const text: PhoneTextAr = {
     "تلعب لأ ساعات متواصلة",
   "You want the newest foldable":
     "تريد أحدث هاتف قابل للطي",
-  "DXOMARK 145 camera, huge sharp screens and 7 years of updates for under $2,000 at launch.":
-    "كاميرا DXOMARK ‏145 وشاشات ضخمة حادة و7 سنوات من التحديثات بأقل من 2,000 دولار عند الإطلاق.",
+  "DXOMARK 145 camera, huge sharp screens and security updates until 2032, for under $2,000 at launch.":
+    "كاميرا بتقييم DXOMARK ‏145، وشاشات ضخمة حادة، وتحديثات أمنية حتى 2032، بسعر أقل من $2,000 عند الإطلاق.",
   "The Fold8 has replaced it with a thinner design and a newer chip; its update clock started in July 2025.":
     "حل Fold8 محله بتصميم أرقّ وشريحة أحدث؛ وبدأ عدّاد تحديثاته في يوليو 2025.",
   "Both screens get a 10MP selfie camera, so video calls work the same folded or unfolded.":

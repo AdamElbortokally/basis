@@ -258,13 +258,13 @@ const phone: PhoneData = {
       date: "2025-05-12",
     },
     "software-support-years": {
-      value: "7 OS upgrades and 7 years of security updates",
-      measure: 7,
-      evidence: "Independent measurement",
-      reportedBy: "independent",
-      sourceId: "gsmarena-review-performance",
-      date: "2025-05",
-      note: "GSMArena's review states the S25 Edge is entitled to 7 major OS updates and 7 years of security patches. Samsung UK lists security updates valid until 31 May 2032. Counted from the May 2025 launch.",
+      value: "No OS upgrade count published (security updates until May 2032)",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Samsung UK lists security updates valid until 31 May 2032, but no Samsung page Basis opened gives a number of OS upgrades for the S25 Edge. GSMArena's review reports 7 major OS updates; that is a report, not a manufacturer page. Basis scores the period covered by both, so this is not scored.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 9,391 points",
@@ -376,9 +376,9 @@ const phone: PhoneData = {
       limitations: "GSMArena: CPU throttling within 5 minutes and GPU stability below 50% — expect heat in long sessions.",
     },
     productivity: {
-      summary: "A 6.7-inch QHD+ 120Hz screen in a 5.8mm frame with seven years of updates.",
+      summary: "A 6.7-inch QHD+ 120Hz screen in a 5.8mm frame with security updates until May 2032.",
       chain: {
-        spec: "6.7-inch QHD+ 120Hz, 12GB RAM, 256–512GB, 7 years of updates",
+        spec: "6.7-inch QHD+ 120Hz, 12GB RAM, 256–512GB, security updates until 2032",
         hardware: "Snapdragon 8 Elite with Geekbench 6 multi-core 9,391",
         capability: "Fast multitasking on a sharp big screen",
         benefit: "Flagship productivity in an unusually slim phone",

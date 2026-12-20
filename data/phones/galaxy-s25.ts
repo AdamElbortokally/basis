@@ -257,7 +257,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "samsung-newsroom-us",
       date: "2025-01-22",
-      note: "Samsung UK lists security updates valid until 31 January 2032. Counted from the January 2025 launch.",
+      note: "Samsung's US launch release: \"Galaxy S25 series will be supported with seven generations of OS upgrades and seven years of security updates from the global launch date.\" Samsung UK lists security updates valid until 31 January 2032.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 10,050 points",
