@@ -14,16 +14,18 @@ export const text: PhoneTextAr = {
     "لم يجد Basis قائمة أمريكية من Infinix.",
   "Not confirmed by Basis sources.":
     "غير مؤكد في مصادر Basis.",
+  "Basis found no official US listing.":
+    "لم يجد Basis قائمة أمريكية رسمية.",
   "Not confirmed by Basis sources — check local listing.":
     "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
+  "Basis found no European Infinix listing.":
+    "لم يجد Basis قائمة أوروبية من Infinix.",
   "Infinix Egypt and Saudi Arabia list \"2 nano SIMs\" (no eSIM listed).":
     "تذكر Infinix مصر والسعودية «2 nano SIM» (لا يوجد eSIM مذكور).",
   "45W wired charging, 10W reverse charging. No wireless charging listed.":
     "شحن سلكي 45W وشحن عكسي 10W. لا يوجد شحن لاسلكي مذكور.",
   "Listed on Infinix Egypt and Infinix Saudi Arabia (model X6886), 8GB with 256GB.":
     "مذكور في Infinix مصر وInfinix السعودية (الطراز X6886) بذاكرة 8GB مع 256GB.",
-  "Basis found no European Infinix listing.":
-    "لم يجد Basis قائمة أوروبية من Infinix.",
   "Launched in India in July 2025 and sold across Asia and Africa.":
     "أُطلق في الهند في يوليو 2025 ويُباع في آسيا وأفريقيا.",
   "6.78-inch 1.5K (2720 x 1224) LTPS AMOLED, Gorilla Glass 7i":
@@ -104,10 +106,10 @@ export const text: PhoneTextAr = {
     "256 GB",
   "UFS 2.2. Saudi Arabia also lists a 128GB version.":
     "UFS 2.2. وتذكر السعودية أيضًا نسخة 128GB.",
-  "5 years":
-    "5 سنوات",
-  "Infinix's launch release promises three major Android upgrades (15 to 18) and five years of security patch updates.":
-    "يعد بيان إطلاق Infinix بثلاثة ترقية كبرى لنظام Android ‏(من 15 إلى 18) وخمس سنوات من تحديثات تصحيح الأمان.",
+  "3 Android upgrades and 5 years of security updates":
+    "3 ترقيات Android و5 سنوات من التحديثات الأمنية",
+  "Infinix's launch release: the HOT 60 Pro+ supports \"three major Android version upgrades, from Android 15 to Android 18, along with five years of security patch updates\". Basis scores the period covered by both OS and security updates (3 years).":
+    "خبر الإطلاق من Infinix: يدعم HOT 60 Pro+ \"ثلاث ترقيات رئيسية لإصدار Android، من Android 15 إلى Android 18، إلى جانب خمس سنوات من تحديثات التصحيحات الأمنية\". وتحتسب Basis المدة التي تغطيها تحديثات النظام والتحديثات الأمنية معًا (3 سنوات).",
   "Geekbench 6 multi-core: 2,002 points":
     "Geekbench 6 متعدد النواة: ‏2,002 نقطة",
   "Single-core 722.":
@@ -148,10 +150,12 @@ export const text: PhoneTextAr = {
     "بيان إطلاق Infinix: «ابتداءً من 150 دولارًا أمريكيًا».",
   "A 50MP Sony main camera with autofocus; no ultra-wide or zoom.":
     "كاميرا رئيسية 50MP بمعالج Sony مع تركيز تلقائي؛ ولا توجد واسعة جدًا أو تقريب.",
+  "No ultra-wide, no telephoto, no 4K video and no independent camera score.":
+    "لا توجد واسعة جدًا أو تقريب أو فيديو 4K أو نتيجة كاميرا مستقلة.",
   "50MP Sony IMX882 main, f/1.79, AF; 13MP front":
     "رئيسية 50MP بمعالج Sony IMX882 بمفتت f/1.79 مع تركيز تلقائي؛ وأمامية 13MP",
-  "Large-sensor main camera in a slim body":
-    "كاميرا رئيسية بمستشعر كبير في هيكل نحيف",
+  "50MP main camera in a slim body":
+    "كاميرا رئيسية 50MP في هيكل نحيف",
   "Dependable 1x photos in good light":
     "صور موثوقة عند تقريب 1x في الإضاءة الجيدة",
   "Simple, reliable everyday photography":
@@ -162,10 +166,10 @@ export const text: PhoneTextAr = {
     "صور يومية عند تقريب 1x",
   "Selfies with the 13MP front camera":
     "صور سيلفي بالكاميرا الأمامية 13MP",
-  "No ultra-wide, no telephoto, no 4K video and no independent camera score.":
-    "لا توجد واسعة جدًا أو تقريب أو فيديو 4K أو نتيجة كاميرا مستقلة.",
   "Up to 2K at 30fps; no 4K and no log formats.":
     "حتى دقة 2K بمعدل 30fps؛ ولا يوجد 4K أو صيغ log.",
+  "No 4K recording and no independent video test.":
+    "لا يوجد تسجيل 4K ولا اختبار فيديو مستقل.",
   "2K30, 1080p60, no log or RAW":
     "2K30 و1080p60؛ لا يوجد log أو RAW",
   "Main camera with autofocus":
@@ -180,10 +184,10 @@ export const text: PhoneTextAr = {
     "مقاطع قصيرة لوسائل التواصل",
   "Selfie video calls":
     "مكالمات الفيديو السيلفي",
-  "No 4K recording and no independent video test.":
-    "لا يوجد تسجيل 4K ولا اختبار فيديو مستقل.",
   "Entry-level graphics speed; Gizguide ran Mobile Legends on Ultra settings.":
     "سرعة رسومية للمستوى المبتدئ؛ شغّلت Gizguide لعبة Mobile Legends بإعدادات Ultra.",
+  "1,363 in Wild Life Extreme is entry-level; demanding games will need lower settings.":
+    "نتيجة 1,363 في Wild Life Extreme هي مستوى مبتدئ؛ وستحتاج الألعاب المتطلبة إلى إعدادات أقل.",
   "Helio G200, Mali-G57 MC2, 144Hz AMOLED":
     "Helio G200 وMali-G57 MC2 وشاشة AMOLED بـ 144Hz",
   "Wild Life Extreme 1,363 points (Gizguide)":
@@ -198,10 +202,10 @@ export const text: PhoneTextAr = {
     "Mobile Legends بإعدادات عالية",
   "Light 3D games":
     "ألعاب 3D خفيفة",
-  "1,363 in Wild Life Extreme is entry-level; demanding games will need lower settings.":
-    "نتيجة 1,363 في Wild Life Extreme هي مستوى مبتدئ؛ وستحتاج الألعاب المتطلبة إلى إعدادات أقل.",
   "A large 6.78-inch 144Hz screen, 256GB storage and five years of security patches.":
     "شاشة كبيرة 6.78 بوصة بـ 144Hz وتخزين 256GB وخمس سنوات من تحديثات الأمان.",
+  "2,002 multi-core is modest, and there is no microSD slot on the Middle East models.":
+    "نتيجة 2,002 متعددة النواة متواضعة، ولا يوجد منفذ microSD في نماذج الشرق الأوسط.",
   "6.78-inch 1.5K 144Hz AMOLED, 8GB RAM, 256GB UFS 2.2":
     "شاشة AMOLED ‏6.78 بوصة بدقة 1.5K و144Hz وذاكرة 8GB وتخزين 256GB UFS 2.2",
   "Helio G200 with Geekbench 6 multi-core 2,002":
@@ -216,10 +220,10 @@ export const text: PhoneTextAr = {
     "بث الفيديو على شاشة كبيرة وساطعة",
   "Keeping apps and files on the phone":
     "الاحتفاظ بالتطبيقات والملفات على الهاتف",
-  "2,002 multi-core is modest, and there is no microSD slot on the Middle East models.":
-    "نتيجة 2,002 متعددة النواة متواضعة، ولا يوجد منفذ microSD في نماذج الشرق الأوسط.",
   "A 5,160mAh battery with 45W charging; Gizguide's PCMark test gave about 15h35m.":
     "بطارية 5,160mAh مع شحن 45W؛ وأعطى اختبار PCMark من Gizguide نحو 15 ساعة و35 دقيقة.",
+  "No wireless charging, and endurance is not GSMArena-tested.":
+    "لا يوجد شحن لاسلكي، ولم تُختبر مدة البطارية من GSMArena.",
   "5,160mAh, 45W wired":
     "5,160mAh وشحن سلكي 45W",
   "Large cell in a 155g body":
@@ -234,8 +238,6 @@ export const text: PhoneTextAr = {
     "يوم عمل من المراسلة والفيديو والتصفح",
   "Overnight charging":
     "الشحن أثناء الليل",
-  "No wireless charging, and endurance is not GSMArena-tested.":
-    "لا يوجد شحن لاسلكي، ولم تُختبر مدة البطارية من GSMArena.",
   "Remarkably slim at 5.95mm and light at 155g for a 6.78-inch phone.":
     "نحيف بشكل ملحوظ بسماكة 5.95mm وخفيف بوزن 155 غ لهاتف مقاس 6.78 بوصة.",
   "Bright 1.5K 144Hz AMOLED with 4,500 nits peak (manufacturer figure) and Gorilla Glass 7i.":
@@ -276,8 +278,4 @@ export const text: PhoneTextAr = {
     "تعد Infinix بخمس سنوات من تحديثات الأمان — وهو أمر نادر بهذا السعر.",
   "No microSD slot on the Egypt and Saudi Arabia listings limits storage growth.":
     "غياب منفذ microSD في القائمتين المصرية والسعودية يحد من توسعة التخزين.",
-  "Basis found no official US listing.":
-    "لم يجد Basis قائمة أمريكية رسمية.",
-  "50MP main camera in a slim body":
-    "كاميرا رئيسية 50MP في هيكل نحيف",
 };

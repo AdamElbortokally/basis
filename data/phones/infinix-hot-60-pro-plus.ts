@@ -225,13 +225,13 @@ const phone: PhoneData = {
       note: "UFS 2.2. Saudi Arabia also lists a 128GB version.",
     },
     "software-support-years": {
-      value: "5 years",
-      measure: 5,
+      value: "3 Android upgrades and 5 years of security updates",
+      measure: 3,
       evidence: "Manufacturer claim",
       reportedBy: "manufacturer",
       sourceId: "infinix-pr",
       date: "2025-07-25",
-      note: "Infinix's launch release promises three major Android upgrades (15 to 18) and five years of security patch updates.",
+      note: "Infinix's launch release: the HOT 60 Pro+ supports \"three major Android version upgrades, from Android 15 to Android 18, along with five years of security patch updates\". Basis scores the period covered by both OS and security updates (3 years).",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 2,002 points",
