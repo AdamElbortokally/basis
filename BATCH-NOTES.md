@@ -108,3 +108,17 @@
 ## Still to do / candidates
 
 - Google Pixel 10 Pro Fold (the Pixel 9a swap) was not reached; GSMArena rate limits and page-fetch effort left it for a later batch. Other released candidates on the mi.com global list not yet in Basis: poco-m8s-5g, poco-c81-pro, poco-c95-pro, redmi-17, redmi-a7(-pro), poco-x8-pro-max.
+
+### poco-c95-pro (POCO C95 Pro) — added 2026-12-20
+- https://www.mi.com/global/product/poco-c95-pro/specs/ — Helio G91-Ultra 12nm, 6.9" 1600x720 up to 120Hz (675 typ / 825 HBM nits, Gorilla Glass 7i), 170.12x78.42x8.8mm / 232g, 50MP ƒ/1.8 main + auxiliary lens, 8MP front, 1080p30/720p30 video, 7,500mAh 45W turbo (no adapter in box) + 22.5W reverse, 3-in-2 hybrid SIM + microSD (no eSIM), IP64, NFC/FM/3.5mm, HyperOS 3.
+- https://www.mi.com/sa-en/product/poco-c95-pro/ — Buy Now (Saudi availability, checked 2026-12-20).
+- https://www.gsmarena.com/xiaomi_poco_c95_pro-14933.php — announced and released September 2026; lists endurance rating 73:54h (a different test from the Active use score; noted, not scored) and ~€174.90 (spec-database price, not used).
+- https://www.mi.com/uk/support/terms/poco-c95-pro-series-first-sale/ and /in/ and /my/ terms pages — all returned not-found pages; no official launch price.
+- Pending: launch price, cpu/gpu benchmarks, sustained performance, main-sensor-size, DXOMARK camera/video, cooling design, software support years, independent endurance (no GSMArena Active use score).
+
+### poco-m8s-5g (POCO M8s 5G) — added 2026-12-20
+- https://www.mi.com/global/product/poco-m8s-5g/specs/ — Snapdragon 6s Gen 3 6nm, 6.9" FHD+ DotDisplay 2340x1080 up to 144Hz (700 typ / 850 HBM nits), 169.48x80.45x8.40mm / 217g, 50MP ƒ/1.8 main + auxiliary lens, 8MP front, 1080p30/720p30 video, 7,000mAh 33W + 18W reverse (adapter in package list), SIM1 + hybrid (SIM or microSD, no eSIM), IP64, NFC, IR blaster, HyperOS 2.
+- https://www.mi.com/sa-en/product/poco-m8s-5g/ and /poco-m8s/ — both return Xiaomi's not-found page (checked 2026-12-20).
+- https://www.mi.com/eg-en/product/poco-m8s-5g/ and /poco-c95-pro/ — redirect to Xiaomi's error page (checked 2026-12-20).
+- https://www.gsmarena.com/xiaomi_poco_m8s_5g-14615.php — announced and released 2026-04-21; lists ~€160 (spec-database price, not used); no Active use score on the page.
+- Pending: launch price, cpu/gpu benchmarks, sustained performance, main-sensor-size, DXOMARK camera/video, cooling design, software support years, independent endurance. No official EG/SA listing found, so no availability entry.

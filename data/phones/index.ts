@@ -40,8 +40,10 @@ import p_pixel_11_pro_fold from "./pixel-11-pro-fold.ts";
 import p_pixel_11_pro_xl from "./pixel-11-pro-xl.ts";
 import p_pixel_11_pro from "./pixel-11-pro.ts";
 import p_pixel_11 from "./pixel-11.ts";
+import p_poco_c95_pro from "./poco-c95-pro.ts";
 import p_poco_m8_5g from "./poco-m8-5g.ts";
 import p_poco_m8_pro_5g from "./poco-m8-pro-5g.ts";
+import p_poco_m8s_5g from "./poco-m8s-5g.ts";
 import p_poco_x8_pro from "./poco-x8-pro.ts";
 import p_poco_x8 from "./poco-x8.ts";
 import p_realme_16_pro_plus from "./realme-16-pro-plus.ts";
@@ -102,8 +104,10 @@ export const phones: PhoneData[] = [
   p_pixel_11_pro_xl,
   p_pixel_11_pro,
   p_pixel_11,
+  p_poco_c95_pro,
   p_poco_m8_5g,
   p_poco_m8_pro_5g,
+  p_poco_m8s_5g,
   p_poco_x8_pro,
   p_poco_x8,
   p_realme_16_pro_plus,

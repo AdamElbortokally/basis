@@ -92,4 +92,5 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "redmi-note-17-5g": { sa: official("https://www.mi.com/sa-en/product/redmi-note-17-5g/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
   "redmi-17-5g": { sa: official("https://www.mi.com/sa-en/product/redmi-17-5g/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
   "poco-m8-pro-5g": { sa: official("https://www.mi.com/sa-en/product/poco-m8-pro-5g/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
+  "poco-c95-pro": { sa: official("https://www.mi.com/sa-en/product/poco-c95-pro/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
 };

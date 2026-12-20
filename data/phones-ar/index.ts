@@ -59,6 +59,8 @@ import { text as redmiNote17Pro5g } from "./redmi-note-17-pro-5g.ts";
 import { text as redmiNote175g } from "./redmi-note-17-5g.ts";
 import { text as redmi175g } from "./redmi-17-5g.ts";
 import { text as pocoM8Pro5g } from "./poco-m8-pro-5g.ts";
+import { text as pocoC95Pro } from "./poco-c95-pro.ts";
+import { text as pocoM8s5g } from "./poco-m8s-5g.ts";
 
 export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-a07": galaxyA07,
@@ -120,4 +122,6 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "redmi-note-17-5g": redmiNote175g,
   "redmi-17-5g": redmi175g,
   "poco-m8-pro-5g": pocoM8Pro5g,
+  "poco-c95-pro": pocoC95Pro,
+  "poco-m8s-5g": pocoM8s5g,
 };
