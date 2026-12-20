@@ -29,6 +29,7 @@ const T = "2026-10-27"; // last price reading from the tracked store pages
 const D = "2026-11-04"; // product page opened for this entry
 const R = "2026-11-22"; // Samsung Egypt pages opened and read with the price reader (round 3)
 const B3 = "2026-12-16"; // batch B3 pages opened
+const B3B = "2026-12-20"; // batch B3 pages opened on 2026-12-20
 const official = (url: string, checked = D, note?: string): AvailabilityClaim => ({ status: "official", url, checked, ...(note ? { note } : {}) });
 
 const sEg = "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/";
@@ -103,5 +104,8 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   },
   "honor-x9c": {
     sa: official("https://www.honor.com/sa-en/phones/honor-x9c/spec/", B3, "Spec page on the official Honor Saudi Arabia site."),
+  },
+  "oppo-reno14-pro": {
+    eg: official("https://www.oppo.com/eg/smartphones/series-reno/reno14-pro/", B3B, "Product page on the official OPPO Egypt site; the Egypt Reno listing links to it."),
   },
 };
