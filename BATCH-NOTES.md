@@ -90,6 +90,17 @@
 - https://www.notebookcheck.net/This-mid-range-smartphone-often-makes-Samsung-Co-look-old-Xiaomi-Poco-M8-Pro-5G-review.1227137.0.html — Geekbench 6.7 single 1,227 / multi 3,183; WLE Unlimited 1,098; WLE Stress 99.6%; Wi-Fi battery 23h 30min.
 - Pending: launch price (no official launch-price page; Notebookcheck's €400 retail price not used), DXOMARK camera/video, software support years.
 
+### iphone-16 (Apple iPhone 16)
+- https://www.apple.com/iphone-16/specs/ — full spec sheet: 6.1" Super Retina XDR OLED 2556x1179 460ppi, A18, 48MP Fusion main ƒ/1.6 sensor-shift OIS + 12MP "2x Telephoto" (sensor crop) + 12MP ultra-wide ƒ/2.2 + 12MP TrueDepth, 4K Dolby Vision 60fps, 22h video playback claim, 20W+ USB-C 50%-in-30min, MagSafe/Qi2 25W wireless, US dual eSIM / regional Nano-SIM + eSIM variants, Wi-Fi 7, satellite messaging, ships iOS 18.
+- https://www.apple.com/iphone-16/ — product overview.
+- https://www.apple.com/newsroom/2024/09/apple-introduces-iphone-16-and-iphone-16-plus/ — dated 9 September 2024; pre-orders 13 September, availability 20 September; launch price $799.
+- https://www.apple.com/sa-en/shop/buy-iphone/iphone-16 — Apple Saudi store lists iPhone 16 (128GB) at SAR 3,799, five colours (sa: official availability, checked 2026-12-20).
+- https://www.gsmarena.com/apple_iphone_16-13317.php — announced 9 September 2024, released 20 September 2024; Tests section: GeekBench v6 7,929, 3DMark WLE 4,295, 1,708 nits measured max, Active use score 15:42h (scored). Spec-database figures (3,561 mAh, 8GB RAM, 1/1.56" sensor) noted but not scored.
+- https://www.notebookcheck.net/Apple-iPhone-16-smartphone-review-More-innovations-than-one-would-think.908118.0.html — published 28 October 2024, 512GB unit: Geekbench 6.7 single 3,377 / multi 8,362; WLE Unlimited 4,142; WLE Stress stability 93.3%; Wi-Fi battery 18h 16min; ~20W max wired charge (full 1h 36min); confirms 60 Hz OLED, USB-C 2.0, US dual eSIM vs EU nano-SIM + eSIM; surface temps to 45.3 °C under stress.
+- https://www.dxomark.com/apple-iphone-16-camera-test/ — DXOMARK Camera 147 (Photo 149, Zoom 116, Video 154).
+- Pending: battery capacity (Apple publishes none; GSMArena/Notebookcheck list 3,561 mAh — spec-database-only), main sensor size (GSMArena 1/1.56" — spec-database-only), RAM (GSMArena 8GB — spec-database-only), software update count (GSMArena lists iOS 27.3 — spec-database-only), cooling design (none described by Apple).
+- Scored on the most restrictive major-market model (US): dual eSIM only per Apple's spec page.
+
 ## Still to do / candidates
 
-- iPhone 16 and Google Pixel 10 Pro Fold (the Pixel 9a swap) were not reached; GSMArena rate limits and page-fetch effort left them for a later batch. Other released candidates on the mi.com global list not yet in Basis: poco-m8s-5g, poco-c81-pro, poco-c95-pro, redmi-17, redmi-a7(-pro), poco-x8-pro-max.
+- Google Pixel 10 Pro Fold (the Pixel 9a swap) was not reached; GSMArena rate limits and page-fetch effort left it for a later batch. Other released candidates on the mi.com global list not yet in Basis: poco-m8s-5g, poco-c81-pro, poco-c95-pro, redmi-17, redmi-a7(-pro), poco-x8-pro-max.

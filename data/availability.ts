@@ -55,6 +55,7 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "iphone-18-pro": { sa: official(ap("iphone-18-pro"), T) },
   "iphone-18-pro-max": { sa: official(ap("iphone-18-pro"), T) },
   "iphone-17e": { sa: official(ap("iphone-17e"), T) },
+  "iphone-16": { sa: official(ap("iphone-16"), "2026-12-20", "Buy page on Apple Saudi Arabia listing iPhone 16 at SAR 3,799.") },
   "honor-600": {
     eg: official("https://www.honor.com/eg/phones/honor-600/", D, "Product page on the official Honor Egypt site."),
     sa: official("https://www.honor.com/sa-en/phones/honor-600/buy/", T),
