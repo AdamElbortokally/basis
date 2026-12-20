@@ -132,10 +132,8 @@ export const text: PhoneTextAr = {
     "قُرئت ورقة مواصفات Honor في 2026-12-16: أقسام الشبكة الخلوية والشرائح والاتصال لا تذكر أي ميزة أقمار صناعية.",
   "IP68 and IP69":
     "IP68 وIP69",
-  "6,000 nits (cover screen HDR peak)":
-    "6,000 nits (ذروة HDR على الشاشة الخارجية)",
-  "Honor lists 6,000 nits HDR peak on the 6.52-inch cover screen and 5,000 nits on the 7.95-inch inner screen; global peaks are 2,000 and 1,300 nits.":
-    "تذكر Honor ذروة HDR ‏6,000 nits على الشاشة الخارجية 6.52 بوصة و5,000 nits على الداخلية 7.95 بوصة؛ والذروات العالمية 2,000 و1,300 nits.",
+  "Honor lists 6,000 nits HDR peak on the 6.52-inch cover screen and 5,000 nits on the 7.95-inch inner screen; global peaks are 2,000 and 1,300 nits. Figures of 4,500 nits or more are not comparable with the rubric's scale, so this stays pending with the figure in this note.":
+    "تذكر Honor ذروة HDR ‏6,000 nits على الشاشة الخارجية 6.52 بوصة و5,000 nits على الداخلية 7.95 بوصة؛ والذروات العالمية 2,000 و1,300 nits. الأرقام 4,500 nits فأكثر غير قابلة للمقارنة مع مقياس هذه القاعدة، لذا تبقى قيد الانتظار مع الرقم في هذه الملاحظة.",
   "About $1,918 (Malaysia model, converted from RM7,699)":
     "نحو $1,918 (الطراز الماليزي، محوّلًا من RM7,699)",
   "Converted from the official Malaysia launch price at 4.013 MYR/USD (ECB via Frankfurter, 2026-06-04). The UK launch price was £1,499.99 from 2 July 2026.":

@@ -112,10 +112,8 @@ export const text: PhoneTextAr = {
     "لا شحن لاسلكي مذكور",
   "Honor's spec sheet lists only 66W wired charging.":
     "تذكر ورقة مواصفات Honor الشحن السلكي 66W فقط.",
-  "DXOMARK Battery: 164 (Autonomy 197)":
-    "DXOMARK بطارية: 164 (استقلالية 197)",
-  "DXOMARK's battery test, not GSMArena's active-use hours; GSMArena has not published an active-use score for the X9c.":
-    "اختبار بطارية DXOMARK، لا ساعات GSMArena للاستخدام الفعّال؛ ولم تنشر GSMArena نتيجة استخدام فعّال لهاتف X9c.",
+  "GSMArena has not published an active-use score for the X9c. DXOMARK's battery test scored it 164 overall (Autonomy 197) — a different scale that cannot fill this hours-based factor; see the dxomark-battery source.":
+    "لم تنشر GSMArena نتيجة استخدام فعّال لهاتف X9c. اختبرت DXOMARK بطاريته بنتيجة 164 إجمالًا (استقلالية 197) — وهي مقياس مختلف لا يمكن أن يملأ هذا العامل المقاس بالساعات؛ راجع مصدر dxomark-battery.",
   "Physical SIM only":
     "شريحة SIM فعلية فقط",
   "Not listed":

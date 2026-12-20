@@ -64,6 +64,8 @@ export const text: PhoneTextAr = {
     "شريحة SIM فعلية وeSIM",
   "Not listed":
     "غير مذكور",
+  "Data pending":
+    "البيانات قيد الانتظار",
   "1/1.3-inch type":
     "نوع 1/1.3 بوصة",
   "Honor's launch release describes a \"1/1.3-inch Super Dynamic HONOR Falcon Camera sensor\" on the 50MP main camera.":
@@ -122,10 +124,8 @@ export const text: PhoneTextAr = {
     "قُرئت ورقة مواصفات Honor في 2026-12-16: أقسام الشبكة الخلوية والشرائح والاتصال لا تذكر أي ميزة أقمار صناعية.",
   "IP68 and IP69":
     "IP68 وIP69",
-  "5,000 nits (HDR peak)":
-    "5,000 nits (ذروة HDR)",
-  "Honor's spec sheet gives 5,000 nits HDR peak and 1,600 nits global peak.":
-    "تذكر ورقة مواصفات Honor ذروة HDR ‏5,000 nits وذروة عالمية 1,600 nits.",
+  "Honor's spec sheet gives 5,000 nits HDR peak and 1,600 nits global peak. Figures of 4,500 nits or more are not comparable with the rubric's scale, so this stays pending with the figure in this note.":
+    "تذكر ورقة مواصفات Honor ذروة HDR ‏5,000 nits وذروة عالمية 1,600 nits. الأرقام 4,500 nits فأكثر غير قابلة للمقارنة مع مقياس هذه القاعدة، لذا تبقى قيد الانتظار مع الرقم في هذه الملاحظة.",
   "About $1,338 (converted from €1,299)":
     "نحو $1,338 (محوّلًا من €1,299)",
   "Converted from the official launch price at 0.97087 EUR/USD (ECB via Frankfurter, 2025-01-15); includes VAT.":
