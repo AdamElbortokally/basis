@@ -93,7 +93,7 @@ const phone: PhoneData = {
   ],
   factors: {
     "ip-rating": { value: "IP68 and IP69", measure: "ip69", evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo Saudi Arabia spec page: IP68 & IP69." },
-    "display-peak-brightness": P("vivo Saudi Arabia lists a 2000-nit HBM brightness (read 2026-12-20). Held back: it reaches the top of the rubric scale, which must keep headroom."),
+    "display-peak-brightness": { value: "2000 nits (HBM)", measure: 2000, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo Saudi Arabia lists 2000 nits in high-brightness mode." },
     "main-sensor-size": P("vivo does not state the main sensor size; GSMArena's spec page lists a 1/2.93-inch figure (database figure, not used)."),
     "telephoto-optical-zoom": { value: "No telephoto camera", measure: 1, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo Saudi Arabia's full spec sheet lists a 50MP main and a 2MP rear camera only." },
     "ultrawide-resolution": { value: "No ultra-wide camera", measure: 0, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo Saudi Arabia's full spec sheet lists a 50MP main and a 2MP rear camera (ƒ/2.4) only." },

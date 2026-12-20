@@ -192,4 +192,5 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"evidence","date":"2026-12-20","phone":"vivo-v80-lite","name":"vivo V80 Lite","factors":[{"key":"display-peak-brightness","from":2000,"to":null}],"scores":[{"field":"coverage","from":28,"to":27}]},
   {"type":"evidence","date":"2026-12-20","phone":"vivo-x300-pro","name":"vivo X300 Pro","factors":[{"key":"display-peak-brightness","from":4500,"to":null}],"scores":[{"field":"productivity","from":7.9,"to":7.6}]},
   {"type":"evidence","date":"2026-12-20","phone":"vivo-x300-ultra","name":"vivo X300 Ultra","factors":[{"key":"display-peak-brightness","from":4500,"to":null}],"scores":[{"field":"productivity","from":7.9,"to":7.7}]},
+  {"type":"evidence","date":"2026-12-20","phone":"vivo-v80-lite","name":"vivo V80 Lite","factors":[{"key":"display-peak-brightness","from":null,"to":2000}],"scores":[{"field":"coverage","from":27,"to":28}]},
 ];

@@ -244,4 +244,6 @@ export const text: PhoneTextAr = {
     "حماية IP69 غير شائعة في هاتف ببطارية بهذا الحجم.",
   "vivo does not state how long this model will get updates.":
     "لا تذكر vivo المدة التي سيحصل فيها هذا الطراز على التحديثات.",
+  "vivo Saudi Arabia lists 2000 nits in high-brightness mode.":
+    "تذكر vivo السعودية سطوعًا يبلغ 2000 nits في وضع السطوع العالي.",
 };
