@@ -32,8 +32,10 @@ export const text: PhoneTextAr = {
     "شحن سلكي 45W.",
   "Launched in India in June 2026 at ₹29,999 / ₹31,999 per Ubergizmo (exact sale date not found).":
     "أُطلق في الهند في يونيو 2026 بسعر 29,999 / 31,999 روبية وفق Ubergizmo (ولم يُعثر على تاريخ البيع الدقيق).",
-  "6.76-inch 144Hz FHD+ Eye-Care display, 2344 x 1080 (IPS LCD per Ubergizmo)":
-    "شاشة Eye-Care بحجم 6.76 بوصة وتردد 144Hz ودقة FHD+ ‏(2344 x 1080) (من نوع IPS LCD وفق Ubergizmo)",
+  "6.76-inch 144Hz FHD+ Eye-Care display, 2344 x 1080":
+    "شاشة Eye-Care بدقة FHD+ مقاس 6.76 بوصة بتردد 144Hz، ‏2344 x 1080",
+  "IPS LCD per Ubergizmo":
+    "IPS LCD بحسب Ubergizmo",
   "144Hz (also 120 / 90 / 60 / 45Hz); 950 nits HBM and 760 nits typical per Tecno":
     "144Hz (وكذلك 120 / 90 / 60 / 45Hz)؛ سطوع 950 nits في وضع HBM و760 nits نموذجي وفق Tecno",
   "165.6 x 78.4 x 8.8 mm; 225 g":
@@ -42,8 +44,10 @@ export const text: PhoneTextAr = {
     "مقاومة IP64 للغبار ورذاذ الماء ومتانة MIL-STD-810H وفق Ubergizmo",
   "MediaTek Dimensity 7100 5G (6 nm, octa-core up to 2.4GHz, Mali-G610 MC2)":
     "معالج MediaTek Dimensity 7100 5G (بتقنية 6 نانومتر، ثماني النواة حتى 2.4GHz، وحدة رسوم Mali-G610 MC2)",
-  "128GB + 12GB (6GB + 6GB extended), 128GB + 16GB (8GB + 8GB extended) or 256GB + 16GB (8GB + 8GB extended); microSD per Ubergizmo":
-    "128GB + 12GB (6GB + 6GB ممتدة)، أو 128GB + 16GB (8GB + 8GB ممتدة)، أو 256GB + 16GB (8GB + 8GB ممتدة)؛ وبطاقة microSD وفق Ubergizmo",
+  "128GB + 12GB (6GB + 6GB extended), 128GB + 16GB (8GB + 8GB extended) or 256GB + 16GB (8GB + 8GB extended)":
+    "128GB + 12GB (6GB + 6GB موسّعة)، أو 128GB + 16GB (8GB + 8GB موسّعة)، أو 256GB + 16GB (8GB + 8GB موسّعة)",
+  "microSD card slot per Ubergizmo":
+    "منفذ بطاقة microSD بحسب Ubergizmo",
   "50MP autofocus main camera":
     "كاميرا رئيسية 50MP بتركيز تلقائي",
   "13MP":
@@ -118,10 +122,8 @@ export const text: PhoneTextAr = {
     "بانتظار البيانات",
   "Tecno's pages list no satellite feature, but no full official spec sheet confirms its absence.":
     "لا تذكر صفحات Tecno ميزة اتصال بالأقمار الصناعية، لكن لا توجد ورقة مواصفات رسمية كاملة تؤكد غيابها.",
-  "IP64":
-    "IP64",
-  "Ubergizmo's launch report says the phone has IP64 dust and water resistance; Tecno's own pages for this model could not be read for the figure.":
-    "يقول تقرير الإطلاق لدى Ubergizmo إن الهاتف يتمتع بمقاومة IP64 للغبار والماء؛ ولم يمكن قراءة الرقم في صفحات Tecno الخاصة بهذا الطراز.",
+  "Ubergizmo's launch report says IP64, but Tecno's own pages for this model could not be read for the figure, so it is not scored.":
+    "يذكر تقرير الإطلاق من Ubergizmo معيار IP64، لكن تعذّرت قراءة الرقم من صفحات Tecno الخاصة بهذا الطراز، لذا لا يُقيَّم.",
   "Not listed as peak":
     "غير مذكور كذروة",
   "Tecno lists 950 nits in high brightness mode (HBM) and 760 nits typical, not a peak figure.":
@@ -258,6 +260,4 @@ export const text: PhoneTextAr = {
     "يمكن توسيع التخزين ببطاقة microSD وفق Ubergizmo.",
   "Graphics and sustained performance are untested.":
     "الرسوميات والأداء المستمر غير مختبرين.",
-  "Ubergizmo's launch report says IP64, but Tecno's own pages for this model could not be read for the figure, so it is not scored.":
-    "يذكر تقرير الإطلاق من Ubergizmo معيار IP64، لكن تعذّرت قراءة الرقم من صفحات Tecno الخاصة بهذا الطراز، لذا لا يُقيَّم.",
 };

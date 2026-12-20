@@ -58,10 +58,10 @@ export const text: PhoneTextAr = {
     "Android 16 مع HiOS 16؛ 2 جيل من تحديثات Android و3 سنوات من تصحيحات الأمان وفق صفحة المنتج لدى Tecno",
   "5G, Wi-Fi 6, Bluetooth 5.4, NFC, GPS / GLONASS / Beidou / Galileo, under-display fingerprint, IR blaster, Dolby Atmos stereo":
     "5G، وWi-Fi 6، وBluetooth 5.4، وNFC، وGPS / GLONASS / Beidou / Galileo، وبصمة تحت الشاشة، ومرسل أشعة تحت الحمراء، وسماعات ستريو بتقنية Dolby Atmos",
-  "Not confirmed":
-    "غير مؤكد",
-  "Tecno names a Sony LYTIA 700C 50MP sensor but no opened source gives its optical size.":
-    "تذكر Tecno مستشعر Sony LYTIA 700C بدقة 50MP، لكن لا يذكر أي مصدر تم فتحه حجمه البصري.",
+  "1/1.56-inch type (Sony LYTIA 700C, 50 MP)":
+    "مستشعر بحجم 1/1.56 بوصة (Sony LYTIA 700C، ‏50 MP)",
+  "Tecno Saudi Arabia's product page: \"This advanced 1/1.56-inch imaging sensor\" (Sony LYTIA 700C), read 2026-12-21.":
+    "صفحة المنتج من Tecno السعودية: \"This advanced 1/1.56-inch imaging sensor\" ‏(Sony LYTIA 700C)، قُرئت في 2026-12-21.",
   "No telephoto camera":
     "لا توجد عدسة تقريب",
   "Tecno Saudi Arabia's spec page lists a 50MP main and 8MP ultra-wide on the rear, with no telephoto.":
@@ -74,6 +74,8 @@ export const text: PhoneTextAr = {
     "لم يُختبر",
   "No DXOMARK camera test of the Pova 8 Pro 5G found (December 2026).":
     "لم يُعثر على اختبار DXOMARK للكاميرا لهاتف Pova 8 Pro 5G (ديسمبر 2026).",
+  "Not confirmed":
+    "غير مؤكد",
   "No Tecno page lists video modes; FoneArena's spec list says 2K at 30fps but its text mentions 4K, so the 4K rate is unconfirmed.":
     "لا تذكر أي صفحة من Tecno أوضاع الفيديو؛ وتذكر قائمة مواصفات FoneArena دقة 2K بمعدل 30fps لكن نصها يذكر 4K، لذلك يبقى معدل 4K غير مؤكد.",
   "No opened source lists log or RAW video for this phone.":
@@ -138,8 +140,8 @@ export const text: PhoneTextAr = {
     "لم يُعثر على سعر إطلاق في الولايات المتحدة. كانت أسعار الإطلاق في الهند 49,999 روبية (8GB + 256GB) و54,999 روبية (12GB + 512GB) وفق FoneArena.",
   "A 50MP OIS main camera plus an 8MP ultra-wide; no telephoto and no independent camera test.":
     "كاميرا رئيسية 50MP مع OIS وكاميرا واسعة جدًا 8MP؛ بلا تيليفوتو وبلا اختبار مستقل للكاميرا.",
-  "No telephoto; sensor size and independent camera score are not confirmed.":
-    "بلا كاميرا تيليفوتو؛ وحجم المستشعر ودرجة الكاميرا المستقلة غير مؤكدين.",
+  "No telephoto, and no independent camera score yet.":
+    "لا توجد عدسة تقريب، ولا يوجد تقييم مستقل للكاميرا بعد.",
   "50MP Sony LYTIA 700C with OIS, 8MP ultra-wide, 13MP front":
     "Sony LYTIA 700C بدقة 50MP مع OIS، وكاميرا واسعة جدًا 8MP، وكاميرا أمامية 13MP",
   "Two rear cameras with optical stabilisation on the main":

@@ -148,13 +148,13 @@ const phone: PhoneData = {
   ],
   "factors": {
     "main-sensor-size": {
-      "value": "Not confirmed",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "Tecno names a Sony LYTIA 700C 50MP sensor but no opened source gives its optical size."
+      "value": "1/1.56-inch type (Sony LYTIA 700C, 50 MP)",
+      "measure": 0.641,
+      "evidence": "Official specification",
+      "reportedBy": "manufacturer",
+      "sourceId": "tecno-sa-product",
+      "date": "2026-12",
+      "note": "Tecno Saudi Arabia's product page: \"This advanced 1/1.56-inch imaging sensor\" (Sony LYTIA 700C), read 2026-12-21."
     },
     "telephoto-optical-zoom": {
       "value": "No telephoto camera",
@@ -383,7 +383,7 @@ const phone: PhoneData = {
         "Daylight and evening photos with OIS help",
         "Wide group shots"
       ],
-      "limitations": "No telephoto; sensor size and independent camera score are not confirmed."
+      "limitations": "No telephoto, and no independent camera score yet."
     },
     "video": {
       "summary": "Video modes are not published by Tecno, so the maximum resolution is unconfirmed.",

@@ -216,13 +216,13 @@ const phone: PhoneData = {
       note: "Saudi Arabia also lists 128GB + 8GB. Infinix's \"Extended RAM\" uses storage and is not counted.",
     },
     "base-storage": {
-      value: "256 GB",
-      measure: 256,
+      value: "128 GB (cheapest version; 256GB also sold)",
+      measure: 128,
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "infinix-eg-specs",
-      date: "2025-07",
-      note: "UFS 2.2. Saudi Arabia also lists a 128GB version.",
+      sourceId: "infinix-sa-specs",
+      date: "2026-12",
+      note: "Infinix Saudi Arabia's ROM & RAM row lists 128GB + 8GB and 256GB + 8GB (read 2026-12-21); Infinix Egypt lists the 256GB version. UFS 2.2.",
     },
     "software-support-years": {
       value: "3 Android upgrades and 5 years of security updates",
@@ -312,7 +312,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Infinix lists 4,500 nits peak brightness — held back pending an independent measurement, as for other phones in this range.",
+      note: "Infinix lists 4,500 nits peak brightness. Figures of 4,500 nits or more are not comparable with the rubric, so it stays pending with the figure here.",
     },
     "launch-price-usd": {
       value: "$150 (base model)",
@@ -362,9 +362,9 @@ const phone: PhoneData = {
       limitations: "1,363 in Wild Life Extreme is entry-level; demanding games will need lower settings.",
     },
     productivity: {
-      summary: "A large 6.78-inch 144Hz screen, 256GB storage and five years of security patches.",
+      summary: "A large 6.78-inch 144Hz screen, 128GB or 256GB storage and five years of security patches.",
       chain: {
-        spec: "6.78-inch 1.5K 144Hz AMOLED, 8GB RAM, 256GB UFS 2.2",
+        spec: "6.78-inch 1.5K 144Hz AMOLED, 8GB RAM, 128–256GB UFS 2.2",
         hardware: "Helio G200 with Geekbench 6 multi-core 2,002",
         capability: "Comfortable reading and video; storage to spare",
         benefit: "A big-screen phone that stays supported",

@@ -38,8 +38,10 @@ export const text: PhoneTextAr = {
     "شاشة AMOLED منحنية بحجم 6.78 بوصة وتردد 144Hz، زجاج Corning Gorilla Glass 7i",
   "144Hz (also 120 / 90 / 60Hz); 1600 nits HBM, 4500 nits peak per Tecno":
     "144Hz (وكذلك 120 / 90 / 60Hz)؛ سطوع 1600 nits في وضع HBM و4500 nits ذروة وفق Tecno",
-  "162.7 x 77.2 x 7.42 mm; 195 g per FoneArena (Tecno publishes no weight)":
-    "162.7 x 77.2 x 7.42 مم؛ 195 جم وفق FoneArena (ولا تنشر Tecno وزنًا)",
+  "162.7 x 77.2 x 7.42 mm":
+    "162.7 x 77.2 x 7.42 mm",
+  "195 g per FoneArena (Tecno publishes no weight)":
+    "195 g بحسب FoneArena (لا تنشر Tecno الوزن)",
   "IP64 dust and splash resistance per FoneArena's launch report":
     "مقاومة IP64 للغبار ورذاذ الماء وفق تقرير الإطلاق لدى FoneArena",
   "MediaTek Dimensity 7100 5G (6 nm, octa-core up to 2.4GHz, Mali-G610 MC2)":
@@ -122,10 +124,8 @@ export const text: PhoneTextAr = {
     "بانتظار البيانات",
   "Tecno's pages list no satellite feature, but no full official spec sheet confirms its absence.":
     "لا تذكر صفحات Tecno ميزة اتصال بالأقمار الصناعية، لكن لا توجد ورقة مواصفات رسمية كاملة تؤكد غيابها.",
-  "IP64":
-    "IP64",
-  "FoneArena's launch report says the phone comes with IP64 dust and splash resistance; Tecno's own pages for this model could not be read for the figure.":
-    "يقول تقرير الإطلاق لدى FoneArena إن الهاتف يأتي بمقاومة IP64 للغبار ورذاذ الماء؛ ولم يمكن قراءة الرقم في صفحات Tecno الخاصة بهذا الطراز.",
+  "FoneArena's launch report says IP64, but Tecno's own pages for this model could not be read for the figure, so it is not scored.":
+    "يذكر تقرير الإطلاق من FoneArena معيار IP64، لكن تعذّرت قراءة الرقم من صفحات Tecno الخاصة بهذا الطراز، لذا لا يُقيَّم.",
   "4500 nits (manufacturer peak claim)":
     "4500 nits (ادعاء ذروة من الشركة)",
   "Tecno lists 4500 nits peak (1600 nits HBM). Figures of 4,500 nits or more are not comparable with the rubric, so they stay pending with the figure here.":
@@ -258,6 +258,4 @@ export const text: PhoneTextAr = {
     "بطارية كبيرة جدًا في جسم سُمكه 7.42 مم فقط.",
   "Graphics and sustained performance are untested.":
     "الرسوميات والأداء المستمر غير مختبرين.",
-  "FoneArena's launch report says IP64, but Tecno's own pages for this model could not be read for the figure, so it is not scored.":
-    "يذكر تقرير الإطلاق من FoneArena معيار IP64، لكن تعذّرت قراءة الرقم من صفحات Tecno الخاصة بهذا الطراز، لذا لا يُقيَّم.",
 };

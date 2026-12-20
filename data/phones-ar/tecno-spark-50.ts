@@ -10,8 +10,6 @@ export const text: PhoneTextAr = {
     "السعر يختلف حسب السوق",
   "Basis found no official US launch price. Pinoy Tech Guide lists the Philippines price at ₱6,999 (4GB + 128GB) and ₱7,999 (4GB + 256GB); JustMobile reports Pakistan's 6GB + 128GB at PKR 43,999.":
     "لم يجد Basis سعر إطلاق رسميًا في الولايات المتحدة. ويذكر Pinoy Tech Guide سعر الفلبين ‏₱6,999 ‏(4GB + 128GB) و₱7,999 ‏(4GB + 256GB)؛ ويذكر JustMobile سعر باكستان 6GB + 128GB ‏PKR 43,999.",
-  "Basis found no official US listing or Tecno page with a US launch price; Kenya pre-orders were KES 38,999 (~$302) per Notebookcheck.":
-    "لم يجد Basis قائمة أمريكية رسمية أو صفحة Tecno بسعر إطلاق أمريكي؛ وكانت الحجوزات المسبقة في كينيا بسعر KES 38,999 ‏(نحو 302 دولار) وفق Notebookcheck.",
   "Basis found no US listing from Tecno.":
     "لم يجد Basis قائمة أمريكية من Tecno.",
   "Not confirmed by Basis sources.":
@@ -32,24 +30,34 @@ export const text: PhoneTextAr = {
     "شريحتان وفق صفحة مواصفات Tecno؛ وeSIM غير مؤكد.",
   "4G LTE only; exact bands not listed.":
     "4G LTE فقط؛ والنطاقات الدقيقة غير مدرجة.",
+  "18W wired charging.":
+    "شحن سلكي 18W.",
   "Launched in Bangladesh (April 2026), Pakistan (May 2026, PKR 43,999 for 6GB + 128GB) and the Philippines (May 2026, ₱6,999 / ₱7,999).":
     "أُطلق في بنغلاديش (أبريل 2026) وباكستان (مايو 2026، بسعر PKR 43,999 لنسخة 6GB + 128GB) والفلبين (مايو 2026، بأسعار ₱6,999 / ₱7,999).",
-  "167.8 x 79.22 x 8.18 mm; weight reported as 179 g (Pinoy Tech Guide) or 210 g (JustMobile) — Tecno publishes none":
-    "167.8 x 79.22 x 8.18 mm؛ ويُذكر الوزن 179 غ (Pinoy Tech Guide) أو 210 غ (JustMobile) — ولا تنشر Tecno وزنًا",
-  "IP64 dust and splash resistance; 1.8m drop resistance per Tecno (JustMobile reports 1.5m)":
-    "مقاومة IP64 للغبار ورذاذ الماء؛ ومقاومة سقوط حتى 1.8م وفق Tecno (يذكر JustMobile ‏1.5م)",
-  "6.78-inch HD+ IPS LCD, 720 x 1600, punch-hole":
-    "شاشة IPS LCD مقاس 6.78 بوصة بدقة HD+ ‏(720 x 1600) مع فتحة كاميرا",
+  "6.78-inch punch-hole display, 720 x 1600":
+    "شاشة بفتحة كاميرا مقاس 6.78 بوصة، 720 x 1600",
   "120Hz":
     "120Hz",
-  "MediaTek Helio G81 (12nm), Mali-G57 MC2":
-    "MediaTek Helio G81 ‏(12nm) ومعالج Mali-G57 MC2",
-  "4GB or 6GB RAM (+ up to 12GB extended) with 128GB or 256GB storage; dedicated microSD slot up to 2TB":
-    "ذاكرة 4GB أو 6GB ‏(+ حتى 12GB ممتدة) مع تخزين 128GB أو 256GB؛ ومنفذ microSD مخصص حتى 2TB",
-  "50MP f/1.9 with PDAF, LED flash":
-    "50MP بمفتت f/1.9 مع PDAF وفلاش LED",
-  "8MP f/2.0":
-    "8MP بمفتت f/2.0",
+  "167.8 x 79.22 x 8.18 mm":
+    "167.8 x 79.22 x 8.18 mm",
+  "179 g per Pinoy Tech Guide (Tecno publishes no weight)":
+    "179 g بحسب Pinoy Tech Guide (لا تنشر Tecno الوزن)",
+  "210 g per JustMobile":
+    "210 g بحسب JustMobile",
+  "IP64 dust and splash resistance; 1.8m drop resistance per Tecno":
+    "مقاومة للغبار والرذاذ IP64؛ ومقاومة للسقوط من 1.8m بحسب Tecno",
+  "1.5m drop rating per JustMobile":
+    "مقاومة للسقوط من 1.5m بحسب JustMobile",
+  "Helio G81":
+    "Helio G81",
+  "microSD up to 2TB per Pinoy Tech Guide":
+    "microSD حتى 2TB بحسب Pinoy Tech Guide",
+  "128GB + 12GB (8GB extended RAM), 128GB + 18GB or 256GB + 18GB (12GB extended RAM)":
+    "128GB + 12GB ‏(8GB ذاكرة ممتدة)، أو 128GB + 18GB أو 256GB + 18GB ‏(12GB ذاكرة ممتدة)",
+  "50MP with rear flash":
+    "50MP مع فلاش خلفي",
+  "8MP with front flash":
+    "8MP مع فلاش أمامي",
   "7,000mAh":
     "7,000mAh",
   "18W wired; USB-C":
@@ -62,26 +70,26 @@ export const text: PhoneTextAr = {
     "غير مؤكد",
   "Tecno and opened reviews list no sensor size for the 50MP main camera.":
     "لا تذكر Tecno والمراجعات المفتوحة مقاس المستشعر للكاميرا الرئيسية 50MP.",
-  "None":
-    "لا يوجد",
-  "Single rear camera; no telephoto.":
-    "كاميرا خلفية واحدة؛ لا يوجد تقريب.",
-  "Single rear camera; no ultra-wide.":
-    "كاميرا خلفية واحدة؛ لا يوجد واسعة جدًا.",
+  "No telephoto camera":
+    "لا توجد كاميرا تقريب",
+  "Tecno Egypt's spec page lists a single rear camera (50MP with flash).":
+    "تذكر صفحة مواصفات Tecno مصر كاميرا خلفية واحدة (50MP مع فلاش).",
+  "No ultra-wide camera":
+    "لا توجد كاميرا واسعة جدًا",
+  "Not tested":
+    "لم يُختبر",
   "No DXOMARK camera test for the Spark 50 found (December 2026).":
     "لم يُعثر على اختبار DXOMARK للكاميرا لهاتف Spark 50 (ديسمبر 2026).",
-  "Video modes not published by Tecno (1080p per Pinoy Tech Guide, 1440p@30fps per JustMobile)":
-    "أوضاع الفيديو غير منشورة من Tecno ‏(1080p وفق Pinoy Tech Guide و1440p@30fps وفق JustMobile)",
-  "JustMobile reports 1440p@30fps video while Pinoy Tech Guide lists up to 1080p; Tecno publishes no video modes.":
-    "يذكر JustMobile تسجيل فيديو 1440p@30fps بينما يذكر Pinoy Tech Guide حتى 1080p؛ ولا تنشر Tecno أوضاع الفيديو.",
+  "Sources conflict: JustMobile reports 1440p@30fps video while Pinoy Tech Guide lists up to 1080p; Tecno publishes no video modes.":
+    "تتعارض المصادر: يذكر JustMobile تسجيل فيديو 1440p@30fps بينما يذكر Pinoy Tech Guide حتى 1080p؛ ولا تنشر Tecno أوضاع الفيديو.",
   "No opened source lists video formats for the Spark 50.":
     "لا تذكر أي مصدر مفتوح صيغ الفيديو لهاتف Spark 50.",
   "No DXOMARK test for the Spark 50 found (December 2026).":
     "لم يُعثر على اختبار DXOMARK لهاتف Spark 50 (ديسمبر 2026).",
   "120 Hz":
     "120 Hz",
-  "None listed":
-    "لا يوجد مذكور",
+  "Not stated by Tecno":
+    "لا تذكره Tecno",
   "No cooling system is listed for the Spark 50.":
     "لا يوجد نظام تبريد مذكور لهاتف Spark 50.",
   "Not measured":
@@ -92,12 +100,12 @@ export const text: PhoneTextAr = {
     "لم يُنشر رقم لثبات اختبار الضغط.",
   "4 GB (base variant)":
     "4 GB (الطراز الأساسي)",
-  "Pinoy Tech Guide lists 4GB for the ₱6,999 variant; JustMobile reports 6GB for the Pakistani 6GB + 128GB variant. Tecno's extended-RAM tiers add up to 12GB virtual.":
-    "يذكر Pinoy Tech Guide ذاكرة 4GB لطراز ‏₱6,999؛ ويذكر JustMobile ذاكرة 6GB لطراز باكستان 6GB + 128GB. وتضيف طبقات Tecno للذاكرة الممتدة حتى 12GB افتراضية.",
+  "Tecno Egypt lists 128GB + 12GB, of which 8GB is extended (virtual) RAM, so the base model has 4GB of physical RAM. The other versions are 128GB + 18GB and 256GB + 18GB with 12GB extended (6GB physical).":
+    "تذكر Tecno مصر 128GB + 12GB، منها 8GB ذاكرة ممتدة (افتراضية)، لذا يملك الطراز الأساسي 4GB من الذاكرة الفعلية. والنسخ الأخرى 128GB + 18GB و256GB + 18GB مع 12GB ممتدة (6GB فعلية).",
   "128 GB":
     "128 GB",
-  "A 256GB variant exists; a dedicated microSD slot supports up to 2TB.":
-    "توجد نسخة 256GB؛ ومنفذ microSD مخصص يدعم حتى 2TB.",
+  "Tecno Egypt also lists a 256GB version.":
+    "وتذكر Tecno مصر أيضًا نسخة 256GB.",
   "Beebom's spec sheet mentions one year of software support but the page was not opened; Tecno publishes no update promise for the Spark 50.":
     "تذكر ورقة مواصفات Beebom سنة واحدة من دعم البرامج لكن الصفحة لم تُفتح؛ ولا تنشر Tecno وعد تحديثات لهاتف Spark 50.",
   "No opened independent review publishes a Geekbench 6 figure for the Spark 50.":
@@ -108,6 +116,8 @@ export const text: PhoneTextAr = {
     "18 W",
   "Reviews call 18W slow for a 7,000mAh battery (~3 hours for a full charge per JustMobile).":
     "تصف المراجعات الشحن 18W بأنه بطيء لبطارية 7,000mAh ‏(نحو 3 ساعات لشحن كامل وفق JustMobile).",
+  "No wireless charging listed":
+    "لا يوجد شحن لاسلكي مذكور",
   "No wireless charging listed.":
     "لا يوجد شحن لاسلكي مذكور.",
   "Not measured by GSMArena":
@@ -116,12 +126,16 @@ export const text: PhoneTextAr = {
     "تعذر فتح نتيجة Active Use Score من GSMArena (قيود المعدل على الموقع، ديسمبر 2026). وتدعي Tecno حتى 28 ساعة تشغيل فيديو (مختبر).",
   "No opened source confirms eSIM on the Spark 50.":
     "لا يؤكد أي مصدر مفتوح وجود eSIM في هاتف Spark 50.",
-  "No satellite feature listed.":
-    "لا توجد ميزة أقمار صناعية مدرجة.",
+  "Data pending":
+    "بيانات معلّقة",
+  "Tecno's pages list no satellite feature and the phone is 4G only, but no full official spec sheet confirms the absence, so it stays unscored.":
+    "لا تذكر صفحات Tecno أي ميزة اتصال بالأقمار الصناعية، والهاتف يدعم 4G فقط، لكن لا توجد ورقة مواصفات رسمية كاملة تؤكد غيابها، لذا تبقى دون تقييم.",
   "IP64 (manufacturer claim)":
     "IP64 (ادعاء الشركة المصنّعة)",
   "Tecno claims IP64 dust and splash resistance; JustMobile confirms IP64.":
     "تدعي Tecno مقاومة IP64 للغبار ورذاذ الماء؛ ويؤكد JustMobile تصنيف IP64.",
+  "Not listed":
+    "غير مذكور",
   "Tecno lists no peak-brightness nits figure for the Spark 50.":
     "لا تذكر Tecno رقم nits لذروة السطوع لهاتف Spark 50.",
   "No US launch price":
@@ -148,6 +162,10 @@ export const text: PhoneTextAr = {
     "التقاطات FlashSnap للحظات المتحركة",
   "Basic video recording; sources disagree on the maximum resolution.":
     "تسجيل فيديو أساسي؛ وتختلف المصادر حول أقصى دقة.",
+  "Conflicting reported resolutions and no independent video test.":
+    "دقات مُبلَّغة متعارضة ولا اختبار فيديو مستقل.",
+  "Video modes not published by Tecno (1080p per Pinoy Tech Guide, 1440p@30fps per JustMobile)":
+    "أوضاع الفيديو غير منشورة من Tecno ‏(1080p وفق Pinoy Tech Guide و1440p@30fps وفق JustMobile)",
   "50MP main camera":
     "كاميرا رئيسية 50MP",
   "Casual clips only":
@@ -160,17 +178,17 @@ export const text: PhoneTextAr = {
     "مقاطع غير احترافية (الدقة محل خلاف)",
   "Video calls":
     "مكالمات الفيديو",
-  "Conflicting reported resolutions and no independent video test.":
-    "دقات مُبلَّغة متعارضة ولا اختبار فيديو مستقل.",
   "Entry-level Helio G81 — fine for casual games, not for heavy titles.":
     "معالج Helio G81 بمستوى مبتدئ — جيد للألعاب الخفيفة وليس للعناوين الثقيلة.",
+  "JustMobile warns heavy games will not run smoothly; no independent benchmarks opened.":
+    "يحذر JustMobile من أن الألعاب الثقيلة لن تعمل بسلاسة؛ ولم تُفتح أي قياسات مستقلة.",
   "Helio G81, Mali-G57 MC2, 120Hz LCD":
     "Helio G81 وMali-G57 MC2 وشاشة LCD ‏120Hz",
   "Entry-level chipset":
     "معالج بمستوى مبتدئ",
   "Casual games at playable rates":
     "ألعاب غير احترافية بمعدلات قابلة للعب",
-    "WhatsApp, TikTok and light games run fine":
+  "WhatsApp, TikTok and light games run fine":
     "تعمل WhatsApp وTikTok والألعاب الخفيفة بسلاسة",
   "Light mobile gamers":
     "لاعبو الجوال الخفيفون",
@@ -178,12 +196,12 @@ export const text: PhoneTextAr = {
     "Free Fire بإعدادات منخفضة-متوسطة",
   "Social media and video apps":
     "تطبيقات التواصل الاجتماعي والفيديو",
-  "JustMobile warns heavy games will not run smoothly; no independent benchmarks opened.":
-    "يحذر JustMobile من أن الألعاب الثقيلة لن تعمل بسلاسة؛ ولم تُفتح أي قياسات مستقلة.",
-  "Android 16 with HiOS 16, 4-6GB RAM, microSD to 2TB":
-    "Android 16 مع HiOS 16 وذاكرة 4-6GB وmicroSD حتى 2TB",
-  "Helio G81":
-    "Helio G81",
+  "Android 16 with HiOS 16, 4-6GB RAM and expandable storage up to 2TB.":
+    "Android 16 مع HiOS 16 وذاكرة 4-6GB وتخزين قابل للتوسعة حتى 2TB.",
+  "720p screen and modest chip limit heavy multitasking.":
+    "شاشة 720p ومعالج متواضع يحدّان من تعدد المهام الثقيل.",
+  "Android 16 / HiOS 16, 4-6GB RAM, microSD to 2TB":
+    "Android 16 / HiOS 16 وذاكرة 4-6GB وmicroSD حتى 2TB",
   "Everyday apps and multitasking":
     "تطبيقات يومية وتعدد مهام",
   "Room for apps, photos and files":
@@ -194,10 +212,10 @@ export const text: PhoneTextAr = {
     "الواجبات المدرسية ووسائل التواصل",
   "Storing media on a microSD card":
     "تخزين الوسائط على بطاقة microSD",
-  "720p screen and modest chip limit heavy multitasking.":
-    "شاشة 720p ومعالج متواضع يحدّان من تعدد المهام الثقيل.",
   "A huge 7,000mAh battery — but only 18W charging.":
     "بطارية ضخمة 7,000mAh — لكن بشحن 18W فقط.",
+  "18W charging takes ~3 hours for a full charge; endurance not independently tested.":
+    "شحن 18W يستغرق نحو 3 ساعات لشحن كامل؛ ولم تُختبر المدة مستقلًا.",
   "7,000mAh, 18W wired":
     "7,000mAh وشحن سلكي 18W",
   "Large cell with Tecno's cycle-life claims":
@@ -212,8 +230,6 @@ export const text: PhoneTextAr = {
     "استخدام طوال اليوم دون شاحن",
   "Long video playback (Tecno claims 28h)":
     "تشغيل فيديو طويل (تدعي Tecno ‏28 ساعة)",
-  "18W charging takes ~3 hours for a full charge; endurance not independently tested.":
-    "شحن 18W يستغرق نحو 3 ساعات لشحن كامل؛ ولم تُختبر المدة مستقلًا.",
   "Huge 7,000mAh battery for the price.":
     "بطارية ضخمة 7,000mAh بهذا السعر.",
   "120Hz display and IP64 splash/drop resistance.":
@@ -256,42 +272,4 @@ export const text: PhoneTextAr = {
     "توسيع microSD حتى 2TB مع شريحتين — مرونة نادرة بهذا السعر.",
   "The 18W charger makes topping up the huge battery painfully slow.":
     "شاحن 18W يجعل تعبئة البطارية الضخمة بطيئة بشكل مؤلم.",
-  "No telephoto camera":
-    "لا توجد كاميرا تقريب",
-  "No ultra-wide camera":
-    "لا توجد كاميرا واسعة جدًا",
-  "Not stated by Tecno":
-    "لا تذكره Tecno",
-  "No wireless charging listed":
-    "لا يوجد شحن لاسلكي مذكور",
-  "18W wired charging.":
-    "شحن سلكي 18W.",
-  "Not tested":
-    "لم يُختبر",
-  "Sources conflict: JustMobile reports 1440p@30fps video while Pinoy Tech Guide lists up to 1080p; Tecno publishes no video modes.":
-    "تتعارض المصادر: يذكر JustMobile تسجيل فيديو 1440p@30fps بينما يذكر Pinoy Tech Guide حتى 1080p؛ ولا تنشر Tecno أوضاع الفيديو.",
-  "Not listed":
-    "غير مذكور",
-  "Android 16 with HiOS 16, 4-6GB RAM and expandable storage up to 2TB.":
-    "Android 16 مع HiOS 16 وذاكرة 4-6GB وتخزين قابل للتوسعة حتى 2TB.",
-  "Android 16 / HiOS 16, 4-6GB RAM, microSD to 2TB":
-    "Android 16 / HiOS 16 وذاكرة 4-6GB وmicroSD حتى 2TB",
-  "6.78-inch punch-hole display, 720 x 1600":
-    "شاشة بفتحة كاميرا مقاس 6.78 بوصة، 720 x 1600",
-  "128GB + 12GB (8GB extended RAM), 128GB + 18GB or 256GB + 18GB (12GB extended RAM)":
-    "128GB + 12GB ‏(8GB ذاكرة ممتدة)، أو 128GB + 18GB أو 256GB + 18GB ‏(12GB ذاكرة ممتدة)",
-  "50MP with rear flash":
-    "50MP مع فلاش خلفي",
-  "8MP with front flash":
-    "8MP مع فلاش أمامي",
-  "Tecno Egypt's spec page lists a single rear camera (50MP with flash).":
-    "تذكر صفحة مواصفات Tecno مصر كاميرا خلفية واحدة (50MP مع فلاش).",
-  "Tecno Egypt lists 128GB + 12GB, of which 8GB is extended (virtual) RAM, so the base model has 4GB of physical RAM. The other versions are 128GB + 18GB and 256GB + 18GB with 12GB extended (6GB physical).":
-    "تذكر Tecno مصر 128GB + 12GB، منها 8GB ذاكرة ممتدة (افتراضية)، لذا يملك الطراز الأساسي 4GB من الذاكرة الفعلية. والنسخ الأخرى 128GB + 18GB و256GB + 18GB مع 12GB ممتدة (6GB فعلية).",
-  "Tecno Egypt also lists a 256GB version.":
-    "وتذكر Tecno مصر أيضًا نسخة 256GB.",
-  "Tecno's pages list no satellite feature and the phone is 4G only, but no full official spec sheet confirms the absence, so it stays unscored.":
-    "لا تذكر صفحات Tecno أي ميزة اتصال بالأقمار الصناعية، والهاتف يدعم 4G فقط، لكن لا توجد ورقة مواصفات رسمية كاملة تؤكد غيابها، لذا تبقى دون تقييم.",
-  "Data pending":
-    "بيانات معلّقة",
 };

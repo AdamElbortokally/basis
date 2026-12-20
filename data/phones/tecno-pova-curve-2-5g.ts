@@ -58,9 +58,15 @@ const phone: PhoneData = {
     },
     {
       "group": "Design",
-      "label": "Dimensions and weight",
-      "value": "162.7 x 77.2 x 7.42 mm; 195 g per FoneArena (Tecno publishes no weight)",
+      "label": "Dimensions",
+      "value": "162.7 x 77.2 x 7.42 mm",
       "sourceId": "tecno-sa-specs"
+    },
+    {
+      "group": "Design",
+      "label": "Weight",
+      "value": "195 g per FoneArena (Tecno publishes no weight)",
+      "sourceId": "fonearena"
     },
     {
       "group": "Design",

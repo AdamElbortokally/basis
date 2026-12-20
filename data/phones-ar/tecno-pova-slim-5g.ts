@@ -36,8 +36,12 @@ export const text: PhoneTextAr = {
     "شاشة AMOLED منحنية 3D بحجم 6.78 بوصة وتردد 144Hz ودقة 1.5K (1224 x 2720)",
   "144Hz; 4500 nits peak and 1600 nits HBM per Tecno":
     "144Hz؛ سطوع ذروة 4500 nits و1600 nits في وضع HBM وفق Tecno",
-  "164.23 x 75.91 x 5.95 mm; weight reported as 156 g (Beebom) or 158 g (Notebookcheck) — Tecno publishes none":
-    "164.23 x 75.91 x 5.95 مم؛ الوزن مذكور على أنه 156 جم (Beebom) أو 158 جم (Notebookcheck) — ولا تنشر Tecno وزنًا",
+  "164.23 x 75.91 x 5.95 mm":
+    "164.23 x 75.91 x 5.95 mm",
+  "156 g per Beebom (Tecno publishes no weight)":
+    "156 g بحسب Beebom (لا تنشر Tecno الوزن)",
+  "158 g per Notebookcheck":
+    "158 g بحسب Notebookcheck",
   "IP64 dust and splash resistance per Tecno; military-grade shock-resistance test passed":
     "مقاومة IP64 للغبار ورذاذ الماء وفق Tecno؛ واجتاز اختبار مقاومة الصدمات العسكري",
   "MediaTek Dimensity 6400 5G+":

@@ -102,10 +102,10 @@ export const text: PhoneTextAr = {
     "8 GB (الطراز الأساسي)",
   "Saudi Arabia also lists 128GB + 8GB. Infinix's \"Extended RAM\" uses storage and is not counted.":
     "تذكر السعودية أيضًا نسخة 128GB + 8GB. وتستخدم ذاكرة Infinix «الممتدة» مساحة التخزين ولا تُحتسب.",
-  "256 GB":
-    "256 GB",
-  "UFS 2.2. Saudi Arabia also lists a 128GB version.":
-    "UFS 2.2. وتذكر السعودية أيضًا نسخة 128GB.",
+  "128 GB (cheapest version; 256GB also sold)":
+    "128 GB (أرخص نسخة؛ وتُباع أيضًا نسخة 256GB)",
+  "Infinix Saudi Arabia's ROM & RAM row lists 128GB + 8GB and 256GB + 8GB (read 2026-12-21); Infinix Egypt lists the 256GB version. UFS 2.2.":
+    "يذكر صف ROM & RAM في Infinix السعودية نسختي 128GB + 8GB و256GB + 8GB (قُرئ في 2026-12-21)؛ وتعرض Infinix مصر نسخة 256GB. UFS 2.2.",
   "3 Android upgrades and 5 years of security updates":
     "3 ترقيات Android و5 سنوات من التحديثات الأمنية",
   "Infinix's launch release: the HOT 60 Pro+ supports \"three major Android version upgrades, from Android 15 to Android 18, along with five years of security patch updates\". Basis scores the period covered by both OS and security updates (3 years).":
@@ -142,8 +142,8 @@ export const text: PhoneTextAr = {
     "يقرأ سطر مقاومة الرش والماء والغبار في Infinix ‏IP65 (IEC 60529).",
   "4,500 nits (manufacturer figure)":
     "4,500 nits (رقم الشركة المصنّعة)",
-  "Infinix lists 4,500 nits peak brightness — held back pending an independent measurement, as for other phones in this range.":
-    "تذكر Infinix ذروة سطوع 4,500 nits — مُعلَّق بانتظار قياس مستقل، كما في هواتف أخرى من هذا النطاق.",
+  "Infinix lists 4,500 nits peak brightness. Figures of 4,500 nits or more are not comparable with the rubric, so it stays pending with the figure here.":
+    "تذكر Infinix سطوعًا أقصى يبلغ 4,500 nits. والأرقام البالغة 4,500 nits أو أكثر غير قابلة للمقارنة على مقياس التقييم، لذا تبقى قيد الانتظار مع ذكر الرقم هنا.",
   "$150 (base model)":
     "150 دولار (الطراز الأساسي)",
   "Infinix's launch release: \"starting at USD 150\".":
@@ -202,12 +202,12 @@ export const text: PhoneTextAr = {
     "Mobile Legends بإعدادات عالية",
   "Light 3D games":
     "ألعاب 3D خفيفة",
-  "A large 6.78-inch 144Hz screen, 256GB storage and five years of security patches.":
-    "شاشة كبيرة 6.78 بوصة بـ 144Hz وتخزين 256GB وخمس سنوات من تحديثات الأمان.",
+  "A large 6.78-inch 144Hz screen, 128GB or 256GB storage and five years of security patches.":
+    "شاشة كبيرة مقاس 6.78 بوصة بتردد 144Hz، وتخزين 128GB أو 256GB، وخمس سنوات من التصحيحات الأمنية.",
   "2,002 multi-core is modest, and there is no microSD slot on the Middle East models.":
     "نتيجة 2,002 متعددة النواة متواضعة، ولا يوجد منفذ microSD في نماذج الشرق الأوسط.",
-  "6.78-inch 1.5K 144Hz AMOLED, 8GB RAM, 256GB UFS 2.2":
-    "شاشة AMOLED ‏6.78 بوصة بدقة 1.5K و144Hz وذاكرة 8GB وتخزين 256GB UFS 2.2",
+  "6.78-inch 1.5K 144Hz AMOLED, 8GB RAM, 128–256GB UFS 2.2":
+    "شاشة AMOLED بدقة 1.5K مقاس 6.78 بوصة بتردد 144Hz، و8GB RAM، و128–256GB UFS 2.2",
   "Helio G200 with Geekbench 6 multi-core 2,002":
     "Helio G200 بنتيجة Geekbench 6 متعددة النواة 2,002",
   "Comfortable reading and video; storage to spare":

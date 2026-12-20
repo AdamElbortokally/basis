@@ -47,8 +47,14 @@ const phone: PhoneData = {
     {
       "group": "Display",
       "label": "Size and type",
-      "value": "6.76-inch 144Hz FHD+ Eye-Care display, 2344 x 1080 (IPS LCD per Ubergizmo)",
+      "value": "6.76-inch 144Hz FHD+ Eye-Care display, 2344 x 1080",
       "sourceId": "tecno-sa-specs"
+    },
+    {
+      "group": "Display",
+      "label": "Display",
+      "value": "IPS LCD per Ubergizmo",
+      "sourceId": "ubergizmo"
     },
     {
       "group": "Display",
@@ -77,8 +83,14 @@ const phone: PhoneData = {
     {
       "group": "Performance",
       "label": "Memory and storage",
-      "value": "128GB + 12GB (6GB + 6GB extended), 128GB + 16GB (8GB + 8GB extended) or 256GB + 16GB (8GB + 8GB extended); microSD per Ubergizmo",
+      "value": "128GB + 12GB (6GB + 6GB extended), 128GB + 16GB (8GB + 8GB extended) or 256GB + 16GB (8GB + 8GB extended)",
       "sourceId": "tecno-sa-specs"
+    },
+    {
+      "group": "Performance",
+      "label": "Storage",
+      "value": "microSD card slot per Ubergizmo",
+      "sourceId": "ubergizmo"
     },
     {
       "group": "Camera",

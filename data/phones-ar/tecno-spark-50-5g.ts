@@ -34,8 +34,10 @@ export const text: PhoneTextAr = {
     "أُطلق في الهند يوم 27 مارس 2026 (البيع من 3 أبريل) بسعر 16,999 / 18,999 روبية.",
   "6.78-inch HD+ 720 x 1576 IPS LCD":
     "شاشة IPS LCD بحجم 6.78 بوصة ودقة HD+ ‏720 x 1576",
-  "120Hz; 240Hz touch sampling and up to 560 nits per Beebom":
-    "120Hz؛ وتردد لمس 240Hz وسطوع يصل إلى 560 nits وفق Beebom",
+  "120Hz":
+    "120Hz",
+  "240Hz touch sampling and up to 560 nits per Beebom":
+    "معدل استجابة للمس 240Hz وسطوع يصل إلى 560 nits بحسب Beebom",
   "167.9 x 79.3 x 8.18 mm; Tecno publishes no weight":
     "167.9 x 79.3 x 8.18 مم؛ ولا تنشر Tecno وزنًا",
   "IP64 dust and splash resistance per Tecno; military-grade shock-resistance certification claimed":

@@ -53,8 +53,14 @@ const phone: PhoneData = {
     {
       "group": "Display",
       "label": "Refresh rate",
-      "value": "120Hz; 240Hz touch sampling and up to 560 nits per Beebom",
+      "value": "120Hz",
       "sourceId": "tecno-sa-specs"
+    },
+    {
+      "group": "Display",
+      "label": "Brightness",
+      "value": "240Hz touch sampling and up to 560 nits per Beebom",
+      "sourceId": "beebom"
     },
     {
       "group": "Design",

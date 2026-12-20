@@ -58,9 +58,21 @@ const phone: PhoneData = {
     },
     {
       "group": "Design",
-      "label": "Dimensions and weight",
-      "value": "164.23 x 75.91 x 5.95 mm; weight reported as 156 g (Beebom) or 158 g (Notebookcheck) — Tecno publishes none",
+      "label": "Dimensions",
+      "value": "164.23 x 75.91 x 5.95 mm",
       "sourceId": "tecno-sa-specs"
+    },
+    {
+      "group": "Design",
+      "label": "Weight",
+      "value": "156 g per Beebom (Tecno publishes no weight)",
+      "sourceId": "beebom"
+    },
+    {
+      "group": "Design",
+      "label": "Weight",
+      "value": "158 g per Notebookcheck",
+      "sourceId": "notebookcheck-review"
     },
     {
       "group": "Design",

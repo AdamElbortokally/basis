@@ -142,10 +142,10 @@ export const text: PhoneTextAr = {
     "لا تذكر صفحة مواصفات Infinix أي ميزة أقمار صناعية.",
   "Infinix's splash, water and dust resistance line reads IP64 (IEC 60529).":
     "يقرأ سطر مقاومة الرش والماء والغبار في Infinix ‏IP64 (IEC 60529).",
-  "1,300 nits (manufacturer figure)":
-    "1,300 nits (رقم الشركة المصنّعة)",
-  "Infinix lists 1,300 nits peak brightness — held back pending an independent measurement, as for other phones in this range.":
-    "تذكر Infinix ذروة سطوع 1,300 nits — مُعلَّق بانتظار قياس مستقل، كما في هواتف أخرى من هذا النطاق.",
+  "1,300 nits peak (manufacturer figure)":
+    "1,300 nits ذروة (رقم الشركة المصنّعة)",
+  "Infinix Saudi Arabia spec page: \"550 nits (TYP), 1000 nits (HBM Brightness), 1300 nits (Peak Brightness)\" (read 2026-12-21).":
+    "صفحة مواصفات Infinix السعودية: \"550 nits (TYP), 1000 nits (HBM Brightness), 1300 nits (Peak Brightness)\" (قُرئت في 2026-12-21).",
   "$370 (12GB + 256GB)":
     "370 دولارًا (12GB + 256GB)",
   "Infinix's launch release: \"$370 for the NOTE 50 Pro+ 5G\".":
@@ -156,8 +156,8 @@ export const text: PhoneTextAr = {
     "لا توجد نتيجة كاميرا مستقلة، والواسعة جدًا 8MP فقط.",
   "50MP IMX896 OIS main + 50MP periscope OIS + 8MP ultra-wide; 32MP front":
     "رئيسية 50MP بمعالج IMX896 مع OIS + بيريسكوب 50MP مع OIS + واسعة جدًا 8MP؛ وأمامية 32MP",
-  "Large-sensor main plus a real optical zoom camera":
-    "كاميرا رئيسية بمستشعر كبير مع كاميرا تقريب بصري حقيقية",
+  "50MP main plus a real optical zoom camera":
+    "كاميرا رئيسية 50MP مع كاميرا تقريب بصري حقيقية",
   "Covers wide, 1x and zoom shots in one phone":
     "تغطي اللقطات الواسعة و1x والتقريب في هاتف واحد",
   "One camera system for most situations":
@@ -280,6 +280,4 @@ export const text: PhoneTextAr = {
     "الشحن اللاسلكي 50W غير شائع دون أسعار الرائدين.",
   "209g and 7.99mm make it one of the heavier, thicker phones in its segment.":
     "وزن 209 غ وسماكة 7.99mm يجعلانها من أثقل الهواتف وأكثرها سماكة في فئتها.",
-  "50MP main plus a real optical zoom camera":
-    "كاميرا رئيسية 50MP مع كاميرا تقريب بصري حقيقية",
 };
