@@ -333,13 +333,13 @@ const phone: PhoneData = {
       "note": "Tecno's pages list no satellite feature, but no full official spec sheet confirms its absence."
     },
     "ip-rating": {
-      "value": "IP64",
-      "measure": "ip64",
-      "evidence": "Manufacturer claim",
-      "reportedBy": "manufacturer",
-      "sourceId": "ubergizmo",
-      "date": "2026-12",
-      "note": "Ubergizmo's launch report says the phone has IP64 dust and water resistance; Tecno's own pages for this model could not be read for the figure."
+      "value": "Data pending",
+      "measure": null,
+      "evidence": "Data pending",
+      "reportedBy": "none",
+      "sourceId": null,
+      "date": null,
+      "note": "Ubergizmo's launch report says IP64, but Tecno's own pages for this model could not be read for the figure, so it is not scored."
     },
     "display-peak-brightness": {
       "value": "Not listed as peak",

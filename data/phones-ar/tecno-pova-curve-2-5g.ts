@@ -258,4 +258,6 @@ export const text: PhoneTextAr = {
     "بطارية كبيرة جدًا في جسم سُمكه 7.42 مم فقط.",
   "Graphics and sustained performance are untested.":
     "الرسوميات والأداء المستمر غير مختبرين.",
+  "FoneArena's launch report says IP64, but Tecno's own pages for this model could not be read for the figure, so it is not scored.":
+    "يذكر تقرير الإطلاق من FoneArena معيار IP64، لكن تعذّرت قراءة الرقم من صفحات Tecno الخاصة بهذا الطراز، لذا لا يُقيَّم.",
 };

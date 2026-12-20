@@ -258,4 +258,6 @@ export const text: PhoneTextAr = {
     "يمكن توسيع التخزين ببطاقة microSD وفق Ubergizmo.",
   "Graphics and sustained performance are untested.":
     "الرسوميات والأداء المستمر غير مختبرين.",
+  "Ubergizmo's launch report says IP64, but Tecno's own pages for this model could not be read for the figure, so it is not scored.":
+    "يذكر تقرير الإطلاق من Ubergizmo معيار IP64، لكن تعذّرت قراءة الرقم من صفحات Tecno الخاصة بهذا الطراز، لذا لا يُقيَّم.",
 };
