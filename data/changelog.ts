@@ -187,4 +187,9 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"evidence","date":"2026-12-16","phone":"tecno-spark-50","name":"Tecno Spark 50","factors":[{"key":"telephoto-optical-zoom","from":null,"to":1},{"key":"ultrawide-resolution","from":null,"to":0}],"scores":[{"field":"coverage","from":17,"to":25}]},
   {"type":"evidence","date":"2026-12-20","phone":"tecno-camon-50-pro","name":"Tecno Camon 50 Pro","factors":[{"key":"cooling-design","from":"vapor-chamber","to":"graphite"}],"scores":[]},
   {"type":"evidence","date":"2026-12-20","phone":"tecno-spark-50","name":"Tecno Spark 50","factors":[{"key":"satellite-messaging","from":"none","to":null}],"scores":[]},
+  {"type":"added","date":"2026-12-20","phone":"tecno-pova-8-5g","name":"Tecno Pova 8 5G","scores":[{"field":"coverage","from":0,"to":25}]},
+  {"type":"added","date":"2026-12-20","phone":"tecno-pova-8-pro-5g","name":"Tecno Pova 8 Pro 5G","scores":[{"field":"productivity","from":null,"to":2.8},{"field":"coverage","from":0,"to":32}]},
+  {"type":"added","date":"2026-12-20","phone":"tecno-pova-curve-2-5g","name":"Tecno Pova Curve 2 5G","scores":[{"field":"coverage","from":0,"to":25}]},
+  {"type":"added","date":"2026-12-20","phone":"tecno-pova-slim-5g","name":"Tecno Pova Slim 5G","scores":[{"field":"gaming","from":null,"to":2.6},{"field":"productivity","from":null,"to":1.9},{"field":"coverage","from":0,"to":49}]},
+  {"type":"added","date":"2026-12-20","phone":"tecno-spark-50-5g","name":"Tecno Spark 50 5G","scores":[{"field":"coverage","from":0,"to":25}]},
 ];
