@@ -113,7 +113,7 @@ const scenarios: { text: string; locale?: "en" | "ar"; check?: (r: Run) => void 
   { text: "light phone under 190g, good camera", check: (r) => (assert.equal(r.filters.maxPriceUSD, undefined), assert.equal(r.filters.maxWeightG, 190)) },
   {
     text: "best phone money can buy",
-    check: (r) => assert.ok((scorePhone(r.ranked[0].phone).overall ?? 0) >= 6.5, "with no limit the answer is a top phone"),
+    check: (r) => assert.ok((scorePhone(r.top!.phone).overall ?? 0) >= 6.5, "with no limit the answer is a top phone"),
   },
   { text: "gaming, Android, under $600", check: (r) => (assert.ok(r.ranked.every((x) => x.phone.identity.brand !== "Apple")), r.ranked.length ? nearTop(r, "gaming", 1, 10) : null) },
   { text: "my battery dies by 3pm", check: (r) => nearTop(r, "battery", 3, 8) },
@@ -193,7 +193,8 @@ for (const s of scenarios) {
 {
   const egp = run("good camera under 25,000 EGP");
   const text = answerText(egp, egp.selection, egp.filters, {}, "en")!;
-  const best = egp.ranked[0];
+  // The phone the answer names (`top`), which is not ranked[0] when a provisional phone is held back.
+  const best = egp.top!;
   if (best.budget?.against === "launch") assert.ok(text.notes.some((n) => n.kind === "budget" && /US launch price/.test(n.text) && /EGP/.test(n.text)), "the converted launch price is named");
   if (egp.filteredOut.some((f) => f.kind === "no-price")) assert.ok(text.notes.some((n) => n.kind === "unpriced"), "phones with no price are named in the answer");
   for (const f of egp.filteredOut.filter((f) => f.kind === "over-budget" && f.reason.startsWith("US launch price"))) assert.match(f.reason, /EGP/, "an EGP budget is answered in EGP");
@@ -206,7 +207,7 @@ for (const s of scenarios) {
   const withStore = run("good camera under 25,000 EGP", "en", ctx);
   const hit = withStore.ranked.find((r) => r.phone.identity.slug === slug)!;
   assert.equal(hit.budget?.against, "local-store");
-  const t2 = answerText({ ...withStore, ranked: [hit, ...withStore.ranked.filter((r) => r !== hit)] }, withStore.selection, withStore.filters, {}, "en")!;
+  const t2 = answerText({ ...withStore, top: hit, heldBack: [], ranked: [hit, ...withStore.ranked.filter((r) => r !== hit)] }, withStore.selection, withStore.filters, {}, "en")!;
   assert.ok(t2.notes.some((n) => n.kind === "budget" && /Test store/.test(n.text) && /20,000 EGP/.test(n.text)));
   // Provisional and thin reasons say how they are counted.
   for (const p of phones)
@@ -227,7 +228,7 @@ for (const s of scenarios) {
   for (const [text, locale] of [["ابي جوال كاميرته قوية وبطاريته تطول، ميزانيتي 2000 ريال", "ar"], ["camera under 20000 EGP", "en"], ["camera under 20000 EGP", "ar"], ["camera under $400", "en"]] as const) {
     const r = run(text, locale);
     const t = answerText(r, r.selection, r.filters, {}, locale)!;
-    const best = r.ranked[0];
+    const best = r.top!;
     if (best.budget?.against === "converted-launch") {
       const line = t.notes.find((n) => n.kind === "budget");
       if (r.filters.budgetLocal) {
