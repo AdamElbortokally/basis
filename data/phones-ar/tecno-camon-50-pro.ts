@@ -10,8 +10,6 @@ export const text: PhoneTextAr = {
     "السعر يختلف حسب السوق",
   "Basis found no official US launch price or a Tecno page showing a price. Notebookcheck reports Kenya pre-orders at KES 38,999 (~$302); Tecno's site lists no price.":
     "لم يجد Basis سعر إطلاق رسميًا في الولايات المتحدة أو صفحة Tecno بسعر. ويذكر Notebookcheck حجوزات مسبقة في كينيا بسعر KES 38,999 ‏(نحو 302 دولار)؛ وموقع Tecno لا يعرض سعرًا.",
-  "Basis found no official US listing or Tecno page with a US launch price; Kenya pre-orders were KES 38,999 (~$302) per Notebookcheck.":
-    "لم يجد Basis قائمة أمريكية رسمية أو صفحة Tecno بسعر إطلاق أمريكي؛ وكانت الحجوزات المسبقة في كينيا بسعر KES 38,999 ‏(نحو 302 دولار) وفق Notebookcheck.",
   "Basis found no US listing from Tecno.":
     "لم يجد Basis قائمة أمريكية من Tecno.",
   "Not confirmed by Basis sources.":
@@ -30,16 +28,16 @@ export const text: PhoneTextAr = {
     "مذكور في Tecno مصر. وموقع Tecno السعودية لا يذكر هذا الطراز (تُحقق في ديسمبر 2026).",
   "Pre-orders opened in Kenya in February 2026 at KES 38,999; a separate 5G variant with a Dimensity 7400 Ultimate chip launched in Indonesia in March 2026.":
     "فُتحت الحجوزات المسبقة في كينيا في فبراير 2026 بسعر KES 38,999؛ وأُطلقت نسخة 5G منفصلة بمعالج Dimensity 7400 Ultimate في إندونيسيا في مارس 2026.",
+  "6.78-inch curved AMOLED, 1.5K (1208 x 2644)":
+    "شاشة AMOLED مقوسة مقاس 6.78 بوصة بدقة 1.5K ‏(1208 x 2644)",
+  "144Hz":
+    "144Hz",
   "162.37 x 76.97 x 7.38 mm":
     "162.37 x 76.97 x 7.38 mm",
   "≈179 g (reported by third-party spec sheets; Tecno publishes no weight)":
     "≈179 غ (مُبلَّغ عنها في جداول مواصفات طرف ثالث؛ ولا تنشر Tecno وزنًا)",
   "IP68/IP69/IP69K (Tecno product page; IEC 60529 and ISO 20653 claims)":
     "IP68/IP69/IP69K (صفحة منتج Tecno؛ ادعاءات IEC 60529 وISO 20653)",
-  "6.78-inch curved AMOLED, 1.5K (1208 x 2644)":
-    "شاشة AMOLED مقوسة مقاس 6.78 بوصة بدقة 1.5K ‏(1208 x 2644)",
-  "144Hz":
-    "144Hz",
   "MediaTek Helio G200 Ultimate (4G version)":
     "MediaTek Helio G200 Ultimate (نسخة 4G)",
   "16GB (8GB + 8GB extended) + 256GB; no microSD slot (Notebookcheck)":
@@ -80,20 +78,18 @@ export const text: PhoneTextAr = {
     "لا تذكر صفحات Tecno أي صيغ فيديو لهاتف Camon 50 Pro.",
   "No DXOMARK test for the Camon 50 Pro found (December 2026).":
     "لم يُعثر على اختبار DXOMARK لهاتف Camon 50 Pro (ديسمبر 2026).",
-  "Liquid cooling with graphite (Tecno claim)":
-    "تبريد سائل مع جرافيت (ادعاء Tecno)",
-  "Tecno advertises \"Liquid-Chilled\" cooling: 12-layer structure, 1,453mm² ultra-crystal graphite, 12,314mm² total cooling area and 5W/mK thermal gel. Treated as a vapor-chamber-class claim.":
-    "تعلن Tecno عن تبريد «Liquid-Chilled»: بنية من 12 طبقة و1,453mm² جرافيت فائق البلورة و12,314mm² مساحة تبريد إجمالية وجل حراري 5W/mK. وتُعامل كادعاء من فئة غرفة البخار.",
+  "144 Hz":
+    "144 Hz",
+  "Graphite cooling with thermal gel (Tecno claim)":
+    "تبريد بالغرافيت مع هلام حراري (ادعاء Tecno)",
+  "Tecno advertises \"Liquid-Chilled\" cooling: 12-layer structure, 1,453mm² ultra-crystal graphite, 12,314mm² total cooling area and 5W/mK thermal gel. Tecno names graphite and thermal gel but no vapor chamber, so it is scored as graphite.":
+    "تروّج Tecno لتبريد \"Liquid-Chilled\": بنية من 12 طبقة، وغرافيت فائق التبلور بمساحة 1,453mm²، ومساحة تبريد إجمالية 12,314mm²، وهلام حراري 5W/mK. وتذكر Tecno الغرافيت والهلام الحراري دون حجرة بخار، لذا يُقيَّم على أنه غرافيت.",
   "Not measured":
     "لم يُقَس",
   "Tecno claims an AnTuTu score of 490,817 (lab figure, pre-production highest configuration) — a different benchmark, not scored. No 3DMark result found.":
     "تدعي Tecno نتيجة AnTuTu قدرها 490,817 (رقم مختبري لأعلى إعداد قبل الإنتاج) — وهو مقياس مختلف لا يُحتسب. ولم يُعثر على نتيجة 3DMark.",
   "No stress-test stability figure published.":
     "لم يُنشر رقم لثبات اختبار الضغط.",
-  "6,500 mAh":
-    "6,500 mAh",
-  "Tecno Egypt's spec page and global product page list 6,500mAh. Notebookcheck and wanda-techs report 6,150mAh for the 4G version — discrepancy noted.":
-    "تذكر صفحة مواصفات Tecno مصر وصفحة المنتج العالمية سعة 6,500mAh. ويذكر Notebookcheck وwanda-techs سعة 6,150mAh لنسخة 4G — مع ملاحظة التباين.",
   "8 GB (base model)":
     "8 GB (الطراز الأساسي)",
   "Tecno lists 16GB (8GB + 8GB extended RAM); the extended portion uses storage and is not counted.":
@@ -102,12 +98,16 @@ export const text: PhoneTextAr = {
     "256 GB",
   "Notebookcheck reports no microSD slot.":
     "يذكر Notebookcheck عدم وجود منفذ microSD.",
-  "5 years, 3 Android generations (Tecno claim)":
-    "5 سنوات و3 أجيال من Android (ادعاء Tecno)",
-  "Tecno's product page promises \"5-Year 3-Generation Android OS Updates\" with TÜV SÜD 60-month fluency; wanda-techs describes up to 3 major updates on Android 16.":
-    "تعد صفحة منتج Tecno بـ «5 سنوات من تحديثات Android على 3 أجيال» مع سلاسة TÜV SÜD لمدة 60 شهرًا؛ ويصف wanda-techs حتى 3 تحديثات كبرى على Android 16.",
+  "3 Android generations over 5 years (Tecno claim)":
+    "3 أجيال من Android على مدى 5 سنوات (ادعاء Tecno)",
+  "Tecno's product page promises a \"5-Year 3-Generation Android OS Updates Promise\". Basis scores the period covered by both OS and security updates (3 years, one per Android generation).":
+    "تعد صفحة المنتج من Tecno بـ \"5-Year 3-Generation Android OS Updates Promise\". وتحتسب Basis المدة التي تغطيها تحديثات النظام والتحديثات الأمنية معًا (3 سنوات، سنة لكل جيل من Android).",
   "No opened independent review publishes a Geekbench 6 figure for the Camon 50 Pro 4G (Helio G200 Ultimate). Tecno's AnTuTu 490,817 is a lab claim, not scored.":
     "لا تنشر أي مراجعة مستقلة مفتوحة رقم Geekbench 6 لهاتف Camon 50 Pro 4G ‏(Helio G200 Ultimate). ونتيجة AnTuTu 490,817 من Tecno ادعاء مختبري لا يُحتسب.",
+  "6,500 mAh":
+    "6,500 mAh",
+  "Tecno Egypt's spec page and global product page list 6,500mAh. Notebookcheck and wanda-techs report 6,150mAh for the 4G version; Tecno says capacity varies by region. The Egyptian figure is scored because no official source lists 6,150mAh.":
+    "تذكر صفحة مواصفات Tecno مصر وصفحة المنتج العالمية 6,500mAh. ويذكر Notebookcheck وwanda-techs سعة 6,150mAh لنسخة 4G؛ وتقول Tecno إن السعة تختلف حسب المنطقة. ويُقيَّم الرقم المصري لأنه لا يوجد مصدر رسمي يذكر 6,150mAh.",
   "45 W":
     "45 W",
   "Tecno's \"45W Super Charge\".":
@@ -136,6 +136,8 @@ export const text: PhoneTextAr = {
     "لا تذكر Tecno رقم nits لذروة السطوع لهاتف Camon 50 Pro.",
   "No US launch price":
     "لا يوجد سعر إطلاق أمريكي",
+  "Basis found no official US listing or Tecno page with a US launch price; Kenya pre-orders were KES 38,999 (~$302) per Notebookcheck.":
+    "لم يجد Basis قائمة أمريكية رسمية أو صفحة Tecno بسعر إطلاق أمريكي؛ وكانت الحجوزات المسبقة في كينيا بسعر KES 38,999 ‏(نحو 302 دولار) وفق Notebookcheck.",
   "A 50MP main, a real 50MP 3x telephoto and an 8MP ultra-wide — a rare zoom set at this price.":
     "كاميرا رئيسية 50MP وكاميرا تقريب حقيقية 50MP بـ 3x وواسعة جدًا 8MP — مجموعة تقريب نادرة بهذا السعر.",
   "No independent camera score, and the ultra-wide is only 8MP.":
@@ -156,18 +158,22 @@ export const text: PhoneTextAr = {
     "لقطات الإضاءة المنخفضة بالكاميرا الرئيسية LYTIA 700C",
   "Tecno publishes no video modes for the Camon 50 Pro.":
     "لا تنشر Tecno أوضاع فيديو لهاتف Camon 50 Pro.",
+  "No published video specs and no independent video test.":
+    "لا توجد مواصفات فيديو منشورة ولا اختبار فيديو مستقل.",
   "Video capabilities not listed by Tecno":
     "قدرات الفيديو غير مدرجة من Tecno",
+  "Triple camera with OIS on main and telephoto":
+    "كاميرا ثلاثية مع OIS في الرئيسية والتقريب",
   "Unverified":
     "غير مؤكد",
   "Casual clips (unverified)":
     "مقاطع غير احترافية (غير مؤكدة)",
   "Selfie video calls (unverified)":
     "مكالمات فيديو سيلفي (غير مؤكدة)",
-  "No published video specs and no independent video test.":
-    "لا توجد مواصفات فيديو منشورة ولا اختبار فيديو مستقل.",
   "Entry-level-midrange Helio G200 Ultimate; Tecno claims an AnTuTu of 490,817.":
     "معالج Helio G200 Ultimate بمستوى متوسط-مبتدئ؛ وتدعي Tecno نتيجة AnTuTu قدرها 490,817.",
+  "Helio G200 Ultimate is entry-level-midrange; demanding games will need lower settings.":
+    "معالج Helio G200 Ultimate بمستوى متوسط-مبتدئ؛ وستحتاج الألعاب المتطلبة إلى إعدادات أقل.",
   "Helio G200 Ultimate, liquid-chilled cooling, 144Hz AMOLED":
     "Helio G200 Ultimate وتبريد سائل وشاشة AMOLED بـ 144Hz",
   "Tecno lab AnTuTu claim 490,817 (unverified independently)":
@@ -182,10 +188,10 @@ export const text: PhoneTextAr = {
     "Mobile Legends وFree Fire بإعدادات عالية",
   "Casual 3D titles":
     "ألعاب 3D غير احترافية",
-  "Helio G200 Ultimate is entry-level-midrange; demanding games will need lower settings.":
-    "معالج Helio G200 Ultimate بمستوى متوسط-مبتدئ؛ وستحتاج الألعاب المتطلبة إلى إعدادات أقل.",
   "A curved 144Hz 1.5K screen, 8GB RAM and 256GB storage with a 5-year update promise.":
     "شاشة مقوسة 144Hz بدقة 1.5K وذاكرة 8GB وتخزين 256GB مع وعد تحديثات لـ 5 سنوات.",
+  "No microSD slot and no independent performance test.":
+    "لا يوجد منفذ microSD ولا اختبار أداء مستقل.",
   "6.78-inch 144Hz AMOLED, 8GB RAM, 256GB storage, HiOS 16":
     "شاشة AMOLED ‏6.78 بوصة بـ 144Hz وذاكرة 8GB وتخزين 256GB ونظام HiOS 16",
   "Helio G200 Ultimate":
@@ -200,10 +206,10 @@ export const text: PhoneTextAr = {
     "البث على شاشة كبيرة ساطعة",
   "Keeping apps and files for years":
     "الاحتفاظ بالتطبيقات والملفات لسنوات",
-  "No microSD slot and no independent performance test.":
-    "لا يوجد منفذ microSD ولا اختبار أداء مستقل.",
   "A 6,500mAh battery (per Tecno) with 45W charging and a claimed 2-day endurance.":
     "بطارية 6,500mAh (وفق Tecno) مع شحن 45W وصمود مُدَّعى لـ 2 يوم.",
+  "Capacity figures conflict between Tecno (6,500mAh) and reviewers (6,150mAh); endurance is not GSMArena-tested.":
+    "تتعارض أرقام السعة بين Tecno ‏(6,500mAh) والمراجعين ‏(6,150mAh)؛ ولم تُختبر المدة من GSMArena.",
   "6,500mAh, 45W wired (6,150mAh reported for the 4G version)":
     "6,500mAh وشحن سلكي 45W (يُذكر 6,150mAh لنسخة 4G)",
   "Large silicon-carbon-style cell per Tecno's durability claims":
@@ -218,16 +224,8 @@ export const text: PhoneTextAr = {
     "يومان من الاستخدام الخفيف (ادعاء Tecno/TÜV)",
   "Travel without a power bank":
     "السفر دون بنك طاقة",
-  "Capacity figures conflict between Tecno (6,500mAh) and reviewers (6,150mAh); endurance is not GSMArena-tested.":
-    "تتعارض أرقام السعة بين Tecno ‏(6,500mAh) والمراجعين ‏(6,150mAh)؛ ولم تُختبر المدة من GSMArena.",
-  "144 Hz":
-    "144 Hz",
-  "Triple camera with OIS on main and telephoto":
-    "كاميرا ثلاثية مع OIS في الرئيسية والتقريب",
   "Real 50MP 3x optical telephoto — rare in this class.":
     "تقريب بصري حقيقي 50MP بـ 3x — نادر في هذه الفئة.",
-  "Real 50MP 3x optical telephoto — rare at this price.":
-    "تقريب بصري حقيقي 50MP بـ 3x — نادر بهذا السعر.",
   "IP68/IP69/IP69K and MIL-STD-810 durability claims.":
     "ادعاءات متانة IP68/IP69/IP69K وMIL-STD-810.",
   "Tecno promises 5 years of Android updates and 3 generations.":
@@ -266,10 +264,4 @@ export const text: PhoneTextAr = {
     "وعد Tecno بـ 5 سنوات من تحديثات Android على 3 أجيال يتفوق على معظم الهواتف بهذا السعر.",
   "Conflicting battery figures between Tecno and reviewers need checking on the box.":
     "الأرقام المتعارضة لسعة البطارية بين Tecno والمراجعين تحتاج تحققًا على العلبة.",
-  "Graphite cooling with thermal gel (Tecno claim)":
-    "تبريد بالغرافيت مع هلام حراري (ادعاء Tecno)",
-  "Tecno advertises \"Liquid-Chilled\" cooling: 12-layer structure, 1,453mm² ultra-crystal graphite, 12,314mm² total cooling area and 5W/mK thermal gel. Tecno names graphite and thermal gel but no vapor chamber, so it is scored as graphite.":
-    "تروّج Tecno لتبريد \"Liquid-Chilled\": بنية من 12 طبقة، وغرافيت فائق التبلور بمساحة 1,453mm²، ومساحة تبريد إجمالية 12,314mm²، وهلام حراري 5W/mK. وتذكر Tecno الغرافيت والهلام الحراري دون حجرة بخار، لذا يُقيَّم على أنه غرافيت.",
-  "Tecno Egypt's spec page and global product page list 6,500mAh. Notebookcheck and wanda-techs report 6,150mAh for the 4G version; Tecno says capacity varies by region. The Egyptian figure is scored because no official source lists 6,150mAh.":
-    "تذكر صفحة مواصفات Tecno مصر وصفحة المنتج العالمية 6,500mAh. ويذكر Notebookcheck وwanda-techs سعة 6,150mAh لنسخة 4G؛ وتقول Tecno إن السعة تختلف حسب المنطقة. ويُقيَّم الرقم المصري لأنه لا يوجد مصدر رسمي يذكر 6,150mAh.",
 };

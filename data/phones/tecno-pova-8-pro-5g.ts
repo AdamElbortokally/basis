@@ -273,12 +273,12 @@ const phone: PhoneData = {
     },
     "software-support-years": {
       "value": "2 Android generations and 3 years of security patches",
-      "measure": 3,
+      "measure": 2,
       "evidence": "Manufacturer claim",
       "reportedBy": "manufacturer",
       "sourceId": "tecno-sa-product",
       "date": "2026-12",
-      "note": "Tecno's product page: '2-generation Android updates and 3 years of security patches'. Scored at the 3-year security-patch period; OS updates are 2 generations."
+      "note": "Tecno's product page: '2-generation Android updates and 3 years of security patches'. Basis scores the period covered by both OS and security updates (2 years)."
     },
     "cpu-benchmark": {
       "value": "Not measured",

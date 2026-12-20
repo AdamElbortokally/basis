@@ -223,13 +223,13 @@ const phone: PhoneData = {
       note: "Notebookcheck reports no microSD slot.",
     },
     "software-support-years": {
-      value: "5 years, 3 Android generations (Tecno claim)",
-      measure: 5,
+      value: "3 Android generations over 5 years (Tecno claim)",
+      measure: 3,
       evidence: "Manufacturer claim",
       reportedBy: "manufacturer",
       sourceId: "tecno-product",
       date: "2026-02",
-      note: "Tecno's product page promises \"5-Year 3-Generation Android OS Updates\" with TÜV SÜD 60-month fluency; wanda-techs describes up to 3 major updates on Android 16.",
+      note: "Tecno's product page promises a \"5-Year 3-Generation Android OS Updates Promise\". Basis scores the period covered by both OS and security updates (3 years, one per Android generation).",
     },
     "cpu-benchmark": {
       value: "Not measured",

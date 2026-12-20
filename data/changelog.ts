@@ -196,4 +196,6 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"evidence","date":"2026-12-20","phone":"tecno-pova-curve-2-5g","name":"Tecno Pova Curve 2 5G","factors":[{"key":"ip-rating","from":"ip64","to":null}],"scores":[]},
   {"type":"evidence","date":"2026-12-20","phone":"tecno-pova-slim-5g","name":"Tecno Pova Slim 5G","factors":[{"key":"gpu-benchmark","from":372,"to":363},{"key":"sustained-performance","from":99.5,"to":null}],"scores":[{"field":"gaming","from":2.6,"to":3.8},{"field":"coverage","from":49,"to":42}]},
   {"type":"evidence","date":"2026-12-20","phone":"infinix-hot-60-pro-plus","name":"Infinix Hot 60 Pro+","factors":[{"key":"software-support-years","from":5,"to":3}],"scores":[{"field":"productivity","from":3,"to":2.1}]},
+  {"type":"evidence","date":"2026-12-20","phone":"tecno-camon-50-pro","name":"Tecno Camon 50 Pro","factors":[{"key":"software-support-years","from":5,"to":3}],"scores":[{"field":"productivity","from":4.1,"to":2.8}]},
+  {"type":"evidence","date":"2026-12-20","phone":"tecno-pova-8-pro-5g","name":"Tecno Pova 8 Pro 5G","factors":[{"key":"software-support-years","from":3,"to":2}],"scores":[{"field":"productivity","from":2.8,"to":2.2}]},
 ];

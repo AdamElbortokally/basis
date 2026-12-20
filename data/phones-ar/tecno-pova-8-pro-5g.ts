@@ -102,8 +102,8 @@ export const text: PhoneTextAr = {
     "تذكر صفحة المواصفات نسختي 256GB و512GB.",
   "2 Android generations and 3 years of security patches":
     "2 جيل من تحديثات Android و3 سنوات من تصحيحات الأمان",
-  "Tecno's product page: '2-generation Android updates and 3 years of security patches'. Scored at the 3-year security-patch period; OS updates are 2 generations.":
-    "صفحة المنتج لدى Tecno: «2 جيل من تحديثات Android و3 سنوات من تصحيحات الأمان». احتُسب الرقم على مدة تصحيحات الأمان (3 سنوات)؛ وتحديثات النظام 2 جيل.",
+  "Tecno's product page: '2-generation Android updates and 3 years of security patches'. Basis scores the period covered by both OS and security updates (2 years).":
+    "صفحة المنتج من Tecno: '2-generation Android updates and 3 years of security patches'. وتحتسب Basis المدة التي تغطيها تحديثات النظام والتحديثات الأمنية معًا (2 سنتان).",
   "No independent Geekbench 6 multi-core result found. Tecno's own figure is 1,010,744 AnTuTu.":
     "لم يُعثر على نتيجة مستقلة في Geekbench 6 متعدد النوى. رقم Tecno الخاص هو 1,010,744 في AnTuTu.",
   "6,500 mAh":
