@@ -282,4 +282,18 @@ export const text: PhoneTextAr = {
     "microSD حتى 2TB في الخانة الهجينة يناسب المستخدمين كثيفي الوسائط.",
   "The hybrid slot means choosing between a second SIM and a memory card; there is no eSIM.":
     "تعني الخانة الهجينة الاختيار بين شريحة SIM ثانية وبطاقة ذاكرة؛ ولا يوجد eSIM.",
+  "No US launch. Xiaomi Malaysia lists RM1,099 for the base 6GB / 128GB model (recommended retail price at the Malaysian launch, 2 September 2026). Converted at 4.0455 MYR per US dollar (European Central Bank reference rate, 2026-09-02). Malaysia prices include local taxes (VAT or sales tax); US launch prices exclude sales tax, so this reads somewhat high next to US prices. GSMArena separately lists an EU starting price of €239.99.":
+    "لا يوجد إطلاق أمريكي. تدرج Xiaomi ماليزيا سعر RM1,099 لطراز 6GB / 128GB (السعر الموصى به للتجزئة عند الإطلاق الماليزي في 2 سبتمبر 2026). حُوِّل بسعر 4.0455 MYR للدولار الأمريكي (سعر مرجعي من البنك المركزي الأوروبي بتاريخ 2026-09-02). تشمل الأسعار الماليزية الضرائب المحلية (ضريبة القيمة المضافة أو ضريبة المبيعات)؛ أما أسعار الإطلاق الأمريكية فتستثني ضريبة المبيعات، لذا تبدو أعلى قليلًا مقارنة بالأسعار الأمريكية. ويذكر GSMArena على حدة سعرًا أوروبيًا ابتدائيًا قدره €239.99.",
+  "About $272 (6GB / 128GB) — converted from RM1,099, the official Malaysia launch price":
+    "نحو $272 (6GB / 128GB) — محوَّل من RM1,099، وهو سعر الإطلاق الرسمي في ماليزيا",
+  "About $272 (6GB / 128GB, converted from RM1,099)":
+    "نحو $272 (6GB / 128GB، محوَّل من RM1,099)",
+  "Notebookcheck's review text names the main sensor as a Samsung ISOCELL JN1, but gives its 1/2.76-inch size only in the spec table, so the size is not scored. Xiaomi does not publish it.":
+    "يذكر نص مراجعة Notebookcheck أن المستشعر الرئيسي Samsung ISOCELL JN1، لكنه يذكر حجمه 1/2.76 بوصة في جدول المواصفات فقط، لذا لا يُقيَّم الحجم. ولا تنشره Xiaomi.",
+  "50MP ƒ/1.8 main (Samsung ISOCELL JN1 per Notebookcheck)":
+    "رئيسية 50MP ƒ/1.8 ‏(Samsung ISOCELL JN1 بحسب Notebookcheck)",
+  "Single 50MP camera; the ultra-wide was removed and Notebookcheck says the sensor is smaller than its predecessor's.":
+    "كاميرا واحدة 50MP؛ أُزيلت الكاميرا فائقة الاتساع، ويقول Notebookcheck إن المستشعر أصغر من مستشعر الجيل السابق.",
+  "Data pending":
+    "بانتظار البيانات",
 };

@@ -274,4 +274,12 @@ export const text: PhoneTextAr = {
     "يحافظ تبريد IceLoop والغرافيت على استقرار الأداء المستمر عند 99.6%.",
   "The base storage is UFS 2.2, which Notebookcheck found slow.":
     "التخزين الأساسي من نوع UFS 2.2، ووجد Notebookcheck أنه بطيء.",
+  "About $402 (8GB / 256GB) — converted from £299, the official UK launch price":
+    "نحو $402 (8GB / 256GB) — محوَّل من £299، وهو سعر الإطلاق الرسمي في المملكة المتحدة",
+  "About $402 (8GB / 256GB, converted from £299)":
+    "نحو $402 (8GB / 256GB، محوَّل من £299)",
+  "No US launch. Xiaomi UK lists £299 as the original price of the 8GB / 256GB model (UK first sale, 8 January 2026). Converted at 0.74407 GBP per US dollar (European Central Bank reference rates, 2026-01-08). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
+    "لا يوجد إطلاق أمريكي. تذكر Xiaomi UK ‏£299 كسعر أصلي لطراز 8GB / 256GB (إطلاق في المملكة المتحدة، 8 يناير 2026). حُوِّل بسعر 0.74407 جنيه إسترليني للدولار الأمريكي (أسعار البنك المركزي الأوروبي المرجعية، 2026-01-08). أسعار المملكة المتحدة تشمل ضريبة القيمة المضافة؛ بينما أسعار الإطلاق الأمريكية تستثني ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا مقارنة بالأسعار الأمريكية.",
+  "Converted from the official UK launch price at 0.74407 GBP/USD (ECB, 2026-01-08); includes VAT.":
+    "حُوِّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74407 GBP/USD (البنك المركزي الأوروبي، 2026-01-08)؛ ويشمل ضريبة القيمة المضافة.",
 };

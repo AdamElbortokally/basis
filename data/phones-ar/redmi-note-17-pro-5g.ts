@@ -286,4 +286,18 @@ export const text: PhoneTextAr = {
     "6 سنوات من تصحيحات الأمان أمر نادر بهذا السعر، ويضيف إصدار الهند بطارية بسعة 9,000mAh.",
   "Only Wi-Fi 5 and a 6GB RAM base model limit longevity.":
     "واي فاي 5 فقط وطراز أساسي بذاكرة RAM سعة 6GB يحدّان من طول العمر.",
+  "No US launch. Xiaomi Malaysia lists RM1,399 for the base 6GB / 128GB model (recommended retail price at the Malaysian launch, 2 September 2026). Converted at 4.0455 MYR per US dollar (European Central Bank reference rate, 2026-09-02). Malaysia prices include local taxes (VAT or sales tax); US launch prices exclude sales tax, so this reads somewhat high next to US prices. GSMArena separately lists an EU starting price of €379.":
+    "لا يوجد إطلاق أمريكي. تدرج Xiaomi ماليزيا سعر RM1,399 لطراز 6GB / 128GB (سعر التجزئة الموصى به عند الإطلاق الماليزي، 2 سبتمبر 2026). تم التحويل بسعر 4.0455 MYR للدولار الأمريكي (سعر مرجعي من البنك المركزي الأوروبي، 2026-09-02). تتضمن الأسعار الماليزية الضرائب المحلية (ضريبة القيمة المضافة أو ضريبة المبيعات)؛ أما أسعار الإطلاق الأمريكية فغير شاملة ضريبة المبيعات، لذا يبدو هذا السعر أعلى قليلًا مقارنة بالأسعار الأمريكية. وتدرج GSMArena بشكل منفصل سعر بداية أوروبيًا قدره €379.",
+  "About $346 (6GB / 128GB) — converted from RM1,399, the official Malaysia launch price":
+    "نحو $346 (6GB / 128GB) — محوّلة من RM1,399، سعر الإطلاق الرسمي في ماليزيا",
+  "About $346 (6GB / 128GB, converted from RM1,399)":
+    "نحو $346 (6GB / 128GB، محوّلة من RM1,399)",
+  "Notebookcheck's spec table lists the 50MP main camera as 1/2.76-inch, but its review text names the sensor only as \"an ISOCELL JN sensor, probably the JN1\", so the size is not scored. Xiaomi does not publish it.":
+    "يذكر جدول مواصفات Notebookcheck أن الكاميرا الرئيسية 50MP بحجم 1/2.76 بوصة، لكن نص المراجعة يصف المستشعر فقط بأنه \"an ISOCELL JN sensor, probably the JN1\"، لذا لا يُقيَّم الحجم. ولا تنشره Xiaomi.",
+  "Smaller ISOCELL JN main sensor (Notebookcheck)":
+    "مستشعر رئيسي ISOCELL JN أصغر (Notebookcheck)",
+  "Smaller ISOCELL JN main sensor; Notebookcheck calls the camera a downgrade.":
+    "مستشعر رئيسي ISOCELL JN أصغر؛ ويصف Notebookcheck الكاميرا بأنها تراجع.",
+  "Data pending":
+    "بانتظار البيانات",
 };

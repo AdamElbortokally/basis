@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "223 g",
   },
   pricing: {
-    launchPriceUSD: 395,
-    display: "About $395 (8GB / 256GB) — converted from RM1,599, the official Malaysia launch price",
+    launchPriceUSD: 346,
+    display: "About $346 (6GB / 128GB) — converted from RM1,399, the official Malaysia launch price",
     note:
-      "No US launch. Xiaomi Malaysia lists RM1,599 for the 8GB / 256GB model (recommended retail price at the Malaysian launch, 2 September 2026). Converted at 4.0455 MYR per US dollar (European Central Bank reference rate, 2026-09-02). Malaysia prices include local taxes (VAT or sales tax); US launch prices exclude sales tax, so this reads somewhat high next to US prices. GSMArena separately lists an EU starting price of €379.",
+      "No US launch. Xiaomi Malaysia lists RM1,399 for the base 6GB / 128GB model (recommended retail price at the Malaysian launch, 2 September 2026). Converted at 4.0455 MYR per US dollar (European Central Bank reference rate, 2026-09-02). Malaysia prices include local taxes (VAT or sales tax); US launch prices exclude sales tax, so this reads somewhat high next to US prices. GSMArena separately lists an EU starting price of €379.",
     sourceId: "mi-my-n17-launch",
-    converted: { amount: 1599, currency: "MYR", perUSD: 4.0455, asOf: "2026-09-02" },
+    converted: { amount: 1399, currency: "MYR", perUSD: 4.0455, asOf: "2026-09-02" },
   },
   regional: {
     us: {
@@ -134,13 +134,13 @@ const phone: PhoneData = {
   ],
   factors: {
     "main-sensor-size": {
-      value: "1/2.76-inch type (named in Notebookcheck's spec sheet)",
-      measure: 0.362,
-      evidence: "Independent report",
-      reportedBy: "independent",
-      sourceId: "nbc-review",
-      date: "2026-10",
-      note: "Notebookcheck lists the 50MP main camera as 1/2.76-inch with PDAF and OIS. The manufacturer does not publish the sensor size.",
+      value: "Data pending",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Notebookcheck's spec table lists the 50MP main camera as 1/2.76-inch, but its review text names the sensor only as \"an ISOCELL JN sensor, probably the JN1\", so the size is not scored. Xiaomi does not publish it.",
     },
     "telephoto-optical-zoom": {
       value: "No telephoto camera",
@@ -347,8 +347,8 @@ const phone: PhoneData = {
       note: "Xiaomi's global spec sheet lists 3500 nits peak (UHBM at 25% of the display) and 1,060 nits typical; read 2026-12-20.",
     },
     "launch-price-usd": {
-      value: "About $395 (8GB / 256GB, converted from RM1,599)",
-      measure: 395,
+      value: "About $346 (6GB / 128GB, converted from RM1,399)",
+      measure: 346,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "mi-my-n17-launch",
@@ -361,7 +361,7 @@ const phone: PhoneData = {
       summary: "A 50MP ƒ/1.8 main with OIS and an 8MP ultra-wide; no telephoto and video capped at Full HD.",
       chain: {
         spec: "50MP ƒ/1.8 main with OIS, 8MP ultra-wide",
-        hardware: "Small 1/2.76-inch main sensor (Notebookcheck)",
+        hardware: "Smaller ISOCELL JN main sensor (Notebookcheck)",
         capability: "Decent daylight photos from the main camera",
         benefit: "Everyday photos and wide shots",
         bestFor: "Casual photography at 1x",
@@ -427,7 +427,7 @@ const phone: PhoneData = {
   weaknesses: [
     "No 4K video recording; 1080p at 30fps only.",
     "Low graphics performance (Wild Life Extreme Unlimited 741, 92% stability).",
-    "Small 1/2.76-inch main sensor; Notebookcheck calls the camera a downgrade.",
+    "Smaller ISOCELL JN main sensor; Notebookcheck calls the camera a downgrade.",
     "Wi-Fi 5 only, no microSD, and a 6GB RAM base model.",
   ],
   verdict: {

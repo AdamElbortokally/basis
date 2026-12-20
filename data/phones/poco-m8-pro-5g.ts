@@ -12,10 +12,12 @@ const phone: PhoneData = {
     weight: "205.9 g",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
-    note: "Basis found no official US launch price for the POCO M8 Pro 5G and no official launch price page it could open; news reports of launch prices are not used.",
-    sourceId: null,
+    launchPriceUSD: 402,
+    display: "About $402 (8GB / 256GB) — converted from £299, the official UK launch price",
+    note:
+      "No US launch. Xiaomi UK lists £299 as the original price of the 8GB / 256GB model (UK first sale, 8 January 2026). Converted at 0.74407 GBP per US dollar (European Central Bank reference rates, 2026-01-08). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+    sourceId: "mi-uk-m8-launch",
+    converted: { amount: 299, currency: "GBP", perUSD: 0.74407, asOf: "2026-01-08" },
   },
   regional: {
     us: {
@@ -112,6 +114,15 @@ const phone: PhoneData = {
       accessed: "2026-12",
       status: "verified",
       note: "Benchmarks on a 512GB unit: Geekbench 6.7 single-core 1,227, multi-core 3,183; 3DMark Wild Life Extreme Unlimited 1,098, Wild Life Extreme 1,107; Wild Life Extreme Stress Test 99.6%. Confirms no eSIM and no microSD. Wi-Fi battery test 23h 30min. Published 16 February 2026.",
+    },
+    {
+      id: "mi-uk-m8-launch",
+      name: "Xiaomi UK — POCO M8 Series first-sale terms",
+      publisher: "Xiaomi",
+      url: "https://www.mi.com/uk/support/terms/poco-m8-series-first-sale/",
+      accessed: "2026-12",
+      status: "verified",
+      note: "POCO M8 Pro 8+256: original price £299 (early bird £259); 12+512: £349. First sale from 8 January 2026.",
     },
   ],
   factors: {
@@ -327,13 +338,13 @@ const phone: PhoneData = {
       note: "Xiaomi's global spec sheet lists 3200 nits peak brightness and 1800 nits HBM; read 2026-12-20.",
     },
     "launch-price-usd": {
-      value: "No US launch price",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis found no official US listing and no official launch price page for the POCO M8 Pro 5G. Notebookcheck lists a €400 retail price, which is not a manufacturer page and is not used.",
+      value: "About $402 (8GB / 256GB, converted from £299)",
+      measure: 402,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "mi-uk-m8-launch",
+      date: "2026-01-08",
+      note: "Converted from the official UK launch price at 0.74407 GBP/USD (ECB, 2026-01-08); includes VAT.",
     },
   },
   useCases: {
