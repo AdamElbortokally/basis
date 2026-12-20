@@ -32,8 +32,8 @@ export const text: PhoneTextAr = {
     "IP68",
   "Samsung Exynos 2400 (deca-core)":
     "Samsung Exynos 2400 ‏(عشاري النوى)",
-  "8GB RAM, 512GB (version listed in Saudi Arabia and Egypt)":
-    "ذاكرة 8GB و512GB (النسخة المذكورة في السعودية ومصر)",
+  "8GB RAM with 128GB, 256GB or 512GB (Saudi Arabia and Egypt list 512GB)":
+    "8GB RAM مع 128GB أو 256GB أو 512GB (تذكر السعودية ومصر نسخة 512GB)",
   "Vapor chamber (Samsung claim)":
     "غرفة تبخير (بحسب Samsung)",
   "50MP ƒ/1.8 main, 12MP ƒ/2.2 ultra-wide, 8MP 3× telephoto":
@@ -86,10 +86,10 @@ export const text: PhoneTextAr = {
     "لم يسجّل Basis بعد رقمًا لثبات الأداء في اختبار الضغط لهذا الهاتف.",
   "8 GB":
     "8 GB",
-  "512 GB (version listed in Saudi Arabia and Egypt)":
-    "512 GB (النسخة المذكورة في السعودية ومصر)",
-  "Samsung Saudi Arabia and Samsung Egypt list only the 512GB version; smaller versions sold elsewhere were not checked.":
-    "تذكر Samsung السعودية وSamsung مصر نسخة 512GB فقط؛ ولم يُتحقق من النسخ الأصغر المبيعة في أماكن أخرى.",
+  "128 GB (cheapest version; 256GB and 512GB also sold)":
+    "128 GB (أرخص نسخة؛ وتُباع أيضًا نسختا 256GB و512GB)",
+  "Samsung's global launch release lists Memory & Storage as 8 + 128GB, 8 + 256GB and 8 + 512GB, with options varying by country. Samsung Saudi Arabia and Samsung Egypt list the 512GB version.":
+    "يذكر خبر الإطلاق العالمي من Samsung الذاكرة والتخزين بنسخ 8 + 128GB و8 + 256GB و8 + 512GB، وتختلف الخيارات حسب الدولة. وتعرض Samsung السعودية وSamsung مصر نسخة 512GB.",
   "Up to 7 OS upgrades and 7 years of security updates":
     "حتى 7 ترقيات للنظام و7 سنوات من تحديثات الأمان",
   "Counted from the global launch (September 2025).":
@@ -172,12 +172,12 @@ export const text: PhoneTextAr = {
     "ألعاب 3D الشائعة بإعدادات متوسطة إلى عالية",
   "Fast 120Hz scrolling":
     "تمرير سريع بمعدل 120Hz",
-  "Fast enough for anything everyday, with 512GB and seven years of updates.":
-    "سريع بما يكفي لكل الاستخدامات اليومية، مع 512GB وسبع سنوات من التحديثات.",
+  "Fast enough for anything everyday, with 128GB to 512GB and seven years of updates.":
+    "سريع بما يكفي لأي استخدام يومي، مع تخزين من 128GB إلى 512GB وسبع سنوات من التحديثات.",
   "8GB of RAM is less than recent flagships.":
     "ذاكرة 8GB أقل من الهواتف الرائدة الحديثة.",
-  "6.7-inch 120Hz, 8GB RAM, 512GB, 7 years of updates":
-    "شاشة 6.7 بوصة بمعدل 120Hz، وذاكرة 8GB، و512GB، و7 سنوات من التحديثات",
+  "6.7-inch 120Hz, 8GB RAM, 128–512GB, 7 years of updates":
+    "شاشة 6.7 بوصة بتردد 120Hz، و8GB RAM، و128–512GB، و7 سنوات من التحديثات",
   "Exynos 2400 with Geekbench 6 multi-core 6,948":
     "Exynos 2400 بنتيجة Geekbench 6 متعدد النوى 6,948",
   "Smooth multitasking and editing":

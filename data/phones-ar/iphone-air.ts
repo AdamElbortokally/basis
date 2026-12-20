@@ -70,10 +70,10 @@ export const text: PhoneTextAr = {
     "درجة الصور الفرعية 134.",
   "4K at 60 fps":
     "4K بمعدل 60 fps",
-  "Data pending":
-    "بانتظار البيانات",
-  "Apple's iPhone Air spec page lists Dolby Vision video but no ProRes or Log; Basis could not confirm a full dated official spec-sheet check, so this stays unscored.":
-    "تذكر صفحة مواصفات iPhone Air من Apple فيديو Dolby Vision دون ProRes أو Log؛ لم يتمكن Basis من تأكيد فحص مؤرخ في صفحة المواصفات الرسمية، لذا يبقى التقييم معلقًا.",
+  "No log or RAW video listed":
+    "لا يوجد فيديو Log أو RAW مذكور",
+  "Apple's iPhone Air spec page (read 2026-12-21) lists \"Video formats recorded: HEVC and H.264\" and no ProRes or Log.":
+    "تذكر صفحة مواصفات iPhone Air من Apple (قُرئت في 2026-12-21) \"Video formats recorded: HEVC and H.264\" ولا تذكر ProRes أو Log.",
   "DXOMARK Camera video sub-score 155":
     "درجة الفيديو الفرعية لكاميرا DXOMARK ‏155",
   "120 Hz (ProMotion)":

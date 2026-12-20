@@ -68,14 +68,16 @@ export const text: PhoneTextAr = {
     "4K حتى 120fps (حركة بطيئة)",
   "Samsung UK spec table: Video Recording Resolution UHD 8K@30fps; Slow Motion \"240fps @FHD, 120fps @FHD, 120fps @UHD\". UHD is 4K, so 4K is available at up to 120fps in slow motion.":
     "جدول مواصفات Samsung المملكة المتحدة: دقة تسجيل الفيديو UHD 8K@30fps؛ التصوير البطيء \"240fps @FHD و120fps @FHD و120fps @UHD\". ودقة UHD هي 4K، لذا يتوفر 4K حتى 120fps في التصوير البطيء.",
-  "Data pending":
-    "بانتظار البيانات",
-  "Samsung's US newsroom article lists 10-bit HDR video but no log or RAW video format.":
-    "يذكر مقال Samsung ‏الأمريكي فيديو HDR‏ 10-bit دون صيغة فيديو log أو RAW.",
+  "Samsung Log":
+    "Samsung Log",
+  "Samsung's Log support table lists the filming devices as \"Galaxy S26/S25/S24 series, Z Fold 7/6, Z Flip 7/6, Z Flip 7 FE\" (10-bit HEVC). No RAW video is listed.":
+    "يذكر جدول دعم Log من Samsung أجهزة التصوير \"Galaxy S26/S25/S24 series, Z Fold 7/6, Z Flip 7/6, Z Flip 7 FE\" ‏(10-bit HEVC). ولا يُذكر فيديو RAW.",
   "DXOMARK Camera video sub-score 141":
     "الدرجة الفرعية للفيديو في DXOMARK Camera ‏141",
   "120 Hz":
     "120 Hz",
+  "Data pending":
+    "بانتظار البيانات",
   "No opened Samsung page states the Fold7's cooling design.":
     "لا تذكر أي صفحة Samsung مفتوحة تصميم التبريد في Fold7.",
   "3DMark Wild Life Extreme: 5,952 points":
@@ -148,8 +150,8 @@ export const text: PhoneTextAr = {
     "لقطات بتقريب 3×",
   "8K at 30fps and 4K slow motion at 120fps across both screens.":
     "‏8K بمعدل 30fps وتصوير بطيء 4K بمعدل 120fps على الشاشتين.",
-  "No log or RAW video is listed; the front cameras are fixed-focus.":
-    "لم يُذكر فيديو log أو RAW؛ والكاميرات الأمامية بتركيز ثابت.",
+  "Samsung Log is supported but no RAW video is listed; the front cameras are fixed-focus.":
+    "يدعم Samsung Log لكن لا يُذكر فيديو RAW؛ والكاميرات الأمامية ثابتة التركيز.",
   "8K at 30fps; 120fps at UHD in slow motion":
     "8K بمعدل 30fps؛ و120fps بدقة UHD في التصوير البطيء",
   "High-resolution video on a huge display":
@@ -232,8 +234,8 @@ export const text: PhoneTextAr = {
     "بطارية 4,400mAh لا تحقق سوى درجة استخدام نشط 11:44h.",
   "Succeeded by the Galaxy Z Fold8 — its update clock started in July 2025.":
     "خلفه Galaxy Z Fold8 — وبدأ عدّاد تحديثاته في يوليو 2025.",
-  "No log or RAW video listed; cooling design not published.":
-    "لم يُذكر فيديو log أو RAW؛ وتصميم التبريد غير منشور.",
+  "No RAW video listed; cooling design not published.":
+    "لا يُذكر فيديو RAW؛ وتصميم التبريد غير منشور.",
   "The best-balanced Galaxy foldable: flagship cameras, an 8-inch 120Hz screen and 4,400mAh in a 215g body — now one generation old.":
     "أفضل هواتف Galaxy القابلة للطي توازنًا: كاميرات رائدة وشاشة 8 بوصات بـ120Hz و4,400mAh في جسم بوزن 215 غ — وقد مضى عليه جيل الآن.",
   "People who want a tablet and a phone in one":

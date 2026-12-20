@@ -70,8 +70,8 @@ export const text: PhoneTextAr = {
     "4K حتى 120fps (حركة بطيئة)",
   "Samsung UK spec table: Video Recording Resolution UHD 8K@30fps; Slow Motion \"240fps @FHD, 120fps @FHD, 120fps @UHD\". UHD is 4K, so 4K is available at up to 120fps in slow motion.":
     "جدول مواصفات Samsung المملكة المتحدة: دقة تسجيل الفيديو UHD 8K@30fps؛ التصوير البطيء \"240fps @FHD و120fps @FHD و120fps @UHD\". ودقة UHD هي 4K، لذا يتوفر 4K حتى 120fps في التصوير البطيء.",
-  "Samsung's US newsroom article and UK spec page do not mention log or RAW video.":
-    "لا يذكر مقال Samsung ‏الأمريكي ولا صفحة مواصفات المملكة المتحدة فيديو log أو RAW.",
+  "Samsung's US newsroom article and UK spec page do not mention log or RAW video. Samsung's Log support table lists the \"Galaxy S25 series\", but Samsung's Edge release describes features \"brought over from the Galaxy S25 series\", so it is not clear the Edge is included.":
+    "لا يذكر خبر Samsung الأمريكي ولا صفحة المواصفات البريطانية فيديو Log أو RAW. ويذكر جدول دعم Log من Samsung \"Galaxy S25 series\"، لكن خبر إطلاق Edge يصف ميزات \"brought over from the Galaxy S25 series\"، لذا ليس واضحًا أن Edge مشمول.",
   "DXOMARK Camera video sub-score 131":
     "الدرجة الفرعية للفيديو في DXOMARK Camera ‏131",
   "120 Hz":

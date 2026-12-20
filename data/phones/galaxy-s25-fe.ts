@@ -51,7 +51,7 @@ const phone: PhoneData = {
     { group: "Design", label: "Dimensions and weight", value: "161.3 x 76.6 x 7.4 mm, 190 g", sourceId: "samsung-sa" },
     { group: "Design", label: "Water and dust", value: "IP68", sourceId: "samsung-sa" },
     { group: "Performance", label: "Chip", value: "Samsung Exynos 2400 (deca-core)", sourceId: "samsung-sa" },
-    { group: "Performance", label: "Memory and storage", value: "8GB RAM, 512GB (version listed in Saudi Arabia and Egypt)", sourceId: "samsung-sa" },
+    { group: "Performance", label: "Memory and storage", value: "8GB RAM with 128GB, 256GB or 512GB (Saudi Arabia and Egypt list 512GB)", sourceId: "samsung-newsroom-global" },
     { group: "Performance", label: "Cooling", value: "Vapor chamber (Samsung claim)", sourceId: "samsung-sa" },
     { group: "Camera", label: "Rear", value: "50MP ƒ/1.8 main, 12MP ƒ/2.2 ultra-wide, 8MP 3× telephoto", sourceId: "samsung-sa" },
     { group: "Camera", label: "Front", value: "12MP ƒ/2.2", sourceId: "samsung-sa" },
@@ -60,6 +60,15 @@ const phone: PhoneData = {
     { group: "Software", label: "Updates", value: "Up to 7 OS upgrades and up to 7 years of security updates", sourceId: "samsung-sa" },
   ],
   sources: [
+    {
+      id: "samsung-newsroom-global",
+      name: "Samsung Global Newsroom — Meet Samsung Galaxy S25 FE",
+      publisher: "Samsung",
+      url: "https://news.samsung.com/global/meet-samsung-galaxy-s25-fe-the-gateway-to-the-galaxy-ai-and-flagship-essentials",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Launch release with specification table: Memory & Storage 8 + 128GB, 8 + 256GB, 8 + 512GB (options vary by country); seven generations of OS upgrades and seven years of security updates from the global launch date.",
+    },
     {
       id: "dxomark",
       name: "DXOMARK — Samsung Galaxy S25 FE camera test",
@@ -228,13 +237,13 @@ const phone: PhoneData = {
       date: "2025-09",
     },
     "base-storage": {
-      value: "512 GB (version listed in Saudi Arabia and Egypt)",
-      measure: 512,
+      value: "128 GB (cheapest version; 256GB and 512GB also sold)",
+      measure: 128,
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "samsung-sa",
-      date: "2026-12",
-      note: "Samsung Saudi Arabia and Samsung Egypt list only the 512GB version; smaller versions sold elsewhere were not checked.",
+      sourceId: "samsung-newsroom-global",
+      date: "2025-09",
+      note: "Samsung's global launch release lists Memory & Storage as 8 + 128GB, 8 + 256GB and 8 + 512GB, with options varying by country. Samsung Saudi Arabia and Samsung Egypt list the 512GB version.",
     },
     "software-support-years": {
       value: "Up to 7 OS upgrades and 7 years of security updates",
@@ -353,9 +362,9 @@ const phone: PhoneData = {
       limitations: "Well behind current flagships, and Basis has no stress-test figure for it yet.",
     },
     productivity: {
-      summary: "Fast enough for anything everyday, with 512GB and seven years of updates.",
+      summary: "Fast enough for anything everyday, with 128GB to 512GB and seven years of updates.",
       chain: {
-        spec: "6.7-inch 120Hz, 8GB RAM, 512GB, 7 years of updates",
+        spec: "6.7-inch 120Hz, 8GB RAM, 128–512GB, 7 years of updates",
         hardware: "Exynos 2400 with Geekbench 6 multi-core 6,948",
         capability: "Smooth multitasking and editing",
         benefit: "A phone that stays supported until about 2032",

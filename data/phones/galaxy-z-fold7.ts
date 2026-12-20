@@ -65,6 +65,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "samsung-dev-log",
+      name: "Samsung Developers — Samsung Log Video: Support Information",
+      publisher: "Samsung",
+      url: "https://developer.samsung.com/mobile/samsung-log-video.html",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Support table read 2026-12-21: filming devices \"Galaxy S26/S25/S24 series, Z Fold 7/6, Z Flip 7/6, Z Flip 7 FE\"; codec 10bit HEVC (APV on the S26 Ultra only).",
+    },
+    {
       id: "samsung-newsroom-us",
       name: "Samsung Newsroom US — Galaxy Z Fold7: raising the bar for smartphones",
       publisher: "Samsung",
@@ -182,13 +191,13 @@ const phone: PhoneData = {
       note: "Samsung UK spec table: Video Recording Resolution UHD 8K@30fps; Slow Motion \"240fps @FHD, 120fps @FHD, 120fps @UHD\". UHD is 4K, so 4K is available at up to 120fps in slow motion.",
     },
     "pro-video-formats": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung's US newsroom article lists 10-bit HDR video but no log or RAW video format.",
+      value: "Samsung Log",
+      measure: "log",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-dev-log",
+      date: "2026-12",
+      note: "Samsung's Log support table lists the filming devices as \"Galaxy S26/S25/S24 series, Z Fold 7/6, Z Flip 7/6, Z Flip 7 FE\" (10-bit HEVC). No RAW video is listed.",
     },
     "independent-video-score": {
       value: "DXOMARK Camera video sub-score 141",
@@ -362,7 +371,7 @@ const phone: PhoneData = {
         bestFor: "Creators who want a tablet-sized viewfinder",
       },
       scenarios: ["Filming and reviewing on the big screen", "Slow-motion clips"],
-      limitations: "No log or RAW video is listed; the front cameras are fixed-focus.",
+      limitations: "Samsung Log is supported but no RAW video is listed; the front cameras are fixed-focus.",
     },
     gaming: {
       summary: "Flagship speed on a tablet-sized screen, with heavy throttling under load.",
@@ -413,7 +422,7 @@ const phone: PhoneData = {
     "Heavy thermal throttling under sustained load (GSMArena).",
     "4,400mAh battery still only manages an 11:44h Active Use Score.",
     "Succeeded by the Galaxy Z Fold8 — its update clock started in July 2025.",
-    "No log or RAW video listed; cooling design not published.",
+    "No RAW video listed; cooling design not published.",
   ],
   verdict: {
     headline: "The best-balanced Galaxy foldable: flagship cameras, an 8-inch 120Hz screen and 4,400mAh in a 215g body — now one generation old.",

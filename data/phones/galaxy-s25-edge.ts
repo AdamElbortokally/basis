@@ -189,7 +189,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Samsung's US newsroom article and UK spec page do not mention log or RAW video.",
+      note: "Samsung's US newsroom article and UK spec page do not mention log or RAW video. Samsung's Log support table lists the \"Galaxy S25 series\", but Samsung's Edge release describes features \"brought over from the Galaxy S25 series\", so it is not clear the Edge is included.",
     },
     "independent-video-score": {
       value: "DXOMARK Camera video sub-score 131",
