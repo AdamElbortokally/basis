@@ -252,4 +252,16 @@ export const text: PhoneTextAr = {
     "الشحن اللاسلكي بقدرة 40W نادر في هاتف صغير.",
   "The Saudi model takes two physical SIMs but no eSIM.":
     "يقبل الطراز السعودي شريحتين فعليتين دون eSIM.",
+  "8 GB":
+    "8 GB",
+  "vivo India sells an 8GB + 256GB version; vivo Saudi Arabia lists 12GB.":
+    "تبيع vivo الهند نسخة 8GB + 256GB؛ وتذكر vivo السعودية 12GB.",
+  "Active use score 18h 47m":
+    "درجة الاستخدام النشط 18h 47m",
+  "GSMArena's Active use score on its spec page. Notebookcheck measured 24:45h in its own Wi-Fi test, a different test that is not scored here.":
+    "درجة الاستخدام النشط من GSMArena على صفحة مواصفاتها. وقاس Notebookcheck مدة 24:45h في اختبار Wi-Fi الخاص به، وهو اختبار مختلف لا يُقيَّم هنا.",
+  "8GB or 12GB RAM, fast UFS 4.1 storage and a long update window in a compact body.":
+    "ذاكرة 8GB أو 12GB، وتخزين UFS 4.1 سريع، وفترة تحديثات طويلة في هيكل صغير.",
+  "6.31-inch 120Hz, 8-12GB RAM, 256GB UFS 4.1":
+    "6.31 بوصة 120Hz، وذاكرة 8-12GB، وUFS 4.1 بسعة 256GB",
 };

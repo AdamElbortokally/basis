@@ -100,6 +100,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Geekbench 6 multi-core 3,583; 3DMark Wild Life Extreme highest run 1,828, lowest run 1,276; text: 95% CPU stability and 70% GPU stability, with app crashes from overheating during the 3DMark stress test.",
     },
+    {
+      id: "vivo-in-store",
+      name: "vivo India online store — vivo V80",
+      publisher: "vivo",
+      url: "https://shop.vivo.com/in/product/10373",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Lists 8GB+128GB, 8GB+256GB and 8GB+512GB.",
+    },
   ],
   factors: {
     "ip-rating": { value: "IP68 and IP69", measure: "ip69", evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo Saudi Arabia spec page, Ingress Protection Rating row: IP68 and IP69." },
@@ -117,7 +126,7 @@ const phone: PhoneData = {
     "sustained-performance": { value: "69.8% GPU stability (lowest run vs best run)", measure: 69.8, evidence: "Independent measurement", reportedBy: "independent", sourceId: "gsmarena-review-performance", date: D, note: "GSMArena's 3DMark Wild Life Extreme chart: lowest run 1,276 divided by highest run 1,828; GSMArena's text says 70% GPU stability." },
     "display-size": { value: "6.59 inches", measure: 6.59, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D },
     ram: { value: "8 GB", measure: 8, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo Saudi Arabia lists 8GB + 256GB and 8GB + 512GB." },
-    "base-storage": { value: "256 GB", measure: 256, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D },
+    "base-storage": { value: "128 GB", measure: 128, evidence: "Official specification", reportedBy: "manufacturer", sourceId: "vivo-in-store", date: D, note: "vivo India sells an 8GB + 128GB version; vivo Saudi Arabia lists 256GB as its smallest." },
     "software-support-years": P("vivo Saudi Arabia states \"6-Year Extended Security Updates\" but no number of OS upgrades, so no combined OS and security commitment is scored."),
     "cpu-benchmark": { value: "Geekbench 6 multi-core: 3,583 points", measure: 3583, evidence: "Independent measurement", reportedBy: "independent", sourceId: "gsmarena-review-performance", date: D, note: "GSMArena's Geekbench 6 multi-core chart, 8GB / 512GB unit." },
     "battery-capacity": { value: "7,200 mAh (typical)", measure: 7200, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D },
@@ -166,9 +175,9 @@ const phone: PhoneData = {
       limitations: "GSMArena saw app crashes from overheating during its 3DMark stress test, and no cooling claim is listed.",
     },
     productivity: {
-      summary: "8GB RAM, 256GB UFS 3.1 and a slim body, but USB 2.0.",
+      summary: "8GB RAM, 128GB or more of UFS 3.1 storage and a slim body, but USB 2.0.",
       chain: {
-        spec: "6.59-inch 144Hz, 8GB RAM, 256GB UFS 3.1",
+        spec: "6.59-inch 144Hz, 8GB RAM, 128GB+ UFS 3.1",
         hardware: "Snapdragon 7 Gen 4 with Geekbench 6 multi-core 3,583",
         capability: "Smooth everyday performance",
         benefit: "A slim phone that handles daily apps",

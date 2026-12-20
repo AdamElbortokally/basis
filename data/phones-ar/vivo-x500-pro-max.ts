@@ -270,4 +270,20 @@ export const text: PhoneTextAr = {
     "يجعل USB 3.2 نقل ملفات الفيديو الكبيرة أسرع بكثير من معظم الهواتف.",
   "vivo does not state how long this model will get updates.":
     "لا تذكر vivo المدة التي سيحصل فيها هذا الطراز على التحديثات.",
+  "6,750 mAh (typical, Europe)":
+    "6,750 mAh (نموذجية، أوروبا)",
+  "Capacity differs by region: vivo Spain lists 6,750mAh, vivo Saudi Arabia 7,800mAh. Basis scores the lower figure.":
+    "تختلف السعة حسب المنطقة: تذكر vivo إسبانيا 6,750mAh وvivo السعودية 7,800mAh. ويُقيّم Basis الرقم الأقل.",
+  "Saudi Arabia (typical)":
+    "السعودية (نموذجية)",
+  "7,800 mAh":
+    "7,800 mAh",
+  "GSMArena tested the 7,800mAh global unit and expects lower results from the 6,750mAh European version.":
+    "اختبرت GSMArena النسخة العالمية بسعة 7,800mAh وتتوقع نتائج أقل للنسخة الأوروبية بسعة 6,750mAh.",
+  "GSMArena tested the 7,800mAh global unit; the 6,750mAh European version should last less.":
+    "اختبرت GSMArena النسخة العالمية بسعة 7,800mAh؛ ويُتوقع أن تدوم النسخة الأوروبية بسعة 6,750mAh مدة أقل.",
+  "GSMArena Active use score 24h 06m on the 7,800mAh global unit":
+    "درجة الاستخدام النشط من GSMArena ‏24h 06m على النسخة العالمية بسعة 7,800mAh",
+  "4K at up to 240fps, plus Cinematic Pro Log video (GSMArena found Log is not available at 240fps).":
+    "4K حتى 240fps، إضافة إلى فيديو Cinematic Pro Log (ووجدت GSMArena أن Log غير متاح عند 240fps).",
 };

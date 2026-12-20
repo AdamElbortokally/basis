@@ -252,4 +252,12 @@ export const text: PhoneTextAr = {
     "تذكر vivo السعودية دعم eSIM، فلا يحتاج الخط الثاني إلى شريحة فعلية ثانية.",
   "vivo states six years of security updates but no OS upgrade count.":
     "تذكر vivo ست سنوات من تحديثات الأمان لكن دون عدد لترقيات النظام.",
+  "vivo India sells an 8GB + 128GB version; vivo Saudi Arabia lists 256GB as its smallest.":
+    "تبيع vivo الهند نسخة 8GB + 128GB؛ وأصغر نسخة تذكرها vivo السعودية هي 256GB.",
+  "8GB RAM, 128GB or more of UFS 3.1 storage and a slim body, but USB 2.0.":
+    "ذاكرة 8GB، وتخزين UFS 3.1 بسعة 128GB أو أكثر، وهيكل نحيف، لكن مع USB 2.0.",
+  "6.59-inch 144Hz, 8GB RAM, 128GB+ UFS 3.1":
+    "6.59 بوصة 144Hz، وذاكرة 8GB، وUFS 3.1 بسعة 128GB+",
+  "128 GB":
+    "128 GB",
 };

@@ -268,4 +268,26 @@ export const text: PhoneTextAr = {
     "تعد vivo بتحديثات الأمان لسبع سنوات لكنها لا تذكر عدد إصدارات Android التي سيحصل عليها.",
   "vivo Saudi Arabia lists Local Peak Brightness 4500 nits. Held back: it equals the top of the 4,500-nit rubric scale, which must keep headroom.":
     "تذكر vivo السعودية سطوعًا موضعيًا أقصى 4500 nits. مؤجَّل: يساوي أعلى مقياس التقييم البالغ 4,500 nits الذي يجب أن يحتفظ بهامش.",
+  "5 years of OS upgrades and 7 years of security maintenance (vivo claim)":
+    "5 سنوات من ترقيات النظام و7 سنوات من صيانة الأمان (ادعاء vivo)",
+  "vivo Saudi Arabia: \"5-Year OS Upgrades & 7-Year Security Maintenance\". Basis scores the period covered by both OS and security updates (5 years).":
+    "vivo السعودية: \"5-Year OS Upgrades & 7-Year Security Maintenance\". ويُقيّم Basis المدة التي تشملها تحديثات النظام والأمان معًا (5 سنوات).",
+  "5,440 mAh (typical, Europe)":
+    "5,440 mAh (نموذجية، أوروبا)",
+  "Capacity differs by region: vivo Spain lists 5,440mAh, vivo Saudi Arabia 6,510mAh. Basis scores the lower figure.":
+    "تختلف السعة حسب المنطقة: تذكر vivo إسبانيا 5,440mAh وvivo السعودية 6,510mAh. ويُقيّم Basis الرقم الأقل.",
+  "Saudi Arabia (typical)":
+    "السعودية (نموذجية)",
+  "6,510 mAh":
+    "6,510 mAh",
+  "Five years of OS upgrades is shorter than the seven offered by Samsung and Google.":
+    "خمس سنوات من ترقيات النظام أقصر من السبع التي تقدمها Samsung وGoogle.",
+  "A 6,510mAh battery in Saudi Arabia (5,440mAh in Europe) with 90W wired and 40W wireless charging; endurance not yet measured by Basis.":
+    "بطارية 6,510mAh في السعودية (5,440mAh في أوروبا) مع شحن سلكي 90W ولاسلكي 40W؛ ولم يقس Basis مدة التحمل بعد.",
+  "Five years of OS upgrades, shorter than Samsung's and Google's seven.":
+    "خمس سنوات من ترقيات النظام، أقصر من سبع سنوات لدى Samsung وGoogle.",
+  "You want seven years of OS upgrades":
+    "تريد سبع سنوات من ترقيات النظام",
+  "5 years of OS upgrades, 7 years of security":
+    "5 سنوات من ترقيات النظام، و7 سنوات من الأمان",
 };

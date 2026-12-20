@@ -59,7 +59,7 @@ const phone: PhoneData = {
     { group: "Video", label: "Rear video", value: "4K at 120fps, 10-bit Log, Dolby Vision", sourceId: "vivo-sa-product" },
     { group: "Battery", label: "Capacity and charging", value: "6,510mAh typical (6,375mAh rated); 90W FlashCharge; 40W wireless", sourceId: "vivo-sa-params" },
     { group: "Connectivity", label: "SIM (Middle East)", value: "SIM1 + SIM2 / SIM1 + eSIM / eSIM + eSIM", sourceId: "vivo-sa-params" },
-    { group: "Software", label: "Updates", value: "Seven years of security updates and system maintenance (vivo claim); OS upgrade count not stated", sourceId: "vivo-sa-product" },
+    { group: "Software", label: "Updates", value: "5 years of OS upgrades and 7 years of security maintenance (vivo claim)", sourceId: "vivo-sa-product" },
   ],
   sources: [
     {
@@ -97,6 +97,15 @@ const phone: PhoneData = {
       accessed: "2026-12",
       status: "verified",
       note: "Published 14 December 2025. Geekbench 6.7 multi-core 10,615, single-core 3,562; 3DMark Wild Life Extreme Unlimited 7,629; Wild Life Extreme Stress Test 50.3%. Verdict: performance \"is throttled significantly\" under continuous load.",
+    },
+    {
+      id: "vivo-es-params",
+      name: "vivo Spain — vivo X300 Pro specifications",
+      publisher: "vivo",
+      url: "https://www.vivo.com/es/products/param/x300-pro",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Single cell: typical 5,440mAh, rated 5,325mAh.",
     },
   ],
   factors: {
@@ -231,15 +240,7 @@ const phone: PhoneData = {
       date: "2026-12-16",
       note: "DXOMARK lists 256/512/1024 GB versions worldwide; Saudi Arabia lists 512GB only.",
     },
-    "software-support-years": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "vivo Saudi Arabia: \"We guarantee seven years of security updates and system maintenance\", but it states no number of OS upgrades. Basis scores the period covered by both OS and security updates, so this stays pending.",
-    },
+    "software-support-years": { value: "5 years of OS upgrades, 7 years of security", measure: 5, evidence: "Official specification", reportedBy: "manufacturer", sourceId: "vivo-sa-product", date: "2026-12-20", note: "vivo Saudi Arabia: \"5-Year OS Upgrades & 7-Year Security Maintenance\". Basis scores the period covered by both OS and security updates (5 years)." },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 10,615 points",
       measure: 10615,
@@ -250,13 +251,14 @@ const phone: PhoneData = {
       note: "Geekbench 6.7; single-core 3,562.",
     },
     "battery-capacity": {
-      value: "6,510 mAh (typical)",
-      measure: 6510,
+      value: "5,440 mAh (typical, Europe)",
+      measure: 5440,
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "vivo-sa-params",
-      date: "2026-12-16",
-      note: "vivo Saudi Arabia: typical 6510 mAh, rated 6375 mAh. Capacity can differ by region; check the local vivo page.",
+      sourceId: "vivo-es-params",
+      date: "2026-12-20",
+      note: "Capacity differs by region: vivo Spain lists 5,440mAh, vivo Saudi Arabia 6,510mAh. Basis scores the lower figure.",
+      variants: [{ label: "Saudi Arabia (typical)", value: "6,510 mAh", sourceId: "vivo-sa-params" }],
     },
     "wired-charging": {
       value: "90 W",
@@ -359,10 +361,10 @@ const phone: PhoneData = {
         bestFor: "Heavy multitaskers",
       },
       scenarios: ["Editing photos and 4K video on the phone", "Keeping many apps open"],
-      limitations: "vivo promises seven years of security updates but no number of OS upgrades.",
+      limitations: "Five years of OS upgrades is shorter than the seven offered by Samsung and Google.",
     },
     battery: {
-      summary: "A large 6,510mAh battery with 90W wired and 40W wireless charging; endurance not yet measured by Basis.",
+      summary: "A 6,510mAh battery in Saudi Arabia (5,440mAh in Europe) with 90W wired and 40W wireless charging; endurance not yet measured by Basis.",
       chain: {
         spec: "6,510mAh typical, 90W FlashCharge, 40W wireless",
         hardware: "Large single-cell battery",
@@ -383,14 +385,14 @@ const phone: PhoneData = {
   ],
   weaknesses: [
     "50.3% GPU stability in Notebookcheck's stress test.",
-    "No OS upgrade count stated, only seven years of security updates.",
+    "Five years of OS upgrades, shorter than Samsung's and Google's seven.",
     "Heavy at 226 g.",
     "No official US launch price, so Value stays pending.",
   ],
   verdict: {
     headline: "A camera-first flagship with a 200MP telephoto and DXOMARK 171, held back only by heat under long loads.",
     bestFor: ["Photographers who zoom a lot", "Creators who shoot Log video", "People who want wireless charging and eSIM in Saudi Arabia"],
-    avoidIf: ["You play demanding games for long stretches", "You want a light phone", "You want a written OS upgrade promise"],
+    avoidIf: ["You play demanding games for long stretches", "You want a light phone", "You want seven years of OS upgrades"],
     reasonToBuy: "Among the best-tested cameras on Basis, with 4K120 Log video and top-tier speed.",
     reasonNotTo: "Notebookcheck found significant throttling and only average battery life for the capacity.",
     overlookedAdvantage: "Saudi Arabia gets 16GB of RAM and 512GB as the only version.",

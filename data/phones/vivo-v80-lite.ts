@@ -90,6 +90,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Announced 3 September 2026; \"Available. Released 2026, September 03\". No Active use score was listed. Main sensor 1/2.93\" is a GSMArena figure only.",
     },
+    {
+      id: "vivo-ph-params",
+      name: "vivo Philippines — vivo V80 Lite 5G specifications",
+      publisher: "vivo",
+      url: "https://www.vivo.com/ph/products/param/v80-lite-5g",
+      accessed: "2026-12",
+      status: "verified",
+      note: "RAM+ROM: 6 GB + 128 GB; 10000 mAh (TYP), 44W.",
+    },
   ],
   factors: {
     "ip-rating": { value: "IP68 and IP69", measure: "ip69", evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo Saudi Arabia spec page: IP68 & IP69." },
@@ -106,7 +115,7 @@ const phone: PhoneData = {
     "gpu-benchmark": P("Basis found no independent Wild Life Extreme score for the vivo V80 Lite on 2026-12-20."),
     "sustained-performance": P("Basis found no independent stress-test result for the vivo V80 Lite on 2026-12-20."),
     "display-size": { value: "6.83 inches", measure: 6.83, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D },
-    ram: { value: "8 GB", measure: 8, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo Saudi Arabia lists 8GB + 128GB and 8GB + 256GB." },
+    ram: { value: "6 GB", measure: 6, evidence: "Official specification", reportedBy: "manufacturer", sourceId: "vivo-ph-params", date: D, note: "vivo Philippines lists 6GB + 128GB; vivo Saudi Arabia lists 8GB + 128GB and 8GB + 256GB." },
     "base-storage": { value: "128 GB", measure: 128, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D },
     "software-support-years": P("Basis found no written number of OS or security update years on vivo's Saudi V80 Lite pages."),
     "cpu-benchmark": P("Basis found no independent Geekbench 6 result for the vivo V80 Lite on 2026-12-20."),
@@ -156,9 +165,9 @@ const phone: PhoneData = {
       limitations: "Graphics benchmarks and sustained performance are pending.",
     },
     productivity: {
-      summary: "8GB RAM and a 6.83-inch screen, but USB 2.0 and a 224 g body.",
+      summary: "6GB or 8GB of RAM and a 6.83-inch screen, but USB 2.0 and a 224 g body.",
       chain: {
-        spec: "6.83-inch 120Hz, 8GB RAM, UFS 3.1, USB 2.0",
+        spec: "6.83-inch 120Hz, 6-8GB RAM, UFS 3.1, USB 2.0",
         hardware: "Dimensity 7300e",
         capability: "Everyday apps on a large screen",
         benefit: "Comfortable reading and browsing",

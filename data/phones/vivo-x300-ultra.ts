@@ -100,6 +100,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Published 12 May 2026 (updated 15 May 2026 after a vivo firmware update). Geekbench 6 multi-core 10,733; 3DMark Wild Life Extreme Unlimited 7,432; Wild Life Extreme Stress Test 60.4%.",
     },
+    {
+      id: "vivo-in-params",
+      name: "vivo India — vivo X300 Ultra specifications",
+      publisher: "vivo",
+      url: "https://www.vivo.com/in/products/param/x300-ultra",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Card Slot: 2 nano SIMs (SIM1 + SIM2); no eSIM.",
+    },
   ],
   factors: {
     "ip-rating": { value: "IP68 and IP69", measure: "ip69", evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo Saudi Arabia spec page, Ingress Protection Rating row: IP68 & IP69." },
@@ -118,13 +127,13 @@ const phone: PhoneData = {
     "display-size": { value: "6.82 inches", measure: 6.82, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D },
     ram: { value: "16 GB", measure: 16, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo Saudi Arabia lists one version, 16GB + 512GB." },
     "base-storage": { value: "512 GB", measure: 512, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D },
-    "software-support-years": P("Basis found no written number of OS or security update years on vivo's Saudi X300 Ultra pages."),
+    "software-support-years": { value: "5 years of OS upgrades, 7 years of security", measure: 5, evidence: "Official specification", reportedBy: "manufacturer", sourceId: "vivo-sa-product", date: "2026-12-20", note: "vivo Saudi Arabia: \"5-Year OS Upgrades & 7-Year Security Maintenance\". Basis scores the period covered by both OS and security updates (5 years)." },
     "cpu-benchmark": { value: "Geekbench 6 multi-core: 10,733 points", measure: 10733, evidence: "Independent measurement", reportedBy: "independent", sourceId: "notebookcheck-review", date: "2026-05-12" },
     "battery-capacity": { value: "6,600 mAh (typical)", measure: 6600, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo Saudi Arabia: typical 6600 mAh, rated 6395 mAh." },
     "wired-charging": { value: "100 W", measure: 100, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D },
     "wireless-charging": { value: "40 W", measure: 40, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D },
     "independent-endurance": P("GSMArena could not be opened (rate limited) on 2026-12-16, so no Active Use Score was read."),
-    "esim-support": { value: "Physical SIM and eSIM (Saudi Arabia)", measure: "physical-and-esim", evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo Saudi Arabia Card Slot row: SIM1+SIM2 / SIM1+eSIM1 / eSIM1+eSIM2." },
+    "esim-support": { value: "Physical SIM only (India); eSIM in Saudi Arabia", measure: "physical-only", evidence: "Official specification", reportedBy: "manufacturer", sourceId: "vivo-in-params", date: "2026-12-20", note: "vivo India lists 2 nano SIMs and no eSIM; vivo Saudi Arabia lists SIM1+SIM2 / SIM1+eSIM1 / eSIM1+eSIM2. Basis scores the most restrictive major market." },
     "satellite-messaging": { value: "Not listed", measure: "none", evidence: "Confirmed absent", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo's full Saudi spec page has Network, Connectivity and Location sections and lists no satellite feature anywhere; read 2026-12-16." },
     "launch-price-usd": { value: "No US launch price", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null, note: "Basis found no official US listing or a vivo page with a launch price." },
   },
@@ -175,7 +184,7 @@ const phone: PhoneData = {
         bestFor: "Creators who edit on the phone",
       },
       scenarios: ["Editing 4K Log footage", "Copying large files to a computer over USB 3.2"],
-      limitations: "Basis found no written update commitment for this model.",
+      limitations: "Five years of OS upgrades is shorter than the seven offered by Samsung and Google.",
     },
     battery: {
       summary: "A 6,600mAh battery with 100W wired and 40W wireless charging; endurance not yet measured by Basis.",
@@ -200,7 +209,7 @@ const phone: PhoneData = {
   weaknesses: [
     "60.4% GPU stability in Notebookcheck's stress test.",
     "Heavy at 232 g or more.",
-    "No written update commitment found.",
+    "Five years of OS upgrades, shorter than Samsung's and Google's seven.",
     "No official US launch price, so Value stays pending.",
   ],
   verdict: {
@@ -210,7 +219,7 @@ const phone: PhoneData = {
     reasonToBuy: "Among the best-tested cameras on Basis, with large sensors on all three lenses.",
     reasonNotTo: "Graphics performance drops to about 60% under sustained load, and it is heavy.",
     overlookedAdvantage: "USB 3.2 makes moving large video files much faster than on most phones.",
-    overlookedWeakness: "vivo does not state how long this model will get updates.",
+    overlookedWeakness: "The Indian version has no eSIM, only two physical SIM slots.",
   },
   analysisUpdated: "2026-12",
   illustration: {

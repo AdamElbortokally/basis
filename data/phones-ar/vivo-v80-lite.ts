@@ -246,4 +246,12 @@ export const text: PhoneTextAr = {
     "لا تذكر vivo المدة التي سيحصل فيها هذا الطراز على التحديثات.",
   "vivo Saudi Arabia lists 2000 nits in high-brightness mode.":
     "تذكر vivo السعودية سطوعًا يبلغ 2000 nits في وضع السطوع العالي.",
+  "6 GB":
+    "6 GB",
+  "vivo Philippines lists 6GB + 128GB; vivo Saudi Arabia lists 8GB + 128GB and 8GB + 256GB.":
+    "تذكر vivo الفلبين 6GB + 128GB؛ وتذكر vivo السعودية 8GB + 128GB و8GB + 256GB.",
+  "6GB or 8GB of RAM and a 6.83-inch screen, but USB 2.0 and a 224 g body.":
+    "ذاكرة 6GB أو 8GB وشاشة 6.83 بوصة، لكن مع USB 2.0 وهيكل بوزن 224 غ.",
+  "6.83-inch 120Hz, 6-8GB RAM, UFS 3.1, USB 2.0":
+    "6.83 بوصة 120Hz، وذاكرة 6-8GB، وUFS 3.1، وUSB 2.0",
 };
