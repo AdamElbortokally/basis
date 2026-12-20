@@ -36,6 +36,7 @@ import p_nothing_phone_4a_pro from "./nothing-phone-4a-pro.ts";
 import p_oneplus_15 from "./oneplus-15.ts";
 import p_oppo_find_x10_pro_max from "./oppo-find-x10-pro-max.ts";
 import p_oppo_find_x10 from "./oppo-find-x10.ts";
+import p_oppo_find_x9_pro from "./oppo-find-x9-pro.ts";
 import p_oppo_reno14_pro from "./oppo-reno14-pro.ts";
 import p_oppo_reno14 from "./oppo-reno14.ts";
 import p_oppo_reno16_pro from "./oppo-reno16-pro.ts";
@@ -98,6 +99,7 @@ export const phones: PhoneData[] = [
   p_oneplus_15,
   p_oppo_find_x10_pro_max,
   p_oppo_find_x10,
+  p_oppo_find_x9_pro,
   p_oppo_reno14_pro,
   p_oppo_reno14,
   p_oppo_reno16_pro,

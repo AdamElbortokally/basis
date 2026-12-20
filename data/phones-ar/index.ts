@@ -32,6 +32,7 @@ import { text as motorolaSignature27 } from "./motorola-signature-27.ts";
 import { text as nothingPhone4aPro } from "./nothing-phone-4a-pro.ts";
 import { text as oneplus15 } from "./oneplus-15.ts";
 import { text as oppoFindX10 } from "./oppo-find-x10.ts";
+import { text as oppoFindX9Pro } from "./oppo-find-x9-pro.ts";
 import { text as oppoFindX10ProMax } from "./oppo-find-x10-pro-max.ts";
 import { text as oppoReno14 } from "./oppo-reno14.ts";
 import { text as oppoReno14Pro } from "./oppo-reno14-pro.ts";
@@ -93,6 +94,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "nothing-phone-4a-pro": nothingPhone4aPro,
   "oneplus-15": oneplus15,
   "oppo-find-x10": oppoFindX10,
+  "oppo-find-x9-pro": oppoFindX9Pro,
   "oppo-find-x10-pro-max": oppoFindX10ProMax,
   "oppo-reno14": oppoReno14,
   "oppo-reno14-pro": oppoReno14Pro,

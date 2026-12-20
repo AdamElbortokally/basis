@@ -105,6 +105,10 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "honor-x9c": {
     sa: official("https://www.honor.com/sa-en/phones/honor-x9c/spec/", B3, "Spec page on the official Honor Saudi Arabia site."),
   },
+  "oppo-find-x9-pro": {
+    eg: official("https://www.oppo.com/eg/smartphones/series-find-x/find-x9-pro/", B3B, "Product page on the official OPPO Egypt site."),
+    sa: official("https://www.oppo.com/sa-en/smartphones/series-find-x/find-x9-pro/", B3B, "Product page on the official OPPO Saudi Arabia site."),
+  },
   "oppo-reno14": {
     eg: official("https://www.oppo.com/eg/smartphones/series-reno/reno14/", B3B, "Product page on the official OPPO Egypt site; the Egypt Reno listing links to it."),
   },
