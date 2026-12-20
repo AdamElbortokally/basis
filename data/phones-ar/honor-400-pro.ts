@@ -90,8 +90,6 @@ export const text: PhoneTextAr = {
     "استقرار 42.7% في اختبار إجهاد GPU",
   "Notebookcheck's 3DMark Wild Life Stress Test.":
     "اختبار 3DMark Wild Life Stress Test من Notebookcheck.",
-  "6.7 inches":
-    "6.7 بوصة",
   "12 GB":
     "12 GB",
   "512 GB":
@@ -102,8 +100,6 @@ export const text: PhoneTextAr = {
     "يذكر جدول صيانة البرمجيات من Honor (موقع صربيا) هاتف 400 Pro بـ 6 سنوات من تحديثات Android و6 سنوات من تحديثات الأمان. قرأ Basis الجدول الصربي فقط؛ وقد تختلف المناطق الأخرى.",
   "Geekbench 6 multi-core: 6,042 points":
     "Geekbench 6 متعددة النوى: ‏6,042 نقطة",
-  "6,000 mAh typical":
-    "6,000 mAh نموذجية",
   "100 W":
     "100 W",
   "50 W":
@@ -120,8 +116,6 @@ export const text: PhoneTextAr = {
     "قُرئت ورقة مواصفات Honor في 2026-12-16: أقسام الشبكة الخلوية والشرائح والاتصال لا تذكر أي ميزة أقمار صناعية.",
   "Not listed":
     "غير مذكور",
-  "IP68 and IP69":
-    "IP68 وIP69",
   "Honor's spec sheet read on 2026-12-16 gives no nit figure for the 400 Pro display.":
     "ورقة مواصفات Honor المقروءة في 2026-12-16 لا تذكر رقم nits لشاشة 400 Pro.",
   "About $944 (UK model, converted from £699.99)":
@@ -208,8 +202,6 @@ export const text: PhoneTextAr = {
     "6,000mAh، شحن سلكي 100W، لاسلكي 50W",
   "Silicon-carbon battery":
     "بطارية سيليكون-كربون",
-  "GSMArena Active Use Score 13:54h":
-    "نتيجة GSMArena للاستخدام الفعّال 13:54h",
   "All-day use with fast top-ups":
     "استخدام طوال اليوم مع شحن سريع",
   "Heavy users who want wireless charging":

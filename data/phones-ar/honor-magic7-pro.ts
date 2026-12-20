@@ -108,8 +108,6 @@ export const text: PhoneTextAr = {
     "يذكر جدول صيانة البرمجيات من Honor (موقع صربيا) هاتف Magic7 Pro بـ 7 سنوات من تحديثات Android و7 سنوات من تحديثات الأمان. قرأ Basis الجدول الصربي فقط؛ وقد تختلف المناطق الأخرى.",
   "Geekbench 6 multi-core: 9,019 points":
     "Geekbench 6 متعددة النوى: ‏9,019 نقطة",
-  "5,850 mAh typical (5,750 mAh rated)":
-    "5,850 mAh نموذجية (5,750 mAh مقاسة)",
   "100 W":
     "100 W",
   "80 W":
@@ -122,8 +120,6 @@ export const text: PhoneTextAr = {
     "تذكر Honor ‏SIM1+SIM2 أو SIM1+eSIM أو eSIM1+eSIM2.",
   "Honor's spec sheet was read on 2026-12-16: its cellular network, SIM and connectivity sections list no satellite feature.":
     "قُرئت ورقة مواصفات Honor في 2026-12-16: أقسام الشبكة الخلوية والشرائح والاتصال لا تذكر أي ميزة أقمار صناعية.",
-  "IP68 and IP69":
-    "IP68 وIP69",
   "Honor's spec sheet gives 5,000 nits HDR peak and 1,600 nits global peak. Figures of 4,500 nits or more are not comparable with the rubric's scale, so this stays pending with the figure in this note.":
     "تذكر ورقة مواصفات Honor ذروة HDR ‏5,000 nits وذروة عالمية 1,600 nits. الأرقام 4,500 nits فأكثر غير قابلة للمقارنة مع مقياس هذه القاعدة، لذا تبقى قيد الانتظار مع الرقم في هذه الملاحظة.",
   "About $1,338 (converted from €1,299)":
@@ -210,8 +206,6 @@ export const text: PhoneTextAr = {
     "5,850mAh نموذجية، شحن سلكي 100W، لاسلكي 80W",
   "Third-generation silicon-carbon battery":
     "بطارية سيليكون-كربون من الجيل الثالث",
-  "GSMArena Active Use Score 13:53h":
-    "نتيجة GSMArena للاستخدام الفعّال 13:53h",
   "Around a full day of heavy use, quick top-ups":
     "نحو يوم كامل من الاستخدام المكثف، وشحن سريع",
   "Users who want fast charging":

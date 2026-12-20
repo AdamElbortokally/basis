@@ -102,8 +102,6 @@ export const text: PhoneTextAr = {
     "استقرار 55.4% في اختبار إجهاد GPU",
   "Notebookcheck's 3DMark Wild Life Extreme stress test; it reports some stress tests could not be completed because of overheating.":
     "اختبار 3DMark Wild Life Extreme للإجهاد من Notebookcheck؛ ويذكر أن بعض اختبارات الإجهاد لم تكتمل بسبب ارتفاع الحرارة.",
-  "7.95 inches (main), 6.52 inches (cover)":
-    "7.95 بوصة (رئيسية)، 6.52 بوصة (خارجية)",
   "16 GB":
     "16 GB",
   "512 GB":
@@ -114,8 +112,6 @@ export const text: PhoneTextAr = {
     "يذكر جدول صيانة البرمجيات من Honor (موقع صربيا) هاتف Magic V6 بـ 7 سنوات من تحديثات Android و7 سنوات من تحديثات الأمان. قرأ Basis الجدول الصربي فقط؛ وقد تختلف المناطق الأخرى.",
   "Geekbench 6 multi-core: 10,171 points":
     "Geekbench 6 متعددة النوى: ‏10,171 نقطة",
-  "6,660 mAh typical (6,510 mAh rated)":
-    "6,660 mAh نموذجية (6,510 mAh مقاسة)",
   "Honor calls it the largest battery in a foldable smartphone.":
     "تصفه Honor بأنه أكبر بطارية في هاتف ذكي قابل للطي.",
   "80 W":
@@ -130,8 +126,6 @@ export const text: PhoneTextAr = {
     "تذكر Honor ‏SIM1+SIM2 أو SIM1+eSIM أو eSIM1+eSIM2.",
   "Honor's spec sheet was read on 2026-12-16: its cellular network, SIM and connectivity sections list no satellite feature.":
     "قُرئت ورقة مواصفات Honor في 2026-12-16: أقسام الشبكة الخلوية والشرائح والاتصال لا تذكر أي ميزة أقمار صناعية.",
-  "IP68 and IP69":
-    "IP68 وIP69",
   "Honor lists 6,000 nits HDR peak on the 6.52-inch cover screen and 5,000 nits on the 7.95-inch inner screen; global peaks are 2,000 and 1,300 nits. Figures of 4,500 nits or more are not comparable with the rubric's scale, so this stays pending with the figure in this note.":
     "تذكر Honor ذروة HDR ‏6,000 nits على الشاشة الخارجية 6.52 بوصة و5,000 nits على الداخلية 7.95 بوصة؛ والذروات العالمية 2,000 و1,300 nits. الأرقام 4,500 nits فأكثر غير قابلة للمقارنة مع مقياس هذه القاعدة، لذا تبقى قيد الانتظار مع الرقم في هذه الملاحظة.",
   "About $1,918 (Malaysia model, converted from RM7,699)":
@@ -218,8 +212,6 @@ export const text: PhoneTextAr = {
     "6,660mAh نموذجية، شحن سلكي 80W، لاسلكي 66W",
   "Silicon-carbon battery":
     "بطارية سيليكون-كربون",
-  "GSMArena Active Use Score 15:21h":
-    "نتيجة GSMArena للاستخدام الفعّال 15:21h",
   "All-day use even unfolded":
     "استخدام طوال اليوم حتى وهو مفتوح",
   "Heavy users and travellers":

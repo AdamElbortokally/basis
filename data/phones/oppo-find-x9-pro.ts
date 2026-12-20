@@ -457,7 +457,7 @@ const phone: PhoneData = {
     overlookedWeakness: "Only one memory configuration is sold globally.",
   },
   analysisUpdated: "2026-12",
-  illustration: {"camera": "generic", "lenses": 4, "dims": {"h": 161.26, "w": 76.46, "d": 8.25}, "verified": {"lenses": {"url": "https://www.oppo.com/ae/smartphones/series-find-x/find-x9-pro/specs/", "checked": "2026-12-20"}, "dims": {"url": "https://www.oppo.com/ae/smartphones/series-find-x/find-x9-pro/specs/", "checked": "2026-12-20"}, "colour": null, "layout": null}, "note": "Lens count (four rear cameras including the monochrome unit) and dimensions come from OPPO UAE's Find X9 Pro spec sheet (read 2026-12-20). The camera layout, colour, front cutout and body were not visually checked, so they are drawn neutral."},
+  illustration: {"frame": "#7C8288", "back": "#A3A8AD", "backAccent": "#8A9096", "camera": "generic", "lenses": 4, "dims": {"h": 161.26, "w": 76.46, "d": 8.25}, "screen": ["#14161C", "#4A5A6E", "#D0D8E2"], "verified": {"lenses": {"url": "https://www.oppo.com/ae/smartphones/series-find-x/find-x9-pro/specs/", "checked": "2026-12-20"}, "dims": {"url": "https://www.oppo.com/ae/smartphones/series-find-x/find-x9-pro/specs/", "checked": "2026-12-20"}, "colour": null, "layout": null}, "note": "Lens count (four rear cameras including the monochrome unit) and dimensions come from OPPO UAE's Find X9 Pro spec sheet (read 2026-12-20). The camera layout, colour, front cutout and body were not visually checked, so they are drawn neutral."},
 };
 
 export default phone;

@@ -14,32 +14,18 @@ export const text: PhoneTextAr = {
     "لم يجد Basis قائمة أمريكية من OPPO.",
   "Not confirmed by Basis sources.":
     "غير مؤكد في مصادر Basis.",
-  "Basis found no US listing from OPPO.":
-    "لم يجد Basis قائمة أمريكية من OPPO.",
   "Basis found no official US listing.":
     "لم يجد Basis قائمة أمريكية رسمية.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "Not confirmed by Basis sources — check local listing.":
     "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "Basis found no official European listing; OPPO UK's site no longer lists the Reno14 Pro.":
     "لم يجد Basis قائمة أوروبية رسمية؛ لم يعد موقع OPPO البريطاني يدرج هاتف Reno14 Pro.",
   "OPPO UAE lists Nano-SIM and eSIM.":
     "تدرج OPPO الإماراتي شريحة Nano-SIM وبطاقة eSIM.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "80W SUPERVOOC wired and 50W AIRVOOC wireless.":
     "شحن SUPERVOOC سلكي بقدرة 80W وشحن AIRVOOC لاسلكي بقدرة 50W.",
   "Listed on OPPO Egypt and OPPO UAE (UAE launch 31 July 2025 at AED 2,599). OPPO Saudi Arabia's smartphone listing does not include the Reno14 Pro.":
     "مدرج على OPPO مصر وOPPO الإمارات (إطلاق الإمارات 31 يوليو 2025 بسعر AED 2,599). لا تتضمن قائمة هواتف OPPO السعودية هاتف Reno14 Pro.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
-  "80W SUPERVOOC wired and 50W AIRVOOC wireless.":
-    "شحن SUPERVOOC سلكي بقدرة 80W وشحن AIRVOOC لاسلكي بقدرة 50W.",
   "Launched in India on 8 July 2025 at ₹49,999 (12GB/256GB) and ₹54,999 (12GB/512GB); also sold in Malaysia and the Philippines.":
     "أُطلق في الهند في 8 يوليو 2025 بسعر ₹49,999 ‏(12GB/256GB) و₹54,999 ‏(12GB/512GB)؛ ويُباع أيضًا في ماليزيا والفلبين.",
   "6.83-inch AMOLED (flexible), 10-bit, 1272 x 2800":
@@ -84,8 +70,6 @@ export const text: PhoneTextAr = {
     "50 MP",
   "OPPO UAE's spec sheet lists a 50MP ƒ/2.0 ultra-wide with autofocus.":
     "تدرج ورقة مواصفات OPPO الإمارات كاميرا واسعة 50MP بفتحة ƒ/2.0 مع تركيز تلقائي.",
-  "Data pending":
-    "بانتظار البيانات",
   "No DXOMARK camera test exists for the Reno14 Pro as of 2026-12.":
     "لا يوجد اختبار DXOMARK للكاميرا لهاتف Reno14 Pro حتى 2026-12.",
   "60 fps":
@@ -96,8 +80,6 @@ export const text: PhoneTextAr = {
     "لا يوجد فيديو log أو RAW مذكور",
   "OPPO's spec sheet lists shooting modes and video formats (4K60, HDR, SuperEIS, SLO-MO) with no log or RAW option; read 2026-12-20.":
     "تدرج ورقة مواصفات OPPO أوضاع التصوير وصيغ الفيديو ‏(4K60، HDR، SuperEIS، SLO-MO) دون خيار log أو RAW؛ قُرئت في 2026-12-20.",
-  "Data pending":
-    "بانتظار البيانات",
   "No DXOMARK video test exists for the Reno14 Pro.":
     "لا يوجد اختبار DXOMARK للفيديو لهاتف Reno14 Pro.",
   "120 Hz":
@@ -106,16 +88,10 @@ export const text: PhoneTextAr = {
     "غرفة بخار + جرافيت (ادعاء OPPO)",
   "OPPO India's product page claims a \"53cm² Vapor Chamber\" and \"187.55cm² Aerospace-grade Ultra-conductive Graphite Material\".":
     "تدعي صفحة منتج OPPO الهند «غرفة بخار 53 سم²» و«مادة جرافيت فائق التوصيل بدرجة طيران 187.55 سم²».",
-  "Data pending":
-    "بانتظار البيانات",
   "No GSMArena or Notebookcheck review of the Reno14 Pro exists as of 2026-12, so no Wild Life Extreme figure is available.":
     "لا توجد مراجعة لـ Reno14 Pro في GSMArena أو Notebookcheck حتى 2026-12، لذا لا يتوفر رقم Wild Life Extreme.",
-  "Data pending":
-    "بانتظار البيانات",
   "No independent stress-test data exists for the Reno14 Pro.":
     "لا توجد بيانات مستقلة لاختبار الإجهاد لهاتف Reno14 Pro.",
-  "6.83 inches":
-    "6.83 بوصة",
   "12 GB":
     "12 GB",
   "UAE lists 12GB+512GB; a 16GB variant exists in some markets (GSMArena).":
@@ -124,12 +100,8 @@ export const text: PhoneTextAr = {
     "256 GB",
   "OPPO India's launch release lists 12GB+256GB as the base variant; the UAE store page lists only 12GB+512GB.":
     "يذكر بيان إطلاق OPPO الهند 12GB+256GB كإصدار أساسي؛ بينما تدرج صفحة متجر الإمارات 12GB+512GB فقط.",
-  "Data pending":
-    "بانتظار البيانات",
   "No OPPO page found stating an OS-and-security update period for the Reno14 Pro as of 2026-12.":
     "لم يُعثر على صفحة OPPO تذكر مدة تحديثات نظام التشغيل والأمان لهاتف Reno14 Pro حتى 2026-12.",
-  "Data pending":
-    "بانتظار البيانات",
   "No GSMArena or Notebookcheck benchmark exists for the Reno14 Pro. Review-site figures (e.g. Geekbench 6 multi-core around 6,100–6,475) are not Basis-scored sources.":
     "لا يوجد قياس أداء GSMArena أو Notebookcheck لهاتف Reno14 Pro. أرقام مواقع المراجعات ‏(مثل Geekbench 6 متعددة الأنوية نحو 6,100–6,475) ليست مصادر محسوبة في Basis.",
   "6,200 mAh typical (6,058 mAh rated)":
@@ -142,8 +114,6 @@ export const text: PhoneTextAr = {
     "50 W",
   "50W AIRVOOC listed in the spec sheet's Fast Charge section.":
     "يُدرج شحن AIRVOOC ‏50W في قسم الشحن السريع بورقة المواصفات.",
-  "Data pending":
-    "بانتظار البيانات",
   "GSMArena has not reviewed the Reno14 Pro, so no Active Use Score exists; DXOMARK has not tested it either.":
     "لم تراجع GSMArena هاتف Reno14 Pro، لذا لا يوجد Active Use Score؛ ولم تختبره DXOMARK أيضًا.",
   "Physical SIM and eSIM":

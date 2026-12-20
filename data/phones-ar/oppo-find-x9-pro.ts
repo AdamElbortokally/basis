@@ -14,32 +14,18 @@ export const text: PhoneTextAr = {
     "لم يجد Basis قائمة أمريكية من OPPO.",
   "Not confirmed by Basis sources.":
     "غير مؤكد في مصادر Basis.",
-  "Basis found no US listing from OPPO.":
-    "لم يجد Basis قائمة أمريكية من OPPO.",
   "Basis found no official US listing.":
     "لم يجد Basis قائمة أمريكية رسمية.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "Not confirmed by Basis sources — check local listing.":
     "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "Basis found no official European listing checked for this model.":
     "لم يجد Basis قائمة أوروبية رسمية تم التحقق منها لهذا الطراز.",
   "OPPO UAE lists Nano-SIM and eSIM.":
     "تدرج OPPO الإماراتي شريحة Nano-SIM وبطاقة eSIM.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "80W SUPERVOOC/UFCS wired and 50W AIRVOOC wireless.":
     "شحن SUPERVOOC/UFCS سلكي بقدرة 80W وشحن AIRVOOC لاسلكي بقدرة 50W.",
   "Listed on OPPO Egypt, OPPO Saudi Arabia and OPPO UAE (UAE sale from 14 November 2025 at AED 4,499).":
     "مدرج على OPPO مصر وOPPO السعودية وOPPO الإمارات (بيع الإمارات ابتداءً من 14 نوفمبر 2025 بسعر AED 4,499).",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
-  "80W SUPERVOOC/UFCS wired and 50W AIRVOOC wireless.":
-    "شحن SUPERVOOC/UFCS سلكي بقدرة 80W وشحن AIRVOOC لاسلكي بقدرة 50W.",
   "Launched in China on 16 October 2025; the global 16GB+512GB model went on sale in the UAE in November 2025.":
     "أُطلق في الصين في 16 أكتوبر 2025؛ وبدأ الطراز العالمي 16GB+512GB البيع في الإمارات في نوفمبر 2025.",
   "6.78-inch LTPO AMOLED (flexible), 10-bit, 1272 x 2772, 450 PPI":
@@ -100,8 +86,6 @@ export const text: PhoneTextAr = {
     "4K ‏120 إطارًا في الثانية Log ‏(BT.2020، 10-bit)",
   "OPPO UAE's product page advertises \"4K 120 fps Log\" shooting in the wide BT.2020 colour space up to 10-bit with Dolby Vision. No RAW or ProRes-class video format is listed (RAW Max/JPG Max on the page are photo modes).":
     "تعلن صفحة منتج OPPO الإمارات تصوير «4K ‏120 إطارًا في الثانية Log» بنطاق الألوان الواسع BT.2020 حتى 10-bit مع Dolby Vision. ولا تُدرج صيغة فيديو RAW أو من فئة ProRes ‏(‏RAW Max/JPG Max في الصفحة أوضاع تصوير فوتوغرافي).",
-  "Data pending":
-    "بانتظار البيانات",
   "No DXOMARK video test exists for the Find X9 Pro.":
     "لا يوجد اختبار DXOMARK للفيديو لهاتف Find X9 Pro.",
   "120 Hz":
@@ -118,8 +102,6 @@ export const text: PhoneTextAr = {
     "استقرار اختبار إجهاد GPU بنسبة 52.3%",
   "3DMark Wild Life Extreme stress test in GSMArena's review: best loop 6,808, lowest loop 3,560 — about 52% stability. GSMArena also reports the CPU test dropping to just under half its initial result within minutes.":
     "اختبار إجهاد 3DMark Wild Life Extreme في مراجعة GSMArena: أفضل دورة 6,808، وأدنى دورة 3,560 — استقرار نحو 52%. وتذكر GSMArena أيضًا أن اختبار CPU انخفض إلى ما دون نصف نتيجته الأولية خلال دقائق.",
-  "6.78 inches":
-    "6.78 بوصة",
   "16 GB":
     "16 GB",
   "OPPO UAE lists only 16GB+512GB; GSMArena's review confirms this is the only global configuration (12GB variants exist in China).":
@@ -128,8 +110,6 @@ export const text: PhoneTextAr = {
     "512 GB",
   "UFS 4.1; no microSD. GSMArena's review confirms 16GB+512GB is the only global configuration; a 1TB China variant exists.":
     "UFS 4.1؛ لا توجد بطاقة microSD. تؤكد مراجعة GSMArena أن 16GB+512GB هو الإعداد العالمي الوحيد؛ وتوجد نسخة 1TB في الصين.",
-  "Data pending":
-    "بانتظار البيانات",
   "GSMArena's review reports that Oppo promises 5 OS version updates and 6 years of ongoing patches, but no OPPO page found states the commitment, so it is not scored.":
     "تذكر مراجعة GSMArena أن OPPO تعد بـ5 تحديثات نظام و6 سنوات من الرقع المستمرة، لكن لم يُعثر على صفحة OPPO تذكر هذا الالتزام، لذا لا يُحسب.",
   "Geekbench 6 multi-core: 9,697":

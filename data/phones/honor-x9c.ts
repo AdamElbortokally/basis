@@ -411,7 +411,7 @@ const phone: PhoneData = {
     overlookedWeakness: "Only 2 years of OS updates in Malaysia — short for a 2024 phone.",
   },
   analysisUpdated: "2026-12",
-  illustration: {"camera": "generic", "lenses": 2, "dims": {"h": 162.8, "w": 75.5, "d": 7.98}, "verified": {"lenses": {"url": "https://www.honor.com/sa-en/phones/honor-x9c/spec/", "checked": "2026-12-16"}, "dims": {"url": "https://www.honor.com/sa-en/phones/honor-x9c/spec/", "checked": "2026-12-16"}, "colour": null, "layout": null}, "note": "Lens count (two rear cameras) and dimensions come from HONOR Saudi Arabia's X9c spec sheet (read 2026-12-16). The camera layout, colour, front cutout and body were not visually checked, so they are drawn neutral."},
+  illustration: {"frame": "#7C8288", "back": "#A3A8AD", "backAccent": "#8A9096", "camera": "generic", "lenses": 2, "dims": {"h": 162.8, "w": 75.5, "d": 7.98}, "screen": ["#14161C", "#4A5A6E", "#D0D8E2"], "verified": {"lenses": {"url": "https://www.honor.com/sa-en/phones/honor-x9c/spec/", "checked": "2026-12-16"}, "dims": {"url": "https://www.honor.com/sa-en/phones/honor-x9c/spec/", "checked": "2026-12-16"}, "colour": null, "layout": null}, "note": "Lens count (two rear cameras) and dimensions come from HONOR Saudi Arabia's X9c spec sheet (read 2026-12-16). The camera layout, colour, front cutout and body were not visually checked, so they are drawn neutral."},
 };
 
 export default phone;

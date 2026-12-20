@@ -90,8 +90,6 @@ export const text: PhoneTextAr = {
     "استقرار 99.7% في اختبار إجهاد GPU",
   "Notebookcheck's 3DMark Wild Life Stress Test.":
     "اختبار 3DMark Wild Life Stress Test من Notebookcheck.",
-  "6.55 inches":
-    "6.55 بوصة",
   "12 GB":
     "12 GB",
   "256 GB":
@@ -104,8 +102,6 @@ export const text: PhoneTextAr = {
     "يذكر جدول صيانة البرمجيات من Honor (موقع صربيا) هاتف HONOR 400 بـ 6 سنوات من تحديثات Android و6 سنوات من تحديثات الأمان. قرأ Basis الجدول الصربي فقط؛ وقد تختلف المناطق الأخرى.",
   "Geekbench 6 multi-core: 3,189 points":
     "Geekbench 6 متعددة النوى: ‏3,189 نقطة",
-  "6,000 mAh typical (5,870 mAh rated)":
-    "6,000 mAh نموذجية (5,870 mAh مقاسة)",
   "100 W":
     "100 W",
   "Honor's spec sheet lists up to 20V/4A SuperCharge with a 100W charger in the box.":
@@ -124,8 +120,6 @@ export const text: PhoneTextAr = {
     "غير مذكور",
   "Honor's spec sheet was read on 2026-12-16: no satellite feature is listed.":
     "قُرئت ورقة مواصفات Honor في 2026-12-16: لا تذكر أي ميزة أقمار صناعية.",
-  "IP66":
-    "IP66",
   "Honor's pages read on 2026-12-16 give no nit figure for the HONOR 400 display.":
     "الصفحات التي قرأتها Honor في 2026-12-16 لا تذكر رقم nits لشاشة HONOR 400.",
   "About $607 (UK model, converted from £449.99)":

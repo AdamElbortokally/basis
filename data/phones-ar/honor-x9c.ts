@@ -92,8 +92,6 @@ export const text: PhoneTextAr = {
     "لا توجد مراجعة Notebookcheck لهاتف X9c حتى 2026-12.",
   "No independent stress-test data found for the X9c.":
     "لم يُعثر على بيانات اختبار إجهاد مستقلة لهاتف X9c.",
-  "6.78 inches":
-    "6.78 بوصة",
   "12 GB":
     "12 GB",
   "Saudi Arabia lists 12GB+256GB; other markets offer 8GB and 512GB variants.":
@@ -106,8 +104,6 @@ export const text: PhoneTextAr = {
     "يذكر Hitech Century أن نسخ X9c الماليزية تحصل على 2 سنة من تحديثات النظام و3 سنوات من تحديثات الأمان؛ وقد تختلف المناطق الأخرى وجدول صيانة Honor لا يذكر X9c.",
   "No independent benchmark data found for the X9c.":
     "لم يُعثر على بيانات اختبار أداء مستقلة لهاتف X9c.",
-  "6,600 mAh typical (6,500 mAh rated)":
-    "6,600 mAh نموذجية (6,500 mAh مقاسة)",
   "66 W":
     "66 W",
   "No wireless charging listed":
@@ -124,8 +120,6 @@ export const text: PhoneTextAr = {
     "تذكر ورقة مواصفات Honor فتحتين Nano-SIM ولا eSIM.",
   "Honor's spec sheet was read on 2026-12-16: no satellite feature is listed.":
     "قُرئت ورقة مواصفات Honor في 2026-12-16: لا تذكر أي ميزة أقمار صناعية.",
-  "IP65M":
-    "IP65M",
   "Honor's global page lists IP65M water and dust resistance plus 2m drop resistance.":
     "تذكر صفحة Honor العالمية مقاومة ماء وغبار IP65M مع مقاومة سقوط 2m.",
   "Honor's pages read on 2026-12-16 give no nit figure for the X9c display.":

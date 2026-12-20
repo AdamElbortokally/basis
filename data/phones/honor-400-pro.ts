@@ -396,7 +396,7 @@ const phone: PhoneData = {
     overlookedWeakness: "Notebookcheck measured only 42.7% stability in the Wild Life stress test.",
   },
   analysisUpdated: "2026-12",
-  illustration: {"camera": "generic", "lenses": 3, "dims": {"h": 160.8, "w": 76.1, "d": 8.1}, "verified": {"lenses": {"url": "https://www.honor.com/sa-en/phones/honor-400-pro/spec/", "checked": "2026-12-16"}, "dims": {"url": "https://www.honor.com/sa-en/phones/honor-400-pro/spec/", "checked": "2026-12-16"}, "colour": null, "layout": null}, "note": "Lens count (three rear cameras) and dimensions come from HONOR Saudi Arabia's 400 Pro spec sheet (read 2026-12-16). The camera layout, colour, front cutout and body were not visually checked, so they are drawn neutral."},
+  illustration: {"frame": "#7C8288", "back": "#A3A8AD", "backAccent": "#8A9096", "camera": "generic", "lenses": 3, "dims": {"h": 160.8, "w": 76.1, "d": 8.1}, "screen": ["#14161C", "#4A5A6E", "#D0D8E2"], "verified": {"lenses": {"url": "https://www.honor.com/sa-en/phones/honor-400-pro/spec/", "checked": "2026-12-16"}, "dims": {"url": "https://www.honor.com/sa-en/phones/honor-400-pro/spec/", "checked": "2026-12-16"}, "colour": null, "layout": null}, "note": "Lens count (three rear cameras) and dimensions come from HONOR Saudi Arabia's 400 Pro spec sheet (read 2026-12-16). The camera layout, colour, front cutout and body were not visually checked, so they are drawn neutral."},
 };
 
 export default phone;

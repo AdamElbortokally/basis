@@ -14,32 +14,18 @@ export const text: PhoneTextAr = {
     "لم يجد Basis قائمة أمريكية من OPPO.",
   "Not confirmed by Basis sources.":
     "غير مؤكد في مصادر Basis.",
-  "Basis found no US listing from OPPO.":
-    "لم يجد Basis قائمة أمريكية من OPPO.",
   "Basis found no official US listing.":
     "لم يجد Basis قائمة أمريكية رسمية.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "Not confirmed by Basis sources — check local listing.":
     "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "Basis found no official European listing checked for this model.":
     "لم يجد Basis قائمة أوروبية رسمية تم التحقق منها لهذا الطراز.",
   "OPPO UAE lists Nano-SIM and eSIM.":
     "تدرج OPPO الإماراتي شريحة Nano-SIM وبطاقة eSIM.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "80W SUPERVOOC wired; no wireless charging listed.":
     "شحن SUPERVOOC سلكي بقدرة 80W؛ ولا تذكر شحنًا لاسلكيًا.",
   "Listed on OPPO Egypt and OPPO UAE (UAE launch 31 July 2025 at AED 1,999).":
     "مدرج على OPPO مصر وOPPO الإمارات (إطلاق الإمارات 31 يوليو 2025 بسعر AED 1,999).",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
-  "Not confirmed by Basis sources — check local listing.":
-    "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
-  "80W SUPERVOOC wired; no wireless charging listed.":
-    "شحن SUPERVOOC سلكي بقدرة 80W؛ ولا تذكر شحنًا لاسلكيًا.",
   "Launched in India in July 2025; also sold in Malaysia and the Philippines.":
     "أُطلق في الهند في يوليو 2025؛ ويُباع أيضًا في ماليزيا والفلبين.",
   "6.59-inch AMOLED (flexible, BOE), 10-bit, 1256 x 2760":
@@ -88,8 +74,6 @@ export const text: PhoneTextAr = {
     "8 MP",
   "OPPO UAE's spec sheet lists an 8MP ƒ/2.2 ultra-wide with autofocus — lower than the 50MP ultra-wides on some rivals.":
     "تدرج ورقة مواصفات OPPO الإمارات كاميرا واسعة 8MP بفتحة ƒ/2.2 مع تركيز تلقائي — أي أقل من الواسطات 50MP لدى بعض المنافسين.",
-  "Data pending":
-    "بانتظار البيانات",
   "No DXOMARK camera test exists for the Reno14 as of 2026-12.":
     "لا يوجد اختبار DXOMARK للكاميرا لهاتف Reno14 حتى 2026-12.",
   "60 fps":
@@ -100,8 +84,6 @@ export const text: PhoneTextAr = {
     "لا يوجد فيديو log أو RAW مذكور",
   "OPPO's spec sheet lists shooting modes and video formats (4K60, HDR, SLO-MO, dual-view, underwater) with no log or RAW option; read 2026-12-20.":
     "تدرج ورقة مواصفات OPPO أوضاع التصوير وصيغ الفيديو ‏(4K60، HDR، SLO-MO، عرض مزدوج، تحت الماء) دون خيار log أو RAW؛ قُرئت في 2026-12-20.",
-  "Data pending":
-    "بانتظار البيانات",
   "No DXOMARK video test exists for the Reno14.":
     "لا يوجد اختبار DXOMARK للفيديو لهاتف Reno14.",
   "120 Hz":
@@ -110,16 +92,10 @@ export const text: PhoneTextAr = {
     "غرفة بخار + جرافيت (ادعاء OPPO)",
   "OPPO India's product page claims a \"47cm² Vapor Chamber\" and \"165.96cm² Aerospace-grade Ultra-conductive Graphite Material\".":
     "تدعي صفحة منتج OPPO الهند «غرفة بخار 47 سم²» و«مادة جرافيت فائق التوصيل بدرجة طيران 165.96 سم²».",
-  "Data pending":
-    "بانتظار البيانات",
   "No GSMArena or Notebookcheck review of the Reno14 exists as of 2026-12, so no Wild Life Extreme figure is available.":
     "لا توجد مراجعة لـ Reno14 في GSMArena أو Notebookcheck حتى 2026-12، لذا لا يتوفر رقم Wild Life Extreme.",
-  "Data pending":
-    "بانتظار البيانات",
   "No independent stress-test data exists for the Reno14.":
     "لا توجد بيانات مستقلة لاختبار الإجهاد لهاتف Reno14.",
-  "6.59 inches":
-    "6.59 بوصة",
   "12 GB":
     "12 GB",
   "UAE and India list 12GB+512GB; GSMArena lists 8–16GB RAM variants in other markets (spec database).":
@@ -128,12 +104,8 @@ export const text: PhoneTextAr = {
     "512 GB",
   "OPPO UAE lists only 12GB+512GB UFS 3.1; OPPO India advertises \"up to 12GB RAM, 512GB ROM\". GSMArena lists 256GB/512GB/1TB variants elsewhere — a spec-database figure, not scored as the base.":
     "تدرج OPPO الإمارات 12GB+512GB UFS 3.1 فقط؛ وتعلن OPPO الهند «حتى 12GB ذاكرة و512GB تخزين». تدرج GSMArena نسخًا 256GB/512GB/1TB في أسواق أخرى — وهو رقم قاعدة مواصفات، لا يُحسب كأساس.",
-  "Data pending":
-    "بانتظار البيانات",
   "No OPPO page found stating an OS-and-security update period for the Reno14 as of 2026-12. OPPO India advertises a \"5-Year Durable Battery\" — a battery claim, not an update promise.":
     "لم يُعثر على صفحة OPPO تذكر مدة تحديثات نظام التشغيل والأمان لهاتف Reno14 حتى 2026-12. تعلن OPPO الهند «بطارية متينة لمدة 5 سنوات» — وهو ادعاء عن البطارية، لا وعد بالتحديثات.",
-  "Data pending":
-    "بانتظار البيانات",
   "No GSMArena or Notebookcheck benchmark exists for the Reno14. Review-site figures are not Basis-scored sources.":
     "لا يوجد قياس أداء GSMArena أو Notebookcheck لهاتف Reno14. أرقام مواقع المراجعات ليست مصادر محسوبة في Basis.",
   "6,000 mAh typical (5,840 mAh rated)":
@@ -146,8 +118,6 @@ export const text: PhoneTextAr = {
     "غير مدعوم",
   "OPPO UAE's full spec sheet lists only wired charging under Fast Charge (SUPERVOOC, VOOC 3.0, PD, PPS) with no wireless option; GSMArena's spec table also lists only 80W wired.":
     "تدرج ورقة مواصفات OPPO الإمارات الكاملة الشحن السلكي فقط ضمن الشحن السريع ‏(SUPERVOOC، VOOC 3.0، PD، PPS) دون خيار لاسلكي؛ ويذكر جدول مواصفات GSMArena أيضًا 80W سلكيًا فقط.",
-  "Data pending":
-    "بانتظار البيانات",
   "GSMArena has not reviewed the Reno14, so no Active Use Score exists; DXOMARK has not tested it either.":
     "لم تراجع GSMArena هاتف Reno14، لذا لا يوجد Active Use Score؛ ولم تختبره DXOMARK أيضًا.",
   "Physical SIM and eSIM":
