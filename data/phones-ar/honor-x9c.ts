@@ -260,4 +260,12 @@ export const text: PhoneTextAr = {
     "تصنف DXOMARK بطاريته في المرتبة 1 بشريحة $200-$400.",
   "Only 2 years of OS updates in Malaysia — short for a 2024 phone.":
     "فقط 2 سنة من تحديثات النظام في ماليزيا — قصير لهاتف 2024.",
+  "No US launch. Press reports give a Malaysian launch price of RM1,499 (12GB/256GB) in November 2024, but Basis found no HONOR press release or launch page with it; a store price is not used as a launch price.":
+    "لا إطلاق في الولايات المتحدة. تذكر التقارير الصحفية سعر إطلاق ماليزيًا قدره RM1,499 ‏(12GB/256GB) في نوفمبر 2024، لكن Basis لم يجد بيانًا صحفيًا أو صفحة إطلاق من HONOR تذكره؛ ولا يُستخدم سعر المتجر كسعر إطلاق.",
+  "No verified launch price":
+    "لا يوجد سعر إطلاق مؤكد",
+  "Malaysian launch price reported at RM1,499 (12GB/256GB); no official HONOR launch page or press release found, and store prices are not used.":
+    "سعر الإطلاق الماليزي المذكور RM1,499 ‏(12GB/256GB)؛ ولم يُعثر على صفحة إطلاق أو بيان صحفي رسمي من HONOR، ولا تُستخدم أسعار المتاجر.",
+  "Price varies by market":
+    "يختلف السعر حسب السوق",
 };

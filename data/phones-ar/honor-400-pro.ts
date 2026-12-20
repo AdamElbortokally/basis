@@ -248,4 +248,22 @@ export const text: PhoneTextAr = {
     "الشحن اللاسلكي 50W نادر في شريحة الأسعار هذه.",
   "Notebookcheck measured only 42.7% stability in the Wild Life stress test.":
     "قاست Notebookcheck استقرارًا 42.7% فقط في اختبار إجهاد Wild Life.",
+  "3DMark Wild Life Extreme Unlimited: 4,552 points":
+    "3DMark Wild Life Extreme Unlimited: ‏4,552 نقطة",
+  "73.8% GPU stress-test stability":
+    "استقرار 73.8% في اختبار إجهاد GPU",
+  "Notebookcheck's 3DMark Wild Life Extreme Stress Test. Its standard Wild Life Stress Test, which Basis does not score, gave 42.7%.":
+    "اختبار 3DMark Wild Life Extreme Stress Test من Notebookcheck. وأعطى اختبار Wild Life Stress Test القياسي، الذي لا يُقيّمه Basis، نسبة 42.7%.",
+  "Last year's Snapdragon 8 Gen 3, with good but not top-tier graphics and moderate throttling.":
+    "معالج Snapdragon 8 Gen 3 من العام الماضي، برسوميات جيدة لكن ليست من الصف الأول وتباطؤ معتدل.",
+  "Graphics trail current flagship chips; Notebookcheck's lighter Wild Life stress test dropped to 42.7%.":
+    "الرسوميات خلف رقاقات الفئة الرائدة الحالية؛ وانخفض اختبار إجهاد Wild Life الأخف من Notebookcheck إلى 42.7%.",
+  "Adreno 750 scoring 4,552 in Wild Life Extreme Unlimited, 73.8% Extreme stress stability":
+    "Adreno 750 يسجل 4,552 في Wild Life Extreme Unlimited، واستقرار 73.8% في اختبار الإجهاد Extreme",
+  "Smooth gaming in most titles; some slowdown in long sessions":
+    "لعب سلس في معظم الألعاب؛ مع بعض التباطؤ في الجلسات الطويلة",
+  "Graphics trail newer flagship chips (4,552 in Wild Life Extreme Unlimited).":
+    "الرسوميات خلف رقاقات الفئة الرائدة الأحدث (4,552 في Wild Life Extreme Unlimited).",
+  "Notebookcheck's standard Wild Life stress test dropped to 42.7% stability.":
+    "انخفض اختبار إجهاد Wild Life القياسي من Notebookcheck إلى استقرار 42.7%.",
 };

@@ -260,4 +260,12 @@ export const text: PhoneTextAr = {
     "تذكر صفحة Honor العالمية شاشة LTPO بتردد 1-120Hz في الشاشة الداخلية 7.95 بوصة والخارجية 6.52 بوصة.",
   "Notebookcheck's review says some 3DMark stress tests were aborted because of overheating, but its text gives no stability percentage that Basis could read.":
     "تذكر مراجعة Notebookcheck أن بعض اختبارات إجهاد 3DMark توقفت بسبب ارتفاع الحرارة، لكن نصها لا يذكر نسبة استقرار استطاع Basis قراءتها.",
+  "3DMark Wild Life Extreme Unlimited: 6,448 points":
+    "3DMark Wild Life Extreme Unlimited: ‏6,448 نقطة",
+  "55.4% GPU stress-test stability":
+    "استقرار 55.4% في اختبار إجهاد GPU",
+  "Notebookcheck's 3DMark Wild Life Extreme Stress Test; it reports some other stress tests were aborted because of overheating.":
+    "اختبار 3DMark Wild Life Extreme Stress Test من Notebookcheck؛ ويذكر أن بعض اختبارات الإجهاد الأخرى توقفت بسبب ارتفاع الحرارة.",
+  "Adreno 840 scoring 6,448 in Wild Life Extreme Unlimited, 55.4% Extreme stress stability":
+    "Adreno 840 يسجل 6,448 في Wild Life Extreme Unlimited، واستقرار 55.4% في اختبار الإجهاد Extreme",
 };

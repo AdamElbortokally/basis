@@ -12,11 +12,11 @@ const phone: PhoneData = {
     weight: "189 g",
   },
   pricing: {
-    launchPriceUSD: 359,
-    display: "About $359 (Malaysia model) — converted from RM1,499, the official HONOR Malaysia store price",
-    note: "No US launch. Honor's Malaysia store lists the X9c from RM1,499 (256GB) and RM1,699 (512GB); the Malaysian launch price was the same in November 2024. Converted at 4.18 MYR per US dollar (European Central Bank reference rates via Frankfurter, 2026-12-15). Malaysian prices include tax; US launch prices exclude sales tax.",
+    launchPriceUSD: null,
+    display: "Price varies by market",
+    note:
+      "No US launch. Press reports give a Malaysian launch price of RM1,499 (12GB/256GB) in November 2024, but Basis found no HONOR press release or launch page with it; a store price is not used as a launch price.",
     sourceId: "honor-my-store",
-    converted: {"amount": 1499, "currency": "MYR", "perUSD": 4.18, "asOf": "2026-12-15"},
   },
   regional: {
     us: {
@@ -327,13 +327,13 @@ const phone: PhoneData = {
       note: "Honor's pages read on 2026-12-16 give no nit figure for the X9c display.",
     },
     "launch-price-usd": {
-      value: "About $359 (Malaysia model, converted from RM1,499)",
-      measure: 359,
-      evidence: "Official specification",
-      reportedBy: "manufacturer",
-      sourceId: "honor-my-store",
-      date: "2026-12-15",
-      note: "Converted from HONOR Malaysia's current official store price at 4.18 MYR/USD (ECB via Frankfurter, 2026-12-15); the same RM1,499 was the November 2024 Malaysian launch price per press reports.",
+      value: "No verified launch price",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Malaysian launch price reported at RM1,499 (12GB/256GB); no official HONOR launch page or press release found, and store prices are not used.",
     },
   },
   useCases: {

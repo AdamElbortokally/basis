@@ -254,4 +254,16 @@ export const text: PhoneTextAr = {
     "قاست Notebookcheck استقرارًا 57.6% فقط في اختبار إجهاد Wild Life.",
   "Honor's global overview page lists a 1-120Hz adaptive refresh rate; the Saudi spec page does not state the rate.":
     "تذكر صفحة Honor العالمية معدل تحديث متكيفًا 1-120Hz؛ ولا تذكر صفحة المواصفات السعودية المعدل.",
+  "3DMark Wild Life Extreme Unlimited: 5,933 points":
+    "3DMark Wild Life Extreme Unlimited: ‏5,933 نقطة",
+  "Notebookcheck reports only the standard Wild Life Stress Test (57.6%), not the Wild Life Extreme stress test Basis scores.":
+    "يذكر Notebookcheck اختبار Wild Life Stress Test القياسي فقط (57.6%)، لا اختبار إجهاد Wild Life Extreme الذي يُقيّمه Basis.",
+  "Notebookcheck measured 57.6% stability in its standard Wild Life stress test and found it trails rivals with the same chip.":
+    "قاس Notebookcheck استقرارًا بنسبة 57.6% في اختبار إجهاد Wild Life القياسي، ووجد أنه يتأخر عن المنافسين بالرقاقة نفسها.",
+  "Adreno 830 scoring 5,933 in Wild Life Extreme Unlimited":
+    "Adreno 830 يسجل 5,933 في Wild Life Extreme Unlimited",
+  "Throttles under sustained load (57.6% in Notebookcheck's standard Wild Life stress test).":
+    "يتباطأ تحت الحمل المستمر (57.6% في اختبار إجهاد Wild Life القياسي من Notebookcheck).",
+  "Notebookcheck found it scores below other Snapdragon 8 Elite phones, which it puts down to cooling.":
+    "وجد Notebookcheck أنه يسجل أقل من هواتف Snapdragon 8 Elite الأخرى، ويعزو ذلك إلى التبريد.",
 };

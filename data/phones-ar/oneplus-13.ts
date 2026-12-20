@@ -286,4 +286,12 @@ export const text: PhoneTextAr = {
     "4K Dolby Vision متاح على كل كاميرا بما فيها السيلفي.",
   "The 4,500-nit peak brightness figure sits exactly at Basis's pending threshold.":
     "يقع رقم ذروة السطوع 4,500 نيت عند حد «قيد البيانات» في Basis تمامًا.",
+  "The OnePlus 13 launched in the US (reported at $899.99 for 12GB/256GB), but OnePlus's US press pages now show only a support notice, so Basis could not open an official US launch price. A foreign price is not converted when there was a US launch.":
+    "أُطلق OnePlus 13 في الولايات المتحدة (بسعر مذكور $899.99 لنسخة 12GB/256GB)، لكن صفحات OnePlus الصحفية الأمريكية تعرض الآن إشعار دعم فقط، لذا لم يستطع Basis فتح سعر إطلاق أمريكي رسمي. ولا يُحوَّل سعر أجنبي عند وجود إطلاق أمريكي.",
+  "No verified launch price":
+    "لا يوجد سعر إطلاق مؤكد",
+  "US launch price reported at $899.99 (12GB/256GB); OnePlus's US press release can no longer be opened, so it stays pending.":
+    "سعر الإطلاق الأمريكي المذكور $899.99 ‏(12GB/256GB)؛ ولم يعد ممكنًا فتح البيان الصحفي الأمريكي من OnePlus، لذا يبقى قيد الانتظار.",
+  "Price varies by market":
+    "يختلف السعر حسب السوق",
 };

@@ -194,4 +194,10 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"added","date":"2026-12-20","phone":"oppo-reno14","name":"OPPO Reno14","scores":[{"field":"video","from":null,"to":4.1},{"field":"travel","from":null,"to":8.1},{"field":"coverage","from":0,"to":43}]},
   {"type":"added","date":"2026-12-20","phone":"oppo-reno14-pro","name":"OPPO Reno14 Pro","scores":[{"field":"video","from":null,"to":4.1},{"field":"travel","from":null,"to":8.1},{"field":"coverage","from":0,"to":43}]},
   {"type":"evidence","date":"2026-12-20","phone":"honor-magic-v6","name":"Honor Magic V6","factors":[{"key":"sustained-performance","from":55.4,"to":null}],"scores":[{"field":"gaming","from":5.9,"to":null},{"field":"coverage","from":72,"to":65}]},
+  {"type":"evidence","date":"2026-12-20","phone":"honor-400","name":"Honor 400","factors":[{"key":"sustained-performance","from":99.7,"to":null}],"scores":[{"field":"gaming","from":2.7,"to":null},{"field":"coverage","from":60,"to":53}]},
+  {"type":"evidence","date":"2026-12-20","phone":"honor-400-pro","name":"Honor 400 Pro","factors":[{"key":"gpu-benchmark","from":6885,"to":4552},{"key":"sustained-performance","from":42.7,"to":73.8}],"scores":[{"field":"gaming","from":5,"to":5.7}]},
+  {"type":"evidence","date":"2026-12-20","phone":"honor-magic-v6","name":"Honor Magic V6","factors":[{"key":"gpu-benchmark","from":7153,"to":6448},{"key":"sustained-performance","from":null,"to":55.4}],"scores":[{"field":"gaming","from":null,"to":5.6},{"field":"coverage","from":65,"to":72}]},
+  {"type":"evidence","date":"2026-12-20","phone":"honor-magic7-pro","name":"Honor Magic7 Pro","factors":[{"key":"gpu-benchmark","from":6521,"to":5933},{"key":"sustained-performance","from":57.6,"to":null}],"scores":[{"field":"overall","from":5.9,"to":null},{"field":"gaming","from":5.7,"to":null},{"field":"coverage","from":98,"to":91}]},
+  {"type":"evidence","date":"2026-12-20","phone":"honor-x9c","name":"Honor X9c","factors":[{"key":"launch-price-usd","from":359,"to":null}],"scores":[]},
+  {"type":"evidence","date":"2026-12-20","phone":"oneplus-13","name":"OnePlus 13","factors":[{"key":"launch-price-usd","from":758,"to":null}],"scores":[]},
 ];

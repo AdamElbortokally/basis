@@ -12,12 +12,11 @@ const phone: PhoneData = {
     weight: "213 g",
   },
   pricing: {
-    launchPriceUSD: 758,
-    display: "About $758 (12GB / 256GB) — converted from ₹69,999, OnePlus India's listed price",
+    launchPriceUSD: null,
+    display: "Price varies by market",
     note:
-      "No US price page could be opened (oneplus.com/us returns a region notice). OnePlus India's product page lists the OnePlus 13 from ₹69,999 (12GB/256GB). Converted at 92.31 INR per US dollar (Frankfurter/ECB reference rates, 2026-12-18). Indian prices include tax; US launch prices exclude sales tax. OnePlus community announcements reported a ₹69,999 India launch price and $899.99 US launch price on 7 January 2025, but those pages did not render for Basis.",
+      "The OnePlus 13 launched in the US (reported at $899.99 for 12GB/256GB), but OnePlus's US press pages now show only a support notice, so Basis could not open an official US launch price. A foreign price is not converted when there was a US launch.",
     sourceId: "oneplus-in-product",
-    converted: { amount: 69999, currency: "INR", perUSD: 92.31, asOf: "2026-12-18" },
   },
   regional: {
     us: {
@@ -373,13 +372,13 @@ const phone: PhoneData = {
       note: "OnePlus's spec sheet lists 1,600 nits HBM and 4,500 nits peak — at the 4,500-nit threshold Basis holds as Data pending. GSMArena's review measured about 1,450 nits maximum in its own testing.",
     },
     "launch-price-usd": {
-      value: "About $758 (India listed price, converted from ₹69,999)",
-      measure: 758,
-      evidence: "Official specification",
-      reportedBy: "manufacturer",
-      sourceId: "oneplus-in-product",
-      date: "2026-12-20",
-      note: "OnePlus India's product page lists the OnePlus 13 from ₹69,999 (12GB/256GB). Converted at 92.31 INR/USD (Frankfurter/ECB reference rates, 2026-12-18). Indian prices include tax. OnePlus's own community announcement reported a $899.99 US launch price on 7 January 2025, but oneplus.com/us did not render for Basis.",
+      value: "No verified launch price",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "US launch price reported at $899.99 (12GB/256GB); OnePlus's US press release can no longer be opened, so it stays pending.",
     },
   },
   useCases: {

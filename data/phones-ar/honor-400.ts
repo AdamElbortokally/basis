@@ -256,4 +256,14 @@ export const text: PhoneTextAr = {
     "قاست Notebookcheck استقرارًا 99.7% في اختبار إجهاد Wild Life — نادر في هذه الفئة.",
   "Digital zoom only — there is no telephoto lens.":
     "تقريب رقمي فقط — لا توجد عدسة تليفوتوغرافية.",
+  "Notebookcheck reports only the standard Wild Life Stress Test (99.7%), not the Wild Life Extreme stress test Basis scores.":
+    "يذكر Notebookcheck اختبار Wild Life Stress Test القياسي فقط (99.7%)، لا اختبار إجهاد Wild Life Extreme الذي يُقيّمه Basis.",
+  "A Snapdragon 7 Gen 3 that barely throttles — 99.7% in Notebookcheck's standard Wild Life stress test.":
+    "معالج Snapdragon 7 Gen 3 بالكاد يتباطأ — 99.7% في اختبار إجهاد Wild Life القياسي من Notebookcheck.",
+  "Adreno 720 scoring 1,488 in Wild Life Extreme Unlimited":
+    "Adreno 720 يسجل 1,488 في Wild Life Extreme Unlimited",
+  "99.7% in Notebookcheck's standard Wild Life stress test.":
+    "99.7% في اختبار إجهاد Wild Life القياسي من Notebookcheck.",
+  "Notebookcheck measured 99.7% stability in its standard Wild Life stress test, which is rare in this class.":
+    "قاس Notebookcheck استقرارًا بنسبة 99.7% في اختبار إجهاد Wild Life القياسي، وهو أمر نادر في هذه الفئة.",
 };
