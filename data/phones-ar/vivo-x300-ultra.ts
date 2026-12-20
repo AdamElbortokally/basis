@@ -282,4 +282,8 @@ export const text: PhoneTextAr = {
     "خمس سنوات من ترقيات النظام، أقصر من سبع سنوات لدى Samsung وGoogle.",
   "The Indian version has no eSIM, only two physical SIM slots.":
     "لا تدعم النسخة الهندية eSIM، بل منفذين لشريحتين فعليتين فقط.",
+  "India: two nano SIMs, no eSIM (vivo India). Other Asian markets not confirmed — check the local listing.":
+    "الهند: شريحتا nano دون eSIM (vivo الهند). ولم تُؤكَّد الأسواق الآسيوية الأخرى — راجع القائمة المحلية.",
+  "You want more than five years of OS upgrades":
+    "تريد أكثر من خمس سنوات من ترقيات النظام",
 };

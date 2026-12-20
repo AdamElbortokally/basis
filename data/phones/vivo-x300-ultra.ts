@@ -41,7 +41,7 @@ const phone: PhoneData = {
       availability: "Listed on vivo Saudi Arabia with a Buy now button, in 16GB + 512GB.",
     },
     asia: {
-      sim: "Not confirmed by Basis sources — check local listing.",
+      sim: "India: two nano SIMs, no eSIM (vivo India). Other Asian markets not confirmed — check the local listing.",
       bands: "Not confirmed by Basis sources — check local listing.",
       charging: "Not confirmed by Basis sources — check local listing.",
       availability: "Not confirmed by Basis sources — check local listing.",
@@ -215,7 +215,7 @@ const phone: PhoneData = {
   verdict: {
     headline: "vivo's three-lens camera flagship: 1/1.12-inch main, 200MP 85mm zoom and 4K120 Log, at a heavy 232 g.",
     bestFor: ["Photographers who want prime-lens style cameras", "Creators who shoot Log video", "People who move big files over USB"],
-    avoidIf: ["You play long 3D gaming sessions", "You want a light phone", "You want a written update promise"],
+    avoidIf: ["You play long 3D gaming sessions", "You want a light phone", "You want more than five years of OS upgrades"],
     reasonToBuy: "Among the best-tested cameras on Basis, with large sensors on all three lenses.",
     reasonNotTo: "Graphics performance drops to about 60% under sustained load, and it is heavy.",
     overlookedAdvantage: "USB 3.2 makes moving large video files much faster than on most phones.",

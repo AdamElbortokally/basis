@@ -264,4 +264,8 @@ export const text: PhoneTextAr = {
     "ذاكرة 8GB أو 12GB، وتخزين UFS 4.1 سريع، وفترة تحديثات طويلة في هيكل صغير.",
   "6.31-inch 120Hz, 8-12GB RAM, 256GB UFS 4.1":
     "6.31 بوصة 120Hz، وذاكرة 8-12GB، وUFS 4.1 بسعة 256GB",
+  "18h 47m is a solid result but behind the longest-lasting phones; Notebookcheck's separate Wi-Fi test is not scored.":
+    "نتيجة 18h 47m جيدة لكنها خلف أطول الهواتف عمرًا للبطارية؛ ولا يُقيَّم اختبار Wi-Fi المنفصل من Notebookcheck.",
+  "GSMArena Active use score 18h 47m":
+    "درجة الاستخدام النشط من GSMArena ‏18h 47m",
 };

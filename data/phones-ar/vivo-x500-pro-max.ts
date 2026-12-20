@@ -286,4 +286,12 @@ export const text: PhoneTextAr = {
     "درجة الاستخدام النشط من GSMArena ‏24h 06m على النسخة العالمية بسعة 7,800mAh",
   "4K at up to 240fps, plus Cinematic Pro Log video (GSMArena found Log is not available at 240fps).":
     "4K حتى 240fps، إضافة إلى فيديو Cinematic Pro Log (ووجدت GSMArena أن Log غير متاح عند 240fps).",
+  "GSMArena measured a 24h 06m Active use score on the 7,800mAh global unit, not on the 6,750mAh European version that Basis scores, so it is not counted.":
+    "قاست GSMArena درجة استخدام نشط 24h 06m على النسخة العالمية بسعة 7,800mAh، لا على النسخة الأوروبية بسعة 6,750mAh التي يُقيّمها Basis، لذا لا تُحتسب.",
+  "A 7,800mAh battery (6,750mAh in Europe) with 90W wired and 40W wireless charging.":
+    "بطارية 7,800mAh (6,750mAh في أوروبا) مع شحن سلكي 90W ولاسلكي 40W.",
+  "GSMArena tested the 7,800mAh global unit; the 6,750mAh European version should last less, so Basis's endurance factor stays pending.":
+    "اختبرت GSMArena النسخة العالمية بسعة 7,800mAh؛ ويُتوقع أن تدوم النسخة الأوروبية بسعة 6,750mAh مدة أقل، لذا يبقى عامل التحمل لدى Basis قيد الانتظار.",
+  "GSMArena Active use score of 24h 06m on the 7,800mAh global unit.":
+    "درجة استخدام نشط 24h 06m من GSMArena على النسخة العالمية بسعة 7,800mAh.",
 };

@@ -311,12 +311,12 @@ const phone: PhoneData = {
       chain: {
         spec: "6,500mAh typical, 90W FlashCharge, 40W wireless",
         hardware: "Large cell in a compact body",
-        capability: "Notebookcheck: long battery life",
+        capability: "GSMArena Active use score 18h 47m",
         benefit: "A full day or more from a small phone",
         bestFor: "People who want a small phone that lasts",
       },
       scenarios: ["A long day out without a charger", "Topping up on a wireless stand"],
-      limitations: "No GSMArena Active Use Score yet, so Basis's endurance factor is pending.",
+      limitations: "18h 47m is a solid result but behind the longest-lasting phones; Notebookcheck's separate Wi-Fi test is not scored.",
     },
   },
   strengths: [

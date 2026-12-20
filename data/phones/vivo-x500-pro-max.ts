@@ -160,7 +160,7 @@ const phone: PhoneData = {
     "battery-capacity": { value: "6,750 mAh (typical, Europe)", measure: 6750, evidence: "Official specification", reportedBy: "manufacturer", sourceId: "vivo-es-params", date: D, note: "Capacity differs by region: vivo Spain lists 6,750mAh, vivo Saudi Arabia 7,800mAh. Basis scores the lower figure.", variants: [{ label: "Saudi Arabia (typical)", value: "7,800 mAh", sourceId: SA }] },
     "wired-charging": { value: "90 W", measure: 90, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D },
     "wireless-charging": { value: "40 W", measure: 40, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D },
-    "independent-endurance": { value: "Active use score 24h 06m", measure: 24.1, evidence: "Independent measurement", reportedBy: "independent", sourceId: "gsmarena-review-battery", date: D, note: "GSMArena tested the 7,800mAh global unit and expects lower results from the 6,750mAh European version." },
+    "independent-endurance": { value: "Data pending", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null, note: "GSMArena measured a 24h 06m Active use score on the 7,800mAh global unit, not on the 6,750mAh European version that Basis scores, so it is not counted." },
     "esim-support": { value: "Physical SIM only (Saudi Arabia)", measure: "physical-only", evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo Saudi Arabia Card Slot row: 2 nano SIMs; no eSIM listed. Notebookcheck says the China version has eSIM." },
     "satellite-messaging": { value: "Not listed", measure: "none", evidence: "Confirmed absent", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo's full Saudi spec page has Network, Connectivity and Location sections and lists no satellite feature anywhere; read 2026-12-20." },
     "launch-price-usd": { value: "No US launch price", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null, note: "Basis found no official US listing or a vivo page with a launch price." },
@@ -215,7 +215,7 @@ const phone: PhoneData = {
       limitations: "Basis found no written update commitment for this model.",
     },
     battery: {
-      summary: "A 7,800mAh battery with 90W wired and 40W wireless charging, and a 24h 06m Active use score.",
+      summary: "A 7,800mAh battery (6,750mAh in Europe) with 90W wired and 40W wireless charging.",
       chain: {
         spec: "7,800mAh typical, 90W FlashCharge, 40W wireless",
         hardware: "Large silicon-carbon cell",
@@ -224,12 +224,12 @@ const phone: PhoneData = {
         bestFor: "People who use their phone all day",
       },
       scenarios: ["A long travel day", "Topping up on a wireless stand"],
-      limitations: "GSMArena tested the 7,800mAh global unit; the 6,750mAh European version should last less.",
+      limitations: "GSMArena tested the 7,800mAh global unit; the 6,750mAh European version should last less, so Basis's endurance factor stays pending.",
     },
   },
   strengths: [
     "7,800mAh battery with 90W wired and 40W wireless charging.",
-    "GSMArena Active use score of 24h 06m.",
+    "GSMArena Active use score of 24h 06m on the 7,800mAh global unit.",
     "4K at up to 240fps, plus Cinematic Pro Log video (GSMArena found Log is not available at 240fps).",
     "1/1.28-inch main camera and 200MP telephoto.",
     "IP68/IP69 and USB 3.2.",
