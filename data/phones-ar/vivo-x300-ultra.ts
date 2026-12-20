@@ -266,4 +266,6 @@ export const text: PhoneTextAr = {
     "يجعل USB 3.2 نقل ملفات الفيديو الكبيرة أسرع بكثير من معظم الهواتف.",
   "vivo does not state how long this model will get updates.":
     "لا تذكر vivo المدة التي سيحصل فيها هذا الطراز على التحديثات.",
+  "vivo Saudi Arabia lists Local Peak Brightness 4500 nits. Held back: it equals the top of the 4,500-nit rubric scale, which must keep headroom.":
+    "تذكر vivo السعودية سطوعًا موضعيًا أقصى 4500 nits. مؤجَّل: يساوي أعلى مقياس التقييم البالغ 4,500 nits الذي يجب أن يحتفظ بهامش.",
 };

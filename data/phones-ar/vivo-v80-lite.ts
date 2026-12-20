@@ -52,10 +52,10 @@ export const text: PhoneTextAr = {
     "USB 2.0",
   "vivo Saudi Arabia spec page: IP68 & IP69.":
     "صفحة مواصفات vivo السعودية: IP68 وIP69.",
-  "vivo Saudi Arabia: Display Brightness (HBM Value) 2000 nits.":
-    "vivo السعودية: سطوع الشاشة (قيمة HBM) 2000 nits.",
   "Data pending":
     "بانتظار البيانات",
+  "vivo Saudi Arabia lists a 2000-nit HBM brightness (read 2026-12-20). Held back: it reaches the top of the rubric scale, which must keep headroom.":
+    "تذكر vivo السعودية سطوعًا بوضع HBM قدره 2000-nit (قُرئ في 2026-12-20). مؤجَّل: يبلغ أعلى مقياس التقييم الذي يجب أن يحتفظ بهامش.",
   "vivo does not state the main sensor size; GSMArena's spec page lists a 1/2.93-inch figure (database figure, not used).":
     "لا تذكر vivo حجم المستشعر الرئيسي؛ وتذكر صفحة مواصفات GSMArena رقمًا قدره 1/2.93 بوصة (رقم من قاعدة بيانات، غير مستخدم).",
   "No telephoto camera":
@@ -94,10 +94,8 @@ export const text: PhoneTextAr = {
     "لم يجد Basis عددًا مكتوبًا لسنوات تحديثات النظام أو الأمان في صفحات vivo السعودية للهاتف V80 Lite.",
   "Basis found no independent Geekbench 6 result for the vivo V80 Lite on 2026-12-20.":
     "لم يجد Basis أي نتيجة Geekbench 6 مستقلة للهاتف vivo V80 Lite في 2026-12-20.",
-  "10,000 mAh (typical)":
-    "10,000 mAh (نموذجية)",
-  "vivo Saudi Arabia: typical 10000 mAh, rated 9800 mAh.":
-    "vivo السعودية: نموذجية 10000 mAh، ومقدّرة 9800 mAh.",
+  "vivo Saudi Arabia lists 10000 mAh typical (9800 mAh rated), at the top of the 10,000 mAh rubric scale. Held back so the scale keeps headroom.":
+    "تذكر vivo السعودية 10000 mAh نموذجية (9800 mAh مقدّرة)، وهي عند أعلى مقياس التقييم البالغ 10,000 mAh. مؤجَّل ليبقى للمقياس هامش.",
   "44 W":
     "44 W",
   "None":

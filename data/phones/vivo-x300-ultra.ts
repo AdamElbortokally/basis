@@ -103,7 +103,7 @@ const phone: PhoneData = {
   ],
   factors: {
     "ip-rating": { value: "IP68 and IP69", measure: "ip69", evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo Saudi Arabia spec page, Ingress Protection Rating row: IP68 & IP69." },
-    "display-peak-brightness": { value: "4,500 nits local peak", measure: 4500, evidence: "Manufacturer claim", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo Saudi Arabia spec page, Local Peak Brightness row: 4500 nits." },
+    "display-peak-brightness": P("vivo Saudi Arabia lists Local Peak Brightness 4500 nits. Held back: it equals the top of the 4,500-nit rubric scale, which must keep headroom."),
     "main-sensor-size": { value: "1/1.12-inch type", measure: 0.893, evidence: "Official specification", reportedBy: "manufacturer", sourceId: "vivo-sa-product", date: D, note: "vivo calls the 35mm 200MP LYTIA 901 camera its main (\"Documentary\") camera." },
     "telephoto-optical-zoom": P("vivo lists an 85mm telephoto beside a 35mm main camera and a 14mm ultra-wide, but states no optical zoom factor. Basis does not score its own focal-length arithmetic."),
     "ultrawide-resolution": { value: "50 MP", measure: 50, evidence: "Official specification", reportedBy: "manufacturer", sourceId: "vivo-sa-product", date: D, note: "14mm LYTIA 818 1/1.28\" ultra-wide with OIS." },

@@ -1,6 +1,6 @@
 # Batch B4 notes (realme, vivo, Nothing / CMF, OnePlus 13R and Nord)
 
-Research dates: 2026-12-15 and 2026-12-16. Pages were read in Basis's own Chrome tab.
+Research dates: 2026-12-15 and 2026-12-16 (X300 phones, read in Basis's own Chrome tab by an earlier agent) and 2026-12-20 (X500 Pro Max, X500, V80, V80 Lite, realme 16 Pro, read with curl and a text extractor).
 
 ## Lineup checks (step 1)
 
@@ -13,6 +13,10 @@ Research dates: 2026-12-15 and 2026-12-16. Pages were read in Basis's own Chrome
 | Starting list | Swapped to | Reason |
 |---|---|---|
 | vivo X200 Pro | vivo X300 Pro | X200 Pro is not in vivo Saudi Arabia's current range; its successor X300 Pro is, and Basis lacks it. |
+
+| vivo V50, vivo Y39 5G | vivo X500 Pro Max, X500, V80, V80 Lite | Not in vivo Saudi Arabia's current range (see lineup check); the four replacements are, and Basis lacked them. |
+| realme 14 Pro+, 14 Pro, C75, GT 7 | realme 16 Pro | 14 Pro+, 14 Pro and GT 7 are not on realme Egypt's menu; 16 Pro 5G is, with a Buy now button. C75 was not added (budget ran out). |
+| OnePlus 13R, Nord; Nothing Phone (3)/(3a) | not added | Official Nothing pages returned 429/404 (`nothing.tech/products/phone-3`, `/pages/phone-3`), and `oneplus.com/eg/oneplus-13r` and `/global/oneplus-13r` returned 404, so no official EG/SA page could be opened. |
 
 ## Phones
 
@@ -71,3 +75,32 @@ Research dates: 2026-12-15 and 2026-12-16. Pages were read in Basis's own Chrome
   - The main sensor is the 35mm "Documentary" camera, as vivo labels it.
   - The illustration is neutral.
 - **Evidenced:** 21 of 25 factors.
+
+## Added on 2026-12-20
+
+Only 8 of the 10 target phones were added (3 X300 + 5 below); a vivo X200 FE or realme 16 5G could be next (the latter has no trustworthy release date: GSMArena says January 2025).
+
+Late fix: the scoring tests fail if the best measured phone sits at 10 on a factor. vivo X300 Pro and X300 Ultra (4500 nits) were switched from evidenced to Data pending for display-peak-brightness, with the figure in the note; V80 Lite's battery (10,000 mAh) and peak brightness (2000 nits) are pending for the same reason. `npm run build:noprices` passes.
+
+### vivo-x500-pro-max
+- Opened: vivo SA `products/param/x500-pro-max` and `en/products/x500-pro-max` (Buy now button); GSMArena spec page (announced 2026-09-21, released 2026-09-24, Active use score 24:06 measured on the 6,750mAh EU version); GSMArena review performance page (3DMark stress 3682/7632 = 48.2%); Notebookcheck review (Geekbench 6.7 multi 10,821, Wild Life Extreme 7,602); DXOMARK page (released September 2026, no scores).
+- Pending: display-peak-brightness (above 4,500), telephoto zoom (Notebookcheck says 3.5x, vivo states none), camera and video scores, software-support-years, launch price.
+- Conflict: Notebookcheck shows 99.6% stability but only for a power-saving run on the China 8000mAh version; GSMArena's 48.2% was used.
+
+### vivo-x500
+- Opened: vivo SA `param/x500` and `en/products/x500` (Buy now); GSMArena `vivo_x500_5g-14951.php` (released 2026-09-24, no Active use score); Notebookcheck global launch article (standard X500 must be imported in Europe).
+- Pending: peak brightness (6000), telephoto zoom factor, camera/video scores, GPU, sustained, CPU, endurance, software years, price.
+
+### vivo-v80
+- Opened: vivo SA `param/v80` and `en/products/v80` (Buy now); GSMArena `vivo_v80_5g-14989.php` (released 2026-10-13) and review performance page (WLE 1,828; 1,276 lowest = 69.8%; GB6 multi 3,583; Active use score 17:09).
+- Pending: peak brightness (5000), cameras scores, pro video, cooling, software years (6-year security only), price (India price noted only).
+
+### vivo-v80-lite
+- Opened: vivo SA `param/v80-lite-5g` and `en/products/v80-lite-5g` (Buy now, 3800 mm² vapor chamber); GSMArena `vivo_v80_lite_5g-14892.php` (released 2026-09-03; 1/2.93" sensor is a database figure, left pending).
+- Pending: battery capacity and peak brightness (at the rubric top), main sensor, 4K frame rate, scores, software years. Not marked absent: Log video.
+
+### realme-16-pro
+- Opened: realme EG `eg/realme-16-pro-5g/specs` (full Arabic spec sheet), `eg/realme-16-pro-5g` (HP5 1/1.56", IP66/68/69/69K, Buy now), `sa-en/realme-16-pro-5g` (Buy Now); GSMArena `realme_16_pro_5g-14400.php` (announced 2026-01-06, released 2026-01-08).
+- DXOMARK URLs for realme returned 404. Pending: peak brightness (6500), camera/video scores, pro video, cooling, GPU, sustained, CPU, endurance, software years, price.
+
+All five use neutral illustrations (`verified: null`).

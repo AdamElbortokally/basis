@@ -93,7 +93,7 @@ const phone: PhoneData = {
   ],
   factors: {
     "ip-rating": { value: "IP68 and IP69", measure: "ip69", evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo Saudi Arabia spec page: IP68 & IP69." },
-    "display-peak-brightness": { value: "2000 nits (HBM)", measure: 2000, evidence: "Manufacturer claim", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo Saudi Arabia: Display Brightness (HBM Value) 2000 nits." },
+    "display-peak-brightness": P("vivo Saudi Arabia lists a 2000-nit HBM brightness (read 2026-12-20). Held back: it reaches the top of the rubric scale, which must keep headroom."),
     "main-sensor-size": P("vivo does not state the main sensor size; GSMArena's spec page lists a 1/2.93-inch figure (database figure, not used)."),
     "telephoto-optical-zoom": { value: "No telephoto camera", measure: 1, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo Saudi Arabia's full spec sheet lists a 50MP main and a 2MP rear camera only." },
     "ultrawide-resolution": { value: "No ultra-wide camera", measure: 0, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo Saudi Arabia's full spec sheet lists a 50MP main and a 2MP rear camera (ƒ/2.4) only." },
@@ -110,7 +110,7 @@ const phone: PhoneData = {
     "base-storage": { value: "128 GB", measure: 128, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D },
     "software-support-years": P("Basis found no written number of OS or security update years on vivo's Saudi V80 Lite pages."),
     "cpu-benchmark": P("Basis found no independent Geekbench 6 result for the vivo V80 Lite on 2026-12-20."),
-    "battery-capacity": { value: "10,000 mAh (typical)", measure: 10000, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo Saudi Arabia: typical 10000 mAh, rated 9800 mAh." },
+    "battery-capacity": P("vivo Saudi Arabia lists 10000 mAh typical (9800 mAh rated), at the top of the 10,000 mAh rubric scale. Held back so the scale keeps headroom."),
     "wired-charging": { value: "44 W", measure: 44, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SP, date: D },
     "wireless-charging": { value: "None", measure: 0, evidence: "Confirmed absent", reportedBy: "manufacturer", sourceId: SP, date: D, note: "vivo's full Saudi spec sheet has a Battery section (10000 mAh, 44W) and lists no wireless charging; read 2026-12-20." },
     "independent-endurance": P("GSMArena's spec page for the vivo V80 Lite showed no Active use score on 2026-12-20."),

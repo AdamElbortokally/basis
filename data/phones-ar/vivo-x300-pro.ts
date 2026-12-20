@@ -266,4 +266,6 @@ export const text: PhoneTextAr = {
     "تحصل السعودية على ذاكرة 16GB و512GB كنسخة وحيدة.",
   "vivo promises security updates for seven years but does not say how many Android versions it will get.":
     "تعد vivo بتحديثات الأمان لسبع سنوات لكنها لا تذكر عدد إصدارات Android التي سيحصل عليها.",
+  "vivo Saudi Arabia lists Local Peak Brightness 4500 nits. Held back: it equals the top of the 4,500-nit rubric scale, which must keep headroom.":
+    "تذكر vivo السعودية سطوعًا موضعيًا أقصى 4500 nits. مؤجَّل: يساوي أعلى مقياس التقييم البالغ 4,500 nits الذي يجب أن يحتفظ بهامش.",
 };

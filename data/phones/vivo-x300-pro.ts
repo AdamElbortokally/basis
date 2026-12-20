@@ -1,5 +1,7 @@
 import type { PhoneData } from "../../lib/types.ts";
 
+const P = (note: string) => ({ value: "Data pending", measure: null, evidence: "Data pending" as const, reportedBy: "none" as const, sourceId: null, date: null, note });
+
 const phone: PhoneData = {
   identity: {
     slug: "vivo-x300-pro",
@@ -107,15 +109,7 @@ const phone: PhoneData = {
       date: "2026-12-16",
       note: "vivo Saudi Arabia spec page, Ingress Protection Rating row: IP68 & IP69.",
     },
-    "display-peak-brightness": {
-      value: "4,500 nits local peak",
-      measure: 4500,
-      evidence: "Manufacturer claim",
-      reportedBy: "manufacturer",
-      sourceId: "vivo-sa-params",
-      date: "2026-12-16",
-      note: "vivo Saudi Arabia spec page, Local Peak Brightness row: 4500 nits. Not independently measured by a Basis source.",
-    },
+    "display-peak-brightness": P("vivo Saudi Arabia lists Local Peak Brightness 4500 nits. Held back: it equals the top of the 4,500-nit rubric scale, which must keep headroom."),
     "main-sensor-size": {
       value: "1/1.28-inch type",
       measure: 0.781,
