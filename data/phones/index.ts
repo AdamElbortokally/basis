@@ -18,6 +18,7 @@ import p_honor_400_pro from "./honor-400-pro.ts";
 import p_honor_400 from "./honor-400.ts";
 import p_honor_600_pro from "./honor-600-pro.ts";
 import p_honor_600 from "./honor-600.ts";
+import p_honor_magic_v6 from "./honor-magic-v6.ts";
 import p_honor_magic8_pro from "./honor-magic8-pro.ts";
 import p_infinix_note_60_pro from "./infinix-note-60-pro.ts";
 import p_iphone_17_pro_max from "./iphone-17-pro-max.ts";
@@ -75,6 +76,7 @@ export const phones: PhoneData[] = [
   p_honor_400,
   p_honor_600_pro,
   p_honor_600,
+  p_honor_magic_v6,
   p_honor_magic8_pro,
   p_infinix_note_60_pro,
   p_iphone_17_pro_max,
