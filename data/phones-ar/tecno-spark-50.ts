@@ -276,4 +276,22 @@ export const text: PhoneTextAr = {
     "Android 16 مع HiOS 16 وذاكرة 4-6GB وتخزين قابل للتوسعة حتى 2TB.",
   "Android 16 / HiOS 16, 4-6GB RAM, microSD to 2TB":
     "Android 16 / HiOS 16 وذاكرة 4-6GB وmicroSD حتى 2TB",
+  "6.78-inch punch-hole display, 720 x 1600":
+    "شاشة بفتحة كاميرا مقاس 6.78 بوصة، 720 x 1600",
+  "128GB + 12GB (8GB extended RAM), 128GB + 18GB or 256GB + 18GB (12GB extended RAM)":
+    "128GB + 12GB ‏(8GB ذاكرة ممتدة)، أو 128GB + 18GB أو 256GB + 18GB ‏(12GB ذاكرة ممتدة)",
+  "50MP with rear flash":
+    "50MP مع فلاش خلفي",
+  "8MP with front flash":
+    "8MP مع فلاش أمامي",
+  "Tecno Egypt's spec page lists a single rear camera (50MP with flash).":
+    "تذكر صفحة مواصفات Tecno مصر كاميرا خلفية واحدة (50MP مع فلاش).",
+  "Tecno Egypt lists 128GB + 12GB, of which 8GB is extended (virtual) RAM, so the base model has 4GB of physical RAM. The other versions are 128GB + 18GB and 256GB + 18GB with 12GB extended (6GB physical).":
+    "تذكر Tecno مصر 128GB + 12GB، منها 8GB ذاكرة ممتدة (افتراضية)، لذا يملك الطراز الأساسي 4GB من الذاكرة الفعلية. والنسخ الأخرى 128GB + 18GB و256GB + 18GB مع 12GB ممتدة (6GB فعلية).",
+  "Tecno Egypt also lists a 256GB version.":
+    "وتذكر Tecno مصر أيضًا نسخة 256GB.",
+  "Tecno's pages list no satellite feature and the phone is 4G only, but no full official spec sheet confirms the absence, so it stays unscored.":
+    "لا تذكر صفحات Tecno أي ميزة اتصال بالأقمار الصناعية، والهاتف يدعم 4G فقط، لكن لا توجد ورقة مواصفات رسمية كاملة تؤكد غيابها، لذا تبقى دون تقييم.",
+  "Data pending":
+    "بيانات معلّقة",
 };

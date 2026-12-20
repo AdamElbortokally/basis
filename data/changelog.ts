@@ -185,4 +185,6 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"added","date":"2026-12-16","phone":"tecno-camon-50-pro","name":"Tecno Camon 50 Pro","scores":[{"field":"photography","from":null,"to":4.1},{"field":"productivity","from":null,"to":4.1},{"field":"coverage","from":0,"to":37}]},
   {"type":"added","date":"2026-12-16","phone":"tecno-spark-50","name":"Tecno Spark 50","scores":[{"field":"coverage","from":0,"to":17}]},
   {"type":"evidence","date":"2026-12-16","phone":"tecno-spark-50","name":"Tecno Spark 50","factors":[{"key":"telephoto-optical-zoom","from":null,"to":1},{"key":"ultrawide-resolution","from":null,"to":0}],"scores":[{"field":"coverage","from":17,"to":25}]},
+  {"type":"evidence","date":"2026-12-20","phone":"tecno-camon-50-pro","name":"Tecno Camon 50 Pro","factors":[{"key":"cooling-design","from":"vapor-chamber","to":"graphite"}],"scores":[]},
+  {"type":"evidence","date":"2026-12-20","phone":"tecno-spark-50","name":"Tecno Spark 50","factors":[{"key":"satellite-messaging","from":"none","to":null}],"scores":[]},
 ];

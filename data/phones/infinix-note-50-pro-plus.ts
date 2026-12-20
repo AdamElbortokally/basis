@@ -329,7 +329,7 @@ const phone: PhoneData = {
       summary: "A 50MP main, a 50MP periscope telephoto with 3x optical zoom and an 8MP ultra-wide.",
       chain: {
         spec: "50MP IMX896 OIS main + 50MP periscope OIS + 8MP ultra-wide; 32MP front",
-        hardware: "Large-sensor main plus a real optical zoom camera",
+        hardware: "50MP main plus a real optical zoom camera",
         capability: "Covers wide, 1x and zoom shots in one phone",
         benefit: "One camera system for most situations",
         bestFor: "Travelers and zoom shooters on a midrange budget",

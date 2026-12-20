@@ -278,4 +278,6 @@ export const text: PhoneTextAr = {
     "غياب منفذ microSD في القائمتين المصرية والسعودية يحد من توسعة التخزين.",
   "Basis found no official US listing.":
     "لم يجد Basis قائمة أمريكية رسمية.",
+  "50MP main camera in a slim body":
+    "كاميرا رئيسية 50MP في هيكل نحيف",
 };

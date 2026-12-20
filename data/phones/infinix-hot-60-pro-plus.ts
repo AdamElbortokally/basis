@@ -329,7 +329,7 @@ const phone: PhoneData = {
       summary: "A 50MP Sony main camera with autofocus; no ultra-wide or zoom.",
       chain: {
         spec: "50MP Sony IMX882 main, f/1.79, AF; 13MP front",
-        hardware: "Large-sensor main camera in a slim body",
+        hardware: "50MP main camera in a slim body",
         capability: "Dependable 1x photos in good light",
         benefit: "Simple, reliable everyday photography",
         bestFor: "Everyday shooters on a tight budget",

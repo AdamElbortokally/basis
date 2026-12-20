@@ -170,13 +170,13 @@ const phone: PhoneData = {
       date: "2026-02",
     },
     "cooling-design": {
-      value: "Liquid cooling with graphite (Tecno claim)",
-      measure: "vapor-chamber",
+      value: "Graphite cooling with thermal gel (Tecno claim)",
+      measure: "graphite",
       evidence: "Manufacturer claim",
       reportedBy: "manufacturer",
       sourceId: "tecno-product",
       date: "2026-02",
-      note: "Tecno advertises \"Liquid-Chilled\" cooling: 12-layer structure, 1,453mm² ultra-crystal graphite, 12,314mm² total cooling area and 5W/mK thermal gel. Treated as a vapor-chamber-class claim.",
+      note: "Tecno advertises \"Liquid-Chilled\" cooling: 12-layer structure, 1,453mm² ultra-crystal graphite, 12,314mm² total cooling area and 5W/mK thermal gel. Tecno names graphite and thermal gel but no vapor chamber, so it is scored as graphite.",
     },
     "gpu-benchmark": {
       value: "Not measured",
@@ -247,7 +247,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "tecno-eg-specs",
       date: "2026-02",
-      note: "Tecno Egypt's spec page and global product page list 6,500mAh. Notebookcheck and wanda-techs report 6,150mAh for the 4G version — discrepancy noted.",
+      note: "Tecno Egypt's spec page and global product page list 6,500mAh. Notebookcheck and wanda-techs report 6,150mAh for the 4G version; Tecno says capacity varies by region. The Egyptian figure is scored because no official source lists 6,150mAh.",
     },
     "wired-charging": {
       value: "45 W",

@@ -266,4 +266,10 @@ export const text: PhoneTextAr = {
     "وعد Tecno بـ 5 سنوات من تحديثات Android على 3 أجيال يتفوق على معظم الهواتف بهذا السعر.",
   "Conflicting battery figures between Tecno and reviewers need checking on the box.":
     "الأرقام المتعارضة لسعة البطارية بين Tecno والمراجعين تحتاج تحققًا على العلبة.",
+  "Graphite cooling with thermal gel (Tecno claim)":
+    "تبريد بالغرافيت مع هلام حراري (ادعاء Tecno)",
+  "Tecno advertises \"Liquid-Chilled\" cooling: 12-layer structure, 1,453mm² ultra-crystal graphite, 12,314mm² total cooling area and 5W/mK thermal gel. Tecno names graphite and thermal gel but no vapor chamber, so it is scored as graphite.":
+    "تروّج Tecno لتبريد \"Liquid-Chilled\": بنية من 12 طبقة، وغرافيت فائق التبلور بمساحة 1,453mm²، ومساحة تبريد إجمالية 12,314mm²، وهلام حراري 5W/mK. وتذكر Tecno الغرافيت والهلام الحراري دون حجرة بخار، لذا يُقيَّم على أنه غرافيت.",
+  "Tecno Egypt's spec page and global product page list 6,500mAh. Notebookcheck and wanda-techs report 6,150mAh for the 4G version; Tecno says capacity varies by region. The Egyptian figure is scored because no official source lists 6,150mAh.":
+    "تذكر صفحة مواصفات Tecno مصر وصفحة المنتج العالمية 6,500mAh. ويذكر Notebookcheck وwanda-techs سعة 6,150mAh لنسخة 4G؛ وتقول Tecno إن السعة تختلف حسب المنطقة. ويُقيَّم الرقم المصري لأنه لا يوجد مصدر رسمي يذكر 6,150mAh.",
 };
