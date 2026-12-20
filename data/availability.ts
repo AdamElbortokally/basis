@@ -87,6 +87,9 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "tecno-pova-slim-5g": {
     sa: official("https://www.tecno.com/sa-en/phones/product-detail/product/pova-slim-5g/", "2026-12-20", "Product page on Tecno Saudi Arabia."),
   },
+  "tecno-pova-curve-2-5g": {
+    sa: official("https://www.tecno.com/sa-en/phones/product-detail/product/pova-curve-2-5g/", "2026-12-20", "Product page on Tecno Saudi Arabia."),
+  },
   "tecno-camon-50-pro": {
     eg: official("https://www.tecno.com/eg/phones/product-detail/product/camon-50-pro/", "2026-12-16", "Product page on Tecno Egypt."),
   },

@@ -50,6 +50,7 @@ import p_redmi_note_17_pro_max from "./redmi-note-17-pro-max.ts";
 import p_tecno_camon_50_pro from "./tecno-camon-50-pro.ts";
 import p_tecno_camon_50_ultra from "./tecno-camon-50-ultra.ts";
 import p_tecno_pova_8_pro_5g from "./tecno-pova-8-pro-5g.ts";
+import p_tecno_pova_curve_2_5g from "./tecno-pova-curve-2-5g.ts";
 import p_tecno_pova_slim_5g from "./tecno-pova-slim-5g.ts";
 import p_tecno_spark_50 from "./tecno-spark-50.ts";
 import p_vivo_v70_fe from "./vivo-v70-fe.ts";
@@ -111,6 +112,7 @@ export const phones: PhoneData[] = [
   p_tecno_camon_50_pro,
   p_tecno_camon_50_ultra,
   p_tecno_pova_8_pro_5g,
+  p_tecno_pova_curve_2_5g,
   p_tecno_pova_slim_5g,
   p_tecno_spark_50,
   p_vivo_v70_fe,
