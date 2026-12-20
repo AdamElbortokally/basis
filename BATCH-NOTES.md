@@ -50,3 +50,46 @@
 - https://www.notebookcheck.net/Xiaomi-Poco-X8-smartphone-review-Probably-the-best-phone-deal-of-2026-for-battery-life-and-display.1426213.0.html — Geekbench 6.7 multi-core 2,748; Wild Life Extreme Unlimited 759 (onscreen 765); Wild Life Extreme Stress Test 99.6%; Wi-Fi battery test 29h 29min; confirms no ultra-wide, no eSIM, no microSD; updates until 2032 per Xiaomi Security Center (not scored, no manufacturer page opened).
 - https://www.mi.com/uk/product/poco-x8/ and https://www.mi.com/uk/product/poco-x8/faq/ and https://www.mi.com/in/product/poco-x8*/ — UK product page has Buy Now but no readable price; FAQ pages and India product pages returned 404.
 - Pending: launch price (no official launch-price page opened; news prices not used), main-sensor-size (not stated anywhere Basis read), DXOMARK camera/video, cooling design, software support years, independent endurance (no GSMArena Active use score on the page).
+
+### redmi-note-17-pro-5g (Redmi Note 17 Pro 5G)
+- https://www.mi.com/global/product/redmi-note-17-pro-5g/specs/ — Snapdragon 6s Gen 4, 6.83" 1.5K 120Hz, 8,340mAh Si/C 67W + 22.5W reverse, 50MP OIS + 8MP UW, 16MP front, IP66/68/69/69K, dual nano or nano+eSIM.
+- https://www.mi.com/global/product/redmi-note-17-pro-5g/ — product overview.
+- https://www.mi.com/sa-en/product/redmi-note-17-pro-5g/ — Buy Now (Saudi availability).
+- https://www.mi.com/in/product/redmi-note-17-pro-5g/faq/ — India FAQ: 9,000mAh battery on the India version.
+- https://www.gsmarena.com/xiaomi_redmi_note_17_pro_5g-14860.php — released 2026-08-28; Active use score 17:32h.
+- https://www.notebookcheck.net/Brilliant-battery-life-incredible-camera-Redmi-Note-17-Pro-5G-smartphone-review.1415600.0.html — Geekbench 6.7 single 1,012 / multi 2,898; WLE Unlimited 741; WLE Stress 92%; Wi-Fi battery 29h 9min.
+- Launch price: RM1,599 (Malaysia RRP, 4.0455 MYR/USD, 2026-09-02) via the Xiaomi Malaysia launch-terms page → about $395.
+- Pending: DXOMARK camera/video (none found), software support years.
+
+### redmi-note-17-5g (Redmi Note 17 5G)
+- https://www.mi.com/global/product/redmi-note-17-5g/specs/ — Snapdragon 4 Gen 4, 6.99" FHD+ AMOLED 120Hz, 7,700mAh 45W + 45W in-box (global; India 8,000mAh), single 50MP main (Samsung JN1 per Notebookcheck, no ultra-wide), 16MP front, IP65, SIM1 + hybrid slot (no eSIM).
+- https://www.mi.com/global/product/redmi-note-17-5g/ — product overview.
+- https://www.mi.com/sa-en/product/redmi-note-17-5g/ — Buy Now (Saudi availability).
+- https://www.mi.com/in/product/redmi-note-17-5g/faq/ — India FAQ: 8,000mAh silicon-carbon battery.
+- https://www.gsmarena.com/xiaomi_redmi_note_17_5g-14846.php — release date; Active use score 19:40h.
+- https://www.notebookcheck.net/A-backwards-step-but-record-breaking-staying-power-Xiaomi-Redmi-Note-17-5G-review.1437533.0.html — Geekbench 6.7 multi 2,117; WLE Unlimited 187; WLE Stress 99.3%; Wi-Fi battery 21h 08min; 4 years Android OS + 6 years security updates per Xiaomi India FAQ.
+- https://www.mi.com/my/support/terms/redmi-note-17-series-open-sale/ — Malaysia launch terms: RM1,299 for 8GB/256GB → about $321.
+- Pending: DXOMARK camera/video (none found); main-sensor-size scored from Notebookcheck's named Samsung JN1 1/2.76-inch (Independent report allowed for this factor).
+
+### redmi-17-5g (Redmi 17 5G)
+- https://www.mi.com/global/product/redmi-17-5g/specs/ — Snapdragon 4 Gen 5, 6.9" IPS LCD 1600x720 120Hz, 7,500mAh Si/C 45W + 22.5W reverse (global; India 7,900mAh), single 50MP main, 8MP front, IP64, 3-in-2 hybrid SIM + microSD (no eSIM).
+- https://www.mi.com/global/product/redmi-17-5g/ — product overview.
+- https://www.mi.com/sa-en/product/redmi-17-5g/ — Buy Now (Saudi availability).
+- https://www.mi.com/in/product/redmi-17-5g/faq/ — India FAQ: 7,900mAh battery, microSD to 2TB.
+- https://www.gsmarena.com/xiaomi_redmi_17_5g-14869.php — announced and released 2026-08-10; no Active use score on the page Basis opened.
+- https://www.notebookcheck.net/Xiaomi-Redmi-17-5G-smartphone-review-The-affordable-mobile-phone-with-a-monster-battery.1436146.0.html — Geekbench 6.7 multi 1,538; WLE Unlimited 351; WLE Stress 89.3%; Wi-Fi battery 25h 44min; stereo speakers, RGB LED, 3.5mm jack, Wi-Fi 5 only.
+- Pending: launch price (no official launch-price page found; Xiaomi India pages show no readable price; no Malaysia first-sale terms page for Redmi 17 — all tried /my terms URLs 404), DXOMARK camera/video, cooling design, software support years, independent endurance.
+- Note: battery figure conflict handled — global 7,500mAh scored (Xiaomi global spec page), India 7,900mAh recorded as a variant (Xiaomi India FAQ); Notebookcheck spec block's 7,500mAh agrees with global.
+
+### poco-m8-pro-5g (POCO M8 Pro 5G)
+- https://www.mi.com/global/product/poco-m8-pro-5g/specs/ — Snapdragon 7s Gen 4, 6.83" 1.5K AMOLED 120Hz 3,200 nits peak, 163.34x78.31x8.31mm / 205.9g, 50MP Light Fusion 800 1/1.55" OIS + 8MP UW, 32MP front, 4K30 video, 6,500mAh 100W + 22.5W reverse, dual nano SIM (no eSIM), IP66/68/69/69K, HyperOS 2.
+- https://www.mi.com/global/product/poco-m8-pro-5g/ — IceLoop liquid cooling 5,200mm² + 5,954mm² mid-frame graphite (scored as graphite cooling).
+- https://www.mi.com/global/support/faq/details/KA-649316/ — POCO FAQ: released 8 January 2026, no eSIM, main CMOS OmniVision OV50E, first batch HyperOS 2.2 (Android 15).
+- https://www.mi.com/sa-en/product/poco-m8-pro-5g/ — Buy Now (Saudi availability).
+- https://www.gsmarena.com/xiaomi_poco_m8_pro_5g-14390.php — announced and released 2026-01-08; Active use score 16:11h.
+- https://www.notebookcheck.net/This-mid-range-smartphone-often-makes-Samsung-Co-look-old-Xiaomi-Poco-M8-Pro-5G-review.1227137.0.html — Geekbench 6.7 single 1,227 / multi 3,183; WLE Unlimited 1,098; WLE Stress 99.6%; Wi-Fi battery 23h 30min.
+- Pending: launch price (no official launch-price page; Notebookcheck's €400 retail price not used), DXOMARK camera/video, software support years.
+
+## Still to do / candidates
+
+- iPhone 16 and Google Pixel 10 Pro Fold (the Pixel 9a swap) were not reached; GSMArena rate limits and page-fetch effort left them for a later batch. Other released candidates on the mi.com global list not yet in Basis: poco-m8s-5g, poco-c81-pro, poco-c95-pro, redmi-17, redmi-a7(-pro), poco-x8-pro-max.
