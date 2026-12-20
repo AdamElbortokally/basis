@@ -100,8 +100,10 @@ export const text: PhoneTextAr = {
     "256 GB",
   "OPPO India's launch release lists 12GB+256GB as the base variant; the UAE store page lists only 12GB+512GB.":
     "يذكر بيان إطلاق OPPO الهند 12GB+256GB كإصدار أساسي؛ بينما تدرج صفحة متجر الإمارات 12GB+512GB فقط.",
-  "No OPPO page found stating an OS-and-security update period for the Reno14 Pro as of 2026-12.":
-    "لم يُعثر على صفحة OPPO تذكر مدة تحديثات نظام التشغيل والأمان لهاتف Reno14 Pro حتى 2026-12.",
+  "5 ColorOS upgrades and 6 years of security updates":
+    "5 ترقيات لنظام ColorOS و6 سنوات من التحديثات الأمنية",
+  "OPPO UAE's launch release: the Reno14 Series is \"backed by 5x ColorOS upgrades and six years of security updates\". Basis scores the period covered by both OS and security updates (5 years).":
+    "خبر الإطلاق من OPPO الإمارات: سلسلة Reno14 \"مدعومة بـ 5x ترقيات لنظام ColorOS وست سنوات من التحديثات الأمنية\". وتحتسب Basis المدة التي تغطيها تحديثات النظام والتحديثات الأمنية معًا (5 سنوات).",
   "No GSMArena or Notebookcheck benchmark exists for the Reno14 Pro. Review-site figures (e.g. Geekbench 6 multi-core around 6,100–6,475) are not Basis-scored sources.":
     "لا يوجد قياس أداء GSMArena أو Notebookcheck لهاتف Reno14 Pro. أرقام مواقع المراجعات ‏(مثل Geekbench 6 متعددة الأنوية نحو 6,100–6,475) ليست مصادر محسوبة في Basis.",
   "6,200 mAh typical (6,058 mAh rated)":
@@ -192,8 +194,8 @@ export const text: PhoneTextAr = {
     "تمرير وفيديو بمعدل تحديث عالٍ",
   "A large 6.83-inch screen, 12GB RAM and 256–512GB storage in a 201g body.":
     "شاشة كبيرة 6.83 بوصة وذاكرة 12GB وتخزين 256–512GB في جسم بوزن 201 غرام.",
-  "No written software-update commitment found on OPPO's pages.":
-    "لم يُعثر على التزام مكتوب بتحديثات البرمجيات في صفحات OPPO.",
+  "OPPO promises 5 ColorOS upgrades and six years of security updates, behind the seven-year leaders.":
+    "تعد OPPO بـ 5 ترقيات لنظام ColorOS وست سنوات من التحديثات الأمنية، أقل من الهواتف الرائدة بسبع سنوات.",
   "6.83-inch 120Hz AMOLED, 12GB LPDDR5X, UFS 3.1":
     "شاشة AMOLED ‏6.83 بوصة ‏120Hz، و12GB LPDDR5X، وUFS 3.1",
   "Capable mid-range platform":
@@ -240,8 +242,8 @@ export const text: PhoneTextAr = {
     "لا توجد بعد بيانات مستقلة للكاميرا أو الفيديو أو مساسية البطارية أو قياس الأداء.",
   "Main sensor size unpublished (GSMArena lists 1/1.55-inch — spec database only).":
     "حجم المستشعر الرئيسي غير منشور ‏(تدرج GSMArena ‏1/1.55 بوصة — قاعدة مواصفات فقط).",
-  "No written software-update commitment found.":
-    "لم يُعثر على التزام مكتوب بتحديثات البرمجيات.",
+  "Five ColorOS upgrades, behind the seven-year leaders.":
+    "خمس ترقيات لنظام ColorOS، أقل من الهواتف الرائدة بسبع سنوات.",
   "No log or RAW video.":
     "لا فيديو log أو RAW.",
   "A camera-flexible mid-ranger with a genuine 3.5× zoom and 50W wireless charging — but almost no independent testing yet.":
@@ -254,8 +256,8 @@ export const text: PhoneTextAr = {
     "المستخدمون اليوميون محبو الشاشات الكبيرة",
   "You need proven battery life or camera scores":
     "تحتاج إلى عمر بطارية مثبت أو تقييمات كاميرا",
-  "You keep phones for 5+ years without an update promise":
-    "تحتفظ بالهاتف لأكثر من 5 سنوات دون وعد بالتحديثات",
+  "You want the longest software support":
+    "تريد أطول دعم للبرامج",
   "You want the fastest chip in class":
     "تريد أسرع شريحة في الفئة",
   "Three 50MP cameras with a 3.5× optical zoom and 50W wireless charging at around $700.":

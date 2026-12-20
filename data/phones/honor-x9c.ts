@@ -239,13 +239,13 @@ const phone: PhoneData = {
       date: "2026-12",
     },
     "software-support-years": {
-      value: "2 years OS, 3 years security (Malaysia)",
-      measure: 3,
-      evidence: "Manufacturer claim",
-      reportedBy: "manufacturer",
-      sourceId: "hc-x9c-launch",
-      date: "2024-11",
-      note: "Hitech Century reports Malaysian X9c units get 2 years of OS and 3 years of security updates; other regions may differ and Honor's maintenance table does not list the X9c.",
+      value: "No written commitment from Honor found",
+      measure: null,
+      evidence: "Data pending",
+      reportedBy: "none",
+      sourceId: null,
+      date: null,
+      note: "Honor's software-maintenance table does not list the X9c, and no Honor page Basis opened states an update period. Hitech Century, a Malaysian tech news site, reports 2 years of OS and 3 years of security updates for Malaysian units; that is a report, not a manufacturer page, so it is not scored.",
     },
     "cpu-benchmark": {
       value: "Data pending",
@@ -374,7 +374,7 @@ const phone: PhoneData = {
       limitations: "No benchmark data; expect throttling in demanding titles.",
     },
     productivity: {
-      summary: "12GB RAM, 256GB storage and only 2-3 years of updates.",
+      summary: "12GB RAM, 256GB storage and a short reported update window.",
       chain: {
         spec: "6.78-inch 120Hz, 12GB RAM, 256GB",
         hardware: "Capable mid-range platform",
@@ -383,7 +383,7 @@ const phone: PhoneData = {
         bestFor: "Everyday users upgrading from older phones",
       },
       scenarios: ["Social media and streaming", "Everyday apps"],
-      limitations: "Only 2 years of OS updates in Malaysia; MagicOS 8 is dated.",
+      limitations: "Hitech Century reports only 2 years of OS updates in Malaysia; MagicOS 8 is dated.",
     },
     battery: {
       summary: "A huge 6,600mAh battery with a DXOMARK battery score of 164 — best in its class.",
@@ -400,7 +400,7 @@ const phone: PhoneData = {
   },
   strengths: ["DXOMARK Battery score of 164 — 1st in the $200-$400 segment.",
     "Huge 6,600mAh battery.", "IP65M rating and 2m drop resistance.", "12GB RAM at a budget price.", "120Hz AMOLED."],
-  weaknesses: ["No telephoto camera.", "Only a 5MP ultra-wide.", "Short update window (2yr OS / 3yr security in Malaysia).", "No wireless charging and only 66W wired.", "No benchmarks published."],
+  weaknesses: ["No telephoto camera.", "Only a 5MP ultra-wide.", "Short reported update window (2yr OS / 3yr security in Malaysia, per Hitech Century).", "No wireless charging and only 66W wired.", "No benchmarks published."],
   verdict: {
     headline: "The battery champion of the mid-range: a 6,600mAh phone that outlasts flagships, with a decent but limited camera.",
     bestFor: ["Battery-life obsessives", "Budget buyers wanting a big screen", "Casual photographers"],
@@ -408,7 +408,7 @@ const phone: PhoneData = {
     reasonToBuy: "A DXOMARK 164 battery score and a 6,600mAh battery in a mid-range phone.",
     reasonNotTo: "No telephoto, a tiny ultra-wide and a short update promise.",
     overlookedAdvantage: "DXOMARK ranks its battery 1st in the $200-$400 segment.",
-    overlookedWeakness: "Only 2 years of OS updates in Malaysia — short for a 2024 phone.",
+    overlookedWeakness: "Hitech Century reports only 2 years of OS updates in Malaysia — short for a 2024 phone.",
   },
   analysisUpdated: "2026-12",
   illustration: {"frame": "#7C8288", "back": "#A3A8AD", "backAccent": "#8A9096", "camera": "generic", "lenses": 2, "dims": {"h": 162.8, "w": 75.5, "d": 7.98}, "screen": ["#14161C", "#4A5A6E", "#D0D8E2"], "verified": {"lenses": {"url": "https://www.honor.com/sa-en/phones/honor-x9c/spec/", "checked": "2026-12-16"}, "dims": {"url": "https://www.honor.com/sa-en/phones/honor-x9c/spec/", "checked": "2026-12-16"}, "colour": null, "layout": null}, "note": "Lens count (two rear cameras) and dimensions come from HONOR Saudi Arabia's X9c spec sheet (read 2026-12-16). The camera layout, colour, front cutout and body were not visually checked, so they are drawn neutral."},

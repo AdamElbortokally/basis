@@ -104,8 +104,10 @@ export const text: PhoneTextAr = {
     "512 GB",
   "OPPO UAE lists only 12GB+512GB UFS 3.1; OPPO India advertises \"up to 12GB RAM, 512GB ROM\". GSMArena lists 256GB/512GB/1TB variants elsewhere — a spec-database figure, not scored as the base.":
     "تدرج OPPO الإمارات 12GB+512GB UFS 3.1 فقط؛ وتعلن OPPO الهند «حتى 12GB ذاكرة و512GB تخزين». تدرج GSMArena نسخًا 256GB/512GB/1TB في أسواق أخرى — وهو رقم قاعدة مواصفات، لا يُحسب كأساس.",
-  "No OPPO page found stating an OS-and-security update period for the Reno14 as of 2026-12. OPPO India advertises a \"5-Year Durable Battery\" — a battery claim, not an update promise.":
-    "لم يُعثر على صفحة OPPO تذكر مدة تحديثات نظام التشغيل والأمان لهاتف Reno14 حتى 2026-12. تعلن OPPO الهند «بطارية متينة لمدة 5 سنوات» — وهو ادعاء عن البطارية، لا وعد بالتحديثات.",
+  "5 ColorOS upgrades and 6 years of security updates":
+    "5 ترقيات لنظام ColorOS و6 سنوات من التحديثات الأمنية",
+  "OPPO UAE's launch release: the Reno14 Series is \"backed by 5x ColorOS upgrades and six years of security updates\". Basis scores the period covered by both OS and security updates (5 years).":
+    "خبر الإطلاق من OPPO الإمارات: سلسلة Reno14 \"مدعومة بـ 5x ترقيات لنظام ColorOS وست سنوات من التحديثات الأمنية\". وتحتسب Basis المدة التي تغطيها تحديثات النظام والتحديثات الأمنية معًا (5 سنوات).",
   "No GSMArena or Notebookcheck benchmark exists for the Reno14. Review-site figures are not Basis-scored sources.":
     "لا يوجد قياس أداء GSMArena أو Notebookcheck لهاتف Reno14. أرقام مواقع المراجعات ليست مصادر محسوبة في Basis.",
   "6,000 mAh typical (5,840 mAh rated)":
@@ -196,8 +198,8 @@ export const text: PhoneTextAr = {
     "تمرير وفيديو بمعدل تحديث عالٍ",
   "A 6.59-inch 120Hz AMOLED, 12GB RAM and 512GB storage in a 187g body with IP68/IP69.":
     "شاشة AMOLED ‏6.59 بوصة ‏120Hz وذاكرة 12GB وتخزين 512GB في جسم بوزن 187 غرام مع IP68/IP69.",
-  "No written software-update commitment found on OPPO's pages.":
-    "لم يُعثر على التزام مكتوب بتحديثات البرمجيات في صفحات OPPO.",
+  "OPPO promises 5 ColorOS upgrades and six years of security updates, behind the seven-year leaders.":
+    "تعد OPPO بـ 5 ترقيات لنظام ColorOS وست سنوات من التحديثات الأمنية، أقل من الهواتف الرائدة بسبع سنوات.",
   "6.59-inch 120Hz AMOLED, 12GB LPDDR5X, 512GB UFS 3.1":
     "شاشة AMOLED ‏6.59 بوصة ‏120Hz، و12GB LPDDR5X، و512GB UFS 3.1",
   "Capable mid-range platform":
@@ -248,8 +250,8 @@ export const text: PhoneTextAr = {
     "لا توجد بعد بيانات مستقلة للكاميرا أو الفيديو أو مساسية البطارية أو قياس الأداء.",
   "Main sensor size unpublished (GSMArena lists 1/1.56-inch — spec database only).":
     "حجم المستشعر الرئيسي غير منشور ‏(تدرج GSMArena ‏1/1.56 بوصة — قاعدة مواصفات فقط).",
-  "No written software-update commitment found.":
-    "لم يُعثر على التزام مكتوب بتحديثات البرمجيات.",
+  "Five ColorOS upgrades, behind the seven-year leaders.":
+    "خمس ترقيات لنظام ColorOS، أقل من الهواتف الرائدة بسبع سنوات.",
   "No log or RAW video.":
     "لا فيديو log أو RAW.",
   "A well-rounded mid-ranger with a genuine 3.5× zoom and 6,000mAh battery — but no wireless charging and almost no independent testing yet.":

@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.78 بوصة",
   "189 g":
     "189 غ",
-  "About $359 (Malaysia model) — converted from RM1,499, the official HONOR Malaysia store price":
-    "نحو $359 (الطراز الماليزي) — محوّلًا من RM1,499، سعر متجر HONOR ماليزيا الرسمي",
-  "No US launch. Honor's Malaysia store lists the X9c from RM1,499 (256GB) and RM1,699 (512GB); the Malaysian launch price was the same in November 2024. Converted at 4.18 MYR per US dollar (European Central Bank reference rates via Frankfurter, 2026-12-15). Malaysian prices include tax; US launch prices exclude sales tax.":
-    "لا يوجد إطلاق في الولايات المتحدة. يذكر متجر Honor الماليزي هاتف X9c ابتداءً من RM1,499 ‏(256GB) وRM1,699 ‏(512GB)؛ وكان سعر الإطلاق الماليزي نفسه في نوفمبر 2024. حُوّل بسعر 4.18 رينجيت ماليزي لكل دولار أمريكي (الأسعار المرجعية للبنك المركزي الأوروبي عبر Frankfurter، 2026-12-15). تشمل الأسعار الماليزية الضريبة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات.",
+  "Price varies by market":
+    "يختلف السعر حسب السوق",
+  "No US launch. Press reports give a Malaysian launch price of RM1,499 (12GB/256GB) in November 2024, but Basis found no HONOR press release or launch page with it; a store price is not used as a launch price.":
+    "لا إطلاق في الولايات المتحدة. تذكر التقارير الصحفية سعر إطلاق ماليزيًا قدره RM1,499 ‏(12GB/256GB) في نوفمبر 2024، لكن Basis لم يجد بيانًا صحفيًا أو صفحة إطلاق من HONOR تذكره؛ ولا يُستخدم سعر المتجر كسعر إطلاق.",
   "Basis found no US listing from Honor.":
     "لم يجد Basis قائمة أمريكية من Honor.",
   "Not confirmed by Basis sources.":
@@ -58,8 +58,6 @@ export const text: PhoneTextAr = {
     "فتحتا Nano-SIM",
   "MagicOS 8.0 based on Android 14":
     "MagicOS 8.0 مبنية على Android 14",
-  "Data pending":
-    "البيانات قيد الانتظار",
   "1/1.67-inch type":
     "مقاس 1/1.67 بوصة",
   "HONOR Global's product page lists the 108MP main camera as \"1/1.67'' extra-large frame\". The Saudi spec sheet does not state the sensor size; GSMArena agrees at 1/1.67-inch type.":
@@ -70,6 +68,8 @@ export const text: PhoneTextAr = {
     "تذكر ورقة مواصفات Honor كاميرا خلفية رئيسية 108MP وعريضة جدًا 5MP فقط.",
   "5 MP":
     "5 MP",
+  "Data pending":
+    "البيانات قيد الانتظار",
   "DXOMARK has tested only the X9c's battery, not its camera, as of 2026-12.":
     "اختبرت DXOMARK بطارية X9c فقط دون كاميرته حتى 2026-12.",
   "Honor's spec sheet lists 4K video but no frame rate; GSMArena lists 4K30, a spec-database figure.":
@@ -98,10 +98,10 @@ export const text: PhoneTextAr = {
     "تذكر السعودية ‏12GB+256GB؛ وتقدم أسواق أخرى نسخ 8GB و512GB.",
   "256 GB":
     "256 GB",
-  "2 years OS, 3 years security (Malaysia)":
-    "نظام 2 سنوات، أمان 3 سنوات (ماليزيا)",
-  "Hitech Century reports Malaysian X9c units get 2 years of OS and 3 years of security updates; other regions may differ and Honor's maintenance table does not list the X9c.":
-    "يذكر Hitech Century أن نسخ X9c الماليزية تحصل على 2 سنة من تحديثات النظام و3 سنوات من تحديثات الأمان؛ وقد تختلف المناطق الأخرى وجدول صيانة Honor لا يذكر X9c.",
+  "No written commitment from Honor found":
+    "لم يُعثر على التزام مكتوب من Honor",
+  "Honor's software-maintenance table does not list the X9c, and no Honor page Basis opened states an update period. Hitech Century, a Malaysian tech news site, reports 2 years of OS and 3 years of security updates for Malaysian units; that is a report, not a manufacturer page, so it is not scored.":
+    "لا يُدرج جدول صيانة البرامج من Honor هاتف X9c، ولا تذكر أي صفحة من Honor فتحتها Basis مدة للتحديثات. ويذكر Hitech Century، وهو موقع أخبار تقنية ماليزي، سنتين (2) من تحديثات النظام و3 سنوات من التحديثات الأمنية للوحدات الماليزية؛ وهذا تقرير وليس صفحة من الشركة المصنّعة، لذا لا يُحتسب.",
   "No independent benchmark data found for the X9c.":
     "لم يُعثر على بيانات اختبار أداء مستقلة لهاتف X9c.",
   "66 W":
@@ -114,20 +114,20 @@ export const text: PhoneTextAr = {
     "لم تنشر GSMArena نتيجة استخدام فعّال لهاتف X9c. اختبرت DXOMARK بطاريته بنتيجة 164 إجمالًا (استقلالية 197) — وهي مقياس مختلف لا يمكن أن يملأ هذا العامل المقاس بالساعات؛ راجع مصدر dxomark-battery.",
   "Physical SIM only":
     "شريحة SIM فعلية فقط",
-  "Not listed":
-    "غير مذكور",
   "Honor's spec sheet lists two Nano-SIM slots and no eSIM.":
     "تذكر ورقة مواصفات Honor فتحتين Nano-SIM ولا eSIM.",
+  "Not listed":
+    "غير مذكور",
   "Honor's spec sheet was read on 2026-12-16: no satellite feature is listed.":
     "قُرئت ورقة مواصفات Honor في 2026-12-16: لا تذكر أي ميزة أقمار صناعية.",
   "Honor's global page lists IP65M water and dust resistance plus 2m drop resistance.":
     "تذكر صفحة Honor العالمية مقاومة ماء وغبار IP65M مع مقاومة سقوط 2m.",
   "Honor's pages read on 2026-12-16 give no nit figure for the X9c display.":
     "الصفحات التي قرأتها Honor في 2026-12-16 لا تذكر رقم nits لشاشة X9c.",
-  "About $359 (Malaysia model, converted from RM1,499)":
-    "نحو $359 (الطراز الماليزي، محوّلًا من RM1,499)",
-  "Converted from HONOR Malaysia's current official store price at 4.18 MYR/USD (ECB via Frankfurter, 2026-12-15); the same RM1,499 was the November 2024 Malaysian launch price per press reports.":
-    "حُوّل من سعر متجر HONOR ماليزيا الرسمي الحالي بسعر 4.18 MYR/USD (البنك المركزي الأوروبي عبر Frankfurter، 2026-12-15)؛ وكان RM1,499 نفسه سعر الإطلاق الماليزي في نوفمبر 2024 حسب تقارير صحفية.",
+  "No verified launch price":
+    "لا يوجد سعر إطلاق مؤكد",
+  "Malaysian launch price reported at RM1,499 (12GB/256GB); no official HONOR launch page or press release found, and store prices are not used.":
+    "سعر الإطلاق الماليزي المذكور RM1,499 ‏(12GB/256GB)؛ ولم يُعثر على صفحة إطلاق أو بيان صحفي رسمي من HONOR، ولا تُستخدم أسعار المتاجر.",
   "A 108MP OIS main camera with only a 5MP ultra-wide — decent daylight shots, no zoom or wide reach.":
     "كاميرا رئيسية 108MP مع OIS وعريضة جدًا 5MP فقط — لقطات نهارية جيدة، دون تقريب أو مدى واسع.",
   "No telephoto; the 5MP ultra-wide is very modest; no DXOMARK camera score.":
@@ -182,10 +182,10 @@ export const text: PhoneTextAr = {
     "ألعاب خفيفة ومتوسطة",
   "High-refresh scrolling":
     "تمرير بمعدل تحديث عالٍ",
-  "12GB RAM, 256GB storage and only 2-3 years of updates.":
-    "ذاكرة 12GB، وتخزين 256GB، و2-3 سنوات من التحديثات فقط.",
-  "Only 2 years of OS updates in Malaysia; MagicOS 8 is dated.":
-    "فقط 2 سنة من تحديثات النظام في ماليزيا؛ وMagicOS 8 قديمة.",
+  "12GB RAM, 256GB storage and a short reported update window.":
+    "12GB RAM، و256GB تخزين، ومدة تحديثات قصيرة وفق التقارير.",
+  "Hitech Century reports only 2 years of OS updates in Malaysia; MagicOS 8 is dated.":
+    "يذكر Hitech Century سنتين (2) فقط من تحديثات النظام في ماليزيا؛ ونظام MagicOS 8 قديم.",
   "6.78-inch 120Hz, 12GB RAM, 256GB":
     "شاشة 6.78 بوصة 120Hz، ذاكرة 12GB، تخزين 256GB",
   "Capable mid-range platform":
@@ -232,8 +232,8 @@ export const text: PhoneTextAr = {
     "لا توجد كاميرا تليفوتوغرافية.",
   "Only a 5MP ultra-wide.":
     "عريضة جدًا 5MP فقط.",
-  "Short update window (2yr OS / 3yr security in Malaysia).":
-    "فترة تحديثات قصيرة (2 سنة نظام / 3 سنوات أمان في ماليزيا).",
+  "Short reported update window (2yr OS / 3yr security in Malaysia, per Hitech Century).":
+    "مدة تحديثات قصيرة وفق التقارير (2yr للنظام / 3yr للأمان في ماليزيا، بحسب Hitech Century).",
   "No wireless charging and only 66W wired.":
     "لا شحن لاسلكي وشحن سلكي 66W فقط.",
   "No benchmarks published.":
@@ -258,14 +258,6 @@ export const text: PhoneTextAr = {
     "لا تليفوتوغرافية، وعريضة جدًا ضئيلة، ووعد تحديثات قصير.",
   "DXOMARK ranks its battery 1st in the $200-$400 segment.":
     "تصنف DXOMARK بطاريته في المرتبة 1 بشريحة $200-$400.",
-  "Only 2 years of OS updates in Malaysia — short for a 2024 phone.":
-    "فقط 2 سنة من تحديثات النظام في ماليزيا — قصير لهاتف 2024.",
-  "No US launch. Press reports give a Malaysian launch price of RM1,499 (12GB/256GB) in November 2024, but Basis found no HONOR press release or launch page with it; a store price is not used as a launch price.":
-    "لا إطلاق في الولايات المتحدة. تذكر التقارير الصحفية سعر إطلاق ماليزيًا قدره RM1,499 ‏(12GB/256GB) في نوفمبر 2024، لكن Basis لم يجد بيانًا صحفيًا أو صفحة إطلاق من HONOR تذكره؛ ولا يُستخدم سعر المتجر كسعر إطلاق.",
-  "No verified launch price":
-    "لا يوجد سعر إطلاق مؤكد",
-  "Malaysian launch price reported at RM1,499 (12GB/256GB); no official HONOR launch page or press release found, and store prices are not used.":
-    "سعر الإطلاق الماليزي المذكور RM1,499 ‏(12GB/256GB)؛ ولم يُعثر على صفحة إطلاق أو بيان صحفي رسمي من HONOR، ولا تُستخدم أسعار المتاجر.",
-  "Price varies by market":
-    "يختلف السعر حسب السوق",
+  "Hitech Century reports only 2 years of OS updates in Malaysia — short for a 2024 phone.":
+    "يذكر Hitech Century سنتين (2) فقط من تحديثات النظام في ماليزيا — وهي مدة قصيرة لهاتف من 2024.",
 };

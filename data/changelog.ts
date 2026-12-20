@@ -201,4 +201,7 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"evidence","date":"2026-12-20","phone":"honor-x9c","name":"Honor X9c","factors":[{"key":"launch-price-usd","from":359,"to":null}],"scores":[]},
   {"type":"evidence","date":"2026-12-20","phone":"oneplus-13","name":"OnePlus 13","factors":[{"key":"launch-price-usd","from":758,"to":null}],"scores":[]},
   {"type":"evidence","date":"2026-12-20","phone":"oppo-find-x9-pro","name":"OPPO Find X9 Pro","factors":[{"key":"independent-camera-score","from":null,"to":166},{"key":"independent-video-score","from":null,"to":159}],"scores":[{"field":"photography","from":6.8,"to":7.4},{"field":"video","from":9.1,"to":8.5},{"field":"coverage","from":81,"to":95}]},
+  {"type":"evidence","date":"2026-12-20","phone":"honor-x9c","name":"Honor X9c","factors":[{"key":"software-support-years","from":3,"to":null}],"scores":[{"field":"productivity","from":3.6,"to":null},{"field":"coverage","from":43,"to":38}]},
+  {"type":"evidence","date":"2026-12-20","phone":"oppo-reno14","name":"OPPO Reno14","factors":[{"key":"software-support-years","from":null,"to":5}],"scores":[{"field":"productivity","from":null,"to":5},{"field":"coverage","from":43,"to":48}]},
+  {"type":"evidence","date":"2026-12-20","phone":"oppo-reno14-pro","name":"OPPO Reno14 Pro","factors":[{"key":"software-support-years","from":null,"to":5}],"scores":[{"field":"productivity","from":null,"to":4.5},{"field":"coverage","from":43,"to":48}]},
 ];

@@ -246,13 +246,13 @@ const phone: PhoneData = {
       note: "OPPO UAE lists only 12GB+512GB UFS 3.1; OPPO India advertises \"up to 12GB RAM, 512GB ROM\". GSMArena lists 256GB/512GB/1TB variants elsewhere — a spec-database figure, not scored as the base.",
     },
     "software-support-years": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "No OPPO page found stating an OS-and-security update period for the Reno14 as of 2026-12. OPPO India advertises a \"5-Year Durable Battery\" — a battery claim, not an update promise.",
+      value: "5 ColorOS upgrades and 6 years of security updates",
+      measure: 5,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "oppo-ae-newsroom",
+      date: "2025-07",
+      note: "OPPO UAE's launch release: the Reno14 Series is \"backed by 5x ColorOS upgrades and six years of security updates\". Basis scores the period covered by both OS and security updates (5 years).",
     },
     "cpu-benchmark": {
       value: "Data pending",
@@ -391,7 +391,7 @@ const phone: PhoneData = {
         bestFor: "Everyday users upgrading from older phones",
       },
       scenarios: ["Social media and streaming", "Document work and browsing"],
-      limitations: "No written software-update commitment found on OPPO's pages.",
+      limitations: "OPPO promises 5 ColorOS upgrades and six years of security updates, behind the seven-year leaders.",
     },
     battery: {
       summary: "A 6,000mAh battery with 80W wired charging — but no wireless charging.",
@@ -418,7 +418,7 @@ const phone: PhoneData = {
     "Only an 8MP ultra-wide camera.",
     "No independent camera, video, battery-endurance or benchmark data exists yet.",
     "Main sensor size unpublished (GSMArena lists 1/1.56-inch — spec database only).",
-    "No written software-update commitment found.",
+    "Five ColorOS upgrades, behind the seven-year leaders.",
     "No log or RAW video.",
   ],
   verdict: {
