@@ -16,6 +16,7 @@ import { text as honor400 } from "./honor-400.ts";
 import { text as honor400Pro } from "./honor-400-pro.ts";
 import { text as honorMagicV6 } from "./honor-magic-v6.ts";
 import { text as honorMagic7Pro } from "./honor-magic7-pro.ts";
+import { text as honorX9c } from "./honor-x9c.ts";
 import { text as honor600 } from "./honor-600.ts";
 import { text as honor600Pro } from "./honor-600-pro.ts";
 import { text as infinixNote60Pro } from "./infinix-note-60-pro.ts";
@@ -74,6 +75,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "honor-400-pro": honor400Pro,
   "honor-magic-v6": honorMagicV6,
   "honor-magic7-pro": honorMagic7Pro,
+  "honor-x9c": honorX9c,
   "honor-600": honor600,
   "honor-600-pro": honor600Pro,
   "infinix-note-60-pro": infinixNote60Pro,
