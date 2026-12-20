@@ -54,6 +54,7 @@ import { text as xiaomi17tPro } from "./xiaomi-17t-pro.ts";
 import { text as xiaomi15t } from "./xiaomi-15t.ts";
 import { text as pocoX8Pro } from "./poco-x8-pro.ts";
 import { text as pocoM85g } from "./poco-m8-5g.ts";
+import { text as pocoX8 } from "./poco-x8.ts";
 
 export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-a07": galaxyA07,
@@ -110,4 +111,5 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "xiaomi-15t": xiaomi15t,
   "poco-x8-pro": pocoX8Pro,
   "poco-m8-5g": pocoM85g,
+  "poco-x8": pocoX8,
 };
