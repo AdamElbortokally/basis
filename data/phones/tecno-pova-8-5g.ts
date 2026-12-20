@@ -71,7 +71,13 @@ const phone: PhoneData = {
     {
       "group": "Design",
       "label": "Water and dust",
-      "value": "IP64 dust and splash resistance and MIL-STD-810H durability per Ubergizmo",
+      "value": "IP64 dust and splash resistance",
+      "sourceId": "tecno-sa-product"
+    },
+    {
+      "group": "Design",
+      "label": "Durability",
+      "value": "MIL-STD-810H durability per Ubergizmo",
       "sourceId": "ubergizmo"
     },
     {
@@ -130,6 +136,15 @@ const phone: PhoneData = {
     }
   ],
   "sources": [
+    {
+      "id": "tecno-sa-product",
+      "name": "TECNO Saudi Arabia — POVA 8 5G product page",
+      "publisher": "Tecno",
+      "url": "https://www.tecno.com/sa-en/phones/product-detail/product/pova-8-5g/",
+      "accessed": "2026-12",
+      "status": "verified",
+      "note": "Rendered product page read in a browser on 2026-12-21: IP64 rating (dust sealed, protected from water splashes)."
+    },
     {
       "id": "tecno-sa-specs",
       "name": "TECNO Saudi Arabia — POVA 8 5G tech specs",
@@ -345,13 +360,13 @@ const phone: PhoneData = {
       "note": "Tecno's pages list no satellite feature, but no full official spec sheet confirms its absence."
     },
     "ip-rating": {
-      "value": "Data pending",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "Ubergizmo's launch report says IP64, but Tecno's own pages for this model could not be read for the figure, so it is not scored."
+      "value": "IP64",
+      "measure": "ip64",
+      "evidence": "Official specification",
+      "reportedBy": "manufacturer",
+      "sourceId": "tecno-sa-product",
+      "date": "2026-12",
+      "note": "Tecno Saudi Arabia's product page: \"Our IP64-rated engineering ensures your device stays sealed against harmful dust and protected from water splashes\" (read 2026-12-21)."
     },
     "display-peak-brightness": {
       "value": "Not listed as peak",

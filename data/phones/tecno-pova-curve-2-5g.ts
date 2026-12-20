@@ -71,8 +71,8 @@ const phone: PhoneData = {
     {
       "group": "Design",
       "label": "Water and dust",
-      "value": "IP64 dust and splash resistance per FoneArena's launch report",
-      "sourceId": "fonearena"
+      "value": "IP64 dust and splash resistance",
+      "sourceId": "tecno-sa-product"
     },
     {
       "group": "Performance",
@@ -124,6 +124,15 @@ const phone: PhoneData = {
     }
   ],
   "sources": [
+    {
+      "id": "tecno-sa-product",
+      "name": "TECNO Saudi Arabia — POVA Curve 2 5G product page",
+      "publisher": "Tecno",
+      "url": "https://www.tecno.com/sa-en/phones/product-detail/product/pova-curve-2-5g/",
+      "accessed": "2026-12",
+      "status": "verified",
+      "note": "Rendered product page read in a browser on 2026-12-21: IP64 dust and splash resistance (tested in controlled laboratory conditions)."
+    },
     {
       "id": "tecno-sa-specs",
       "name": "TECNO Saudi Arabia — POVA Curve 2 5G tech specs",
@@ -339,13 +348,13 @@ const phone: PhoneData = {
       "note": "Tecno's pages list no satellite feature, but no full official spec sheet confirms its absence."
     },
     "ip-rating": {
-      "value": "Data pending",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "FoneArena's launch report says IP64, but Tecno's own pages for this model could not be read for the figure, so it is not scored."
+      "value": "IP64",
+      "measure": "ip64",
+      "evidence": "Official specification",
+      "reportedBy": "manufacturer",
+      "sourceId": "tecno-sa-product",
+      "date": "2026-12",
+      "note": "Tecno Saudi Arabia's product page: \"tested in controlled laboratory conditions and meets the IP64 rating\" (read 2026-12-21)."
     },
     "display-peak-brightness": {
       "value": "4500 nits (manufacturer peak claim)",
@@ -447,7 +456,7 @@ const phone: PhoneData = {
     "Huge 8,000mAh battery in a 7.42mm body.",
     "144Hz curved AMOLED with Gorilla Glass 7i.",
     "45W charging.",
-    "IP64 resistance per FoneArena.",
+    "IP64 dust and splash resistance.",
     "Android 16 with HiOS 16."
   ],
   "weaknesses": [

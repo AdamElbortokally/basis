@@ -40,8 +40,10 @@ export const text: PhoneTextAr = {
     "144Hz (وكذلك 120 / 90 / 60 / 45Hz)؛ سطوع 950 nits في وضع HBM و760 nits نموذجي وفق Tecno",
   "165.6 x 78.4 x 8.8 mm; 225 g":
     "165.6 x 78.4 x 8.8 مم؛ 225 جم",
-  "IP64 dust and splash resistance and MIL-STD-810H durability per Ubergizmo":
-    "مقاومة IP64 للغبار ورذاذ الماء ومتانة MIL-STD-810H وفق Ubergizmo",
+  "IP64 dust and splash resistance":
+    "مقاومة للغبار والرذاذ IP64",
+  "MIL-STD-810H durability per Ubergizmo":
+    "متانة MIL-STD-810H بحسب Ubergizmo",
   "MediaTek Dimensity 7100 5G (6 nm, octa-core up to 2.4GHz, Mali-G610 MC2)":
     "معالج MediaTek Dimensity 7100 5G (بتقنية 6 نانومتر، ثماني النواة حتى 2.4GHz، وحدة رسوم Mali-G610 MC2)",
   "128GB + 12GB (6GB + 6GB extended), 128GB + 16GB (8GB + 8GB extended) or 256GB + 16GB (8GB + 8GB extended)":
@@ -122,8 +124,10 @@ export const text: PhoneTextAr = {
     "بانتظار البيانات",
   "Tecno's pages list no satellite feature, but no full official spec sheet confirms its absence.":
     "لا تذكر صفحات Tecno ميزة اتصال بالأقمار الصناعية، لكن لا توجد ورقة مواصفات رسمية كاملة تؤكد غيابها.",
-  "Ubergizmo's launch report says IP64, but Tecno's own pages for this model could not be read for the figure, so it is not scored.":
-    "يذكر تقرير الإطلاق من Ubergizmo معيار IP64، لكن تعذّرت قراءة الرقم من صفحات Tecno الخاصة بهذا الطراز، لذا لا يُقيَّم.",
+  "IP64":
+    "IP64",
+  "Tecno Saudi Arabia's product page: \"Our IP64-rated engineering ensures your device stays sealed against harmful dust and protected from water splashes\" (read 2026-12-21).":
+    "صفحة المنتج من Tecno السعودية: \"Our IP64-rated engineering ensures your device stays sealed against harmful dust and protected from water splashes\" (قُرئت في 2026-12-21).",
   "Not listed as peak":
     "غير مذكور كذروة",
   "Tecno lists 950 nits in high brightness mode (HBM) and 760 nits typical, not a peak figure.":

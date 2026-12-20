@@ -42,8 +42,8 @@ export const text: PhoneTextAr = {
     "162.7 x 77.2 x 7.42 mm",
   "195 g per FoneArena (Tecno publishes no weight)":
     "195 g بحسب FoneArena (لا تنشر Tecno الوزن)",
-  "IP64 dust and splash resistance per FoneArena's launch report":
-    "مقاومة IP64 للغبار ورذاذ الماء وفق تقرير الإطلاق لدى FoneArena",
+  "IP64 dust and splash resistance":
+    "مقاومة للغبار والرذاذ IP64",
   "MediaTek Dimensity 7100 5G (6 nm, octa-core up to 2.4GHz, Mali-G610 MC2)":
     "معالج MediaTek Dimensity 7100 5G (بتقنية 6 نانومتر، ثماني النواة حتى 2.4GHz، وحدة رسوم Mali-G610 MC2)",
   "128GB + 16GB (8GB + 8GB extended), 256GB + 16GB (8GB + 8GB extended) or 256GB + 24GB (12GB + 12GB extended)":
@@ -124,8 +124,10 @@ export const text: PhoneTextAr = {
     "بانتظار البيانات",
   "Tecno's pages list no satellite feature, but no full official spec sheet confirms its absence.":
     "لا تذكر صفحات Tecno ميزة اتصال بالأقمار الصناعية، لكن لا توجد ورقة مواصفات رسمية كاملة تؤكد غيابها.",
-  "FoneArena's launch report says IP64, but Tecno's own pages for this model could not be read for the figure, so it is not scored.":
-    "يذكر تقرير الإطلاق من FoneArena معيار IP64، لكن تعذّرت قراءة الرقم من صفحات Tecno الخاصة بهذا الطراز، لذا لا يُقيَّم.",
+  "IP64":
+    "IP64",
+  "Tecno Saudi Arabia's product page: \"tested in controlled laboratory conditions and meets the IP64 rating\" (read 2026-12-21).":
+    "صفحة المنتج من Tecno السعودية: \"tested in controlled laboratory conditions and meets the IP64 rating\" (قُرئت في 2026-12-21).",
   "4500 nits (manufacturer peak claim)":
     "4500 nits (ادعاء ذروة من الشركة)",
   "Tecno lists 4500 nits peak (1600 nits HBM). Figures of 4,500 nits or more are not comparable with the rubric, so they stay pending with the figure here.":
@@ -228,8 +230,8 @@ export const text: PhoneTextAr = {
     "شاشة AMOLED منحنية بتردد 144Hz مع زجاج Gorilla Glass 7i.",
   "45W charging.":
     "شحن 45W.",
-  "IP64 resistance per FoneArena.":
-    "مقاومة IP64 وفق FoneArena.",
+  "IP64 dust and splash resistance.":
+    "مقاومة للغبار والرذاذ IP64.",
   "Android 16 with HiOS 16.":
     "Android 16 مع HiOS 16.",
   "No ultra-wide or telephoto camera.":
