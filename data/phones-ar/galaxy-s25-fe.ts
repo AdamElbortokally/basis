@@ -60,18 +60,20 @@ export const text: PhoneTextAr = {
     "عدسة تقريب 8MP؛ وتذكر Samsung \"Optical Zoom 3x\".",
   "12 MP":
     "12 MP",
-  "Not checked yet":
-    "لم يُتحقق منه بعد",
-  "No independent camera score (e.g. DXOMARK) is available for this model.":
-    "لا يتوفر تقييم مستقل للكاميرا (مثل DXOMARK) لهذا الطراز.",
+  "DXOMARK Camera 118":
+    "DXOMARK Camera ‏118",
+  "Photo sub-score 130.":
+    "النتيجة الفرعية للصور 130.",
   "4K at up to 120fps (slow motion)":
     "4K حتى 120fps (حركة بطيئة)",
   "Samsung Saudi Arabia spec table: Video Recording Resolution UHD 8K (7680 x 4320) @30fps; Slow Motion \"240fps @FHD, 120fps @FHD, 120fps @UHD\". UHD is 4K, so 4K is available at up to 120fps in slow motion.":
     "جدول مواصفات Samsung السعودية: دقة تسجيل الفيديو UHD 8K ‏(7680 x 4320) @30fps؛ التصوير البطيء \"240fps @FHD, 120fps @FHD, 120fps @UHD\". ودقة UHD هي 4K، لذا يتوفر 4K حتى 120fps في التصوير البطيء.",
   "Samsung's Saudi page does not mention log or RAW video.":
     "لا تذكر صفحة Samsung السعودية فيديو log أو RAW.",
-  "No independent video score (e.g. DXOMARK) is available for this model.":
-    "لا يتوفر تقييم مستقل للفيديو (مثل DXOMARK) لهذا الطراز.",
+  "DXOMARK Camera video sub-score 98":
+    "النتيجة الفرعية للفيديو في DXOMARK Camera ‏98",
+  "DXOMARK's video sub-scores: main camera 125, ultra-wide 14, tele 41.":
+    "النتائج الفرعية للفيديو في DXOMARK: الكاميرا الرئيسية 125، وفائقة الاتساع 14، والمقربة 41.",
   "120 Hz":
     "120 Hz",
   "Vapor chamber":
@@ -118,8 +120,8 @@ export const text: PhoneTextAr = {
     "لم يفتح Basis بعد صفحة رسمية من Samsung تذكر سعر الإطلاق الأمريكي.",
   "A flagship-style trio: 50MP main, 12MP ultra-wide and a 3× telephoto.":
     "ثلاثية بأسلوب الهواتف الرائدة: رئيسية 50MP وفائقة الاتساع 12MP وتقريب 3×.",
-  "The telephoto is only 8MP, and Basis has no independent camera score for it yet.":
-    "عدسة التقريب بدقة 8MP فقط، ولا توجد لدى Basis درجة كاميرا مستقلة له بعد.",
+  "The telephoto is only 8MP, and DXOMARK scored the camera 118, well below current flagships.":
+    "العدسة المقربة بدقة 8MP فقط، ومنحت DXOMARK الكاميرا 118، وهي أقل بكثير من الهواتف الرائدة الحالية.",
   "50MP main, 12MP ultra-wide, 8MP 3× telephoto":
     "رئيسية 50MP، وفائقة الاتساع 12MP، وتقريب 8MP ‏3×",
   "Three rear cameras including an optical zoom":
@@ -136,8 +138,8 @@ export const text: PhoneTextAr = {
     "لقطات جماعية بالكاميرا فائقة الاتساع",
   "8K at 30fps and 4K slow motion at 120fps.":
     "8K بمعدل 30fps وتصوير بطيء 4K بمعدل 120fps.",
-  "Samsung's Saudi page lists no log or RAW video, and there is no independent video score yet.":
-    "لا تذكر صفحة Samsung السعودية فيديو log أو RAW، ولا توجد درجة فيديو مستقلة بعد.",
+  "Samsung's Saudi page lists no log or RAW video, and DXOMARK's video sub-score is 98, with a weak ultra-wide (14).":
+    "لا تذكر صفحة Samsung السعودية فيديو log أو RAW، والنتيجة الفرعية للفيديو في DXOMARK هي 98، مع كاميرا فائقة الاتساع ضعيفة (14).",
   "8K at 30fps; 120fps at UHD in slow motion":
     "8K بمعدل 30fps؛ و120fps بدقة UHD في التصوير البطيء",
   "50MP main camera":
