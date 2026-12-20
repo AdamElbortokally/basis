@@ -16,7 +16,11 @@
 
 ## Phones
 
-### xiaomi-15t (Xiaomi 15T)
+### xiaomi-15t (Xiaomi 15T) — REMOVED before merge
+- Fully researched and validated (entry kept for the record), then removed on 2026-12-20 because its honest scores break a catalog invariant: on the "mid" price class it ranks #1 on the class scale (7.3) but only #2 on the whole-market scale (4.7 vs iPhone 17's 5.1), so the "best pick at its price" badge (iPhone 17) and the "rank 1 among phones at its price" line (Xiaomi 15T) would contradict each other — `npm run test:scoring` fails at the badge/class-rank agreement check.
+- No data fix exists: the four pending factors (DXOMARK camera/video — no DXOMARK page exists for the 15T; cooling-design; software-support-years) have no available evidence; even hypothetical max camera+video scores only reach ~4.9 market overall, still below iPhone 17's 5.1. The £549 UK launch price (→ $739) is verified and keeps it in "mid"; no official launch price ≥$800 exists. iPhone 17 is an existing file that may not be edited, and the check may not be weakened.
+- Verified: with xiaomi-15t removed, all 59 remaining phones pass the badge/class-rank agreement check (0 mismatches).
+- Sources fetched (all verified, figures as recorded before removal):
 - https://www.mi.com/global/product/xiaomi-15t/specs/ — RAM/storage, dimensions/weight, chip, 6.83" 120Hz, 3200 nits peak, 5,500mAh, 67W (no wireless in the charging section), 46mm telephoto vs 23mm main (2×), 12MP ultra-wide, 4K 30/60, video log format, SIM/eSIM, IP68, package contents.
 - https://www.mi.com/global/product/xiaomi-15t/ — 1/1.55" main sensor, 3D IceLoop cooling (type not stated).
 - https://www.mi.com/sa-en/product/xiaomi-15t/ — Buy Now (Saudi availability).
