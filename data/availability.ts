@@ -29,6 +29,7 @@ const T = "2026-10-27"; // last price reading from the tracked store pages
 const D = "2026-11-04"; // product page opened for this entry
 const R = "2026-11-22"; // Samsung Egypt pages opened and read with the price reader (round 3)
 const B4 = "2026-12-16"; // batch B4 product pages opened
+const B4B = "2026-12-20"; // batch B4 product pages opened in the second session
 const official = (url: string, checked = D, note?: string): AvailabilityClaim => ({ status: "official", url, checked, ...(note ? { note } : {}) });
 
 const sEg = "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/";
@@ -86,4 +87,5 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "vivo-x300-pro": { sa: official("https://www.vivo.com/sa/en/products/x300-pro", B4, "Product page on vivo Saudi Arabia with a Buy now button.") },
   "vivo-x300-fe": { sa: official("https://www.vivo.com/sa/en/products/x300-fe", B4, "Product page on vivo Saudi Arabia with a Buy now button.") },
   "vivo-x300-ultra": { sa: official("https://www.vivo.com/sa/en/products/x300-ultra", B4, "Product page on vivo Saudi Arabia with a Buy now button.") },
+  "vivo-x500-pro-max": { sa: official("https://www.vivo.com/sa/en/products/x500-pro-max", B4B, "Product page on vivo Saudi Arabia with a Buy now button.") },
 };
