@@ -252,8 +252,8 @@ export const text: PhoneTextAr = {
     "تحتفظ بالهواتف لأكثر من 5 سنوات",
   "You want wireless charging":
     "تريد الشحن اللاسلكي",
-  "A DXOMARK 164 battery score and 6,600mAh capacity at a sub-$400 price.":
-    "نتيجة بطارية DXOMARK ‏164 وسعة 6,600mAh بسعر دون $400.",
+  "A DXOMARK 164 battery score and a 6,600mAh battery in a mid-range phone.":
+    "نتيجة بطارية DXOMARK ‏164 وبطارية 6,600mAh في هاتف من الفئة المتوسطة.",
   "No telephoto, a tiny ultra-wide and a short update promise.":
     "لا تليفوتوغرافية، وعريضة جدًا ضئيلة، ووعد تحديثات قصير.",
   "DXOMARK ranks its battery 1st in the $200-$400 segment.":

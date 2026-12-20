@@ -405,7 +405,7 @@ const phone: PhoneData = {
     headline: "The battery champion of the mid-range: a 6,600mAh phone that outlasts flagships, with a decent but limited camera.",
     bestFor: ["Battery-life obsessives", "Budget buyers wanting a big screen", "Casual photographers"],
     avoidIf: ["You zoom or shoot wide often", "You keep phones for 5+ years", "You want wireless charging"],
-    reasonToBuy: "A DXOMARK 164 battery score and 6,600mAh capacity at a sub-$400 price.",
+    reasonToBuy: "A DXOMARK 164 battery score and a 6,600mAh battery in a mid-range phone.",
     reasonNotTo: "No telephoto, a tiny ultra-wide and a short update promise.",
     overlookedAdvantage: "DXOMARK ranks its battery 1st in the $200-$400 segment.",
     overlookedWeakness: "Only 2 years of OS updates in Malaysia — short for a 2024 phone.",

@@ -461,7 +461,7 @@ const phone: PhoneData = {
     headline: "A polished Snapdragon 8 Elite flagship with great cameras-on-paper and fast charging — but middling sustained performance and no log video.",
     bestFor: ["Flagship buyers wanting Dolby Vision video", "Fast-charging enthusiasts", "Hasselblad camera fans"],
     avoidIf: ["You need log/RAW video", "You game for long sessions", "You want the newest model year"],
-    reasonToBuy: "8 Elite power, triple 50MP Hasselblad cameras and 100W+50W charging at a now-lower street price.",
+    reasonToBuy: "8 Elite power, triple 50MP Hasselblad cameras and 100W wired plus 50W wireless charging.",
     reasonNotTo: "It's a 2024 phone with only average sustained performance and no pro video formats.",
     overlookedAdvantage: "4K Dolby Vision is available on every camera, including the selfie.",
     overlookedWeakness: "The 4,500-nit peak brightness figure sits exactly at Basis's pending threshold.",

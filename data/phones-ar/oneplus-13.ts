@@ -278,8 +278,8 @@ export const text: PhoneTextAr = {
     "تلعب على فترات طويلة",
   "You want the newest model year":
     "تريد أحدث جيل من الطرازات",
-  "8 Elite power, triple 50MP Hasselblad cameras and 100W+50W charging at a now-lower street price.":
-    "قوة 8 Elite، وثلاث كاميرات 50MP من Hasselblad، وشحن 100W+50W بسعر سوقي انخفض الآن.",
+  "8 Elite power, triple 50MP Hasselblad cameras and 100W wired plus 50W wireless charging.":
+    "أداء 8 Elite، وثلاث كاميرات Hasselblad بدقة 50MP، وشحن سلكي 100W ولاسلكي 50W.",
   "It's a 2024 phone with only average sustained performance and no pro video formats.":
     "إنه هاتف من 2024 بأداء مستدام متوسط فقط ودون صيغ فيديو احترافية.",
   "4K Dolby Vision is available on every camera, including the selfie.":
