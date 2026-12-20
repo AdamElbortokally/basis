@@ -58,6 +58,7 @@ import { text as vivoX500ProMax } from "./vivo-x500-pro-max.ts";
 import { text as vivoV80 } from "./vivo-v80.ts";
 import { text as vivoX500 } from "./vivo-x500.ts";
 import { text as realme16Pro } from "./realme-16-pro.ts";
+import { text as vivoV80Lite } from "./vivo-v80-lite.ts";
 
 export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-a07": galaxyA07,
@@ -118,4 +119,5 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "vivo-v80": vivoV80,
   "vivo-x500": vivoX500,
   "realme-16-pro": realme16Pro,
+  "vivo-v80-lite": vivoV80Lite,
 };

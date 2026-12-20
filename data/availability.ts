@@ -90,6 +90,7 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "vivo-x500-pro-max": { sa: official("https://www.vivo.com/sa/en/products/x500-pro-max", B4B, "Product page on vivo Saudi Arabia with a Buy now button.") },
   "vivo-v80": { sa: official("https://www.vivo.com/sa/en/products/v80", B4B, "Product page on vivo Saudi Arabia with a Buy now button.") },
   "vivo-x500": { sa: official("https://www.vivo.com/sa/en/products/x500", B4B, "Product page on vivo Saudi Arabia with a Buy now button.") },
+  "vivo-v80-lite": { sa: official("https://www.vivo.com/sa/en/products/v80-lite-5g", B4B, "Product page on vivo Saudi Arabia with a Buy now button.") },
   "realme-16-pro": {
     eg: official("https://www.realme.com/eg/realme-16-pro-5g", B4B, "Product page on realme Egypt with a Buy now button."),
     sa: official("https://www.realme.com/sa-en/realme-16-pro-5g", B4B, "Product page on realme Saudi Arabia with a Buy Now button."),
