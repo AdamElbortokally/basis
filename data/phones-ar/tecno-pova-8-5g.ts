@@ -62,10 +62,10 @@ export const text: PhoneTextAr = {
     "Android 16 مع HiOS 16",
   "5G, Wi-Fi 5, Bluetooth 5.4, NFC, GPS / GLONASS / Beidou / Galileo, side fingerprint, IR blaster, Dolby Atmos":
     "5G، وWi-Fi 5، وBluetooth 5.4، وNFC، وGPS / GLONASS / Beidou / Galileo، وبصمة جانبية، ومرسل أشعة تحت الحمراء، وDolby Atmos",
-  "Not confirmed":
-    "غير مؤكد",
-  "No opened source gives the optical size of the 50MP main sensor.":
-    "لا يذكر أي مصدر تم فتحه الحجم البصري لمستشعر الكاميرا الرئيسية 50MP.",
+  "1/1.95-inch type (Sony LYTIA 600, 50 MP)":
+    "مستشعر بحجم 1/1.95 بوصة (Sony LYTIA 600، ‏50 MP)",
+  "Tecno Saudi Arabia's product page: \"LYTIA 600 sensor is Sony's latest 1/1.95-inch sensor\", for the 50MP main camera (read 2026-12-21).":
+    "صفحة المنتج من Tecno السعودية: \"LYTIA 600 sensor is Sony's latest 1/1.95-inch sensor\"، للكاميرا الرئيسية 50MP (قُرئت في 2026-12-21).",
   "No telephoto camera":
     "لا توجد عدسة تقريب",
   "Tecno Saudi Arabia's spec page lists a single 50MP autofocus rear camera.":
@@ -76,6 +76,8 @@ export const text: PhoneTextAr = {
     "لم يُختبر",
   "No DXOMARK camera test of the Pova 8 5G found (December 2026).":
     "لم يُعثر على اختبار DXOMARK للكاميرا لهاتف Pova 8 5G (ديسمبر 2026).",
+  "Not confirmed":
+    "غير مؤكد",
   "Tecno publishes no video modes for the Pova 8 5G.":
     "لا تنشر Tecno أوضاع الفيديو لهاتف Pova 8 5G.",
   "No opened source lists log or RAW video for this phone.":
@@ -84,10 +86,10 @@ export const text: PhoneTextAr = {
     "لم يُعثر على اختبار فيديو من DXOMARK.",
   "144 Hz":
     "144 Hz",
-  "Not stated by Tecno":
-    "لا تذكره Tecno",
-  "No cooling system was found on the pages that could be read; Tecno's product page for this model did not render without JavaScript.":
-    "لم يُعثر على نظام تبريد في الصفحات التي أمكن قراءتها؛ ولم تُعرض صفحة المنتج لدى Tecno لهذا الطراز دون JavaScript.",
+  "Graphite heat-dissipation film (Tecno claim)":
+    "غشاء جرافيت لتبديد الحرارة (ادعاء Tecno)",
+  "Tecno Saudi Arabia's product page lists a \"3D Cooling System\" with \"15000mm² Graphite Heat Dissipation Film\" and no vapor chamber (read 2026-12-21).":
+    "تذكر صفحة المنتج من Tecno السعودية \"3D Cooling System\" مع \"15000mm² Graphite Heat Dissipation Film\" ولا تذكر غرفة تبخير (قُرئت في 2026-12-21).",
   "Not measured":
     "لم يُقَس",
   "No independent 3DMark Wild Life Extreme result found for the Dimensity 7100 in this phone.":
@@ -102,8 +104,10 @@ export const text: PhoneTextAr = {
     "128 GB",
   "The spec page also lists a 256GB version.":
     "تذكر صفحة المواصفات أيضًا نسخة 256GB.",
-  "No opened official page states an update promise for the Pova 8 5G.":
-    "لا تذكر أي صفحة رسمية تم فتحها وعد تحديثات لهاتف Pova 8 5G.",
+  "2 Android generations and 3 years of security patches":
+    "جيلان (2) من Android و3 سنوات من التصحيحات الأمنية",
+  "Tecno Saudi Arabia's product page: \"Enjoy 2-generation Android updates and 3 years of security patches\" (read 2026-12-21). Basis scores the period covered by both OS and security updates (2 years).":
+    "صفحة المنتج من Tecno السعودية: \"Enjoy 2-generation Android updates and 3 years of security patches\" (قُرئت في 2026-12-21). وتحتسب Basis المدة التي تغطيها تحديثات النظام والتحديثات الأمنية معًا (2 سنتان).",
   "No independent Geekbench 6 multi-core result found.":
     "لم يُعثر على نتيجة مستقلة في Geekbench 6 متعدد النوى.",
   "8,000 mAh":
@@ -138,8 +142,8 @@ export const text: PhoneTextAr = {
     "لم يُعثر على سعر إطلاق في الولايات المتحدة. كانت أسعار الإطلاق في الهند 29,999 روبية (6GB + 128GB) و31,999 روبية (8GB + 128GB) وفق Ubergizmo.",
   "A single 50MP autofocus camera; no ultra-wide and no telephoto.":
     "كاميرا واحدة 50MP بتركيز تلقائي؛ بلا كاميرا واسعة جدًا وبلا تيليفوتو.",
-  "No ultra-wide or telephoto; sensor size and independent camera score are not confirmed.":
-    "بلا كاميرا واسعة جدًا أو تيليفوتو؛ وحجم المستشعر ودرجة الكاميرا المستقلة غير مؤكدين.",
+  "No ultra-wide or telephoto, and no independent camera score yet.":
+    "لا توجد عدسة واسعة جدًا ولا عدسة تقريب، ولا يوجد تقييم مستقل للكاميرا بعد.",
   "50MP autofocus rear, 13MP front":
     "50MP بتركيز تلقائي خلفية، و13MP أمامية",
   "Single-camera mid-range setup":
@@ -174,8 +178,8 @@ export const text: PhoneTextAr = {
     "مكالمات الفيديو",
   "Dimensity 7100 with a 144Hz screen; no independent graphics results yet.":
     "Dimensity 7100 مع شاشة بتردد 144Hz؛ ولا توجد نتائج رسوميات مستقلة بعد.",
-  "No independent GPU or stress-test results were found and no cooling system is confirmed.":
-    "لم يُعثر على نتائج مستقلة للرسوميات أو اختبار الإجهاد، ولا يوجد نظام تبريد مؤكد.",
+  "No independent GPU or stress-test results were found; cooling is graphite film, not a vapor chamber.":
+    "لم يُعثر على نتائج مستقلة لمعالج الرسوميات أو لاختبار التحمل؛ والتبريد بغشاء جرافيت وليس بغرفة تبخير.",
   "Dimensity 7100, Mali-G610 MC2, 144Hz display":
     "Dimensity 7100، وMali-G610 MC2، وشاشة بتردد 144Hz",
   "Mid-range 6 nm chipset":
@@ -192,8 +196,8 @@ export const text: PhoneTextAr = {
     "تمرير بتردد تحديث مرتفع",
   "Android 16 with HiOS 16, 6GB base RAM and expandable storage on a 6.76-inch screen.":
     "Android 16 مع HiOS 16، وذاكرة أساسية 6GB، وتخزين قابل للتوسيع على شاشة بحجم 6.76 بوصة.",
-  "No official update promise was found.":
-    "لم يُعثر على وعد تحديثات رسمي.",
+  "Tecno promises 2 Android generations and 3 years of security patches, a short window.":
+    "تعد Tecno بجيلين (2) من تحديثات Android و3 سنوات من التصحيحات الأمنية، وهي مدة قصيرة.",
   "HiOS 16 on Android 16, 6GB + 6GB extended RAM, 6.76-inch FHD+":
     "HiOS 16 على Android 16، وذاكرة 6GB + 6GB ممتدة، وشاشة FHD+ بحجم 6.76 بوصة",
   "Mid-range chip with a large screen":
@@ -240,8 +244,8 @@ export const text: PhoneTextAr = {
     "ثقيل بوزن 225 جم وسُمك 8.8 مم.",
   "Single rear camera.":
     "كاميرا خلفية واحدة.",
-  "No official update promise or cooling system confirmed.":
-    "لا وعد تحديثات رسمي ولا نظام تبريد مؤكد.",
+  "Only 2 Android generations promised.":
+    "الوعد بجيلين (2) فقط من Android.",
   "No independent tests found.":
     "لم يُعثر على اختبارات مستقلة.",
   "A battery-first 5G phone with an 8,000mAh cell and a 144Hz screen, but a heavy body, a single camera and thin independent testing.":
@@ -254,8 +258,8 @@ export const text: PhoneTextAr = {
     "من يريدون توسيع التخزين",
   "You want a slim light phone":
     "تريد هاتفًا نحيفًا وخفيفًا",
-  "You want a confirmed long update promise":
-    "تريد وعد تحديثات طويلًا مؤكدًا",
+  "You want a long update promise":
+    "تريد وعدًا طويلًا بالتحديثات",
   "8,000mAh battery, 144Hz display and 45W charging.":
     "بطارية 8,000mAh وشاشة بتردد 144Hz وشحن 45W.",
   "It weighs 225 g and has a single camera.":

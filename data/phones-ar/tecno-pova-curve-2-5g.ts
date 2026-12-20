@@ -102,8 +102,10 @@ export const text: PhoneTextAr = {
     "128 GB",
   "The spec page also lists 256GB versions.":
     "تذكر صفحة المواصفات أيضًا نسخًا بسعة 256GB.",
-  "FoneArena reports two major Android OS upgrades from the launch event, but no opened official page states an update promise.":
-    "يذكر FoneArena ترقيتين رئيسيتين لنظام Android من حدث الإطلاق، لكن لا تذكر أي صفحة رسمية تم فتحها وعد تحديثات.",
+  "2 Android generations and 3 years of security patches":
+    "جيلان (2) من Android و3 سنوات من التصحيحات الأمنية",
+  "Tecno Saudi Arabia's product page: \"Enjoy 2-generation Android updates and 3 years of security patches\" (read 2026-12-21). Basis scores the period covered by both OS and security updates (2 years).":
+    "صفحة المنتج من Tecno السعودية: \"Enjoy 2-generation Android updates and 3 years of security patches\" (قُرئت في 2026-12-21). وتحتسب Basis المدة التي تغطيها تحديثات النظام والتحديثات الأمنية معًا (2 سنتان).",
   "No independent Geekbench 6 multi-core result found.":
     "لم يُعثر على نتيجة مستقلة في Geekbench 6 متعدد النوى.",
   "8,000 mAh":
@@ -190,8 +192,8 @@ export const text: PhoneTextAr = {
     "تمرير بتردد تحديث مرتفع",
   "Android 16 with HiOS 16, 8GB base RAM and a large 6.78-inch AMOLED screen.":
     "Android 16 مع HiOS 16، وذاكرة أساسية 8GB، وشاشة AMOLED كبيرة بحجم 6.78 بوصة.",
-  "No official update promise was found.":
-    "لم يُعثر على وعد تحديثات رسمي.",
+  "Tecno promises 2 Android generations and 3 years of security patches, a short window.":
+    "تعد Tecno بجيلين (2) من تحديثات Android و3 سنوات من التصحيحات الأمنية، وهي مدة قصيرة.",
   "HiOS 16 on Android 16, 8GB + 8GB extended RAM, 6.78-inch AMOLED":
     "HiOS 16 على Android 16، وذاكرة 8GB + 8GB ممتدة، وشاشة AMOLED بحجم 6.78 بوصة",
   "Mid-range chip with a large sharp screen":
@@ -236,8 +238,8 @@ export const text: PhoneTextAr = {
     "Android 16 مع HiOS 16.",
   "No ultra-wide or telephoto camera.":
     "لا توجد كاميرا واسعة جدًا أو عدسة تقريب.",
-  "No cooling system or update promise confirmed by Tecno's readable pages.":
-    "لم تؤكد صفحات Tecno التي أمكن قراءتها وجود نظام تبريد أو وعد تحديثات.",
+  "No cooling system stated, and only 2 Android generations promised.":
+    "لا يُذكر نظام تبريد، والوعد بجيلين (2) فقط من Android.",
   "No independent camera, video, battery or performance tests found.":
     "لم يُعثر على اختبارات مستقلة للكاميرا أو الفيديو أو البطارية أو الأداء.",
   "A battery-first phone with an 8,000mAh cell, 144Hz curved AMOLED and a thin body, but a basic camera setup and thin independent testing.":
@@ -250,12 +252,12 @@ export const text: PhoneTextAr = {
     "اللاعبون العاديون",
   "You want an ultra-wide or telephoto camera":
     "تريد كاميرا واسعة جدًا أو تيليفوتو",
-  "You want a confirmed long update promise":
-    "تريد وعد تحديثات طويلًا مؤكدًا",
+  "You want a long update promise":
+    "تريد وعدًا طويلًا بالتحديثات",
   "8,000mAh battery, 144Hz AMOLED and 45W charging at around ₹27,999 in India.":
     "بطارية 8,000mAh وشاشة AMOLED بتردد 144Hz وشحن 45W بنحو 27,999 روبية في الهند.",
-  "A basic two-camera setup and no confirmed update promise.":
-    "إعداد كاميرتين أساسي ولا وعد تحديثات مؤكد.",
+  "A basic two-camera setup and a short update promise.":
+    "نظام كاميرتين بسيط ووعد قصير بالتحديثات.",
   "A very large battery in a body only 7.42mm thick.":
     "بطارية كبيرة جدًا في جسم سُمكه 7.42 مم فقط.",
   "Graphics and sustained performance are untested.":

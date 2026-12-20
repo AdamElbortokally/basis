@@ -278,13 +278,13 @@ const phone: PhoneData = {
       "note": "The spec page also lists 256GB versions."
     },
     "software-support-years": {
-      "value": "Not confirmed",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "FoneArena reports two major Android OS upgrades from the launch event, but no opened official page states an update promise."
+      "value": "2 Android generations and 3 years of security patches",
+      "measure": 2,
+      "evidence": "Manufacturer claim",
+      "reportedBy": "manufacturer",
+      "sourceId": "tecno-sa-product",
+      "date": "2026-12",
+      "note": "Tecno Saudi Arabia's product page: \"Enjoy 2-generation Android updates and 3 years of security patches\" (read 2026-12-21). Basis scores the period covered by both OS and security updates (2 years)."
     },
     "cpu-benchmark": {
       "value": "Not measured",
@@ -434,7 +434,7 @@ const phone: PhoneData = {
         "Messaging and browsing",
         "Reading on a sharp curved display"
       ],
-      "limitations": "No official update promise was found."
+      "limitations": "Tecno promises 2 Android generations and 3 years of security patches, a short window."
     },
     "battery": {
       "summary": "An 8,000mAh battery with 45W wired charging in a 7.42mm body.",
@@ -461,7 +461,7 @@ const phone: PhoneData = {
   ],
   "weaknesses": [
     "No ultra-wide or telephoto camera.",
-    "No cooling system or update promise confirmed by Tecno's readable pages.",
+    "No cooling system stated, and only 2 Android generations promised.",
     "No independent camera, video, battery or performance tests found."
   ],
   "verdict": {
@@ -473,10 +473,10 @@ const phone: PhoneData = {
     ],
     "avoidIf": [
       "You want an ultra-wide or telephoto camera",
-      "You want a confirmed long update promise"
+      "You want a long update promise"
     ],
     "reasonToBuy": "8,000mAh battery, 144Hz AMOLED and 45W charging at around ₹27,999 in India.",
-    "reasonNotTo": "A basic two-camera setup and no confirmed update promise.",
+    "reasonNotTo": "A basic two-camera setup and a short update promise.",
     "overlookedAdvantage": "A very large battery in a body only 7.42mm thick.",
     "overlookedWeakness": "Graphics and sustained performance are untested."
   },

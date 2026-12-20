@@ -166,13 +166,13 @@ const phone: PhoneData = {
   ],
   "factors": {
     "main-sensor-size": {
-      "value": "Not confirmed",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "No opened source gives the optical size of the 50MP main sensor."
+      "value": "1/1.95-inch type (Sony LYTIA 600, 50 MP)",
+      "measure": 0.513,
+      "evidence": "Official specification",
+      "reportedBy": "manufacturer",
+      "sourceId": "tecno-sa-product",
+      "date": "2026-12",
+      "note": "Tecno Saudi Arabia's product page: \"LYTIA 600 sensor is Sony's latest 1/1.95-inch sensor\", for the 50MP main camera (read 2026-12-21)."
     },
     "telephoto-optical-zoom": {
       "value": "No telephoto camera",
@@ -237,13 +237,13 @@ const phone: PhoneData = {
       "date": "2026-12"
     },
     "cooling-design": {
-      "value": "Not stated by Tecno",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "No cooling system was found on the pages that could be read; Tecno's product page for this model did not render without JavaScript."
+      "value": "Graphite heat-dissipation film (Tecno claim)",
+      "measure": "graphite",
+      "evidence": "Manufacturer claim",
+      "reportedBy": "manufacturer",
+      "sourceId": "tecno-sa-product",
+      "date": "2026-12",
+      "note": "Tecno Saudi Arabia's product page lists a \"3D Cooling System\" with \"15000mm² Graphite Heat Dissipation Film\" and no vapor chamber (read 2026-12-21)."
     },
     "gpu-benchmark": {
       "value": "Not measured",
@@ -290,13 +290,13 @@ const phone: PhoneData = {
       "note": "The spec page also lists a 256GB version."
     },
     "software-support-years": {
-      "value": "Not confirmed",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "No opened official page states an update promise for the Pova 8 5G."
+      "value": "2 Android generations and 3 years of security patches",
+      "measure": 2,
+      "evidence": "Manufacturer claim",
+      "reportedBy": "manufacturer",
+      "sourceId": "tecno-sa-product",
+      "date": "2026-12",
+      "note": "Tecno Saudi Arabia's product page: \"Enjoy 2-generation Android updates and 3 years of security patches\" (read 2026-12-21). Basis scores the period covered by both OS and security updates (2 years)."
     },
     "cpu-benchmark": {
       "value": "Not measured",
@@ -401,7 +401,7 @@ const phone: PhoneData = {
         "Daylight photos",
         "Selfies with the 13MP front camera"
       ],
-      "limitations": "No ultra-wide or telephoto; sensor size and independent camera score are not confirmed."
+      "limitations": "No ultra-wide or telephoto, and no independent camera score yet."
     },
     "video": {
       "summary": "Basic video recording; Tecno publishes no video modes.",
@@ -431,7 +431,7 @@ const phone: PhoneData = {
         "Casual and mid-weight games",
         "High-refresh scrolling"
       ],
-      "limitations": "No independent GPU or stress-test results were found and no cooling system is confirmed."
+      "limitations": "No independent GPU or stress-test results were found; cooling is graphite film, not a vapor chamber."
     },
     "productivity": {
       "summary": "Android 16 with HiOS 16, 6GB base RAM and expandable storage on a 6.76-inch screen.",
@@ -446,7 +446,7 @@ const phone: PhoneData = {
         "Messaging and browsing",
         "Reading on a large screen"
       ],
-      "limitations": "No official update promise was found."
+      "limitations": "Tecno promises 2 Android generations and 3 years of security patches, a short window."
     },
     "battery": {
       "summary": "An 8,000mAh battery with 45W wired charging.",
@@ -474,7 +474,7 @@ const phone: PhoneData = {
   "weaknesses": [
     "Heavy at 225 g and 8.8 mm thick.",
     "Single rear camera.",
-    "No official update promise or cooling system confirmed.",
+    "Only 2 Android generations promised.",
     "No independent tests found."
   ],
   "verdict": {
@@ -486,7 +486,7 @@ const phone: PhoneData = {
     ],
     "avoidIf": [
       "You want a slim light phone",
-      "You want a confirmed long update promise"
+      "You want a long update promise"
     ],
     "reasonToBuy": "8,000mAh battery, 144Hz display and 45W charging.",
     "reasonNotTo": "It weighs 225 g and has a single camera.",
