@@ -33,6 +33,7 @@ import p_iphone_duo from "./iphone-duo.ts";
 import p_moto_g_2026 from "./moto-g-2026.ts";
 import p_motorola_signature_27 from "./motorola-signature-27.ts";
 import p_nothing_phone_4a_pro from "./nothing-phone-4a-pro.ts";
+import p_oneplus_13 from "./oneplus-13.ts";
 import p_oneplus_15 from "./oneplus-15.ts";
 import p_oppo_find_x10_pro_max from "./oppo-find-x10-pro-max.ts";
 import p_oppo_find_x10 from "./oppo-find-x10.ts";
@@ -96,6 +97,7 @@ export const phones: PhoneData[] = [
   p_moto_g_2026,
   p_motorola_signature_27,
   p_nothing_phone_4a_pro,
+  p_oneplus_13,
   p_oneplus_15,
   p_oppo_find_x10_pro_max,
   p_oppo_find_x10,

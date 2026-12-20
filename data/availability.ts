@@ -115,4 +115,8 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "oppo-reno14-pro": {
     eg: official("https://www.oppo.com/eg/smartphones/series-reno/reno14-pro/", B3B, "Product page on the official OPPO Egypt site; the Egypt Reno listing links to it."),
   },
+  "oneplus-13": {
+    eg: official("https://www.oneplus.com/eg/13", B3B, "Product page on the official OnePlus Egypt site."),
+    sa: official("https://www.oneplus.com/sa/13", B3B, "Product page on the official OnePlus Saudi Arabia site."),
+  },
 };
