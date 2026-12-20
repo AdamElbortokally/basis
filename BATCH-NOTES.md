@@ -33,3 +33,11 @@
 - https://www.gsmarena.com/xiaomi_poco_x8_pro_5g-14506.php — released 2026-03-17, Active use score 16:52h.
 - https://www.notebookcheck.net/Amazing-price-performance-for-an-inexpensive-smartphone-Xiaomi-Poco-X8-Pro-review.1277617.0.html — Geekbench 6.7 multi 6,478; Wild Life Extreme Unlimited 4,304; WLE Stress Test 74.4% (review dated April 2026).
 - Pending: launch price (no official launch-price page found; news prices of $299/$329 not used; Xiaomi UK has no first-sale terms page for it), DXOMARK camera/video, cooling design, software support.
+
+### poco-m8-5g (POCO M8 5G)
+- Resumed draft re-checked on 2026-12-20: every source URL below was fetched again and the figures confirmed.
+- https://www.mi.com/global/product/poco-m8-5g/specs/ — Snapdragon 6 Gen 3 4nm, 6.77" AMOLED 2392x1080 up to 120Hz, 3200 nits peak (800 typ), 164x75.42x7.35mm / 178g, 50MP 1/2.88" Light Fusion 400 + 2MP depth, 20MP front, 4K30/1080p30 video, 5520mAh, 45W turbo + 18W wired reverse, nano SIM 1 + hybrid (no eSIM listed), HyperOS 2, IP66, LPDDR4X + UFS 2.2, microSD up to 1TB, 5G band list, package includes adapter. No wireless charging or satellite feature in the full spec sheet.
+- https://www.mi.com/sa-en/product/poco-m8-5g/ — Buy Now (Saudi availability).
+- https://www.notebookcheck.net/Battery-and-display-are-better-but-the-Samsung-Galaxy-A36-remains-our-favorite-Xiaomi-Poco-M8-5G-review.1230385.0.html — Geekbench 6.7 multi-core 2,960; Wild Life Extreme Unlimited 852 (onscreen 863); Stress Test 99.2%; "Released 01/08/2026"; update policy 4 OS upgrades / 6 years security (EOL 01/2032) noted but not scored as manufacturer commitment.
+- https://www.mi.com/uk/support/terms/poco-m8-series-first-sale/ — POCO M8 8+256 original price £229, promotion from 9:00 8 January 2026 GMT; converted at 0.74407 GBP/USD (ECB 2026-01-08) → $308.
+- Pending: DXOMARK camera and video (none found), independent endurance (GSMArena page still unreachable when checked 2026-12-16; reported Active use 13:54h kept only in the note), cooling design (no claim on Xiaomi's page), software support years (no manufacturer period published).
