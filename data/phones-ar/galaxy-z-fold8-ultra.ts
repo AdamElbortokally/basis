@@ -66,10 +66,12 @@ export const text: PhoneTextAr = {
     "لم يُتحقق منه بعد",
   "No independent camera score (e.g. DXOMARK) is available for this model.":
     "لا يتوفر تقييم مستقل للكاميرا (مثل DXOMARK) لهذا الطراز.",
+  "4K at up to 120fps (slow motion)":
+    "4K حتى 120fps (حركة بطيئة)",
+  "Samsung UK spec table (Galaxy Z Fold 8 Ultra): Video Recording Resolution UHD 8K (7680 x 4320)@30fps; Slow Motion \"240fps @FHD, 120fps @FHD, 120fps @UHD\". UHD is 4K, so 4K is available at up to 120fps in slow motion.":
+    "جدول مواصفات Samsung UK ‏(Galaxy Z Fold 8 Ultra): دقة تسجيل الفيديو UHD 8K (7680 x 4320)@30fps؛ والحركة البطيئة \"240fps @FHD, 120fps @FHD, 120fps @UHD\". ودقة UHD هي 4K، لذا يتوفر تصوير 4K بسرعة تصل إلى 120fps في الحركة البطيئة.",
   "Data pending":
     "بانتظار البيانات",
-  "Samsung's specification table lists rear video only as 8K at 30fps. GSMArena's spec database lists 4K at up to 120fps, but that figure is not on an official page Basis opened.":
-    "يذكر جدول مواصفات Samsung الفيديو الخلفي بدقة 8K بمعدل 30fps فقط. وتذكر قاعدة مواصفات GSMArena دقة 4K حتى 120fps، لكن هذا الرقم غير موجود في صفحة رسمية فتحها Basis.",
   "Samsung describes 8K recording with the APV codec for this model but does not state a Log option, so neither Basis level fits yet.":
     "تصف Samsung تسجيل 8K بترميز APV لهذا الطراز لكنها لا تذكر خيار Log، لذا لا ينطبق أي من مستويَي Basis بعد.",
   "No independent video score (e.g. DXOMARK) is available for this model.":
@@ -152,8 +154,8 @@ export const text: PhoneTextAr = {
     "مراجعة اللقطات على الشاشة مقاس 8 بوصات",
   "8K recording, including the APV codec for editing.":
     "تسجيل 8K، بما في ذلك ترميز APV للتحرير.",
-  "Samsung's table does not list a 4K frame rate or a Log option, so those are pending.":
-    "لا يذكر جدول Samsung معدل إطارات 4K ولا خيار Log، لذا يبقيان معلّقين.",
+  "Samsung's table lists no Log option, so pro video formats are pending.":
+    "لا يذكر جدول Samsung خيار Log، لذا ما زالت صيغ الفيديو الاحترافية قيد الانتظار.",
   "8K at 30fps; APV codec":
     "8K بمعدل 30fps؛ ترميز APV",
   "200MP main camera with OIS":
