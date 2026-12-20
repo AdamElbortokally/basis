@@ -14,7 +14,7 @@ const phone: PhoneData = {
   pricing: {
     launchPriceUSD: 1918,
     display: "About $1,918 (Malaysia model) — converted from RM7,699, the official launch price",
-    note: "No US launch. Honor's global launch release (4 June 2026) gives RM7,699 in Malaysia, with rollout to MEA, Europe and other regions (UK availability from 2 July 2026 at £1,499.99). Converted at 4.013 MYR per US dollar (European Central Bank reference rates via Frankfurter, 2026-06-04). Malaysian prices include tax; US launch prices exclude sales tax.",
+    note: "No US launch. Honor's global launch release (4 June 2026) gives RM7,699 in Malaysia, with rollout to MEA, Europe and other regions (UK release on 2 July 2026). Converted at 4.013 MYR per US dollar (European Central Bank reference rates via Frankfurter, 2026-06-04). Malaysian prices include tax; US launch prices exclude sales tax.",
     sourceId: "honor-global-launch",
     converted: {"amount": 7699, "currency": "MYR", "perUSD": 4.013, "asOf": "2026-06-04"},
   },
@@ -29,7 +29,7 @@ const phone: PhoneData = {
       sim: "Honor's spec sheet lists SIM1+SIM2, SIM1+eSIM or eSIM1+eSIM2.",
       bands: "Not confirmed by Basis sources — check local listing.",
       charging: "80W wired, 66W wireless; 6,660mAh battery.",
-      availability: "UK launch announced for 2 July 2026 at £1,499.99 (RRP £1,999.99) per Honor's UK release; wider European rollout announced for mid-2026.",
+      availability: "Released in the UK on 2 July 2026; Honor UK's buying guide gives £1,999.99 on its official store. Wider European rollout announced for mid-2026.",
     },
     middleEast: {
       sim: "Honor Egypt and Saudi Arabia list SIM1+SIM2, SIM1+eSIM or eSIM1+eSIM2.",
@@ -95,7 +95,7 @@ const phone: PhoneData = {
       url: "https://www.honor.com/uk/shop/buying-guide/introducing-honor-magic-v6/",
       accessed: "2026-12",
       status: "verified",
-      note: "HONOR UK pages and the 2 July 2026 UK release give £1,499.99 at purchase (RRP £1,999.99).",
+      note: "HONOR UK buying guide: released in the UK on 2 July 2026, priced at £1,999.99 on the official HONOR UK website.",
     },
     {
       id: "honor-rs-maintenance",
@@ -349,7 +349,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "honor-global-launch",
       date: "2026-06-04",
-      note: "Converted from the official Malaysia launch price at 4.013 MYR/USD (ECB via Frankfurter, 2026-06-04). The UK launch price was £1,499.99 from 2 July 2026.",
+      note: "Converted from the official Malaysia launch price at 4.013 MYR/USD (ECB via Frankfurter, 2026-06-04). Honor UK lists it at £1,999.99.",
     },
   },
   useCases: {

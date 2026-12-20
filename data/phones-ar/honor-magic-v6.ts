@@ -8,8 +8,8 @@ export const text: PhoneTextAr = {
     "224 غ",
   "About $1,918 (Malaysia model) — converted from RM7,699, the official launch price":
     "نحو $1,918 (الطراز الماليزي) — محوّلًا من RM7,699، سعر الإطلاق الرسمي",
-  "No US launch. Honor's global launch release (4 June 2026) gives RM7,699 in Malaysia, with rollout to MEA, Europe and other regions (UK availability from 2 July 2026 at £1,499.99). Converted at 4.013 MYR per US dollar (European Central Bank reference rates via Frankfurter, 2026-06-04). Malaysian prices include tax; US launch prices exclude sales tax.":
-    "لا يوجد إطلاق في الولايات المتحدة. يذكر خبر الإطلاق العالمي من Honor ‏(4 يونيو 2026) سعر RM7,699 في ماليزيا، مع طرح في منطقة الشرق الأوسط وأفريقيا وأوروبا ومناطق أخرى (التوفر في المملكة المتحدة ابتداءً من 2 يوليو 2026 بسعر £1,499.99). حُوّل بسعر 4.013 رينجيت ماليزي لكل دولار أمريكي (الأسعار المرجعية للبنك المركزي الأوروبي عبر Frankfurter، 2026-06-04). تشمل الأسعار الماليزية الضريبة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات.",
+  "No US launch. Honor's global launch release (4 June 2026) gives RM7,699 in Malaysia, with rollout to MEA, Europe and other regions (UK release on 2 July 2026). Converted at 4.013 MYR per US dollar (European Central Bank reference rates via Frankfurter, 2026-06-04). Malaysian prices include tax; US launch prices exclude sales tax.":
+    "لا يوجد إطلاق في الولايات المتحدة. يذكر خبر الإطلاق العالمي من Honor ‏(4 يونيو 2026) سعر RM7,699 في ماليزيا، مع طرح في منطقة الشرق الأوسط وأفريقيا وأوروبا ومناطق أخرى (الإطلاق في المملكة المتحدة في 2 يوليو 2026). حُوّل بسعر 4.013 رينجيت ماليزي لكل دولار أمريكي (الأسعار المرجعية للبنك المركزي الأوروبي عبر Frankfurter، 2026-06-04). تشمل الأسعار الماليزية الضريبة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات.",
   "Basis found no US listing from Honor.":
     "لم يجد Basis قائمة أمريكية من Honor.",
   "Not confirmed by Basis sources.":
@@ -22,8 +22,8 @@ export const text: PhoneTextAr = {
     "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "80W wired, 66W wireless; 6,660mAh battery.":
     "شحن سلكي 80W ولاسلكي 66W؛ بطارية 6,660mAh.",
-  "UK launch announced for 2 July 2026 at £1,499.99 (RRP £1,999.99) per Honor's UK release; wider European rollout announced for mid-2026.":
-    "أُعلن الإطلاق البريطاني في 2 يوليو 2026 بسعر £1,499.99 (السعر المقترح £1,999.99) حسب إصدار Honor البريطاني؛ وأُعلن طرح أوروبي أوسع في منتصف 2026.",
+  "Released in the UK on 2 July 2026; Honor UK's buying guide gives £1,999.99 on its official store. Wider European rollout announced for mid-2026.":
+    "طُرح في المملكة المتحدة في 2 يوليو 2026؛ ويذكر دليل الشراء من Honor UK سعر £1,999.99 في متجرها الرسمي. وأُعلن عن طرح أوسع في أوروبا في منتصف 2026.",
   "Honor Egypt and Saudi Arabia list SIM1+SIM2, SIM1+eSIM or eSIM1+eSIM2.":
     "تذكر Honor مصر والسعودية ‏SIM1+SIM2 أو SIM1+eSIM أو eSIM1+eSIM2.",
   "Honor Egypt and Saudi Arabia list a 6,660mAh battery and 80W wired / 66W wireless charging.":
@@ -64,12 +64,6 @@ export const text: PhoneTextAr = {
     "MagicOS 10 مبنية على Android 16",
   "Data pending":
     "البيانات قيد الانتظار",
-  "Not stated by Honor":
-    "لا تذكره Honor",
-  "Physical SIM and eSIM":
-    "شريحة SIM فعلية وeSIM",
-  "Not listed":
-    "غير مذكور",
   "Honor's spec sheet and launch pages read on 2026-12-16 do not state the main sensor's size. GSMArena lists 1/1.4-inch type, but a spec-database figure cannot be scored.":
     "ورقة مواصفات Honor وصفحات الإطلاق المقروءة في 2026-12-16 لا تذكر حجم حساس الكاميرا الرئيسية. تذكر GSMArena نوع 1/1.4 بوصة، لكن رقم قاعدة بيانات مواصفات لا يمكن حسابه.",
   "3x telephoto":
@@ -92,14 +86,18 @@ export const text: PhoneTextAr = {
     "لا يوجد اختبار فيديو من DXOMARK لهاتف Magic V6.",
   "120 Hz":
     "120 Hz",
-  "Honor lists 1-120Hz LTPO on both the 7.95-inch inner and 6.52-inch cover screens.":
-    "تذكر Honor ‏1-120Hz LTPO على الشاشتين الداخلية 7.95 بوصة والخارجية 6.52 بوصة.",
+  "Honor's global overview lists 1-120Hz LTPO on both the 7.95-inch inner and 6.52-inch cover screens.":
+    "تذكر صفحة Honor العالمية شاشة LTPO بتردد 1-120Hz في الشاشة الداخلية 7.95 بوصة والخارجية 6.52 بوصة.",
+  "Not stated by Honor":
+    "لا تذكره Honor",
   "Honor's spec and launch pages read on 2026-12-16 make no vapor-chamber or graphite claim; Notebookcheck reports some 3DMark stress tests aborted on overheating in its slim body.":
     "صفحات المواصفات والإطلاق التي قرأتها Honor في 2026-12-16 لا تذكر غرفة بخار أو جرافيت؛ ويذكر Notebookcheck أن بعض اختبارات إجهاد 3DMark توقفت بسبب ارتفاع الحرارة في جسمه النحيف.",
-  "3DMark Wild Life Extreme Unlimited: 7,153 points":
-    "3DMark Wild Life Extreme Unlimited: ‏7,153 نقطة",
-  "Notebookcheck's 3DMark Wild Life Extreme stress test; it reports some stress tests could not be completed because of overheating.":
-    "اختبار 3DMark Wild Life Extreme للإجهاد من Notebookcheck؛ ويذكر أن بعض اختبارات الإجهاد لم تكتمل بسبب ارتفاع الحرارة.",
+  "3DMark Wild Life Extreme Unlimited: 6,448 points":
+    "3DMark Wild Life Extreme Unlimited: ‏6,448 نقطة",
+  "55.4% GPU stress-test stability":
+    "استقرار 55.4% في اختبار إجهاد GPU",
+  "Notebookcheck's 3DMark Wild Life Extreme Stress Test; it reports some other stress tests were aborted because of overheating.":
+    "اختبار 3DMark Wild Life Extreme Stress Test من Notebookcheck؛ ويذكر أن بعض اختبارات الإجهاد الأخرى توقفت بسبب ارتفاع الحرارة.",
   "16 GB":
     "16 GB",
   "512 GB":
@@ -120,16 +118,20 @@ export const text: PhoneTextAr = {
     "نتيجة GSMArena للاستخدام الفعّال 15:21h",
   "GSMArena does not state on the spec page which battery version it tested.":
     "لا تذكر GSMArena في صفحة المواصفات أي إصدار بطارية اختبرته.",
+  "Physical SIM and eSIM":
+    "شريحة SIM فعلية وeSIM",
   "Honor lists SIM1+SIM2, SIM1+eSIM or eSIM1+eSIM2.":
     "تذكر Honor ‏SIM1+SIM2 أو SIM1+eSIM أو eSIM1+eSIM2.",
+  "Not listed":
+    "غير مذكور",
   "Honor's spec sheet was read on 2026-12-16: its cellular network, SIM and connectivity sections list no satellite feature.":
     "قُرئت ورقة مواصفات Honor في 2026-12-16: أقسام الشبكة الخلوية والشرائح والاتصال لا تذكر أي ميزة أقمار صناعية.",
   "Honor lists 6,000 nits HDR peak on the 6.52-inch cover screen and 5,000 nits on the 7.95-inch inner screen; global peaks are 2,000 and 1,300 nits. Figures of 4,500 nits or more are not comparable with the rubric's scale, so this stays pending with the figure in this note.":
     "تذكر Honor ذروة HDR ‏6,000 nits على الشاشة الخارجية 6.52 بوصة و5,000 nits على الداخلية 7.95 بوصة؛ والذروات العالمية 2,000 و1,300 nits. الأرقام 4,500 nits فأكثر غير قابلة للمقارنة مع مقياس هذه القاعدة، لذا تبقى قيد الانتظار مع الرقم في هذه الملاحظة.",
   "About $1,918 (Malaysia model, converted from RM7,699)":
     "نحو $1,918 (الطراز الماليزي، محوّلًا من RM7,699)",
-  "Converted from the official Malaysia launch price at 4.013 MYR/USD (ECB via Frankfurter, 2026-06-04). The UK launch price was £1,499.99 from 2 July 2026.":
-    "حُوّل من سعر الإطلاق الرسمي في ماليزيا بسعر 4.013 MYR/USD (البنك المركزي الأوروبي عبر Frankfurter، 2026-06-04). وكان سعر الإطلاق البريطاني £1,499.99 ابتداءً من 2 يوليو 2026.",
+  "Converted from the official Malaysia launch price at 4.013 MYR/USD (ECB via Frankfurter, 2026-06-04). Honor UK lists it at £1,999.99.":
+    "حُوّل من سعر الإطلاق الرسمي في ماليزيا بسعر 4.013 MYR/USD (البنك المركزي الأوروبي عبر Frankfurter، 2026-06-04). وتعرضه Honor UK بسعر £1,999.99.",
   "A 50MP main, 64MP 3x telephoto and 50MP ultra-wide on both sides of a foldable, but no independent camera score yet.":
     "رئيسية 50MP وتليفوتوغراف 64MP بتقريب 3x وعريضة جدًا 50MP على جانبي الهاتف القابل للطي، لكن دون نتيجة كاميرا مستقلة بعد.",
   "No DXOMARK camera score published; main sensor size not stated by Honor.":
@@ -172,8 +174,8 @@ export const text: PhoneTextAr = {
     "يذكر Notebookcheck أن بعض اختبارات الإجهاد توقفت بسبب ارتفاع الحرارة.",
   "Snapdragon 8 Elite Gen 5, 7.95-inch 120Hz LTPO":
     "Snapdragon 8 Elite Gen 5، شاشة 7.95 بوصة 120Hz LTPO",
-  "Adreno 840 scoring 7,153 in Wild Life Extreme Unlimited":
-    "Adreno 840 يسجل 7,153 في Wild Life Extreme Unlimited",
+  "Adreno 840 scoring 6,448 in Wild Life Extreme Unlimited, 55.4% Extreme stress stability":
+    "Adreno 840 يسجل 6,448 في Wild Life Extreme Unlimited، واستقرار 55.4% في اختبار الإجهاد Extreme",
   "Top settings in short sessions; heat limits long ones":
     "أعلى الإعدادات في الجلسات القصيرة؛ والحرارة تحدّ الجلسات الطويلة",
   "Demanding games run well in bursts":
@@ -256,16 +258,4 @@ export const text: PhoneTextAr = {
     "الشاشة الخارجية 6.52 بوصة ساطعة بما يكفي (ذروة HDR ‏6,000 nits) لإنجاز مهام دون فتحه.",
   "Notebookcheck could not finish every 3DMark stress test because of overheating.":
     "لم تستطع Notebookcheck إنهاء كل اختبارات إجهاد 3DMark بسبب ارتفاع الحرارة.",
-  "Honor's global overview lists 1-120Hz LTPO on both the 7.95-inch inner and 6.52-inch cover screens.":
-    "تذكر صفحة Honor العالمية شاشة LTPO بتردد 1-120Hz في الشاشة الداخلية 7.95 بوصة والخارجية 6.52 بوصة.",
-  "Notebookcheck's review says some 3DMark stress tests were aborted because of overheating, but its text gives no stability percentage that Basis could read.":
-    "تذكر مراجعة Notebookcheck أن بعض اختبارات إجهاد 3DMark توقفت بسبب ارتفاع الحرارة، لكن نصها لا يذكر نسبة استقرار استطاع Basis قراءتها.",
-  "3DMark Wild Life Extreme Unlimited: 6,448 points":
-    "3DMark Wild Life Extreme Unlimited: ‏6,448 نقطة",
-  "55.4% GPU stress-test stability":
-    "استقرار 55.4% في اختبار إجهاد GPU",
-  "Notebookcheck's 3DMark Wild Life Extreme Stress Test; it reports some other stress tests were aborted because of overheating.":
-    "اختبار 3DMark Wild Life Extreme Stress Test من Notebookcheck؛ ويذكر أن بعض اختبارات الإجهاد الأخرى توقفت بسبب ارتفاع الحرارة.",
-  "Adreno 840 scoring 6,448 in Wild Life Extreme Unlimited, 55.4% Extreme stress stability":
-    "Adreno 840 يسجل 6,448 في Wild Life Extreme Unlimited، واستقرار 55.4% في اختبار الإجهاد Extreme",
 };
