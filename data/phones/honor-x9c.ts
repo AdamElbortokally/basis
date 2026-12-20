@@ -75,7 +75,7 @@ const phone: PhoneData = {
       url: "https://www.honor.com/global/phones/honor-x9c/",
       accessed: "2026-12",
       status: "verified",
-      note: "Lists IP65M water resistance, 2m drop resistance, 6,600mAh silicon-carbon battery and a 120Hz display.",
+      note: "Lists IP65M water resistance, 2m drop resistance, 6,600mAh silicon-carbon battery, a 120Hz display and a 108MP main camera with a 1/1.67'' extra-large frame.",
     },
     {
       id: "honor-my-store",
@@ -116,13 +116,13 @@ const phone: PhoneData = {
   ],
   factors: {
     "main-sensor-size": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Honor's spec sheet read on 2026-12-16 does not state the main sensor's size. GSMArena lists 1/1.67-inch type, a spec-database figure.",
+      value: "1/1.67-inch type",
+      measure: 0.599,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "honor-global-product",
+      date: "2026-12-20",
+      note: "HONOR Global's product page lists the 108MP main camera as \"1/1.67'' extra-large frame\". The Saudi spec sheet does not state the sensor size; GSMArena agrees at 1/1.67-inch type.",
     },
     "telephoto-optical-zoom": {
       value: "No telephoto camera",

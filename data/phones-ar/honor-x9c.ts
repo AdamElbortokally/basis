@@ -60,8 +60,10 @@ export const text: PhoneTextAr = {
     "MagicOS 8.0 مبنية على Android 14",
   "Data pending":
     "البيانات قيد الانتظار",
-  "Honor's spec sheet read on 2026-12-16 does not state the main sensor's size. GSMArena lists 1/1.67-inch type, a spec-database figure.":
-    "ورقة مواصفات Honor المقروءة في 2026-12-16 لا تذكر حجم حساس الكاميرا الرئيسية. تذكر GSMArena نوع 1/1.67 بوصة، وهي رقم من قاعدة بيانات مواصفات.",
+  "1/1.67-inch type":
+    "مقاس 1/1.67 بوصة",
+  "HONOR Global's product page lists the 108MP main camera as \"1/1.67'' extra-large frame\". The Saudi spec sheet does not state the sensor size; GSMArena agrees at 1/1.67-inch type.":
+    "تذكر صفحة منتج HONOR Global أن الكاميرا الرئيسية 108MP بمقاس \"1/1.67'' إطار فائق الكبر\". ورقة المواصفات السعودية لا تذكر حجم الحساس؛ وتوافقها GSMArena عند مقاس 1/1.67 بوصة.",
   "No telephoto camera":
     "لا توجد كاميرا تليفوتوغرافية",
   "Honor's spec sheet lists only a 108MP main and a 5MP ultra-wide rear camera.":
