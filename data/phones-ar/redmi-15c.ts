@@ -20,14 +20,14 @@ export const text: PhoneTextAr = {
     "تذكر Xiaomi منفذين لشريحتي SIM إضافة إلى منفذ microSD، دون eSIM.",
   "Not confirmed by Basis sources — check the local listing.":
     "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
-  "6,000mAh with 33W charging; Xiaomi's FAQ says the standard charger is 33W.":
-    "بطارية 6,000mAh مع شحن 33W؛ وتقول الأسئلة الشائعة من Xiaomi إن الشاحن القياسي بقدرة 33W.",
+  "6,000mAh with 33W charging; Xiaomi's FAQ names a 33W standard charger, but box contents vary by country — check the local listing.":
+    "بطارية 6,000mAh مع شحن 33W؛ ويذكر قسم الأسئلة الشائعة من Xiaomi شاحنًا قياسيًا بقدرة 33W، لكن محتويات العلبة تختلف حسب الدولة — راجع الإعلان المحلي.",
   "Check the local Xiaomi site; Notebookcheck lists a price of about €150.":
     "راجع موقع Xiaomi المحلي؛ ويذكر Notebookcheck سعرًا يقارب €150.",
   "6,000mAh with 33W charging.":
     "بطارية 6,000mAh مع شحن 33W.",
-  "Xiaomi Egypt and Xiaomi Saudi Arabia both list the phone with a buy button.":
-    "يعرض موقعا Xiaomi مصر وXiaomi السعودية الهاتف مع زر شراء.",
+  "Xiaomi Saudi Arabia lists the phone with a Buy Now button; Xiaomi Egypt has a product page without a buy button.":
+    "تعرض Xiaomi السعودية الهاتف مع زر Buy Now؛ ولدى Xiaomi مصر صفحة منتج بلا زر شراء.",
   "Not confirmed by Basis sources — check local listing.":
     "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "Check the local Xiaomi site. The Redmi 15C 5G sold in India is a different phone.":
@@ -52,8 +52,8 @@ export const text: PhoneTextAr = {
     "8MP فتحة ƒ/2.0",
   "1080p at 30fps; 720p at 30fps (no 4K listed)":
     "1080p بمعدل 30fps؛ و720p بمعدل 30fps (لا يوجد 4K مذكور)",
-  "6,000mAh typical; 33W fast charging; 33W charger in the box":
-    "6,000mAh نموذجيًا؛ شحن سريع 33W؛ وشاحن 33W في العلبة",
+  "6,000mAh typical; 33W fast charging":
+    "6,000mAh نموذجية؛ شحن سريع 33W",
   "Dual SIM + microSD; no eSIM; Wi-Fi 2.4GHz and 5GHz, Bluetooth 5.4, NFC (varies by market), 3.5mm jack":
     "شريحتا SIM مع microSD؛ دون eSIM؛ Wi-Fi بتردد 2.4GHz و5GHz، وBluetooth 5.4، وNFC (حسب السوق)، ومنفذ سماعة 3.5mm",
   "Xiaomi HyperOS 2; no update period published on the pages Basis read":
@@ -216,8 +216,8 @@ export const text: PhoneTextAr = {
     "المراسلة والمكالمات طوال اليوم",
   "Storing media on a microSD card":
     "تخزين الوسائط على بطاقة microSD",
-  "A 6,000mAh battery with 33W charging and a charger in the box.":
-    "بطارية 6,000mAh مع شحن 33W وشاحن في العلبة.",
+  "A 6,000mAh battery with 33W charging.":
+    "بطارية 6,000mAh مع شحن 33W.",
   "No wireless charging and no independent GSMArena endurance score.":
     "لا يوجد شحن لاسلكي ولا تقييم تحمّل مستقل من GSMArena.",
   "6,000mAh, 33W":
@@ -234,12 +234,12 @@ export const text: PhoneTextAr = {
     "يوم طويل خارج المنزل دون شاحن",
   "Calls and messaging over two days":
     "مكالمات ومراسلة على مدى يومين",
-  "6,000mAh battery with 33W charging and a 33W charger in the box.":
-    "بطارية 6,000mAh مع شحن 33W وشاحن 33W في العلبة.",
+  "6,000mAh battery with 33W charging; Xiaomi's FAQ names a 33W standard charger (box contents vary by country).":
+    "بطارية 6,000mAh مع شحن 33W؛ ويذكر قسم الأسئلة الشائعة من Xiaomi شاحنًا قياسيًا بقدرة 33W (تختلف محتويات العلبة حسب الدولة).",
   "Large 6.9-inch 120Hz screen.":
     "شاشة كبيرة مقاس 6.9 بوصة بتردد 120Hz.",
-  "microSD slot, NFC and a 3.5mm headphone jack.":
-    "منفذ microSD وNFC ومنفذ سماعة 3.5mm.",
+  "microSD slot and a 3.5mm headphone jack; NFC varies by market.":
+    "منفذ microSD ومقبس سماعات 3.5mm؛ ويختلف توفر NFC حسب السوق.",
   "IP64 splash and dust resistance at a low price.":
     "مقاومة للرذاذ والغبار بمعيار IP64 بسعر منخفض.",
   "Single 50MP camera with no ultra-wide; video capped at Full HD 30fps.":
@@ -268,8 +268,8 @@ export const text: PhoneTextAr = {
     "بطارية 6,000mAh، وشاشة 6.9 بوصة بتردد 120Hz، وmicroSD ومنفذ 3.5mm مقابل مبلغ زهيد جدًا.",
   "One camera, a very slow chip, eMMC storage and a 720p screen.":
     "كاميرا واحدة، ومعالج بطيء جدًا، وتخزين eMMC، وشاشة 720p.",
-  "The 33W charger comes in the box, which many phones no longer include.":
-    "يأتي شاحن 33W في العلبة، وهو ما لم تعد هواتف كثيرة تتضمنه.",
+  "It keeps a microSD slot and a 3.5mm headphone jack, which many phones have dropped.":
+    "يحتفظ بمنفذ microSD ومقبس سماعات 3.5mm، وقد تخلّت عنهما هواتف كثيرة.",
   "The 6.9-inch screen is only 720p, which looks soft up close.":
     "شاشة 6.9 بوصة بدقة 720p فقط، وتبدو ناعمة عند النظر عن قرب.",
 };

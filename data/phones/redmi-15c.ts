@@ -29,14 +29,14 @@ const phone: PhoneData = {
     europe: {
       sim: "Xiaomi lists two SIM slots plus a microSD slot and no eSIM.",
       bands: "Not confirmed by Basis sources — check the local listing.",
-      charging: "6,000mAh with 33W charging; Xiaomi's FAQ says the standard charger is 33W.",
+      charging: "6,000mAh with 33W charging; Xiaomi's FAQ names a 33W standard charger, but box contents vary by country — check the local listing.",
       availability: "Check the local Xiaomi site; Notebookcheck lists a price of about €150.",
     },
     middleEast: {
       sim: "Xiaomi lists two SIM slots plus a microSD slot and no eSIM.",
       bands: "Not confirmed by Basis sources — check the local listing.",
       charging: "6,000mAh with 33W charging.",
-      availability: "Xiaomi Egypt and Xiaomi Saudi Arabia both list the phone with a buy button.",
+      availability: "Xiaomi Saudi Arabia lists the phone with a Buy Now button; Xiaomi Egypt has a product page without a buy button.",
     },
     asia: {
       sim: "Not confirmed by Basis sources — check local listing.",
@@ -56,7 +56,7 @@ const phone: PhoneData = {
     { group: "Camera", label: "Rear", value: "50MP main ƒ/1.8; auxiliary lens", sourceId: "mi-global-specs" },
     { group: "Camera", label: "Front", value: "8MP ƒ/2.0", sourceId: "mi-global-specs" },
     { group: "Video", label: "Rear video", value: "1080p at 30fps; 720p at 30fps (no 4K listed)", sourceId: "mi-global-specs" },
-    { group: "Battery", label: "Capacity and charging", value: "6,000mAh typical; 33W fast charging; 33W charger in the box", sourceId: "mi-global-specs" },
+    { group: "Battery", label: "Capacity and charging", value: "6,000mAh typical; 33W fast charging", sourceId: "mi-global-specs" },
     { group: "Connectivity", label: "SIM", value: "Dual SIM + microSD; no eSIM; Wi-Fi 2.4GHz and 5GHz, Bluetooth 5.4, NFC (varies by market), 3.5mm jack", sourceId: "mi-global-specs" },
     { group: "Software", label: "Updates", value: "Xiaomi HyperOS 2; no update period published on the pages Basis read", sourceId: "mi-global-specs" },
   ],
@@ -370,7 +370,7 @@ const phone: PhoneData = {
       limitations: "Only 4GB RAM on the base model, eMMC storage, a 720p screen and no eSIM.",
     },
     battery: {
-      summary: "A 6,000mAh battery with 33W charging and a charger in the box.",
+      summary: "A 6,000mAh battery with 33W charging.",
       chain: {
         spec: "6,000mAh, 33W",
         hardware: "Large battery with a low-power chip and 720p screen",
@@ -383,9 +383,9 @@ const phone: PhoneData = {
     },
   },
   strengths: [
-    "6,000mAh battery with 33W charging and a 33W charger in the box.",
+    "6,000mAh battery with 33W charging; Xiaomi's FAQ names a 33W standard charger (box contents vary by country).",
     "Large 6.9-inch 120Hz screen.",
-    "microSD slot, NFC and a 3.5mm headphone jack.",
+    "microSD slot and a 3.5mm headphone jack; NFC varies by market.",
     "IP64 splash and dust resistance at a low price.",
   ],
   weaknesses: [
@@ -400,7 +400,7 @@ const phone: PhoneData = {
     avoidIf: ["You play 3D games", "You want an ultra-wide camera or 4K video", "You need eSIM"],
     reasonToBuy: "A 6,000mAh battery, 120Hz 6.9-inch screen, microSD and a 3.5mm jack for very little money.",
     reasonNotTo: "One camera, a very slow chip, eMMC storage and a 720p screen.",
-    overlookedAdvantage: "The 33W charger comes in the box, which many phones no longer include.",
+    overlookedAdvantage: "It keeps a microSD slot and a 3.5mm headphone jack, which many phones have dropped.",
     overlookedWeakness: "The 6.9-inch screen is only 720p, which looks soft up close.",
   },
   analysisUpdated: "2026-12",

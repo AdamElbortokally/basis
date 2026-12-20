@@ -84,7 +84,6 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   },
   // Batch B6 (2026-12-20)
   "redmi-15c": {
-    eg: official("https://www.mi.com/eg/product/redmi-15c/", "2026-12-20", "Product page on Xiaomi Egypt with a buy button."),
     sa: official("https://www.mi.com/sa-en/product/redmi-15c/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button."),
   },
 };
