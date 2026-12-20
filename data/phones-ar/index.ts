@@ -56,6 +56,7 @@ import { text as xiaomi18Pro } from "./xiaomi-18-pro.ts";
 import { text as xiaomi18ProMax } from "./xiaomi-18-pro-max.ts";
 import { text as xiaomi17t } from "./xiaomi-17t.ts";
 import { text as xiaomi17tPro } from "./xiaomi-17t-pro.ts";
+import { text as tecnoPova8Pro5g } from "./tecno-pova-8-pro-5g.ts";
 
 export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-a07": galaxyA07,
@@ -114,4 +115,5 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "xiaomi-18-pro-max": xiaomi18ProMax,
   "xiaomi-17t": xiaomi17t,
   "xiaomi-17t-pro": xiaomi17tPro,
+  "tecno-pova-8-pro-5g": tecnoPova8Pro5g,
 };
