@@ -252,4 +252,6 @@ export const text: PhoneTextAr = {
     "يحافظ التليفوتوغراف 200MP على التفاصيل عند 3x ويدعم تقريبًا رقميًا 100x.",
   "Notebookcheck measured only 57.6% stability in the Wild Life stress test.":
     "قاست Notebookcheck استقرارًا 57.6% فقط في اختبار إجهاد Wild Life.",
+  "Honor's global overview page lists a 1-120Hz adaptive refresh rate; the Saudi spec page does not state the rate.":
+    "تذكر صفحة Honor العالمية معدل تحديث متكيفًا 1-120Hz؛ ولا تذكر صفحة المواصفات السعودية المعدل.",
 };

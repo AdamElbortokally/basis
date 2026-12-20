@@ -90,7 +90,7 @@ const phone: PhoneData = {
       id: "nbc-review",
       name: "Notebookcheck — Honor 400 Pro smartphone review",
       publisher: "Notebookcheck",
-      url: "https://www.notebookcheck.net/Honor-400-Pro-review-A-mid-range-phone-with-flagship-ambitions.930589.0.html",
+      url: "https://www.notebookcheck.net/Almost-on-top-of-the-pack-Honor-400-Pro-smartphone-review.1048421.0.html",
       accessed: "2026-12",
       status: "verified",
       note: "12GB/512GB European unit: Geekbench 6.7 single-core 2,031 / multi-core 6,042; 3DMark Wild Life Extreme Unlimited 6,885; Wild Life Stress Test stability 42.7%.",

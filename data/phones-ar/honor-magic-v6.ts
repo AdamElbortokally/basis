@@ -98,8 +98,6 @@ export const text: PhoneTextAr = {
     "صفحات المواصفات والإطلاق التي قرأتها Honor في 2026-12-16 لا تذكر غرفة بخار أو جرافيت؛ ويذكر Notebookcheck أن بعض اختبارات إجهاد 3DMark توقفت بسبب ارتفاع الحرارة في جسمه النحيف.",
   "3DMark Wild Life Extreme Unlimited: 7,153 points":
     "3DMark Wild Life Extreme Unlimited: ‏7,153 نقطة",
-  "55.4% GPU stress-test stability":
-    "استقرار 55.4% في اختبار إجهاد GPU",
   "Notebookcheck's 3DMark Wild Life Extreme stress test; it reports some stress tests could not be completed because of overheating.":
     "اختبار 3DMark Wild Life Extreme للإجهاد من Notebookcheck؛ ويذكر أن بعض اختبارات الإجهاد لم تكتمل بسبب ارتفاع الحرارة.",
   "16 GB":
@@ -170,12 +168,12 @@ export const text: PhoneTextAr = {
     "فيديو سيلفي على الشاشة الخارجية",
   "Snapdragon 8 Elite Gen 5 speed, but the slim body throttles and some stress tests overheat.":
     "سرعة Snapdragon 8 Elite Gen 5، لكن الجسم النحيف يخنق الأداء وتسخن بعض اختبارات الإجهاد.",
-  "Notebookcheck reports stress tests aborted on overheating and 55.4% stability.":
-    "يذكر Notebookcheck أن اختبارات الإجهاد توقفت بسبب ارتفاع الحرارة مع استقرار 55.4%.",
+  "Notebookcheck reports some stress tests were aborted on overheating.":
+    "يذكر Notebookcheck أن بعض اختبارات الإجهاد توقفت بسبب ارتفاع الحرارة.",
   "Snapdragon 8 Elite Gen 5, 7.95-inch 120Hz LTPO":
     "Snapdragon 8 Elite Gen 5، شاشة 7.95 بوصة 120Hz LTPO",
-  "Adreno 840 scoring 7,153 in Wild Life Extreme Unlimited, 55.4% stability":
-    "Adreno 840 يسجل 7,153 في Wild Life Extreme Unlimited، باستقرار 55.4%",
+  "Adreno 840 scoring 7,153 in Wild Life Extreme Unlimited":
+    "Adreno 840 يسجل 7,153 في Wild Life Extreme Unlimited",
   "Top settings in short sessions; heat limits long ones":
     "أعلى الإعدادات في الجلسات القصيرة؛ والحرارة تحدّ الجلسات الطويلة",
   "Demanding games run well in bursts":
@@ -258,4 +256,8 @@ export const text: PhoneTextAr = {
     "الشاشة الخارجية 6.52 بوصة ساطعة بما يكفي (ذروة HDR ‏6,000 nits) لإنجاز مهام دون فتحه.",
   "Notebookcheck could not finish every 3DMark stress test because of overheating.":
     "لم تستطع Notebookcheck إنهاء كل اختبارات إجهاد 3DMark بسبب ارتفاع الحرارة.",
+  "Honor's global overview lists 1-120Hz LTPO on both the 7.95-inch inner and 6.52-inch cover screens.":
+    "تذكر صفحة Honor العالمية شاشة LTPO بتردد 1-120Hz في الشاشة الداخلية 7.95 بوصة والخارجية 6.52 بوصة.",
+  "Notebookcheck's review says some 3DMark stress tests were aborted because of overheating, but its text gives no stability percentage that Basis could read.":
+    "تذكر مراجعة Notebookcheck أن بعض اختبارات إجهاد 3DMark توقفت بسبب ارتفاع الحرارة، لكن نصها لا يذكر نسبة استقرار استطاع Basis قراءتها.",
 };

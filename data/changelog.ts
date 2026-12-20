@@ -193,4 +193,5 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"added","date":"2026-12-20","phone":"oppo-find-x9-pro","name":"OPPO Find X9 Pro","scores":[{"field":"overall","from":null,"to":7.2},{"field":"photography","from":null,"to":6.8},{"field":"video","from":null,"to":9.1},{"field":"gaming","from":null,"to":5.8},{"field":"productivity","from":null,"to":6.8},{"field":"battery","from":null,"to":7.6},{"field":"travel","from":null,"to":7.9},{"field":"coverage","from":0,"to":81}]},
   {"type":"added","date":"2026-12-20","phone":"oppo-reno14","name":"OPPO Reno14","scores":[{"field":"video","from":null,"to":4.1},{"field":"travel","from":null,"to":8.1},{"field":"coverage","from":0,"to":43}]},
   {"type":"added","date":"2026-12-20","phone":"oppo-reno14-pro","name":"OPPO Reno14 Pro","scores":[{"field":"video","from":null,"to":4.1},{"field":"travel","from":null,"to":8.1},{"field":"coverage","from":0,"to":43}]},
+  {"type":"evidence","date":"2026-12-20","phone":"honor-magic-v6","name":"Honor Magic V6","factors":[{"key":"sustained-performance","from":55.4,"to":null}],"scores":[{"field":"gaming","from":5.9,"to":null},{"field":"coverage","from":72,"to":65}]},
 ];
