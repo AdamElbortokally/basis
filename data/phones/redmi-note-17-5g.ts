@@ -125,13 +125,13 @@ const phone: PhoneData = {
   ],
   factors: {
     "main-sensor-size": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Notebookcheck's review text names the main sensor as a Samsung ISOCELL JN1, but gives its 1/2.76-inch size only in the spec table, so the size is not scored. Xiaomi does not publish it.",
+      value: "1/2.76-inch type (named in Notebookcheck's review)",
+      measure: 0.362,
+      evidence: "Independent report",
+      reportedBy: "independent",
+      sourceId: "nbc-review",
+      date: "2026-10",
+      note: "Notebookcheck describes the 50MP main camera as a Samsung ISOCELL JN1 with a 1/2.76-inch sensor, smaller than its predecessor's. The manufacturer does not publish the sensor size.",
     },
     "telephoto-optical-zoom": {
       value: "No telephoto camera",
@@ -352,7 +352,7 @@ const phone: PhoneData = {
     photography: {
       summary: "A single 50MP main camera on a smaller sensor; the ultra-wide was removed.",
       chain: {
-        spec: "50MP ƒ/1.8 main (Samsung ISOCELL JN1 per Notebookcheck)",
+        spec: "50MP ƒ/1.8 main (Samsung JN1, 1/2.76-inch per Notebookcheck)",
         hardware: "Main camera without OIS and without an ultra-wide",
         capability: "Decent daylight photos; weaker in low light (Notebookcheck)",
         benefit: "Basic everyday photos",
@@ -417,7 +417,7 @@ const phone: PhoneData = {
     "4 years of OS updates and 6 years of security patches (Xiaomi India FAQ).",
   ],
   weaknesses: [
-    "Single 50MP camera; the ultra-wide was removed and Notebookcheck says the sensor is smaller than its predecessor's.",
+    "Single 50MP camera; the ultra-wide was removed and the sensor is small (1/2.76-inch).",
     "No 4K video; 1080p at 30fps only.",
     "Very low graphics performance (Wild Life Extreme Unlimited 187).",
     "Mono speaker, IP65 only, no eSIM, and a 6GB RAM base model.",
