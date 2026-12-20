@@ -284,4 +284,12 @@ export const text: PhoneTextAr = {
     "مراسلة الرسائل عبر الأقمار الصناعية تعمل خارج الطوارئ، ويحمل USB-C إخراج فيديو DisplayPort.",
   "Thermal throttling under sustained load: Notebookcheck measured up to 45.3 °C surface temperature.":
     "خنق حراري تحت الحمل المستمر: قاس Notebookcheck درجة حرارة سطحية تصل إلى 45.3 °C.",
+  "68.7% GPU stress-test stability":
+    "استقرار 68.7% في اختبار إجهاد GPU",
+  "Notebookcheck's 3DMark Wild Life Extreme Stress Test. Its standard Wild Life Stress Test, which Basis does not score, gave 93.3%.":
+    "اختبار 3DMark Wild Life Extreme Stress Test من Notebookcheck. وأعطى اختبار Wild Life Stress Test القياسي، الذي لا يُقيّمه Basis، نسبة 93.3%.",
+  "A18 GPU scoring 4,142 in Wild Life Extreme Unlimited with 68.7% Extreme stress-test stability (Notebookcheck)":
+    "معالج رسوميات A18 بنتيجة 4,142 في Wild Life Extreme Unlimited مع استقرار 68.7% في اختبار الإجهاد Extreme ‏(Notebookcheck)",
+  "A18 performance: Geekbench 6.7 multi-core 8,362 and 68.7% Extreme stress-test stability (Notebookcheck).":
+    "أداء A18: ‏Geekbench 6.7 متعدد النوى 8,362 واستقرار 68.7% في اختبار الإجهاد Extreme ‏(Notebookcheck).",
 };

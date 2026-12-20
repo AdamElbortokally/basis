@@ -115,7 +115,7 @@ const phone: PhoneData = {
       url: "https://www.notebookcheck.net/Apple-iPhone-16-smartphone-review-More-innovations-than-one-would-think.908118.0.html",
       accessed: "2026-12",
       status: "verified",
-      note: "Published 28 October 2024. Benchmarks on a 512GB unit: Geekbench 6.7 single-core 3,377, multi-core 8,362; 3DMark Wild Life Extreme Unlimited 4,142; Wild Life Stress Test stability 93.3%. Confirms a 60 Hz OLED panel, USB-C 2.0, dual eSIM in the US and nano-SIM + eSIM in Europe. Wi-Fi web surfing battery test 18h 16min. Charging measured at a 20W maximum, full charge in 1h 36min.",
+      note: "Published 28 October 2024. Benchmarks on a 512GB unit: Geekbench 6.7 single-core 3,377, multi-core 8,362; 3DMark Wild Life Extreme Unlimited 4,142; Wild Life Extreme Stress Test stability 68.7% (standard Wild Life Stress Test 93.3%). Confirms a 60 Hz OLED panel, USB-C 2.0, dual eSIM in the US and nano-SIM + eSIM in Europe. Wi-Fi web surfing battery test 18h 16min. Charging measured at a 20W maximum, full charge in 1h 36min.",
     },
     {
       id: "dxomark-camera",
@@ -216,13 +216,13 @@ const phone: PhoneData = {
       note: "GSMArena's spec page Tests section lists 3DMark Wild Life Extreme 4,295, a different test variant. Notebookcheck ran the test on a 512GB unit.",
     },
     "sustained-performance": {
-      value: "93.3% Wild Life Stress Test stability",
-      measure: 93.3,
+      value: "68.7% GPU stress-test stability",
+      measure: 68.7,
       evidence: "Independent measurement",
       reportedBy: "independent",
       sourceId: "nbc-review",
       date: "2024-10",
-      note: "Notebookcheck's 3DMark Wild Life Stress Test table lists the iPhone 16 at 93.3%; its text notes performance is throttled for temperature reasons under sustained full load.",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test. Its standard Wild Life Stress Test, which Basis does not score, gave 93.3%.",
     },
     "display-size": {
       value: "6.1 inches",
@@ -379,7 +379,7 @@ const phone: PhoneData = {
       summary: "A fast A18 chip but a 60 Hz screen and throttling under sustained load.",
       chain: {
         spec: "A18 chip; 60 Hz OLED",
-        hardware: "A18 GPU scoring 4,142 in Wild Life Extreme Unlimited with 93.3% stress-test stability (Notebookcheck)",
+        hardware: "A18 GPU scoring 4,142 in Wild Life Extreme Unlimited with 68.7% Extreme stress-test stability (Notebookcheck)",
         capability: "Games run well but the 60 Hz panel caps the feel; heat builds under load",
         benefit: "Strong casual gaming on a compact phone",
         bestFor: "Casual gamers who value size over frame rate",
@@ -414,7 +414,7 @@ const phone: PhoneData = {
   },
   strengths: [
     "Premium build with Ceramic Shield and IP68 to 6 metres.",
-    "A18 performance: Geekbench 6.7 multi-core 8,362 and 93.3% stress-test stability (Notebookcheck).",
+    "A18 performance: Geekbench 6.7 multi-core 8,362 and 68.7% Extreme stress-test stability (Notebookcheck).",
     "DXOMARK-tested cameras: Camera 147, Video 154.",
     "Wi-Fi 7, satellite messaging and MagSafe/Qi2 wireless charging up to 25W.",
   ],

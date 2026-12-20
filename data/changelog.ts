@@ -191,4 +191,5 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"removed","date":"2026-12-20","phone":"xiaomi-15t","name":"Xiaomi 15T"},
   {"type":"added","date":"2026-12-20","phone":"poco-c95-pro","name":"Xiaomi POCO C95 Pro","scores":[{"field":"video","from":null,"to":1.4},{"field":"travel","from":null,"to":3.3},{"field":"coverage","from":0,"to":41}]},
   {"type":"added","date":"2026-12-20","phone":"poco-m8s-5g","name":"Xiaomi POCO M8s 5G","scores":[{"field":"video","from":null,"to":1.4},{"field":"travel","from":null,"to":3.3},{"field":"coverage","from":0,"to":41}]},
+  {"type":"evidence","date":"2026-12-20","phone":"iphone-16","name":"Apple iPhone 16","factors":[{"key":"sustained-performance","from":93.3,"to":68.7}],"scores":[{"field":"overall","from":4.2,"to":4.1},{"field":"gaming","from":4.1,"to":4}]},
 ];
