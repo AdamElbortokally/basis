@@ -152,7 +152,7 @@ const phone: PhoneData = {
       "url": "https://www.tecno.com/sa-en/phones/tech-specs/techspecs/pova-8-5g/",
       "accessed": "2026-12",
       "status": "verified",
-      "note": "Server-rendered spec page read on 2026-12-20: HiOS 16 / Android 16, Dimensity 7100 (6nm, up to 2.4GHz, Mali-G610 MC2), 165.6 x 78.4 x 8.8 mm, 225 g, 6.76-inch 144Hz display 2344 x 1080 (950 nits HBM, 760 typical), 13MP front, 50MP AF rear, 128GB + 12GB (6GB + 6GB extended) base, 8000mAh, 45W, NFC, IR blaster. Its product page was a JavaScript shell with no readable figures."
+      "note": "Server-rendered spec page read on 2026-12-20: HiOS 16 / Android 16, Dimensity 7100 (6nm, up to 2.4GHz, Mali-G610 MC2), 165.6 x 78.4 x 8.8 mm, 225 g, 6.76-inch 144Hz display 2344 x 1080 (950 nits HBM, 760 typical), 13MP front, 50MP AF rear, 128GB + 12GB (6GB + 6GB extended) base, 8000mAh, 45W, NFC, IR blaster."
     },
     {
       "id": "ubergizmo",

@@ -86,8 +86,8 @@ export const text: PhoneTextAr = {
     "144 Hz",
   "Not stated by Tecno":
     "لا تذكره Tecno",
-  "No cooling system was found on the pages that could be read; Tecno's product page for this model did not render without JavaScript.":
-    "لم يُعثر على نظام تبريد في الصفحات التي أمكن قراءتها؛ ولم تُعرض صفحة المنتج لدى Tecno لهذا الطراز دون JavaScript.",
+  "Tecno's spec page and rendered product page (read 2026-12-21) state no cooling system.":
+    "لا تذكر صفحة المواصفات من Tecno ولا صفحة المنتج المعروضة (قُرئتا في 2026-12-21) أي نظام تبريد.",
   "Not measured":
     "لم يُقَس",
   "No independent 3DMark Wild Life Extreme result found for the Dimensity 7100 in this phone.":

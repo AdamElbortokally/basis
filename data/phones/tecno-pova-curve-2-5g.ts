@@ -140,7 +140,7 @@ const phone: PhoneData = {
       "url": "https://www.tecno.com/sa-en/phones/tech-specs/techspecs/pova-curve-2-5g/",
       "accessed": "2026-12",
       "status": "verified",
-      "note": "Server-rendered spec page read on 2026-12-20: Android 16 / HiOS 16, Dimensity 7100 (6nm, up to 2.4GHz, Mali-G610 MC2), 162.7 x 77.2 x 7.42 mm, 6.78-inch 144Hz curved AMOLED (4500 nits peak, 1600 HBM), 13MP front, 50MP + 2MP rear, 128GB + 16GB (8GB extended) base, 8000mAh, 45W, NFC, IR. Its product page was a JavaScript shell with no readable figures."
+      "note": "Server-rendered spec page read on 2026-12-20: Android 16 / HiOS 16, Dimensity 7100 (6nm, up to 2.4GHz, Mali-G610 MC2), 162.7 x 77.2 x 7.42 mm, 6.78-inch 144Hz curved AMOLED (4500 nits peak, 1600 HBM), 13MP front, 50MP + 2MP rear, 128GB + 16GB (8GB extended) base, 8000mAh, 45W, NFC, IR."
     },
     {
       "id": "fonearena",
@@ -231,7 +231,7 @@ const phone: PhoneData = {
       "reportedBy": "none",
       "sourceId": null,
       "date": null,
-      "note": "No cooling system was found on the pages that could be read; Tecno's product page for this model did not render without JavaScript."
+      "note": "Tecno's spec page and rendered product page (read 2026-12-21) state no cooling system."
     },
     "gpu-benchmark": {
       "value": "Not measured",
