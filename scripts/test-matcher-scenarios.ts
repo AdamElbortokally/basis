@@ -66,11 +66,17 @@ function universal(r: Run, ctx: MatchContext = DEFAULT_CONTEXT) {
   for (let i = 1; i < r.ranked.length; i++) if (r.ranked[i - 1].fit === r.ranked[i].fit) assert.ok(r.ranked[i].tied && r.ranked[i - 1].tied, `${where}: equal fits must be marked tied`);
 }
 
-/** The top results must sit near the top of the area's own ranking among the phones that were allowed. */
+/**
+ * The top results must sit near the top of the area's own ranking among the phones that were allowed.
+ * Phones whose area is thin are left out of the yardstick (thin areas never decide anything on the site,
+ * and rankScore parks them near the market median, so a phone with almost no evidence could outrank one
+ * that is measured). A top result that is itself thin is still placed and checked.
+ */
 function nearTop(r: Run, area: PriorityId, n = 3, within = 10) {
   const pool = r.ranked.map((x) => x.phone);
-  const order = [...pool].sort((a, b) => rankScore(scorePhone(b).groups[area]) - rankScore(scorePhone(a).groups[area])).map((p) => p.identity.slug);
+  const rs = (p: (typeof pool)[number]) => rankScore(scorePhone(p).groups[area]);
   for (const x of r.ranked.slice(0, n)) {
+    const order = pool.filter((p) => p === x.phone || !scorePhone(p).groups[area].thin).sort((a, b) => rs(b) - rs(a)).map((p) => p.identity.slug);
     const pos = order.indexOf(x.phone.identity.slug);
     assert.ok(pos < within, `“${r.text}”: ${x.phone.identity.slug} is #${pos + 1} for ${area} among the allowed phones, expected within the top ${within}`);
   }
