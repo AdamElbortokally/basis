@@ -14,6 +14,9 @@ import { text as galaxyZFlip8 } from "./galaxy-z-flip8.ts";
 import { text as galaxyZFold8 } from "./galaxy-z-fold8.ts";
 import { text as honor600 } from "./honor-600.ts";
 import { text as honor600Pro } from "./honor-600-pro.ts";
+import { text as infinixHot60ProPlus } from "./infinix-hot-60-pro-plus.ts";
+import { text as infinixNote50ProPlus } from "./infinix-note-50-pro-plus.ts";
+import { text as infinixSmart10 } from "./infinix-smart-10.ts";
 import { text as infinixNote60Pro } from "./infinix-note-60-pro.ts";
 import { text as iphone16 } from "./iphone-16.ts";
 import { text as iphone17 } from "./iphone-17.ts";
@@ -43,6 +46,8 @@ import { text as redmiNote155g } from "./redmi-note-15-5g.ts";
 import { text as redmiNote15Pro5g } from "./redmi-note-15-pro-5g.ts";
 import { text as redmiNote15ProPlus } from "./redmi-note-15-pro-plus.ts";
 import { text as redmiNote17ProMax } from "./redmi-note-17-pro-max.ts";
+import { text as tecnoCamon50Pro } from "./tecno-camon-50-pro.ts";
+import { text as tecnoSpark50 } from "./tecno-spark-50.ts";
 import { text as tecnoCamon50Ultra } from "./tecno-camon-50-ultra.ts";
 import { text as vivoV70 } from "./vivo-v70.ts";
 import { text as vivoV70Fe } from "./vivo-v70-fe.ts";
@@ -52,6 +57,11 @@ import { text as xiaomi18Pro } from "./xiaomi-18-pro.ts";
 import { text as xiaomi18ProMax } from "./xiaomi-18-pro-max.ts";
 import { text as xiaomi17t } from "./xiaomi-17t.ts";
 import { text as xiaomi17tPro } from "./xiaomi-17t-pro.ts";
+import { text as tecnoPova8Pro5g } from "./tecno-pova-8-pro-5g.ts";
+import { text as tecnoPovaSlim5g } from "./tecno-pova-slim-5g.ts";
+import { text as tecnoPovaCurve25g } from "./tecno-pova-curve-2-5g.ts";
+import { text as tecnoSpark505g } from "./tecno-spark-50-5g.ts";
+import { text as tecnoPova85g } from "./tecno-pova-8-5g.ts";
 import { text as galaxyA18 } from "./galaxy-a18.ts";
 import { text as galaxyS25Fe } from "./galaxy-s25-fe.ts";
 import { text as galaxyZFold8Ultra } from "./galaxy-z-fold8-ultra.ts";
@@ -87,6 +97,9 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-z-fold8": galaxyZFold8,
   "honor-600": honor600,
   "honor-600-pro": honor600Pro,
+  "infinix-hot-60-pro-plus": infinixHot60ProPlus,
+  "infinix-note-50-pro-plus": infinixNote50ProPlus,
+  "infinix-smart-10": infinixSmart10,
   "infinix-note-60-pro": infinixNote60Pro,
   "iphone-16": iphone16,
   "iphone-17": iphone17,
@@ -116,6 +129,8 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "redmi-note-15-pro-5g": redmiNote15Pro5g,
   "redmi-note-15-pro-plus": redmiNote15ProPlus,
   "redmi-note-17-pro-max": redmiNote17ProMax,
+  "tecno-camon-50-pro": tecnoCamon50Pro,
+  "tecno-spark-50": tecnoSpark50,
   "tecno-camon-50-ultra": tecnoCamon50Ultra,
   "vivo-v70": vivoV70,
   "vivo-v70-fe": vivoV70Fe,
@@ -125,6 +140,11 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "xiaomi-18-pro-max": xiaomi18ProMax,
   "xiaomi-17t": xiaomi17t,
   "xiaomi-17t-pro": xiaomi17tPro,
+  "tecno-pova-8-pro-5g": tecnoPova8Pro5g,
+  "tecno-pova-slim-5g": tecnoPovaSlim5g,
+  "tecno-pova-curve-2-5g": tecnoPovaCurve25g,
+  "tecno-spark-50-5g": tecnoSpark505g,
+  "tecno-pova-8-5g": tecnoPova85g,
   "galaxy-a18": galaxyA18,
   "galaxy-s25-fe": galaxyS25Fe,
   "galaxy-z-fold8-ultra": galaxyZFold8Ultra,
