@@ -28,6 +28,8 @@ export type PhoneAvailability = Partial<Record<AvailabilityCountry, Availability
 const T = "2026-10-27"; // last price reading from the tracked store pages
 const D = "2026-11-04"; // product page opened for this entry
 const R = "2026-11-22"; // Samsung Egypt pages opened and read with the price reader (round 3)
+const B3 = "2026-12-16"; // batch B3 pages opened
+const B3B = "2026-12-20"; // batch B3 pages opened on 2026-12-20
 const B4 = "2026-12-16"; // batch B4 product pages opened
 const B4B = "2026-12-20"; // batch B4 product pages opened in the second session
 const B1 = "2026-12-16"; // Samsung EG/SA product pages opened for the December 2026 batch
@@ -106,6 +108,41 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "realme-16-pro-plus": {
     eg: official("https://www.realme.com/eg/realme-16-pro-plus-5g", D, "Product page on realme Egypt with a Buy now button."),
     sa: official("https://www.realme.com/sa-en/realme-16-pro-plus-5g", D, "Product page on realme Saudi Arabia with a Buy Now button."),
+  },
+  // Batch B3 (2026-12-16): product/spec pages opened on the brands' own country sites.
+  "honor-magic8-pro": {
+    eg: official("https://www.honor.com/eg/phones/honor-magic8-pro/spec/", B3, "Spec page on the official Honor Egypt site; the Egypt phone listing links to it."),
+    sa: official("https://www.honor.com/sa-en/phones/honor-magic8-pro/spec/", B3, "Spec page on the official Honor Saudi Arabia site; the Saudi phone listing links to it."),
+  },
+  "honor-400": {
+    sa: official("https://www.honor.com/sa-en/phones/honor-400/spec/", B3, "Spec page on the official Honor Saudi Arabia site."),
+  },
+  "honor-400-pro": {
+    sa: official("https://www.honor.com/sa-en/phones/honor-400-pro/spec/", B3, "Spec page on the official Honor Saudi Arabia site."),
+  },
+  "honor-magic-v6": {
+    eg: official("https://www.honor.com/eg/phones/honor-magic-v6/spec/", B3, "Spec page on the official Honor Egypt site."),
+    sa: official("https://www.honor.com/sa-en/phones/honor-magic-v6/spec/", B3, "Spec page on the official Honor Saudi Arabia site."),
+  },
+  "honor-magic7-pro": {
+    sa: official("https://www.honor.com/sa-en/phones/honor-magic7-pro/spec/", B3, "Spec page on the official Honor Saudi Arabia site."),
+  },
+  "honor-x9c": {
+    sa: official("https://www.honor.com/sa-en/phones/honor-x9c/spec/", B3, "Spec page on the official Honor Saudi Arabia site."),
+  },
+  "oppo-find-x9-pro": {
+    eg: official("https://www.oppo.com/eg/smartphones/series-find-x/find-x9-pro/", B3B, "Product page on the official OPPO Egypt site."),
+    sa: official("https://www.oppo.com/sa-en/smartphones/series-find-x/find-x9-pro/", B3B, "Product page on the official OPPO Saudi Arabia site."),
+  },
+  "oppo-reno14": {
+    eg: official("https://www.oppo.com/eg/smartphones/series-reno/reno14/", B3B, "Product page on the official OPPO Egypt site; the Egypt Reno listing links to it."),
+  },
+  "oppo-reno14-pro": {
+    eg: official("https://www.oppo.com/eg/smartphones/series-reno/reno14-pro/", B3B, "Product page on the official OPPO Egypt site; the Egypt Reno listing links to it."),
+  },
+  "oneplus-13": {
+    eg: official("https://www.oneplus.com/eg/13", B3B, "Product page on the official OnePlus Egypt site."),
+    sa: official("https://www.oneplus.com/sa/13", B3B, "Product page on the official OnePlus Saudi Arabia site."),
   },
   "vivo-x300-pro": { sa: official("https://www.vivo.com/sa/en/products/x300-pro", B4, "Product page on vivo Saudi Arabia with a Buy now button.") },
   "vivo-x300-fe": { sa: official("https://www.vivo.com/sa/en/products/x300-fe", B4, "Product page on vivo Saudi Arabia with a Buy now button.") },

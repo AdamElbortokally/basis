@@ -12,6 +12,11 @@ import { text as galaxyS26Plus } from "./galaxy-s26-plus.ts";
 import { text as galaxyS26Ultra } from "./galaxy-s26-ultra.ts";
 import { text as galaxyZFlip8 } from "./galaxy-z-flip8.ts";
 import { text as galaxyZFold8 } from "./galaxy-z-fold8.ts";
+import { text as honor400 } from "./honor-400.ts";
+import { text as honor400Pro } from "./honor-400-pro.ts";
+import { text as honorMagicV6 } from "./honor-magic-v6.ts";
+import { text as honorMagic7Pro } from "./honor-magic7-pro.ts";
+import { text as honorX9c } from "./honor-x9c.ts";
 import { text as honor600 } from "./honor-600.ts";
 import { text as honor600Pro } from "./honor-600-pro.ts";
 import { text as infinixHot60ProPlus } from "./infinix-hot-60-pro-plus.ts";
@@ -29,9 +34,13 @@ import { text as iphoneDuo } from "./iphone-duo.ts";
 import { text as motoG2026 } from "./moto-g-2026.ts";
 import { text as motorolaSignature27 } from "./motorola-signature-27.ts";
 import { text as nothingPhone4aPro } from "./nothing-phone-4a-pro.ts";
+import { text as oneplus13 } from "./oneplus-13.ts";
 import { text as oneplus15 } from "./oneplus-15.ts";
 import { text as oppoFindX10 } from "./oppo-find-x10.ts";
+import { text as oppoFindX9Pro } from "./oppo-find-x9-pro.ts";
 import { text as oppoFindX10ProMax } from "./oppo-find-x10-pro-max.ts";
+import { text as oppoReno14 } from "./oppo-reno14.ts";
+import { text as oppoReno14Pro } from "./oppo-reno14-pro.ts";
 import { text as oppoReno16 } from "./oppo-reno16.ts";
 import { text as oppoReno16Pro } from "./oppo-reno16-pro.ts";
 import { text as pixel10Pro } from "./pixel-10-pro.ts";
@@ -90,6 +99,7 @@ import { text as pocoM8Pro5g } from "./poco-m8-pro-5g.ts";
 import { text as pocoC95Pro } from "./poco-c95-pro.ts";
 import { text as pocoM8s5g } from "./poco-m8s-5g.ts";
 
+import { text as honorMagic8Pro } from "./honor-magic8-pro.ts";
 export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-a07": galaxyA07,
   "galaxy-a17-5g": galaxyA175g,
@@ -103,6 +113,11 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-s26-ultra": galaxyS26Ultra,
   "galaxy-z-flip8": galaxyZFlip8,
   "galaxy-z-fold8": galaxyZFold8,
+  "honor-400": honor400,
+  "honor-400-pro": honor400Pro,
+  "honor-magic-v6": honorMagicV6,
+  "honor-magic7-pro": honorMagic7Pro,
+  "honor-x9c": honorX9c,
   "honor-600": honor600,
   "honor-600-pro": honor600Pro,
   "infinix-hot-60-pro-plus": infinixHot60ProPlus,
@@ -120,9 +135,13 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "moto-g-2026": motoG2026,
   "motorola-signature-27": motorolaSignature27,
   "nothing-phone-4a-pro": nothingPhone4aPro,
+  "oneplus-13": oneplus13,
   "oneplus-15": oneplus15,
   "oppo-find-x10": oppoFindX10,
+  "oppo-find-x9-pro": oppoFindX9Pro,
   "oppo-find-x10-pro-max": oppoFindX10ProMax,
+  "oppo-reno14": oppoReno14,
+  "oppo-reno14-pro": oppoReno14Pro,
   "oppo-reno16": oppoReno16,
   "oppo-reno16-pro": oppoReno16Pro,
   "pixel-10-pro": pixel10Pro,
@@ -151,6 +170,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "xiaomi-18-pro-max": xiaomi18ProMax,
   "xiaomi-17t": xiaomi17t,
   "xiaomi-17t-pro": xiaomi17tPro,
+  "honor-magic8-pro": honorMagic8Pro,
   "vivo-x500-pro-max": vivoX500ProMax,
   "vivo-v80": vivoV80,
   "vivo-x500": vivoX500,

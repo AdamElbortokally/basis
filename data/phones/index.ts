@@ -23,8 +23,14 @@ import p_galaxy_z_flip8 from "./galaxy-z-flip8.ts";
 import p_galaxy_z_fold7 from "./galaxy-z-fold7.ts";
 import p_galaxy_z_fold8_ultra from "./galaxy-z-fold8-ultra.ts";
 import p_galaxy_z_fold8 from "./galaxy-z-fold8.ts";
+import p_honor_400_pro from "./honor-400-pro.ts";
+import p_honor_400 from "./honor-400.ts";
 import p_honor_600_pro from "./honor-600-pro.ts";
 import p_honor_600 from "./honor-600.ts";
+import p_honor_magic_v6 from "./honor-magic-v6.ts";
+import p_honor_magic7_pro from "./honor-magic7-pro.ts";
+import p_honor_magic8_pro from "./honor-magic8-pro.ts";
+import p_honor_x9c from "./honor-x9c.ts";
 import p_infinix_hot_60_pro_plus from "./infinix-hot-60-pro-plus.ts";
 import p_infinix_note_50_pro_plus from "./infinix-note-50-pro-plus.ts";
 import p_infinix_note_60_pro from "./infinix-note-60-pro.ts";
@@ -41,9 +47,13 @@ import p_iphone_duo from "./iphone-duo.ts";
 import p_moto_g_2026 from "./moto-g-2026.ts";
 import p_motorola_signature_27 from "./motorola-signature-27.ts";
 import p_nothing_phone_4a_pro from "./nothing-phone-4a-pro.ts";
+import p_oneplus_13 from "./oneplus-13.ts";
 import p_oneplus_15 from "./oneplus-15.ts";
 import p_oppo_find_x10_pro_max from "./oppo-find-x10-pro-max.ts";
 import p_oppo_find_x10 from "./oppo-find-x10.ts";
+import p_oppo_find_x9_pro from "./oppo-find-x9-pro.ts";
+import p_oppo_reno14_pro from "./oppo-reno14-pro.ts";
+import p_oppo_reno14 from "./oppo-reno14.ts";
 import p_oppo_reno16_pro from "./oppo-reno16-pro.ts";
 import p_oppo_reno16 from "./oppo-reno16.ts";
 import p_pixel_10_pro_xl from "./pixel-10-pro-xl.ts";
@@ -115,8 +125,14 @@ export const phones: PhoneData[] = [
   p_galaxy_z_fold7,
   p_galaxy_z_fold8_ultra,
   p_galaxy_z_fold8,
+  p_honor_400_pro,
+  p_honor_400,
   p_honor_600_pro,
   p_honor_600,
+  p_honor_magic_v6,
+  p_honor_magic7_pro,
+  p_honor_magic8_pro,
+  p_honor_x9c,
   p_infinix_hot_60_pro_plus,
   p_infinix_note_50_pro_plus,
   p_infinix_note_60_pro,
@@ -133,9 +149,13 @@ export const phones: PhoneData[] = [
   p_moto_g_2026,
   p_motorola_signature_27,
   p_nothing_phone_4a_pro,
+  p_oneplus_13,
   p_oneplus_15,
   p_oppo_find_x10_pro_max,
   p_oppo_find_x10,
+  p_oppo_find_x9_pro,
+  p_oppo_reno14_pro,
+  p_oppo_reno14,
   p_oppo_reno16_pro,
   p_oppo_reno16,
   p_pixel_10_pro_xl,
