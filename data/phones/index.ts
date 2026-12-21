@@ -3,16 +3,25 @@
 import { registerMarket } from "../../lib/scoring.ts";
 import type { PhoneData } from "../../lib/types.ts";
 import p_galaxy_a07 from "./galaxy-a07.ts";
+import p_galaxy_a07s from "./galaxy-a07s.ts";
+import p_galaxy_a08 from "./galaxy-a08.ts";
+import p_galaxy_a17_4g from "./galaxy-a17-4g.ts";
 import p_galaxy_a17_5g from "./galaxy-a17-5g.ts";
+import p_galaxy_a18 from "./galaxy-a18.ts";
 import p_galaxy_a27 from "./galaxy-a27.ts";
 import p_galaxy_a37 from "./galaxy-a37.ts";
 import p_galaxy_a57 from "./galaxy-a57.ts";
+import p_galaxy_s25_edge from "./galaxy-s25-edge.ts";
+import p_galaxy_s25_fe from "./galaxy-s25-fe.ts";
 import p_galaxy_s25_ultra from "./galaxy-s25-ultra.ts";
+import p_galaxy_s25 from "./galaxy-s25.ts";
 import p_galaxy_s26_fe from "./galaxy-s26-fe.ts";
 import p_galaxy_s26_plus from "./galaxy-s26-plus.ts";
 import p_galaxy_s26_ultra from "./galaxy-s26-ultra.ts";
 import p_galaxy_s26 from "./galaxy-s26.ts";
 import p_galaxy_z_flip8 from "./galaxy-z-flip8.ts";
+import p_galaxy_z_fold7 from "./galaxy-z-fold7.ts";
+import p_galaxy_z_fold8_ultra from "./galaxy-z-fold8-ultra.ts";
 import p_galaxy_z_fold8 from "./galaxy-z-fold8.ts";
 import p_honor_400_pro from "./honor-400-pro.ts";
 import p_honor_400 from "./honor-400.ts";
@@ -22,13 +31,18 @@ import p_honor_magic_v6 from "./honor-magic-v6.ts";
 import p_honor_magic7_pro from "./honor-magic7-pro.ts";
 import p_honor_magic8_pro from "./honor-magic8-pro.ts";
 import p_honor_x9c from "./honor-x9c.ts";
+import p_infinix_hot_60_pro_plus from "./infinix-hot-60-pro-plus.ts";
+import p_infinix_note_50_pro_plus from "./infinix-note-50-pro-plus.ts";
 import p_infinix_note_60_pro from "./infinix-note-60-pro.ts";
+import p_infinix_smart_10 from "./infinix-smart-10.ts";
+import p_iphone_16 from "./iphone-16.ts";
 import p_iphone_17_pro_max from "./iphone-17-pro-max.ts";
 import p_iphone_17_pro from "./iphone-17-pro.ts";
 import p_iphone_17 from "./iphone-17.ts";
 import p_iphone_17e from "./iphone-17e.ts";
 import p_iphone_18_pro_max from "./iphone-18-pro-max.ts";
 import p_iphone_18_pro from "./iphone-18-pro.ts";
+import p_iphone_air from "./iphone-air.ts";
 import p_iphone_duo from "./iphone-duo.ts";
 import p_moto_g_2026 from "./moto-g-2026.ts";
 import p_motorola_signature_27 from "./motorola-signature-27.ts";
@@ -49,15 +63,39 @@ import p_pixel_11_pro_fold from "./pixel-11-pro-fold.ts";
 import p_pixel_11_pro_xl from "./pixel-11-pro-xl.ts";
 import p_pixel_11_pro from "./pixel-11-pro.ts";
 import p_pixel_11 from "./pixel-11.ts";
+import p_poco_c95_pro from "./poco-c95-pro.ts";
+import p_poco_m8_5g from "./poco-m8-5g.ts";
+import p_poco_m8_pro_5g from "./poco-m8-pro-5g.ts";
+import p_poco_m8s_5g from "./poco-m8s-5g.ts";
+import p_poco_x8_pro from "./poco-x8-pro.ts";
+import p_poco_x8 from "./poco-x8.ts";
 import p_realme_16_pro_plus from "./realme-16-pro-plus.ts";
+import p_realme_16_pro from "./realme-16-pro.ts";
+import p_redmi_17_5g from "./redmi-17-5g.ts";
 import p_redmi_note_15_5g from "./redmi-note-15-5g.ts";
 import p_redmi_note_15_pro_5g from "./redmi-note-15-pro-5g.ts";
 import p_redmi_note_15_pro_plus from "./redmi-note-15-pro-plus.ts";
+import p_redmi_note_17_5g from "./redmi-note-17-5g.ts";
+import p_redmi_note_17_pro_5g from "./redmi-note-17-pro-5g.ts";
 import p_redmi_note_17_pro_max from "./redmi-note-17-pro-max.ts";
+import p_tecno_camon_50_pro from "./tecno-camon-50-pro.ts";
 import p_tecno_camon_50_ultra from "./tecno-camon-50-ultra.ts";
+import p_tecno_pova_8_5g from "./tecno-pova-8-5g.ts";
+import p_tecno_pova_8_pro_5g from "./tecno-pova-8-pro-5g.ts";
+import p_tecno_pova_curve_2_5g from "./tecno-pova-curve-2-5g.ts";
+import p_tecno_pova_slim_5g from "./tecno-pova-slim-5g.ts";
+import p_tecno_spark_50_5g from "./tecno-spark-50-5g.ts";
+import p_tecno_spark_50 from "./tecno-spark-50.ts";
 import p_vivo_v70_fe from "./vivo-v70-fe.ts";
 import p_vivo_v70 from "./vivo-v70.ts";
+import p_vivo_v80_lite from "./vivo-v80-lite.ts";
+import p_vivo_v80 from "./vivo-v80.ts";
+import p_vivo_x300_fe from "./vivo-x300-fe.ts";
+import p_vivo_x300_pro from "./vivo-x300-pro.ts";
+import p_vivo_x300_ultra from "./vivo-x300-ultra.ts";
+import p_vivo_x500_pro_max from "./vivo-x500-pro-max.ts";
 import p_vivo_x500_pro from "./vivo-x500-pro.ts";
+import p_vivo_x500 from "./vivo-x500.ts";
 import p_xiaomi_17_ultra from "./xiaomi-17-ultra.ts";
 import p_xiaomi_17t_pro from "./xiaomi-17t-pro.ts";
 import p_xiaomi_17t from "./xiaomi-17t.ts";
@@ -67,16 +105,25 @@ import p_xiaomi_18_pro from "./xiaomi-18-pro.ts";
 /** Every phone on Basis, newest announcement first. */
 export const phones: PhoneData[] = [
   p_galaxy_a07,
+  p_galaxy_a07s,
+  p_galaxy_a08,
+  p_galaxy_a17_4g,
   p_galaxy_a17_5g,
+  p_galaxy_a18,
   p_galaxy_a27,
   p_galaxy_a37,
   p_galaxy_a57,
+  p_galaxy_s25_edge,
+  p_galaxy_s25_fe,
   p_galaxy_s25_ultra,
+  p_galaxy_s25,
   p_galaxy_s26_fe,
   p_galaxy_s26_plus,
   p_galaxy_s26_ultra,
   p_galaxy_s26,
   p_galaxy_z_flip8,
+  p_galaxy_z_fold7,
+  p_galaxy_z_fold8_ultra,
   p_galaxy_z_fold8,
   p_honor_400_pro,
   p_honor_400,
@@ -86,13 +133,18 @@ export const phones: PhoneData[] = [
   p_honor_magic7_pro,
   p_honor_magic8_pro,
   p_honor_x9c,
+  p_infinix_hot_60_pro_plus,
+  p_infinix_note_50_pro_plus,
   p_infinix_note_60_pro,
+  p_infinix_smart_10,
+  p_iphone_16,
   p_iphone_17_pro_max,
   p_iphone_17_pro,
   p_iphone_17,
   p_iphone_17e,
   p_iphone_18_pro_max,
   p_iphone_18_pro,
+  p_iphone_air,
   p_iphone_duo,
   p_moto_g_2026,
   p_motorola_signature_27,
@@ -113,15 +165,39 @@ export const phones: PhoneData[] = [
   p_pixel_11_pro_xl,
   p_pixel_11_pro,
   p_pixel_11,
+  p_poco_c95_pro,
+  p_poco_m8_5g,
+  p_poco_m8_pro_5g,
+  p_poco_m8s_5g,
+  p_poco_x8_pro,
+  p_poco_x8,
   p_realme_16_pro_plus,
+  p_realme_16_pro,
+  p_redmi_17_5g,
   p_redmi_note_15_5g,
   p_redmi_note_15_pro_5g,
   p_redmi_note_15_pro_plus,
+  p_redmi_note_17_5g,
+  p_redmi_note_17_pro_5g,
   p_redmi_note_17_pro_max,
+  p_tecno_camon_50_pro,
   p_tecno_camon_50_ultra,
+  p_tecno_pova_8_5g,
+  p_tecno_pova_8_pro_5g,
+  p_tecno_pova_curve_2_5g,
+  p_tecno_pova_slim_5g,
+  p_tecno_spark_50_5g,
+  p_tecno_spark_50,
   p_vivo_v70_fe,
   p_vivo_v70,
+  p_vivo_v80_lite,
+  p_vivo_v80,
+  p_vivo_x300_fe,
+  p_vivo_x300_pro,
+  p_vivo_x300_ultra,
+  p_vivo_x500_pro_max,
   p_vivo_x500_pro,
+  p_vivo_x500,
   p_xiaomi_17_ultra,
   p_xiaomi_17t_pro,
   p_xiaomi_17t,
