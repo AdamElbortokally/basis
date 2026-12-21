@@ -38,3 +38,7 @@ Adding a phone is data-only: see `docs/ADDING-A-PHONE.md`.
 - Uses Groq's free tier (no card): models `openai/gpt-oss-120b`, then `llama-3.3-70b-versatile`, then `openai/gpt-oss-20b` if one hits its limit. Needs the secret `GROQ_API_KEY` in Supabase → Edge Functions → Secrets (free key from console.groq.com). Until then it replies "The advisor isn't configured yet."
 - The free tier allows about 8,000 tokens/minute and 200,000/day per model, so each question sends a lean catalogue (~4k tokens) and the site caps usage at 120 questions/day and 10 per visitor per hour.
 - Rate limits are stored in the `advisor_requests` table.
+
+## License
+
+Basis is open source under the MIT License. See [LICENSE](LICENSE).
