@@ -55,6 +55,7 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "iphone-18-pro": { sa: official(ap("iphone-18-pro"), T) },
   "iphone-18-pro-max": { sa: official(ap("iphone-18-pro"), T) },
   "iphone-17e": { sa: official(ap("iphone-17e"), T) },
+  "iphone-16": { sa: official(ap("iphone-16"), "2026-12-20", "Buy page on Apple Saudi Arabia listing iPhone 16 at SAR 3,799.") },
   "honor-600": {
     eg: official("https://www.honor.com/eg/phones/honor-600/", D, "Product page on the official Honor Egypt site."),
     sa: official("https://www.honor.com/sa-en/phones/honor-600/buy/", T),
@@ -82,4 +83,14 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
     eg: official("https://www.realme.com/eg/realme-16-pro-plus-5g", D, "Product page on realme Egypt with a Buy now button."),
     sa: official("https://www.realme.com/sa-en/realme-16-pro-plus-5g", D, "Product page on realme Saudi Arabia with a Buy Now button."),
   },
+  // Batch B2 (2026-12-16): Xiaomi Saudi Arabia product pages with a Buy Now button. Xiaomi Egypt pages for the same
+  // models have no online buy button, so Egypt is left unknown (as with Honor 600 Pro Egypt).
+  "poco-x8-pro": { sa: official("https://www.mi.com/sa-en/product/poco-x8-pro/", "2026-12-16", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
+  "poco-m8-5g": { sa: official("https://www.mi.com/sa-en/product/poco-m8-5g/", "2026-12-16", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
+  "poco-x8": { sa: official("https://www.mi.com/sa-en/product/poco-x8/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
+  "redmi-note-17-pro-5g": { sa: official("https://www.mi.com/sa-en/product/redmi-note-17-pro-5g/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
+  "redmi-note-17-5g": { sa: official("https://www.mi.com/sa-en/product/redmi-note-17-5g/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
+  "redmi-17-5g": { sa: official("https://www.mi.com/sa-en/product/redmi-17-5g/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
+  "poco-m8-pro-5g": { sa: official("https://www.mi.com/sa-en/product/poco-m8-pro-5g/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
+  "poco-c95-pro": { sa: official("https://www.mi.com/sa-en/product/poco-c95-pro/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
 };

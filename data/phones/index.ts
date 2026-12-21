@@ -17,6 +17,7 @@ import p_galaxy_z_fold8 from "./galaxy-z-fold8.ts";
 import p_honor_600_pro from "./honor-600-pro.ts";
 import p_honor_600 from "./honor-600.ts";
 import p_infinix_note_60_pro from "./infinix-note-60-pro.ts";
+import p_iphone_16 from "./iphone-16.ts";
 import p_iphone_17_pro_max from "./iphone-17-pro-max.ts";
 import p_iphone_17_pro from "./iphone-17-pro.ts";
 import p_iphone_17 from "./iphone-17.ts";
@@ -39,10 +40,19 @@ import p_pixel_11_pro_fold from "./pixel-11-pro-fold.ts";
 import p_pixel_11_pro_xl from "./pixel-11-pro-xl.ts";
 import p_pixel_11_pro from "./pixel-11-pro.ts";
 import p_pixel_11 from "./pixel-11.ts";
+import p_poco_c95_pro from "./poco-c95-pro.ts";
+import p_poco_m8_5g from "./poco-m8-5g.ts";
+import p_poco_m8_pro_5g from "./poco-m8-pro-5g.ts";
+import p_poco_m8s_5g from "./poco-m8s-5g.ts";
+import p_poco_x8_pro from "./poco-x8-pro.ts";
+import p_poco_x8 from "./poco-x8.ts";
 import p_realme_16_pro_plus from "./realme-16-pro-plus.ts";
+import p_redmi_17_5g from "./redmi-17-5g.ts";
 import p_redmi_note_15_5g from "./redmi-note-15-5g.ts";
 import p_redmi_note_15_pro_5g from "./redmi-note-15-pro-5g.ts";
 import p_redmi_note_15_pro_plus from "./redmi-note-15-pro-plus.ts";
+import p_redmi_note_17_5g from "./redmi-note-17-5g.ts";
+import p_redmi_note_17_pro_5g from "./redmi-note-17-pro-5g.ts";
 import p_redmi_note_17_pro_max from "./redmi-note-17-pro-max.ts";
 import p_tecno_camon_50_ultra from "./tecno-camon-50-ultra.ts";
 import p_vivo_v70_fe from "./vivo-v70-fe.ts";
@@ -71,6 +81,7 @@ export const phones: PhoneData[] = [
   p_honor_600_pro,
   p_honor_600,
   p_infinix_note_60_pro,
+  p_iphone_16,
   p_iphone_17_pro_max,
   p_iphone_17_pro,
   p_iphone_17,
@@ -93,10 +104,19 @@ export const phones: PhoneData[] = [
   p_pixel_11_pro_xl,
   p_pixel_11_pro,
   p_pixel_11,
+  p_poco_c95_pro,
+  p_poco_m8_5g,
+  p_poco_m8_pro_5g,
+  p_poco_m8s_5g,
+  p_poco_x8_pro,
+  p_poco_x8,
   p_realme_16_pro_plus,
+  p_redmi_17_5g,
   p_redmi_note_15_5g,
   p_redmi_note_15_pro_5g,
   p_redmi_note_15_pro_plus,
+  p_redmi_note_17_5g,
+  p_redmi_note_17_pro_5g,
   p_redmi_note_17_pro_max,
   p_tecno_camon_50_ultra,
   p_vivo_v70_fe,
