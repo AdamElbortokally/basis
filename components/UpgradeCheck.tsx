@@ -151,7 +151,7 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
           <p className="upgrade-support">
             <b>{t(locale, "Updates:")}</b>{" "}
             {sa
-              ? t(locale, "the {phone} gets both OS and security updates until about {date}", { phone: a.identity.model, date: sa.until })
+              ? t(locale, "Basis estimates the {phone} gets both OS and security updates until about {date}", { phone: a.identity.model, date: sa.until })
               : t(locale, "the {phone} has no written update promise on Basis", { phone: a.identity.model })}
             {locale === "ar" ? "؛ " : "; "}
             {sb
