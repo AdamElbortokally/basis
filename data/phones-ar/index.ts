@@ -15,6 +15,7 @@ import { text as galaxyZFold8 } from "./galaxy-z-fold8.ts";
 import { text as honor600 } from "./honor-600.ts";
 import { text as honor600Pro } from "./honor-600-pro.ts";
 import { text as infinixNote60Pro } from "./infinix-note-60-pro.ts";
+import { text as iphone16 } from "./iphone-16.ts";
 import { text as iphone17 } from "./iphone-17.ts";
 import { text as iphone17Pro } from "./iphone-17-pro.ts";
 import { text as iphone17ProMax } from "./iphone-17-pro-max.ts";
@@ -61,6 +62,15 @@ import { text as galaxyA174g } from "./galaxy-a17-4g.ts";
 import { text as galaxyS25 } from "./galaxy-s25.ts";
 import { text as galaxyS25Edge } from "./galaxy-s25-edge.ts";
 import { text as galaxyZFold7 } from "./galaxy-z-fold7.ts";
+import { text as pocoX8Pro } from "./poco-x8-pro.ts";
+import { text as pocoM85g } from "./poco-m8-5g.ts";
+import { text as pocoX8 } from "./poco-x8.ts";
+import { text as redmiNote17Pro5g } from "./redmi-note-17-pro-5g.ts";
+import { text as redmiNote175g } from "./redmi-note-17-5g.ts";
+import { text as redmi175g } from "./redmi-17-5g.ts";
+import { text as pocoM8Pro5g } from "./poco-m8-pro-5g.ts";
+import { text as pocoC95Pro } from "./poco-c95-pro.ts";
+import { text as pocoM8s5g } from "./poco-m8s-5g.ts";
 
 export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-a07": galaxyA07,
@@ -78,6 +88,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "honor-600": honor600,
   "honor-600-pro": honor600Pro,
   "infinix-note-60-pro": infinixNote60Pro,
+  "iphone-16": iphone16,
   "iphone-17": iphone17,
   "iphone-17-pro": iphone17Pro,
   "iphone-17-pro-max": iphone17ProMax,
@@ -124,4 +135,13 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-s25": galaxyS25,
   "galaxy-s25-edge": galaxyS25Edge,
   "galaxy-z-fold7": galaxyZFold7,
+  "poco-x8-pro": pocoX8Pro,
+  "poco-m8-5g": pocoM85g,
+  "poco-x8": pocoX8,
+  "redmi-note-17-pro-5g": redmiNote17Pro5g,
+  "redmi-note-17-5g": redmiNote175g,
+  "redmi-17-5g": redmi175g,
+  "poco-m8-pro-5g": pocoM8Pro5g,
+  "poco-c95-pro": pocoC95Pro,
+  "poco-m8s-5g": pocoM8s5g,
 };
