@@ -473,7 +473,8 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                   <>
                     <p className="value-big">{T("About {date}", { date: support.until })}</p>
                     <p>
-                      {T("{n} years of updates promised in writing, counted from release.", { n: support.years })}
+                      {T("{n} years with both OS and security updates promised in writing, counted from release.", { n: support.years })}{" "}
+                      {T("The promise: {text}.", { text: p.factors["software-support-years"]?.value ?? "" })}
                       {support.perYear !== null ? (
                         <>
                           {" "}
