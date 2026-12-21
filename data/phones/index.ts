@@ -60,6 +60,7 @@ import p_poco_m8s_5g from "./poco-m8s-5g.ts";
 import p_poco_x8_pro from "./poco-x8-pro.ts";
 import p_poco_x8 from "./poco-x8.ts";
 import p_realme_16_pro_plus from "./realme-16-pro-plus.ts";
+import p_realme_16_pro from "./realme-16-pro.ts";
 import p_redmi_17_5g from "./redmi-17-5g.ts";
 import p_redmi_note_15_5g from "./redmi-note-15-5g.ts";
 import p_redmi_note_15_pro_5g from "./redmi-note-15-pro-5g.ts";
@@ -77,7 +78,14 @@ import p_tecno_spark_50_5g from "./tecno-spark-50-5g.ts";
 import p_tecno_spark_50 from "./tecno-spark-50.ts";
 import p_vivo_v70_fe from "./vivo-v70-fe.ts";
 import p_vivo_v70 from "./vivo-v70.ts";
+import p_vivo_v80_lite from "./vivo-v80-lite.ts";
+import p_vivo_v80 from "./vivo-v80.ts";
+import p_vivo_x300_fe from "./vivo-x300-fe.ts";
+import p_vivo_x300_pro from "./vivo-x300-pro.ts";
+import p_vivo_x300_ultra from "./vivo-x300-ultra.ts";
+import p_vivo_x500_pro_max from "./vivo-x500-pro-max.ts";
 import p_vivo_x500_pro from "./vivo-x500-pro.ts";
+import p_vivo_x500 from "./vivo-x500.ts";
 import p_xiaomi_17_ultra from "./xiaomi-17-ultra.ts";
 import p_xiaomi_17t_pro from "./xiaomi-17t-pro.ts";
 import p_xiaomi_17t from "./xiaomi-17t.ts";
@@ -144,6 +152,7 @@ export const phones: PhoneData[] = [
   p_poco_x8_pro,
   p_poco_x8,
   p_realme_16_pro_plus,
+  p_realme_16_pro,
   p_redmi_17_5g,
   p_redmi_note_15_5g,
   p_redmi_note_15_pro_5g,
@@ -161,7 +170,14 @@ export const phones: PhoneData[] = [
   p_tecno_spark_50,
   p_vivo_v70_fe,
   p_vivo_v70,
+  p_vivo_v80_lite,
+  p_vivo_v80,
+  p_vivo_x300_fe,
+  p_vivo_x300_pro,
+  p_vivo_x300_ultra,
+  p_vivo_x500_pro_max,
   p_vivo_x500_pro,
+  p_vivo_x500,
   p_xiaomi_17_ultra,
   p_xiaomi_17t_pro,
   p_xiaomi_17t,

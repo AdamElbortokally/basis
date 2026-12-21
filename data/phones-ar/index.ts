@@ -51,12 +51,20 @@ import { text as tecnoSpark50 } from "./tecno-spark-50.ts";
 import { text as tecnoCamon50Ultra } from "./tecno-camon-50-ultra.ts";
 import { text as vivoV70 } from "./vivo-v70.ts";
 import { text as vivoV70Fe } from "./vivo-v70-fe.ts";
+import { text as vivoX300Fe } from "./vivo-x300-fe.ts";
+import { text as vivoX300Pro } from "./vivo-x300-pro.ts";
+import { text as vivoX300Ultra } from "./vivo-x300-ultra.ts";
 import { text as vivoX500Pro } from "./vivo-x500-pro.ts";
 import { text as xiaomi17Ultra } from "./xiaomi-17-ultra.ts";
 import { text as xiaomi18Pro } from "./xiaomi-18-pro.ts";
 import { text as xiaomi18ProMax } from "./xiaomi-18-pro-max.ts";
 import { text as xiaomi17t } from "./xiaomi-17t.ts";
 import { text as xiaomi17tPro } from "./xiaomi-17t-pro.ts";
+import { text as vivoX500ProMax } from "./vivo-x500-pro-max.ts";
+import { text as vivoV80 } from "./vivo-v80.ts";
+import { text as vivoX500 } from "./vivo-x500.ts";
+import { text as realme16Pro } from "./realme-16-pro.ts";
+import { text as vivoV80Lite } from "./vivo-v80-lite.ts";
 import { text as tecnoPova8Pro5g } from "./tecno-pova-8-pro-5g.ts";
 import { text as tecnoPovaSlim5g } from "./tecno-pova-slim-5g.ts";
 import { text as tecnoPovaCurve25g } from "./tecno-pova-curve-2-5g.ts";
@@ -134,12 +142,20 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "tecno-camon-50-ultra": tecnoCamon50Ultra,
   "vivo-v70": vivoV70,
   "vivo-v70-fe": vivoV70Fe,
+  "vivo-x300-fe": vivoX300Fe,
+  "vivo-x300-pro": vivoX300Pro,
+  "vivo-x300-ultra": vivoX300Ultra,
   "vivo-x500-pro": vivoX500Pro,
   "xiaomi-17-ultra": xiaomi17Ultra,
   "xiaomi-18-pro": xiaomi18Pro,
   "xiaomi-18-pro-max": xiaomi18ProMax,
   "xiaomi-17t": xiaomi17t,
   "xiaomi-17t-pro": xiaomi17tPro,
+  "vivo-x500-pro-max": vivoX500ProMax,
+  "vivo-v80": vivoV80,
+  "vivo-x500": vivoX500,
+  "realme-16-pro": realme16Pro,
+  "vivo-v80-lite": vivoV80Lite,
   "tecno-pova-8-pro-5g": tecnoPova8Pro5g,
   "tecno-pova-slim-5g": tecnoPovaSlim5g,
   "tecno-pova-curve-2-5g": tecnoPovaCurve25g,

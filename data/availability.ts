@@ -28,6 +28,8 @@ export type PhoneAvailability = Partial<Record<AvailabilityCountry, Availability
 const T = "2026-10-27"; // last price reading from the tracked store pages
 const D = "2026-11-04"; // product page opened for this entry
 const R = "2026-11-22"; // Samsung Egypt pages opened and read with the price reader (round 3)
+const B4 = "2026-12-16"; // batch B4 product pages opened
+const B4B = "2026-12-20"; // batch B4 product pages opened in the second session
 const B1 = "2026-12-16"; // Samsung EG/SA product pages opened for the December 2026 batch
 const official = (url: string, checked = D, note?: string): AvailabilityClaim => ({ status: "official", url, checked, ...(note ? { note } : {}) });
 
@@ -104,6 +106,17 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "realme-16-pro-plus": {
     eg: official("https://www.realme.com/eg/realme-16-pro-plus-5g", D, "Product page on realme Egypt with a Buy now button."),
     sa: official("https://www.realme.com/sa-en/realme-16-pro-plus-5g", D, "Product page on realme Saudi Arabia with a Buy Now button."),
+  },
+  "vivo-x300-pro": { sa: official("https://www.vivo.com/sa/en/products/x300-pro", B4, "Product page on vivo Saudi Arabia with a Buy now button.") },
+  "vivo-x300-fe": { sa: official("https://www.vivo.com/sa/en/products/x300-fe", B4, "Product page on vivo Saudi Arabia with a Buy now button.") },
+  "vivo-x300-ultra": { sa: official("https://www.vivo.com/sa/en/products/x300-ultra", B4, "Product page on vivo Saudi Arabia with a Buy now button.") },
+  "vivo-x500-pro-max": { sa: official("https://www.vivo.com/sa/en/products/x500-pro-max", B4B, "Product page on vivo Saudi Arabia with a Buy now button.") },
+  "vivo-v80": { sa: official("https://www.vivo.com/sa/en/products/v80", B4B, "Product page on vivo Saudi Arabia with a Buy now button.") },
+  "vivo-x500": { sa: official("https://www.vivo.com/sa/en/products/x500", B4B, "Product page on vivo Saudi Arabia with a Buy now button.") },
+  "vivo-v80-lite": { sa: official("https://www.vivo.com/sa/en/products/v80-lite-5g", B4B, "Product page on vivo Saudi Arabia with a Buy now button.") },
+  "realme-16-pro": {
+    eg: official("https://www.realme.com/eg/realme-16-pro-5g", B4B, "Product page on realme Egypt with a Buy now button."),
+    sa: official("https://www.realme.com/sa-en/realme-16-pro-5g", B4B, "Product page on realme Saudi Arabia with a Buy Now button."),
   },
   "galaxy-a18": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkegy/", B1, "Product page on Samsung Egypt for the Galaxy A18."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a18-light-blue-128gb-sm-a185glbkmea/", B1, "Product page on Samsung Saudi Arabia (SM-A185G) for the Galaxy A18.") },
   "galaxy-s25-fe": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-s/galaxy-s25-fe-white-512gb-sm-s731bzwwmea/", B1, "Product page on Samsung Egypt for the Galaxy S25 FE (512GB)."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-s/galaxy-s25-fe-jetblack-512gb-sm-s731bzkwmea/", B1, "Product page on Samsung Saudi Arabia (SM-S731B) for the Galaxy S25 FE.") },
