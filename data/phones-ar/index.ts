@@ -52,6 +52,16 @@ import { text as xiaomi18Pro } from "./xiaomi-18-pro.ts";
 import { text as xiaomi18ProMax } from "./xiaomi-18-pro-max.ts";
 import { text as xiaomi17t } from "./xiaomi-17t.ts";
 import { text as xiaomi17tPro } from "./xiaomi-17t-pro.ts";
+import { text as galaxyA18 } from "./galaxy-a18.ts";
+import { text as galaxyS25Fe } from "./galaxy-s25-fe.ts";
+import { text as galaxyZFold8Ultra } from "./galaxy-z-fold8-ultra.ts";
+import { text as iphoneAir } from "./iphone-air.ts";
+import { text as galaxyA08 } from "./galaxy-a08.ts";
+import { text as galaxyA07s } from "./galaxy-a07s.ts";
+import { text as galaxyA174g } from "./galaxy-a17-4g.ts";
+import { text as galaxyS25 } from "./galaxy-s25.ts";
+import { text as galaxyS25Edge } from "./galaxy-s25-edge.ts";
+import { text as galaxyZFold7 } from "./galaxy-z-fold7.ts";
 import { text as pocoX8Pro } from "./poco-x8-pro.ts";
 import { text as pocoM85g } from "./poco-m8-5g.ts";
 import { text as pocoX8 } from "./poco-x8.ts";
@@ -115,6 +125,16 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "xiaomi-18-pro-max": xiaomi18ProMax,
   "xiaomi-17t": xiaomi17t,
   "xiaomi-17t-pro": xiaomi17tPro,
+  "galaxy-a18": galaxyA18,
+  "galaxy-s25-fe": galaxyS25Fe,
+  "galaxy-z-fold8-ultra": galaxyZFold8Ultra,
+  "iphone-air": iphoneAir,
+  "galaxy-a08": galaxyA08,
+  "galaxy-a07s": galaxyA07s,
+  "galaxy-a17-4g": galaxyA174g,
+  "galaxy-s25": galaxyS25,
+  "galaxy-s25-edge": galaxyS25Edge,
+  "galaxy-z-fold7": galaxyZFold7,
   "poco-x8-pro": pocoX8Pro,
   "poco-m8-5g": pocoM85g,
   "poco-x8": pocoX8,
