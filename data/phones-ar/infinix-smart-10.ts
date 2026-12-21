@@ -6,12 +6,10 @@ export const text: PhoneTextAr = {
     "6.67 بوصة",
   "187 g":
     "187 غ",
-  "Price varies by market":
-    "السعر يختلف حسب السوق",
-  "Basis found no official US launch price. Infinix's India launch coverage gives ₹6,799 for the 4GB + 64GB model.":
-    "لم يجد Basis سعر إطلاق رسميًا في الولايات المتحدة. ويذكر تغطية إطلاق Infinix في الهند سعر ₹6,799 لنسخة 4GB + 64GB.",
-  "Basis found no official US listing or an Infinix page with a US launch price; Infinix's India launch price was ₹6,799.":
-    "لم يجد Basis قائمة أمريكية رسمية أو صفحة Infinix بسعر إطلاق أمريكي؛ وكان سعر الإطلاق في الهند ₹6,799.",
+  "About $79 (India base model) — converted from ₹6,799, the official India launch price":
+    "نحو $79 (الطراز الأساسي في الهند) — محوّل من ₹6,799، سعر الإطلاق الرسمي في الهند",
+  "No US launch. Infinix's India launch press release prices the 4GB + 64GB model at ₹6,799 (25 July 2025). Converted at 86.5097 rupees per US dollar (European Central Bank reference rates, 2025-07-25).":
+    "لم يُطلق في الولايات المتحدة. يحدد بيان إطلاق Infinix الصحفي في الهند سعر نسخة 4GB + 64GB بـ ₹6,799 ‏(25 يوليو 2025). حُوّل بسعر 86.5097 روبية لكل دولار أمريكي (أسعار البنك المركزي الأوروبي المرجعية، 2025-07-25).",
   "Basis found no US listing from Infinix.":
     "لم يجد Basis قائمة أمريكية من Infinix.",
   "Not confirmed by Basis sources.":
@@ -138,10 +136,14 @@ export const text: PhoneTextAr = {
     "يقرأ سطر مقاومة الرش والماء والغبار في Infinix ‏IP64 (IEC 60529).",
   "Infinix lists 560 nits typical and 700 nits HBM but no peak-brightness figure.":
     "تذكر Infinix سطوعًا نموذجيًا 560 nits وHBM 700 nits دون رقم لذروة السطوع.",
-  "No US launch price":
-    "لا يوجد سعر إطلاق أمريكي",
+  "About $79 (India base model, converted from ₹6,799)":
+    "نحو $79 (الطراز الأساسي في الهند، محوّل من ₹6,799)",
+  "No US launch. Converted from the official India launch price at 86.5097 rupees per US dollar (European Central Bank reference rates, 2025-07-25).":
+    "لم يُطلق في الولايات المتحدة. حُوّل من سعر الإطلاق الرسمي في الهند بسعر 86.5097 روبية لكل دولار أمريكي (أسعار البنك المركزي الأوروبي المرجعية، 2025-07-25).",
   "A single 8MP camera front and back; basic point-and-shoot only.":
     "كاميرا 8MP واحدة أمامية وخلفية؛ تصوير point-and-shoot أساسي فقط.",
+  "No ultra-wide, no zoom, no 4K video and no independent camera score.":
+    "لا توجد واسعة جدًا أو تقريب أو فيديو 4K أو نتيجة كاميرا مستقلة.",
   "8MP f/2.0 main, 1/4\" sensor; 8MP front":
     "رئيسية 8MP بمفتت f/2.0 ومستشعر 1/4\"؛ وأمامية 8MP",
   "Small-sensor single camera":
@@ -156,10 +158,10 @@ export const text: PhoneTextAr = {
     "صور يومية في إضاءة جيدة",
   "Video calls with the 8MP front camera":
     "مكالمات فيديو بالكاميرا الأمامية 8MP",
-  "No ultra-wide, no zoom, no 4K video and no independent camera score.":
-    "لا توجد واسعة جدًا أو تقريب أو فيديو 4K أو نتيجة كاميرا مستقلة.",
   "Up to 2K at 30fps; no 4K and no log formats.":
     "حتى دقة 2K بمعدل 30fps؛ ولا يوجد 4K أو صيغ log.",
+  "No 4K recording and no independent video test.":
+    "لا يوجد تسجيل 4K ولا اختبار فيديو مستقل.",
   "2K30, 1080p30, no log or RAW":
     "2K30 و1080p30؛ لا يوجد log أو RAW",
   "Single 8MP camera":
@@ -174,10 +176,10 @@ export const text: PhoneTextAr = {
     "مقاطع قصيرة للعائلة والدردشة",
   "Selfie video calls":
     "مكالمات الفيديو السيلفي",
-  "No 4K recording and no independent video test.":
-    "لا يوجد تسجيل 4K ولا اختبار فيديو مستقل.",
   "Entry-level graphics speed; 3DMark Wild Life Extreme median 157 on benchmarks.ul.com.":
     "سرعة رسومية للمستوى المبتدئ؛ ووسيط 3DMark Wild Life Extreme هو 157 على benchmarks.ul.com.",
+  "157 in Wild Life Extreme is very entry-level; demanding 3D games will struggle.":
+    "نتيجة 157 في Wild Life Extreme هي مستوى مبتدئ جدًا؛ وستعاني ألعاب 3D المتطلبة.",
   "Unisoc T7250, Mali-G57 MC1, 120Hz LCD":
     "Unisoc T7250 وMali-G57 MC1 وشاشة LCD بـ 120Hz",
   "Wild Life Extreme 157 points (benchmarks.ul.com median)":
@@ -186,14 +188,16 @@ export const text: PhoneTextAr = {
     "ألعاب خفيفة وألقاب غير احترافية",
   "Playable for undemanding games":
     "قابلة للعب للألعاب غير المتطلبة",
+  "Casual gamers on a strict budget":
+    "لاعبو الألعاب غير الاحترافية بميزانية محدودة",
   "Puzzle and casual games":
     "ألعاب الألغاز والألعاب غير الاحترافية",
   "Video calls and streaming":
     "مكالمات الفيديو والبث",
-  "157 in Wild Life Extreme is very entry-level; demanding 3D games will struggle.":
-    "نتيجة 157 في Wild Life Extreme هي مستوى مبتدئ جدًا؛ وستعاني ألعاب 3D المتطلبة.",
   "A 120Hz HD+ screen, up to 4GB RAM and storage expandable to 2TB.":
     "شاشة HD+ بـ 120Hz وذاكرة حتى 4GB وتخزين قابل للتوسعة إلى 2TB.",
+  "720p resolution is low for its size, and multitasking is limited by 3-4GB RAM.":
+    "دقة 720p منخفضة لحجمه، ويتعدد المهام محدود بذاكرة 3-4GB.",
   "6.67-inch 120Hz LCD, up to 4GB RAM, microSD to 2TB":
     "شاشة LCD ‏6.67 بوصة بـ 120Hz وذاكرة حتى 4GB وmicroSD إلى 2TB",
   "Unisoc T7250 with eMMC storage":
@@ -208,10 +212,10 @@ export const text: PhoneTextAr = {
     "المراسلة والتصفح ومكالمات الفيديو",
   "Storing photos and files on a microSD card":
     "تخزين الصور والملفات على بطاقة microSD",
-  "720p resolution is low for its size, and multitasking is limited by 3-4GB RAM.":
-    "دقة 720p منخفضة لحجمه، ويتعدد المهام محدود بذاكرة 3-4GB.",
   "A 5,000mAh battery with 15W charging; PCMark median 13h 24min on benchmarks.ul.com.":
     "بطارية 5,000mAh مع شحن 15W؛ ووسيط PCMark هو 13 ساعة و24 دقيقة على benchmarks.ul.com.",
+  "15W charging is slow, and endurance is not GSMArena-tested.":
+    "الشحن 15W بطيء، ولم تُختبر مدة البطارية من GSMArena.",
   "5,000mAh, 15W wired":
     "5,000mAh وشحن سلكي 15W",
   "Large cell for the class":
@@ -226,8 +230,6 @@ export const text: PhoneTextAr = {
     "يوم من المكالمات والرسائل والتصفح",
   "Leaving the charger at home":
     "ترك الشاحن في المنزل",
-  "15W charging is slow, and endurance is not GSMArena-tested.":
-    "الشحن 15W بطيء، ولم تُختبر مدة البطارية من GSMArena.",
   "IP64 dust and water resistance at entry-level prices.":
     "مقاومة IP64 للغبار والماء بأسعار المستوى المبتدئ.",
   "120Hz display with a 240Hz touch sampling rate.":
@@ -254,8 +256,6 @@ export const text: PhoneTextAr = {
     "مستخدمو الهواتف الذكية لأول مرة",
   "Students on a strict budget":
     "الطلاب بميزانية محدودة",
-  "Casual gamers on a strict budget":
-    "لاعبو الألعاب غير الاحترافية بميزانية محدودة",
   "Seniors who want simple reliability":
     "كبار السن الذين يريدون موثوقية بسيطة",
   "You take photos seriously":

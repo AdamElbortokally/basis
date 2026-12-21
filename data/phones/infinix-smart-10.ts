@@ -12,11 +12,12 @@ const phone: PhoneData = {
     weight: "187 g",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
+    launchPriceUSD: 79,
+    display: "About $79 (India base model) — converted from ₹6,799, the official India launch price",
     note:
-      "Basis found no official US launch price. Infinix's India launch coverage gives ₹6,799 for the 4GB + 64GB model.",
+      "No US launch. Infinix's India launch press release prices the 4GB + 64GB model at ₹6,799 (25 July 2025). Converted at 86.5097 rupees per US dollar (European Central Bank reference rates, 2025-07-25).",
     sourceId: "infinix-mi-pr",
+    converted: { amount: 6799, currency: "INR", perUSD: 86.5097, asOf: "2025-07-25" },
   },
   regional: {
     us: {
@@ -304,13 +305,13 @@ const phone: PhoneData = {
       note: "Infinix lists 560 nits typical and 700 nits HBM but no peak-brightness figure.",
     },
     "launch-price-usd": {
-      value: "No US launch price",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis found no official US listing or an Infinix page with a US launch price; Infinix's India launch price was ₹6,799.",
+      value: "About $79 (India base model, converted from ₹6,799)",
+      measure: 79,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "infinix-mi-pr",
+      date: "2025-07-25",
+      note: "No US launch. Converted from the official India launch price at 86.5097 rupees per US dollar (European Central Bank reference rates, 2025-07-25).",
     },
   },
   useCases: {
