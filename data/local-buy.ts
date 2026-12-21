@@ -180,14 +180,14 @@ export const LOCAL_BUY: Record<
     },
   },
   // Batch B4 (2026-12-21): the brands' Saudi spec pages ("RAM & ROM", "Card Slot"/"SIM", "eSIM", "In the Box").
-  // The pages list the charger without a wattage. eSIM is left out where the page is silent. realme's Egypt page
+  // Charger wattage is from each vivo page's FlashCharge footnote on its standard charger; realme's page gives none. eSIM is left out where the page is silent. realme's Egypt page
   // mixes regions (it lists a Europe-only eSIM line), so Egypt stays pending.
   "vivo-x300-pro": {
     sa: {
       variants: { value: ["512 GB / 16 GB"], url: "https://www.vivo.com/sa/en/products/param/x300-pro", checked: "2026-12-21" },
       simSlots: { value: 2, url: "https://www.vivo.com/sa/en/products/param/x300-pro", checked: "2026-12-21" },
       esim: { value: true, url: "https://www.vivo.com/sa/en/products/param/x300-pro", checked: "2026-12-21" },
-      charger: { value: { included: true }, url: "https://www.vivo.com/sa/en/products/param/x300-pro", checked: "2026-12-21" },
+      charger: { value: { included: true, watts: 90 }, url: "https://www.vivo.com/sa/en/products/param/x300-pro", checked: "2026-12-21" },
       cable: { value: true, url: "https://www.vivo.com/sa/en/products/param/x300-pro", checked: "2026-12-21" },
     },
   },
@@ -195,7 +195,7 @@ export const LOCAL_BUY: Record<
     sa: {
       variants: { value: ["256 GB / 12 GB", "512 GB / 12 GB"], url: "https://www.vivo.com/sa/en/products/param/x300-fe", checked: "2026-12-21" },
       simSlots: { value: 2, url: "https://www.vivo.com/sa/en/products/param/x300-fe", checked: "2026-12-21" },
-      charger: { value: { included: true }, url: "https://www.vivo.com/sa/en/products/param/x300-fe", checked: "2026-12-21" },
+      charger: { value: { included: true, watts: 90 }, url: "https://www.vivo.com/sa/en/products/param/x300-fe", checked: "2026-12-21" },
       cable: { value: true, url: "https://www.vivo.com/sa/en/products/param/x300-fe", checked: "2026-12-21" },
     },
   },
@@ -204,7 +204,7 @@ export const LOCAL_BUY: Record<
       variants: { value: ["512 GB / 16 GB"], url: "https://www.vivo.com/sa/en/products/param/x300-ultra", checked: "2026-12-21" },
       simSlots: { value: 2, url: "https://www.vivo.com/sa/en/products/param/x300-ultra", checked: "2026-12-21" },
       esim: { value: true, url: "https://www.vivo.com/sa/en/products/param/x300-ultra", checked: "2026-12-21" },
-      charger: { value: { included: true }, url: "https://www.vivo.com/sa/en/products/param/x300-ultra", checked: "2026-12-21" },
+      charger: { value: { included: true, watts: 100 }, url: "https://www.vivo.com/sa/en/products/param/x300-ultra", checked: "2026-12-21" },
       cable: { value: true, url: "https://www.vivo.com/sa/en/products/param/x300-ultra", checked: "2026-12-21" },
     },
   },
@@ -212,7 +212,7 @@ export const LOCAL_BUY: Record<
     sa: {
       variants: { value: ["512 GB / 12 GB"], url: "https://www.vivo.com/sa/en/products/param/x500-pro-max", checked: "2026-12-21" },
       simSlots: { value: 2, url: "https://www.vivo.com/sa/en/products/param/x500-pro-max", checked: "2026-12-21" },
-      charger: { value: { included: true }, url: "https://www.vivo.com/sa/en/products/param/x500-pro-max", checked: "2026-12-21" },
+      charger: { value: { included: true, watts: 90 }, url: "https://www.vivo.com/sa/en/products/param/x500-pro-max", checked: "2026-12-21" },
       cable: { value: true, url: "https://www.vivo.com/sa/en/products/param/x500-pro-max", checked: "2026-12-21" },
     },
   },
@@ -221,7 +221,7 @@ export const LOCAL_BUY: Record<
       variants: { value: ["256 GB / 8 GB", "512 GB / 8 GB"], url: "https://www.vivo.com/sa/en/products/param/v80", checked: "2026-12-21" },
       simSlots: { value: 2, url: "https://www.vivo.com/sa/en/products/param/v80", checked: "2026-12-21" },
       esim: { value: true, url: "https://www.vivo.com/sa/en/products/param/v80", checked: "2026-12-21" },
-      charger: { value: { included: true }, url: "https://www.vivo.com/sa/en/products/param/v80", checked: "2026-12-21" },
+      charger: { value: { included: true, watts: 90 }, url: "https://www.vivo.com/sa/en/products/param/v80", checked: "2026-12-21" },
       cable: { value: true, url: "https://www.vivo.com/sa/en/products/param/v80", checked: "2026-12-21" },
     },
   },
@@ -229,7 +229,7 @@ export const LOCAL_BUY: Record<
     sa: {
       variants: { value: ["256 GB / 12 GB"], url: "https://www.vivo.com/sa/en/products/param/x500", checked: "2026-12-21" },
       simSlots: { value: 2, url: "https://www.vivo.com/sa/en/products/param/x500", checked: "2026-12-21" },
-      charger: { value: { included: true }, url: "https://www.vivo.com/sa/en/products/param/x500", checked: "2026-12-21" },
+      charger: { value: { included: true, watts: 90 }, url: "https://www.vivo.com/sa/en/products/param/x500", checked: "2026-12-21" },
       cable: { value: true, url: "https://www.vivo.com/sa/en/products/param/x500", checked: "2026-12-21" },
     },
   },
@@ -237,7 +237,7 @@ export const LOCAL_BUY: Record<
     sa: {
       variants: { value: ["128 GB / 8 GB", "256 GB / 8 GB"], url: "https://www.vivo.com/sa/en/products/param/v80-lite-5g", checked: "2026-12-21" },
       simSlots: { value: 2, url: "https://www.vivo.com/sa/en/products/param/v80-lite-5g", checked: "2026-12-21" },
-      charger: { value: { included: true }, url: "https://www.vivo.com/sa/en/products/param/v80-lite-5g", checked: "2026-12-21" },
+      charger: { value: { included: true, watts: 44 }, url: "https://www.vivo.com/sa/en/products/param/v80-lite-5g", checked: "2026-12-21" },
       cable: { value: true, url: "https://www.vivo.com/sa/en/products/param/v80-lite-5g", checked: "2026-12-21" },
     },
   },
