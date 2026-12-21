@@ -109,6 +109,10 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
     eg: official("https://www.realme.com/eg/realme-16-pro-plus-5g", D, "Product page on realme Egypt with a Buy now button."),
     sa: official("https://www.realme.com/sa-en/realme-16-pro-plus-5g", D, "Product page on realme Saudi Arabia with a Buy Now button."),
   },
+  // Batch B6 (2026-12-20)
+  "redmi-15c": {
+    sa: official("https://www.mi.com/sa-en/product/redmi-15c/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button."),
+  },
   // Batch B3 (2026-12-16): product/spec pages opened on the brands' own country sites.
   "honor-magic8-pro": {
     eg: official("https://www.honor.com/eg/phones/honor-magic8-pro/spec/", B3, "Spec page on the official Honor Egypt site; the Egypt phone listing links to it."),
