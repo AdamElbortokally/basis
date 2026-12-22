@@ -557,8 +557,12 @@ th{font-weight:500}
 .card-dense .cd-areas li span,.score>span,.score small,.score em,.tags li,.pick-badge,.tie-badge,.hero .brand,.best-meta,.pstrip-areas span,.pstrip-jump a,.mono-label,.detail-label,.result-label,.score-history-h,.features-group-head h2{font-family:var(--sans)}
 
 /* Library card: Save sits on the evidence line at the foot, never over the phone's name. */
-.card-dense .cd-foot{--save-w:80px;min-height:56px;padding-inline-end:var(--save-w);align-content:center}
+.card-dense .cd-foot{--save-w:88px;min-height:56px;padding-inline-end:var(--save-w);align-content:center}
 .shortlist-slot:has(>.card-dense)>.shortlist-btn-wrap.is-card{inset-block:auto 8px;inset-inline-end:12px}
+/* "Shortlist full" is a wider button, and its explanation gets its own lines under the evidence, so neither covers anything. */
+.shortlist-slot:has(.shortlist-btn[aria-disabled=true]) .cd-foot{--save-w:120px}
+.shortlist-slot:has(.shortlist-note) .cd-foot{padding-bottom:48px}
+.shortlist-slot:has(>.card-dense) .shortlist-note{min-height:40px;line-height:1.5;text-align:end}
 .card-dense .cd-areas{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}
 .card-dense .cd-areas li span{font-weight:500}
 /* Phone page actions: Save, Share and Follow on one line. */
