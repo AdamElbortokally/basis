@@ -15,7 +15,7 @@ export function FindMyPhoneView({ locale }: { locale: Locale }) {
       <BreadcrumbLd locale={locale} trail={["/find-my-phone/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Find my phone")}</p>
-        <h1>{t(locale, "Start with what you'll actually do.")}</h1>
+        <h1>{t(locale, "Start with what you'll actually do")}</h1>
         <p className="lede">
           {t(
             locale,
@@ -54,7 +54,7 @@ export function FindMyPhoneView({ locale }: { locale: Locale }) {
         <div className="split">
           <div>
             <p className="eyebrow">{t(locale, "What each priority uses")}</p>
-            <h2 id="prio-title">{t(locale, "No black boxes.")}</h2>
+            <h2 id="prio-title">{t(locale, "No black boxes")}</h2>
           </div>
           <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Factors behind each priority")}>
             <table className="prio-table">

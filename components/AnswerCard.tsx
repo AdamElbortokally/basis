@@ -92,7 +92,7 @@ export function AnswerCard({
       <div className="need-answer" aria-live="polite">
         <article className="need-best">
           <p className="result-label">{t(locale, "Your fit")}</p>
-          <h3>{t(locale, "Tell Basis what matters to you.")}</h3>
+          <h3>{t(locale, "Tell Basis what matters to you")}</h3>
           <p>{t(locale, "Describe it above, or open “Adjust priorities yourself”. The answer updates as you go.")}</p>
         </article>
       </div>
@@ -104,7 +104,7 @@ export function AnswerCard({
         <article className="need-best">
           <FilterChips filters={filters} onChange={onFiltersChange} />
           <p className="result-label">{t(locale, "Not measured yet")}</p>
-          <h3>{t(locale, "Basis can't rank phones for {areas} yet.", { areas: list(locale, result.unscored.map((id) => groupName(locale, id))) })}</h3>
+          <h3>{t(locale, "Basis can't rank phones for {areas} yet", { areas: list(locale, result.unscored.map((id) => groupName(locale, id))) })}</h3>
           <p>
             {t(
               locale,
@@ -238,7 +238,7 @@ export function AnswerCard({
         <article className="need-best">
           <FilterChips filters={filters} onChange={onFiltersChange} />
           <p className="result-label">{t(locale, "No exact match")}</p>
-          <h3>{t(locale, "Nothing on Basis fits all of that yet.")}</h3>
+          <h3>{t(locale, "Nothing on Basis fits all of that yet")}</h3>
           {closest.length ? (
             <p>
               {t(locale, "Closest if you can stretch the budget:")}{" "}

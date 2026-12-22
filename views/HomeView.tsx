@@ -69,7 +69,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <section className="basis-moment section-shell" aria-labelledby="method-title">
         <div data-rv>
           <p className="eyebrow">{t(locale, "The Basis method")}</p>
-          <h2 id="method-title">{t(locale, "Every claim follows the same chain.")}</h2>
+          <h2 id="method-title">{t(locale, "Every claim follows the same chain")}</h2>
         </div>
         <ol className="hero-chain">
           {CHAIN.map(([b, s]) => (
@@ -100,7 +100,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <section className="section section-shell" aria-labelledby="tools-title">
         <div className="section-heading is-compact" data-rv>
           <p className="eyebrow">{t(locale, "Ways to decide")}</p>
-          <h2 id="tools-title">{t(locale, "Tools that start from you, not the spec sheet.")}</h2>
+          <h2 id="tools-title">{t(locale, "Tools that start from you, not the spec sheet")}</h2>
         </div>
         <div className="tools-grid">
           {TOOLS.map(([path, title, text]) => (
@@ -115,7 +115,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <section className="section section-shell" aria-labelledby="featured-title">
         <div className="section-heading is-compact" data-rv>
           <p className="eyebrow">{t(locale, "Featured phones")}</p>
-          <h2 id="featured-title">{t(locale, "Read a phone in two minutes.")}</h2>
+          <h2 id="featured-title">{t(locale, "Read a phone in two minutes")}</h2>
           <p>{t(locale, "The verdict up top for buyers. The factors, sources and formulas underneath for anyone who wants to check the work.")}</p>
         </div>
         <div className="feature-row">
@@ -136,7 +136,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             <div>
               <p className="eyebrow">{t(locale, "Ask Basis")}</p>
               <h2 id="ask-title" className="ask-title">
-                {t(locale, "Or just ask.")}
+                {t(locale, "Or just ask")}
               </h2>
               <p className="lede-muted">
                 {t(
@@ -159,7 +159,7 @@ export function HomeView({ locale }: { locale: Locale }) {
         <div className="matcher-inner section-shell">
           <div className="matcher-intro">
             <p className="eyebrow">{t(locale, "Find my phone")}</p>
-            <h2 id="matcher-title">{t(locale, "Start with what you'll actually do.")}</h2>
+            <h2 id="matcher-title">{t(locale, "Start with what you'll actually do")}</h2>
             <p>
               {t(
                 locale,
@@ -181,7 +181,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       <section className="methodology" aria-labelledby="methodology-title">
         <div className="section-shell">
           <p className="eyebrow">{t(locale, "Methodology")}</p>
-          <h2 id="methodology-title">{t(locale, "Scores should be inspectable.")}</h2>
+          <h2 id="methodology-title">{t(locale, "Scores should be inspectable")}</h2>
           <div className="method-grid">
             {METHOD.map(([b, p]) => (
               <article key={b}>

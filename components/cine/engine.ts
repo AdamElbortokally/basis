@@ -9,16 +9,15 @@
 // Performance (measured on a 10-core Mac at 1710x981, retina: 23 fps before, a steady 60 after):
 //   - no multisampled render targets. A 4x half-float target at retina size was the whole problem; edges are smoothed
 //     by an FXAA pass at the end instead, and the screen buffer itself is not multisampled when the composer is used;
-//   - the pixel ratio is capped at 2 (1.75 on touch screens), the far plane sits just past where the fog is solid,
-//     and particles near the lens are clamped so a speck cannot grow into a huge additive quad;
+//   - the pixel ratio is capped at 2 (1.75 on touch screens), the far plane sits just past where the fog is solid;
 //   - shaders and textures are warmed up once at start instead of stuttering when each scene first appears;
 //   - easing is in milliseconds, not per frame, so motion feels the same at any frame rate; drawing is capped (~60/s on a 120 Hz screen);
 //   - scroll geometry is measured on resize, not on every scroll event;
-//   - on a device that can't keep up it steps down: resolution first, then bloom, then particles and grid, then 30 fps.
+//   - on a device that can't keep up it steps down: resolution first, then bloom, then 30 fps.
 //
 // Themes: the stage has three palettes (light = Paper, dark, navy; PAL below, the one place they are defined). The active one
 // follows <html data-theme>, which the early script in <head> sets before paint and the theme dots / system scheme change later.
-// A change is tweened over ~400 ms by swapping uniforms (fog, lights, particles, grid, bloom, grade) on the existing scene; only
+// A change is tweened over ~400 ms by swapping uniforms (fog, lights, bloom, grade) on the existing scene; only
 // the few themed canvas textures (cards, lock screen, labels) are redrawn, one per frame. The CSS side is the block at the end of app/themes.css.
 // Light has no bloom, no additive glow (soft contact shadows instead), and the grade's filmic curve is bypassed (uTone 0) so the
 // stage background equals the page's paper exactly.
@@ -240,10 +239,8 @@ export async function startStage(root: HTMLElement, cfg: StageConfig): Promise<(
     (nav.hardwareConcurrency && nav.hardwareConcurrency <= 4) ||
     (nav.connection && nav.connection.saveData);
   const tier = 2;
-  const FULL = { dpr: coarse ? 1.75 : 2, particles: coarse ? 900 : 1600, grid: true, tex: 1.5, seg: 24 };
-  const QT = [null, null, FULL];
-  /* Fewer particles only on devices that look low-powered; everything else is the same everywhere. */
-  const Q = { ...FULL, particles: lowEnd ? Math.round(FULL.particles / 2) : FULL.particles };
+  const FULL = { dpr: coarse ? 1.75 : 2, tex: 1.5, seg: 24 };
+  const Q = FULL;
   const HI = 2;
   /* The most pixels one frame may fill at the start. A retina desktop would otherwise draw about 6.7 million
      (twice the width, twice the height), which a laptop GPU cannot repeat sixty times a second with the post effects. */
@@ -277,24 +274,24 @@ export async function startStage(root: HTMLElement, cfg: StageConfig): Promise<(
   const SAGE = 0xa8c9a0,
     AMBER = 0xf2b36b;
   /* ---------- palettes (num = tweened numbers, col = tweened colours, ui = colours baked into canvas textures) ---------- */
-  const NUM_DARK = { fogNear: 12, fogFar: 46, gridO: 0.13, keyI: 0.9, hemiI: 0.35, rimI: 0.5, fillI: 0.35, dustGlowO: 0.5, dustInkO: 0, dustAmberO: 0, halo: 1, poolGlow: 1, poolShadow: 0, bloom: 0.32, exp: 1, tone: 1, vig: 0.5, grain: 0.03, glassO: 0.12, streak: 0.16, lineK: 1 };
-  const COL_DARK = { bg: 0x0a100e, sage: 0xa8c9a0, amber: 0xf2b36b, grid: 0xa8c9a0, key: 0xfff1dc, hemiSky: 0xcfe8d0, hemiGround: 0x0a100e, rim: 0xf2b36b, fill: 0xa8c9a0, dustGlow: 0xa8c9a0, dustInk: 0x2d5f4b, dustAmber: 0xb4690f, plate: 0x14201b, frame: 0x9fb4a6, glass: 0xd6eadb, shadow: 0x0a100e };
+  const NUM_DARK = { fogNear: 12, fogFar: 46, keyI: 0.9, hemiI: 0.35, rimI: 0.5, fillI: 0.35, halo: 1, poolGlow: 1, poolShadow: 0, bloom: 0.32, exp: 1, tone: 1, vig: 0.5, grain: 0.03, glassO: 0.12, streak: 0.16, lineK: 1 };
+  const COL_DARK = { bg: 0x0a100e, sage: 0xa8c9a0, amber: 0xf2b36b, key: 0xfff1dc, hemiSky: 0xcfe8d0, hemiGround: 0x0a100e, rim: 0xf2b36b, fill: 0xa8c9a0, plate: 0x14201b, frame: 0x9fb4a6, glass: 0xd6eadb, shadow: 0x0a100e };
   const UI_DARK = { card: "rgba(12,22,18,.97)", edge1: "rgba(168,201,160,.6)", edge2: "rgba(242,179,107,.7)", mono: "#93a39a", head1: "#a8c9a0", head2: "#f2b36b", desc: "#c8d3ca", label: "#e8eee3", s0: "#1d3a31", s1: "#0f1f1a", s2: "#1a1610", glow: "rgba(242,179,107,.55)", lockSub: "#a8c9a0", ringEnd: "#0a100e" };
   const PAL = {
     dark: { light: false, env: "dark", num: NUM_DARK, col: COL_DARK, ui: UI_DARK },
     navy: {
       light: false,
       env: "navy",
-      num: { ...NUM_DARK, dustGlowO: 0.55 },
-      col: { ...COL_DARK, bg: 0x08111f, sage: 0x9ccbf0, amber: 0xf4b872, grid: 0x9ccbf0, key: 0xeaf2ff, hemiSky: 0xbcd8f5, hemiGround: 0x08111f, rim: 0xf4b872, fill: 0x9ccbf0, dustGlow: 0x9ccbf0, plate: 0x101d30, frame: 0x9fb0c4, glass: 0xcfe2f5, shadow: 0x08111f },
+      num: NUM_DARK,
+      col: { ...COL_DARK, bg: 0x08111f, sage: 0x9ccbf0, amber: 0xf4b872, key: 0xeaf2ff, hemiSky: 0xbcd8f5, hemiGround: 0x08111f, rim: 0xf4b872, fill: 0x9ccbf0, plate: 0x101d30, frame: 0x9fb0c4, glass: 0xcfe2f5, shadow: 0x08111f },
       ui: { ...UI_DARK, card: "rgba(9,19,36,.97)", edge1: "rgba(156,203,240,.6)", edge2: "rgba(244,184,114,.7)", mono: "#8fa3bb", head1: "#9ccbf0", head2: "#f4b872", desc: "#c3d0e0", label: "#e6edf6", s0: "#1b3556", s1: "#0d1b30", s2: "#1a1a22", glow: "rgba(244,184,114,.5)", lockSub: "#9ccbf0", ringEnd: "#08111f" },
     },
-    /* Paper: pale fog equal to the page, deep green and amber edges, ink dust, contact shadows instead of glow, no bloom */
+    /* Paper: pale fog equal to the page, deep green and amber edges, contact shadows instead of glow, no bloom */
     light: {
       light: true,
       env: "light",
-      num: { fogNear: 12, fogFar: 44, gridO: 0.3, keyI: 0.5, hemiI: 0.3, rimI: 0.2, fillI: 0.15, dustGlowO: 0, dustInkO: 0.5, dustAmberO: 0.55, halo: 0, poolGlow: 0, poolShadow: 1, bloom: 0, exp: 1, tone: 0, vig: 1, grain: 0.018, glassO: 0.2, streak: 0, lineK: 1.15 },
-      col: { bg: 0xf5f3ed, sage: 0x184b3a, amber: 0xb4690f, grid: 0x7d8f84, key: 0xfff6ea, hemiSky: 0xffffff, hemiGround: 0xc7cfc3, rim: 0xf2b36b, fill: 0x9fb8a8, dustGlow: 0xa8c9a0, dustInk: 0x2d5f4b, dustAmber: 0xb4690f, plate: 0xdfe6dc, frame: 0x6f857a, glass: 0x9bb5a6, shadow: 0x184b3a },
+      num: { fogNear: 12, fogFar: 44, keyI: 0.5, hemiI: 0.3, rimI: 0.2, fillI: 0.15, halo: 0, poolGlow: 0, poolShadow: 1, bloom: 0, exp: 1, tone: 0, vig: 1, grain: 0.018, glassO: 0.2, streak: 0, lineK: 1.15 },
+      col: { bg: 0xf5f3ed, sage: 0x184b3a, amber: 0xb4690f, key: 0xfff6ea, hemiSky: 0xffffff, hemiGround: 0xc7cfc3, rim: 0xf2b36b, fill: 0x9fb8a8, plate: 0xdfe6dc, frame: 0x6f857a, glass: 0x9bb5a6, shadow: 0x184b3a },
       ui: { card: "rgba(253,252,248,.98)", edge1: "rgba(24,75,58,.55)", edge2: "rgba(154,82,0,.75)", mono: "#55645b", head1: "#184b3a", head2: "#9a5200", desc: "#2c3a33", label: "#14231d", s0: "#2e6b55", s1: "#184b3a", s2: "#3a2a14", glow: "rgba(242,179,107,.6)", lockSub: "#cfe8d0", ringEnd: "#0f2a21" },
     },
   };
@@ -463,56 +460,6 @@ export async function startStage(root: HTMLElement, cfg: StageConfig): Promise<(
     stTunnel = stage(-40),
     stBars = stage(-130),
     stRing = stage(-170);
-
-  /* depth cues: dust (additive glow on the dark themes, fine ink and amber specks on Paper) and the floor grid */
-  let particles = null,
-    grid = null,
-    dustGlow = null,
-    dustInk = null,
-    dustAmber = null;
-  (function () {
-    const n = QT[2].particles;
-    const dc = document.createElement("canvas");
-    dc.width = dc.height = 64;
-    const dx = dc.getContext("2d");
-    const dg = dx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    dg.addColorStop(0, "rgba(255,255,255,1)");
-    dg.addColorStop(0.4, "rgba(255,255,255,.35)");
-    dg.addColorStop(1, "rgba(255,255,255,0)");
-    dx.fillStyle = dg;
-    dx.fillRect(0, 0, 64, 64);
-    const dmap = new THREE.CanvasTexture(dc);
-    function mk(count, blending, size) {
-      const pos = new Float32Array(count * 3);
-      for (let i = 0; i < count; i++) {
-        pos[i * 3] = (Math.random() - 0.5) * 34;
-        pos[i * 3 + 1] = (Math.random() - 0.5) * 18;
-        pos[i * 3 + 2] = 18 - Math.random() * 230;
-      }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      g.setDrawRange(0, Math.min(count, Math.round((Q.particles * count) / Math.max(1, n))));
-      const pmat = new THREE.PointsMaterial({ map: dmap, color: SAGE, size: size, transparent: true, opacity: 0.5, depthWrite: false, blending: blending, sizeAttenuation: true });
-      /* the camera flies through the field, and a speck right at the lens would otherwise grow to cover a large part of the screen */
-      pmat.onBeforeCompile = (sh) => {
-        sh.vertexShader = sh.vertexShader.replace("#include <fog_vertex>", "#include <fog_vertex>\n  gl_PointSize = min(gl_PointSize, 40.0);");
-      };
-      return new THREE.Points(g, pmat);
-    }
-    dustGlow = mk(n, THREE.AdditiveBlending, 0.17);
-    dustInk = mk(n, THREE.NormalBlending, 0.12);
-    dustAmber = mk(Math.round(n * 0.18), THREE.NormalBlending, 0.14);
-    particles = new THREE.Group();
-    particles.add(dustGlow, dustInk, dustAmber);
-    particles.visible = Q.particles > 0;
-    scene.add(particles);
-    grid = new THREE.GridHelper(400, 200, 0xffffff, 0xffffff);
-    grid.position.set(0, -3.1, -110);
-    grid.material.transparent = true;
-    grid.material.opacity = 0.13;
-    grid.visible = Q.grid;
-    scene.add(grid);
-  })();
 
   await breathe();
   /* ===== phone ===== */
@@ -1241,18 +1188,6 @@ export async function startStage(root: HTMLElement, cfg: StageConfig): Promise<(
     scene.fog.color.copy(c.bg);
     scene.fog.near = n.fogNear;
     scene.fog.far = n.fogFar;
-    /* the grid's vertex colours are white, so the material colour is the line colour */
-    grid.material.color.copy(c.grid);
-    grid.material.opacity = n.gridO;
-    [
-      [dustGlow, "dustGlow", n.dustGlowO],
-      [dustInk, "dustInk", n.dustInkO],
-      [dustAmber, "dustAmber", n.dustAmberO],
-    ].forEach(function (d) {
-      d[0].material.color.copy(c[d[1]]);
-      d[0].material.opacity = d[2];
-      d[0].visible = d[2] > 0.01;
-    });
     key.color.copy(c.key);
     key.intensity = n.keyI;
     hemi.color.copy(c.hemiSky);
@@ -1337,12 +1272,10 @@ export async function startStage(root: HTMLElement, cfg: StageConfig): Promise<(
   cleanups.push(() => mq.removeEventListener("change", onScheme));
 
   /* ---------- effects state (once resolution has bottomed out, the automatic step-down can switch heavy extras off) ---------- */
-  const degraded = { bloom: false, particles: false };
+  const degraded = { bloom: false };
   function applyQuality() {
     dprNow = targetDpr();
     resizeBuffers();
-    particles.visible = Q.particles > 0 && !degraded.particles;
-    grid.visible = Q.grid && !degraded.particles;
     useComposer = !!composer;
     syncPost();
     refreshTone();
@@ -1372,7 +1305,7 @@ export async function startStage(root: HTMLElement, cfg: StageConfig): Promise<(
     upgrades = 0,
     locked = false;
   /* Resolution is the first thing to give: it is the cost that scales with the screen, and a slightly softer picture
-     is far less noticeable than stutter. Only when it has reached its floor do the extras (bloom, particles) go. */
+     is far less noticeable than stutter. Only when it has reached its floor does bloom go. */
   function downgrade(now) {
     if (upgrades > 0 && now - lastStep < 20000) locked = true; /* it went back up and could not hold: stay down */
     lastStep = now;
@@ -1383,10 +1316,6 @@ export async function startStage(root: HTMLElement, cfg: StageConfig): Promise<(
     } else if (bloom && bloom.enabled) {
       degraded.bloom = true;
       syncPost();
-    } else if (particles.visible || grid.visible) {
-      particles.visible = false;
-      grid.visible = false;
-      degraded.particles = true;
     }
   }
   /* When the device has been idle for a while, win back a step of sharpness (a few times at most, never if it did not hold). */

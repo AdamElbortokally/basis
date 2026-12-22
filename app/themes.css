@@ -18,7 +18,7 @@
   --amber:#9a5200;--amber-fill:#f2b36b;--on-amber:#1d1305;--amber-soft:color-mix(in srgb,#f2b36b 24%,var(--paper,#f5f3ed));
   --mono:var(--cn-mono),ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --evidence-solid:var(--green);--evidence-hatch:color-mix(in srgb,var(--green) 62%,transparent);
-  --radius:10px;--radius-sm:6px;--radius-pill:999px;
+  --radius:10px;--radius-sm:6px;--radius-pill:8px;
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:72px;--space-9:104px;
   --shadow-1:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(32,36,31,.06),0 6px 18px -8px rgba(32,36,31,.14);
   --shadow-2:0 10px 30px -10px rgba(32,36,31,.28);
@@ -119,7 +119,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 :root:not([data-theme="light"])[data-theme] .device .ph{box-shadow:10px 15px 0 rgba(0,0,0,.28)}
 
 /* Theme switch (header) */
-.header-tools{display:flex;align-items:center;gap:18px}
+.header-tools{display:flex;align-items:center;gap:16px}
 .theme-switch{display:flex;gap:6px}
 .swatch{width:24px;height:24px;padding:0;border-radius:50%;border:1px solid var(--line-strong);cursor:pointer;position:relative}
 .swatch::after{content:"";position:absolute;inset:6px;border-radius:50%}
@@ -131,11 +131,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--green)}
 .swatch:hover{border-color:var(--green)}
 .swatch:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-@media(max-width:760px){.header-tools{gap:14px}}
+@media(max-width:760px){.header-tools{gap:16px}}
 /* Phones: the language link, country picker, four theme dots and menu button must fit beside the logo (they
    overflowed the screen by about 65px at 375px wide, pushing the menu button off the edge). */
 @media(max-width:480px){
-  .site-header{padding:0 14px}
+  .site-header{padding:0 16px}
   .header-tools{gap:6px;min-width:0}
   .theme-switch{gap:4px}
   .swatch{width:20px;height:20px}
@@ -147,7 +147,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 }
 @media(max-width:380px){
   .header-tools{gap:4px}
-  .lang-switch{padding:3px 7px;font-size:12px}
+  .lang-switch{padding:3px 8px;font-size:12px}
   .swatch{width:18px;height:18px}
   .swatch::after{inset:4px}
   .theme-switch{gap:3px}
@@ -165,21 +165,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .best-leaders dt,.region-grid dt,.spec-group td,.cq .kicker,.cq ol li b,.glossary-list p b,
 .q .winner,.hero .brand,.device-label,.tr-head span,.score-history-h{font-family:var(--mono);font-weight:500}
 /* p.detail-label: a container rule such as .value-grid p{font-size:15px} must not turn a data label into a headline */
-.detail-label,.result-label,p.detail-label,p.result-label{font-size:var(--fs-label);letter-spacing:.14em;margin-bottom:var(--space-3)}
-/* Section kickers are not data, so they are not mono capitals: a quiet sentence-case line above the heading.
-   (The home page keeps its mono section numbers, .home-site .eyebrow::before.) Author them in sentence case. */
+.detail-label,.result-label,p.detail-label,p.result-label{font-size:var(--fs-label);letter-spacing:0;margin-bottom:var(--space-3)}
+/* Section kickers are not data, so they are not mono capitals: a quiet sentence-case line above the heading. Author them in sentence case. */
 .eyebrow,.section-kicker,.kicker{font:600 var(--fs-small)/1.3 var(--sans);letter-spacing:0;text-transform:none;margin-bottom:var(--space-3)}
 /* Form labels name a control: sentence case, sans */
 .filters label,.compare-picker label{font:600 13px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--body2)}
-.hero .brand{margin:0 0 var(--space-2);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
-.score>span,.score small,.score em,.use-index em,.use-index small{letter-spacing:.06em}
+.hero .brand{margin:0 0 var(--space-2);font-size:12px;letter-spacing:0;text-transform:none;color:var(--green)}
+.score>span,.score small,.score em,.use-index em,.use-index small{letter-spacing:0}
 /* Sentences are never mono: the meta line and notes are sans with tabular figures; only the ranked-list meta stays mono */
-.best-meta{font-family:var(--mono);font-size:var(--fs-fine);letter-spacing:.02em}
+.best-meta{font-family:var(--mono);font-size:var(--fs-fine);letter-spacing:0}
 .hero .meta,.count,.updated{font-family:var(--sans);font-size:13px;letter-spacing:0;font-variant-numeric:tabular-nums}
 .hero .meta{font-size:var(--fs-small);color:var(--body2);margin:var(--space-3) 0 0}
 .hero .meta .price-view{color:var(--ink);font-weight:500}
 .updated{margin:var(--space-3) 0 0}
-.meter{font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+.meter{font-family:var(--mono);font-size:12px;letter-spacing:0}
 [dir="rtl"] .meter,[dir="rtl"] .hero .meta,[dir="rtl"] .updated,[dir="rtl"] .best-meta,[dir="rtl"] .count{letter-spacing:0}
 
 /* --- Confident, shorter headlines so the first screen shows content at laptop height ------------------ */
@@ -231,7 +230,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .score-grid .score strong{font-size:clamp(28px,2.6vw,34px)}
 .score strong{font-variant-numeric:tabular-nums}
 .choose article,.calc{background:var(--surface-2);border:0;box-shadow:none}
-.tags li{font-family:var(--mono);font-size:12px;letter-spacing:.04em;border-radius:var(--radius-pill);padding:4px 11px}
+.tags li{font-family:var(--mono);font-size:12px;letter-spacing:0;border-radius:var(--radius-pill);padding:4px 12px}
 .tags li:not(:first-child){background:var(--surface-raise);border-color:var(--hairline)}
 .tags li:first-child{border:0;background:none;padding-inline-start:0}
 .tags li:nth-child(2){border-color:var(--amber)}
@@ -240,7 +239,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 @media (prefers-reduced-motion:no-preference){.card,.tool,.runners a{transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}}
 .basis-moment,.score-strip,.section{border-top-color:var(--hairline)}
 .methodology{background:linear-gradient(180deg,var(--panel-2),color-mix(in srgb,var(--panel-2) 80%,var(--paper)));border-top:1px solid var(--hairline)}
-.btn{border-radius:var(--radius-pill);padding:12px 22px}
+.btn{border-radius:var(--radius-pill);padding:12px 24px}
 /* Form controls: one corner radius (buttons are pills, fields are softly squared), 16px text so phones don't zoom */
 :is(.filters input,.filters select,.compare-picker select,.need-row input,.budget-row input,.budget-row select,.shortlist-pick select,.translator-input textarea,.advisor-form textarea){border-radius:var(--radius-sm)}
 .budget-row input,.budget-row select{min-height:44px}
@@ -252,9 +251,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 
 /* --- One evidence badge system ------------------------------------------------------------------------ */
 .badge{--hatch:repeating-linear-gradient(135deg,color-mix(in srgb,currentColor 22%,transparent) 0 2px,transparent 2px 5px);
-  display:inline-flex;align-items:center;gap:6px;font:500 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:6px;font:500 12px/1.2 var(--mono);letter-spacing:0;text-transform:none;
   padding:4px 10px 4px 8px;border:1px solid currentColor;border-radius:var(--radius-pill);white-space:nowrap;background:transparent;vertical-align:middle}
-[dir="rtl"] .badge{letter-spacing:0;text-transform:none;font-size:12px;padding:3px 9px}
+[dir="rtl"] .badge{letter-spacing:0;text-transform:none;font-size:12px;padding:3px 8px}
 .badge::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor;border:0;box-sizing:border-box}
 /* Official: solid dot, green outline */
 .badge.official{color:var(--green)}
@@ -301,19 +300,19 @@ html:not(.js) .pstrip{display:none}
 .pstrip-in{max-width:1240px;margin:auto;padding:var(--space-2) 32px 0;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;column-gap:var(--space-5);align-items:center}
 .pstrip-id{display:flex;align-items:baseline;gap:var(--space-3);min-width:0}
 .pstrip-name{font:500 clamp(17px,1.6vw,21px)/1.15 var(--serif);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pstrip-overall{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pstrip-overall{font-family:var(--mono);font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);white-space:nowrap}
 .pstrip-overall em{font-style:normal}
 .pstrip-overall strong{font:500 21px/1 var(--serif);letter-spacing:-.03em;color:var(--amber);text-transform:none;margin-inline-start:2px}
 .pstrip-areas{list-style:none;margin:0;padding:0;display:flex;gap:var(--space-4);justify-content:flex-end;min-width:0}
 .pstrip-areas li{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
-.pstrip-areas span{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pstrip-areas span{font:500 12px var(--mono);letter-spacing:0;text-transform:none;color:var(--muted)}
 .pstrip-areas b{font:500 16px var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.pstrip-areas .prov b{color:var(--muted);font-style:italic}
+.pstrip-areas .prov b{color:var(--muted);font-style:normal}
 .pstrip-price{font:500 13px var(--mono);white-space:nowrap}
 .pstrip-price .price-view small{display:none}
 .pstrip-jump{grid-column:1/-1;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:2px -8px 0;padding:0 0 var(--space-2)}
 .pstrip-jump::-webkit-scrollbar{display:none}
-.pstrip-jump a{flex:none;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:7px 11px;border-radius:var(--radius-pill);min-height:30px;display:inline-flex;align-items:center}
+.pstrip-jump a{flex:none;font:500 12px var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);padding:8px 12px;border-radius:var(--radius-pill);min-height:30px;display:inline-flex;align-items:center}
 .pstrip-jump a:hover{color:var(--ink)}
 .pstrip-jump a[aria-current="location"]{color:var(--on-accent);background:var(--green)}
 [dir="rtl"] .pstrip-jump a,[dir="rtl"] .pstrip-areas span,[dir="rtl"] .pstrip-overall{letter-spacing:0;text-transform:none;font-size:12px}
@@ -334,9 +333,9 @@ html:not(.js) .pstrip{display:none}
 }
 /* Header must fit 320px: tighten the tools row (swatches, language, country) on narrow phones */
 @media (max-width:560px){
-  .site-header{padding-inline:14px}
+  .site-header{padding-inline:16px}
   .logo{font-size:24px}
-  .header-tools{gap:7px}
+  .header-tools{gap:8px}
   .lang-switch{font-size:12px;padding:3px 8px}
   .country-switch select{max-width:62px}
   .theme-switch{gap:3px}
@@ -345,7 +344,7 @@ html:not(.js) .pstrip{display:none}
 }
 @media (max-width:360px){
   .logo{font-size:21px}
-  .header-tools{gap:5px}
+  .header-tools{gap:4px}
   .lang-switch{padding:3px 6px}
   .country-switch select{max-width:50px}
   .swatch{width:16px;height:16px}.swatch::after{inset:3px}
@@ -353,15 +352,15 @@ html:not(.js) .pstrip{display:none}
 @media print{.pstrip{display:none}}
 
 /* /features/ page entries (the header's Explore menu styles are at the end of this file) */
-.features-index li small{display:block;font:400 12px var(--mono);letter-spacing:.02em;color:var(--muted)}
-.new-badge{display:inline-block;margin-inline-start:var(--space-2);padding:2px 7px;vertical-align:middle;font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+.features-index li small{display:block;font:400 12px var(--mono);letter-spacing:0;color:var(--muted)}
+.new-badge{display:inline-block;margin-inline-start:var(--space-2);padding:2px 8px;vertical-align:middle;font:500 12px/1.3 var(--mono);letter-spacing:0;text-transform:none;
   color:var(--amber);border:1px solid var(--amber);border-radius:var(--radius-pill)}
 [dir="rtl"] .new-badge,[dir="rtl"] .features-group-head h2{letter-spacing:0;text-transform:none}
 [dir="rtl"] .new-badge{font-size:12px}
 
 /* /features/ : the same registry as a plain page */
 .features-index .features-group{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:var(--space-5);padding:var(--space-6) 0;border-top:1px solid var(--hairline)}
-.features-group-head h2{margin:0 0 var(--space-2);font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
+.features-group-head h2{margin:0 0 var(--space-2);font:500 12px var(--mono);letter-spacing:0;text-transform:none;color:var(--green)}
 .features-group-head p{margin:0;font-size:14px;color:var(--body2)}
 .features-index ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-5) var(--space-6)}
 .features-index li{border-top:1px solid var(--line);padding-top:var(--space-3)}
@@ -370,10 +369,10 @@ html:not(.js) .pstrip{display:none}
 .features-index li p{margin:var(--space-1) 0 var(--space-2);font-size:14px;color:var(--body2)}
 @media (max-width:760px){.features-index .features-group{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}}
 #describe,#value-title,#changed-title,#proof-toggle{scroll-margin-top:calc(68px + var(--strip-h) + 12px)}
-/* ===== Home threshold + depth reveals (CLAUDE.md, "Threshold") =====
+/* ===== Home threshold + fade reveals (CLAUDE.md, "Threshold") =====
    Everything after the 3D tour sits in .home-site. Default state is fully visible; movement starts only when
    components/HomeDepth.tsx adds .rv-ready (never under reduced motion), and html[data-lite="1"] switches it off.
-   Transform and opacity only. Without JavaScript or motion you still get the static seam and glow, nothing hidden. */
+   Opacity only. Without JavaScript or motion you still get the static seam, nothing hidden. */
 .home-site{position:relative;isolation:isolate;overflow-x:clip;--tour-ink:#0a100e}
 .home-site .plane{border-top:0;padding-top:clamp(96px,14vh,140px)}
 
@@ -381,34 +380,19 @@ html:not(.js) .pstrip{display:none}
 .home-site .threshold{position:absolute;inset-inline:0;top:0;height:clamp(120px,18vh,180px);pointer-events:none;z-index:1;
   background:linear-gradient(var(--tour-ink),color-mix(in srgb,var(--tour-ink) 52%,transparent) 38%,color-mix(in srgb,var(--tour-ink) 14%,transparent) 72%,transparent)}
 .home-site .threshold::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;opacity:.55;
-  background:linear-gradient(90deg,transparent,var(--amber-fill) 18%,var(--amber-fill) 82%,transparent);box-shadow:0 0 22px 1px color-mix(in srgb,var(--amber-fill) 45%,transparent)}
-
-/* afterglow: a faint continuation of the tour's atmosphere behind the first sections, gone by the third */
-.home-site::before,.home-site::after{content:"";position:absolute;inset-inline:0;top:0;height:150vh;pointer-events:none;z-index:-1}
-.home-site::before{background:radial-gradient(60% 46% at 72% 4%,color-mix(in srgb,var(--amber-fill) 15%,transparent),transparent 72%),
-  radial-gradient(50% 40% at 18% 0%,color-mix(in srgb,var(--green) 12%,transparent),transparent 74%);
-  -webkit-mask-image:linear-gradient(#000,transparent 92%);mask-image:linear-gradient(#000,transparent 92%)}
-.home-site::after{background-image:linear-gradient(color-mix(in srgb,var(--green) 16%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--green) 12%,transparent) 1px,transparent 1px);
-  background-size:72px 72px;transform-origin:50% 0;transform:perspective(560px) rotateX(58deg);
-  -webkit-mask-image:linear-gradient(#000,transparent 55%);mask-image:linear-gradient(#000,transparent 55%);opacity:.55}
+  background:linear-gradient(90deg,transparent,var(--amber-fill) 18%,var(--amber-fill) 82%,transparent)}
 
 /* home layout helpers (were inline styles in views/HomeView.tsx) */
 .section-heading.is-compact{margin-bottom:var(--space-6)}
 .section-more{margin-top:var(--space-6)}
 .matcher .text-link{color:var(--m-accent);border-color:var(--m-line)}
 
-/* section numbers: mono, amber only on the number */
-.home-site{counter-reset:hs}
-.home-site .eyebrow{counter-increment:hs}
-.home-site .eyebrow::before{content:counter(hs,decimal-leading-zero);font-family:var(--mono);color:var(--amber);margin-inline-end:.9em;letter-spacing:.08em}
-.home-site .matcher .eyebrow::before{color:var(--m-accent)}
-
 /* depth rail: slim progress line along the edge, from "Intro" to "The site". Wide screens, motion allowed only. */
 .depth-rail{display:none}
 @media (min-width:1100px) and (prefers-reduced-motion:no-preference){
   .home-site.rv-ready .depth-rail{display:block;position:fixed;inset-inline-end:14px;top:calc(50% - 17vh);height:34vh;width:1px;z-index:4;pointer-events:none;background:rgba(147,163,154,.32)}
   .depth-rail i{position:absolute;inset:0;background:var(--amber-fill);transform-origin:50% 0;transform:scaleY(0)}
-  .depth-rail .dr-l{position:absolute;inset-inline-end:12px;white-space:nowrap;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .5s ease-out}
+  .depth-rail .dr-l{position:absolute;inset-inline-end:12px;white-space:nowrap;font:500 12px/1 var(--mono);letter-spacing:0;text-transform:none;opacity:0;transition:opacity .5s ease-out}
   .depth-rail .dr-intro{top:0;color:#93a39a}
   .depth-rail .dr-site{top:calc(var(--rail-split,.5) * 100%);color:var(--muted)}
   .depth-rail[data-on="intro"] .dr-intro,.depth-rail[data-on="site"] .dr-site{opacity:1}
@@ -418,25 +402,20 @@ html:not(.js) .pstrip{display:none}
 
 @media (prefers-reduced-motion:no-preference){
   @keyframes hs-horizon{from{opacity:.9}to{opacity:0}}
-  @keyframes hs-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-14vh,0)}}
-  @keyframes hs-grid{from{transform:perspective(560px) rotateX(58deg) translate3d(0,0,0)}to{transform:perspective(560px) rotateX(58deg) translate3d(0,-18vh,0)}}
   @keyframes hs-rail{to{transform:scaleY(1)}}
-  @keyframes rv-in{from{opacity:var(--rv-o,0);transform:perspective(900px) translate3d(0,var(--rv-y,28px),var(--rv-z,-24px)) rotateX(var(--rv-tilt,3.5deg))}to{opacity:1;transform:perspective(900px) translate3d(0,0,0) rotateX(0)}}
+  @keyframes rv-in{from{opacity:var(--rv-o,0)}to{opacity:1}}
 
-  /* stagger by position in the row; every second tile sits a little deeper; the first section is the big "plane" */
+  /* a plain fade: nothing moves or tilts; a small stagger by position in the row */
   .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(2){--rv-i:1}
   .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(3){--rv-i:2}
   .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(4){--rv-i:3}
   .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(5){--rv-i:4}
-  .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(even){--rv-y:40px;--rv-z:-56px;--rv-tilt:5deg}
-  .home-site .plane{--rv-y:56px;--rv-z:-80px;--rv-tilt:8deg;--rv-o:.6;transform-origin:50% 0}
+  .home-site .plane{--rv-o:.6}
 
   @supports (animation-timeline:view()){
     html:not([data-lite="1"]) .home-site.rv-ready .threshold::before{animation:hs-horizon linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
-    html:not([data-lite="1"]) .home-site.rv-ready::before{animation:hs-drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-    html:not([data-lite="1"]) .home-site.rv-ready::after{animation:hs-grid linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
     html:not([data-lite="1"]) .home-site.rv-ready .depth-rail i{animation:hs-rail linear both;animation-timeline:scroll(root)}
-    /* depth reveals: rise, tilt back to flat, fade in, tied to scroll. `backwards` only, so hover transforms still work afterwards */
+    /* reveals: fade in, tied to scroll. `backwards` only, so hover transforms still work afterwards */
     html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="css"] :is([data-rv],.feature-row>*,.tools-grid>*,.hero-chain>li,.method-grid>*){
       animation:rv-in cubic-bezier(.2,.7,.2,1) backwards;animation-duration:1ms;animation-timeline:view();
       animation-range:entry calc(var(--rv-i,0) * 5%) entry calc(52% + var(--rv-i,0) * 5%)}
@@ -444,14 +423,13 @@ html:not(.js) .pstrip{display:none}
   }
   /* fallback (no scroll-driven animations): a class added by IntersectionObserver; hidden only once JS has marked the section ready */
   html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="io"] :is([data-rv],.feature-row>*,.tools-grid>*,.hero-chain>li,.method-grid>*){
-    transition:opacity .6s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0) * 60ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0) * 60ms)}
+    transition:opacity .6s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0) * 60ms)}
   html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="io"] :is([data-rv],.feature-row>*,.tools-grid>*,.hero-chain>li,.method-grid>*):not(.rv-in){
-    opacity:var(--rv-o,0);transform:perspective(900px) translate3d(0,var(--rv-y,28px),var(--rv-z,-24px)) rotateX(var(--rv-tilt,3.5deg))}
+    opacity:var(--rv-o,0)}
   html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="io"] .rv-done{transition:border-color .2s ease,transform .2s ease}
 }
 /* Low-powered devices and reduced motion: the seam and glow stay as static decoration, a little quieter */
-html[data-lite="1"] .home-site::after{opacity:.35}
-@media (prefers-reduced-motion:reduce){.home-site::after{opacity:.35}.home-site .threshold::before{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.home-site .threshold::before{opacity:.4}}
 
 /* the header takes its colour from the theme token even if reference.css loads after this file */
 body .site-header{background:var(--header-bg)}
@@ -487,7 +465,6 @@ body .site-header{background:var(--header-bg)}
 /* the seam on Paper: no dark band; a faint green-grey hairline with a soft shadow falling onto the page, and the amber horizon kept very quiet */
 :root[data-theme="light"] .home-site .threshold{background:linear-gradient(rgba(24,75,58,.055),rgba(24,75,58,.02) 30%,transparent 78%)}
 :root[data-theme="light"] .home-site .threshold::before{opacity:1;height:1px;background:linear-gradient(90deg,transparent,rgba(24,75,58,.32) 12%,rgba(24,75,58,.32) 88%,transparent);box-shadow:0 1px 14px 0 rgba(24,75,58,.10)}
-:root[data-theme="light"] .home-site::before{background:radial-gradient(60% 46% at 72% 4%,color-mix(in srgb,var(--amber-fill) 10%,transparent),transparent 72%),radial-gradient(50% 40% at 18% 0%,color-mix(in srgb,var(--green) 6%,transparent),transparent 74%)}
 @media (prefers-reduced-motion:reduce){:root[data-theme="light"] .home-site .threshold::before{opacity:.8}.cine,.cine *{transition:none!important}}
 
 /* =======================================================================================   Side menu (components/SideNav.tsx, opened from the Menu button in the top bar). The top bar is the name and one
@@ -517,7 +494,7 @@ body.sn-open{overflow:hidden}
 .sn-close{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--hairline);background:none;color:var(--ink);cursor:pointer}
 .sn-close:hover{border-color:var(--green);color:var(--green)}
 .sn-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-5) var(--space-5) var(--space-6)}
-.sn-search input{width:100%;min-height:46px;padding:8px 14px;font:400 16px var(--sans);color:var(--ink);background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--radius-sm)}
+.sn-search input{width:100%;min-height:46px;padding:8px 16px;font:400 16px var(--sans);color:var(--ink);background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--radius-sm)}
 .sn-search input::placeholder{color:var(--muted);opacity:1}
 .sn-count{min-height:0;margin:var(--space-2) 0 var(--space-4);font:400 13px var(--sans);color:var(--body2)}
 .sn ul{list-style:none;margin:0;padding:0}
@@ -545,10 +522,10 @@ body.sn-open{overflow:hidden}
 .sn-tools .swatch{width:30px;height:30px}
 .sn-tools .swatch::after{inset:8px}
 .sn-tools .swatch-auto{margin-inline-end:6px;margin-right:0}
-.sn-tools .lang-switch{font-size:var(--fs-small);padding:5px 12px}
+.sn-tools .lang-switch{font-size:var(--fs-small);padding:4px 12px}
 /* "Install Basis as an app" (components/InstallApp.tsx): a full-width row under the theme dots. */
 .sn-tools .install-app{flex:1 1 100%;margin:0}
-.sn-tools button.install-app{font:inherit;font-size:var(--fs-small);font-weight:600;color:var(--paper);background:var(--green);border:1px solid var(--green);border-radius:var(--radius-pill);padding:8px 14px;cursor:pointer}
+.sn-tools button.install-app{font:inherit;font-size:var(--fs-small);font-weight:600;color:var(--paper);background:var(--green);border:1px solid var(--green);border-radius:var(--radius-pill);padding:8px 16px;cursor:pointer}
 .sn-tools button.install-app:hover{filter:brightness(1.12)}
 .sn-tools .install-ios{font-size:var(--fs-small);line-height:1.5;color:var(--muted)}
 .sn-tools .install-ios b{display:block;color:var(--ink);font-weight:600}
@@ -565,9 +542,29 @@ body .site-header{background:var(--header-bg)}
 
 /* Phones: bigger hit areas for small links without moving anything (padding added, same margin taken back). */
 @media (max-width:760px){
-  :where(main,.site-footer) a:where(:not([class])){padding-block:13px}
-  a.learn-more,a.text-link,a.qv-more,a.shop-check-src,a.sn-all,.tip-trigger,.tip-trigger.plain,.logo{padding-block:14px;margin-block:-14px}
+  :where(main,.site-footer) a:where(:not([class])){padding-block:12px}
+  a.learn-more,a.text-link,a.qv-more,a.shop-check-src,a.sn-all,.tip-trigger,.tip-trigger.plain,.logo{padding-block:16px;margin-block:-14px}
   .sn-more li>a,.lang-switch{min-height:44px}
   .pstrip-jump a{position:relative}
   .pstrip-jump a::after{content:"";position:absolute;inset:-7px 0}
 }
+
+/* ===== Quiet labels: sentence case, no tracking (docs/DESIGN-SYSTEM.md, "Type") =====
+   app/reference.css stays untouched, so its capital labels are restated here. */
+.detail-label,.result-label,.section-kicker,.hero-chain b,legend,.match-result dt,.reasoning b,.limitations b,th,.coming-soon>span{text-transform:none;letter-spacing:0;font-weight:600}
+th{font-weight:500}
+/* Area names and card meta are words, not data: sans, so three of them fit one row. Figures keep their faces. */
+.card-dense .cd-areas li span,.score>span,.score small,.score em,.tags li,.pick-badge,.tie-badge,.hero .brand,.best-meta,.pstrip-areas span,.pstrip-jump a,.mono-label,.detail-label,.result-label,.score-history-h,.features-group-head h2{font-family:var(--sans)}
+
+/* Library card: Save sits on the evidence line at the foot, never over the phone's name. */
+.card-dense .cd-foot{--save-w:88px;min-height:56px;padding-inline-end:var(--save-w);align-content:center}
+.shortlist-slot:has(>.card-dense)>.shortlist-btn-wrap.is-card{inset-block:auto 8px;inset-inline-end:12px}
+/* "Shortlist full" is a wider button, and its explanation gets its own lines under the evidence, so neither covers anything. */
+.shortlist-slot:has(.shortlist-btn[aria-disabled=true]) .cd-foot{--save-w:120px}
+.shortlist-slot:has(.shortlist-note) .cd-foot{padding-bottom:48px}
+.shortlist-slot:has(>.card-dense) .shortlist-note{min-height:40px;line-height:1.5;text-align:end}
+.card-dense .cd-areas{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}
+.card-dense .cd-areas li span{font-weight:500}
+/* Phone page actions: Save, Share and Follow on one line. */
+.hero-links.shortlist-slot-page{gap:8px;align-items:center}
+.hero-links.shortlist-slot-page :is(.share-btn,.shortlist-btn,.watch-btn){margin:0}

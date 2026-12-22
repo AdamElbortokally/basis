@@ -82,7 +82,7 @@ The scale in use is fragmented (44 distinct px sizes across the stylesheets). Us
 
 | Step | Size | Use |
 |---|---|---|
-| `--fs-label` | 11px | mono data labels (uppercase, tracked .1em) |
+| `--fs-label` | 11px | data labels (sentence case, no tracking) |
 | `--fs-fine` | 12px | fine print, notes under figures |
 | `--fs-small` | 14px | secondary text, controls, menus, kickers |
 | `--fs-body` | 16px | body; inputs never below 16px (iOS zooms) |
@@ -91,16 +91,17 @@ The scale in use is fragmented (44 distinct px sizes across the stylesheets). Us
 | h2 | clamp(26px, 2.5vw, 34px) serif 500, −.035em | section heads (themes.css) |
 | h1 | clamp(36px, 4.6vw, 66px) serif 500, −.04em | page heads (themes.css) |
 
-Headline letter-spacing is negative em on serif (−.02 to −.04em); labels positive (.06–.14em); Arabic always 0.
+Headline letter-spacing is negative em on serif (−.02 to −.04em); labels 0; Arabic always 0.
 
 ### Labels: when mono, when not
 
-- **Mono uppercase** (`--mono`, 11px, tracked) is for text that labels data: `.detail-label`, `.result-label`,
+- **No capitals or tracking on labels.** Plex Sans, sentence case, `--fs-label`, for text that labels data (evidence
+  badges and figures may stay in `--mono`): `.detail-label`, `.result-label`,
   `.score>span`, score units, `dt`s in figure lists, `.spec-group td`, `.badge`, `.meter`, `.device-label`,
   `.score-history-h`, `.q .winner`, chain-step names (`.hero-chain b`, `.cq ol li b`), the phone brand (`.hero .brand`).
 - **Section kickers** (`.eyebrow`, `.section-kicker`, `.kicker`) are not data: they are a quiet sentence-case line in
   Plex Sans 600, `--fs-small`, `--green` (themes.css, "Labels"). Author them in sentence case; CSS no longer
-  uppercases them. The home page keeps its mono section numbers (`.home-site .eyebrow::before`).
+  uppercases them. The home page has no section numbers.
 - **Sentences are never mono.** Meta lines and notes (`.hero .meta`, `.updated`, `.count`) are Plex Sans with
   tabular figures.
 - Form labels (`.filters label`, `.compare-picker label`) are sans sentence case, 13px 600.
@@ -110,8 +111,8 @@ Headline letter-spacing is negative em on serif (−.02 to −.04em); labels pos
 - Spacing: `--space-1…9` = 4, 8, 12, 16, 24, 32, 48, 72, 104px (themes.css). Section bands use `--space-8` (72px)
   top/bottom, `--space-7` on phones. Page-end padding is currently an inline `paddingBottom: 80` on 14 views; use
   `.page-end` (globals.css) instead.
-- Radii: `--radius` 10px (cards), `--radius-sm` 6px (inputs, menus, popovers, menu items), `--radius-pill` 999px
-  (buttons, pills, chips). Prefer the tokens over raw `999px`, `12px`, `14px`, `0`.
+- Radii: `--radius` 10px (cards), `--radius-sm` 6px (inputs, menus, popovers, menu items), `--radius-pill` 8px
+  (buttons, pills, chips; the token name is historical). Prefer the tokens over raw `999px`, `12px`, `14px`, `0`.
 - Shadows: `--shadow-1` (resting raised card; theme-aware), `--shadow-2` (hover lift and anything floating: menus,
   popovers, the sticky strip, the side panel). Never `rgba(0,0,0,.x)`: it reads grey on paper and vanishes in Dark.
 - Motion: `--ease` cubic-bezier(.2,.6,.2,1) for UI (.15–.3s); `--vt-ease` / cubic-bezier(.2,.7,.2,1) for page and

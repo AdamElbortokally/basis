@@ -128,7 +128,7 @@ export function ChangesView({ locale }: { locale: Locale }) {
       <BreadcrumbLd locale={locale} trail={["/changes/"]} />
       <section className="page-head page-head-tight section-shell">
         <p className="eyebrow">{t(locale, "What changed")}</p>
-        <h1>{t(locale, "Every score that moved, and why.")}</h1>
+        <h1>{t(locale, "Every score that moved, and why")}</h1>
         <p className="lede">
           {t(
             locale,

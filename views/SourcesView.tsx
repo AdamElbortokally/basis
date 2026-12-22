@@ -13,7 +13,7 @@ export function SourcesView({ locale }: { locale: Locale }) {
       <BreadcrumbLd locale={locale} trail={["/sources/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Sources")}</p>
-        <h1>{t(locale, "Every source, grouped by phone.")}</h1>
+        <h1>{t(locale, "Every source, grouped by phone")}</h1>
         <p className="lede">
           {t(
             locale,

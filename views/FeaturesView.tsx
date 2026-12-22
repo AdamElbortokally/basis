@@ -14,7 +14,7 @@ export function FeaturesView({ locale }: { locale: Locale }) {
       <BreadcrumbLd locale={locale} trail={["/features/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Features")}</p>
-        <h1>{t(locale, "Everything Basis can do, in one place.")}</h1>
+        <h1>{t(locale, "Everything Basis can do, in one place")}</h1>
         <p className="lede">
           {t(locale, "Each tool and page, with one plain line on what it is for. On any page, Menu in the top bar opens this same list and every other page.")}
         </p>

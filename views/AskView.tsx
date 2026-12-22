@@ -19,7 +19,7 @@ export function AskView({ locale }: { locale: Locale }) {
     return (
       <section className="page-head section-shell" style={{ paddingBottom: 96 }}>
         <p className="eyebrow">{t(locale, "Ask Basis")}</p>
-        <h1>{t(locale, "Coming soon.")}</h1>
+        <h1>{t(locale, "Coming soon")}</h1>
         <p className="lede">
           {t(
             locale,
@@ -38,7 +38,7 @@ export function AskView({ locale }: { locale: Locale }) {
       <BreadcrumbLd locale={locale} trail={["/ask/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Ask Basis")}</p>
-        <h1>{t(locale, "Ask it like you'd ask a friend.")}</h1>
+        <h1>{t(locale, "Ask it like you'd ask a friend")}</h1>
         <p className="lede">
           {t(
             locale,
