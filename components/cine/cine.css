@@ -42,7 +42,7 @@
 /* Plex Serif carries the display voice: semibold, tight tracking and large sizes in place of the old heavy grotesque */
 .cine h1,.cine h2{margin:0;font-family:var(--f-display);font-weight:500;letter-spacing:-.035em;text-wrap:balance;color:var(--paper)}
 .cine h1{font-size:clamp(3rem,8vw,9.5rem);line-height:.94;font-weight:600;letter-spacing:-.045em}
-.cine h1 em{font-style:normal;color:var(--amber)}
+.cine h1 em{font-style:normal}
 .cine h2{font-size:clamp(1.8rem,3.6vw,4.6rem);line-height:1}
 [dir="rtl"] .cine h1,[dir="rtl"] .cine h2{letter-spacing:0;line-height:1.15}
 .cine .cn-lede{margin:0;max-width:clamp(30rem,28vw,46rem);color:#c8d3ca;font-size:clamp(1.08rem,1.05vw,1.5rem)}

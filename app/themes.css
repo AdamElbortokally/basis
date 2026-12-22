@@ -166,8 +166,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .q .winner,.hero .brand,.device-label,.tr-head span,.score-history-h{font-family:var(--mono);font-weight:500}
 /* p.detail-label: a container rule such as .value-grid p{font-size:15px} must not turn a data label into a headline */
 .detail-label,.result-label,p.detail-label,p.result-label{font-size:var(--fs-label);letter-spacing:0;margin-bottom:var(--space-3)}
-/* Section kickers are not data, so they are not mono capitals: a quiet sentence-case line above the heading.
-   (The home page keeps its mono section numbers, .home-site .eyebrow::before.) Author them in sentence case. */
+/* Section kickers are not data, so they are not mono capitals: a quiet sentence-case line above the heading. Author them in sentence case. */
 .eyebrow,.section-kicker,.kicker{font:600 var(--fs-small)/1.3 var(--sans);letter-spacing:0;text-transform:none;margin-bottom:var(--space-3)}
 /* Form labels name a control: sentence case, sans */
 .filters label,.compare-picker label{font:600 13px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--body2)}
@@ -370,10 +369,10 @@ html:not(.js) .pstrip{display:none}
 .features-index li p{margin:var(--space-1) 0 var(--space-2);font-size:14px;color:var(--body2)}
 @media (max-width:760px){.features-index .features-group{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}}
 #describe,#value-title,#changed-title,#proof-toggle{scroll-margin-top:calc(68px + var(--strip-h) + 12px)}
-/* ===== Home threshold + depth reveals (CLAUDE.md, "Threshold") =====
+/* ===== Home threshold + fade reveals (CLAUDE.md, "Threshold") =====
    Everything after the 3D tour sits in .home-site. Default state is fully visible; movement starts only when
    components/HomeDepth.tsx adds .rv-ready (never under reduced motion), and html[data-lite="1"] switches it off.
-   Transform and opacity only. Without JavaScript or motion you still get the static seam and glow, nothing hidden. */
+   Opacity only. Without JavaScript or motion you still get the static seam, nothing hidden. */
 .home-site{position:relative;isolation:isolate;overflow-x:clip;--tour-ink:#0a100e}
 .home-site .plane{border-top:0;padding-top:clamp(96px,14vh,140px)}
 
@@ -404,20 +403,19 @@ html:not(.js) .pstrip{display:none}
 @media (prefers-reduced-motion:no-preference){
   @keyframes hs-horizon{from{opacity:.9}to{opacity:0}}
   @keyframes hs-rail{to{transform:scaleY(1)}}
-  @keyframes rv-in{from{opacity:var(--rv-o,0);transform:perspective(900px) translate3d(0,var(--rv-y,28px),var(--rv-z,-24px)) rotateX(var(--rv-tilt,3.5deg))}to{opacity:1;transform:perspective(900px) translate3d(0,0,0) rotateX(0)}}
+  @keyframes rv-in{from{opacity:var(--rv-o,0)}to{opacity:1}}
 
-  /* stagger by position in the row; every second tile sits a little deeper; the first section is the big "plane" */
+  /* a plain fade: nothing moves or tilts; a small stagger by position in the row */
   .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(2){--rv-i:1}
   .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(3){--rv-i:2}
   .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(4){--rv-i:3}
   .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(5){--rv-i:4}
-  .home-site :is(.feature-row,.tools-grid,.hero-chain,.method-grid)>:nth-child(even){--rv-y:40px;--rv-z:-56px;--rv-tilt:5deg}
-  .home-site .plane{--rv-y:56px;--rv-z:-80px;--rv-tilt:8deg;--rv-o:.6;transform-origin:50% 0}
+  .home-site .plane{--rv-o:.6}
 
   @supports (animation-timeline:view()){
     html:not([data-lite="1"]) .home-site.rv-ready .threshold::before{animation:hs-horizon linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
     html:not([data-lite="1"]) .home-site.rv-ready .depth-rail i{animation:hs-rail linear both;animation-timeline:scroll(root)}
-    /* depth reveals: rise, tilt back to flat, fade in, tied to scroll. `backwards` only, so hover transforms still work afterwards */
+    /* reveals: fade in, tied to scroll. `backwards` only, so hover transforms still work afterwards */
     html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="css"] :is([data-rv],.feature-row>*,.tools-grid>*,.hero-chain>li,.method-grid>*){
       animation:rv-in cubic-bezier(.2,.7,.2,1) backwards;animation-duration:1ms;animation-timeline:view();
       animation-range:entry calc(var(--rv-i,0) * 5%) entry calc(52% + var(--rv-i,0) * 5%)}
@@ -425,9 +423,9 @@ html:not(.js) .pstrip{display:none}
   }
   /* fallback (no scroll-driven animations): a class added by IntersectionObserver; hidden only once JS has marked the section ready */
   html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="io"] :is([data-rv],.feature-row>*,.tools-grid>*,.hero-chain>li,.method-grid>*){
-    transition:opacity .6s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0) * 60ms),transform .6s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0) * 60ms)}
+    transition:opacity .6s cubic-bezier(.2,.7,.2,1) calc(var(--rv-i,0) * 60ms)}
   html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="io"] :is([data-rv],.feature-row>*,.tools-grid>*,.hero-chain>li,.method-grid>*):not(.rv-in){
-    opacity:var(--rv-o,0);transform:perspective(900px) translate3d(0,var(--rv-y,28px),var(--rv-z,-24px)) rotateX(var(--rv-tilt,3.5deg))}
+    opacity:var(--rv-o,0)}
   html:not([data-lite="1"]) .home-site.rv-ready[data-rv-mode="io"] .rv-done{transition:border-color .2s ease,transform .2s ease}
 }
 /* Low-powered devices and reduced motion: the seam and glow stay as static decoration, a little quieter */
