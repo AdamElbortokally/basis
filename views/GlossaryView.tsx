@@ -14,7 +14,7 @@ export function GlossaryView({ locale }: { locale: Locale }) {
       <BreadcrumbLd locale={locale} trail={["/glossary/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Glossary")}</p>
-        <h1>{t(locale, "Terms, translated.")}</h1>
+        <h1>{t(locale, "Terms, translated")}</h1>
         <p className="lede">
           {t(locale, "Each term has a short definition and the practical reason it matters. Across the site, these terms open as tooltips when you tap them.")}
         </p>

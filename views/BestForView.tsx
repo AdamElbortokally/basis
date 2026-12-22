@@ -451,7 +451,7 @@ export function BestForIndex({ locale }: { locale: Locale }) {
       <div className="split">
         <div>
           <p className="eyebrow">{T("Best by use")}</p>
-          <h2 id="bf-index">{T("The best phone for what you do.")}</h2>
+          <h2 id="bf-index">{T("The best phone for what you do")}</h2>
           <p className="best-count">
             {T("Rankings for one thing at a time, computed from the evidence behind it. Each page also has price-range versions.")}
           </p>

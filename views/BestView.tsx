@@ -44,13 +44,13 @@ export function BestView({ locale }: { locale: Locale }) {
       <JsonLd
         data={itemListLd(
           locale,
-          t(locale, "The best phone at each price."),
+          t(locale, "The best phone at each price"),
           ranges.flatMap((r) => r.overall.slice(0, 3).map(({ p }) => ({ name: fullName(p), path: `/phones/${p.identity.slug}/` }))),
         )}
       />
       <section className="page-head page-head-tight section-shell">
         <p className="eyebrow">{t(locale, "Best by budget")}</p>
-        <h1>{t(locale, "The best phone at each price.")}</h1>
+        <h1>{t(locale, "The best phone at each price")}</h1>
         <p className="lede">
           {t(
             locale,
@@ -145,7 +145,7 @@ export function BestView({ locale }: { locale: Locale }) {
         <div className="split">
           <div>
             <p className="eyebrow">{t(locale, "Value at local prices")}</p>
-            <h2 id="local-value-title">{t(locale, "More phone than the price usually buys.")}</h2>
+            <h2 id="local-value-title">{t(locale, "More phone than the price usually buys")}</h2>
             <p className="best-count">
               {t(
                 locale,

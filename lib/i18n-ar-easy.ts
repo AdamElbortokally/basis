@@ -6,7 +6,7 @@ export const AR_EASY: Record<string, string> = {
     "هواتف لها وضع مبسّط رسمي، ووعد تحديثات موثّق لا يقل عن 5 سنوات، وبطارية فوق متوسط السوق. المعايير معروضة، ولا شيء مُخمَّن.",
   "Phones for a parent or a first-time buyer: a simplified mode, long updates and good battery life, all evidenced.":
     "هواتف لأحد الوالدين أو لمن يشتري هاتفه الأول: وضع مبسّط، وتحديثات طويلة، وبطارية جيدة، وكلها موثّقة.",
-  "Phones for a parent or a first-time buyer.": "هواتف لأحد الوالدين أو لمن يشتري هاتفه الأول.",
+  "Phones for a parent or a first-time buyer": "هواتف لأحد الوالدين أو لمن يشتري هاتفه الأول",
   "A phone is listed only when all three checks below are backed by evidence. It isn't a score or a ranking: the list is ordered by battery score, with a small allowance for how much of that score is measured, and a phone missing from it may simply have evidence still pending.":
     "لا يظهر الهاتف هنا إلا إذا كانت الشروط الثلاثة أدناه كلها مدعومة بأدلة. هذه ليست درجة ولا ترتيبًا: القائمة مرتبة حسب درجة البطارية، مع مراعاة بسيطة لمقدار ما قيس فعلًا من هذه الدرجة، وقد يغيب هاتف عنها لمجرد أن بعض أدلته ما زالت قيد الانتظار.",
   "Its brand documents a simplified mode (bigger text and icons, fewer screens) on its own official help page.":

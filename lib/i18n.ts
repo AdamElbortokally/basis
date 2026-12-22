@@ -1,7 +1,7 @@
 // Languages. English is the source of truth: every Arabic string is a translation of an English one,
 // keyed by the English text itself, so the English stays readable inline in the code.
 //
-//   t(locale, "Compare by what changes for you.")
+//   t(locale, "Compare by what changes for you")
 //   t(locale, "{n} phones on Basis", { n: 45 })
 //
 // Arabic text keeps Western digits, so scripts/validate.ts can check that every number in a translation

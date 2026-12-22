@@ -24,13 +24,13 @@
 
 .cine .cn-top{position:absolute;inset-inline:0;top:0;z-index:5;display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:12px max(18px,calc((100% - var(--shell)) / 2 + 14px)) 0;pointer-events:none}
 .cine .cn-nav{display:flex;gap:2px;pointer-events:auto}
-.cine .cn-nav button{background:none;border:0;cursor:pointer;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--mute);padding:10px 11px;border-radius:999px;min-height:40px;pointer-events:auto}
+.cine .cn-nav button{background:none;border:0;cursor:pointer;font-family:var(--f-mono);font-size:.74rem;letter-spacing:0;text-transform:none;
+  color:var(--mute);padding:10px 11px;border-radius:10px;min-height:40px;pointer-events:auto}
 .cine .cn-nav button:hover{color:var(--paper)}
 .cine .cn-nav button.on{color:var(--ink);background:var(--sage)}
 .cine button:focus-visible,.cine a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 @media (max-width:760px){.cine{--head:60px}}
-@media (max-width:759px){.cine .cn-nav button{padding:10px 9px;font-size:.68rem;letter-spacing:.04em}}
+@media (max-width:759px){.cine .cn-nav button{padding:10px 9px;font-size:.68rem;letter-spacing:0}}
 @media (max-width:560px){.cine .cn-nav button:not(.on){display:none}}
 
 .cine .cn-scene{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;opacity:0;visibility:hidden;padding-inline:max(24px,calc((100% - var(--shell)) / 2 + 32px));z-index:3}
@@ -38,7 +38,7 @@
 .cine #cn-hero{opacity:1;visibility:visible}
 .cine #cn-hero .cn-col{width:min(clamp(46rem,48vw,80rem),100%)}
 .cine .cn-scene a,.cine .cn-scene button{pointer-events:auto}
-.cine .cn-eyebrow{margin:0;font-family:var(--f-mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+.cine .cn-eyebrow{margin:0;font-family:var(--f-mono);font-size:.76rem;letter-spacing:0;text-transform:none;color:var(--sage)}
 /* Plex Serif carries the display voice: semibold, tight tracking and large sizes in place of the old heavy grotesque */
 .cine h1,.cine h2{margin:0;font-family:var(--f-display);font-weight:500;letter-spacing:-.035em;text-wrap:balance;color:var(--paper)}
 .cine h1{font-size:clamp(3rem,8vw,9.5rem);line-height:.94;font-weight:600;letter-spacing:-.045em}
@@ -48,42 +48,42 @@
 .cine .cn-lede{margin:0;max-width:clamp(30rem,28vw,46rem);color:#c8d3ca;font-size:clamp(1.08rem,1.05vw,1.5rem)}
 .cine .cn-row{display:flex;flex-wrap:wrap;gap:10px}
 .cine .cn-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--sage);background:var(--sage);color:var(--ink);cursor:pointer;
-  padding:13px 22px;min-height:46px;border-radius:999px;font:600 1rem var(--f-body);text-decoration:none}
+  padding:13px 22px;min-height:46px;border-radius:10px;font:600 1rem var(--f-body);text-decoration:none}
 .cine .cn-btn.amber{background:var(--amber);border-color:var(--amber)}
 .cine .cn-btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
 .cine .cn-btn.ghost:hover{border-color:var(--paper)}
 .cine .cn-btn:not(.ghost):hover{background:var(--paper);border-color:var(--paper)}
-.cine .cn-hint{position:absolute;inset-inline-start:max(24px,calc((100% - var(--shell)) / 2 + 32px));bottom:22px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px;pointer-events:none}
+.cine .cn-hint{position:absolute;inset-inline-start:max(24px,calc((100% - var(--shell)) / 2 + 32px));bottom:22px;font-family:var(--f-mono);font-size:.7rem;letter-spacing:0;text-transform:none;color:var(--mute);display:flex;align-items:center;gap:12px;pointer-events:none}
 .cine .cn-hint i{display:block;width:44px;height:1px;background:var(--mute);transform-origin:0 50%;animation:cn-hint 2.2s ease-in-out infinite}
 @keyframes cn-hint{0%{transform:scaleX(.15)}60%,100%{transform:scaleX(1)}}
 .cine .cn-fine{margin:0;font-size:.8rem;color:var(--mute);max-width:28rem}
 
 .cine .cn-cap{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:4px;min-height:11rem}
 .cine .cn-cap-n{margin:0 0 4px;font-family:var(--f-display);font-weight:600;font-size:1.15rem}
-.cine .cn-cap-l{margin:6px 0 0;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cine .cn-cap-l{margin:6px 0 0;font-family:var(--f-mono);font-size:.66rem;letter-spacing:0;text-transform:none;color:var(--mute)}
 .cine .cn-cap-k{margin:0;font-family:var(--f-mono);font-size:.9rem;color:var(--sage)}
 .cine .cn-cap-v{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.05;letter-spacing:-.02em;color:var(--amber)}
 .cine .cn-layers{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.cine .cn-layers button{border:1px solid var(--line);background:rgba(10,16,14,.55);cursor:pointer;border-radius:999px;padding:9px 13px;min-height:38px;
-  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.cine .cn-layers button{border:1px solid var(--line);background:rgba(10,16,14,.55);cursor:pointer;border-radius:10px;padding:9px 13px;min-height:38px;
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:0;text-transform:none;color:var(--mute)}
 .cine .cn-layers button.on{border-color:var(--amber);color:var(--amber)}
 
 .cine .cn-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .cine .cn-steps li{display:flex;align-items:baseline;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-family:var(--f-display);font-weight:500;
   font-size:1.3rem;color:#63746b;transition:color .3s}
-.cine .cn-steps li small{font-family:var(--f-mono);font-weight:400;font-size:.7rem;letter-spacing:.1em}
+.cine .cn-steps li small{font-family:var(--f-mono);font-weight:400;font-size:.7rem;letter-spacing:0}
 .cine .cn-steps li.on{color:var(--sage)}
 .cine .cn-steps li.on.tr{color:var(--amber)}
 .cine .cn-stepdesc{margin:0;min-height:3.2em;color:#c8d3ca}
 
 .cine .cn-chips{display:flex;flex-wrap:wrap;gap:8px}
-.cine .cn-chip{border:1px solid var(--line);background:rgba(10,16,14,.6);cursor:pointer;border-radius:999px;padding:11px 16px;min-height:44px;font:500 1rem var(--f-body);color:var(--mute);transition:all .2s}
+.cine .cn-chip{border:1px solid var(--line);background:rgba(10,16,14,.6);cursor:pointer;border-radius:10px;padding:11px 16px;min-height:44px;font:500 1rem var(--f-body);color:var(--mute);transition:color .16s,background-color .16s,border-color .16s}
 .cine .cn-chip:hover{border-color:var(--sage);color:var(--paper)}
 .cine .cn-chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
 .cine .cn-result{margin:0;font-family:var(--f-display);font-size:1.3rem;font-weight:500;letter-spacing:-.01em;min-height:1.6em}
 .cine .cn-result b{color:var(--amber);font-weight:600}
 .cine .cn-bls{position:absolute;inset:0;pointer-events:none;z-index:2}
-.cine .cn-bl{position:absolute;left:0;top:0;pointer-events:none;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.02em;line-height:1.3;color:var(--paper);
+.cine .cn-bl{position:absolute;left:0;top:0;pointer-events:none;font-family:var(--f-mono);font-size:.72rem;letter-spacing:0;line-height:1.3;color:var(--paper);
   text-align:center;width:max-content;max-width:9em;text-wrap:balance;will-change:transform;opacity:0}
 /* Plex Mono is wider than the old mono: long names wrap onto two lines (the engine anchors each label at its bottom centre) */
 .cine .cn-bl b{display:block;font-family:var(--f-display);font-weight:600;font-size:1.35rem;letter-spacing:-.02em;color:var(--amber)}

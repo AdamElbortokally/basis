@@ -25,7 +25,7 @@ export function VsIndexView({ locale }: { locale: Locale }) {
       <JsonLd data={itemListLd(locale, t(locale, "All pre-built comparisons"), rows.map((r) => ({ name: r.name, path: `/vs/${r.slug}/` })))} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Popular comparisons")}</p>
-        <h1>{t(locale, "Every comparison, grouped by the question it answers.")}</h1>
+        <h1>{t(locale, "Every comparison, grouped by the question it answers")}</h1>
         <p className="lede">
           {t(locale, "Each line is worked out from the same scores as the comparison page it links to. Any other pair works on the live comparison page.")}
         </p>

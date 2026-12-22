@@ -23,7 +23,7 @@ export function LearnView({ locale }: { locale: Locale }) {
       <JsonLd data={itemListLd(locale, T("Explainers"), explainers.map((e) => ({ name: xt(locale, e.title), path: `/learn/${e.slug}/` })))} />
       <section className="page-head section-shell">
         <p className="eyebrow">{T("Learn")}</p>
-        <h1>{T("What the specs actually do.")}</h1>
+        <h1>{T("What the specs actually do")}</h1>
         <p className="lede">
           {T(
             "Each explainer follows the Basis chain, from the spec on the box to what it changes for you and where that benefit stops being true. Every page ends with the phones on Basis, measured.",
