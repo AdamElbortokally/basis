@@ -449,6 +449,8 @@ tr.excluded td{color:var(--muted)}
   /* Chain arrows sit in the gap under each label instead of on top of it */
   .hero-chain{gap:20px}
   .hero-chain li:not(:last-child):after{left:0;top:auto;bottom:-17px;line-height:1}
+  /* Room for the longest step label (SPECIFICATION is about 108px) and a clear gap before its text */
+  .hero-chain li{grid-template-columns:7.5rem minmax(0,1fr);column-gap:12px}
   .reasoning ol{gap:18px}
   .reasoning li:not(:last-child):after{left:0;top:auto;bottom:-16px;line-height:1}
   .section{padding-top:40px;padding-bottom:40px}
@@ -916,7 +918,10 @@ html:not(.js) .sort-strip{display:none}
 .tie-badge{color:var(--muted);border:1px solid var(--line)}
 .ladder-sub{margin:14px 0 6px}
 .ladder-leaders{list-style:none;margin:0;padding:0}
-.ladder-leaders>li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;align-items:baseline;border-top:1px solid var(--line);padding:6px 0;font-size:13px;line-height:1.3}
+/* The label column is as wide as the longest area name (PHOTOGRAPHY, PRODUCTIVITY, or the Arabic names), shared by
+   every row through subgrid so the winners line up; without subgrid each row sizes its own label. */
+.ladder-leaders>li{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:baseline;border-top:1px solid var(--line);padding:6px 0;font-size:13px;line-height:1.3}
+@supports (grid-template-columns:subgrid){.ladder-leaders{display:grid;grid-template-columns:max-content minmax(0,1fr)}.ladder-leaders>li{grid-column:1/-1;grid-template-columns:subgrid}}
 .ladder-leaders .mono-label{font-size:12px}
 .ladder-leaders a{border-bottom:1px solid var(--underline)}
 .ladder-leaders b{font-weight:600;color:var(--green);margin-inline-start:4px}
