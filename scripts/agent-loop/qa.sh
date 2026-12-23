@@ -16,6 +16,9 @@ if [ -n "$owner" ] && [ "$owner" != "antigravity" ]; then
   echo "Lock held by $owner; not starting QA." | tee -a "$LOG"; exit 1
 fi
 command -v agy >/dev/null || { echo "agy CLI not found (install: see scripts/agent-loop/README.md)" | tee -a "$LOG"; exit 1; }
+if [ "${QA_LIVE:-0}" != "1" ]; then
+  command -v python3 >/dev/null || { echo "python3 not found; headless QA needs it (or use QA_LIVE=1)" | tee -a "$LOG"; exit 1; }
+fi
 
 lock_take antigravity $$
 DEV_PID=""
@@ -45,11 +48,13 @@ Branch: $(git branch --show-current)   Commit: $(git rev-parse --short HEAD)
 Files changed on this branch (since main):
 $CHANGED"
 
+STAMP="$LOGDIR/qa-started"; : > "$STAMP"   # a report older than this is from an earlier run
 if [ "${QA_LIVE:-0}" = "1" ]; then
   # Watch it live: opens the normal agy interface with the QA prompt already sent.
   # Quit agy when it's done (the site server and lock are cleaned up after).
   agy $AGY_FLAGS -i "$PROMPT"
-  echo "QA session closed (exit $?). Report: QA_REPORT.md  Log: $LOG" | tee -a "$LOG"
+  status=$?
+  echo "QA session closed (exit $status). Report: QA_REPORT.md  Log: $LOG" | tee -a "$LOG"
 else
   # Headless (default, used by the automatic handoff).
   # agy -p can drop output or hang without a real terminal, so run it inside a pseudo-terminal.
@@ -59,5 +64,11 @@ else
 st=pty.spawn(sys.argv[1:])
 sys.exit(os.waitstatus_to_exitcode(st) if hasattr(os,"waitstatus_to_exitcode") else st>>8)' \
     agy $AGY_FLAGS -p "$PROMPT" < /dev/null >> "$LOG" 2>&1
-  echo "QA finished (exit $?). Report: QA_REPORT.md  Log: $LOG" | tee -a "$LOG"
+  status=$?
+  echo "QA finished (exit $status). Report: QA_REPORT.md  Log: $LOG" | tee -a "$LOG"
 fi
+if [ ! QA_REPORT.md -nt "$STAMP" ]; then
+  echo "No new QA_REPORT.md was written, so this run is not a pass. Log: $LOG" | tee -a "$LOG"
+  [ "$status" -ne 0 ] || status=1
+fi
+exit "$status"

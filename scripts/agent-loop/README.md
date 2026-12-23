@@ -10,8 +10,9 @@ See AGENTS.md for the rules. Files here:
 ## One-time setup on the Mac
 
 1. Install the Antigravity CLI: `curl -fsSL https://antigravity.google/cli/install.sh | bash`
-2. Run `agy` once in a terminal and sign in (headless runs reuse that sign-in).
-3. Check the flags: `agy --help`. If a QA run stops to ask for approval, set the right flag, e.g.
+2. Have `python3` available (headless QA runs agy inside its pseudo-terminal; `QA_LIVE=1` does not need it).
+3. Run `agy` once in a terminal and sign in (headless runs reuse that sign-in).
+4. Check the flags: `agy --help`. If a QA run stops to ask for approval, set the right flag, e.g.
    `AGY_FLAGS="--mode <mode>" scripts/agent-loop/qa.sh`, then put it in qa.sh.
-4. To watch a run live in the agy interface: `QA_LIVE=1 scripts/agent-loop/qa.sh` (quit agy when it's done).
-5. Test it: `scripts/agent-loop/qa.sh` and check `QA_REPORT.md`.
+5. To watch a run live in the agy interface: `QA_LIVE=1 scripts/agent-loop/qa.sh` (quit agy when it's done).
+6. Test it: `scripts/agent-loop/qa.sh` and check `QA_REPORT.md`.
