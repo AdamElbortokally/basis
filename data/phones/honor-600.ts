@@ -15,7 +15,7 @@ const phone: PhoneData = {
     launchPriceUSD: 749,
     display: "About $749 (UK base model) — converted from £549.99, the official UK launch price",
     note:
-      "No US launch. Honor UK lists £549.99 for the UK base model model (UK release, 6 May 2026). Converted at 0.73431 GBP per US dollar (European Central Bank reference rate, 2026-05-06). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+      "No US launch. Honor UK lists £549.99 for the UK base model (UK release, 6 May 2026). Converted at 0.73431 GBP per US dollar (European Central Bank reference rate, 2026-05-06). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
     sourceId: "honor-uk-guide",
     converted: { amount: 549.99, currency: "GBP", perUSD: 0.73431, asOf: "2026-05-06" },
   },
