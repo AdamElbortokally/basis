@@ -24,7 +24,36 @@ const fill = (s: string, vars?: Vars) =>
 
 /** A UI string in the page's language. Unknown keys fall back to English. */
 export function t(locale: Locale, en: string, vars?: Vars): string {
-  return fill(locale === "ar" ? (AR[en] ?? en) : en, vars);
+  if (locale !== "ar") return fill(en, vars);
+  const ar = fill(AR[en] ?? en, vars);
+  return vars ? countAr(ar) : ar;
+}
+
+/** The counted nouns Arabic strings use after a number: [one, two (subject), two (after a preposition or noun), 11 to 99, whole hundreds]. */
+const COUNTED: Record<string, [string, string, string, string, string]> = {
+  "هواتف": ["هاتف واحد", "هاتفان", "هاتفين", "هاتفًا", "هاتف"],
+  "عوامل": ["عامل واحد", "عاملان", "عاملين", "عاملًا", "عامل"],
+  "مجالات": ["مجال واحد", "مجالان", "مجالين", "مجالًا", "مجال"],
+  "سنوات": ["سنة واحدة", "سنتان", "سنتين", "سنة", "سنة"],
+  "ساعات": ["ساعة واحدة", "ساعتان", "ساعتين", "ساعة", "ساعة"],
+  "نقاط": ["نقطة واحدة", "نقطتان", "نقطتين", "نقطة", "نقطة"],
+};
+const COUNT_RE = new RegExp(`(^|[^\\d.,/:])(لـ |(?:من|في|على|درجات|يمتد|تشمل) )?(\\d[\\d,]*) (${Object.keys(COUNTED).join("|")})(?![\\u0600-\\u06FF])`, "g");
+
+/**
+ * Arabic nouns change with the number before them: "3 هواتف" but "45 هاتفًا", "عاملين" for two. Translations are written
+ * with the 3-to-10 plural; this puts the right form in once the number is known. The number itself never changes.
+ */
+export function countAr(s: string): string {
+  return s.replace(COUNT_RE, (_m, before: string, prep: string | undefined, num: string, noun: string) => {
+    const n = Number(num.replace(/,/g, ""));
+    const [one, two, twoAfter, many, hundreds] = COUNTED[noun];
+    const lead = (word: string) => before + (prep === "لـ " ? "ل" : (prep ?? "")) + word;
+    if (n === 1) return lead(one);
+    if (n === 2) return lead(prep ? twoAfter : two);
+    const r = n % 100;
+    return before + (prep ?? "") + `${num} ${r >= 3 && r <= 10 ? noun : r >= 11 ? many : hundreds}`;
+  });
 }
 
 /**

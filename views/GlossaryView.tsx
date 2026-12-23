@@ -1,7 +1,7 @@
 import { BreadcrumbLd } from "../components/JsonLd.tsx";
 import { explainersForTerm } from "../data/explainers.ts";
 import { glossary } from "../data/glossary.ts";
-import { arrow, href, t, type Locale } from "../lib/i18n.ts";
+import { arrow, hasAr, href, t, type Locale } from "../lib/i18n.ts";
 import { xt } from "../lib/learn.ts";
 import { pageMeta } from "../lib/meta.ts";
 
@@ -24,7 +24,8 @@ export function GlossaryView({ locale }: { locale: Locale }) {
           {glossary.map((g) => (
             <article key={g.id} id={g.id}>
               <h2>
-                {g.term}
+                {t(locale, g.term)}
+                {locale === "ar" && hasAr(g.term) ? <small lang="en" dir="ltr">{g.term}</small> : null}
                 {g.full ? <small>{t(locale, g.full)}</small> : null}
               </h2>
               <p>{t(locale, g.definition)}</p>

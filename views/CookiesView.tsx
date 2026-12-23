@@ -63,7 +63,7 @@ export function CookiesView({ locale }: { locale: Locale }) {
         locale={locale}
         eyebrow={T("Cookie policy")}
         title={T("No cookies. No trackers.")}
-        lede={T("Basis sets no cookies. The only things it saves on your device are choices you make: your colour theme, your country (and so your currency), your graphics setting for the home page tour, the phones you save to your shortlist, the phones you follow, and any prices or tests you ask it to watch.")}
+        lede={T("Basis sets no cookies. The only things it saves on your device are choices you make: your colour theme, your country (and so your currency), the phones you save to your shortlist, the phones you follow, and any prices or tests you ask it to watch.")}
       />
       <section className="section section-shell">
         <div className="prose">

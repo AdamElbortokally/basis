@@ -19,7 +19,7 @@ export const AR_EASY: Record<string, string> = {
   "Battery: {s}/10 (market middle {m})": "البطارية: {s}/10 (منتصف السوق {m})",
   "Why the other phones aren't listed": "لماذا لا تظهر الهواتف الأخرى",
   "Each phone is shown under the first check it doesn't pass yet.": "يظهر كل هاتف تحت أول شرط لا يستوفيه بعد.",
-  "Basis has not yet opened an official page from the brand that documents a simplified mode.": "لم تفتح Basis بعد صفحة رسمية من الشركة تشرح وضعًا مبسّطًا.",
+  "Basis has not yet opened an official page from the brand that documents a simplified mode.": "لم يفتح Basis بعد صفحة رسمية من الشركة تشرح وضعًا مبسّطًا.",
   "The software update promise isn't evidenced yet (Data pending).": "وعد تحديثات البرامج غير موثّق بعد (بيانات قيد الانتظار).",
   "The evidenced update promise is shorter than {n} years.": "وعد التحديثات الموثّق أقصر من {n} سنوات.",
   "Too few battery factors are evidenced to judge battery life.": "عدد عوامل البطارية الموثّقة قليل جدًا للحكم على عمر البطارية.",
