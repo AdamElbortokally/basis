@@ -8,8 +8,8 @@ export const text: PhoneTextAr = {
     "222.5 غ (Alpha Black)؛ 229.8 غ (Matrix Grey)",
   "Price varies by market":
     "يختلف السعر حسب السوق",
-  "No US launch found. Malaysian launch reports (8 December 2026) give RM5,799 for 12GB + 256GB, with RM200 off during pre-orders (TechNave; Lowyat and Gizmochina list the pre-order prices RM5,599, RM5,999 and RM6,399). Basis could not open an iQOO press release or official store page stating the ringgit price, so the price is not converted and Value stays pending.":
-    "لم يُعثر على إطلاق أمريكي. تذكر تقارير الإطلاق في ماليزيا (8 ديسمبر 2026) سعر RM5,799 لنسخة 12GB + 256GB، مع خصم RM200 خلال الطلب المسبق (TechNave؛ وتذكر Lowyat وGizmochina أسعار الطلب المسبق RM5,599 وRM5,999 وRM6,399). لم يتمكن Basis من فتح بيان صحفي من iQOO أو صفحة متجر رسمية تذكر السعر بالرينغيت، لذا لم يُحوَّل السعر وتبقى القيمة معلّقة.",
+  "No US launch found. Malaysian launch reports (8 December 2026) give RM5,799 for 12GB + 256GB, with RM200 off during pre-orders (TechNave; Lowyat and Gizmochina list the pre-order prices RM5,599, RM5,999 and RM6,399). vivo Malaysia's official store lists RM5,799 for 12GB + 256GB, on offer at RM5,499 on 23 December 2026. Basis converts only launch prices stated in an official announcement, not store prices, so the price is not converted and Value stays pending.":
+    "لم يُعثر على إطلاق أمريكي. تذكر تقارير الإطلاق في ماليزيا (8 ديسمبر 2026) سعر RM5,799 لنسخة 12GB + 256GB، مع خصم RM200 خلال الطلب المسبق (TechNave؛ وتذكر Lowyat وGizmochina أسعار الطلب المسبق RM5,599 وRM5,999 وRM6,399). يذكر المتجر الرسمي لـvivo ماليزيا سعر RM5,799 لنسخة 12GB + 256GB، وبعرض RM5,499 في 23 ديسمبر 2026. لا يحوّل Basis إلا أسعار الإطلاق المذكورة في إعلان رسمي، لا أسعار المتاجر، لذا لم يُحوَّل السعر وتبقى القيمة معلّقة.",
   "Basis found no US listing from iQOO.":
     "لم يجد Basis قائمة أمريكية من iQOO.",
   "Not confirmed by Basis sources.":
@@ -24,8 +24,8 @@ export const text: PhoneTextAr = {
     "لم يجد Basis صفحة iQOO في مصر أو السعودية لهذا الطراز.",
   "iQOO Malaysia's spec page lists \"SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2\".":
     "تذكر صفحة مواصفات iQOO ماليزيا \"SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2\".",
-  "100W wired (iQOO Malaysia spec page); 40W wireless with the included charger (iQOO product page).":
-    "شحن سلكي 100W (صفحة مواصفات iQOO ماليزيا)؛ وشحن لاسلكي 40W مع الشاحن المرفق (صفحة منتج iQOO).",
+  "100W wired (iQOO Malaysia spec page); 40W wireless with the included charger (iQOO Malaysia product page).":
+    "شحن سلكي 100W (صفحة مواصفات iQOO ماليزيا)؛ وشحن لاسلكي 40W مع الشاحن المرفق (صفحة منتج iQOO ماليزيا).",
   "On sale in Malaysia from 8 December 2026, its first launch outside China (TechNave, Beebom); 12GB + 256GB, 12GB + 512GB and 16GB + 512GB. Reports say India follows on 7 January 2027. It launched in China earlier; Basis did not open iQOO China's pages, so the China figures are not used.":
     "متاح للبيع في ماليزيا منذ 8 ديسمبر 2026، وهو أول إطلاق له خارج الصين (TechNave وBeebom)؛ بنسخ 12GB + 256GB و12GB + 512GB و16GB + 512GB. وتقول التقارير إن الهند تليها في 7 يناير 2027. أُطلق في الصين قبل ذلك؛ لم يفتح Basis صفحات iQOO الصينية، لذا لا تُستخدم أرقام النسخة الصينية.",
   "6.85-inch AMOLED, 3168 × 1440, 165Hz":
@@ -122,8 +122,8 @@ export const text: PhoneTextAr = {
     "لم يُعثر على Active Use Score من GSMArena لـ iQOO 16 (ديسمبر 2026).",
   "Physical SIM and eSIM (Malaysia)":
     "شريحة فعلية وeSIM (ماليزيا)",
-  "iQOO Malaysia Card Slot row: \"SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2\". Other regions not checked.":
-    "سطر Card Slot في iQOO ماليزيا: \"SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2\". لم تُفحص المناطق الأخرى.",
+  "iQOO Malaysia Card Slot row: \"SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2\". vivo Malaysia's store page lists only \"2 nano SIMs\". Other regions not checked.":
+    "سطر Card Slot في iQOO ماليزيا: \"SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2\". وتذكر صفحة متجر vivo ماليزيا \"2 nano SIMs\" فقط. لم تُفحص المناطق الأخرى.",
   "Not listed":
     "غير مذكور",
   "iQOO Malaysia's full spec page has Network, Connectivity and Location sections and lists no satellite feature anywhere; read 2026-12-19.":
@@ -134,8 +134,8 @@ export const text: PhoneTextAr = {
     "تذكر iQOO ماليزيا ذروة سطوع موضعية 10000 nits وHBM بقيمة 2800 nits (قُرئت في 2026-12-19). مؤجَّل: ذروة موضعية بقيمة 4,500 nits أو أكثر لا تُقارن بأرقام الهواتف الأخرى، لذا تبقى معلّقة.",
   "No US launch price":
     "لا يوجد سعر إطلاق أمريكي",
-  "No US launch. Malaysia: RM5,799 for 12GB + 256GB (TechNave, 8 December 2026). Not converted: Basis could not open an official iQOO price page or press release.":
-    "لا إطلاق أمريكي. ماليزيا: RM5,799 لنسخة 12GB + 256GB (TechNave، 8 ديسمبر 2026). لم يُحوَّل: لم يتمكن Basis من فتح صفحة أسعار رسمية من iQOO أو بيان صحفي.",
+  "No US launch. Malaysia: RM5,799 for 12GB + 256GB (TechNave, 8 December 2026). vivo Malaysia's official store lists the same price. Not converted: Basis uses only launch prices stated in an official announcement, not store prices.":
+    "لا إطلاق أمريكي. ماليزيا: RM5,799 لنسخة 12GB + 256GB (TechNave، 8 ديسمبر 2026). ويذكر المتجر الرسمي لـvivo ماليزيا السعر نفسه. لم يُحوَّل: لا يستخدم Basis إلا أسعار الإطلاق المذكورة في إعلان رسمي، لا أسعار المتاجر.",
   "A 1/1.3-inch main camera, a 3x Sony periscope and a 50MP ultra-wide. No independent camera test yet.":
     "كاميرا رئيسية بحجم 1/1.3 بوصة، وبيريسكوب Sony بتقريب 3x، وعدسة فائقة الاتساع 50MP. لا يوجد اختبار كاميرا مستقل بعد.",
   "No independent camera test yet.":

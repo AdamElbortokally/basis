@@ -291,7 +291,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           <p className="eyebrow">
             {T("The Basis chain")} · {groupName(locale, top)}
           </p>
-          <h2 id="chain-title">{T("What the hardware means in practice.")}</h2>
+          <h2 id="chain-title">{T("What the hardware means in practice")}</h2>
         </div>
         <Chain locale={locale} chain={topChain} className="hero-chain" />
       </section>
@@ -299,7 +299,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
       <section id="scores" className="score-strip section-shell" aria-labelledby="score-heading">
         <div>
           <p className="eyebrow">{T("Basis read")}</p>
-          <h2 id="score-heading">{T("Five computed scores.")}</h2>
+          <h2 id="score-heading">{T("Five computed scores")}</h2>
           <p className="fine-print">
             {T(
               "Each score is computed from the evidenced factors in its table below. Tap a score for a one-line explanation. Evidence coverage shows how much of the score's weight has verified evidence.",
@@ -314,7 +314,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           <div className="split">
             <div>
               <p className="eyebrow">{T("Long-term value")}</p>
-              <h2 id="value-title">{T("What it costs, how long it lasts, and what matches it for less.")}</h2>
+              <h2 id="value-title">{T("What it costs, how long it lasts, and what matches it for less")}</h2>
             </div>
             <div className="value-grid">
               <article className="value-wide">
@@ -473,7 +473,8 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                   <>
                     <p className="value-big">{T("About {date}", { date: support.until })}</p>
                     <p>
-                      {T("{n} years of updates promised in writing, counted from release.", { n: support.years })}
+                      {T("Basis estimate: {n} years of both OS and security updates, counted from release and read from the written promise below.", { n: support.years })}{" "}
+                      {T("The maker's promise, as written: {text}.", { text: p.factors["software-support-years"]?.value ?? "" })}
                       {support.perYear !== null ? (
                         <>
                           {" "}
@@ -556,7 +557,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
       <section className="deep-dives section-shell" aria-labelledby="deep-dives-title">
         <div className="section-heading">
           <p className="eyebrow">{T("The practical read")}</p>
-          <h2 id="deep-dives-title">{T("What the hardware gives you.")}</h2>
+          <h2 id="deep-dives-title">{T("What the hardware gives you")}</h2>
           <p>{T("Specifications are only the starting point. Each section makes the reasoning, evidence and limits visible.")}</p>
           <EvidenceLegend locale={locale} />
         </div>
@@ -627,7 +628,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         <div className="split">
           <div className="split-intro">
             <p className="eyebrow">{T("Matcher-only reads")}</p>
-            <h2 id="extra-title">{T("Travel and value.")}</h2>
+            <h2 id="extra-title">{T("Travel and value")}</h2>
             <p>{T("These feed Find my phone. They use the same computed method and show their gaps.")}</p>
           </div>
           <div className="extra-groups">
@@ -662,7 +663,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         <div className="sw-grid">
           <div>
             <p className="section-kicker">{T("Strengths")}</p>
-            <h3>{T("Where it earns its place.")}</h3>
+            <h3>{T("Where it earns its place")}</h3>
             <ul>
               {p.strengths.map((x) => (
                 <li key={x}>
@@ -675,7 +676,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             <p className="section-kicker warn">
               {T("Limitations")}
             </p>
-            <h3>{T("Where it falls short.")}</h3>
+            <h3>{T("Where it falls short")}</h3>
             <ul>
               {p.weaknesses.map((x) => (
                 <li key={x}>
@@ -699,7 +700,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         <div className="split">
           <div>
             <p className="eyebrow">{T("Basis verdict")}</p>
-            <h2 id="verdict-title">{T("The short answer.")}</h2>
+            <h2 id="verdict-title">{T("The short answer")}</h2>
           </div>
           <div className="verdict-grid">
             <article>
@@ -726,7 +727,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         <div className="split">
           <div className="split-intro">
             <p className="eyebrow">{T("Full specifications")}</p>
-            <h2 id="specs-title">{T("The raw inputs.")}</h2>
+            <h2 id="specs-title">{T("The raw inputs")}</h2>
             <p>
               {T("Every row links to where it came from.")} {p.pricing.note}
             </p>
@@ -778,7 +779,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
       <section className="section section-shell" aria-labelledby="regions-title">
         <div className="section-heading" style={{ marginBottom: 28 }}>
           <p className="eyebrow">{T("Regional notes")}</p>
-          <h2 id="regions-title">{T("What changes where you buy it.")}</h2>
+          <h2 id="regions-title">{T("What changes where you buy it")}</h2>
           <p>{T("SIM configuration, bands, charging and availability differ by market. Check the exact model before buying or travelling.")}</p>
         </div>
         <div className="region-grid">
@@ -813,7 +814,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
       <section id="checklist" className="section section-shell shop-check" aria-labelledby="checklist-title">
         <div className="section-heading" style={{ marginBottom: 28 }}>
           <p className="eyebrow">{T("Before you buy")}</p>
-          <h2 id="checklist-title">{T("A checklist for the shop.")}</h2>
+          <h2 id="checklist-title">{T("A checklist for the shop")}</h2>
           <p>{T("Tick the lines off on your phone in the store. Ticks stay on this page only and are not saved.")}</p>
         </div>
         {(() => {
@@ -850,7 +851,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
       <section className="compare section-shell" aria-labelledby="cmp-title">
         <div>
           <p className="eyebrow">{T("Comparison")}</p>
-          <h2 id="cmp-title">{T("Compare by what changes for you.")}</h2>
+          <h2 id="cmp-title">{T("Compare by what changes for you")}</h2>
         </div>
         <div>
           {ranks.length ? (

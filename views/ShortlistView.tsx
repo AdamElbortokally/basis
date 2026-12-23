@@ -57,7 +57,7 @@ export function ShortlistView({ locale }: { locale: Locale }) {
       <BreadcrumbLd locale={locale} trail={["/shortlist/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Shortlist")}</p>
-        <h1>{t(locale, "Your shortlist.")}</h1>
+        <h1>{t(locale, "Your shortlist")}</h1>
         <p className="lede">
           {t(
             locale,

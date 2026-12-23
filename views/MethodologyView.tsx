@@ -60,7 +60,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
       <BreadcrumbLd locale={locale} trail={["/methodology/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{T("Methodology")}</p>
-        <h1>{T("Scores should be inspectable.")}</h1>
+        <h1>{T("Scores should be inspectable")}</h1>
         <p className="lede">{T("A specification is not the outcome. It is the starting point of the analysis. This page explains every step from a source to a score.")}</p>
       </section>
 
@@ -228,7 +228,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
       <section className="section section-shell" aria-labelledby="rubrics-title">
         <div className="section-heading" style={{ marginBottom: 24 }}>
           <p className="eyebrow">{T("07 · The rubrics")}</p>
-          <h2 id="rubrics-title">{T("Every weight and threshold.")}</h2>
+          <h2 id="rubrics-title">{T("Every weight and threshold")}</h2>
           <p>{T("These are Basis analysis choices. They are published so you can disagree with them precisely.")}</p>
         </div>
         <div className="table-wrap" tabIndex={0} role="region" aria-label={T("Rubrics and weights")}>
@@ -344,7 +344,7 @@ function MethodHistory({ locale }: { locale: Locale }) {
     <section className="section section-shell page-end" aria-labelledby="method-history-title">
       <div className="section-heading" style={{ marginBottom: 24 }}>
         <p className="eyebrow">{T("08 · Method history")}</p>
-        <h2 id="method-history-title">{T("How the method has changed.")}</h2>
+        <h2 id="method-history-title">{T("How the method has changed")}</h2>
         <p>{T("Every change to the rubrics or the scoring that moved a phone's score, newest first, as logged on What changed. Each one links to the scores it moved, before and after.")}</p>
       </div>
       <ol className="method-history">

@@ -32,7 +32,7 @@ export function ShortlistList({ rows }: { rows: ShortlistRow[] }) {
   if (!saved.length) {
     return (
       <div className="shortlist-empty">
-        <h2>{t(locale, "Nothing saved yet.")}</h2>
+        <h2>{t(locale, "Nothing saved yet")}</h2>
         <p>
           {t(
             locale,

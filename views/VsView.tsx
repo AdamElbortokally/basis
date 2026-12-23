@@ -32,7 +32,7 @@ export function VsView({ locale, pair }: { locale: Locale; pair: string }) {
       <ComparisonView a={a} b={b} locale={locale} />
       <section className="section section-shell page-end" aria-labelledby="more-title">
         <p className="eyebrow">{t(locale, "Keep comparing")}</p>
-        <h2 id="more-title">{t(locale, "Other comparisons with these phones.")}</h2>
+        <h2 id="more-title">{t(locale, "Other comparisons with these phones")}</h2>
         <FeaturedPairs locale={locale} only={[a.identity.slug, b.identity.slug]} skip={pair} />
         <p style={{ marginTop: 24 }}>
           <a className="text-link" href={`${href(locale, "/compare/")}?a=${a.identity.slug}`}>

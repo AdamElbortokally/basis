@@ -206,7 +206,7 @@ export function Matcher({
         {!chosen.length ? (
           <>
             <p className="result-label">{t(locale, "Your fit")}</p>
-            <h3>{t(locale, "Choose what matters to you.")}</h3>
+            <h3>{t(locale, "Choose what matters to you")}</h3>
             <p>
               {t(locale, "Set at least one priority. Basis weights them 3 / 2 / 1 and averages the computed category scores — no hidden recommendation model.")}
             </p>
@@ -214,7 +214,7 @@ export function Matcher({
         ) : !lead ? (
           <>
             <p className="result-label">{t(locale, "Your fit")}</p>
-            <h3>{t(locale, "No phone on Basis matches those filters.")}</h3>
+            <h3>{t(locale, "No phone on Basis matches those filters")}</h3>
             <p>
               {filteredOut.map((f) => `${f.phone.identity.model}: ${f.reason}`).join(" · ")}.{" "}
               <button type="button" className="linkish" onClick={() => setFilters({})}>
@@ -225,7 +225,7 @@ export function Matcher({
         ) : !hasScoredSelection ? (
           <>
             <p className="result-label">{t(locale, "Your fit")}</p>
-            <h3>{t(locale, "Not enough scored evidence yet.")}</h3>
+            <h3>{t(locale, "Not enough scored evidence yet")}</h3>
             <p>
               {t(locale, "No phone has scored data for {areas}, so Basis cannot name a best match or calculate a fit.", {
                 areas: unscored.map((u) => groupName(locale, u)).join(locale === "ar" ? "، " : ", "),

@@ -64,7 +64,7 @@ export default function GlobalNotFound() {
           {(["en", "ar"] as const).map((locale) => (
             <section key={locale} className="page-head section-shell" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
               {locale === "en" ? <p className="eyebrow">404</p> : null}
-              {locale === "en" ? <h1>{t(locale, "Not on Basis.")}</h1> : <p className="lede" style={{ font: "500 32px/1.2 var(--serif)", margin: "0 0 12px" }}>{t(locale, "Not on Basis.")}</p>}
+              {locale === "en" ? <h1>{t(locale, "Not on Basis")}</h1> : <p className="lede" style={{ font: "500 32px/1.2 var(--serif)", margin: "0 0 12px" }}>{t(locale, "Not on Basis")}</p>}
               <p className="lede">{t(locale, "That page doesn't exist. Basis only lists phones it has researched.")}</p>
               <p className="nf-links">
                 {WAYS_OUT.map(([path, label]) => (

@@ -259,7 +259,7 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
       <section className="section section-shell" aria-labelledby="factors-title">
         <div className="section-heading" style={{ marginBottom: 24 }}>
           <p className="eyebrow">{t(locale, "Evidence side by side")}</p>
-          <h2 id="factors-title">{t(locale, "Every scored factor.")}</h2>
+          <h2 id="factors-title">{t(locale, "Every scored factor")}</h2>
         </div>
         <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Factor comparison")}>
           <table>
@@ -296,7 +296,7 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
       <section className="section section-shell" aria-labelledby="specs-title">
         <div className="section-heading" style={{ marginBottom: 24 }}>
           <p className="eyebrow">{t(locale, "Full specifications")}</p>
-          <h2 id="specs-title">{t(locale, "The raw inputs.")}</h2>
+          <h2 id="specs-title">{t(locale, "The raw inputs")}</h2>
           <p>{t(locale, "Sources for each row are on the individual phone pages.")}</p>
         </div>
         <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Full specification comparison")}>

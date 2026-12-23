@@ -194,7 +194,7 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
         <section className="cn-scene" id="cn-chain" data-scene="chain" aria-label={t(locale, "How Basis works")}>
           <div className="cn-col">
             <p className="cn-eyebrow">{t(locale, "How Basis simplifies")}</p>
-            <h2>{t(locale, "Three questions for every device.")}</h2>
+            <h2>{t(locale, "Three questions for every device")}</h2>
             <ol className="cn-steps cn-live">
               {steps.map((s, i) => (
                 <li key={s.n} data-step={i} className={`${i === 0 ? "on" : ""}${i >= 1 ? " tr" : ""}`.trim() || undefined}>
@@ -263,7 +263,7 @@ export function CineStage({ tagline, demo, ring, total }: { tagline: string; dem
         <section className="cn-scene" id="cn-go" data-scene="go" aria-label={t(locale, "Get started")}>
           <div className="cn-col">
             <p className="cn-eyebrow">{t(locale, "Ready?")}</p>
-            <h2>{t(locale, "The right phone, with the proof.")}</h2>
+            <h2>{t(locale, "The right phone, with the proof")}</h2>
             <p className="cn-lede">
               {t(locale, "Every phone is explained the same way, with the evidence behind it. Anything we can't verify is marked Data pending, never guessed.")}
             </p>

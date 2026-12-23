@@ -42,7 +42,7 @@ export function EvidenceView({ locale }: { locale: Locale }) {
       <BreadcrumbLd locale={locale} trail={["/evidence/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Evidence ledger")}</p>
-        <h1>{t(locale, "What we know, and what we don't.")}</h1>
+        <h1>{t(locale, "What we know, and what we don't")}</h1>
         <p className="lede">
           {t(
             locale,

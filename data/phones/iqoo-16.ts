@@ -15,7 +15,7 @@ const phone: PhoneData = {
     launchPriceUSD: null,
     display: "Price varies by market",
     note:
-      "No US launch found. Malaysian launch reports (8 December 2026) give RM5,799 for 12GB + 256GB, with RM200 off during pre-orders (TechNave; Lowyat and Gizmochina list the pre-order prices RM5,599, RM5,999 and RM6,399). Basis could not open an iQOO press release or official store page stating the ringgit price, so the price is not converted and Value stays pending.",
+      "No US launch found. Malaysian launch reports (8 December 2026) give RM5,799 for 12GB + 256GB, with RM200 off during pre-orders (TechNave; Lowyat and Gizmochina list the pre-order prices RM5,599, RM5,999 and RM6,399). vivo Malaysia's official store lists RM5,799 for 12GB + 256GB, on offer at RM5,499 on 23 December 2026. Basis converts only launch prices stated in an official announcement, not store prices, so the price is not converted and Value stays pending.",
     sourceId: "technave-my-launch",
   },
   regional: {
@@ -40,7 +40,7 @@ const phone: PhoneData = {
     asia: {
       sim: "iQOO Malaysia's spec page lists \"SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2\".",
       bands: "Not confirmed by Basis sources — check local listing.",
-      charging: "100W wired (iQOO Malaysia spec page); 40W wireless with the included charger (iQOO product page).",
+      charging: "100W wired (iQOO Malaysia spec page); 40W wireless with the included charger (iQOO Malaysia product page).",
       availability: "On sale in Malaysia from 8 December 2026, its first launch outside China (TechNave, Beebom); 12GB + 256GB, 12GB + 512GB and 16GB + 512GB. Reports say India follows on 7 January 2027. It launched in China earlier; Basis did not open iQOO China's pages, so the China figures are not used.",
     },
   },
@@ -72,12 +72,21 @@ const phone: PhoneData = {
     },
     {
       id: "iqoo-product",
-      name: "iQOO — iQOO 16 product page",
+      name: "iQOO Malaysia — iQOO 16 product page",
       publisher: "iQOO (vivo)",
-      url: "https://www.iqoo.com/en/products/iqoo-16",
+      url: "https://www.iqoo.com/my/products/iqoo-16",
       accessed: "2026-12",
       status: "verified",
-      note: "States the \"1/1.3-inch Ultra-Bright Sensor\" f/1.68 main camera, \"50 MP Sony 3x Periscope Camera\" 1/1.95'' f/2.65 with \"3x Optical Zoom\", 50 MP ultra-wide, \"100W Wired + 40W Wireless Charging\" (40W only with the included charger), 8300 mAh typical battery and the \"8.5K Arctic VC Cooling System\" (8500 mm² single-layer VC). No 4K frame rate, Log video or update commitment. The page names no country. Read 2026-12-19.",
+      note: "States the \"1/1.3-inch Ultra-Bright Sensor\" f/1.68 main camera, \"50 MP Sony 3x Periscope Camera\" 1/1.95'' f/2.65 with \"3x Optical Zoom\", 50 MP ultra-wide, \"100W Wired + 40W Wireless Charging\" (40W only with the included charger), 8300 mAh typical battery and the \"8.5K Arctic VC Cooling System\" (8500 mm² single-layer VC). No 4K frame rate, Log video or update commitment. Read 2026-12-23; the same text is on iQOO's global page.",
+    },
+    {
+      id: "vivo-my-store",
+      name: "vivo Malaysia official store — iQOO 16",
+      publisher: "vivo",
+      url: "https://shop.vivo.com/my/product/2787",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Linked from iQOO Malaysia's product page. Lists the iQOO 16 in stock on 2026-12-23: 12GB + 256GB at RM5,499, marked down from RM5,799; 12GB + 512GB and 16GB + 512GB also offered. Confirms the phone is on official sale outside China.",
     },
     {
       id: "technave-my-launch",
@@ -284,7 +293,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "iqoo-my-params",
       date: "2026-12-19",
-      note: "iQOO Malaysia Card Slot row: \"SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2\". Other regions not checked.",
+      note: "iQOO Malaysia Card Slot row: \"SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2\". vivo Malaysia's store page lists only \"2 nano SIMs\". Other regions not checked.",
     },
     "satellite-messaging": {
       value: "Not listed",
@@ -320,7 +329,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "No US launch. Malaysia: RM5,799 for 12GB + 256GB (TechNave, 8 December 2026). Not converted: Basis could not open an official iQOO price page or press release.",
+      note: "No US launch. Malaysia: RM5,799 for 12GB + 256GB (TechNave, 8 December 2026). vivo Malaysia's official store lists the same price. Not converted: Basis uses only launch prices stated in an official announcement, not store prices.",
     },
   },
   useCases: {

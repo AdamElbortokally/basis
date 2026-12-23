@@ -32,7 +32,7 @@ export function CompareView({ locale }: { locale: Locale }) {
       <BreadcrumbLd locale={locale} trail={["/compare/"]} />
       <section className="page-head section-shell">
         <p className="eyebrow">{t(locale, "Compare")}</p>
-        <h1>{t(locale, "Compare by what changes for you.")}</h1>
+        <h1>{t(locale, "Compare by what changes for you")}</h1>
         <p className="lede">
           {t(
             locale,
@@ -46,7 +46,7 @@ export function CompareView({ locale }: { locale: Locale }) {
       <LiveCompare phones={phones.map((p) => forCompare(localizePhone(p, locale)))} />
       <section className="section section-shell page-end" aria-labelledby="popular-title">
         <p className="eyebrow">{t(locale, "Popular comparisons")}</p>
-        <h2 id="popular-title">{t(locale, "The pairs buyers weigh up most.")}</h2>
+        <h2 id="popular-title">{t(locale, "The pairs buyers weigh up most")}</h2>
         <FeaturedPairs locale={locale} />
         <p style={{ marginTop: 24 }}>
           <a className="text-link" href={href(locale, "/vs/")}>
