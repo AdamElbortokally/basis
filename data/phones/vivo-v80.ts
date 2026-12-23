@@ -222,14 +222,29 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-12",
   illustration: {
-    frame: "#2a2f2c",
-    back: "#3a4a44",
-    backAccent: "#5f7a70",
-    camera: "generic",
+    frame: "#2B2B2D",
+    back: "#3A3A3D",
+    backAccent: "#1F1F21",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0.042, dy: 0.012, w: 0.92, h: 0.30, radius: 0.25,
+      lenses: [
+        { x: 0.175, y: 0.30, r: 0.115, ring: "single" },
+        { x: 0.175, y: 0.73, r: 0.115, ring: "single" },
+        { x: 0.467, y: 0.73, r: 0.062, ring: "bare" },
+      ],
+      extras: [{ kind: "flash", x: 0.458, y: 0.30, r: 0.045 }],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.05 },
     lenses: 3,
-    screen: ["#173e3a", "#2f5f55", "#071c20"],
-    verified: null,
-    note: "Neutral placeholder: the layout, colour and size were not checked visually for this phone, so nothing is drawn from the real design.",
+    screen: ["#101012", "#3A3A44", "#9A9AA8"],
+    verified: {
+      lenses: { url: "https://www.vivo.com/sa/en/products/v80", checked: "2026-12-23", method: "visual", seen: "Official Gallery and Overview pictures of the back show three rear camera windows: two large lenses stacked on the left and one small lens beside the lower one." },
+      dims: null,
+      colour: null,
+      layout: { url: "https://www.vivo.com/sa/en/products/v80", checked: "2026-12-23", method: "visual", seen: "Gallery back view and tilted view: a wide raised rounded-square plate across nearly the full width at the top, two large lenses stacked at the left, a flash dot to the right of the upper lens, and one small lens to the right of the lower lens." },
+      front: { url: "https://www.vivo.com/sa/en/products/v80", checked: "2026-12-23", method: "visual", seen: "Gallery front view: one small round punch-hole camera centred at the top of the screen." },
+    },
+    note: "Layout and front camera were checked by looking at the pictures on vivo's Saudi Arabia V80 page and its Gallery tab (2026-12-23, visual) and drawn as original art; positions are estimated by eye from straight-on and tilted pictures, and the module's right edge is read from the tilted view. The Gallery page's browser title says V80 Lite but its address and pictures are the V80's (three windows, ZEISS badge on the overview). Colour, body, edges and side keys were not drawn; size is the default proportion.",
   },
 };
 

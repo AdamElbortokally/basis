@@ -212,14 +212,28 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-12",
   illustration: {
-    frame: "#2a2f2c",
-    back: "#3a4a44",
-    backAccent: "#5f7a70",
-    camera: "generic",
+    frame: "#2B2B2D",
+    back: "#3A3A3D",
+    backAccent: "#1F1F21",
+    rear: {
+      shape: "rounded-rect", anchor: "top-left", dx: 0.054, dy: 0.025, w: 0.516, h: 0.287, radius: 0.22,
+      lenses: [
+        { x: 0.32, y: 0.285, r: 0.108, ring: "single" },
+        { x: 0.32, y: 0.715, r: 0.108, ring: "single" },
+      ],
+      extras: [{ kind: "flash", x: 0.77, y: 0.275, r: 0.045 }],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.05 },
     lenses: 2,
-    screen: ["#173e3a", "#2f5f55", "#071c20"],
-    verified: null,
-    note: "Neutral placeholder: the layout, colour and size were not checked visually for this phone, so nothing is drawn from the real design.",
+    screen: ["#101012", "#3A3A44", "#9A9AA8"],
+    verified: {
+      lenses: { url: "https://www.vivo.com/sa/en/products/v80-lite-5g", checked: "2026-12-23", method: "visual", seen: "Official Gallery picture of the back shows two rear camera windows (two large lenses stacked in a column), matching the spec's two rear cameras." },
+      dims: null,
+      colour: null,
+      layout: { url: "https://www.vivo.com/sa/en/products/v80-lite-5g", checked: "2026-12-23", method: "visual", seen: "Gallery back view: a raised rounded-square plate at the top left holding two large lenses stacked in a column, with a round flash to the right of the upper lens and small 50MP text at the right of the plate." },
+      front: { url: "https://www.vivo.com/sa/en/products/v80-lite-5g", checked: "2026-12-23", method: "visual", seen: "Gallery front view: one small round punch-hole camera centred at the top of the screen." },
+    },
+    note: "Layout and front camera were checked by looking at the Gallery pictures on vivo's Saudi Arabia V80 Lite 5G page (2026-12-23, visual) and drawn as original art; positions are estimated by eye from a straight-on picture. Colour, body, edges and side keys were not drawn; size is the default proportion.",
   },
 };
 
