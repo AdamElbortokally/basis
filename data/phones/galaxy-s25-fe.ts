@@ -61,6 +61,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "notebookcheck-review",
+      name: "Notebookcheck — Samsung Galaxy S25 FE smartphone review",
+      publisher: "Notebookcheck",
+      url: "https://www.notebookcheck.net/The-most-affordable-Galaxy-S25-has-cut-corners-in-the-wrong-area-Samsung-Galaxy-S25-FE-smartphone-review.1136160.0.html",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Published 14 October 2025. The 3DMark Wild Life Extreme Stress Test chart lists the Galaxy S25 FE at 53.8% stability.",
+    },
+    {
       id: "samsung-newsroom-global",
       name: "Samsung Global Newsroom — Meet Samsung Galaxy S25 FE",
       publisher: "Samsung",
@@ -212,13 +221,13 @@ const phone: PhoneData = {
       date: "2025-09",
     },
     "sustained-performance": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not recorded a stress-test stability figure for this phone yet.",
+      value: "53.8% GPU stress-test stability",
+      measure: 53.8,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2025-10-14",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart: the Galaxy S25 FE's own row reads 53.8%.",
     },
     "display-size": {
       value: "6.7 inches",
@@ -359,7 +368,7 @@ const phone: PhoneData = {
         bestFor: "Regular gamers on a mid-range budget",
       },
       scenarios: ["Popular 3D games at medium-high settings", "Fast 120Hz scrolling"],
-      limitations: "Well behind current flagships, and Basis has no stress-test figure for it yet.",
+      limitations: "Well behind current flagships, and it kept 53.8% in Notebookcheck's Wild Life Extreme Stress Test.",
     },
     productivity: {
       summary: "Fast enough for anything everyday, with 128GB to 512GB and seven years of updates.",

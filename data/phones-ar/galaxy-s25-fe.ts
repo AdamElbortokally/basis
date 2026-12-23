@@ -248,4 +248,10 @@ export const text: PhoneTextAr = {
     "النسخة المبيعة في السعودية ومصر تأتي بسعة تخزين 512GB.",
   "Its seven years of updates are counted from September 2025, not from when you buy it.":
     "تُحتسب سنوات تحديثاته السبع من سبتمبر 2025، لا من تاريخ شرائك له.",
+  "53.8% GPU stress-test stability":
+    "ثبات 53.8% في اختبار إجهاد معالج الرسوميات",
+  "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart: the Galaxy S25 FE's own row reads 53.8%.":
+    "في مخطط 3DMark Wild Life Extreme Stress Test لدى Notebookcheck يظهر صف Galaxy S25 FE نفسه بنسبة 53.8%.",
+  "Well behind current flagships, and it kept 53.8% in Notebookcheck's Wild Life Extreme Stress Test.":
+    "متأخر كثيرًا عن الهواتف الرائدة الحالية، وحافظ على 53.8% في اختبار Wild Life Extreme Stress Test لدى Notebookcheck.",
 };

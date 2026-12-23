@@ -87,7 +87,7 @@ const phone: PhoneData = {
       url: "https://www.notebookcheck.net/The-mini-version-of-one-of-the-best-camera-smartphones-saves-a-lot-of-money-Vivo-X300-FE-Smartphone-Review.1335709.0.html",
       accessed: "2026-12",
       status: "verified",
-      note: "Published 6 July 2026. Geekbench 6 multi-core 9,276; 3DMark Wild Life Extreme Stress Test 77%; 24:45h in Notebookcheck's Wi-Fi test; cons include USB 2.0 only.",
+      note: "Published 6 July 2026. Geekbench 6 multi-core 9,276; 3DMark Wild Life Extreme Unlimited 4,926 points; 3DMark Wild Life Extreme Stress Test 77%; 24:45h in Notebookcheck's Wi-Fi test; cons include USB 2.0 only.",
     },
     {
       id: "vivo-in-store",
@@ -150,7 +150,15 @@ const phone: PhoneData = {
       date: "2026-12-16",
     },
     "cooling-design": P("Basis found no cooling claim (vapor chamber or graphite) on vivo's Saudi X300 FE pages."),
-    "gpu-benchmark": P("Notebookcheck's review has no Wild Life Extreme score for the X300 FE that Basis could read; GSMArena could not be opened (rate limited) on 2026-12-16."),
+    "gpu-benchmark": {
+      value: "3DMark Wild Life Extreme Unlimited: 4,926 points",
+      measure: 4926,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2026-07-06",
+      note: "Notebookcheck's Wild Life Extreme Unlimited chart: the Vivo X300 FE's own row reads 4926 Points (its on-screen Wild Life Extreme run: 4959).",
+    },
     "sustained-performance": {
       value: "77% GPU stress-test stability",
       measure: 77,
@@ -292,7 +300,7 @@ const phone: PhoneData = {
         bestFor: "Gamers who want a small phone",
       },
       scenarios: ["Longer sessions of popular 3D games", "Fast games at 120Hz"],
-      limitations: "Peak graphics score not yet read by Basis, so the gaming picture is incomplete.",
+      limitations: "Its peak graphics score is 4,926 points in Notebookcheck's Wild Life Extreme Unlimited test.",
     },
     productivity: {
       summary: "8GB or 12GB RAM, fast UFS 4.1 storage and a long update window in a compact body.",

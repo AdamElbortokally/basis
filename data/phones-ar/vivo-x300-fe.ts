@@ -80,8 +80,10 @@ export const text: PhoneTextAr = {
     "120 Hz",
   "Basis found no cooling claim (vapor chamber or graphite) on vivo's Saudi X300 FE pages.":
     "لم يجد Basis أي ادعاء تبريد (غرفة تبخير أو جرافيت) في صفحات vivo السعودية لهاتف X300 FE.",
-  "Notebookcheck's review has no Wild Life Extreme score for the X300 FE that Basis could read; GSMArena could not be opened (rate limited) on 2026-12-16.":
-    "لا تتضمن مراجعة Notebookcheck نتيجة Wild Life Extreme لهاتف X300 FE تمكّن Basis من قراءتها؛ ولم يُفتح GSMArena (تقييد عدد الطلبات) في 2026-12-16.",
+  "3DMark Wild Life Extreme Unlimited: 4,926 points":
+    "3DMark Wild Life Extreme Unlimited: ‏4,926 نقطة",
+  "Notebookcheck's Wild Life Extreme Unlimited chart: the Vivo X300 FE's own row reads 4926 Points (its on-screen Wild Life Extreme run: 4959).":
+    "في مخطط Wild Life Extreme Unlimited لدى Notebookcheck يظهر صف Vivo X300 FE نفسه بقيمة 4926 نقطة (وفي تشغيله على الشاشة لاختبار Wild Life Extreme: 4959).",
   "77% GPU stress-test stability":
     "ثبات 77% في اختبار إجهاد معالج الرسوميات",
   "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart: Vivo X300 FE 77%.":
@@ -160,8 +162,8 @@ export const text: PhoneTextAr = {
     "مقاطع مقرّبة عند 3×",
   "A fast Snapdragon 8 Gen 5 that held 77% of its graphics performance in Notebookcheck's stress test.":
     "معالج Snapdragon 8 Gen 5 سريع حافظ على 77% من أداء رسومياته في اختبار الإجهاد لدى Notebookcheck.",
-  "Peak graphics score not yet read by Basis, so the gaming picture is incomplete.":
-    "لم يقرأ Basis نتيجة الرسوميات القصوى بعد، لذا فصورة الألعاب غير مكتملة.",
+  "Its peak graphics score is 4,926 points in Notebookcheck's Wild Life Extreme Unlimited test.":
+    "نتيجته القصوى في الرسوميات 4,926 نقطة في اختبار Wild Life Extreme Unlimited لدى Notebookcheck.",
   "Snapdragon 8 Gen 5, 120Hz AMOLED":
     "Snapdragon 8 Gen 5، شاشة AMOLED بمعدل 120Hz",
   "Adreno 829 GPU":
