@@ -194,4 +194,28 @@ export const WARRANTY: Record<string, Partial<Record<"eg" | "sa", WarrantyEntry>
       note: "Carlcare Egypt: smartphones 12+1 months, internal battery same as the phone, in-box charger/cable/earphone 6 months. Saudi Carlcare page loaded empty; sa pending.",
     },
   },
+  Motorola: {
+    eg: {
+      url: "https://help.motorola.com/hc/apps/settings/legal/global/en-gb/CGT1507061106.html",
+      checked: "2026-12-23",
+      terms: [
+        { months: 12, part: "phone" },
+        { months: 12, part: "battery" },
+        { months: 6, part: "charger" },
+        { months: 6, part: "accessories" },
+      ],
+      note: "Motorola Mobility LLC Limited Warranty, country table, Egypt, models All: phone 12, charger 6, USB cable 6, wired earphones 6, wireless earbuds 12, non-removable battery 12, removable battery 6, repairs 90 days. Global table with a row per country, not an Egypt-only page.",
+    },
+    sa: {
+      url: "https://help.motorola.com/hc/apps/settings/legal/global/en-gb/CGT1507061106.html",
+      checked: "2026-12-23",
+      terms: [
+        { months: 24, part: "phone" },
+        { months: 24, part: "battery" },
+        { months: 6, part: "charger" },
+        { months: 6, part: "accessories" },
+      ],
+      note: "Same table, Saudi Arabia, models All: phone 24, charger 6, USB cable 6, wired earphones 6, wireless earbuds 24, non-removable battery 24, removable battery 6, repairs 90 days.",
+    },
+  },
 };

@@ -37,6 +37,19 @@ export const EASY_MODES: Record<string, EasyMode> = {
     checked: "2026-12-15",
     note: "HONOR support: Settings > System & updates > Simple mode; larger icons and fonts, louder volume.",
   },
+  Motorola: {
+    name: "Easy mode",
+    url: "https://help.motorola.com/hc/3700/16/na/en-us/CG2117832917.html",
+    checked: "2026-12-23",
+    only: ["moto-g-2026"],
+    note: "Motorola help, 'Simplify your phone (Android 16) - moto g - 2026': essentials-only layout, larger text and icons, three-button navigation; Settings > System > Easy mode. Page is for the moto g 2026 only.",
+  },
+  realme: {
+    name: "Simple Mode",
+    url: "https://www.realme.com/eu/realme-ui",
+    checked: "2026-12-23",
+    note: "realme UI page (Europe): 'Simple Mode' under Mode; makes icons larger and easier to see and interact with. Page gives no model or version limits.",
+  },
   Samsung: {
     name: "Easy mode",
     url: "https://www.samsung.com/ae/support/mobile-devices/using-easy-mode-on-my-samsung-phone/",
