@@ -20,8 +20,13 @@ const CASES: [string, string][] = [
   // Decimals and clock times are left as written.
   ["نحو 3.5 ساعات", "نحو 3.5 ساعات"],
   ["15:38 ساعات", "15:38 ساعات"],
+  ["1–2 سنوات", "1–2 سنوات"],
 ];
 for (const [given, want] of CASES) assert.equal(countAr(given), want, given);
 assert.equal(t("ar", "{n} phones on Basis", { n: 45 }), "45 هاتفًا على Basis");
 assert.equal(t("en", "{n} phones on Basis", { n: 45 }), "45 phones on Basis");
+// Text passed in as a value, such as a quote from a shop listing, is never reworded.
+const quote = "ضمان 2 سنوات";
+const quoted = t("ar", "{saving} since {date}", { saving: quote, date: "x" });
+assert.ok(quoted.includes(quote), quoted);
 console.log(`✓ Arabic counts: ${CASES.length} number forms`);

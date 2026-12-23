@@ -25,8 +25,11 @@ const fill = (s: string, vars?: Vars) =>
 /** A UI string in the page's language. Unknown keys fall back to English. */
 export function t(locale: Locale, en: string, vars?: Vars): string {
   if (locale !== "ar") return fill(en, vars);
-  const ar = fill(AR[en] ?? en, vars);
-  return vars ? countAr(ar) : ar;
+  const ar = AR[en] ?? en;
+  if (!vars) return ar;
+  // Numbers first, so only counts Basis fills in are reworded, never text inside another value (such as a quoted listing).
+  const counts = Object.fromEntries(Object.entries(vars).filter(([, v]) => typeof v === "number" || /^\d[\d,]*$/.test(v)));
+  return fill(countAr(fill(ar, counts)), vars);
 }
 
 /** The counted nouns Arabic strings use after a number: [one, two (subject), two (after a preposition or noun), 11 to 99, whole hundreds]. */
@@ -38,7 +41,7 @@ const COUNTED: Record<string, [string, string, string, string, string]> = {
   "ساعات": ["ساعة واحدة", "ساعتان", "ساعتين", "ساعة", "ساعة"],
   "نقاط": ["نقطة واحدة", "نقطتان", "نقطتين", "نقطة", "نقطة"],
 };
-const COUNT_RE = new RegExp(`(^|[^\\d.,/:])(لـ |(?:من|في|على|درجات|يمتد|تشمل) )?(\\d[\\d,]*) (${Object.keys(COUNTED).join("|")})(?![\\u0600-\\u06FF])`, "g");
+const COUNT_RE = new RegExp(`(^|[^\\d.,/:–-])(لـ |(?:من|في|على|درجات|يمتد|تشمل) )?(\\d[\\d,]*) (${Object.keys(COUNTED).join("|")})(?![\\u0600-\\u06FF])`, "g");
 
 /**
  * Arabic nouns change with the number before them: "3 هواتف" but "45 هاتفًا", "عاملين" for two. Translations are written
