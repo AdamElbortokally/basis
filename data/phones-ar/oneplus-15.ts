@@ -20,8 +20,8 @@ export const text: PhoneTextAr = {
     "فُتح الطلب المسبق في 4 ديسمبر 2025 على OnePlus.com بسعر $899.99 (12GB/256GB) و$999.99 (16GB/512GB)؛ ومعروض للبيع عبر OnePlus وAmazon بحلول 19 ديسمبر 2025.",
   "GSMArena's European review unit has a tray with two physical SIM slots; using eSIM disables one of them. The UK page also lists Dual eSIM.":
     "وحدة المراجعة الأوروبية لدى GSMArena فيها درج بمنفذين لشريحتين فعليتين؛ واستخدام eSIM يعطّل أحدهما. وتذكر الصفحة البريطانية أيضًا eSIM مزدوجة.",
-  "120W SUPERVOOC wired and 50W AIRVOOC wireless listed on the OnePlus UK page. GSMArena's European unit shipped without a charger (USB-A to USB-C cable only).":
-    "شحن سلكي 120W SUPERVOOC ولاسلكي 50W AIRVOOC مذكوران في صفحة OnePlus UK. ووصلت الوحدة الأوروبية لدى GSMArena دون شاحن (كابل USB-A إلى USB-C فقط).",
+  "120W SUPERVOOC wired and 50W AIRVOOC wireless listed on the OnePlus global page. GSMArena's European unit shipped without a charger (USB-A to USB-C cable only).":
+    "شحن سلكي 120W SUPERVOOC ولاسلكي 50W AIRVOOC مذكوران في صفحة OnePlus العالمية. ووصلت الوحدة الأوروبية لدى GSMArena دون شاحن (كابل USB-A إلى USB-C فقط).",
   "Global launch 13 November 2025: €950 (12GB/256GB) and €1,100 (16GB/512GB); UK £850 and £980 (GSMArena launch-price report).":
     "الإطلاق العالمي في 13 نوفمبر 2025: €950 ‏(12GB/256GB) و€1,100 ‏(16GB/512GB)؛ والمملكة المتحدة £850 و£980 (تقرير GSMArena عن أسعار الإطلاق).",
   "OnePlus India page lists Dual eSIM (OTA-scheduled). Physical SIM configuration for Asian models not confirmed by Basis sources — check local listing.":
@@ -148,8 +148,8 @@ export const text: PhoneTextAr = {
     "120W SUPERVOOC",
   "50W AIRVOOC":
     "50W AIRVOOC",
-  "Requires the OnePlus AIRVOOC 50W Magnetic Charger (UK page footnote). Also listed on the US page.":
-    "يتطلب شاحن OnePlus AIRVOOC 50W المغناطيسي (حاشية الصفحة البريطانية). ومذكور أيضًا في الصفحة الأمريكية.",
+  "Requires the OnePlus AIRVOOC 50W Magnetic Charger (global page footnote). Also listed on the US page.":
+    "يتطلب شاحن OnePlus AIRVOOC 50W المغناطيسي (حاشية الصفحة العالمية). ومذكور أيضًا في الصفحة الأمريكية.",
   "23h 07m — GSMArena Active Use Score":
     "23 ساعة و07 دقائق — نقاط الاستخدام الفعلي في GSMArena",
   "GSMArena calls this the highest Active Use Score it has recorded. European unit.":

@@ -8,7 +8,7 @@ export const text: PhoneTextAr = {
     "200 غ",
   "About $1,226 (UK base model) — converted from £899.99, the official UK launch price":
     "نحو $1,226 (الطراز البريطاني الأساسي) — محوّلًا من £899.99، سعر الإطلاق الرسمي في المملكة المتحدة",
-  "No US launch. Honor UK lists £899.99 for the UK base model model (UK release, 6 May 2026). Converted at 0.73431 GBP per US dollar (European Central Bank reference rate, 2026-05-06). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
+  "No US launch. Honor UK lists £899.99 for the UK base model (UK release, 6 May 2026). Converted at 0.73431 GBP per US dollar (European Central Bank reference rate, 2026-05-06). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
     "لا يوجد إطلاق في الولايات المتحدة. تذكر Honor UK سعر £899.99 للطراز البريطاني الأساسي (الإصدار البريطاني، 6 مايو 2026). حُوّل بسعر 0.73431 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-05-06). تشمل الأسعار البريطانية ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا بجانب الأسعار الأمريكية.",
   "Basis found no US listing from Honor.":
     "لم يجد Basis قائمة أمريكية من Honor.",

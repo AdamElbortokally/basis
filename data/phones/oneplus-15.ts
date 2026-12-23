@@ -33,7 +33,7 @@ const phone: PhoneData = {
         "GSMArena's European review unit has a tray with two physical SIM slots; using eSIM disables one of them. The UK page also lists Dual eSIM.",
       bands: "Not confirmed by Basis sources — check local listing.",
       charging:
-        "120W SUPERVOOC wired and 50W AIRVOOC wireless listed on the OnePlus UK page. GSMArena's European unit shipped without a charger (USB-A to USB-C cable only).",
+        "120W SUPERVOOC wired and 50W AIRVOOC wireless listed on the OnePlus global page. GSMArena's European unit shipped without a charger (USB-A to USB-C cable only).",
       availability:
         "Global launch 13 November 2025: €950 (12GB/256GB) and €1,100 (16GB/512GB); UK £850 and £980 (GSMArena launch-price report).",
     },
@@ -72,7 +72,7 @@ const phone: PhoneData = {
     { group: "Video", label: "Other modes (GSMArena)", value: "8K@30fps, 4K@30/60/120fps, 1080p@30/60/240fps, gyro-EIS, LUT", sourceId: "gsmarena-review" },
     { group: "Battery", label: "Capacity", value: "7,300mAh Silicon NanoStack", sourceId: "oneplus-global" },
     { group: "Battery", label: "Wired charging", value: "120W SUPERVOOC (global/UK/India); 80W SUPERVOOC (US)", sourceId: "oneplus-global" },
-    { group: "Battery", label: "Wireless charging", value: "50W AIRVOOC (with OnePlus AIRVOOC 50W Magnetic Charger)", sourceId: "oneplus-uk" },
+    { group: "Battery", label: "Wireless charging", value: "50W AIRVOOC (with OnePlus AIRVOOC 50W Magnetic Charger)", sourceId: "oneplus-global" },
     { group: "Battery", label: "Longevity claim (US)", value: "Maintains 80% capacity after 4 years", sourceId: "oneplus-us" },
     { group: "Build", label: "Dimensions and weight", value: "161.4 × 76.7 × 8.1mm, 211g", sourceId: "gsmarena-review" },
     { group: "Build", label: "Water and dust", value: "IP68/IP69K", sourceId: "gsmarena-review-design" },
@@ -104,15 +104,7 @@ const phone: PhoneData = {
       name: "OnePlus — OnePlus 15 product page (Global)",
       publisher: "OnePlus",
       url: "https://www.oneplus.com/global/15",
-      accessed: "2026-10",
-      status: "verified",
-    },
-    {
-      id: "oneplus-uk",
-      name: "OnePlus — OnePlus 15 product page (UK)",
-      publisher: "OnePlus",
-      url: "https://www.oneplus.com/uk/15",
-      accessed: "2026-10",
+      accessed: "2026-12",
       status: "verified",
     },
     {
@@ -419,9 +411,9 @@ const phone: PhoneData = {
       measure: 50,
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "oneplus-uk",
-      date: "2026-10",
-      note: "Requires the OnePlus AIRVOOC 50W Magnetic Charger (UK page footnote). Also listed on the US page.",
+      sourceId: "oneplus-global",
+      date: "2026-12",
+      note: "Requires the OnePlus AIRVOOC 50W Magnetic Charger (global page footnote). Also listed on the US page.",
     },
     "independent-endurance": {
       value: "23h 07m — GSMArena Active Use Score",
