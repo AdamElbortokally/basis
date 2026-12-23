@@ -285,6 +285,14 @@ for (const lang of ["en", "ar"] as Lang[]) {
   const r = systemPrompt(pre, c.question, []);
   for (const s of [...c.named, ...pre.firsts]) assert.ok(lineFor(r, s), `${lang} +150 phones: ${s} lost its catalog line`);
 }
+// With 50 more phones, the phones a question names still keep their weakness: unnamed ranked phones give way first.
+for (const lang of ["en", "ar"] as Lang[]) {
+  const pre = withPre(lang, 50);
+  const c = costliest(pre);
+  const r = systemPrompt(pre, c.question, []);
+  assert.ok(r.fits, `${lang} +50 phones: over budget`);
+  for (const s of c.named) assert.ok(lineFor(r, s)!.endsWith(pre.segs.get(s)!.weak), `${lang} +50 phones: named ${s} lost its weakness`);
+}
 
 const show = (k: Lang) => {
   const b = results[k].battery;

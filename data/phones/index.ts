@@ -44,6 +44,7 @@ import p_iphone_18_pro_max from "./iphone-18-pro-max.ts";
 import p_iphone_18_pro from "./iphone-18-pro.ts";
 import p_iphone_air from "./iphone-air.ts";
 import p_iphone_duo from "./iphone-duo.ts";
+import p_iqoo_16 from "./iqoo-16.ts";
 import p_moto_g_2026 from "./moto-g-2026.ts";
 import p_motorola_signature_27 from "./motorola-signature-27.ts";
 import p_nothing_phone_4a_pro from "./nothing-phone-4a-pro.ts";
@@ -148,6 +149,7 @@ export const phones: PhoneData[] = [
   p_iphone_18_pro,
   p_iphone_air,
   p_iphone_duo,
+  p_iqoo_16,
   p_moto_g_2026,
   p_motorola_signature_27,
   p_nothing_phone_4a_pro,

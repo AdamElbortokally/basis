@@ -229,4 +229,5 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"added","date":"2026-12-21","phone":"oppo-reno14-pro","name":"OPPO Reno14 Pro","scores":[{"field":"video","from":null,"to":4.1},{"field":"productivity","from":null,"to":4.5},{"field":"travel","from":null,"to":8.1},{"field":"coverage","from":0,"to":48}]},
   {"type":"added","date":"2026-12-21","phone":"pixel-10","name":"Google Pixel 10","scores":[{"field":"photography","from":null,"to":5.4},{"field":"video","from":null,"to":4.1},{"field":"gaming","from":null,"to":4.4},{"field":"productivity","from":null,"to":4.9},{"field":"travel","from":null,"to":7.1},{"field":"coverage","from":0,"to":72}]},
   {"type":"added","date":"2026-12-21","phone":"redmi-15c","name":"Xiaomi Redmi 15C","scores":[{"field":"video","from":null,"to":1.4},{"field":"gaming","from":null,"to":1.4},{"field":"productivity","from":null,"to":0.9},{"field":"travel","from":null,"to":3.3},{"field":"coverage","from":0,"to":62}]},
+  {"type":"added","date":"2026-12-23","phone":"iqoo-16","name":"iQOO 16","scores":[{"field":"photography","from":null,"to":6.8},{"field":"travel","from":null,"to":8.1},{"field":"coverage","from":0,"to":34}]},
 ];

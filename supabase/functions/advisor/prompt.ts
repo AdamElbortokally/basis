@@ -378,8 +378,8 @@ export type PromptResult = {
 /**
  * The system prompt for one question. Catalog lines go in priority order: phones the question or history
  * names, then every phone in the rankings (most-ranked first), then the rest while they fit. The fit ladder
- * is the old one — ranking scores go first, then "best for", then weaknesses (mentioned phones keep theirs
- * longest) — but it now only has to fit the phones that must have lines; the rest fill what room is left.
+ * is the old one — ranking scores go first, then "best for", then weaknesses (mentioned phones always
+ * keep theirs) — but it now only has to fit the phones that must have lines; the rest fill what room is left.
  */
 export function systemPrompt(pre: Prepared, question = "", history: Message[] = []): PromptResult {
   const mentioned = mentionedPhones(pre, question, history);
@@ -446,46 +446,33 @@ export function systemPrompt(pre: Prepared, question = "", history: Message[] = 
   }
 
   // Last resort: no ranking scores, no "best for", and weaknesses kept for the longest prefix of the
-  // priority order that still fits the must phones — mentioned phones are first in that order, so they
-  // keep theirs longest. If even bare lines don't fit, the lowest-ranked non-essential phones lose theirs.
-  const M = mustOrdered.length;
-  const base = mustOrdered.map((slug) => {
-    const g = pre.segs.get(slug)!;
-    return { slug, head: estimateTokens(g.head), extra: estimateTokens(g.head + g.weak) - estimateTokens(g.head) };
-  });
+  // priority order that fits. The phones the question names always keep theirs: if there isn't room, the
+  // lowest-ranked phones that aren't named or first in a ranking lose their lines instead.
+  const cost = new Map(
+    mustOrdered.map((slug) => {
+      const g = pre.segs.get(slug)!;
+      const head = estimateTokens(g.head);
+      return [slug, { head, extra: estimateTokens(g.head + g.weak) - head }];
+    }),
+  );
   const headNoWeak = headTok({ bestFor: false, weaknesses: new Set(), scores: false });
   const headWeak = headTok({ bestFor: false, weaknesses: weakAll, scores: false });
-  const baseSum = base.reduce((n, b) => n + b.head, 0);
-  const seps = Math.max(0, M - 1);
-  // cost(k): must phones in order positions < k also carry their weakness note.
-  let cum = 0;
-  let bestK = -1;
-  for (let k = 0; k <= M; k++) {
-    const cost = (k > 0 ? headWeak : headNoWeak) + seps + baseSum + cum;
-    if (cost > PROMPT_BUDGET) break;
-    bestK = k;
-    cum += base[k]?.extra ?? 0;
+  // What these lines cost when the first k of them also carry their weakness note.
+  const costOf = (list: string[], k: number) =>
+    list.reduce((n, s, i) => n + cost.get(s)!.head + (i < k ? cost.get(s)!.extra : 0), (k > 0 ? headWeak : headNoWeak) + Math.max(0, list.length - 1));
+  const safe = new Set([...mentioned, ...pre.firsts]);
+  const rankOf = (s: string) => pre.rankCount.get(s) ?? 0;
+  const dropped = new Set<string>();
+  let kept = mustOrdered;
+  for (const slug of mustOrdered.filter((s) => !safe.has(s)).sort((x, y) => rankOf(x) - rankOf(y) || y.localeCompare(x))) {
+    if (costOf(kept, mentioned.length) <= PROMPT_BUDGET) break;
+    dropped.add(slug);
+    kept = kept.filter((s) => s !== slug);
   }
-  let ord2 = order;
-  let mst2 = must;
-  let mo2 = mustOrdered;
-  let sum2 = baseSum;
-  if (bestK < 0) {
-    // Even with no weaknesses the must phones are too many: drop the lowest-ranked ones that aren't
-    // mentioned or first in a ranking, until the rest fit.
-    const safe = new Set([...mentioned, ...pre.firsts]);
-    const rankOf = (s: string) => pre.rankCount.get(s) ?? 0;
-    const trimmable = mo2.filter((s) => !safe.has(s)).sort((a, b) => rankOf(a) - rankOf(b) || b.localeCompare(a));
-    const baseOf = new Map(base.map((b) => [b.slug, b.head]));
-    for (const slug of trimmable) {
-      if (headNoWeak + Math.max(0, mo2.length - 1) + sum2 <= PROMPT_BUDGET) break;
-      mo2 = mo2.filter((s) => s !== slug);
-      sum2 -= baseOf.get(slug) ?? 0;
-      ord2 = ord2.filter((s) => s !== slug);
-      mst2 = new Set([...mst2].filter((s) => s !== slug));
-    }
-    bestK = 0;
-  }
+  let bestK = 0;
+  while (bestK < kept.length && costOf(kept, bestK + 1) <= PROMPT_BUDGET) bestK++;
+  const ord2 = order.filter((s) => !dropped.has(s));
+  const mst2 = new Set(kept);
   const weakSet = new Set(ord2.slice(0, bestK));
   const d: Detail = { bestFor: false, weaknesses: weakSet, scores: false };
   const r = assemble(d, ord2, mst2);
