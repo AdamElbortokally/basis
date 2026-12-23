@@ -25,7 +25,7 @@ export function GlossaryView({ locale }: { locale: Locale }) {
             <article key={g.id} id={g.id}>
               <h2>
                 {t(locale, g.term)}
-                {locale === "ar" && hasAr(g.term) ? <small lang="en" dir="ltr">{g.term}</small> : null}
+                {locale === "ar" && hasAr(g.term) ? <small lang="en">{g.term}</small> : null}
                 {g.full ? <small>{t(locale, g.full)}</small> : null}
               </h2>
               <p>{t(locale, g.definition)}</p>

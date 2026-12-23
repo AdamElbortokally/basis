@@ -253,7 +253,7 @@ export const text: PhoneTextAr = {
   "5,200mAh battery is smaller than many 2025 midrange rivals.":
     "بطارية 5,200mAh أصغر من منافسات كثيرة في الفئة المتوسطة لعام 2025.",
   "Only 2 years of Android updates promised.":
-    "وعد بـ 2 سنوات فقط من تحديثات Android.",
+    "وعد بسنتين (2) فقط من تحديثات Android.",
   "No microSD slot and no headphone jack.":
     "لا يوجد منفذ microSD ولا جاك سماعات.",
   "No independent camera, video, endurance or sustained-performance tests found.":
@@ -275,7 +275,7 @@ export const text: PhoneTextAr = {
   "3x optical zoom, Dimensity 8350 Ultimate, 100W + 50W charging and a metal build at $370.":
     "تقريب بصري 3x ومعالج Dimensity 8350 Ultimate وشحن 100W + 50W وهيكل معدني مقابل 370 دولارًا.",
   "The battery is modest for the class and Infinix promises only 2 years of Android updates.":
-    "البطارية متواضعة للفئة وتعد Infinix بـ 2 سنوات فقط من تحديثات Android.",
+    "البطارية متواضعة للفئة وتعد Infinix بسنتين (2) فقط من تحديثات Android.",
   "50W wireless charging is uncommon below flagship prices.":
     "الشحن اللاسلكي 50W غير شائع دون أسعار الرائدين.",
   "209g and 7.99mm make it one of the heavier, thicker phones in its segment.":
