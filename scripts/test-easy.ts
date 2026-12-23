@@ -10,7 +10,7 @@ import { rankScore, scoreFactor, scorePhone, valueModel } from "../lib/scoring.t
 import type { PhoneData } from "../lib/types.ts";
 
 const BRANDS = [...new Set(phones.map((p) => p.identity.brand))];
-const TODAY = "2026-12-15";
+const TODAY = new Date().toISOString().slice(0, 10);
 
 // A modes table that gives every brand in the catalogue a documented mode.
 const MODE: EasyMode = { name: "Easy mode", url: "https://example.com/x", checked: "2026-12-01" };
