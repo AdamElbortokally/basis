@@ -202,9 +202,8 @@ export const WARRANTY: Record<string, Partial<Record<"eg" | "sa", WarrantyEntry>
         { months: 12, part: "phone" },
         { months: 12, part: "battery" },
         { months: 6, part: "charger" },
-        { months: 6, part: "accessories" },
       ],
-      note: "Motorola Mobility LLC Limited Warranty, country table, Egypt, models All: phone 12, charger 6, USB cable 6, wired earphones 6, wireless earbuds 12, non-removable battery 12, removable battery 6, repairs 90 days. Global table with a row per country, not an Egypt-only page.",
+      note: "Motorola Mobility LLC Limited Warranty, country table, Egypt, models All: phone 12, charger 6, USB cable 6, wired earphones 6, wireless earbuds 12, non-removable battery 12, removable battery 6, repairs 90 days. Accessories are left out of the terms because the table gives different periods per accessory. The battery term is the non-removable one, the kind these phones use. Global table with a row per country, not an Egypt-only page.",
     },
     sa: {
       url: "https://help.motorola.com/hc/apps/settings/legal/global/en-gb/CGT1507061106.html",
@@ -213,9 +212,8 @@ export const WARRANTY: Record<string, Partial<Record<"eg" | "sa", WarrantyEntry>
         { months: 24, part: "phone" },
         { months: 24, part: "battery" },
         { months: 6, part: "charger" },
-        { months: 6, part: "accessories" },
       ],
-      note: "Same table, Saudi Arabia, models All: phone 24, charger 6, USB cable 6, wired earphones 6, wireless earbuds 24, non-removable battery 24, removable battery 6, repairs 90 days.",
+      note: "Same table, Saudi Arabia, models All: phone 24, charger 6, USB cable 6, wired earphones 6, wireless earbuds 24, non-removable battery 24, removable battery 6, repairs 90 days. Accessories left out and battery term as for Egypt.",
     },
   },
 };
