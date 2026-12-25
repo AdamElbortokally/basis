@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Serif } from "next/font/google";
+import { sans, serif } from "../components/latin-fonts.ts";
 import { mono } from "../components/site-fonts.ts";
 import { arrow, href, t } from "../lib/i18n.ts";
 import { THEME_INIT } from "../lib/theme.ts";
@@ -15,8 +15,6 @@ import "./styles.generated.css";
 // hydration error #418. So this frame renders nothing that depends on the path: the message and links come in both
 // languages, and the side menu runs in its not-found mode (SideNav `notFound`: no path-based link or "you are here";
 // both language links rendered, the pre-paint .nf-ar class shows the right one).
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
-const serif = IBM_Plex_Serif({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-serif", display: "swap" });
 
 const NOT_FOUND_LOCALE = `(function(){if(/^\\/ar(\\/|$)/.test(location.pathname)){var d=document.documentElement;d.lang="ar";d.dir="rtl";d.classList.add("nf-ar")}})()`;
 
