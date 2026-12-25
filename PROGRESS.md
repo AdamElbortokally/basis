@@ -121,7 +121,8 @@ All three builders were stopped by the account's 5-hour usage limit (three times
 
 - **Other brands' Egyptian stores** have no price reader yet.
 - **Adam's remaining decisions:** personas proposals C–F (a just-over-budget band for converted prices, more Egyptian store pages); Product JSON-LD `offers`.
-- Home performance (82 local after the tour start-up fix): render-blocking CSS (needs `scripts/build-css.mjs`); a 12 KB duplicate English font stylesheet from `app/global-not-found.tsx`; re-measure tour frame times on a real device (headless can't judge GPU cost).
+- Home performance (82 local after the tour start-up fix): render-blocking CSS (needs `scripts/build-css.mjs`); re-measure tour frame times on a real device (headless can't judge GPU cost).
+- Arabic pages still load the English font rules (one 15 KB stylesheet, 1.8 KB compressed). The duplicate copy English pages loaded is gone: `components/latin-fonts.ts` is now the only place Plex Sans and Serif are declared.
 - The Arabic text on the 404 frame uses the system Arabic font (the frame loads only the English fonts).
 - Arabic fonts: measured on 8 Arabic pages, every loaded Plex Sans Arabic weight is in use (200–1,805 elements each), so nothing was trimmed; only Noto Naskh 400 is nearly unused (14 elements).
 - Moto G 2026 has no video evidence; a native Arabic speaker should review the new Arabic.

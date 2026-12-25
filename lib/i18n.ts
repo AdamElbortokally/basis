@@ -45,6 +45,8 @@ const COUNT_RE = new RegExp(`(^|[^\\d.,/:–-])(لـ |(?:من|في|على|درج
 /** Some strings are written with the 11-to-99 form instead, a few with an adjective that has to agree. */
 const FEW: Record<string, string> = { "هاتفًا": "هواتف", "عاملًا": "عوامل", "مجالًا": "مجالات" };
 const FEW_ADJ: Record<string, string> = { "مطابقًا": "مطابقة", "مصنّفًا": "مصنّفة" };
+/** The same adjectives after a whole hundred (and 101, 102), where the noun is singular: "102 هاتف مصنّف". */
+const HUNDRED_ADJ: Record<string, string> = { "مطابقًا": "مطابق", "مصنّفًا": "مصنّف" };
 const FEW_RE = new RegExp(`(^|[^\\d.,/:–-])(\\d[\\d,]*) (${Object.keys(FEW).join("|")})(?: (${Object.keys(FEW_ADJ).join("|")}))?(?![\\u0600-\\u06FF])`, "g");
 
 /**
@@ -61,7 +63,9 @@ export function countAr(s: string): string {
     const r = n % 100;
     return before + (prep ?? "") + `${num} ${r >= 3 && r <= 10 ? noun : r >= 11 ? many : hundreds}`;
   }).replace(FEW_RE, (whole, before: string, num: string, noun: string, adj: string | undefined) => {
-    const r = Number(num.replace(/,/g, "")) % 100;
+    const n = Number(num.replace(/,/g, ""));
+    const r = n % 100;
+    if (n >= 100 && r <= 2) return `${before}${num} ${COUNTED[FEW[noun]][4]}${adj ? ` ${HUNDRED_ADJ[adj]}` : ""}`;
     return r >= 3 && r <= 10 ? `${before}${num} ${FEW[noun]}${adj ? ` ${FEW_ADJ[adj]}` : ""}` : whole;
   });
 }
