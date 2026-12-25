@@ -254,4 +254,8 @@ export const text: PhoneTextAr = {
     "درجة DXOMARK الفرعية للتصوير 144 قوية لهاتف بكاميرتين.",
   "The thin chassis is why the battery is small and the chip throttles.":
     "الشاسيه الرفيع هو سبب صغر البطارية وخنق الشريحة.",
+  "45.4% GPU stress-test stability":
+    "ثبات 45.4% في اختبار إجهاد معالج الرسوميات",
+  "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart: the Galaxy S25 Edge's own row reads 45.4%. GSMArena's separate stress test also reported a GPU stability score below 50%.":
+    "في مخطط 3DMark Wild Life Extreme Stress Test لدى Notebookcheck يظهر صف Galaxy S25 Edge نفسه بنسبة 45.4%. وذكر اختبار الإجهاد المنفصل لدى GSMArena أيضًا ثبات معالج الرسوميات دون 50%.",
 };

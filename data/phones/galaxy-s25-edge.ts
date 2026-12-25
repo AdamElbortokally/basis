@@ -66,6 +66,15 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "notebookcheck-review",
+      name: "Notebookcheck — Samsung Galaxy S25 Edge smartphone review",
+      publisher: "Notebookcheck",
+      url: "https://www.notebookcheck.net/A-5-8-millimeter-thin-endurance-marvel-Samsung-Galaxy-S25-Edge-smartphone-review.1042425.0.html",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Published 24 June 2025. The 3DMark Wild Life Extreme Stress Test chart lists the Galaxy S25 Edge at 45.4% stability.",
+    },
+    {
       id: "samsung-newsroom-us",
       name: "Samsung Newsroom US — Galaxy S25 Edge: engineering marvel of new slim hardware innovation",
       publisher: "Samsung",
@@ -225,13 +234,13 @@ const phone: PhoneData = {
       date: "2025-05",
     },
     "sustained-performance": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena reports the GPU stability score is below 50% and CPU throttling within the first 5 minutes of its stress test; no exact figure was published.",
+      value: "45.4% GPU stress-test stability",
+      measure: 45.4,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2025-06-24",
+      note: "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart: the Galaxy S25 Edge's own row reads 45.4%. GSMArena's separate stress test also reported a GPU stability score below 50%.",
     },
     "display-size": {
       value: "6.7 inches",
