@@ -4,7 +4,7 @@ import { entryIds } from "../lib/changelog.ts";
 import { formatDate } from "../lib/dates.ts";
 import { EvidenceLegend } from "../components/Evidence.tsx";
 import { LearnMore } from "../components/Scores.tsx";
-import { href, msg, t, type Locale } from "../lib/i18n.ts";
+import { countAr, href, msg, t, type Locale } from "../lib/i18n.ts";
 import { factorMeaning, factorName, groupName, rubricNote } from "../lib/labels.ts";
 import { pageMeta } from "../lib/meta.ts";
 import { DROP_SHOW_DAYS } from "../lib/prices.ts";
@@ -297,7 +297,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
                   return (
                     <tr key={k}>
                       <td>{factorName(locale, k)}</td>
-                      <td>{r.kind === "numeric" ? `${r.best.toLocaleString("en-US")} ${T(r.unit)}` : top ? T(top.label) : "—"}</td>
+                      <td>{r.kind === "numeric" ? (locale === "ar" ? countAr : String)(`${r.best.toLocaleString("en-US")} ${T(r.unit)}`) : top ? T(top.label) : "—"}</td>
                       <td>
                         {r.kind === "numeric" && r.classBest
                           ? (Object.entries(r.classBest) as [string, number][]).map(([c, v]) => `${T(CLASS_LABELS[c])}: ${v.toLocaleString("en-US")}`).join(" · ")
