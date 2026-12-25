@@ -9,11 +9,12 @@
 // rubric or scoring change in plain English (it then needs Arabic in lib/i18n-ar.ts).
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { phones } from "../data/phones/index.ts";
 import { CHANGELOG } from "../data/changelog.ts";
 import { changelogSource, diffStates, snapshotSource, statesOf, type Snapshot } from "../lib/changelog.ts";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SNAPSHOT = join(ROOT, "data", "changelog-snapshot.json");
 const LOG = join(ROOT, "data", "changelog.ts");
 

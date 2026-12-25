@@ -13,6 +13,7 @@ import { VALUE_KEYS, explanation } from "../lib/labels.ts";
 import { VALUE_TEXT } from "../lib/scoring.ts";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import type { LocalOffer } from "../lib/scoring.ts";
 import { PRICES_FRESH, officialListing } from "../lib/prices.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
@@ -293,10 +294,10 @@ for (const [a, b] of allPairs()) {
       if (["node_modules", ".next", "out", ".git", "supabase", ".claude"].includes(f)) continue;
       const p = join(dir, f);
       if (statSync(p).isDirectory()) walk(p);
-      else if (/\.(ts|tsx)$/.test(f) && !/(^|\/)(scoring\.ts|changelog-backfill\.ts|test-scoring\.ts)$/.test(p) && /scorePhone\([^)]*"class"\)/.test(readFileSync(p, "utf8"))) hits.push(p);
+      else if (/\.(ts|tsx)$/.test(f) && !/(^|\/)(scoring\.ts|changelog-backfill\.ts|test-scoring\.ts)$/.test(p.replaceAll("\\", "/")) && /scorePhone\([^)]*"class"\)/.test(readFileSync(p, "utf8"))) hits.push(p);
     }
   };
-  walk(new URL("..", import.meta.url).pathname);
+  walk(fileURLToPath(new URL("..", import.meta.url)));
   assert.deepEqual(hits, [], "headline scores must not be computed on the class scale");
 }
 // The secondary read: rank among phones in the same class, on the class scale, never the headline.

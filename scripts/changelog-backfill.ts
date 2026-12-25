@@ -18,6 +18,7 @@ import { mkdtempSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import {
   AREA_IDS,
   changelogSource,
@@ -30,7 +31,7 @@ import {
 } from "../lib/changelog.ts";
 import type { PhoneData } from "../lib/types.ts";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const git = (...args: string[]) => execFileSync("git", ["-C", ROOT, ...args], { encoding: "utf8", maxBuffer: 1 << 28 }).trim();
 
 /** What each method change did, from its commit message and diff. Translated in lib/i18n-ar.ts. */

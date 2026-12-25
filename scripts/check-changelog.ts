@@ -7,11 +7,12 @@
 //     order, and they may only name real factors and areas.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { phones } from "../data/phones/index.ts";
 import { CHANGELOG } from "../data/changelog.ts";
 import { AREA_IDS, FACTOR_KEYS, phoneFromState, scoreMoves, stateOf, statesOf, type Snapshot } from "../lib/changelog.ts";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const errors: string[] = [];
 const snap: Snapshot = JSON.parse(readFileSync(join(ROOT, "data", "changelog-snapshot.json"), "utf8"));
 const now = statesOf(phones);

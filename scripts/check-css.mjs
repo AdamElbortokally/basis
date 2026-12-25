@@ -2,8 +2,9 @@
 // (Guards against the stylesheet-order bug that made sections pale blue or beige in Navy; see scripts/build-css.mjs.)
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const out = new URL("../out/", import.meta.url).pathname;
+const out = fileURLToPath(new URL("../out/", import.meta.url));
 const css = (href) => readFileSync(join(out, href), "utf8");
 const links = (html) => [...html.matchAll(/href="(\/_next\/static\/[^"]+\.css)"/g)].map((m) => m[1]);
 // A marker from reference.css (the page chrome) and one from themes.css (the theme tokens). If both live in ONE

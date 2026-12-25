@@ -42,6 +42,10 @@ const COUNTED: Record<string, [string, string, string, string, string]> = {
   "نقاط": ["نقطة واحدة", "نقطتان", "نقطتين", "نقطة", "نقطة"],
 };
 const COUNT_RE = new RegExp(`(^|[^\\d.,/:–-])(لـ |(?:من|في|على|درجات|يمتد|تشمل) )?(\\d[\\d,]*) (${Object.keys(COUNTED).join("|")})(?![\\u0600-\\u06FF])`, "g");
+/** Some strings are written with the 11-to-99 form instead, a few with an adjective that has to agree. */
+const FEW: Record<string, string> = { "هاتفًا": "هواتف", "عاملًا": "عوامل", "مجالًا": "مجالات" };
+const FEW_ADJ: Record<string, string> = { "مطابقًا": "مطابقة", "مصنّفًا": "مصنّفة" };
+const FEW_RE = new RegExp(`(^|[^\\d.,/:–-])(\\d[\\d,]*) (${Object.keys(FEW).join("|")})(?: (${Object.keys(FEW_ADJ).join("|")}))?(?![\\u0600-\\u06FF])`, "g");
 
 /**
  * Arabic nouns change with the number before them: "3 هواتف" but "45 هاتفًا", "عاملين" for two. Translations are written
@@ -56,6 +60,9 @@ export function countAr(s: string): string {
     if (n === 2) return lead(prep ? twoAfter : two);
     const r = n % 100;
     return before + (prep ?? "") + `${num} ${r >= 3 && r <= 10 ? noun : r >= 11 ? many : hundreds}`;
+  }).replace(FEW_RE, (whole, before: string, num: string, noun: string, adj: string | undefined) => {
+    const r = Number(num.replace(/,/g, "")) % 100;
+    return r >= 3 && r <= 10 ? `${before}${num} ${FEW[noun]}${adj ? ` ${FEW_ADJ[adj]}` : ""}` : whole;
   });
 }
 
