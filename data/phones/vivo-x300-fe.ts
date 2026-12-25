@@ -351,14 +351,29 @@ const phone: PhoneData = {
   },
   analysisUpdated: "2026-12",
   illustration: {
-    frame: "#2a2f2c",
-    back: "#3a4a44",
-    backAccent: "#5f7a70",
-    camera: "generic",
+    frame: "#2B2B2D",
+    back: "#3A3A3D",
+    backAccent: "#1F1F21",
+    rear: {
+      shape: "pill", anchor: "top-left", dx: 0.077, dy: 0.045, w: 0.843, h: 0.13, radius: 0.5,
+      lenses: [
+        { x: 0.158, y: 0.5, r: 0.084, ring: "single" },
+        { x: 0.407, y: 0.5, r: 0.064, ring: "single" },
+        { x: 0.858, y: 0.5, r: 0.095, ring: "single" },
+      ],
+      extras: [{ kind: "flash", x: 0.542, y: 0.5, r: 0.025 }],
+    },
+    front: { style: "punch-hole", x: 0.5, w: 0.045 },
     lenses: 3,
-    screen: ["#173e3a", "#2f5f55", "#071c20"],
-    verified: null,
-    note: "Neutral placeholder: the layout, colour and size were not checked visually for this phone, so nothing is drawn from the real design.",
+    screen: ["#101012", "#3A3A44", "#9A9AA8"],
+    verified: {
+      lenses: { url: "https://www.vivo.com/sa/en/products/x300-fe", checked: "2026-12-23", method: "visual", seen: "Official Gallery pictures of the back show three rear camera windows in one horizontal raised bar: a large lens, a smaller lens and another large lens at the far end." },
+      dims: null,
+      colour: null,
+      layout: { url: "https://www.vivo.com/sa/en/products/x300-fe", checked: "2026-12-23", method: "visual", seen: "Gallery back views (straight-on and tilted): a horizontal rounded bar across the top of the back holding, left to right, a large lens, a smaller lens, a narrow flash strip with a ZEISS badge, and a large lens at the right end." },
+      front: { url: "https://www.vivo.com/sa/en/products/x300-fe", checked: "2026-12-23", method: "visual", seen: "Gallery front view: one small round punch-hole camera centred at the top of the screen." },
+    },
+    note: "Layout and front camera were checked by looking at the Gallery pictures on vivo's Saudi Arabia X300 FE page (2026-12-23, visual) and drawn as original art; positions are estimated by eye, the bar's right half is read from the tilted view because the straight-on view hides it behind the front phone. Colour, body, edges and side keys were not drawn; size is the default proportion.",
   },
 };
 
