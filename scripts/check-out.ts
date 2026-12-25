@@ -11,8 +11,9 @@
 //     robots.txt points at it.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const OUT = new URL("../out/", import.meta.url).pathname;
+const OUT = fileURLToPath(new URL("../out/", import.meta.url));
 if (!existsSync(join(OUT, "sitemap.xml"))) {
   console.error("✗ out/ has no sitemap.xml: run `npm run build` first.");
   process.exit(1);

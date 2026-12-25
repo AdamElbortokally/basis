@@ -300,7 +300,7 @@ const phone: PhoneData = {
         bestFor: "Gamers who want a small phone",
       },
       scenarios: ["Longer sessions of popular 3D games", "Fast games at 120Hz"],
-      limitations: "Its peak graphics score is 4,926 points in Notebookcheck's Wild Life Extreme Unlimited test.",
+      limitations: "Peak graphics trail current flagships: 4,926 points in Notebookcheck's Wild Life Extreme Unlimited test.",
     },
     productivity: {
       summary: "8GB or 12GB RAM, fast UFS 4.1 storage and a long update window in a compact body.",

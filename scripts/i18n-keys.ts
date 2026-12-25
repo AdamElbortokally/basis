@@ -6,6 +6,7 @@
 //      price tiers, phone spec labels, evidence types and the like.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { glossary } from "../data/glossary.ts";
 import { phones } from "../data/phones/index.ts";
 import { COUNTRIES, MARKETS } from "../lib/prices.ts";
@@ -18,7 +19,7 @@ import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { CHANGELOG } from "../data/changelog.ts";
 import { FEATURES, FEATURE_GROUPS } from "../data/features.ts";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIRS = ["components", "views", "lib", "app"];
 
 function files(dir: string): string[] {

@@ -162,8 +162,8 @@ export const text: PhoneTextAr = {
     "مقاطع مقرّبة عند 3×",
   "A fast Snapdragon 8 Gen 5 that held 77% of its graphics performance in Notebookcheck's stress test.":
     "معالج Snapdragon 8 Gen 5 سريع حافظ على 77% من أداء رسومياته في اختبار الإجهاد لدى Notebookcheck.",
-  "Its peak graphics score is 4,926 points in Notebookcheck's Wild Life Extreme Unlimited test.":
-    "نتيجته القصوى في الرسوميات 4,926 نقطة في اختبار Wild Life Extreme Unlimited لدى Notebookcheck.",
+  "Peak graphics trail current flagships: 4,926 points in Notebookcheck's Wild Life Extreme Unlimited test.":
+    "أداؤه الأقصى في الرسوميات أقل من الهواتف الرائدة الحالية: 4,926 نقطة في اختبار Wild Life Extreme Unlimited لدى Notebookcheck.",
   "Snapdragon 8 Gen 5, 120Hz AMOLED":
     "Snapdragon 8 Gen 5، شاشة AMOLED بمعدل 120Hz",
   "Adreno 829 GPU":

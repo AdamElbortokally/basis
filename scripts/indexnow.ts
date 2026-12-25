@@ -8,10 +8,11 @@
 // The key is public by design (the engines fetch public/<key>.txt to confirm we own the site), like the
 // Google Search Console token in app/(en)/layout.tsx. It is not a secret.
 import { readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const SITE = (process.env.INDEXNOW_SITE || "https://basis-phones.vercel.app").replace(/\/$/, "");
 const ENDPOINT = "https://api.indexnow.org/indexnow";
-const PUBLIC_DIR = new URL("../public/", import.meta.url).pathname;
+const PUBLIC_DIR = fileURLToPath(new URL("../public/", import.meta.url));
 
 async function main() {
   const key = readdirSync(PUBLIC_DIR)
