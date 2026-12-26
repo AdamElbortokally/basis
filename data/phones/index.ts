@@ -57,6 +57,7 @@ import p_oppo_reno14_pro from "./oppo-reno14-pro.ts";
 import p_oppo_reno14 from "./oppo-reno14.ts";
 import p_oppo_reno16_pro from "./oppo-reno16-pro.ts";
 import p_oppo_reno16 from "./oppo-reno16.ts";
+import p_oppo_reno17 from "./oppo-reno17.ts";
 import p_pixel_10_pro_xl from "./pixel-10-pro-xl.ts";
 import p_pixel_10_pro from "./pixel-10-pro.ts";
 import p_pixel_10 from "./pixel-10.ts";
@@ -162,6 +163,7 @@ export const phones: PhoneData[] = [
   p_oppo_reno14,
   p_oppo_reno16_pro,
   p_oppo_reno16,
+  p_oppo_reno17,
   p_pixel_10_pro_xl,
   p_pixel_10_pro,
   p_pixel_10,
