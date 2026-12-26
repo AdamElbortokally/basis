@@ -36,8 +36,8 @@ export const text: PhoneTextAr = {
     "800 nits نموذجيًا؛ 1,800 nits في وضع HBM (نموذجيًا)",
   "157.64 x 75.27 x 8.28 mm, about 206 g (Cozy Brown); 8.47 mm and about 208 g (Wonder Blue)":
     "157.64 x 75.27 x 8.28 مم، نحو 206 غ (Cozy Brown)؛ 8.47 مم ونحو 208 غ (Wonder Blue)",
-  "IP69K (OPPO Indonesia); IP68 and IP69 also reported at launch":
-    "IP69K (OPPO إندونيسيا)؛ وتذكر تقارير الإطلاق أيضًا IP68 وIP69",
+  "IP66, IP68, IP69 and IP69K":
+    "IP66 وIP68 وIP69 وIP69K",
   "Snapdragon 7 Gen 4 (Adreno 722)":
     "Snapdragon 7 Gen 4 (Adreno 722)",
   "8GB + 256GB or 12GB + 512GB, LPDDR5X and UFS 3.1; no microSD":
@@ -262,8 +262,6 @@ export const text: PhoneTextAr = {
     "5 تحديثات رئيسية للنظام و6 سنوات من تحديثات الأمان",
   "OPPO Indonesia's product page FAQ promises 5 major OS updates and 6 years of security updates for the Reno17 Series; read 2026-12-26. Basis scores the period covered by both, counted as 5 years.":
     "تَعِد الأسئلة الشائعة في صفحة المنتج لدى OPPO إندونيسيا بـ5 تحديثات رئيسية للنظام و6 سنوات من تحديثات الأمان لسلسلة Reno17؛ قُرئت في 2026-12-26. يحتسب Basis الفترة التي يشملها الاثنان معًا، وهي 5 سنوات.",
-  "IP69K":
-    "IP69K",
-  "OPPO Indonesia's product page says the Reno17 is certified IP69K; Liputan6 and CNN Indonesia also report IP68 and IP69. Read 2026-12-26.":
-    "تذكر صفحة المنتج لدى OPPO إندونيسيا أن Reno17 حاصل على تصنيف IP69K؛ وتذكر Liputan6 وCNN Indonesia أيضًا IP68 وIP69. قُرئت في 2026-12-26.",
+  "OPPO Indonesia's product page says the Reno17 Series was tested to IP66, IP68, IP69 and IP69K (IEC 60529) in controlled laboratory conditions; read 2026-12-26.":
+    "تذكر صفحة المنتج لدى OPPO إندونيسيا أن سلسلة Reno17 اختُبرت وفق IP66 وIP68 وIP69 وIP69K (معيار IEC 60529) في ظروف مختبرية مضبوطة؛ قُرئت في 2026-12-26.",
 };

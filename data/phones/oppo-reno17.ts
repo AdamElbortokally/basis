@@ -49,7 +49,7 @@ const phone: PhoneData = {
     { group: "Display", label: "Refresh rate", value: "Adaptive 60/90/120Hz, up to 120Hz", sourceId: "oppo-id-specs" },
     { group: "Display", label: "Brightness (OPPO)", value: "800 nits typical; 1,800 nits HBM (typical)", sourceId: "oppo-id-specs" },
     { group: "Design", label: "Dimensions and weight", value: "157.64 x 75.27 x 8.28 mm, about 206 g (Cozy Brown); 8.47 mm and about 208 g (Wonder Blue)", sourceId: "oppo-id-specs" },
-    { group: "Design", label: "Water and dust", value: "IP69K (OPPO Indonesia); IP68 and IP69 also reported at launch", sourceId: "oppo-id-overview" },
+    { group: "Design", label: "Water and dust", value: "IP66, IP68, IP69 and IP69K", sourceId: "oppo-id-overview" },
     { group: "Performance", label: "Chip", value: "Snapdragon 7 Gen 4 (Adreno 722)", sourceId: "oppo-id-specs" },
     { group: "Performance", label: "Cooling", value: "5,000mm² vapor chamber (OPPO claim)", sourceId: "oppo-id-overview" },
     { group: "Performance", label: "Memory and storage (Indonesia)", value: "8GB + 256GB or 12GB + 512GB, LPDDR5X and UFS 3.1; no microSD", sourceId: "oppo-id-specs" },
@@ -77,7 +77,7 @@ const phone: PhoneData = {
       url: "https://www.oppo.com/id/smartphones/series-reno/reno17/",
       accessed: "2026-12",
       status: "verified",
-      note: "Read 26 December 2026. FAQ: \"OPPO akan menyediakan 5 kali pembaruan utama sistem operasi dan pembaruan keamanan selama 6 tahun untuk Reno17 Series\" (5 major OS updates and 6 years of security updates); \"sertifikasi ketahanan air dan debu IP69K\"; \"5.000mm2 VC Cooling\" (vapor chamber).",
+      note: "Read 26 December 2026. FAQ: \"OPPO akan menyediakan 5 kali pembaruan utama sistem operasi dan pembaruan keamanan selama 6 tahun untuk Reno17 Series\" (5 major OS updates and 6 years of security updates); \"sertifikasi ketahanan air dan debu IP69K\"; footnote 2: tested to \"IP69K, IP69, IP68, dan IP66\"; \"5.000mm2 VC Cooling\" (vapor chamber).",
     },
     {
       id: "oppo-id-store",
@@ -313,13 +313,13 @@ const phone: PhoneData = {
       note: "OPPO Indonesia's full spec sheet has Mobile Network, Connectivity and Location sections and lists no satellite feature; read 2026-12-26.",
     },
     "ip-rating": {
-      value: "IP69K",
+      value: "IP66, IP68, IP69 and IP69K",
       measure: "ip69",
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "oppo-id-overview",
       date: "2026-12-26",
-      note: "OPPO Indonesia's product page says the Reno17 is certified IP69K; Liputan6 and CNN Indonesia also report IP68 and IP69. Read 2026-12-26.",
+      note: "OPPO Indonesia's product page says the Reno17 Series was tested to IP66, IP68, IP69 and IP69K (IEC 60529) in controlled laboratory conditions; read 2026-12-26.",
     },
     "display-peak-brightness": {
       value: "1,800 nits HBM",
