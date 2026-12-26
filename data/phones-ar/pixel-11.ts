@@ -130,8 +130,8 @@ export const text: PhoneTextAr = {
     "لم يعتمد Basis بعد اختبارًا قابلًا للمقارنة للذكاء الاصطناعي على الجهاز عبر المنصات.",
   "$899 (12GB + 256GB)":
     "$899 (12GB + 256GB)",
-  "A real 5× telephoto and a 1/1.56-inch main camera, but a small 13MP ultra-wide; no independent camera test in Basis yet.":
-    "عدسة تقريب 5× حقيقية وكاميرا رئيسية 1/1.56 بوصة، لكن الواسعة جدًا صغيرة بدقة 13MP؛ ولا يوجد اختبار كاميرا مستقل في Basis بعد.",
+  "A real 5× telephoto and a 1/1.56-inch main camera, but a small 13MP ultra-wide; DXOMARK scores the camera 154.":
+    "عدسة تقريب 5× حقيقية وكاميرا رئيسية 1/1.56 بوصة، لكن الواسعة جدًا صغيرة بدقة 13MP؛ ويمنح DXOMARK الكاميرا 154 نقطة.",
   "The telephoto (1/3.2-inch) and ultra-wide (1/3.1-inch) sensors are small, and DXOMARK scores it 154 overall (Photo 161, Video 142).":
     "مستشعرا التقريب (1/3.2 بوصة) والواسعة جدًا (1/3.1 بوصة) صغيران، ويمنحه DXOMARK ‏154 إجمالًا (الصور 161، الفيديو 142).",
   "48MP 1/1.56-inch main; 10.8MP 5× telephoto; 13MP ultra-wide":
@@ -150,8 +150,8 @@ export const text: PhoneTextAr = {
     "لقطات قريبة بميزة Macro Focus",
   "4K at up to 60fps with 10-bit HDR, but no log or RAW video.":
     "4K حتى 60fps مع HDR بعمق 10-bit، لكن دون فيديو Log أو RAW.",
-  "No 4K 120fps, no log profile and no independent video test in Basis yet.":
-    "لا يوجد 4K بمعدل 120fps، ولا ملف Log، ولا اختبار فيديو مستقل في Basis بعد.",
+  "No 4K 120fps and no log profile; DXOMARK scores the video 142.":
+    "لا يوجد 4K بمعدل 120fps ولا ملف Log؛ ويمنح DXOMARK الفيديو 142 نقطة.",
   "4K 24/30/60fps; 10-bit HDR; 240fps slow motion":
     "4K بمعدل 24/30/60fps؛ HDR بعمق 10-bit؛ حركة بطيئة 240fps",
   "OIS on main and telephoto":
@@ -248,12 +248,12 @@ export const text: PhoneTextAr = {
     "تحتاج إلى شريحة فعلية في الولايات المتحدة",
   "You shoot log or high-frame-rate video":
     "تصوّر فيديو Log أو بمعدل إطارات عالٍ",
-  "You want independently verified results before buying":
-    "تريد نتائج مُتحقّقًا منها باستقلالية قبل الشراء",
+  "You want top graphics performance for long gaming sessions":
+    "تريد أعلى أداء رسومي لجلسات اللعب الطويلة",
   "A 5× telephoto, 12GB of RAM, 256GB storage and seven years of updates in a 6.3-inch body.":
     "عدسة تقريب 5×، وذاكرة 12GB، وتخزين 256GB، وسبع سنوات من التحديثات في هيكل مقاس 6.3 بوصة.",
-  "No log video or 4K 120fps, an eSIM-only US model, and no independent measurements in Basis yet.":
-    "لا يوجد فيديو Log أو 4K بمعدل 120fps، والطراز الأمريكي يعمل بـ eSIM فقط، ولا توجد قياسات مستقلة في Basis بعد.",
+  "No log video or 4K 120fps, an eSIM-only US model, and modest graphics performance in tests.":
+    "لا يوجد فيديو Log أو 4K بمعدل 120fps، والطراز الأمريكي يعمل بـ eSIM فقط، وأداء الرسوميات متواضع في الاختبارات.",
   "Pixelsnap magnets are built in, so Qi2 magnetic accessories work without a case.":
     "مغناطيسات Pixelsnap مدمجة، لذا تعمل ملحقات Qi2 المغناطيسية دون جراب.",
   "Google gives only a '30W or higher' charger guidance, not a maximum wired charging wattage.":

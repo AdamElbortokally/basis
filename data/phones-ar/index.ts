@@ -44,6 +44,7 @@ import { text as oppoReno14 } from "./oppo-reno14.ts";
 import { text as oppoReno14Pro } from "./oppo-reno14-pro.ts";
 import { text as oppoReno16 } from "./oppo-reno16.ts";
 import { text as oppoReno16Pro } from "./oppo-reno16-pro.ts";
+import { text as oppoReno17 } from "./oppo-reno17.ts";
 import { text as pixel10Pro } from "./pixel-10-pro.ts";
 import { text as pixel10ProXl } from "./pixel-10-pro-xl.ts";
 import { text as pixel10a } from "./pixel-10a.ts";
@@ -148,6 +149,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "oppo-reno14-pro": oppoReno14Pro,
   "oppo-reno16": oppoReno16,
   "oppo-reno16-pro": oppoReno16Pro,
+  "oppo-reno17": oppoReno17,
   "pixel-10-pro": pixel10Pro,
   "pixel-10-pro-xl": pixel10ProXl,
   "pixel-10a": pixel10a,

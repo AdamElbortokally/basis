@@ -453,7 +453,7 @@ const phone: PhoneData = {
   },
   useCases: {
     photography: {
-      summary: "A real 5× telephoto and a 1/1.56-inch main camera, but a small 13MP ultra-wide; no independent camera test in Basis yet.",
+      summary: "A real 5× telephoto and a 1/1.56-inch main camera, but a small 13MP ultra-wide; DXOMARK scores the camera 154.",
       chain: {
         spec: "48MP 1/1.56-inch main; 10.8MP 5× telephoto; 13MP ultra-wide",
         hardware: "Stabilised main and telephoto cameras",
@@ -474,7 +474,7 @@ const phone: PhoneData = {
         bestFor: "Casual video",
       },
       scenarios: ["Family clips in 4K HDR", "Slow motion at 240fps"],
-      limitations: "No 4K 120fps, no log profile and no independent video test in Basis yet.",
+      limitations: "No 4K 120fps and no log profile; DXOMARK scores the video 142.",
     },
     gaming: {
       summary: "A 6.3-inch 120Hz screen on the Tensor G6; graphics performance is modest (3,451 in Wild Life Extreme) and it kept 68.4% of it in GSMArena's stress test.",
@@ -518,9 +518,9 @@ const phone: PhoneData = {
   verdict: {
     headline: "Google's compact Pixel with a 5× telephoto and seven years of updates; its tests show strong battery life but modest graphics performance.",
     bestFor: ["People who want zoom in a compact phone", "Buyers who keep phones for many years", "Users of magnetic wireless chargers"],
-    avoidIf: ["You need a physical SIM in the US", "You shoot log or high-frame-rate video", "You want independently verified results before buying"],
+    avoidIf: ["You need a physical SIM in the US", "You shoot log or high-frame-rate video", "You want top graphics performance for long gaming sessions"],
     reasonToBuy: "A 5× telephoto, 12GB of RAM, 256GB storage and seven years of updates in a 6.3-inch body.",
-    reasonNotTo: "No log video or 4K 120fps, an eSIM-only US model, and no independent measurements in Basis yet.",
+    reasonNotTo: "No log video or 4K 120fps, an eSIM-only US model, and modest graphics performance in tests.",
     overlookedAdvantage: "Pixelsnap magnets are built in, so Qi2 magnetic accessories work without a case.",
     overlookedWeakness: "Google gives only a '30W or higher' charger guidance, not a maximum wired charging wattage.",
   },

@@ -14,8 +14,6 @@ export const text: PhoneTextAr = {
     "مستشعر بحجم 1/1.28 بوصة",
   "50 MP":
     "50 MP",
-  "Not listed by Motorola":
-    "لا تذكره Motorola",
   "Vapor chamber":
     "غرفة تبخير",
   "Not yet tested":
@@ -60,8 +58,6 @@ export const text: PhoneTextAr = {
     "$1,599 (12GB / 512GB، غير مقفل)",
   "Motorola's launch article gives a starting MSRP of $1,599. US retail lists one configuration, 12GB / 512GB unlocked, at $1,599.99 (PhoneArena, Android Headlines). US pre-orders opened on 19 November 2026; US sales were scheduled for 26 November, and Motorola later warned of longer shipping times because of demand (Android Authority, 25 November 2026).":
     "يذكر مقال الإطلاق من Motorola سعرًا مقترحًا يبدأ من $1,599. وفي متاجر الولايات المتحدة يُباع إصدار واحد فقط، 12GB / 512GB غير مقفل، بسعر $1,599.99 (PhoneArena وAndroid Headlines). بدأت الطلبات المسبقة في الولايات المتحدة في 19 نوفمبر 2026، وكان البيع مقررًا في 26 نوفمبر، ثم نبّهت Motorola إلى تأخر الشحن بسبب الطلب (Android Authority، 25 نوفمبر 2026).",
-  "Not confirmed by Basis sources: Motorola's US page does not list SIM or eSIM support.":
-    "غير مؤكد في مصادر Basis: صفحة Motorola الأمريكية لا تذكر دعم الشريحة أو eSIM.",
   "Not confirmed by Basis sources — check carrier support.":
     "غير مؤكد في مصادر Basis — تحقّق من دعم شركة الاتصالات.",
   "Motorola US: 7,000mAh typical, 90W TurboPower wired and 50W wireless (50W needs Motorola's wireless charger, sold separately).":
@@ -80,10 +76,6 @@ export const text: PhoneTextAr = {
     "شاشة Extreme AMOLED Duo مقاس 6.8 بوصة",
   "Up to 12,000 nits peak \"in specific scenarios\" (Motorola lab figure)":
     "حتى 12,000 nits ذروةً \"في سيناريوهات محددة\" (رقم مختبري من Motorola)",
-  "Not stated on Motorola's pages; reports differ (120Hz in PhoneArena and TechRadar, 165Hz in GSMArena's database)":
-    "غير مذكور في صفحات Motorola؛ والتقارير مختلفة (120Hz لدى PhoneArena وTechRadar، و165Hz في قاعدة بيانات GSMArena)",
-  "162.01 x 77.04 x 7.99 mm, 227 g (TechRadar review; not on Motorola's pages)":
-    "162.01 x 77.04 x 7.99 mm، 227 غ (مراجعة TechRadar؛ غير مذكورة في صفحات Motorola)",
   "PANTONE Coal Smoke, PANTONE Capulet Olive":
     "PANTONE Coal Smoke وPANTONE Capulet Olive",
   "12GB RAM; 256GB or 512GB storage (US: 12GB / 512GB only)":
@@ -92,14 +84,10 @@ export const text: PhoneTextAr = {
     "\"3D vapor chamber\" مع جل حراري مدعّم بالألماس (ادعاء Motorola)",
   "50MP Sony LYTIA L910 main, 200MP 3x periscope telephoto, 50MP ultra-wide, plus a separate \"Action Sensor\"":
     "كاميرا رئيسية 50MP Sony LYTIA L910، وتليفوتو بيريسكوب 200MP بتقريب 3x، وزاوية فائقة الاتساع 50MP، إضافةً إلى \"Action Sensor\" منفصل",
-  "Not listed on Motorola's pages; reviews report 8K at 30fps and 4K at 60fps":
-    "غير مذكور في صفحات Motorola؛ وتذكر المراجعات 8K بسرعة 30fps و4K بسرعة 60fps",
   "7,000mAh typical (6,790mAh rated); 90W wired, 50W wireless":
     "7,000mAh نموذجية (6,790mAh مقنّنة)؛ شحن سلكي 90W ولاسلكي 50W",
   "7 OS updates and up to 7 years of security updates from the global launch date":
     "7 تحديثات لنظام التشغيل وحتى 7 سنوات من التحديثات الأمنية بدءًا من تاريخ الإطلاق العالمي",
-  "Motorola names the 50MP Sony LYTIA L910 but not its size. TechRadar's full review gives a \"1/1.28-inch\" main sensor; DXOMARK's camera test gives the same.":
-    "تذكر Motorola مستشعر 50MP Sony LYTIA L910 دون حجمه. تذكر مراجعة TechRadar الكاملة مستشعرًا رئيسيًا \"1/1.28-inch\"؛ ويذكر اختبار كاميرا DXOMARK الرقم نفسه.",
   "3× periscope":
     "بيريسكوب 3×",
   "Motorola: \"The 3x periscope telephoto lens\" (200MP); DXOMARK also gives 3x optical zoom. GSMArena's database lists 5x, which conflicts with Motorola; Motorola's figure is used. The \"up to 100x\" Super Zoom is digital and generative, not scored.":
@@ -110,18 +98,10 @@ export const text: PhoneTextAr = {
     "DXOMARK 173",
   "Ranked second in DXOMARK's global ranking at publication.":
     "في المرتبة الثانية في التصنيف العالمي لـDXOMARK عند النشر.",
-  "Motorola's pages give no video frame rates. PhoneArena and HotHardware report 8K at 30fps and 4K at 60fps; GSMArena's database lists 4K at 120fps. Not scored until Motorola's spec sheet confirms it.":
-    "لا تذكر صفحات Motorola معدلات إطارات الفيديو. تذكر PhoneArena وHotHardware ‏8K بسرعة 30fps و4K بسرعة 60fps، وتذكر قاعدة بيانات GSMArena ‏4K بسرعة 120fps. لا يُحتسب حتى تؤكده صفحة مواصفات Motorola.",
-  "No Log or RAW video mentioned on Motorola's US page or launch article (checked 2026-12-06); Motorola's full spec sheet could not be opened.":
-    "لا ذكر لتصوير فيديو Log أو RAW في صفحة Motorola الأمريكية أو مقال الإطلاق (تم التحقق في 2026-12-06)؛ وتعذّر فتح صفحة المواصفات الكاملة من Motorola.",
   "DXOMARK video 173":
     "DXOMARK فيديو 173",
   "Video sub-score of the DXOMARK camera test (Main 182, Ultra-Wide 146, Tele 143).":
     "الدرجة الفرعية للفيديو في اختبار كاميرا DXOMARK ‏(الرئيسية 182، الفائقة الاتساع 146، التليفوتو 143).",
-  "Not stated by Motorola":
-    "غير مذكور من Motorola",
-  "Motorola's pages carry only a footnote that the actual refresh rate may be lower. Reports conflict: 120Hz (PhoneArena, HotHardware, TechRadar review) and 165Hz (GSMArena database, a Notebookcheck headline). Not scored until Motorola states it.":
-    "لا تحمل صفحات Motorola سوى حاشية تقول إن معدل التحديث الفعلي قد يكون أقل. والتقارير متعارضة: 120Hz ‏(PhoneArena وHotHardware ومراجعة TechRadar) و165Hz ‏(قاعدة بيانات GSMArena وعنوان في Notebookcheck). لا يُحتسب حتى تذكره Motorola.",
   "Motorola: \"uses diamond-infused thermal gel and a new 3D vapor chamber\".":
     "Motorola: \"uses diamond-infused thermal gel and a new 3D vapor chamber\".",
   "No GSMArena or Notebookcheck review with 3DMark Wild Life Extreme results found (checked 2026-12-06).":
@@ -144,14 +124,8 @@ export const text: PhoneTextAr = {
     "6,790 mAh",
   "Motorola: \"Maximum 90W TurboPower charging speed on device\".":
     "Motorola: \"Maximum 90W TurboPower charging speed on device\".",
-  "Needs Motorola's TurboPower 50W Wireless Charger, sold separately.":
-    "يتطلب شاحن Motorola TurboPower 50W Wireless Charger، ويُباع منفصلًا.",
   "No GSMArena Active Use Score found (checked 2026-12-06). Other outlets' own battery tests (HotHardware PCMark, Android Headlines) use different methods and are not scored.":
     "لم نجد Active Use Score من GSMArena ‏(تم التحقق في 2026-12-06). اختبارات البطارية الخاصة بمواقع أخرى (HotHardware PCMark وAndroid Headlines) تستخدم طرقًا مختلفة ولا تُحتسب.",
-  "Motorola's US page links to \"E-Sim Info\" but lists no SIM configuration; GSMArena's database lists nano-SIM + nano-SIM only. Not scored until Motorola's spec sheet confirms it.":
-    "تضع صفحة Motorola الأمريكية رابطًا بعنوان \"E-Sim Info\" لكنها لا تذكر إعداد الشرائح؛ وتذكر قاعدة بيانات GSMArena ‏nano-SIM + nano-SIM فقط. لا يُحتسب حتى تؤكده صفحة مواصفات Motorola.",
-  "No satellite feature is mentioned on Motorola's US page or launch article, but Basis could not open Motorola's full spec sheet, so absence is not confirmed.":
-    "لا ذكر لأي ميزة اتصال بالأقمار الصناعية في صفحة Motorola الأمريكية أو مقال الإطلاق، لكن Basis لم يتمكن من فتح صفحة المواصفات الكاملة من Motorola، لذا لم يُؤكَّد غيابها.",
   "Motorola: \"water, splash, and dust resistant to ratings of IP68 and IP69\".":
     "Motorola: \"water, splash, and dust resistant to ratings of IP68 and IP69\".",
   "Up to 12,000 nits (lab-scenario claim)":
@@ -180,10 +154,6 @@ export const text: PhoneTextAr = {
     "صور بورتريه ولقطات شارع عند 3×",
   "Everyday photos in mixed light with the main camera":
     "صور يومية في إضاءة مختلطة بالكاميرا الرئيسية",
-  "DXOMARK rates the video 173, but Motorola does not list frame rates or Log recording.":
-    "يقيّم DXOMARK الفيديو بـ173، لكن Motorola لا تذكر معدلات الإطارات ولا تسجيل Log.",
-  "Motorola's pages list no 4K frame rates and no Log or RAW video, so those are pending.":
-    "لا تذكر صفحات Motorola معدلات إطارات 4K ولا فيديو Log أو RAW، لذا هي معلّقة.",
   "DXOMARK video 173 (main camera 182)":
     "DXOMARK فيديو 173 (الكاميرا الرئيسية 182)",
   "Large main sensor":
@@ -200,16 +170,12 @@ export const text: PhoneTextAr = {
     "فيديو سريع لمواقع التواصل",
   "Snapdragon 8 Elite Extreme Gen 6 with a vapor chamber, but no independent 3DMark or stress-test results yet.":
     "Snapdragon 8 Elite Extreme Gen 6 مع vapor chamber، لكن لا نتائج مستقلة من 3DMark أو اختبارات الإجهاد بعد.",
-  "No Wild Life Extreme or stress-test results yet, and Motorola does not state the refresh rate.":
-    "لا نتائج Wild Life Extreme أو اختبارات إجهاد بعد، ولا تذكر Motorola معدل التحديث.",
   "Snapdragon 8 Elite Extreme Gen 6, 3D vapor chamber":
     "Snapdragon 8 Elite Extreme Gen 6، و3D vapor chamber",
   "Top Qualcomm chip with vapor-chamber cooling":
     "أقوى شريحة من Qualcomm مع تبريد vapor chamber",
   "A 6.8-inch phone with 12GB RAM and Motorola's written promise of 7 OS updates and 7 years of security updates.":
     "هاتف بشاشة 6.8 بوصة وذاكرة 12GB RAM ووعد مكتوب من Motorola بـ7 تحديثات لنظام التشغيل و7 سنوات من التحديثات الأمنية.",
-  "No independent CPU benchmark yet; eSIM support is not confirmed by Motorola's pages.":
-    "لا اختبار مستقل لأداء المعالج بعد؛ ودعم eSIM غير مؤكد في صفحات Motorola.",
   "6.8-inch AMOLED, 12GB RAM, 256GB or 512GB, 7 OS updates":
     "شاشة AMOLED مقاس 6.8 بوصة، 12GB RAM، ‏256GB أو 512GB، و7 تحديثات لنظام التشغيل",
   "Long software support in writing":
@@ -246,12 +212,8 @@ export const text: PhoneTextAr = {
     "$1,599 في الولايات المتحدة، بإصدار واحد فقط 12GB / 512GB.",
   "No independent battery or performance tests yet.":
     "لا اختبارات مستقلة للبطارية أو الأداء بعد.",
-  "Motorola's pages do not state the refresh rate, video frame rates or eSIM support.":
-    "لا تذكر صفحات Motorola معدل التحديث ولا معدلات إطارات الفيديو ولا دعم eSIM.",
   "3× optical zoom, shorter than 5× periscopes.":
     "تقريب بصري 3×، أقصر من بيريسكوب 5×.",
-  "Heavy at 227 g (TechRadar).":
-    "ثقيل بوزن 227 غ (TechRadar).",
   "A DXOMARK 173 camera, IP68 and IP69, 7 years of updates and a 7,000mAh battery for $1,599 — battery life and speed not yet tested.":
     "كاميرا بدرجة 173 من DXOMARK، وIP68 وIP69، و7 سنوات من التحديثات، وبطارية 7,000mAh مقابل $1,599 — لم تُختبر البطارية والسرعة بعد.",
   "Photographers who want a top-ranked camera":
@@ -272,4 +234,46 @@ export const text: PhoneTextAr = {
     "يضيف IP69 مقاومة لنفاثات الماء الساخن عالية الضغط فوق IP68.",
   "The full 50W wireless speed needs Motorola's own charger, sold separately.":
     "تتطلب سرعة الشحن اللاسلكي الكاملة 50W شاحن Motorola الخاص، ويُباع منفصلًا.",
+  "4K at 60 fps":
+    "4K بسرعة 60 fps",
+  "Motorola's US spec list: main and telephoto cameras 8K at 30fps and 4K at 60fps, ultra-wide 4K at 60fps, front 4K at 30fps. 4K at 120fps is listed only as slow motion, so it is not scored; read 2026-12-26.":
+    "قائمة مواصفات Motorola الأمريكية: الكاميرا الرئيسية وعدسة التقريب 8K بمعدل 30fps و4K بمعدل 60fps، والواسعة جدًا 4K بمعدل 60fps، والأمامية 4K بمعدل 30fps. ويُذكر 4K بمعدل 120fps كتصوير بطيء فقط، لذا لا يُحتسب؛ قُرئت في 2026-12-26.",
+  "No log or RAW video listed":
+    "لا فيديو log أو RAW مذكور",
+  "Motorola's US spec list has video sections for each camera and a \"Video features\" list (Dolby Vision capture, HDR and others), with no log or RAW format; read 2026-12-26.":
+    "في قائمة مواصفات Motorola الأمريكية أقسام فيديو لكل كاميرا وقائمة \"Video features\" (تصوير Dolby Vision وHDR وغيرهما)، من دون صيغة log أو RAW؛ قُرئت في 2026-12-26.",
+  "120 Hz":
+    "120 Hz",
+  "Motorola's US and UK spec lists give a 120Hz refresh rate and a 360Hz touch rate in gaming mode; read 2026-12-26. GSMArena's database lists 165Hz, which conflicts with Motorola; Motorola's figure is used.":
+    "تذكر قائمتا مواصفات Motorola الأمريكية والبريطانية معدل تحديث 120Hz ومعدل لمس 360Hz في وضع الألعاب؛ قُرئتا في 2026-12-26. وتذكر قاعدة بيانات GSMArena ‏165Hz، وهو ما يتعارض مع Motorola؛ ويُستخدم رقم Motorola.",
+  "Physical SIM and eSIM":
+    "شريحة فعلية وeSIM",
+  "Motorola's US and UK spec lists: \"Dual SIM (pSIM + eSIM)\"; read 2026-12-26.":
+    "قائمتا مواصفات Motorola الأمريكية والبريطانية: \"Dual SIM (pSIM + eSIM)\"؛ قُرئتا في 2026-12-26.",
+  "Motorola's US spec list names no satellite feature, but it lists 5G band n256, which is a satellite band, so absence is not confirmed; read 2026-12-26.":
+    "لا تذكر قائمة مواصفات Motorola الأمريكية أي ميزة اتصال بالأقمار الصناعية، لكنها تذكر نطاق 5G ‏n256 المخصص للأقمار الصناعية، لذا لم يتأكد غيابها؛ قُرئت في 2026-12-26.",
+  "Motorola's US and UK spec lists: Sony LYTIA L910, 1/1.28\" optical format; read 2026-12-26. TechRadar's review and DXOMARK's camera test give the same.":
+    "قائمتا مواصفات Motorola الأمريكية والبريطانية: مستشعر Sony LYTIA L910 بمقاس بصري 1/1.28\"؛ قُرئتا في 2026-12-26. وتذكر مراجعة TechRadar واختبار كاميرا DXOMARK المقاس نفسه.",
+  "Needs Motorola's TurboPower 50W Wireless Charger, sold separately. Motorola's UK spec list gives 50W; the US page also claims 50W, but its spec list mentions only 15W Qi with a snap case (read 2026-12-26).":
+    "يحتاج إلى شاحن Motorola اللاسلكي TurboPower 50W الذي يُباع منفصلًا. تذكر قائمة المواصفات البريطانية 50W؛ وتذكر الصفحة الأمريكية 50W أيضًا، لكن قائمة مواصفاتها لا تذكر إلا 15W Qi مع غطاء snap (قُرئت في 2026-12-26).",
+  "120Hz (LTPO)":
+    "120Hz (LTPO)",
+  "162.01 x 77.04 x 7.99 mm, 227 g":
+    "162.01 x 77.04 x 7.99 مم، 227 غ",
+  "8K at 30fps and 4K at 60fps; 4K at 120fps in slow motion":
+    "8K بمعدل 30fps و4K بمعدل 60fps؛ و4K بمعدل 120fps في التصوير البطيء",
+  "Motorola US lists dual SIM: one physical SIM and eSIM.":
+    "تذكر Motorola الأمريكية شريحتين: شريحة فعلية وeSIM.",
+  "DXOMARK rates the video 173. It records 4K at 60fps and 8K at 30fps, with no log or RAW listed.":
+    "يقيّم DXOMARK الفيديو بـ173. ويصوّر 4K بمعدل 60fps و8K بمعدل 30fps، ولا تُذكر صيغة log أو RAW.",
+  "No log or RAW video is listed, and 4K at 120fps is only for slow motion.":
+    "لا فيديو log أو RAW مذكور، و4K بمعدل 120fps للتصوير البطيء فقط.",
+  "No Wild Life Extreme or stress-test results yet.":
+    "لا نتائج Wild Life Extreme أو اختبار الإجهاد بعد.",
+  "No independent CPU benchmark yet.":
+    "لا اختبار مستقل للمعالج بعد.",
+  "No log or RAW video listed for editors.":
+    "لا فيديو log أو RAW مذكور لمن يحرّرون الفيديو.",
+  "Heavy at 227 g.":
+    "ثقيل بوزن 227 غ.",
 };

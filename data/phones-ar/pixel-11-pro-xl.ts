@@ -248,8 +248,8 @@ export const text: PhoneTextAr = {
     "الطراز الأمريكي يعمل بـ eSIM فقط.",
   "No log or RAW video; 4K tops out at 60 fps.":
     "لا يوجد فيديو Log أو RAW؛ ويصل 4K إلى 60 fps كحد أقصى.",
-  "Measured CPU (7,535 Geekbench 6) and GPU (3,420 Wild Life Extreme) trail other flagships; no independent battery test in Basis yet.":
-    "المعالج المقيس (7,535 في Geekbench 6) ومعالج الرسوميات (3,420 في Wild Life Extreme) خلف الهواتف الرائدة الأخرى؛ ولا يوجد اختبار بطارية مستقل في Basis بعد.",
+  "Measured CPU (7,535 Geekbench 6) and GPU (3,420 Wild Life Extreme) trail other flagships.":
+    "المعالج المقيس (7,535 في Geekbench 6) ومعالج الرسوميات (3,420 في Wild Life Extreme) خلف الهواتف الرائدة الأخرى.",
   "Base RAM is 12GB; $1,299 starting price and no charger in the box.":
     "الذاكرة الأساسية 12GB؛ وسعر يبدأ من $1,299 ولا يوجد شاحن في العلبة.",
   "Google's big-screen Pixel pairs a top-tier tested camera with seven years of updates, but its measured performance trails other flagships.":
@@ -264,8 +264,8 @@ export const text: PhoneTextAr = {
     "تحتاج إلى شريحة فعلية في الولايات المتحدة",
   "You shoot log or RAW video":
     "تصوّر فيديو Log أو RAW",
-  "You want independently verified performance before buying":
-    "تريد أداءً مُتحقّقًا منه باستقلالية قبل الشراء",
+  "You want the fastest processor or graphics":
+    "تريد أسرع معالج أو رسوميات",
   "An independently tested top-tier camera, a 5,115 mAh battery with 45W wired charging, and seven years of updates.":
     "كاميرا من الطراز الأول مختبرة باستقلالية، وبطارية 5,115 mAh مع شحن سلكي 45W، وسبع سنوات من التحديثات.",
   "At $1,299 it has no log or RAW video, and its measured CPU and graphics performance trail other flagships at that price.":

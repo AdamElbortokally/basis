@@ -445,13 +445,13 @@ const phone: PhoneData = {
   weaknesses: [
     "US model is eSIM only.",
     "No log or RAW video; 4K tops out at 60 fps.",
-    "Measured CPU (7,535 Geekbench 6) and GPU (3,420 Wild Life Extreme) trail other flagships; no independent battery test in Basis yet.",
+    "Measured CPU (7,535 Geekbench 6) and GPU (3,420 Wild Life Extreme) trail other flagships.",
     "Base RAM is 12GB; $1,299 starting price and no charger in the box.",
   ],
   verdict: {
     headline: "Google's big-screen Pixel pairs a top-tier tested camera with seven years of updates, but its measured performance trails other flagships.",
     bestFor: ["People who want a large phone with a real 5x zoom", "Long-term owners", "Magnetic wireless charging users"],
-    avoidIf: ["You need a physical SIM in the US", "You shoot log or RAW video", "You want independently verified performance before buying"],
+    avoidIf: ["You need a physical SIM in the US", "You shoot log or RAW video", "You want the fastest processor or graphics"],
     reasonToBuy: "An independently tested top-tier camera, a 5,115 mAh battery with 45W wired charging, and seven years of updates.",
     reasonNotTo: "At $1,299 it has no log or RAW video, and its measured CPU and graphics performance trail other flagships at that price.",
     overlookedAdvantage: "25W Qi2.2 magnetic wireless charging.",

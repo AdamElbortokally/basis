@@ -72,8 +72,14 @@ export const text: PhoneTextAr = {
     "200MP",
   "Data pending":
     "بانتظار البيانات",
-  "Independent review and test sites could not be opened from Basis's network (checked 2026-10).":
-    "تعذّر فتح مواقع المراجعات والاختبارات المستقلة من شبكة Basis (تحقق في 2026-10).",
+  "DXOMARK 169":
+    "DXOMARK 169",
+  "Ranked seventh in DXOMARK's global ranking at publication.":
+    "في المركز السابع في تصنيف DXOMARK العالمي عند النشر.",
+  "DXOMARK video 161":
+    "DXOMARK فيديو 161",
+  "Video sub-score of the DXOMARK camera test (photo sub-score 173).":
+    "النتيجة الفرعية للفيديو في اختبار كاميرا DXOMARK (النتيجة الفرعية للصور 173).",
   "4K at 120fps":
     "4K بمعدل 120fps",
   "OPPO lists 4K video at 120, 60 and 30fps, separate from 4K slow motion.":
@@ -128,8 +134,8 @@ export const text: PhoneTextAr = {
     "لا يوجد إطلاق في الولايات المتحدة. سعر الإطلاق لدى OPPO الهند ₹1,99,999 (12GB + 512GB)؛ وسيُحوَّل عندما يتمكن Basis من فتح مصدر لأسعار الصرف.",
   "Three 200MP rear cameras: a 1/1.3-inch main, a 3× telephoto with OIS and a 200MP ultra-wide.":
     "ثلاث كاميرات خلفية بدقة 200MP: رئيسية 1/1.3 بوصة، وعدسة تقريب 3× مع OIS، وكاميرا واسعة جدًا 200MP.",
-  "No independent camera test in Basis yet, and the longest optical zoom is 3×.":
-    "لا يوجد اختبار كاميرا مستقل في Basis بعد، وأطول تقريب بصري هو 3×.",
+  "DXOMARK scores the camera 169 (video 161), seventh in its global ranking at publication, and the longest optical zoom is 3×.":
+    "يمنح DXOMARK الكاميرا 169 نقطة (الفيديو 161)، في المركز السابع في تصنيفه العالمي عند النشر، وأطول تقريب بصري هو 3×.",
   "200MP 1/1.3-inch main; 200MP 3× telephoto (1/1.56-inch); 200MP ultra-wide (1/1.56-inch)":
     "رئيسية 200MP مقاس 1/1.3 بوصة؛ تقريب 200MP 3× (1/1.56 بوصة)؛ واسعة جدًا 200MP (1/1.56 بوصة)",
   "Large sensors on all three rear cameras":
@@ -226,8 +232,8 @@ export const text: PhoneTextAr = {
     "تخزين أساسي 512GB وحماية IP66/IP68/IP69.",
   "No written OS or security update commitment from OPPO.":
     "لا يوجد التزام مكتوب بتحديثات النظام أو الأمان من OPPO.",
-  "No independent camera test (DXOMARK) yet.":
-    "لا يوجد اختبار كاميرا مستقل (DXOMARK) بعد.",
+  "Its DXOMARK video sub-score (161) trails its photo sub-score (173).":
+    "نتيجة الفيديو الفرعية في DXOMARK (161) أقل من نتيجة الصور الفرعية (173).",
   "Heavy at 233–235 g.":
     "ثقيل بوزن 233–235 غ.",
   "No US launch, and no dollar price in Basis yet.":
@@ -244,12 +250,12 @@ export const text: PhoneTextAr = {
     "تريد هاتفًا خفيفًا",
   "You need a written long-term update promise":
     "تحتاج إلى وعد مكتوب بالتحديثات على المدى الطويل",
-  "You want independently verified results before buying":
-    "تريد نتائج مُتحقّقًا منها باستقلالية قبل الشراء",
+  "You need long-range zoom beyond 3×":
+    "تحتاج إلى تقريب بعيد يتجاوز 3×",
   "A 1/1.3-inch main camera, 200MP telephoto and ultra-wide, 8K Log video and a very large battery with 80W charging.":
     "كاميرا رئيسية 1/1.3 بوصة، وعدستا تقريب وواسعة جدًا 200MP، وفيديو 8K بصيغة Log، وبطارية كبيرة جدًا مع شحن 80W.",
-  "It is heavy, OPPO gives no written update period, and no independent camera test is available yet.":
-    "إنه ثقيل، ولا تقدم OPPO مدة مكتوبة للتحديثات، ولا يتوفر اختبار كاميرا مستقل بعد.",
+  "It is heavy, and OPPO gives no written update period.":
+    "إنه ثقيل، ولا تقدم OPPO مدة مكتوبة للتحديثات.",
   "The ultra-wide is 200MP on a 1/1.56-inch sensor, far beyond the 12MP ultra-wides common on rivals.":
     "الكاميرا الواسعة جدًا بدقة 200MP على مستشعر 1/1.56 بوصة، متفوقة بكثير على الكاميرات الواسعة جدًا بدقة 12MP الشائعة لدى المنافسين.",
   "The battery is about 850mAh smaller on European models than on global ones.":
