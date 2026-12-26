@@ -74,10 +74,6 @@ export const text: PhoneTextAr = {
     "لم يُعثر على اختبار كاميرا من DXOMARK.",
   "Not listed by Motorola":
     "لا تذكره Motorola",
-  "Motorola's pages checked do not list video modes. GSMArena's spec database lists 1080p at 30fps only (no 4K) — not a manufacturer figure, not scored.":
-    "لا تذكر صفحات Motorola التي فُحصت أوضاع الفيديو. وتذكر قاعدة بيانات مواصفات GSMArena ‏1080p بمعدل 30fps فقط (دون 4K) — وهو ليس رقم الشركة المصنّعة، ولا يُحتسب.",
-  "No video formats are listed on the Motorola pages checked.":
-    "لا تُذكر أي صيغ فيديو في صفحات Motorola التي فُحصت.",
   "No DXOMARK test found.":
     "لم يُعثر على اختبار من DXOMARK.",
   "120 Hz (60–120Hz)":
@@ -124,10 +120,6 @@ export const text: PhoneTextAr = {
     "صفحة مواصفات دعم Motorola الأمريكية (بالفرنسية): شريحة nano-SIM فعلية واحدة مع شريحة eSIM، وفتحة microSD.",
   "No satellite feature listed":
     "لا توجد ميزة أقمار صناعية مذكورة",
-  "Not yet measured":
-    "لم يُقَس بعد",
-  "Basis has not adopted a comparable cross-platform on-device AI test.":
-    "لم يعتمد Basis بعد اختبارًا قابلًا للمقارنة للذكاء الاصطناعي على الجهاز عبر المنصات.",
   "One usable 50MP main camera and a macro lens; no ultra-wide or zoom.":
     "كاميرا رئيسية 50MP واحدة قابلة للاستخدام وعدسة ماكرو؛ دون واسعة جدًا أو تقريب.",
   "No ultra-wide, no telephoto, no independent camera test, and a small 1/2.88-inch main sensor (named in GSMArena's review; Motorola does not publish it). GSMArena's review is critical of the camera.":
@@ -146,16 +138,8 @@ export const text: PhoneTextAr = {
     "صور نهارية لوسائل التواصل",
   "Close-ups of objects with the macro camera":
     "لقطات قريبة للأشياء بكاميرا الماكرو",
-  "Video specs are not listed by Motorola; GSMArena lists 1080p30 only.":
-    "لا تذكر Motorola مواصفات الفيديو؛ ويذكر GSMArena ‏1080p30 فقط.",
-  "Every video factor is pending because Motorola does not list video modes; do not expect 4K.":
-    "كل عوامل الفيديو بانتظار البيانات لأن Motorola لا تذكر أوضاع الفيديو؛ ولا تتوقع 4K.",
-  "Video modes not published by Motorola":
-    "أوضاع الفيديو لا تنشرها Motorola",
   "50MP main camera":
     "كاميرا رئيسية 50MP",
-  "Basic Full HD video per GSMArena's listing":
-    "فيديو Full HD أساسي وفق قائمة GSMArena",
   "Enough for quick clips":
     "يكفي للمقاطع السريعة",
   "Occasional short videos":
@@ -260,4 +244,20 @@ export const text: PhoneTextAr = {
     "حتى 1,000 nits (وضع السطوع العالي)",
   "Motorola US product page: High Brightness mode boosts up to 1000 nits. This is the HBM figure, the only one listed.":
     "صفحة منتج Motorola الأمريكية: يرفع وضع السطوع العالي السطوع حتى 1000 nits. هذا رقم وضع السطوع العالي (HBM)، وهو الرقم الوحيد المذكور.",
+  "No 4K: up to Full HD at 30fps":
+    "بلا 4K: حتى Full HD بمعدل 30fps",
+  "Motorola's US product page: rear main camera FHD (30fps), rear macro camera HD (30fps), front camera FHD (30fps); read 2026-12-26.":
+    "صفحة المنتج الأمريكية من Motorola: الكاميرا الخلفية الرئيسية FHD (30fps)، وكاميرا الماكرو الخلفية HD (30fps)، والكاميرا الأمامية FHD (30fps)؛ قُرئت في 2026-12-26.",
+  "No log or RAW video listed":
+    "لا فيديو log أو RAW مذكور",
+  "The specifications on Motorola's US product page have video capture and video software sections for the rear and front cameras, with no log or RAW format; read 2026-12-26.":
+    "في المواصفات على صفحة المنتج الأمريكية من Motorola أقسام لتصوير الفيديو وبرامجه للكاميرتين الخلفية والأمامية، من دون صيغة log أو RAW؛ قُرئت في 2026-12-26.",
+  "Full HD video at 30fps on the main and front cameras, with no 4K.":
+    "فيديو Full HD بمعدل 30fps بالكاميرتين الرئيسية والأمامية، بلا 4K.",
+  "Full HD at 30fps, no 4K, no log or RAW":
+    "Full HD بمعدل 30fps، بلا 4K وبلا log أو RAW",
+  "Basic Full HD video":
+    "فيديو Full HD أساسي",
+  "No 4K and no log or RAW, and no independent video test yet.":
+    "بلا 4K وبلا log أو RAW، ولا اختبار فيديو مستقل بعد.",
 };
