@@ -250,8 +250,8 @@ export const text: PhoneTextAr = {
     "تريد هاتفًا خفيفًا",
   "You need a written long-term update promise":
     "تحتاج إلى وعد مكتوب بالتحديثات على المدى الطويل",
-  "You want independently verified results before buying":
-    "تريد نتائج مُتحقّقًا منها باستقلالية قبل الشراء",
+  "You need long-range zoom beyond 3×":
+    "تحتاج إلى تقريب بعيد يتجاوز 3×",
   "A 1/1.3-inch main camera, 200MP telephoto and ultra-wide, 8K Log video and a very large battery with 80W charging.":
     "كاميرا رئيسية 1/1.3 بوصة، وعدستا تقريب وواسعة جدًا 200MP، وفيديو 8K بصيغة Log، وبطارية كبيرة جدًا مع شحن 80W.",
   "It is heavy, and OPPO gives no written update period.":

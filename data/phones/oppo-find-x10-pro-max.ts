@@ -521,7 +521,7 @@ const phone: PhoneData = {
   verdict: {
     headline: "OPPO's top camera phone, with three 200MP cameras and Log video, missing a written update promise; its battery life tested exceptional.",
     bestFor: ["Photographers who use every lens", "Video creators who grade Log footage", "Users who want 512GB as standard"],
-    avoidIf: ["You want a light phone", "You need a written long-term update promise", "You want independently verified results before buying"],
+    avoidIf: ["You want a light phone", "You need a written long-term update promise", "You need long-range zoom beyond 3×"],
     reasonToBuy: "A 1/1.3-inch main camera, 200MP telephoto and ultra-wide, 8K Log video and a very large battery with 80W charging.",
     reasonNotTo: "It is heavy, and OPPO gives no written update period.",
     overlookedAdvantage: "The ultra-wide is 200MP on a 1/1.56-inch sensor, far beyond the 12MP ultra-wides common on rivals.",

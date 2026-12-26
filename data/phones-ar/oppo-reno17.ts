@@ -8,8 +8,8 @@ export const text: PhoneTextAr = {
     "206 غ (Cozy Brown)؛ 208 غ (Wonder Blue)",
   "Price varies by market":
     "يختلف السعر حسب السوق",
-  "No US launch found. Indonesian launch reports (23 December 2026) give Rp12,999,000 for 8GB + 256GB and Rp15,999,000 for 12GB + 512GB (CNN Indonesia, Liputan6). Basis could not open an official OPPO price page or press release, so the price is not converted and Value stays pending.":
-    "لم يُعثر على إطلاق أمريكي. تذكر تقارير الإطلاق في إندونيسيا (23 ديسمبر 2026) سعر Rp12,999,000 لنسخة 8GB + 256GB وRp15,999,000 لنسخة 12GB + 512GB (CNN Indonesia وLiputan6). لم يتمكن Basis من فتح صفحة سعر رسمية أو بيان صحفي من OPPO، لذا لم يُحوَّل السعر وتبقى القيمة معلّقة.",
+  "No US launch found. OPPO Indonesia's online store sells the 8GB + 256GB model for Rp12,999,000, marked down from Rp13,999,000 (read 26 December 2026), and the 12GB + 512GB model for Rp15,999,000. Launch reports give the same selling prices. Basis has not opened an official launch announcement with a price, and does not convert store prices, so Value stays pending.":
+    "لم يُعثر على إطلاق أمريكي. يبيع متجر OPPO إندونيسيا على الإنترنت نسخة 8GB + 256GB بسعر Rp12,999,000 بعد خصم من Rp13,999,000 (قُرئ في 26 ديسمبر 2026)، ونسخة 12GB + 512GB بسعر Rp15,999,000. وتذكر تقارير الإطلاق أسعار البيع نفسها. لم يفتح Basis إعلان إطلاق رسميًا يذكر السعر، ولا يحوّل أسعار المتاجر، لذا تبقى القيمة معلّقة.",
   "Basis found no US listing from OPPO.":
     "لم يجد Basis قائمة أمريكية من OPPO.",
   "Not confirmed by Basis sources.":
@@ -36,8 +36,8 @@ export const text: PhoneTextAr = {
     "800 nits نموذجيًا؛ 1,800 nits في وضع HBM (نموذجيًا)",
   "157.64 x 75.27 x 8.28 mm, about 206 g (Cozy Brown); 8.47 mm and about 208 g (Wonder Blue)":
     "157.64 x 75.27 x 8.28 مم، نحو 206 غ (Cozy Brown)؛ 8.47 مم ونحو 208 غ (Wonder Blue)",
-  "IP68, IP69 and IP69K reported at launch; not on OPPO's spec rows":
-    "IP68 وIP69 وIP69K حسب تقارير الإطلاق؛ غير مذكورة في صفوف مواصفات OPPO",
+  "IP69K (OPPO Indonesia); IP68 and IP69 also reported at launch":
+    "IP69K (OPPO إندونيسيا)؛ وتذكر تقارير الإطلاق أيضًا IP68 وIP69",
   "Snapdragon 7 Gen 4 (Adreno 722)":
     "Snapdragon 7 Gen 4 (Adreno 722)",
   "8GB + 256GB or 12GB + 512GB, LPDDR5X and UFS 3.1; no microSD":
@@ -80,10 +80,6 @@ export const text: PhoneTextAr = {
     "لم يُعثر على اختبار من DXOMARK لهاتف Reno17 (ديسمبر 2026).",
   "120 Hz":
     "120 Hz",
-  "Not stated by OPPO":
-    "لم تذكره OPPO",
-  "OPPO Indonesia's spec sheet makes no cooling claim; Basis could not open the overview page.":
-    "لا تذكر ورقة مواصفات OPPO إندونيسيا أي ادعاء عن التبريد؛ ولم يتمكن Basis من فتح صفحة النظرة العامة.",
   "Not yet tested":
     "لم يُختبر بعد",
   "No independent 3DMark Wild Life Extreme result found yet (December 2026).":
@@ -98,10 +94,6 @@ export const text: PhoneTextAr = {
     "256 GB",
   "UFS 3.1; no microSD.":
     "UFS 3.1؛ بلا microSD.",
-  "No written update commitment found":
-    "لم يُعثر على التزام مكتوب بالتحديثات",
-  "OPPO Indonesia's spec sheet states no years of OS or security updates.":
-    "لا تذكر ورقة مواصفات OPPO إندونيسيا عدد سنوات تحديثات النظام أو الأمان.",
   "No independent Geekbench 6 result found yet (December 2026).":
     "لم يُعثر بعد على نتيجة مستقلة في Geekbench 6 (ديسمبر 2026).",
   "8,000 mAh (typical)":
@@ -128,16 +120,14 @@ export const text: PhoneTextAr = {
     "في ورقة المواصفات الكاملة لـOPPO إندونيسيا أقسام للشبكة الخلوية والاتصال وتحديد الموقع، ولا تذكر أي ميزة اتصال بالأقمار الصناعية؛ قُرئت في 2026-12-26.",
   "Data pending":
     "البيانات معلّقة",
-  "Liputan6 and CNN Indonesia report IP68, IP69 and IP69K, but OPPO's spec rows do not list it and Basis could not open the overview page.":
-    "تذكر Liputan6 وCNN Indonesia تصنيفات IP68 وIP69 وIP69K، لكن صفوف مواصفات OPPO لا تذكرها ولم يتمكن Basis من فتح صفحة النظرة العامة.",
   "1,800 nits HBM":
     "1,800 nits في وضع HBM",
   "OPPO Indonesia's spec sheet lists only 800 nits typical and 1800 nits HBM, with no separate peak figure, so HBM is used; read 2026-12-26.":
     "تذكر ورقة مواصفات OPPO إندونيسيا 800 nits نموذجيًا و1800 nits في وضع HBM فقط، من دون رقم ذروة منفصل، لذا يُستخدم رقم HBM؛ قُرئت في 2026-12-26.",
   "No US launch price":
     "لا سعر إطلاق أمريكي",
-  "No US launch. Indonesia: Rp12,999,000 for 8GB + 256GB (CNN Indonesia, Liputan6, 23 December 2026). Not converted: Basis uses only launch prices stated in an official announcement.":
-    "لا إطلاق أمريكي. إندونيسيا: Rp12,999,000 لنسخة 8GB + 256GB (CNN Indonesia وLiputan6، 23 ديسمبر 2026). لم يُحوَّل: يستخدم Basis فقط أسعار الإطلاق المذكورة في إعلان رسمي.",
+  "No US launch. OPPO Indonesia's store: Rp12,999,000 for 8GB + 256GB, marked down from Rp13,999,000 (read 2026-12-26). Not converted: Basis uses only launch prices stated in an official announcement.":
+    "لا إطلاق أمريكي. متجر OPPO إندونيسيا: Rp12,999,000 لنسخة 8GB + 256GB بعد خصم من Rp13,999,000 (قُرئ في 2026-12-26). لم يُحوَّل: يستخدم Basis فقط أسعار الإطلاق المذكورة في إعلان رسمي.",
   "Three 50MP rear cameras, including a 3.5× telephoto with OIS. No independent camera test yet.":
     "ثلاث كاميرات خلفية 50MP، منها تيليفوتو 3.5× مع OIS. لا اختبار كاميرا مستقل بعد.",
   "OPPO does not publish the main sensor size, and there is no independent camera score yet.":
@@ -176,12 +166,12 @@ export const text: PhoneTextAr = {
     "مقاطع مقرّبة بتقريب 3.5×",
   "A mid-range Snapdragon 7 Gen 4 with a 120Hz screen; graphics speed is not yet measured.":
     "معالج Snapdragon 7 Gen 4 من الفئة المتوسطة مع شاشة 120Hz؛ ولم تُقس سرعة الرسوميات بعد.",
-  "No independent graphics, stress-test or cooling data yet, so long-session performance is unknown.":
-    "لا بيانات مستقلة بعد عن الرسوميات أو اختبار الإجهاد أو التبريد، لذا الأداء في الجلسات الطويلة غير معروف.",
+  "No independent graphics or stress-test results yet, so long-session performance is unknown.":
+    "لا نتائج مستقلة بعد للرسوميات أو اختبار الإجهاد، لذا الأداء في الجلسات الطويلة غير معروف.",
   "Snapdragon 7 Gen 4, 120Hz AMOLED":
     "Snapdragon 7 Gen 4، وشاشة AMOLED بتردد 120Hz",
-  "Adreno 722 GPU":
-    "معالج رسوميات Adreno 722",
+  "Adreno 722 GPU, cooled by a vapor chamber (OPPO claim)":
+    "معالج رسوميات Adreno 722 مع تبريد بغرفة تبخير (حسب OPPO)",
   "Everyday games at 120Hz":
     "ألعاب يومية بتردد 120Hz",
   "Smooth motion in games that support high frame rates":
@@ -194,8 +184,8 @@ export const text: PhoneTextAr = {
     "ألعاب 3D شائعة",
   "A 6.56-inch 120Hz screen with 8GB RAM and 256GB base storage.":
     "شاشة 6.56 بوصة بتردد 120Hz مع ذاكرة 8GB وتخزين أساسي 256GB.",
-  "No CPU test yet and no written update commitment from OPPO.":
-    "لا اختبار للمعالج بعد، ولا التزام مكتوب بالتحديثات من OPPO.",
+  "No independent CPU test yet.":
+    "لا اختبار مستقل للمعالج بعد.",
   "6.56-inch 120Hz, 8GB RAM, 256GB":
     "6.56 بوصة بتردد 120Hz، وذاكرة 8GB، و256GB",
   "Snapdragon 7 Gen 4, LPDDR5X and UFS 3.1":
@@ -234,12 +224,10 @@ export const text: PhoneTextAr = {
     "بطارية كبيرة 8,000mAh مع شحن سلكي 80W.",
   "4K at 60fps on front and rear cameras.":
     "تصوير 4K بسرعة 60fps بالكاميرتين الأمامية والخلفية.",
-  "8GB RAM, 256GB base storage and eSIM support.":
-    "ذاكرة 8GB، وتخزين أساسي 256GB، ودعم eSIM.",
+  "5 major OS updates and 6 years of security updates promised by OPPO, plus IP69K protection.":
+    "تَعِد OPPO بـ5 تحديثات رئيسية للنظام و6 سنوات من تحديثات الأمان، مع حماية IP69K.",
   "No independent tests yet: camera, battery and performance are unmeasured.":
     "لا اختبارات مستقلة بعد: الكاميرا والبطارية والأداء غير مقيسة.",
-  "No written software-update commitment found on OPPO's spec sheet.":
-    "لم يُعثر على التزام مكتوب بتحديثات البرامج في ورقة مواصفات OPPO.",
   "No wireless charging listed.":
     "لا شحن لاسلكي مذكور.",
   "No log or RAW video.":
@@ -252,16 +240,30 @@ export const text: PhoneTextAr = {
     "صنّاع فلوغ السيلفي الذين يريدون 4K60",
   "You want measured results before buying":
     "تريد نتائج مقيسة قبل الشراء",
-  "You want a written update promise":
-    "تريد وعدًا مكتوبًا بالتحديثات",
+  "You want a phone sold in Egypt or Saudi Arabia":
+    "تريد هاتفًا يُباع في مصر أو السعودية",
   "You want wireless charging":
     "تريد شحنًا لاسلكيًا",
   "A 3.5× optical telephoto and an 8,000mAh battery in a 6.56-inch body.":
     "تيليفوتو بصري 3.5× وبطارية 8,000mAh في هيكل بشاشة 6.56 بوصة.",
-  "Nothing has been independently tested yet, and OPPO publishes no update commitment.":
-    "لم يُختبر شيء فيه اختبارًا مستقلًا بعد، ولا تنشر OPPO التزامًا بالتحديثات.",
+  "Nothing has been independently tested yet, and outside China Basis found it on sale only in Indonesia.":
+    "لم يُختبر شيء فيه اختبارًا مستقلًا بعد، ولم يجده Basis معروضًا للبيع خارج الصين إلا في إندونيسيا.",
   "The front camera also records 4K at 60fps with autofocus.":
     "الكاميرا الأمامية أيضًا تصوّر 4K بسرعة 60fps مع تركيز تلقائي.",
-  "OPPO's spec rows list no water and dust rating; IP68, IP69 and IP69K come only from launch reports.":
-    "لا تذكر صفوف مواصفات OPPO تصنيفًا لمقاومة الماء والغبار؛ وتأتي IP68 وIP69 وIP69K من تقارير الإطلاق فقط.",
+  "The Rp12,999,000 store price is a markdown from Rp13,999,000, so it may rise.":
+    "سعر المتجر Rp12,999,000 مخفّض من Rp13,999,000، لذا قد يرتفع.",
+  "5,000mm² vapor chamber (OPPO claim)":
+    "غرفة تبخير 5,000mm² (حسب OPPO)",
+  "Vapor chamber (OPPO claim)":
+    "غرفة تبخير (حسب OPPO)",
+  "OPPO Indonesia's product page claims a 5,000mm² vapor chamber; read 2026-12-26.":
+    "تذكر صفحة المنتج لدى OPPO إندونيسيا غرفة تبخير بمساحة 5,000mm²؛ قُرئت في 2026-12-26.",
+  "5 major OS updates and 6 years of security updates":
+    "5 تحديثات رئيسية للنظام و6 سنوات من تحديثات الأمان",
+  "OPPO Indonesia's product page FAQ promises 5 major OS updates and 6 years of security updates for the Reno17 Series; read 2026-12-26. Basis scores the period covered by both, counted as 5 years.":
+    "تَعِد الأسئلة الشائعة في صفحة المنتج لدى OPPO إندونيسيا بـ5 تحديثات رئيسية للنظام و6 سنوات من تحديثات الأمان لسلسلة Reno17؛ قُرئت في 2026-12-26. يحتسب Basis الفترة التي يشملها الاثنان معًا، وهي 5 سنوات.",
+  "IP69K":
+    "IP69K",
+  "OPPO Indonesia's product page says the Reno17 is certified IP69K; Liputan6 and CNN Indonesia also report IP68 and IP69. Read 2026-12-26.":
+    "تذكر صفحة المنتج لدى OPPO إندونيسيا أن Reno17 حاصل على تصنيف IP69K؛ وتذكر Liputan6 وCNN Indonesia أيضًا IP68 وIP69. قُرئت في 2026-12-26.",
 };
