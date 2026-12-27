@@ -272,4 +272,8 @@ export const text: PhoneTextAr = {
     "بانتظار البيانات",
   "Samsung's Galaxy A57 5G pages do not state a brightness figure.":
     "لا تذكر صفحات Samsung لهاتف Galaxy A57 5G رقم السطوع.",
+  "1,900 nits (peak)":
+    "1,900 nits (ذروة)",
+  "Samsung gives a peak of 1,900 nits for the A57 5G.":
+    "تذكر Samsung ذروة سطوع 1,900 nits لهاتف A57 5G.",
 };

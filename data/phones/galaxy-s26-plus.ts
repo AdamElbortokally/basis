@@ -155,6 +155,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Says the S26 and S26+ have a redesigned Vapor Chamber with tailored thermal interface material, for up to 29% better heat dissipation.",
     },
+    {
+      id: "samsung-uk-satellite",
+      name: "Samsung UK Newsroom — Samsung brings satellite communication support to Galaxy smartphones",
+      publisher: "Samsung",
+      url: "https://news.samsung.com/uk/samsung-brings-satellite-communication-support-to-galaxy-smartphones-across-the-globe",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Names the Galaxy S26 series; messaging, data and emergency use through carriers in North America, Europe and Japan.",
+    },
   ],
   factors: {
     "ip-rating": {
@@ -361,13 +370,13 @@ const phone: PhoneData = {
       note: "Samsung UK spec table (S26+ tab): Nano-SIM (4FF) and Embedded-SIM; slot type \"SIM 1 + SIM 2 / SIM 1 + eSIM / Dual eSIM\".",
     },
     "satellite-messaging": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "No satellite feature for the S26+ was found in the Samsung pages Basis read.",
+      value: "Satellite messaging through some carriers",
+      measure: "messaging",
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-uk-satellite",
+      date: "2026-12-27",
+      note: "Samsung names the Galaxy S26 series for satellite messaging, data and emergency use. It works only with some carriers in North America, Europe and Japan.",
     },
     "launch-price-usd": {
       value: "$1,099.99 (12GB + 256GB)",

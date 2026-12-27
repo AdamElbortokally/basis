@@ -338,7 +338,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "No source Basis could read names the 3DMark Wild Life Extreme Stress Test with a stability %. Results disagree: GSMArena reports 60% stability on an unnamed 'GPU stress test' and says the frame got 'very hot'; PhoneArena reports a 99% stability score on '3DMark Extreme' after 20 minutes; Notebookcheck says some stress tests crashed under very heavy load and the phone 'throttles significantly under sustained load'.",
+      note: "No test site Basis scores names the 3DMark Wild Life Extreme Stress Test with a stability %. Results disagree: GSMArena reports 60% stability on an unnamed 'GPU stress test' and says the frame got 'very hot'; PhoneArena reports a 99% stability score on '3DMark Extreme' after 20 minutes; Notebookcheck says some stress tests crashed under very heavy load and the phone 'throttles significantly under sustained load'.",
     },
     "display-size": {
       value: "6.78 inches",
@@ -520,7 +520,7 @@ const phone: PhoneData = {
         "Graphically heavy titles at high settings.",
       ],
       limitations:
-        "Long-session performance is unresolved: GSMArena reports 60% stability on its GPU stress test and a frame that got very hot, PhoneArena reports 99% stability, and Notebookcheck saw some stress tests crash and significant throttling. Basis has no 3DMark Wild Life Extreme Stress Test figure yet.",
+        "Long-session performance is unresolved: GSMArena reports 60% stability on its GPU stress test and a frame that got very hot, PhoneArena reports 99% stability, and Notebookcheck saw some stress tests crash and significant throttling. Basis has no 3DMark Wild Life Extreme Stress Test figure it can score yet.",
     },
     productivity: {
       summary:

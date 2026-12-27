@@ -302,4 +302,14 @@ export const text: PhoneTextAr = {
     "العدسة المقربة 5x، التي تُخصَّص عادة لطرازات Pro، موجودة في Pixel 10 الأساسي.",
   "Buy a US unit abroad and you get an eSIM-only phone — awkward where local eSIMs are hard to get.":
     "إذا اشتريت وحدة أمريكية في الخارج فستحصل على هاتف eSIM فقط — وهذا مزعج حيث يصعب الحصول على eSIM محلية.",
+  "GSMArena Active Use Score: 12:08h":
+    "نقاط الاستخدام الفعلي في GSMArena: ‏12:08 ساعة",
+  "Tested on the version Basis scores.":
+    "اختُبر على النسخة التي تقيّمها Basis.",
+  "A 4,970mAh battery with magnetic Qi2 charging; GSMArena measured 12:08h of active use, and charging is slow.":
+    "بطارية 4,970mAh مع شحن Qi2 المغناطيسي؛ وقاست GSMArena ‏12:08 ساعة من الاستخدام الفعلي، والشحن بطيء.",
+  "Google claims 24+ hours of battery life; GSMArena's Active Use Score is 12:08h":
+    "تقول Google إن البطارية تدوم أكثر من 24 ساعة؛ ونقاط الاستخدام الفعلي في GSMArena ‏12:08 ساعة",
+  "30W wired and 15W wireless are slow, and there is no charger in the box.":
+    "الشحن السلكي 30W واللاسلكي 15W بطيئان، ولا يوجد شاحن في العلبة.",
 };

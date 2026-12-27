@@ -270,4 +270,44 @@ export const text: PhoneTextAr = {
     "لا يُنشر عدد ترقيات النظام (تحديثات الأمان حتى نوفمبر 2032)",
   "Xiaomi's Trust Center support list (trust.mi.com) gives the Xiaomi 18 Pro Max a security-update end date of 17 November 2032, 6 years after its 17 November 2026 listing, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored.":
     "تحدد قائمة الدعم في مركز الثقة لدى Xiaomi ‏(trust.mi.com) لهاتف Xiaomi 18 Pro Max تاريخ انتهاء لتحديثات الأمان هو 17 نوفمبر 2032، أي بعد 6 سنوات من إدراجه في 17 نوفمبر 2026، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه.",
+  "Geekbench 6 multi-core: 10,273 points":
+    "Geekbench 6 متعدد الأنوية: 10,273 نقطة",
+  "Read from GSMArena's Geekbench 6 multi-core chart.":
+    "مقروء من مخطط Geekbench 6 متعدد الأنوية لدى GSMArena.",
+  "3DMark Wild Life Extreme: 7,700 points":
+    "3DMark Wild Life Extreme: 7,700 نقطة",
+  "Read from GSMArena's 3DMark Wild Life Extreme chart.":
+    "مقروء من مخطط 3DMark Wild Life Extreme لدى GSMArena.",
+  "52.2% GPU stability (lowest run vs best run)":
+    "ثبات المعالج الرسومي 52.2% (أدنى تشغيل مقابل أفضل تشغيل)",
+  "GSMArena's 3DMark Wild Life Extreme chart: lowest run 4,021 divided by best run 7,700.":
+    "مخطط 3DMark Wild Life Extreme لدى GSMArena: أدنى تشغيل 4,021 مقسومًا على أفضل تشغيل 7,700.",
+  "GSMArena Active Use Score: 23:34h":
+    "نقاط الاستخدام الفعلي في GSMArena: ‏23:34 ساعة",
+  "Tested on the version Basis scores.":
+    "اختُبر على النسخة التي تقيّمها Basis.",
+  "Snapdragon 8 Elite Extreme Gen 6 on a large 120Hz screen: 7,700 points in 3DMark Wild Life Extreme, but it drops to 52.2% of its peak under long load.":
+    "‏Snapdragon 8 Elite Extreme Gen 6 على شاشة 120Hz كبيرة: ‏7,700 نقطة في 3DMark Wild Life Extreme، لكنه ينخفض إلى 52.2% من ذروته تحت الحمل الطويل.",
+  "High peak speed that halves under long load":
+    "سرعة قصوى عالية تنخفض إلى النصف تحت الحمل الطويل",
+  "23:34h GSMArena Active Use Score":
+    "نقاط الاستخدام الفعلي في GSMArena ‏23:34 ساعة",
+  "Demanding games start fast; long sessions slow down":
+    "تبدأ الألعاب الثقيلة بسرعة، وتتباطأ في الجلسات الطويلة",
+  "Short sessions of demanding games":
+    "جلسات قصيرة من الألعاب الثقيلة",
+  "GSMArena's Wild Life Extreme chart shows its lowest run at 52.2% of its best run.":
+    "يُظهر مخطط Wild Life Extreme لدى GSMArena أن أدنى تشغيل يبلغ 52.2% من أفضل تشغيل.",
+  "No full software-update commitment found on Xiaomi's pages.":
+    "لم يُعثر على التزام كامل بتحديثات البرامج في صفحات Xiaomi.",
+  "A 7,050mAh battery with 100W wired and 50W wireless charging; GSMArena measured 23:34h of active use.":
+    "بطارية 7,050mAh مع شحن سلكي 100W ولاسلكي 50W؛ وقاست GSMArena ‏23:34 ساعة من الاستخدام الفعلي.",
+  "Graphics speed drops to 52.2% of its peak under long load, and there is no independent camera score yet.":
+    "تنخفض سرعة الرسوميات إلى 52.2% من ذروتها تحت الحمل الطويل، ولا توجد درجة مستقلة للكاميرا بعد.",
+  "Xiaomi's big-screen Leica flagship: two 200MP cameras, a 2.9-inch rear screen and a 7,050mAh battery that lasted 23:34h in GSMArena's test.":
+    "هاتف Leica الرائد كبير الشاشة من Xiaomi: كاميرتان بدقة 200MP وشاشة خلفية 2.9 بوصة وبطارية 7,050mAh دامت 23:34 ساعة في اختبار GSMArena.",
+  "You play demanding games for long sessions":
+    "تلعب ألعابًا ثقيلة لجلسات طويلة",
+  "It slows down under long gaming load, and there is no independent camera score yet.":
+    "يتباطأ تحت حمل الألعاب الطويل، ولا توجد درجة مستقلة للكاميرا بعد.",
 };

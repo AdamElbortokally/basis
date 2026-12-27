@@ -248,4 +248,26 @@ export const text: PhoneTextAr = {
     "حماية IP69 غير شائعة في هاتف بهذه النحافة.",
   "realme does not state how long this model will get updates.":
     "لا تذكر realme المدة التي سيتلقى فيها هذا الطراز تحديثات.",
+  "Geekbench 6 multi-core: 2,932 points":
+    "Geekbench 6 متعدد الأنوية: 2,932 نقطة",
+  "Read from Notebookcheck's Geekbench 6.7 multi-core chart.":
+    "مقروء من مخطط Geekbench 6.7 متعدد الأنوية لدى Notebookcheck.",
+  "3DMark Wild Life Extreme: 867 points":
+    "3DMark Wild Life Extreme: 867 نقطة",
+  "Read from Notebookcheck's 3DMark Wild Life Extreme chart.":
+    "مقروء من مخطط 3DMark Wild Life Extreme لدى Notebookcheck.",
+  "99.7% GPU stress-test stability":
+    "ثبات 99.7% في اختبار إجهاد المعالج الرسومي",
+  "3DMark Wild Life Extreme Stress Test stability published by Notebookcheck.":
+    "نسبة الثبات في اختبار 3DMark Wild Life Extreme Stress Test كما نشرتها Notebookcheck.",
+  "A mid-range Dimensity 7300 Max with a 144Hz screen: 867 points in Wild Life Extreme, and it held 99.7% of that in the stress test.":
+    "معالج Dimensity 7300 Max متوسط الفئة مع شاشة 144Hz: ‏867 نقطة في Wild Life Extreme، واحتفظ بنسبة 99.7% منها في اختبار الإجهاد.",
+  "867 points in Wild Life Extreme is low for demanding 3D games.":
+    "‏867 نقطة في Wild Life Extreme منخفضة لألعاب 3D الثقيلة.",
+  "No written update commitment found.":
+    "لم يُعثر على التزام مكتوب بالتحديثات.",
+  "No independent camera score or GSMArena battery score yet.":
+    "لا توجد درجة مستقلة للكاميرا أو درجة بطارية من GSMArena بعد.",
+  "No telephoto lens, and no independent test of its camera was found.":
+    "لا توجد عدسة مقرّبة، ولم يُعثر على اختبار مستقل للكاميرا.",
 };

@@ -112,8 +112,8 @@ export const text: PhoneTextAr = {
     "7,370 نقطة — 3DMark Wild Life Extreme ‏(GSMArena)",
   "GSMArena labels the result 'Wild Life Extreme (Highest)' and does not say whether it was run offscreen/unlimited. Notebookcheck's review did not publish a Wild Life Extreme figure. PhoneArena reports '3DMark Extreme' High 5,328 / Low 5,110, a different presentation, so it is not used here.":
     "يسمّي GSMArena النتيجة 'Wild Life Extreme (Highest)' ولا يقول إن كانت مشغّلة خارج الشاشة/دون حد. ولم تنشر مراجعة Notebookcheck رقمًا لـ Wild Life Extreme. ويذكر PhoneArena ‏«3DMark Extreme» أعلى 5,328 / أدنى 5,110، وهو عرض مختلف، لذا لا يُستخدم هنا.",
-  "No source Basis could read names the 3DMark Wild Life Extreme Stress Test with a stability %. Results disagree: GSMArena reports 60% stability on an unnamed 'GPU stress test' and says the frame got 'very hot'; PhoneArena reports a 99% stability score on '3DMark Extreme' after 20 minutes; Notebookcheck says some stress tests crashed under very heavy load and the phone 'throttles significantly under sustained load'.":
-    "لا يوجد مصدر تمكّن Basis من قراءته يسمّي اختبار 3DMark Wild Life Extreme Stress Test مع نسبة ثبات. والنتائج متضاربة: يذكر GSMArena ثباتًا بنسبة 60% في «اختبار إجهاد لمعالج الرسوميات» غير مسمّى ويقول إن الهيكل صار «ساخنًا جدًا»؛ ويذكر PhoneArena نتيجة ثبات 99% في «3DMark Extreme» بعد 20 دقيقة؛ ويقول Notebookcheck إن بعض اختبارات الإجهاد تعطلت تحت الحمل الثقيل جدًا وإن الهاتف «يخفض أداءه بشكل كبير تحت الحمل المستمر».",
+  "No test site Basis scores names the 3DMark Wild Life Extreme Stress Test with a stability %. Results disagree: GSMArena reports 60% stability on an unnamed 'GPU stress test' and says the frame got 'very hot'; PhoneArena reports a 99% stability score on '3DMark Extreme' after 20 minutes; Notebookcheck says some stress tests crashed under very heavy load and the phone 'throttles significantly under sustained load'.":
+    "لا يوجد بين مواقع الاختبار التي يحتسبها Basis موقع يسمّي اختبار 3DMark Wild Life Extreme Stress Test مع نسبة ثبات. والنتائج متضاربة: يذكر GSMArena ثباتًا بنسبة 60% في «اختبار إجهاد لمعالج الرسوميات» غير مسمّى ويقول إن الهيكل صار «ساخنًا جدًا»؛ ويذكر PhoneArena نتيجة ثبات 99% في «3DMark Extreme» بعد 20 دقيقة؛ ويقول Notebookcheck إن بعض اختبارات الإجهاد تعطلت تحت الحمل الثقيل جدًا وإن الهاتف «يخفض أداءه بشكل كبير تحت الحمل المستمر».",
   "6.78 inches":
     "6.78 بوصة",
   "12GB (base); 16GB option":
@@ -204,8 +204,8 @@ export const text: PhoneTextAr = {
     "التصوير بصيغة O-Log وتطبيق LUT الخاص بـ OnePlus في برنامج تحرير.",
   "Very high peak graphics score and a 165Hz screen, but sustained-load results from reviewers disagree sharply.":
     "نتيجة رسوميات ذروة عالية جدًا وشاشة 165Hz، لكن نتائج المراجعين تحت الحمل المستمر متضاربة بشدة.",
-  "Long-session performance is unresolved: GSMArena reports 60% stability on its GPU stress test and a frame that got very hot, PhoneArena reports 99% stability, and Notebookcheck saw some stress tests crash and significant throttling. Basis has no 3DMark Wild Life Extreme Stress Test figure yet.":
-    "أداء الجلسات الطويلة غير محسوم: يذكر GSMArena ثباتًا بنسبة 60% في اختبار إجهاد معالج الرسوميات لديه وهيكلًا صار ساخنًا جدًا، ويذكر PhoneArena ثباتًا 99%، ورأى Notebookcheck تعطل بعض اختبارات الإجهاد وخفضًا كبيرًا للأداء. ولا يملك Basis رقمًا من اختبار 3DMark Wild Life Extreme Stress Test بعد.",
+  "Long-session performance is unresolved: GSMArena reports 60% stability on its GPU stress test and a frame that got very hot, PhoneArena reports 99% stability, and Notebookcheck saw some stress tests crash and significant throttling. Basis has no 3DMark Wild Life Extreme Stress Test figure it can score yet.":
+    "أداء الجلسات الطويلة غير محسوم: يذكر GSMArena ثباتًا بنسبة 60% في اختبار إجهاد معالج الرسوميات لديه وهيكلًا صار ساخنًا جدًا، ويذكر PhoneArena ثباتًا 99%، ورأى Notebookcheck تعطل بعض اختبارات الإجهاد وخفضًا كبيرًا للأداء. ولا يملك Basis بعد رقمًا يمكنه احتسابه من اختبار 3DMark Wild Life Extreme Stress Test.",
   "Snapdragon 8 Elite Gen 5, Adreno 840, 165Hz display, 3DMark Wild Life Extreme 7,370 (GSMArena).":
     "Snapdragon 8 Elite Gen 5، ‏Adreno 840، شاشة 165Hz، ‏3DMark Wild Life Extreme ‏7,370 ‏(GSMArena).",
   "Current flagship Qualcomm GPU and a vapor chamber OnePlus says covers 5,731 mm².":

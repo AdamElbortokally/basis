@@ -614,7 +614,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                         b: <b>{T("Evidence coverage: {c}%", { c: g.coverage })}</b>,
                       })}
                     </p>
-                    <EvidenceTable group={g} locale={locale} />
+                    <EvidenceTable group={g} locale={locale} slug={base.identity.slug} />
                     <CalcPanel group={g} locale={locale} />
                   </div>
                 </details>
@@ -646,7 +646,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                     <summary>
                       {T("Evidence & scoring")} <span aria-hidden="true">+</span>
                     </summary>
-                    <EvidenceTable group={g} locale={locale} />
+                    <EvidenceTable group={g} locale={locale} slug={base.identity.slug} />
                     <CalcPanel group={g} locale={locale} />
                   </details>
                 </article>

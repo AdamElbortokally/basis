@@ -258,4 +258,16 @@ export const text: PhoneTextAr = {
     "الشاشة الخارجية 6.52 بوصة ساطعة بما يكفي (ذروة HDR ‏6,000 nits) لإنجاز مهام دون فتحه.",
   "Notebookcheck could not finish every 3DMark stress test because of overheating.":
     "لم تستطع Notebookcheck إنهاء كل اختبارات إجهاد 3DMark بسبب ارتفاع الحرارة.",
+  "1/1.56-inch type":
+    "مقاس 1/1.56 بوصة",
+  "GSMArena's full review names the main camera's 1/1.56-inch sensor. GSMArena's phone page lists 1/1.4-inch; the review text is used.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/1.56 بوصة. تذكر صفحة الهاتف لدى GSMArena ‏1/1.4 بوصة، ويُعتمد نص المراجعة.",
+  "4K at up to 60 fps":
+    "‏4K حتى 60 إطارًا في الثانية",
+  "Honor Malaysia says every rear lens can record 4K at up to 60 fps.":
+    "تذكر Honor ماليزيا أن كل عدسة خلفية تسجل 4K حتى 60 إطارًا في الثانية.",
+  "No DXOMARK camera score published; the main sensor is a modest 1/1.56-inch.":
+    "لم تُنشر درجة DXOMARK للكاميرا؛ والمستشعر الرئيسي متواضع بحجم 1/1.56 بوصة.",
+  "No log or RAW listed; 4K stops at 60 fps.":
+    "لا يُذكر log أو RAW؛ ويتوقف 4K عند 60 إطارًا في الثانية.",
 };

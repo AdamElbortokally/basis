@@ -224,7 +224,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "No independent stress-test data exists for the Reno14 Pro.",
+      note: "No stress-test result for the Reno14 Pro found from the test sites Basis scores.",
     },
     "display-size": {
       value: "6.83 inches",
@@ -386,7 +386,7 @@ const phone: PhoneData = {
         bestFor: "Casual gamers",
       },
       scenarios: ["Casual and mid-tier games", "High-refresh scrolling and video"],
-      limitations: "No independent benchmark or stress-test data exists for this phone.",
+      limitations: "No benchmark or stress-test data Basis scores exists for this phone.",
     },
     productivity: {
       summary: "A large 6.83-inch screen, 12GB RAM and 256–512GB storage in a 201g body.",
@@ -421,7 +421,7 @@ const phone: PhoneData = {
     "eSIM support.",
   ],
   weaknesses: [
-    "No independent camera, video, battery-endurance or benchmark data exists yet.",
+    "No camera, video, battery-endurance or benchmark data Basis scores exists yet.",
     "Main sensor size unpublished (GSMArena lists 1/1.55-inch — spec database only).",
     "Five ColorOS upgrades, behind the seven-year leaders.",
     "No log or RAW video.",

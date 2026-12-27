@@ -276,4 +276,8 @@ export const text: PhoneTextAr = {
     "يذكر جدول دعم Log من Samsung أجهزة التصوير «Galaxy S26/S25/S24 series» بترميز HEVC بعمق 10-bit (وAPV في S26 Ultra فقط)؛ ويحدد بيان إطلاق Samsung سلسلة S26 بأنها S26 Ultra وS26+ وS26. ولا تذكر جداول مواصفات Samsung صيغة Log لأي طراز، لذا فغيابها عنها ليس دليلًا على عدم وجودها. لا يوجد فيديو RAW مدرج.",
   "4K at 60fps and 8K at 30fps per Samsung, with Samsung Log; no RAW format listed and no independent video test yet.":
     "4K بمعدل 60fps و8K بمعدل 30fps وفق Samsung، مع Samsung Log؛ دون صيغة RAW مذكورة ودون اختبار فيديو مستقل بعد.",
+  "Satellite messaging through some carriers":
+    "رسائل عبر الأقمار الصناعية لدى بعض شركات الاتصالات",
+  "Samsung names the Galaxy S26 series for satellite messaging, data and emergency use. It works only with some carriers in North America, Europe and Japan.":
+    "تذكر Samsung سلسلة Galaxy S26 ضمن دعم الرسائل والبيانات وحالات الطوارئ عبر الأقمار الصناعية. ولا يعمل ذلك إلا مع بعض شركات الاتصالات في أمريكا الشمالية وأوروبا واليابان.",
 };

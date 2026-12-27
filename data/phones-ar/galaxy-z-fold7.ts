@@ -258,4 +258,12 @@ export const text: PhoneTextAr = {
     "تحصل الشاشتان على كاميرا سيلفي 10MP، لذا تعمل مكالمات الفيديو بالقدر نفسه مغلقًا أو مفتوحًا.",
   "IP48 water resistance is a step down from the IP68 on the S25 and Edge.":
     "مقاومة IP48 للماء خطوة أدنى من IP68 على S25 وEdge.",
+  "1/1.3-inch type":
+    "مقاس 1/1.3 بوصة",
+  "GSMArena's full review names the main camera's 1/1.3-inch sensor.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/1.3 بوصة.",
+  "7 years of OS and security updates":
+    "7 سنوات من تحديثات النظام والأمان",
+  "Samsung Philippines states seven years of Android OS upgrades and security updates from launch.":
+    "تذكر Samsung الفلبين سبع سنوات من ترقيات نظام Android وتحديثات الأمان منذ الإطلاق.",
 };

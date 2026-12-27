@@ -286,4 +286,12 @@ export const text: PhoneTextAr = {
     "الهند: شريحتا nano دون eSIM (vivo الهند). ولم تُؤكَّد الأسواق الآسيوية الأخرى — راجع القائمة المحلية.",
   "You want more than five years of OS upgrades":
     "تريد أكثر من خمس سنوات من ترقيات النظام",
+  "GSMArena Active Use Score: 15:45h":
+    "نقاط الاستخدام الفعلي في GSMArena: ‏15:45 ساعة",
+  "Tested on the version Basis scores.":
+    "اختُبر على النسخة التي تقيّمها Basis.",
+  "A 6,600mAh battery with 100W wired and 40W wireless charging; GSMArena measured 15:45h of active use.":
+    "بطارية 6,600mAh مع شحن سلكي 100W ولاسلكي 40W؛ وقاست GSMArena ‏15:45 ساعة من الاستخدام الفعلي.",
+  "15:45h is good but not among the longest for a battery this size.":
+    "‏15:45 ساعة مدة جيدة لكنها ليست من الأطول لبطارية بهذا الحجم.",
 };

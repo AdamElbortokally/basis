@@ -266,4 +266,8 @@ export const text: PhoneTextAr = {
     "الرسوميات خلف رقاقات الفئة الرائدة الأحدث (4,552 في Wild Life Extreme Unlimited).",
   "Notebookcheck's standard Wild Life stress test dropped to 42.7% stability.":
     "انخفض اختبار إجهاد Wild Life القياسي من Notebookcheck إلى استقرار 42.7%.",
+  "1/1.4-inch type":
+    "مقاس 1/1.4 بوصة",
+  "Honor states the main camera's 1/1.4-inch sensor.":
+    "تذكر Honor أن حجم مستشعر الكاميرا الرئيسية 1/1.4 بوصة.",
 };

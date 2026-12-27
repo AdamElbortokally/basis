@@ -264,4 +264,12 @@ export const text: PhoneTextAr = {
     "قدرة تحمّله (13:06h) قوية لهاتف بشاشتين كبيرتين.",
   "Graphics speed falls by almost half in long sessions.":
     "تنخفض السرعة الرسومية إلى النصف تقريبًا في الجلسات الطويلة.",
+  "1/1.3-inch type":
+    "مقاس 1/1.3 بوصة",
+  "GSMArena's full review names the main camera's 1/1.3-inch sensor.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/1.3 بوصة.",
+  "Physical SIM and eSIM":
+    "شريحة فعلية وeSIM",
+  "Samsung UK lists \"SIM 1 + eSIM / Dual eSIM\".":
+    "تذكر Samsung بريطانيا \"SIM 1 + eSIM / Dual eSIM\".",
 };

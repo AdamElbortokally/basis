@@ -95,6 +95,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Lists each model's \"product original price\" (£) for the first sale from 8 January 2026.",
     },
+    {
+      id: "gsmarena-tests",
+      name: "GSMArena — full review (phone page, Our Tests)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/xiaomi_poco_m8_5g-14391.php",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Active Use Score 13:54h.",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -263,13 +272,13 @@ const phone: PhoneData = {
       note: "Xiaomi's full global spec sheet has a Battery & Charging section listing 45W turbo charging and 18W wired reverse charging only, with no wireless charging; read 2026-12-16.",
     },
     "independent-endurance": {
-      value: "No independent endurance test confirmed",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena's page (which reports an Active use score of 13:54h) returned \"Too Many Requests\" when Basis tried to open it on 2026-12-16, so the figure could not be confirmed.",
+      value: "GSMArena Active Use Score: 13:54h",
+      measure: 13.9,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-tests",
+      date: "2026-12-27",
+      note: "Tested on the version Basis scores.",
     },
     "esim-support": {
       value: "Physical SIM only",
@@ -367,11 +376,11 @@ const phone: PhoneData = {
       limitations: "A microSD card takes the second SIM slot, no eSIM, and no update period from Xiaomi.",
     },
     battery: {
-      summary: "A large 5,520mAh battery in a 178g phone, with 45W charging; no independent endurance test confirmed.",
+      summary: "A large 5,520mAh battery in a 178g phone, with 45W charging; GSMArena measured 13:54h of active use.",
       chain: {
         spec: "5,520mAh, 45W",
         hardware: "Efficient 4nm chip in a 178g body",
-        capability: "5,520mAh in a 178g body; no independent endurance test confirmed",
+        capability: "5,520mAh in a 178g body; 13:54h GSMArena Active Use Score",
         benefit: "A full day of normal use",
         bestFor: "Everyday users",
       },

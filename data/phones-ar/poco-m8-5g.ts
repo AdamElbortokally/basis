@@ -264,4 +264,12 @@ export const text: PhoneTextAr = {
     "يمكنه شحن أجهزة أخرى عبر الكابل بقدرة تصل إلى 18W.",
   "Adding a microSD card means giving up the second SIM.":
     "إضافة بطاقة microSD تعني التخلي عن الشريحة الثانية.",
+  "GSMArena Active Use Score: 13:54h":
+    "نقاط الاستخدام الفعلي في GSMArena: ‏13:54 ساعة",
+  "Tested on the version Basis scores.":
+    "اختُبر على النسخة التي تقيّمها Basis.",
+  "A large 5,520mAh battery in a 178g phone, with 45W charging; GSMArena measured 13:54h of active use.":
+    "بطارية كبيرة 5,520mAh في هاتف وزنه 178 غ مع شحن 45W؛ وقاست GSMArena ‏13:54 ساعة من الاستخدام الفعلي.",
+  "5,520mAh in a 178g body; 13:54h GSMArena Active Use Score":
+    "‏5,520mAh في هيكل وزنه 178 غ؛ ونقاط الاستخدام الفعلي في GSMArena ‏13:54 ساعة",
 };

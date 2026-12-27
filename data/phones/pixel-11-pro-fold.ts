@@ -319,7 +319,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "Independent review and test sites could not be opened from Basis's network (checked 2026-10).",
+      note: "The test sites Basis scores could not be opened from Basis's network (checked 2026-10).",
     },
     "sustained-performance": {
       value: "Data pending",

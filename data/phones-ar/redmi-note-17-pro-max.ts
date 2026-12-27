@@ -288,4 +288,8 @@ export const text: PhoneTextAr = {
     "تذكر ورقة مواصفات Xiaomi العالمية 3500 nits (UHBM) كأعلى رقم (2000 nits في HBM و1060 nits نموذجي)؛ قُرئت في 2026-11-06.",
   "3,500 nits peak (UHBM)":
     "ذروة 3,500 nits (UHBM)",
+  "None":
+    "لا يوجد",
+  "Xiaomi's full global spec sheet has a Battery & Charging section (100W wired) and lists no wireless charging; read 2026-12-27.":
+    "تحتوي ورقة مواصفات Xiaomi العالمية الكاملة على قسم للبطارية والشحن (100W سلكي) ولا تذكر شحنًا لاسلكيًا؛ قُرئت في 2026-12-27.",
 };

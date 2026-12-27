@@ -30,7 +30,7 @@ That's all. The registry (`data/phones/index.ts`) is regenerated before every bu
 | `Basis analysis` | Basis's own interpretation. Rarely used in factors. | `basis` |
 | `Data pending` | Not available or not verifiable. `measure: null`, `sourceId: null`, `date: null`. Use `note` to say why (e.g. "Apple does not publish capacity; GSMArena lists 4,252mAh from regulatory filings — not scored"). | `none` |
 
-A figure that only appears in a third-party **spec database** (not the manufacturer, not a test) is **not** an official spec and **not** a measurement → `Data pending`, with the reported figure mentioned in `note`.
+A figure that only appears in a third-party **spec database** (not the manufacturer, not a test) is **not** an official spec and **not** a measurement → `Data pending`. Put the figure in `data/reported.ts` (site, link, date read): the phone page shows it as “not verified” and `npm run test:reported` keeps it out of every score. Delete that line when the factor gets real evidence, and never add a figure the manufacturer's own page contradicts.
 
 ## Factor keys and `measure` formats
 

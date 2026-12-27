@@ -107,6 +107,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Single cell: typical 5,440mAh, rated 5,325mAh.",
     },
+    {
+      id: "gsmarena-battery",
+      name: "GSMArena — full review (battery page)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/vivo_x300_pro-review-2896p3.php",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Active Use Score 12:45h.",
+    },
   ],
   factors: {
     "ip-rating": {
@@ -278,13 +287,13 @@ const phone: PhoneData = {
       note: "vivo: up to 40W with the vivo Vertical Wireless Charger 2.",
     },
     "independent-endurance": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena could not be opened (rate limited) on 2026-12-16, so no Active Use Score was read. Notebookcheck calls its runtimes average for the capacity.",
+      value: "GSMArena Active Use Score: 12:45h",
+      measure: 12.75,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-battery",
+      date: "2026-12-27",
+      note: "GSMArena tested the European 5,440mAh version, the one Basis scores.",
     },
     "esim-support": {
       value: "Physical SIM and eSIM (Saudi Arabia)",
@@ -364,7 +373,7 @@ const phone: PhoneData = {
       limitations: "Five years of OS upgrades is shorter than the seven offered by Samsung and Google.",
     },
     battery: {
-      summary: "A 6,510mAh battery in Saudi Arabia (5,440mAh in Europe) with 90W wired and 40W wireless charging; endurance not yet measured by Basis.",
+      summary: "A 6,510mAh battery in Saudi Arabia (5,440mAh in Europe) with 90W wired and 40W wireless charging; GSMArena measured 12:45h on the European version.",
       chain: {
         spec: "6,510mAh typical, 90W FlashCharge, 40W wireless",
         hardware: "Large single-cell battery",
@@ -373,7 +382,7 @@ const phone: PhoneData = {
         bestFor: "People who charge wirelessly",
       },
       scenarios: ["A quick top-up before going out", "Charging on a wireless stand at the desk"],
-      limitations: "No independent endurance score yet; Notebookcheck calls runtimes average for the capacity.",
+      limitations: "12:45h on the European version is modest, and Notebookcheck calls runtimes average for the capacity.",
     },
   },
   strengths: [

@@ -90,8 +90,8 @@ export const text: PhoneTextAr = {
     "تدعي صفحة منتج OPPO الهند «غرفة بخار 53 سم²» و«مادة جرافيت فائق التوصيل بدرجة طيران 187.55 سم²».",
   "No GSMArena or Notebookcheck review of the Reno14 Pro exists as of 2026-12, so no Wild Life Extreme figure is available.":
     "لا توجد مراجعة لـ Reno14 Pro في GSMArena أو Notebookcheck حتى 2026-12، لذا لا يتوفر رقم Wild Life Extreme.",
-  "No independent stress-test data exists for the Reno14 Pro.":
-    "لا توجد بيانات مستقلة لاختبار الإجهاد لهاتف Reno14 Pro.",
+  "No stress-test result for the Reno14 Pro found from the test sites Basis scores.":
+    "لم يُعثر على نتيجة اختبار إجهاد لهاتف Reno14 Pro من مواقع الاختبار التي يحتسبها Basis.",
   "12 GB":
     "12 GB",
   "UAE lists 12GB+512GB; a 16GB variant exists in some markets (GSMArena).":
@@ -176,8 +176,8 @@ export const text: PhoneTextAr = {
     "فيديو سيلفي في الإضاءة الجيدة",
   "A Dimensity 8450 mid-range chip with a claimed large vapor chamber — fine for casual games.":
     "شريحة Dimensity 8450 متوسطة المدى مع غرفة بخار كبيرة مُدَّعاة — كافية للألعاب العادية.",
-  "No independent benchmark or stress-test data exists for this phone.":
-    "لا توجد بيانات قياس أداء أو اختبار إجهاد مستقلة لهذا الهاتف.",
+  "No benchmark or stress-test data Basis scores exists for this phone.":
+    "لا توجد بيانات قياس أداء أو اختبار إجهاد يحتسبها Basis لهذا الهاتف.",
   "MediaTek Dimensity 8450, Mali-G720 MC7, 120Hz AMOLED":
     "MediaTek Dimensity 8450، Mali-G720 MC7، شاشة AMOLED ‏120Hz",
   "OPPO claims a 53cm² vapor chamber and graphite sheeting":
@@ -238,8 +238,8 @@ export const text: PhoneTextAr = {
     "تصنيف IP68/IP69 وشاشة AMOLED كبيرة 6.83 بوصة ‏120Hz.",
   "eSIM support.":
     "دعم eSIM.",
-  "No independent camera, video, battery-endurance or benchmark data exists yet.":
-    "لا توجد بعد بيانات مستقلة للكاميرا أو الفيديو أو مساسية البطارية أو قياس الأداء.",
+  "No camera, video, battery-endurance or benchmark data Basis scores exists yet.":
+    "لا توجد بعد بيانات يحتسبها Basis للكاميرا أو الفيديو أو تحمّل البطارية أو قياس الأداء.",
   "Main sensor size unpublished (GSMArena lists 1/1.55-inch — spec database only).":
     "حجم المستشعر الرئيسي غير منشور ‏(تدرج GSMArena ‏1/1.55 بوصة — قاعدة مواصفات فقط).",
   "Five ColorOS upgrades, behind the seven-year leaders.":

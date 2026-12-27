@@ -109,6 +109,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Card Slot: 2 nano SIMs (SIM1 + SIM2); no eSIM.",
     },
+    {
+      id: "gsmarena-tests",
+      name: "GSMArena — full review (phone page, Our Tests)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/vivo_x300_ultra_5g-14388.php",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Active Use Score 15:45h.",
+    },
   ],
   factors: {
     "ip-rating": { value: "IP68 and IP69", measure: "ip69", evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo Saudi Arabia spec page, Ingress Protection Rating row: IP68 & IP69." },
@@ -132,7 +141,15 @@ const phone: PhoneData = {
     "battery-capacity": { value: "6,600 mAh (typical)", measure: 6600, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo Saudi Arabia: typical 6600 mAh, rated 6395 mAh." },
     "wired-charging": { value: "100 W", measure: 100, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D },
     "wireless-charging": { value: "40 W", measure: 40, evidence: "Official specification", reportedBy: "manufacturer", sourceId: SA, date: D },
-    "independent-endurance": P("GSMArena could not be opened (rate limited) on 2026-12-16, so no Active Use Score was read."),
+    "independent-endurance": {
+      value: "GSMArena Active Use Score: 15:45h",
+      measure: 15.75,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-tests",
+      date: "2026-12-27",
+      note: "Tested on the version Basis scores.",
+    },
     "esim-support": { value: "Physical SIM only (India); eSIM in Saudi Arabia", measure: "physical-only", evidence: "Official specification", reportedBy: "manufacturer", sourceId: "vivo-in-params", date: "2026-12-20", note: "vivo India lists 2 nano SIMs and no eSIM; vivo Saudi Arabia lists SIM1+SIM2 / SIM1+eSIM1 / eSIM1+eSIM2. Basis scores the most restrictive major market." },
     "satellite-messaging": { value: "Not listed", measure: "none", evidence: "Confirmed absent", reportedBy: "manufacturer", sourceId: SA, date: D, note: "vivo's full Saudi spec page has Network, Connectivity and Location sections and lists no satellite feature anywhere; read 2026-12-16." },
     "launch-price-usd": { value: "No US launch price", measure: null, evidence: "Data pending", reportedBy: "none", sourceId: null, date: null, note: "Basis found no official US listing or a vivo page with a launch price." },
@@ -187,7 +204,7 @@ const phone: PhoneData = {
       limitations: "Five years of OS upgrades is shorter than the seven offered by Samsung and Google.",
     },
     battery: {
-      summary: "A 6,600mAh battery with 100W wired and 40W wireless charging; endurance not yet measured by Basis.",
+      summary: "A 6,600mAh battery with 100W wired and 40W wireless charging; GSMArena measured 15:45h of active use.",
       chain: {
         spec: "6,600mAh typical, 100W FlashCharge, 40W wireless",
         hardware: "Large single-cell battery",
@@ -196,7 +213,7 @@ const phone: PhoneData = {
         bestFor: "People who charge wirelessly",
       },
       scenarios: ["A quick top-up before a shoot", "Charging on a wireless stand"],
-      limitations: "No independent endurance score yet.",
+      limitations: "15:45h is good but not among the longest for a battery this size.",
     },
   },
   strengths: [

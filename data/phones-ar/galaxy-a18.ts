@@ -244,4 +244,18 @@ export const text: PhoneTextAr = {
     "بالكاد تنخفض سرعته الرسومية تحت الضغط (ثبات 98.7%)، فلا يتباطأ في الجلسات الطويلة.",
   "Using a microSD card means giving up the second SIM.":
     "استخدام بطاقة microSD يعني التخلي عن الشريحة الثانية.",
+  "1/2.76-inch type":
+    "مقاس 1/2.76 بوصة",
+  "GSMArena's full review names the main camera's 1/2.76-inch sensor.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/2.76 بوصة.",
+  "None":
+    "لا يوجد",
+  "Samsung UK's charger table has wireless charging columns and marks the A18 as not supporting them; read 2026-12-27.":
+    "يحتوي جدول الشواحن لدى Samsung بريطانيا على أعمدة للشحن اللاسلكي ويحدد أن A18 لا يدعمه؛ قُرئ في 2026-12-27.",
+  "25 W":
+    "25 W",
+  "Samsung UK lists 10 W minimum and 25 W maximum charging power.":
+    "تذكر Samsung بريطانيا قدرة شحن دنيا 10 W وقصوى 25 W.",
+  "25W wired charging at most, and no wireless charging.":
+    "شحن سلكي 25W كحد أقصى، ولا يوجد شحن لاسلكي.",
 };

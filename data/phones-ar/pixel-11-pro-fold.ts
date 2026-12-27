@@ -70,6 +70,8 @@ export const text: PhoneTextAr = {
     "10.5MP",
   "Data pending":
     "بانتظار البيانات",
+  "The test sites Basis scores could not be opened from Basis's network (checked 2026-10).":
+    "تعذّر فتح مواقع الاختبار التي يحتسبها Basis من شبكة Basis ‏(تحقّقنا في 2026-10).",
   "Independent review and test sites could not be opened from Basis's network (checked 2026-10).":
     "تعذّر فتح مواقع المراجعات والاختبارات المستقلة من شبكة Basis (تحقق في 2026-10).",
   "4K at 60fps":

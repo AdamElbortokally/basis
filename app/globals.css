@@ -256,6 +256,9 @@ td.num{white-space:nowrap}
 td .rating{font:500 14px var(--serif)}
 tr.excluded td{color:var(--muted)}
 .variant{display:block;font-size:12px;color:var(--warn);margin-top:3px}
+/* A figure Basis has not verified (components/Reported.tsx): dashed, like the Data pending badge beside it. */
+.unproven{display:block;font-size:12px;color:var(--muted);margin-top:6px;padding-inline-start:8px;border-inline-start:2px dashed var(--warn);max-width:340px;overflow-wrap:anywhere}
+.unproven b{display:block;font-weight:600;color:var(--ink)}
 .note{display:block;font-size:12px;color:var(--muted);margin-top:3px;max-width:340px}
 
 /* Phone page: verdict block */

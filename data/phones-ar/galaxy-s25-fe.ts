@@ -254,4 +254,8 @@ export const text: PhoneTextAr = {
     "في مخطط 3DMark Wild Life Extreme Stress Test لدى Notebookcheck يظهر صف Galaxy S25 FE نفسه بنسبة 53.8%.",
   "Well behind current flagships, and it kept 53.8% in Notebookcheck's Wild Life Extreme Stress Test.":
     "متأخر كثيرًا عن الهواتف الرائدة الحالية، وحافظ على 53.8% في اختبار Wild Life Extreme Stress Test لدى Notebookcheck.",
+  "1/1.57-inch type":
+    "مقاس 1/1.57 بوصة",
+  "GSMArena's full review names the main camera's 1/1.57-inch sensor.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/1.57 بوصة.",
 };

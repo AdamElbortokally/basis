@@ -266,4 +266,8 @@ export const text: PhoneTextAr = {
     "إنه أخف وأصغر هاتف بشريحة Snapdragon 8 Elite for Galaxy.",
   "Its seven years of updates are counted from January 2025, not from when you buy it.":
     "تُحسب سنوات التحديث السبع من يناير 2025، لا من تاريخ شرائك.",
+  "1/1.56-inch type":
+    "مقاس 1/1.56 بوصة",
+  "GSMArena's full review names the main camera's 1/1.56-inch sensor.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/1.56 بوصة.",
 };

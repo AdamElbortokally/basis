@@ -280,4 +280,24 @@ export const text: PhoneTextAr = {
     "الشحن اللاسلكي 50W غير شائع دون أسعار الرائدين.",
   "209g and 7.99mm make it one of the heavier, thicker phones in its segment.":
     "وزن 209 غ وسماكة 7.99mm يجعلانها من أثقل الهواتف وأكثرها سماكة في فئتها.",
+  "GSMArena Active Use Score: 11:43h":
+    "نقاط الاستخدام الفعلي في GSMArena: ‏11:43 ساعة",
+  "Tested on the version Basis scores.":
+    "اختُبر على النسخة التي تقيّمها Basis.",
+  "3DMark Wild Life Extreme: 2,905 points":
+    "3DMark Wild Life Extreme: 2,905 نقطة",
+  "Read from GSMArena's 3DMark Wild Life Extreme chart.":
+    "مقروء من مخطط 3DMark Wild Life Extreme لدى GSMArena.",
+  "78% GPU stress-test stability":
+    "ثبات 78% في اختبار إجهاد المعالج الرسومي",
+  "3DMark Wild Life Extreme Stress Test stability published by GSMArena.":
+    "نسبة الثبات في اختبار 3DMark Wild Life Extreme Stress Test كما نشرتها GSMArena.",
+  "1/1.56-inch type":
+    "مقاس 1/1.56 بوصة",
+  "GSMArena's full review names the main camera's 1/1.56-inch sensor.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/1.56 بوصة.",
+  "2,905 points in Wild Life Extreme is mid-range speed; it held 78% in GSMArena's report of the stress test.":
+    "‏2,905 نقطة في Wild Life Extreme سرعة متوسطة؛ واحتفظ بنسبة 78% في اختبار الإجهاد لدى GSMArena.",
+  "No independent camera or video tests found.":
+    "لم يُعثر على اختبارات مستقلة للكاميرا أو الفيديو.",
 };

@@ -180,8 +180,8 @@ export const text: PhoneTextAr = {
     "فيديو تحت الماء في المسبح أو الشاطئ",
   "A Dimensity 8350 chip with an OPPO-claimed vapor chamber — fine for casual and mid-core games.":
     "شريحة Dimensity 8350 مع غرفة بخار مُدَّعاة من OPPO — كافية للألعاب العادية والمتوسطة.",
-  "No independent benchmark or stress-test data exists for this phone.":
-    "لا توجد بيانات قياس أداء أو اختبار إجهاد مستقلة لهذا الهاتف.",
+  "No benchmark or stress-test data Basis scores exists for this phone.":
+    "لا توجد بيانات قياس أداء أو اختبار إجهاد يحتسبها Basis لهذا الهاتف.",
   "MediaTek Dimensity 8350, Mali-G615 MC6, 120Hz AMOLED":
     "MediaTek Dimensity 8350، Mali-G615 MC6، شاشة AMOLED ‏120Hz",
   "OPPO claims a 47cm² vapor chamber and graphite sheeting":
@@ -246,8 +246,8 @@ export const text: PhoneTextAr = {
     "لا شحن لاسلكي.",
   "Only an 8MP ultra-wide camera.":
     "الكاميرا الواسعة 8MP فقط.",
-  "No independent camera, video, battery-endurance or benchmark data exists yet.":
-    "لا توجد بعد بيانات مستقلة للكاميرا أو الفيديو أو مساسية البطارية أو قياس الأداء.",
+  "No camera, video, battery-endurance or benchmark data Basis scores exists yet.":
+    "لا توجد بعد بيانات يحتسبها Basis للكاميرا أو الفيديو أو تحمّل البطارية أو قياس الأداء.",
   "Main sensor size unpublished (GSMArena lists 1/1.56-inch — spec database only).":
     "حجم المستشعر الرئيسي غير منشور ‏(تدرج GSMArena ‏1/1.56 بوصة — قاعدة مواصفات فقط).",
   "Five ColorOS upgrades, behind the seven-year leaders.":

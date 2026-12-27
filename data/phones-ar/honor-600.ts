@@ -302,4 +302,8 @@ export const text: PhoneTextAr = {
     "تذكر صفحة منتج Honor سطوعًا ذروة HDR قدره 8000 nits (بيانات مختبرات Honor وفي سيناريوهات معينة فقط، ولا تذكر ورقة المواصفات سطوعًا)، لكنه يفوق بكثير مقياس Basis البالغ 4,500 nits، لذا لا يُحتسب؛ قُرئت في 2026-11-06.",
   "Data pending":
     "بانتظار البيانات",
+  "None":
+    "لا يوجد",
+  "Honor's full spec sheet has a Wired Charging row and no wireless row; the Honor 600 Pro's sheet has one. Read 2026-12-27.":
+    "تحتوي ورقة مواصفات Honor الكاملة على سطر للشحن السلكي ولا تذكر اللاسلكي، بينما تذكره ورقة Honor 600 Pro. قُرئت في 2026-12-27.",
 };

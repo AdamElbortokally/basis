@@ -304,4 +304,14 @@ export const text: PhoneTextAr = {
     "يذكر جدول دعم Log من Samsung أجهزة التصوير «Galaxy S26/S25/S24 series» بترميز HEVC بعمق 10-bit (وAPV في S26 Ultra فقط)؛ ويحدد بيان إطلاق Samsung سلسلة S26 بأنها S26 Ultra وS26+ وS26. ولا تذكر جداول مواصفات Samsung صيغة Log لأي طراز، لذا فغيابها عنها ليس دليلًا على عدم وجودها. لا يوجد فيديو RAW مدرج.",
   "DXOMARK rates its video at 151, a respectable result, and Samsung lists Samsung Log for the S26 series; no RAW video is listed.":
     "يقيّم DXOMARK الفيديو بـ 151، وهي نتيجة محترمة، وتذكر Samsung دعم Samsung Log لسلسلة S26؛ ولا يوجد فيديو RAW مدرج.",
+  "15 W":
+    "15 W",
+  "Samsung US lists Fast Wireless Charging up to 15W for the Galaxy S26.":
+    "تذكر Samsung أمريكا شحنًا لاسلكيًا سريعًا حتى 15W لهاتف Galaxy S26.",
+  "Satellite messaging through some carriers":
+    "رسائل عبر الأقمار الصناعية لدى بعض شركات الاتصالات",
+  "Samsung names the Galaxy S26 series for satellite messaging, data and emergency use. It works only with some carriers in North America, Europe and Japan.":
+    "تذكر Samsung سلسلة Galaxy S26 ضمن دعم الرسائل والبيانات وحالات الطوارئ عبر الأقمار الصناعية. ولا يعمل ذلك إلا مع بعض شركات الاتصالات في أمريكا الشمالية وأوروبا واليابان.",
+  "25W wired charging took 1:04h to full in GSMArena's test, there is no charger in the box on the reviewed unit, and wireless charging stops at 15W.":
+    "استغرق الشحن السلكي 25W مدة 1:04 ساعة حتى الامتلاء في اختبار GSMArena، ولا يوجد شاحن في علبة الوحدة المراجَعة، ويتوقف الشحن اللاسلكي عند 15W.",
 };

@@ -270,4 +270,20 @@ export const text: PhoneTextAr = {
     "نتيجة 18h 47m جيدة لكنها خلف أطول الهواتف عمرًا للبطارية؛ ولا يُقيَّم اختبار Wi-Fi المنفصل من Notebookcheck.",
   "GSMArena Active use score 18h 47m":
     "درجة الاستخدام النشط من GSMArena ‏18h 47m",
+  "1/1.56-inch type":
+    "مقاس 1/1.56 بوصة",
+  "GSMArena's full review names the main camera's 1/1.56-inch sensor.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/1.56 بوصة.",
+  "4K at up to 120 fps":
+    "‏4K حتى 120 إطارًا في الثانية",
+  "vivo India says \"up to 4K 120 fps\".":
+    "تذكر vivo الهند \"up to 4K 120 fps\".",
+  "The 8MP ultra-wide is basic, and there is no independent camera score.":
+    "العدسة فائقة الاتساع 8MP أساسية، ولا توجد درجة مستقلة للكاميرا.",
+  "Records up to 8K, and 4K at up to 120 fps; vivo does not list Log for this model.":
+    "يسجل حتى 8K، و4K حتى 120 إطارًا في الثانية؛ ولا تذكر vivo وضع Log لهذا الطراز.",
+  "Pro formats and an independent video test are pending.":
+    "الصيغ الاحترافية واختبار الفيديو المستقل قيد الانتظار.",
+  "Pro video formats and camera tests are pending.":
+    "صيغ الفيديو الاحترافية واختبارات الكاميرا قيد الانتظار.",
 };

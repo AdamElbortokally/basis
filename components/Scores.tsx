@@ -7,6 +7,7 @@ import type { FactorKey } from "../lib/types.ts";
 import { EvidenceBar } from "./EvidenceBar.tsx";
 import { Badge, Meter } from "./Evidence.tsx";
 import { FactorProof } from "./Proof.tsx";
+import { ReportedLine } from "./Reported.tsx";
 import { Tip } from "./Tip.tsx";
 
 export function ScoreNumber({ group, locale, align }: { group: GroupScore; locale: Locale; align?: "left" | "right" }) {
@@ -84,7 +85,8 @@ export function CalcPanel({ group, locale }: { group: GroupScore; locale: Locale
   );
 }
 
-export function EvidenceTable({ group, locale }: { group: GroupScore; locale: Locale }) {
+/** `slug` is the phone the table belongs to: it lets a pending row show an unverified figure from another site, labelled. */
+export function EvidenceTable({ group, locale, slug }: { group: GroupScore; locale: Locale; slug: string }) {
   return (
     <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "{name} evidence table", { name: groupName(locale, group.id) })}>
       <table>
@@ -117,6 +119,7 @@ export function EvidenceTable({ group, locale }: { group: GroupScore; locale: Lo
                     </span>
                   ))}
                   {e?.note ? <span className="note">{e.note}</span> : null}
+                  <ReportedLine slug={slug} factor={f.key} entry={e} locale={locale} />
                   <FactorProof entry={e} source={f.source} counted={f.counted} locale={locale} />
                 </td>
                 <td className="num">{f.rating === null ? "—" : <span className="rating">{f.rating.toFixed(1)}</span>}</td>

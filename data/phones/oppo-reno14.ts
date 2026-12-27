@@ -379,7 +379,7 @@ const phone: PhoneData = {
         bestFor: "Casual gamers",
       },
       scenarios: ["Casual and mid-tier games", "High-refresh scrolling and video"],
-      limitations: "No independent benchmark or stress-test data exists for this phone.",
+      limitations: "No benchmark or stress-test data Basis scores exists for this phone.",
     },
     productivity: {
       summary: "A 6.59-inch 120Hz AMOLED, 12GB RAM and 512GB storage in a 187g body with IP68/IP69.",
@@ -416,7 +416,7 @@ const phone: PhoneData = {
   weaknesses: [
     "No wireless charging.",
     "Only an 8MP ultra-wide camera.",
-    "No independent camera, video, battery-endurance or benchmark data exists yet.",
+    "No camera, video, battery-endurance or benchmark data Basis scores exists yet.",
     "Main sensor size unpublished (GSMArena lists 1/1.56-inch — spec database only).",
     "Five ColorOS upgrades, behind the seven-year leaders.",
     "No log or RAW video.",

@@ -268,4 +268,8 @@ export const text: PhoneTextAr = {
     "يحتفظ بدرج لشريحتي nano-SIM وeSIM معًا في الولايات المتحدة — أكثر هواتف Basis مرونة في الشرائح.",
   "IP65 means splash and jet resistance only; Nothing tested immersion to just 25 cm.":
     "معيار IP65 يعني مقاومة للرذاذ والتدفق فقط؛ واختبرت Nothing الغمر حتى عمق 25 cm فقط.",
+  "Vapour cooling system":
+    "نظام تبريد بالبخار",
+  "Nothing says \"5,300 mm² large vapour cooling system\".":
+    "تذكر Nothing ‏\"5,300 mm² large vapour cooling system\".",
 };

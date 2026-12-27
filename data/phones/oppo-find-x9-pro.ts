@@ -155,6 +155,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Published 28 October 2025. Review unit 16GB + 512GB (the only global configuration). Geekbench 6 single-core 3,320 / multi-core 9,697; 3DMark Wild Life Extreme best loop 6,808, lowest 3,560; AnTuTu v11 1,439,584-class figure. Reports Oppo promises 5 OS updates and 6 years of patches.",
     },
+    {
+      id: "oppo-in-launch",
+      name: "OPPO India Newsroom — Find X9 Series launch",
+      publisher: "OPPO",
+      url: "https://www.oppo.com/in/newsroom/press/oppo-find-x9-series-launched-in-india/",
+      accessed: "2026-12",
+      status: "verified",
+      note: "\"5 years of OS updates and 6 years of security updates\".",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -282,13 +291,13 @@ const phone: PhoneData = {
       note: "UFS 4.1; no microSD. GSMArena's review confirms 16GB+512GB is the only global configuration; a 1TB China variant exists.",
     },
     "software-support-years": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena's review reports that Oppo promises 5 OS version updates and 6 years of ongoing patches, but no OPPO page found states the commitment, so it is not scored.",
+      value: "5 years of OS updates, 6 years of security",
+      measure: 5,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "oppo-in-launch",
+      date: "2026-12-27",
+      note: "OPPO India states 5 years of OS updates and 6 years of security updates. Basis scores the period covered by both.",
     },
     "cpu-benchmark": {
       value: "Geekbench 6 multi-core: 9,697",
@@ -452,7 +461,7 @@ const phone: PhoneData = {
   weaknesses: [
     "Heavy thermal throttling: ~52% GPU stress-test stability.",
     "Only 512GB storage globally.",
-    "Software-update commitment not stated on any OPPO page Basis could read.",
+    "OS updates stop after five years, sooner than some rivals' seven.",
     "224g is heavy for its size class.",
   ],
   verdict: {

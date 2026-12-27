@@ -190,6 +190,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Aggregates results from other sources; not used for scored figures.",
     },
+    {
+      id: "gsmarena-camera",
+      name: "GSMArena — full review (camera page)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/samsung_galaxy_s26_ultra-review-2939p5.php",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Names the main camera's 1/1.3-inch sensor.",
+    },
   ],
   factors: {
     "ip-rating": {
@@ -210,13 +219,13 @@ const phone: PhoneData = {
       note: "Samsung's launch press release spec table lists 2600nits (Peak) for the main screen.",
     },
     "main-sensor-size": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung's press releases do not state the main sensor size. GSMArena lists the 200MP main camera as a 1/1.3-inch type (Samsung ISOCELL HP2) — third-party spec listing, not scored.",
+      value: "1/1.3-inch type",
+      measure: 0.769,
+      evidence: "Independent report",
+      reportedBy: "independent",
+      sourceId: "gsmarena-camera",
+      date: "2026-12-27",
+      note: "GSMArena's full review names the main camera's 1/1.3-inch sensor.",
     },
     "telephoto-optical-zoom": {
       value: "5x optical (50MP periscope telephoto); also 3x optical (10MP)",
@@ -428,7 +437,7 @@ const phone: PhoneData = {
         "Using the 3x lens for portraits with more natural perspective than the main camera",
         "Wide interiors or landscapes with the 50MP ultra-wide",
       ],
-      limitations: "Samsung does not publish the main sensor size, so Basis does not score it. GSMArena reports the main 200MP sensor is the same one used since the S23 Ultra. Samsung's 2x and 10x are crops, not optical lenses.",
+      limitations: "GSMArena's review gives the main sensor as 1/1.3-inch and says it is the same one used since the S23 Ultra. Samsung's 2x and 10x are crops, not optical lenses.",
     },
     video: {
       summary: "4K at 120fps, 8K at 30fps and Samsung's new APV professional codec with a Log option. DXOMARK gives the video side 153.",
