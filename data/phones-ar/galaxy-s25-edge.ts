@@ -258,4 +258,8 @@ export const text: PhoneTextAr = {
     "ثبات 45.4% في اختبار إجهاد معالج الرسوميات",
   "Notebookcheck's 3DMark Wild Life Extreme Stress Test chart: the Galaxy S25 Edge's own row reads 45.4%. GSMArena's separate stress test also reported a GPU stability score below 50%.":
     "في مخطط 3DMark Wild Life Extreme Stress Test لدى Notebookcheck يظهر صف Galaxy S25 Edge نفسه بنسبة 45.4%. وذكر اختبار الإجهاد المنفصل لدى GSMArena أيضًا ثبات معالج الرسوميات دون 50%.",
+  "1/1.3-inch type":
+    "مقاس 1/1.3 بوصة",
+  "GSMArena's full review names the main camera's 1/1.3-inch sensor.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/1.3 بوصة.",
 };

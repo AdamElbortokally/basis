@@ -272,4 +272,8 @@ export const text: PhoneTextAr = {
     "2,600 nits (ذروة)",
   "Samsung's Saudi product page FAQ states a peak brightness of 2600 nits.":
     "تذكر الأسئلة الشائعة في صفحة المنتج السعودية من Samsung سطوع ذروة 2600 nits.",
+  "1/1.3-inch type":
+    "مقاس 1/1.3 بوصة",
+  "GSMArena's full review names the main camera's 1/1.3-inch sensor.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/1.3 بوصة.",
 };

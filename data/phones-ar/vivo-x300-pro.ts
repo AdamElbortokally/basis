@@ -290,4 +290,12 @@ export const text: PhoneTextAr = {
     "تريد سبع سنوات من ترقيات النظام",
   "5 years of OS upgrades, 7 years of security":
     "5 سنوات من ترقيات النظام، و7 سنوات من الأمان",
+  "GSMArena Active Use Score: 12:45h":
+    "نقاط الاستخدام الفعلي في GSMArena: ‏12:45 ساعة",
+  "GSMArena tested the European 5,440mAh version, the one Basis scores.":
+    "اختبرت GSMArena النسخة الأوروبية بسعة 5,440mAh، وهي التي تقيّمها Basis.",
+  "A 6,510mAh battery in Saudi Arabia (5,440mAh in Europe) with 90W wired and 40W wireless charging; GSMArena measured 12:45h on the European version.":
+    "بطارية 6,510mAh في السعودية (5,440mAh في أوروبا) مع شحن سلكي 90W ولاسلكي 40W؛ وقاست GSMArena ‏12:45 ساعة على النسخة الأوروبية.",
+  "12:45h on the European version is modest, and Notebookcheck calls runtimes average for the capacity.":
+    "‏12:45 ساعة على النسخة الأوروبية متواضعة، وتصف Notebookcheck مدة التشغيل بأنها متوسطة بالنسبة إلى السعة.",
 };

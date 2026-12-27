@@ -236,4 +236,34 @@ export const text: PhoneTextAr = {
     "وعد التحديثات لست سنوات يدوم أطول من كثير من الهواتف الأغلى من علامات أخرى.",
   "Without independent tests, Basis can't yet say how fast it feels or how long the battery lasts.":
     "دون اختبارات مستقلة، لا يستطيع Basis بعد أن يحدد مدى سرعته أو مدة بقاء بطاريته.",
+  "Geekbench 6 multi-core: 1,966 points":
+    "Geekbench 6 متعدد الأنوية: 1,966 نقطة",
+  "Read from Notebookcheck's Geekbench 6.7 multi-core chart.":
+    "مقروء من مخطط Geekbench 6.7 متعدد الأنوية لدى Notebookcheck.",
+  "3DMark Wild Life Extreme: 329 points":
+    "3DMark Wild Life Extreme: 329 نقطة",
+  "Read from Notebookcheck's 3DMark Wild Life Extreme chart.":
+    "مقروء من مخطط 3DMark Wild Life Extreme لدى Notebookcheck.",
+  "98% GPU stress-test stability":
+    "ثبات 98% في اختبار إجهاد المعالج الرسومي",
+  "3DMark Wild Life Extreme Stress Test stability published by Notebookcheck.":
+    "نسبة الثبات في اختبار 3DMark Wild Life Extreme Stress Test كما نشرتها Notebookcheck.",
+  "25 W":
+    "25 W",
+  "Samsung UK's charger table marks the A17 for Super Fast Charging (25W) and not for 45W or 60W.":
+    "يحدد جدول الشواحن لدى Samsung بريطانيا هاتف A17 للشحن فائق السرعة (25W) وليس 45W أو 60W.",
+  "None":
+    "لا يوجد",
+  "Samsung UK's charger table has wireless charging columns and marks the A17 as not supporting them; read 2026-12-27.":
+    "يحتوي جدول الشواحن لدى Samsung بريطانيا على أعمدة للشحن اللاسلكي ويحدد أن A17 لا يدعمه؛ قُرئ في 2026-12-27.",
+  "An entry-level chip for light games: 329 points in Wild Life Extreme.":
+    "معالج للفئة الاقتصادية للألعاب الخفيفة: ‏329 نقطة في Wild Life Extreme.",
+  "329 points in Wild Life Extreme (Notebookcheck) is too slow for demanding 3D games.":
+    "‏329 نقطة في Wild Life Extreme ‏(Notebookcheck) بطيئة جدًا لألعاب 3D الثقيلة.",
+  "No GSMArena Active Use Score yet, 25W wired charging, and no wireless charging.":
+    "لا توجد نقاط استخدام فعلي من GSMArena بعد، والشحن السلكي 25W، ولا يوجد شحن لاسلكي.",
+  "No independent camera score or GSMArena battery score yet.":
+    "لا توجد درجة مستقلة للكاميرا أو درجة بطارية من GSMArena بعد.",
+  "No wireless charging.":
+    "لا يوجد شحن لاسلكي.",
 };

@@ -312,4 +312,10 @@ export const text: PhoneTextAr = {
     "2,600 nits (ذروة)",
   "Samsung's launch press release spec table lists 2600nits (Peak) for the main screen.":
     "يذكر جدول المواصفات في البيان الصحفي لإطلاق Samsung ‏2600nits (ذروة) للشاشة الرئيسية.",
+  "1/1.3-inch type":
+    "مقاس 1/1.3 بوصة",
+  "GSMArena's full review names the main camera's 1/1.3-inch sensor.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/1.3 بوصة.",
+  "GSMArena's review gives the main sensor as 1/1.3-inch and says it is the same one used since the S23 Ultra. Samsung's 2x and 10x are crops, not optical lenses.":
+    "تذكر مراجعة GSMArena أن المستشعر الرئيسي بحجم 1/1.3 بوصة وأنه نفسه المستخدم منذ S23 Ultra. أما 2x و10x لدى Samsung فهما اقتصاص وليسا عدستين بصريتين.",
 };

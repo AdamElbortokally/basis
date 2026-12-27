@@ -266,4 +266,8 @@ export const text: PhoneTextAr = {
     "99.7% في اختبار إجهاد Wild Life القياسي من Notebookcheck.",
   "Notebookcheck measured 99.7% stability in its standard Wild Life stress test, which is rare in this class.":
     "قاس Notebookcheck استقرارًا بنسبة 99.7% في اختبار إجهاد Wild Life القياسي، وهو أمر نادر في هذه الفئة.",
+  "1/1.4-inch type":
+    "مقاس 1/1.4 بوصة",
+  "Honor states the main camera's 1/1.4-inch sensor.":
+    "تذكر Honor أن حجم مستشعر الكاميرا الرئيسية 1/1.4 بوصة.",
 };

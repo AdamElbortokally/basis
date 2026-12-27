@@ -110,6 +110,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Benchmarks on the 12GB/256GB unit: Geekbench 6 multi-core 10,050; 3DMark Wild Life Extreme (2160p) 6,755. \"There is 57% CPU performance loss and 46% GPU performance drop\" under stress testing.",
     },
+    {
+      id: "gsmarena-camera",
+      name: "GSMArena — full review (camera page)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/samsung_galaxy_s25-review-2794p5.php",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Names the main camera's 1/1.56-inch sensor.",
+    },
   ],
   factors: {
     "ip-rating": {
@@ -130,13 +139,13 @@ const phone: PhoneData = {
       note: "GSMArena's spec database lists 2,600 nits peak and its lab measured 1,395 nits; no Samsung page opened by Basis states a brightness figure.",
     },
     "main-sensor-size": {
-      value: "Not published by Samsung",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung lists a 50MP ƒ/1.8 main camera but not the sensor size.",
+      value: "1/1.56-inch type",
+      measure: 0.641,
+      evidence: "Independent report",
+      reportedBy: "independent",
+      sourceId: "gsmarena-camera",
+      date: "2026-12-27",
+      note: "GSMArena's full review names the main camera's 1/1.56-inch sensor.",
     },
     "telephoto-optical-zoom": {
       value: "3× optical",

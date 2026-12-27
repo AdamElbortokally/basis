@@ -113,6 +113,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Overall Battery Score 164 (Autonomy 197, Charging 132); 3rd globally and 1st in the $200-$400 segment.",
     },
+    {
+      id: "honor-sa-x9c-guide",
+      name: "Honor Saudi Arabia — Introducing HONOR X9c",
+      publisher: "Honor",
+      url: "https://www.honor.com/sa-en/shop/buying-guide/introducing-honor-x9c/",
+      accessed: "2026-12",
+      status: "verified",
+      note: "\"HDR peak brightness of 4000nits\".",
+    },
   ],
   factors: {
     "main-sensor-size": {
@@ -318,13 +327,13 @@ const phone: PhoneData = {
       note: "Honor's global page lists IP65M water and dust resistance plus 2m drop resistance.",
     },
     "display-peak-brightness": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Honor's pages read on 2026-12-16 give no nit figure for the X9c display.",
+      value: "4,000 nits (HDR peak)",
+      measure: 4000,
+      evidence: "Manufacturer claim",
+      reportedBy: "manufacturer",
+      sourceId: "honor-sa-x9c-guide",
+      date: "2026-12-27",
+      note: "Honor states 4,000 nits HDR peak. It is an Honor lab figure for full-screen video.",
     },
     "launch-price-usd": {
       value: "No verified launch price",

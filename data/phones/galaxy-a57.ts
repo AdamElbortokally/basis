@@ -121,6 +121,15 @@ const phone: PhoneData = {
       accessed: "2026-10",
       status: "verified",
     },
+    {
+      id: "samsung-insights-a-series",
+      name: "Samsung Insights — Your guide to Samsung Galaxy A series devices",
+      publisher: "Samsung",
+      url: "https://insights.samsung.com/2026/04/30/your-guide-to-samsung-galaxy-a-series-devices/",
+      accessed: "2026-12",
+      status: "verified",
+      note: "\"a peak of 1,900 nits on the A57 5G\".",
+    },
   ],
   factors: {
     "ip-rating": {
@@ -132,13 +141,13 @@ const phone: PhoneData = {
       date: "2026-11",
     },
     "display-peak-brightness": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung's Galaxy A57 5G pages do not state a brightness figure.",
+      value: "1,900 nits (peak)",
+      measure: 1900,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-insights-a-series",
+      date: "2026-12-27",
+      note: "Samsung gives a peak of 1,900 nits for the A57 5G.",
     },
     "main-sensor-size": {
       value: "1/1.56-inch type (named in GSMArena's review)",

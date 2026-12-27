@@ -114,6 +114,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Geekbench 6 multi-core 6,948; 3DMark Wild Life Extreme (2160p) 4,262.",
     },
+    {
+      id: "gsmarena-camera",
+      name: "GSMArena — full review (camera page)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/samsung_galaxy_s25_fe-review-2880p5.php",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Names the main camera's 1/1.57-inch sensor.",
+    },
   ],
   factors: {
     "ip-rating": {
@@ -134,13 +143,13 @@ const phone: PhoneData = {
       note: "Samsung's Saudi page gives no brightness figure.",
     },
     "main-sensor-size": {
-      value: "Not published by Samsung",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung lists 50MP ƒ/1.8 but not the sensor size.",
+      value: "1/1.57-inch type",
+      measure: 0.637,
+      evidence: "Independent report",
+      reportedBy: "independent",
+      sourceId: "gsmarena-camera",
+      date: "2026-12-27",
+      note: "GSMArena's full review names the main camera's 1/1.57-inch sensor.",
     },
     "telephoto-optical-zoom": {
       value: "3× optical",

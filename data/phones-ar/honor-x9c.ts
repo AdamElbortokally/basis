@@ -260,4 +260,8 @@ export const text: PhoneTextAr = {
     "تصنف DXOMARK بطاريته في المرتبة 1 بشريحة $200-$400.",
   "Hitech Century reports only 2 years of OS updates in Malaysia — short for a 2024 phone.":
     "يذكر Hitech Century سنتين (2) فقط من تحديثات النظام في ماليزيا — وهي مدة قصيرة لهاتف من 2024.",
+  "4,000 nits (HDR peak)":
+    "4,000 nits (ذروة HDR)",
+  "Honor states 4,000 nits HDR peak. It is an Honor lab figure for full-screen video.":
+    "تذكر Honor ذروة HDR تبلغ 4,000 nits. وهو رقم من مختبر Honor لفيديو بملء الشاشة.",
 };

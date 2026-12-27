@@ -140,6 +140,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Rendered spec page read in a browser.",
     },
+    {
+      id: "gsmarena-camera",
+      name: "GSMArena — full review (camera page)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/samsung_galaxy_s25_ultra-review-2793p5.php",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Names the main camera's 1/1.3-inch sensor.",
+    },
   ],
   factors: {
     "ip-rating": {
@@ -160,13 +169,13 @@ const phone: PhoneData = {
       note: "Samsung's Saudi product page FAQ states a peak brightness of 2600 nits.",
     },
     "main-sensor-size": {
-      value: "Not published by Samsung",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Samsung lists 200MP ƒ/1.7 with OIS but not the sensor size.",
+      value: "1/1.3-inch type",
+      measure: 0.769,
+      evidence: "Independent report",
+      reportedBy: "independent",
+      sourceId: "gsmarena-camera",
+      date: "2026-12-27",
+      note: "GSMArena's full review names the main camera's 1/1.3-inch sensor.",
     },
     "telephoto-optical-zoom": {
       value: "5× optical (plus 3×)",

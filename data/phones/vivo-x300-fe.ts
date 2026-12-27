@@ -107,6 +107,24 @@ const phone: PhoneData = {
       status: "verified",
       note: "Announced 2026, April 16; released 2026, April 29; Active use score 18:47h.",
     },
+    {
+      id: "gsmarena-camera",
+      name: "GSMArena — full review (camera page)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/vivo_x300_fe-review-2959p5.php",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Names the main camera's 1/1.56-inch sensor.",
+    },
+    {
+      id: "vivo-in-x300-fe",
+      name: "vivo India — X300 FE product page",
+      publisher: "vivo",
+      url: "https://www.vivo.com/in/products/x300-fe",
+      accessed: "2026-12",
+      status: "verified",
+      note: "\"Every frame is crisp and clear, up to 4K 120 fps\".",
+    },
   ],
   factors: {
     "ip-rating": {
@@ -119,7 +137,15 @@ const phone: PhoneData = {
       note: "vivo Saudi Arabia spec page, Ingress Protection Rating row: IP68 & IP69.",
     },
     "display-peak-brightness": P("vivo Saudi Arabia lists Local Peak Brightness 5000 nits (read 2026-12-16). Held back: above the 4,500-nit rubric top."),
-    "main-sensor-size": P("vivo names the main sensor (Sony IMX921, ƒ/1.57) but prints no sensor size on its Saudi pages, and Basis did not find the size in a full review it could open."),
+    "main-sensor-size": {
+      value: "1/1.56-inch type",
+      measure: 0.641,
+      evidence: "Independent report",
+      reportedBy: "independent",
+      sourceId: "gsmarena-camera",
+      date: "2026-12-27",
+      note: "GSMArena's full review names the main camera's 1/1.56-inch sensor.",
+    },
     "telephoto-optical-zoom": {
       value: "3× optical",
       measure: 3,
@@ -138,7 +164,15 @@ const phone: PhoneData = {
       date: "2026-12-16",
     },
     "independent-camera-score": P("No DXOMARK camera test for the vivo X300 FE found (the DXOMARK page did not exist on 2026-12-16)."),
-    "max-4k-framerate": P("vivo Saudi Arabia lists 4K, 8K and 1080P recording but no 4K frame rate."),
+    "max-4k-framerate": {
+      value: "4K at up to 120 fps",
+      measure: 120,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "vivo-in-x300-fe",
+      date: "2026-12-27",
+      note: "vivo India says \"up to 4K 120 fps\".",
+    },
     "pro-video-formats": P("vivo's Saudi pages that Basis read do not mention Log or RAW video for the X300 FE; not marked absent because the overview page is long and partly image-based."),
     "independent-video-score": P("No DXOMARK test for the vivo X300 FE found (December 2026)."),
     "display-refresh-rate": {
@@ -276,10 +310,10 @@ const phone: PhoneData = {
         bestFor: "People who want zoom in a small phone",
       },
       scenarios: ["Portraits at 3×", "Street photos with the main camera", "Group selfies"],
-      limitations: "The 8MP ultra-wide is basic; no independent camera score and no published main sensor size.",
+      limitations: "The 8MP ultra-wide is basic, and there is no independent camera score.",
     },
     video: {
-      summary: "Records up to 8K, but vivo does not list 4K frame rates or Log for this model.",
+      summary: "Records up to 8K, and 4K at up to 120 fps; vivo does not list Log for this model.",
       chain: {
         spec: "8K, 4K and 1080p recording",
         hardware: "Main camera and 3× telephoto",
@@ -288,7 +322,7 @@ const phone: PhoneData = {
         bestFor: "Casual video",
       },
       scenarios: ["Family clips", "Zoomed clips at 3×"],
-      limitations: "4K frame rate, pro formats and an independent video test are all pending.",
+      limitations: "Pro formats and an independent video test are pending.",
     },
     gaming: {
       summary: "A fast Snapdragon 8 Gen 5 that held 77% of its graphics performance in Notebookcheck's stress test.",
@@ -338,7 +372,7 @@ const phone: PhoneData = {
     "USB 2.0 only (Notebookcheck).",
     "8MP ultra-wide.",
     "No eSIM in Saudi Arabia.",
-    "4K frame rate, pro video formats and camera tests are pending.",
+    "Pro video formats and camera tests are pending.",
   ],
   verdict: {
     headline: "A compact vivo with a 3× periscope zoom, a 6,500mAh battery and five years of OS upgrades.",

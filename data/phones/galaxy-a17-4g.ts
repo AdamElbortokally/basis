@@ -138,6 +138,24 @@ const phone: PhoneData = {
       "accessed": "2026-12",
       "status": "verified",
       "note": "Used only for the announcement and release date (2025-09-18). Its spec-database figures (chip name, 25W charging) are not scored. No GSMArena review or Active Use Score yet."
+    },
+    {
+      id: "notebookcheck-review",
+      name: "Notebookcheck — Samsung Galaxy A17 4G review",
+      publisher: "Notebookcheck",
+      url: "https://www.notebookcheck.net/Samsung-Galaxy-A17-4G-smartphone-test-Unusually-well-equipped-budget-phone.1146414.0.html",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Geekbench 6.7, 3DMark Wild Life Extreme and stress-test results.",
+    },
+    {
+      id: "samsung-uk-charger-table",
+      name: "Samsung UK — Which type of charger does my Galaxy device accept?",
+      publisher: "Samsung",
+      url: "https://www.samsung.com/uk/support/mobile-devices/which-type-of-charger-does-my-galaxy-device-accept/",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Table of wired and wireless charging types by model.",
     }
   ],
   "factors": {
@@ -238,22 +256,22 @@ const phone: PhoneData = {
       "note": "Samsung's Saudi page does not describe a cooling system."
     },
     "gpu-benchmark": {
-      "value": "Not tested yet",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "Basis found no independent review of the Galaxy A17 4G yet."
+      value: "3DMark Wild Life Extreme: 329 points",
+      measure: 329,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2026-12-27",
+      note: "Read from Notebookcheck's 3DMark Wild Life Extreme chart.",
     },
     "sustained-performance": {
-      "value": "Not tested yet",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "Basis found no independent review of the Galaxy A17 4G yet."
+      value: "98% GPU stress-test stability",
+      measure: 98,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2026-12-27",
+      note: "3DMark Wild Life Extreme Stress Test stability published by Notebookcheck.",
     },
     "display-size": {
       "value": "6.7 inches",
@@ -290,13 +308,13 @@ const phone: PhoneData = {
       "note": "Counted from the first global launch date (September 2025)."
     },
     "cpu-benchmark": {
-      "value": "Not tested yet",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "Basis found no independent review of the Galaxy A17 4G yet."
+      value: "Geekbench 6 multi-core: 1,966 points",
+      measure: 1966,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "notebookcheck-review",
+      date: "2026-12-27",
+      note: "Read from Notebookcheck's Geekbench 6.7 multi-core chart.",
     },
     "battery-capacity": {
       "value": "5,000 mAh (typical)",
@@ -307,22 +325,22 @@ const phone: PhoneData = {
       "date": "2025-09"
     },
     "wired-charging": {
-      "value": "Data pending",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "Samsung's Saudi page does not state the charging wattage. GSMArena's spec database lists 25W, which is not scored."
+      value: "25 W",
+      measure: 25,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-uk-charger-table",
+      date: "2026-12-27",
+      note: "Samsung UK's charger table marks the A17 for Super Fast Charging (25W) and not for 45W or 60W.",
     },
     "wireless-charging": {
-      "value": "Not listed by Samsung",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "Samsung's Saudi page does not list wireless charging."
+      value: "None",
+      measure: 0,
+      evidence: "Confirmed absent",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-uk-charger-table",
+      date: "2026-12-27",
+      note: "Samsung UK's charger table has wireless charging columns and marks the A17 as not supporting them; read 2026-12-27.",
     },
     "independent-endurance": {
       "value": "Not tested yet",
@@ -393,7 +411,7 @@ const phone: PhoneData = {
       "limitations": "No 4K recording (rates 0)."
     },
     "gaming": {
-      "summary": "An entry-level chip for light games; no independent benchmark yet.",
+      "summary": "An entry-level chip for light games: 329 points in Wild Life Extreme.",
       "chain": {
         "spec": "Octa-core chip, 90Hz",
         "hardware": "Entry-level octa-core chip",
@@ -405,7 +423,7 @@ const phone: PhoneData = {
         "Puzzle and card games",
         "Simple 2D games"
       ],
-      "limitations": "Basis has no independent benchmark for it yet, so real gaming performance is unconfirmed."
+      "limitations": "329 points in Wild Life Extreme (Notebookcheck) is too slow for demanding 3D games."
     },
     "productivity": {
       "summary": "Six years of updates and an AMOLED screen on a budget, with 4GB of RAM.",
@@ -435,7 +453,7 @@ const phone: PhoneData = {
         "A normal day of calls and messaging",
         "Overnight charging"
       ],
-      "limitations": "No independent endurance test yet, Samsung's Saudi page gives no charging wattage, and no wireless charging is listed."
+      "limitations": "No GSMArena Active Use Score yet, 25W wired charging, and no wireless charging."
     }
   },
   "strengths": [
@@ -446,11 +464,11 @@ const phone: PhoneData = {
     "6.7-inch FHD+ Super AMOLED screen at 90Hz."
   ],
   "weaknesses": [
-    "No independent benchmarks, camera or battery tests yet, so its scores are provisional.",
+    "No independent camera score or GSMArena battery score yet.",
     "No 4K video and no telephoto.",
     "4G only, no eSIM.",
     "Only 4GB of RAM in the version Samsung Saudi Arabia lists.",
-    "Charging wattage not stated by Samsung's Saudi page."
+    "No wireless charging."
   ],
   "verdict": {
     "headline": "A basic budget Samsung whose standout is six years of updates.",

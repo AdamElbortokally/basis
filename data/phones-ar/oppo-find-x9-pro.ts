@@ -282,4 +282,10 @@ export const text: PhoneTextAr = {
     "شحن لاسلكي عكسي ومستشعر أحادي اللون 2MP مخصص لـ Hasselblad True Color.",
   "Only one memory configuration is sold globally.":
     "تُباع نسخة ذاكرة واحدة فقط عالميًا.",
+  "5 years of OS updates, 6 years of security":
+    "5 سنوات من تحديثات النظام و6 سنوات من تحديثات الأمان",
+  "OPPO India states 5 years of OS updates and 6 years of security updates. Basis scores the period covered by both.":
+    "تذكر OPPO الهند 5 سنوات من تحديثات النظام و6 سنوات من تحديثات الأمان. تحتسب Basis المدة التي يغطيها كلاهما.",
+  "OS updates stop after five years, sooner than some rivals' seven.":
+    "تتوقف تحديثات النظام بعد خمس سنوات، قبل سبع سنوات لدى بعض المنافسين.",
 };

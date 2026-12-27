@@ -274,4 +274,44 @@ export const text: PhoneTextAr = {
     "بطارية 6,510mAh في هاتف وزنه 192 غ وسماكته 7.95mm.",
   "Europe's model lists two nano SIMs and no eSIM.":
     "طراز أوروبا يذكر شريحتي nano ولا يذكر eSIM.",
+  "Geekbench 6 multi-core: 11,558 points":
+    "Geekbench 6 متعدد الأنوية: 11,558 نقطة",
+  "Read from GSMArena's Geekbench 6 multi-core chart.":
+    "مقروء من مخطط Geekbench 6 متعدد الأنوية لدى GSMArena.",
+  "3DMark Wild Life Extreme: 7,260 points":
+    "3DMark Wild Life Extreme: 7,260 نقطة",
+  "Read from GSMArena's 3DMark Wild Life Extreme chart.":
+    "مقروء من مخطط 3DMark Wild Life Extreme لدى GSMArena.",
+  "57.9% GPU stability (lowest run vs best run)":
+    "ثبات المعالج الرسومي 57.9% (أدنى تشغيل مقابل أفضل تشغيل)",
+  "GSMArena's 3DMark Wild Life Extreme chart: lowest run 4,202 divided by best run 7,260.":
+    "مخطط 3DMark Wild Life Extreme لدى GSMArena: أدنى تشغيل 4,202 مقسومًا على أفضل تشغيل 7,260.",
+  "GSMArena Active Use Score: 22:30h":
+    "نقاط الاستخدام الفعلي في GSMArena: ‏22:30 ساعة",
+  "GSMArena tested the 6,510mAh version (V2621). It reports a smaller 5,300mAh version in Austria, Germany and Switzerland.":
+    "اختبرت GSMArena نسخة 6,510mAh ‏(V2621). وتذكر وجود نسخة أصغر بسعة 5,300mAh في النمسا وألمانيا وسويسرا.",
+  "A 144Hz screen, a vapor chamber and 7,260 points in 3DMark Wild Life Extreme.":
+    "شاشة 144Hz وغرفة تبخير و7,260 نقطة في 3DMark Wild Life Extreme.",
+  "Fast peak speed, keeping 57.9% under long load":
+    "سرعة قصوى عالية، مع احتفاظ بنسبة 57.9% تحت الحمل الطويل",
+  "Demanding games on a compact phone":
+    "الألعاب الثقيلة على هاتف مدمج",
+  "GSMArena's Wild Life Extreme chart shows its lowest run at 57.9% of its best run.":
+    "يُظهر مخطط Wild Life Extreme لدى GSMArena أن أدنى تشغيل يبلغ 57.9% من أفضل تشغيل.",
+  "12GB RAM and 256GB in a compact 6.36-inch phone, with 11,558 points in Geekbench 6 multi-core.":
+    "ذاكرة 12GB و256GB في هاتف مدمج 6.36 بوصة، مع 11,558 نقطة في Geekbench 6 متعدد الأنوية.",
+  "Room for many open apps, with a fast processor":
+    "متسع لتطبيقات كثيرة مفتوحة، مع معالج سريع",
+  "6,510mAh with 90W wired and 40W wireless charging; GSMArena measured 22:30h of active use.":
+    "‏6,510mAh مع شحن سلكي 90W ولاسلكي 40W؛ وقاست GSMArena ‏22:30 ساعة من الاستخدام الفعلي.",
+  "Fast top-ups by cable or pad; 22:30h GSMArena Active Use Score":
+    "شحن سريع بالكابل أو اللوح؛ ونقاط الاستخدام الفعلي في GSMArena ‏22:30 ساعة",
+  "Some European countries get a smaller 5,300mAh version, per GSMArena.":
+    "تحصل بعض الدول الأوروبية على نسخة أصغر بسعة 5,300mAh، بحسب GSMArena.",
+  "No independent camera or video test yet.":
+    "لا يوجد اختبار مستقل للكاميرا أو الفيديو بعد.",
+  "You want an independent camera score before buying":
+    "تريد درجة مستقلة للكاميرا قبل الشراء",
+  "There is no independent camera test yet, and vivo has not stated how many years of updates it will get.":
+    "لا يوجد اختبار مستقل للكاميرا بعد، ولم تذكر vivo عدد سنوات التحديثات التي سيحصل عليها.",
 };

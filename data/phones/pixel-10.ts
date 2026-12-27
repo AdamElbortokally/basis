@@ -126,6 +126,15 @@ const phone: PhoneData = {
       status: "verified",
       note: "Benchmark charts read from the Pixel 10's own rows (12 GB, 256 GB unit).",
     },
+    {
+      id: "gsmarena-tests",
+      name: "GSMArena — full review (phone page, Our Tests)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/google_pixel_10_5g-13979.php",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Active Use Score 12:08h.",
+    },
   ],
   factors: {
     "ip-rating": {
@@ -311,13 +320,13 @@ const phone: PhoneData = {
       date: "2025-08",
     },
     "independent-endurance": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena's battery test could not be opened on 2026-12-20 (the site showed a verification check), so no Active Use Score is recorded yet.",
+      value: "GSMArena Active Use Score: 12:08h",
+      measure: 12.13,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-tests",
+      date: "2026-12-27",
+      note: "Tested on the version Basis scores.",
     },
     "esim-support": {
       value: "US: eSIM only (dual eSIM)",
@@ -411,11 +420,11 @@ const phone: PhoneData = {
       limitations: "The 6.3-inch screen is compact for split-screen work, 128GB base storage fills quickly, and the CPU score is modest for the price.",
     },
     battery: {
-      summary: "A 4,970mAh battery with magnetic Qi2 charging; independent endurance is not yet recorded and charging is slow.",
+      summary: "A 4,970mAh battery with magnetic Qi2 charging; GSMArena measured 12:08h of active use, and charging is slow.",
       chain: {
         spec: "4,970 mAh typical, 30W wired, 15W Qi2 wireless",
         hardware: "A moderate battery in a compact body with Pixelsnap magnets",
-        capability: "Google claims 24+ hours of battery life; no independent test is recorded yet",
+        capability: "Google claims 24+ hours of battery life; GSMArena's Active Use Score is 12:08h",
         benefit: "Magnetic wireless charging is convenient on a desk or in a car",
         bestFor: "Users who charge nightly and want magnetic accessories",
       },
@@ -423,7 +432,7 @@ const phone: PhoneData = {
         "A standard day of messaging, browsing and photos",
         "Topping up on a magnetic Qi2 stand at a desk",
       ],
-      limitations: "30W wired and 15W wireless are slow, there is no charger in the box, and independent battery endurance is pending.",
+      limitations: "30W wired and 15W wireless are slow, and there is no charger in the box.",
     },
   },
   strengths: [

@@ -260,4 +260,12 @@ export const text: PhoneTextAr = {
     "IP68 وIP69",
   "TECNO global product page lists IP69K/IP69/IP68/IP66 Dust & Water Resistance. The tech-specs sheet does not list it.":
     "تذكر صفحة المنتج العالمية من TECNO مقاومة الغبار والماء IP69K/IP69/IP68/IP66. ولا تذكرها ورقة المواصفات التقنية.",
+  "Vapor chamber":
+    "غرفة تبخير",
+  "Tecno describes a 3,205 mm² stainless steel vapor chamber.":
+    "تصف Tecno غرفة تبخير من الفولاذ المقاوم للصدأ بمساحة 3,205 مم².",
+  "3 generations of Android updates within 5 years":
+    "3 أجيال من تحديثات Android خلال 5 سنوات",
+  "Tecno promises \"5-Year 3-Generation Android OS Updates\". Basis scores the three Android generations. Tecno says availability depends on the market.":
+    "تعد Tecno بـ\"5-Year 3-Generation Android OS Updates\". تحتسب Basis أجيال Android الثلاثة. وتقول Tecno إن التوفر يعتمد على السوق.",
 };

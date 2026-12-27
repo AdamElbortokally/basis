@@ -162,6 +162,24 @@ const phone: PhoneData = {
       "accessed": "2026-12",
       "status": "verified",
       "note": "Launch report dated 11 June 2026: India launch at ₹29,999 (6GB + 128GB) and ₹31,999 (8GB + 128GB); 6.76-inch IPS LCD FHD+ 144Hz, 950 nits; Dimensity 7100; microSD expansion; IP64 and MIL-STD-810H; 8,000mAh with 45W; 225 g; no release dates announced for other markets."
+    },
+    {
+      id: "gsmarena-performance",
+      name: "GSMArena — full review (performance page)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/tecno_pova_8-review-2975p4.php",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Geekbench 6 multi-core and 3DMark Wild Life Extreme charts.",
+    },
+    {
+      id: "gsmarena-tests",
+      name: "GSMArena — full review (phone page, Our Tests)",
+      publisher: "GSMArena",
+      url: "https://www.gsmarena.com/tecno_pova_8_5g-14714.php",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Active Use Score 17:17h.",
     }
   ],
   "factors": {
@@ -246,22 +264,22 @@ const phone: PhoneData = {
       "note": "Tecno Saudi Arabia's product page lists a \"3D Cooling System\" with \"15000mm² Graphite Heat Dissipation Film\" and no vapor chamber (read 2026-12-21)."
     },
     "gpu-benchmark": {
-      "value": "Not measured",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "No independent 3DMark Wild Life Extreme result found for the Dimensity 7100 in this phone."
+      value: "3DMark Wild Life Extreme: 695 points",
+      measure: 695,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-performance",
+      date: "2026-12-27",
+      note: "Read from GSMArena's 3DMark Wild Life Extreme chart.",
     },
     "sustained-performance": {
-      "value": "Not measured",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "No independent stress-test result found."
+      value: "98.8% GPU stability (lowest run vs best run)",
+      measure: 98.8,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-performance",
+      date: "2026-12-27",
+      note: "GSMArena's 3DMark Wild Life Extreme chart: lowest run 687 divided by best run 695.",
     },
     "display-size": {
       "value": "6.76 inches",
@@ -299,13 +317,13 @@ const phone: PhoneData = {
       "note": "Tecno Saudi Arabia's product page: \"Enjoy 2-generation Android updates and 3 years of security patches\" (read 2026-12-21). Basis scores the period covered by both OS and security updates (2 years)."
     },
     "cpu-benchmark": {
-      "value": "Not measured",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "No independent Geekbench 6 multi-core result found."
+      value: "Geekbench 6 multi-core: 2,914 points",
+      measure: 2914,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-performance",
+      date: "2026-12-27",
+      note: "Read from GSMArena's Geekbench 6 multi-core chart.",
     },
     "battery-capacity": {
       "value": "8,000 mAh",
@@ -333,13 +351,13 @@ const phone: PhoneData = {
       "note": "No wireless charging is listed on Tecno's spec page, but no full spec sheet confirms its absence."
     },
     "independent-endurance": {
-      "value": "Not measured by GSMArena",
-      "measure": null,
-      "evidence": "Data pending",
-      "reportedBy": "none",
-      "sourceId": null,
-      "date": null,
-      "note": "GSMArena's Active Use Score was not available for this phone."
+      value: "GSMArena Active Use Score: 17:17h",
+      measure: 17.28,
+      evidence: "Independent measurement",
+      reportedBy: "independent",
+      sourceId: "gsmarena-tests",
+      date: "2026-12-27",
+      note: "Tested on the version Basis scores.",
     },
     "esim-support": {
       "value": "Not confirmed",
@@ -419,7 +437,7 @@ const phone: PhoneData = {
       "limitations": "Tecno publishes no video modes and there is no independent video test."
     },
     "gaming": {
-      "summary": "Dimensity 7100 with a 144Hz screen; no independent graphics results yet.",
+      "summary": "Dimensity 7100 with a 144Hz screen: modest graphics speed (695 points in Wild Life Extreme) that holds steady.",
       "chain": {
         "spec": "Dimensity 7100, Mali-G610 MC2, 144Hz display",
         "hardware": "Mid-range 6 nm chipset",
@@ -431,7 +449,7 @@ const phone: PhoneData = {
         "Casual and mid-weight games",
         "High-refresh scrolling"
       ],
-      "limitations": "No independent GPU or stress-test results were found; cooling is graphite film, not a vapor chamber."
+      "limitations": "695 points in Wild Life Extreme is low for demanding 3D games; cooling is graphite film, not a vapor chamber."
     },
     "productivity": {
       "summary": "Android 16 with HiOS 16, 6GB base RAM and expandable storage on a 6.76-inch screen.",
@@ -461,7 +479,7 @@ const phone: PhoneData = {
         "Long days away from a charger",
         "Quick top-ups at 45W"
       ],
-      "limitations": "Battery life is not tested by GSMArena; no wireless charging is listed."
+      "limitations": "No wireless charging is listed."
     }
   },
   "strengths": [
@@ -475,7 +493,7 @@ const phone: PhoneData = {
     "Heavy at 225 g and 8.8 mm thick.",
     "Single rear camera.",
     "Only 2 Android generations promised.",
-    "No independent tests found."
+    "No independent camera or video test yet."
   ],
   "verdict": {
     "headline": "A battery-first 5G phone with an 8,000mAh cell and a 144Hz screen, but a heavy body, a single camera and thin independent testing.",
@@ -491,7 +509,7 @@ const phone: PhoneData = {
     "reasonToBuy": "8,000mAh battery, 144Hz display and 45W charging.",
     "reasonNotTo": "It weighs 225 g and has a single camera.",
     "overlookedAdvantage": "Storage can be expanded with a microSD card, per Ubergizmo.",
-    "overlookedWeakness": "Graphics and sustained performance are untested."
+    "overlookedWeakness": "Graphics speed is low for demanding 3D games."
   },
   "analysisUpdated": "2026-12",
   "illustration": {

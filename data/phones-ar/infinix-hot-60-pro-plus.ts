@@ -278,4 +278,14 @@ export const text: PhoneTextAr = {
     "تعد Infinix بخمس سنوات من تحديثات الأمان — وهو أمر نادر بهذا السعر.",
   "No microSD slot on the Egypt and Saudi Arabia listings limits storage growth.":
     "غياب منفذ microSD في القائمتين المصرية والسعودية يحد من توسعة التخزين.",
+  "GSMArena Active Use Score: 11:11h":
+    "نقاط الاستخدام الفعلي في GSMArena: ‏11:11 ساعة",
+  "Tested on the version Basis scores.":
+    "اختُبر على النسخة التي تقيّمها Basis.",
+  "1/1.95-inch type":
+    "مقاس 1/1.95 بوصة",
+  "GSMArena's full review names the main camera's 1/1.95-inch sensor.":
+    "تذكر مراجعة GSMArena الكاملة أن حجم مستشعر الكاميرا الرئيسية 1/1.95 بوصة.",
+  "No independent camera or video tests found.":
+    "لم يُعثر على اختبارات مستقلة للكاميرا أو الفيديو.",
 };

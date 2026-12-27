@@ -268,4 +268,30 @@ export const text: PhoneTextAr = {
     "يمكن توسيع التخزين ببطاقة microSD وفق Ubergizmo.",
   "Graphics and sustained performance are untested.":
     "الرسوميات والأداء المستمر غير مختبرين.",
+  "Geekbench 6 multi-core: 2,914 points":
+    "Geekbench 6 متعدد الأنوية: 2,914 نقطة",
+  "Read from GSMArena's Geekbench 6 multi-core chart.":
+    "مقروء من مخطط Geekbench 6 متعدد الأنوية لدى GSMArena.",
+  "3DMark Wild Life Extreme: 695 points":
+    "3DMark Wild Life Extreme: 695 نقطة",
+  "Read from GSMArena's 3DMark Wild Life Extreme chart.":
+    "مقروء من مخطط 3DMark Wild Life Extreme لدى GSMArena.",
+  "98.8% GPU stability (lowest run vs best run)":
+    "ثبات المعالج الرسومي 98.8% (أدنى تشغيل مقابل أفضل تشغيل)",
+  "GSMArena's 3DMark Wild Life Extreme chart: lowest run 687 divided by best run 695.":
+    "مخطط 3DMark Wild Life Extreme لدى GSMArena: أدنى تشغيل 687 مقسومًا على أفضل تشغيل 695.",
+  "GSMArena Active Use Score: 17:17h":
+    "نقاط الاستخدام الفعلي في GSMArena: ‏17:17 ساعة",
+  "Tested on the version Basis scores.":
+    "اختُبر على النسخة التي تقيّمها Basis.",
+  "Dimensity 7100 with a 144Hz screen: modest graphics speed (695 points in Wild Life Extreme) that holds steady.":
+    "‏Dimensity 7100 مع شاشة 144Hz: سرعة رسوميات متواضعة (695 نقطة في Wild Life Extreme) لكنها ثابتة.",
+  "695 points in Wild Life Extreme is low for demanding 3D games; cooling is graphite film, not a vapor chamber.":
+    "‏695 نقطة في Wild Life Extreme منخفضة لألعاب 3D الثقيلة؛ والتبريد بطبقة جرافيت وليس غرفة تبخير.",
+  "No wireless charging is listed.":
+    "لا يُذكر شحن لاسلكي.",
+  "No independent camera or video test yet.":
+    "لا يوجد اختبار مستقل للكاميرا أو الفيديو بعد.",
+  "Graphics speed is low for demanding 3D games.":
+    "سرعة الرسوميات منخفضة لألعاب 3D الثقيلة.",
 };

@@ -37,7 +37,7 @@ const clone = (p: PhoneData): PhoneData => structuredClone(p);
   const ls = compareToPredecessor(get("galaxy-s25-ultra"), get("galaxy-s26-ultra"));
   assert.equal(line(ls, "wired-charging").tone, "better");
   assert.ok(!/instead of/.test(line(ls, "wired-charging").text));
-  assert.equal(line(ls, "main-sensor-size").tone, "pending", "S26 Ultra sensor size is Data pending");
+  assert.equal(line(ls, "main-sensor-size").tone, "same", "both Ultras have the 1/1.3-inch main sensor GSMArena names");
 }
 
 // Synthetic: each regression reads right, converted prices are skipped, a missing side stays pending.

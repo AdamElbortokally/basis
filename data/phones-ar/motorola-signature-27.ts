@@ -276,4 +276,46 @@ export const text: PhoneTextAr = {
     "لا فيديو log أو RAW مذكور لمن يحرّرون الفيديو.",
   "Heavy at 227 g.":
     "ثقيل بوزن 227 غ.",
+  "Geekbench 6 multi-core: 11,308 points":
+    "Geekbench 6 متعدد الأنوية: 11,308 نقطة",
+  "Read from GSMArena's Geekbench 6 multi-core chart.":
+    "مقروء من مخطط Geekbench 6 متعدد الأنوية لدى GSMArena.",
+  "3DMark Wild Life Extreme: 8,520 points":
+    "3DMark Wild Life Extreme: 8,520 نقطة",
+  "Read from GSMArena's 3DMark Wild Life Extreme chart.":
+    "مقروء من مخطط 3DMark Wild Life Extreme لدى GSMArena.",
+  "46.5% GPU stress-test stability":
+    "ثبات 46.5% في اختبار إجهاد المعالج الرسومي",
+  "3DMark Wild Life Extreme Stress Test stability published by GSMArena.":
+    "نسبة الثبات في اختبار 3DMark Wild Life Extreme Stress Test كما نشرتها GSMArena.",
+  "GSMArena Active Use Score: 20:38h":
+    "نقاط الاستخدام الفعلي في GSMArena: ‏20:38 ساعة",
+  "GSMArena tested the 7,000mAh version, the one Basis scores.":
+    "اختبرت GSMArena نسخة 7,000mAh، وهي التي تقيّمها Basis.",
+  "Snapdragon 8 Elite Extreme Gen 6 with a vapor chamber: very fast at its peak, but it kept only 46.5% of that in GSMArena's stress test.":
+    "‏Snapdragon 8 Elite Extreme Gen 6 مع غرفة تبخير: سريع جدًا في ذروته، لكنه احتفظ بنسبة 46.5% فقط منها في اختبار الإجهاد لدى GSMArena.",
+  "Very high peak speed that drops under long load":
+    "سرعة قصوى عالية جدًا تنخفض تحت الحمل الطويل",
+  "Demanding games start fast; long sessions slow down":
+    "تبدأ الألعاب الثقيلة بسرعة، وتتباطأ في الجلسات الطويلة",
+  "Short sessions of demanding games":
+    "جلسات قصيرة من الألعاب الثقيلة",
+  "Its processor also slows under long, heavy load in GSMArena's stress test.":
+    "يتباطأ معالجه أيضًا تحت الحمل الثقيل الطويل في اختبار الإجهاد لدى GSMArena.",
+  "A 7,000mAh battery with 90W wired and 50W wireless charging; GSMArena measured 20:38h of active use.":
+    "بطارية 7,000mAh مع شحن سلكي 90W ولاسلكي 50W؛ وقاست GSMArena ‏20:38 ساعة من الاستخدام الفعلي.",
+  "20:38h GSMArena Active Use Score":
+    "نقاط الاستخدام الفعلي في GSMArena ‏20:38 ساعة",
+  "Graphics speed drops to 46.5% of its peak in GSMArena's stress test.":
+    "تنخفض سرعة الرسوميات إلى 46.5% من ذروتها في اختبار الإجهاد لدى GSMArena.",
+  "A DXOMARK 173 camera, IP68 and IP69, 7 years of updates and 20:38h of measured battery life for $1,599 — but it slows down under long load.":
+    "كاميرا بتقييم 173 من DXOMARK، و‏IP68 وIP69، و7 سنوات من التحديثات، و20:38 ساعة من عمر البطارية المقاس مقابل $1,599 — لكنه يتباطأ تحت الحمل الطويل.",
+  "You play demanding games for long sessions":
+    "تلعب ألعابًا ثقيلة لجلسات طويلة",
+  "It costs $1,599, and it kept only 46.5% of its graphics speed in GSMArena's stress test.":
+    "يكلف $1,599، واحتفظ بنسبة 46.5% فقط من سرعة الرسوميات في اختبار الإجهاد لدى GSMArena.",
+  "8,520 points (held back, not scored)":
+    "8,520 نقطة (مؤجَّل، غير محتسب)",
+  "GSMArena measured 8,520 points in 3DMark Wild Life Extreme. Held back: above the 8,500-point top of the rubric scale.":
+    "قاست GSMArena ‏8,520 نقطة في 3DMark Wild Life Extreme. مؤجَّل: أعلى من سقف معيار التقييم البالغ 8,500 نقطة.",
 };
