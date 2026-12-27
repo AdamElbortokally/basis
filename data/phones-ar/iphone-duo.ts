@@ -96,14 +96,16 @@ export const text: PhoneTextAr = {
     "120 Hz ‏(ProMotion)",
   "Vapor chamber":
     "غرفة تبخير",
-  "Apple's newsroom describes \"an advanced thermal management system with a custom-designed vapor chamber\". Not yet independently stress-tested.":
-    "تصف غرفة أخبار Apple «نظامًا متقدمًا لإدارة الحرارة مع غرفة تبخير مصممة خصيصًا». ولم يخضع بعد لاختبار ضغط مستقل.",
+  "Apple's newsroom describes \"an advanced thermal management system with a custom-designed vapor chamber\". No stress test Basis scores yet.":
+    "تصف غرفة أخبار Apple «نظامًا متقدمًا لإدارة الحرارة مع غرفة تبخير مصممة خصيصًا». ولا يوجد بعد اختبار ضغط يحتسبه Basis.",
+  "Data pending":
+    "بانتظار البيانات",
   "Not yet tested":
     "لم يُختبر بعد",
   "No GSMArena or Notebookcheck review with 3DMark results found (checked 2026-11-07). UL's 3DMark database shows a user-submitted median, which is not a review result; not scored.":
     "لم يُعثر على مراجعة من GSMArena أو Notebookcheck تتضمن نتائج 3DMark ‏(تحقّقنا في 2026-11-07). وتعرض قاعدة بيانات 3DMark من UL وسيطًا أرسله المستخدمون، وهو ليس نتيجة مراجعة؛ لا يُحتسب.",
-  "No independent stress test found (checked 2026-11-07).":
-    "لم يُعثر على اختبار ضغط مستقل (تحقّقنا في 2026-11-07).",
+  "No stress-test result found from the test sites Basis scores (checked 2026-11-07).":
+    "لم يُعثر على نتيجة اختبار ضغط من مواقع الاختبار التي يحتسبها Basis ‏(تحقّقنا في 2026-11-07).",
   "7.6 inches (inner, unfolded)":
     "7.6 بوصة (الداخلية، مفتوحًا)",
   "The inner screen is scored; the outer screen is 5.4 inches.":
@@ -174,10 +176,10 @@ export const text: PhoneTextAr = {
     "حركة بطيئة 4K120",
   "Filming with the phone half-folded as a stand":
     "التصوير والهاتف مطوي جزئيًا كحامل",
-  "A 7.6-inch 120Hz inner screen and the A20 Pro with a vapor chamber, but no independent performance test yet.":
-    "شاشة داخلية مقاس 7.6 بوصة بتردد 120Hz وشريحة A20 Pro مع غرفة تبخير، لكن دون اختبار أداء مستقل حتى الآن.",
-  "No GPU benchmark or stress test yet, so the gaming score rests on official specs only.":
-    "لا يوجد اختبار لمعالج الرسوميات ولا اختبار ضغط حتى الآن، لذا يعتمد تقييم الألعاب على المواصفات الرسمية فقط.",
+  "A 7.6-inch 120Hz inner screen and the A20 Pro with a vapor chamber, but no performance test Basis scores yet.":
+    "شاشة داخلية مقاس 7.6 بوصة بتردد 120Hz وشريحة A20 Pro مع غرفة تبخير، لكن دون اختبار أداء يحتسبه Basis حتى الآن.",
+  "No GPU benchmark or stress test Basis scores yet, so the gaming score rests on official specs only.":
+    "لا يوجد اختبار لمعالج الرسوميات ولا اختبار ضغط يحتسبه Basis حتى الآن، لذا يعتمد تقييم الألعاب على المواصفات الرسمية فقط.",
   "A20 Pro, 7.6-inch 120Hz ProMotion inner display, vapor chamber (Apple claim)":
     "A20 Pro، وشاشة داخلية ProMotion مقاس 7.6 بوصة بتردد 120Hz، وغرفة تبخير (ادعاء Apple)",
   "Apple's top 2026 chip":
@@ -194,8 +196,8 @@ export const text: PhoneTextAr = {
     "الألعاب السريعة بتردد 120Hz",
   "A 7.6-inch inner screen with 256GB base storage, up to 2TB.":
     "شاشة داخلية مقاس 7.6 بوصة مع تخزين أساسي 256GB، حتى 2TB.",
-  "No independent CPU benchmark yet, and Apple publishes neither RAM nor a written update commitment.":
-    "لا يوجد اختبار مستقل للمعالج حتى الآن، ولا تنشر Apple حجم الذاكرة ولا التزامًا مكتوبًا بالتحديثات.",
+  "No CPU benchmark Basis scores yet, and Apple publishes neither RAM nor a written update commitment.":
+    "لا يوجد اختبار للمعالج يحتسبه Basis حتى الآن، ولا تنشر Apple حجم الذاكرة ولا التزامًا مكتوبًا بالتحديثات.",
   "A20 Pro, 7.6-inch inner and 5.4-inch outer displays, 256GB base, up to 2TB":
     "A20 Pro، وشاشة داخلية مقاس 7.6 بوصة وخارجية مقاس 5.4 بوصة، وتخزين أساسي 256GB حتى 2TB",
   "Folding display with a separate outer screen":
@@ -248,8 +250,8 @@ export const text: PhoneTextAr = {
     "لا تنشر Apple سعة البطارية ولا حجم الذاكرة ولا عدد سنوات التحديث.",
   "No independent camera, performance or battery test in Basis yet.":
     "لا يوجد في Basis اختبار مستقل للكاميرا أو الأداء أو البطارية حتى الآن.",
-  "Apple's first foldable pairs a 7.6-inch 120Hz inner screen and IP68 with standard-iPhone cameras, and is not yet independently tested.":
-    "يجمع أول هاتف قابل للطي من Apple بين شاشة داخلية مقاس 7.6 بوصة بتردد 120Hz ومعيار IP68 وكاميرات iPhone العادي، ولم يُختبر اختبارًا مستقلًا بعد.",
+  "Apple's first foldable pairs a 7.6-inch 120Hz inner screen and IP68 with standard-iPhone cameras, and has no test Basis scores yet.":
+    "يجمع أول هاتف قابل للطي من Apple بين شاشة داخلية مقاس 7.6 بوصة بتردد 120Hz ومعيار IP68 وكاميرات iPhone العادي، ولا يوجد له بعد اختبار يحتسبه Basis.",
   "People who want a pocketable tablet on iOS":
     "من يريد جهازًا لوحيًا يتسع له الجيب بنظام iOS",
   "Readers and multitaskers":
@@ -264,8 +266,8 @@ export const text: PhoneTextAr = {
     "تريد نتائج اختبارات قبل الشراء",
   "A large 120Hz folding screen and a separate 5.4-inch outer screen, with IP68 and Apple's A20 Pro.":
     "شاشة كبيرة قابلة للطي بتردد 120Hz وشاشة خارجية منفصلة مقاس 5.4 بوصة، مع IP68 وشريحة A20 Pro من Apple.",
-  "At $1,999 it has no telephoto lens and no pro video formats listed, and none of its performance or battery is independently tested yet.":
-    "بسعر $1,999 لا يملك عدسة تقريب ولا صيغ فيديو احترافية مذكورة، ولم يُختبر أداؤه ولا بطاريته اختبارًا مستقلًا بعد.",
+  "At $1,999 it has no telephoto lens and no pro video formats listed, and no test Basis scores covers its performance or battery yet.":
+    "بسعر $1,999 لا يملك عدسة تقريب ولا صيغ فيديو احترافية مذكورة، ولا يوجد بعد اختبار يحتسبه Basis لأدائه أو بطاريته.",
   "Apple lists the same 3,000-nit outdoor peak for both screens.":
     "تذكر Apple ذروة 3,000 nits نفسها في الخارج للشاشتين كلتيهما.",
   "Apple claims longer video playback on the outer screen (44 hours) than on the inner one (31 hours).":

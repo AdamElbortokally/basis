@@ -206,7 +206,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "apple-newsroom",
       date: "2026-09-09",
-      note: "Apple's newsroom describes \"an advanced thermal management system with a custom-designed vapor chamber\". Not yet independently stress-tested.",
+      note: "Apple's newsroom describes \"an advanced thermal management system with a custom-designed vapor chamber\". No stress test Basis scores yet.",
     },
     "gpu-benchmark": {
       value: "Not yet tested",
@@ -218,13 +218,13 @@ const phone: PhoneData = {
       note: "No GSMArena or Notebookcheck review with 3DMark results found (checked 2026-11-07). UL's 3DMark database shows a user-submitted median, which is not a review result; not scored.",
     },
     "sustained-performance": {
-      value: "Not yet tested",
+      value: "Data pending",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "No independent stress test found (checked 2026-11-07).",
+      note: "No stress-test result found from the test sites Basis scores (checked 2026-11-07).",
     },
     "display-size": {
       value: "7.6 inches (inner, unfolded)",
@@ -262,7 +262,7 @@ const phone: PhoneData = {
       note: "Apple's spec page and press release give no number of years of updates.",
     },
     "cpu-benchmark": {
-      value: "Not yet tested",
+      value: "Data pending",
       measure: null,
       evidence: "Data pending",
       reportedBy: "none",
@@ -358,7 +358,7 @@ const phone: PhoneData = {
       limitations: "No log or ProRes listed and no independent video test yet. 4K120 is on the main camera only.",
     },
     gaming: {
-      summary: "A 7.6-inch 120Hz inner screen and the A20 Pro with a vapor chamber, but no independent performance test yet.",
+      summary: "A 7.6-inch 120Hz inner screen and the A20 Pro with a vapor chamber, but no performance test Basis scores yet.",
       chain: {
         spec: "A20 Pro, 7.6-inch 120Hz ProMotion inner display, vapor chamber (Apple claim)",
         hardware: "Apple's top 2026 chip",
@@ -367,7 +367,7 @@ const phone: PhoneData = {
         bestFor: "Gamers who want a large screen they can fold away",
       },
       scenarios: ["Strategy and puzzle games on the large inner screen", "Fast games at 120Hz"],
-      limitations: "No GPU benchmark or stress test yet, so the gaming score rests on official specs only.",
+      limitations: "No GPU benchmark or stress test Basis scores yet, so the gaming score rests on official specs only.",
     },
     productivity: {
       summary: "A 7.6-inch inner screen with 256GB base storage, up to 2TB.",
@@ -379,7 +379,7 @@ const phone: PhoneData = {
         bestFor: "Readers and people who work on the go",
       },
       scenarios: ["Reading and editing documents open", "Quick replies on the outer screen"],
-      limitations: "No independent CPU benchmark yet, and Apple publishes neither RAM nor a written update commitment.",
+      limitations: "No CPU benchmark Basis scores yet, and Apple publishes neither RAM nor a written update commitment.",
     },
     battery: {
       summary: "Apple claims up to 24 hours of typical use; no independent battery test yet.",
@@ -409,11 +409,11 @@ const phone: PhoneData = {
     "No independent camera, performance or battery test in Basis yet.",
   ],
   verdict: {
-    headline: "Apple's first foldable pairs a 7.6-inch 120Hz inner screen and IP68 with standard-iPhone cameras, and is not yet independently tested.",
+    headline: "Apple's first foldable pairs a 7.6-inch 120Hz inner screen and IP68 with standard-iPhone cameras, and has no test Basis scores yet.",
     bestFor: ["People who want a pocketable tablet on iOS", "Readers and multitaskers", "Buyers who want water resistance on a foldable"],
     avoidIf: ["You want optical zoom", "You shoot log or ProRes video", "You want test results before buying"],
     reasonToBuy: "A large 120Hz folding screen and a separate 5.4-inch outer screen, with IP68 and Apple's A20 Pro.",
-    reasonNotTo: "At $1,999 it has no telephoto lens and no pro video formats listed, and none of its performance or battery is independently tested yet.",
+    reasonNotTo: "At $1,999 it has no telephoto lens and no pro video formats listed, and no test Basis scores covers its performance or battery yet.",
     overlookedAdvantage: "Apple lists the same 3,000-nit outdoor peak for both screens.",
     overlookedWeakness: "Apple claims longer video playback on the outer screen (44 hours) than on the inner one (31 hours).",
   },

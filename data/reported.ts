@@ -2,7 +2,8 @@ import type { FactorKey } from "../lib/types.ts";
 
 /**
  * Figures Basis has NOT verified. They may only be shown with a "not verified" label and must never reach
- * lib/scoring.ts, the matcher or a comparison verdict. "database": copied from a spec database.
+ * lib/scoring.ts, the matcher or a comparison verdict (scripts/test-reported.ts enforces both). A figure the
+ * manufacturer's own page contradicts does not belong here. "database": copied from a spec database.
  * "test": measured by a review site that is not one of the labs Basis scores from.
  */
 export interface ReportedFigure {
@@ -639,13 +640,6 @@ export const reported: Record<string, Partial<Record<FactorKey, ReportedFigure>>
     }
   },
   "vivo-v70-fe": {
-    "software-support-years": {
-      "value": "5 (OS 5, security 5 years)",
-      "by": "NanoReview",
-      "kind": "database",
-      "url": "https://nanoreview.net/en/phone/vivo-v70-fe",
-      "checked": "2026-12-27"
-    },
     "max-4k-framerate": {
       "value": "30 fps",
       "by": "NanoReview",
@@ -669,15 +663,6 @@ export const reported: Record<string, Partial<Record<FactorKey, ReportedFigure>>
       "by": "NanoReview",
       "kind": "database",
       "url": "https://nanoreview.net/en/phone/realme-16-pro",
-      "checked": "2026-12-27"
-    }
-  },
-  "realme-16-pro-plus": {
-    "software-support-years": {
-      "value": "5 (OS 5, security 5 years)",
-      "by": "NanoReview",
-      "kind": "database",
-      "url": "https://nanoreview.net/en/phone/realme-16-pro-plus",
       "checked": "2026-12-27"
     }
   },

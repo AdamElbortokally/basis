@@ -263,7 +263,7 @@ const phone: PhoneData = {
       reportedBy: "none",
       sourceId: null,
       date: null,
-      note: "No independent benchmark data found for the X9c.",
+      note: "No benchmark data for the X9c found from the test sites Basis scores.",
     },
     "battery-capacity": {
       value: "6,600 mAh typical (6,500 mAh rated)",
@@ -380,7 +380,7 @@ const phone: PhoneData = {
         bestFor: "Casual gamers",
       },
       scenarios: ["Casual and mid-core games", "High-refresh scrolling"],
-      limitations: "No benchmark data; expect throttling in demanding titles.",
+      limitations: "No benchmark data Basis scores; expect throttling in demanding titles.",
     },
     productivity: {
       summary: "12GB RAM, 256GB storage and a short reported update window.",
@@ -409,7 +409,7 @@ const phone: PhoneData = {
   },
   strengths: ["DXOMARK Battery score of 164 — 1st in the $200-$400 segment.",
     "Huge 6,600mAh battery.", "IP65M rating and 2m drop resistance.", "12GB RAM at a budget price.", "120Hz AMOLED."],
-  weaknesses: ["No telephoto camera.", "Only a 5MP ultra-wide.", "Short reported update window (2yr OS / 3yr security in Malaysia, per Hitech Century).", "No wireless charging and only 66W wired.", "No benchmarks published."],
+  weaknesses: ["No telephoto camera.", "Only a 5MP ultra-wide.", "Short reported update window (2yr OS / 3yr security in Malaysia, per Hitech Century).", "No wireless charging and only 66W wired.", "No benchmark Basis scores."],
   verdict: {
     headline: "The battery champion of the mid-range: a 6,600mAh phone that outlasts flagships, with a decent but limited camera.",
     bestFor: ["Battery-life obsessives", "Budget buyers wanting a big screen", "Casual photographers"],

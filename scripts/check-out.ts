@@ -214,10 +214,45 @@ for (const locale of ["en", "ar"] as const) {
   }
 }
 
+// Figures Basis has not verified (data/reported.ts): each one is on its own phone's page, labelled, in both
+// languages, and its spec-database address is in no other built file: no other page, no data file, no script.
+// (Test articles are left out of that last part: a review site's page may also be cited as an ordinary source.)
+const { reported } = await import("../data/reported.ts");
+const { reportedText } = await import("../lib/reported.ts");
+const escaped = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+let unproven = 0;
+for (const [slug, figures] of Object.entries(reported))
+  for (const prefix of ["", "/ar"]) {
+    const at = `${prefix}/phones/${slug}/`;
+    const lines = [...(pages.get(at)?.html ?? "").matchAll(/<span class="unproven">([\s\S]*?)<\/a>([\s\S]*?)<\/span>/g)];
+    for (const [key, figure] of Object.entries(figures)) {
+      // By value as well as link: one database page is the source of several figures on a phone.
+      const value = reportedText(prefix ? "ar" : "en", key as Parameters<typeof reportedText>[1], figure.value);
+      const line = lines.find((m) => m[1].includes(`href="${escaped(figure.url)}"`) && m[1].includes(`<b><bdi>${escaped(value)}</bdi></b>`));
+      if (!line) fail(at, `the unverified ${key} figure from ${figure.by} is not shown`);
+      else if (!line[0].includes(prefix ? (figure.kind === "test" ? "لم\u00a0يتحقق\u00a0منه Basis" : "غير\u00a0مؤكد") : "not\u00a0verified")) fail(at, `the ${key} figure from ${figure.by} has no "not verified" label`);
+      else unproven++;
+    }
+  }
+const allowed = Object.keys(reported).flatMap((slug) => [`phones/${slug}/`, `ar/phones/${slug}/`]);
+const databaseUrls = Object.values(reported).flatMap((figures) => Object.values(figures).filter((x) => x.kind === "database").map((x) => x.url));
+const databaseUrl = new RegExp(`(?:${[...new Set(databaseUrls)].map((u) => u.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("|")})(?![\\w-])`);
+(function scan(dir: string, base: string) {
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f);
+    const rel = base + f;
+    if (statSync(p).isDirectory()) scan(p, `${rel}/`);
+    else if (/\.(html|txt|js|json|xml|css)$/.test(f) && !allowed.some((a) => rel.startsWith(a) || rel.startsWith(`${a.slice(0, -1)}.`))) {
+      const text = readFileSync(p, "utf8");
+      if (databaseUrl.test(text) || text.includes('class="unproven"')) fail(rel, "carries a figure Basis has not verified");
+    }
+  }
+})(OUT, "");
+
 if (problems.length) {
   console.error(`✗ Built site SEO: ${problems.length} problem(s)`);
   for (const p of problems.slice(0, 60)) console.error(`  - ${p}`);
   if (problems.length > 60) console.error(`  … and ${problems.length - 60} more`);
   process.exit(1);
 }
-console.log(`✓ Built site SEO: ${pages.size} pages (one h1, canonical, hreflang pairs, JSON-LD) and ${urls.length} sitemap URLs on ${ORIGIN}; ${featureLinks} feature links resolve`);
+console.log(`✓ Built site SEO: ${pages.size} pages (one h1, canonical, hreflang pairs, JSON-LD) and ${urls.length} sitemap URLs on ${ORIGIN}; ${featureLinks} feature links resolve; ${unproven} unverified figures shown with their label, none elsewhere`);

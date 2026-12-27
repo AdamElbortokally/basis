@@ -178,7 +178,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         </p>
         <p>
           {T(
-            "Figures that appear only in third-party spec databases — for example a battery capacity a manufacturer does not publish — are neither official nor measured. Basis shows them in a note and leaves the factor pending.",
+            "Figures that appear only in third-party spec databases — for example a battery capacity a manufacturer does not publish — are neither official nor measured. Basis leaves the factor pending and may show the figure beside it, marked “not verified”, with the site's name and a link. Results from review sites whose tests Basis does not score are shown the same way. None of these figures counts towards a score, a ranking or a comparison.",
           )}
         </p>
         <p>{T("Marketing terms such as “optical-quality” zoom describe crops of a sensor. Basis scores native optical zoom only.")}</p>

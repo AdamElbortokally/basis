@@ -102,8 +102,8 @@ export const text: PhoneTextAr = {
     "لم يُعثر على التزام مكتوب من Honor",
   "Honor's software-maintenance table does not list the X9c, and no Honor page Basis opened states an update period. Hitech Century, a Malaysian tech news site, reports 2 years of OS and 3 years of security updates for Malaysian units; that is a report, not a manufacturer page, so it is not scored.":
     "لا يُدرج جدول صيانة البرامج من Honor هاتف X9c، ولا تذكر أي صفحة من Honor فتحتها Basis مدة للتحديثات. ويذكر Hitech Century، وهو موقع أخبار تقنية ماليزي، سنتين (2) من تحديثات النظام و3 سنوات من التحديثات الأمنية للوحدات الماليزية؛ وهذا تقرير وليس صفحة من الشركة المصنّعة، لذا لا يُحتسب.",
-  "No independent benchmark data found for the X9c.":
-    "لم يُعثر على بيانات اختبار أداء مستقلة لهاتف X9c.",
+  "No benchmark data for the X9c found from the test sites Basis scores.":
+    "لم يُعثر على بيانات اختبار أداء لهاتف X9c من مواقع الاختبار التي يحتسبها Basis.",
   "66 W":
     "66 W",
   "No wireless charging listed":
@@ -166,8 +166,8 @@ export const text: PhoneTextAr = {
     "فيديو اجتماعي",
   "A Snapdragon 6 Gen 1 handles casual games but is not a gaming phone.":
     "تعالج Snapdragon 6 Gen 1 الألعاب الخفيفة لكنها ليست هاتف ألعاب.",
-  "No benchmark data; expect throttling in demanding titles.":
-    "لا بيانات اختبار أداء؛ وتوقع خنقًا في الألعاب المتطلبة.",
+  "No benchmark data Basis scores; expect throttling in demanding titles.":
+    "لا بيانات اختبار أداء يحتسبها Basis؛ وتوقع خنقًا في الألعاب المتطلبة.",
   "Snapdragon 6 Gen 1, 120Hz AMOLED":
     "Snapdragon 6 Gen 1، شاشة AMOLED ‏120Hz",
   "Entry-level 5G chipset":
@@ -236,8 +236,8 @@ export const text: PhoneTextAr = {
     "مدة تحديثات قصيرة وفق التقارير (2yr للنظام / 3yr للأمان في ماليزيا، بحسب Hitech Century).",
   "No wireless charging and only 66W wired.":
     "لا شحن لاسلكي وشحن سلكي 66W فقط.",
-  "No benchmarks published.":
-    "لا اختبارات أداء منشورة.",
+  "No benchmark Basis scores.":
+    "لا اختبارات أداء يحتسبها Basis.",
   "The battery champion of the mid-range: a 6,600mAh phone that outlasts flagships, with a decent but limited camera.":
     "بطل البطارية في الفئة المتوسطة: هاتف 6,600mAh يدوم أطول من الهواتف الرائدة، بكاميرا جيدة لكنها محدودة.",
   "Battery-life obsessives":
