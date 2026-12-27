@@ -22,6 +22,8 @@ const test = (name: string, fn: () => void) => {
 };
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
+/** Path from the project folder with forward slashes, so the check reads the same on Windows. */
+const fromRoot = (p: string) => relative(ROOT, p).replaceAll("\\", "/");
 const today = new Date().toISOString().slice(0, 10);
 const rows = Object.entries(reported).flatMap(([slug, figures]) => Object.entries(figures).map(([key, figure]) => ({ slug, key: key as FactorKey, figure: figure! })));
 
@@ -82,8 +84,8 @@ test("only the evidence table on a phone page can read the figures", () => {
   for (const dir of ["app", "components", "data", "lib", "scripts", "supabase", "views"])
     for (const file of files(join(ROOT, dir)))
       for (const m of readFileSync(file, "utf8").matchAll(/(?:from\s*|import\s*\(?\s*)["'](\.[^"']+)["']/g)) {
-        const target = relative(ROOT, resolve(dirname(file), m[1])).replace(/\.(tsx?|mjs|js)$/, "");
-        importers.set(target, [...(importers.get(target) ?? []), relative(ROOT, file)]);
+        const target = fromRoot(resolve(dirname(file), m[1])).replace(/\.(tsx?|mjs|js)$/, "");
+        importers.set(target, [...(importers.get(target) ?? []), fromRoot(file)]);
       }
   const who = (target: string) => [...new Set(importers.get(target) ?? [])].sort();
   assert.deepEqual(who("data/reported"), ["lib/reported.ts", "scripts/check-out.ts", "scripts/test-reported.ts"]);
