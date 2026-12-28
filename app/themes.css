@@ -210,12 +210,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .deep-dives{padding-top:var(--space-8);padding-bottom:var(--space-7)}
 .section-heading{margin-bottom:var(--space-7)}
 .methodology,.buying{padding-top:var(--space-8);padding-bottom:var(--space-8)}
-#scores,#prices,#photography,#battery,#specs,#phone-hero{scroll-margin-top:calc(68px + var(--strip-h) + 12px)}
+#scores,#prices,#photography,#video,#gaming,#productivity,#battery,#travel,#fit,#verdict-title,#specs,#phone-hero{scroll-margin-top:calc(68px + var(--strip-h) + 12px)}
 @media (max-width:760px){
   .section,.methodology,.buying,.deep-dives{padding-top:var(--space-7);padding-bottom:var(--space-7)}
   .basis-moment,.score-strip{padding-top:var(--space-6);padding-bottom:var(--space-6)}
   .hero{padding-top:var(--space-5);padding-bottom:var(--space-6)}
-  #scores,#prices,#photography,#battery,#specs,#phone-hero{scroll-margin-top:calc(60px + var(--strip-h) + 12px)}
+  #scores,#prices,#photography,#video,#gaming,#productivity,#battery,#travel,#fit,#verdict-title,#specs,#phone-hero{scroll-margin-top:calc(60px + var(--strip-h) + 12px)}
 }
 
 /* --- Depth: layered surfaces, hairlines, soft gradients ---------------------------------------------- */
