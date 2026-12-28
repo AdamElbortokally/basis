@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 
 const out = fileURLToPath(new URL("../out/", import.meta.url));
 const css = (href) => readFileSync(join(out, href), "utf8");
-const links = (html) => [...html.matchAll(/href="(\/_next\/static\/[^"]+\.css)"/g)].map((m) => m[1]);
+// A linked file, or one that scripts/inline-home-css.mjs put inside the page (data-from names the file it came from).
+const links = (html) => [...html.matchAll(/(?:href|data-from)="(\/_next\/static\/[^"]+\.css)"/g)].map((m) => m[1]);
 // A marker from reference.css (the page chrome) and one from themes.css (the theme tokens). If both live in ONE
 // stylesheet, build-css.mjs's concatenation order decides the cascade and it can never vary between builds.
 const REF = ".site-header";
