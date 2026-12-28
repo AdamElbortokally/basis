@@ -2,6 +2,7 @@ import { areaReasons } from "../lib/area-answers.ts";
 import { t, type Locale } from "../lib/i18n.ts";
 import { basisNote, factorName, groupName } from "../lib/labels.ts";
 import type { GroupScore, ScoredFactor } from "../lib/scoring.ts";
+import { LtrValue } from "./Term.tsx";
 
 /**
  * Phones only (app/pages.css): the five area scores right under the verdict, each with the counted facts that help and
@@ -11,7 +12,12 @@ import type { GroupScore, ScoredFactor } from "../lib/scoring.ts";
 export function AreaAnswers({ groups, locale }: { groups: GroupScore[]; locale: Locale }) {
   const fact = (f: ScoredFactor) => {
     const claim = f.entry!.evidence === "Manufacturer claim" && !/claim|ادعاء/.test(f.entry!.value);
-    return `${factorName(locale, f.key)}: ${f.entry!.value}${claim ? ` (${t(locale, "Manufacturer claim")})` : ""}`;
+    return (
+      <>
+        {factorName(locale, f.key)}: <LtrValue text={f.entry!.value} locale={locale} />
+        {claim ? ` (${t(locale, "Manufacturer claim")})` : ""}
+      </>
+    );
   };
   // The fact's own rating, so "lowers" reads as what it is: a low mark on the scale, not a fault of the phone.
   const mark = (f: ScoredFactor) => <bdi className="aa-mark">{(f.rating as number).toFixed(1)}/10</bdi>;
