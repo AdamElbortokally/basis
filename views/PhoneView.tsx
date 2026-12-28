@@ -13,6 +13,9 @@ import { ShareButton } from "../components/ShareButton.tsx";
 import { ShortlistButton } from "../components/ShortlistButton.tsx";
 import { Price } from "../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/Scores.tsx";
+import { AreaAnswers } from "../components/AreaAnswers.tsx";
+import { Fold } from "../components/Fold.tsx";
+import { FoldLinks } from "../components/FoldLinks.tsx";
 import { TermText } from "../components/Term.tsx";
 import { Usd } from "../components/Usd.tsx";
 import { WhatChanged } from "../components/WhatChanged.tsx";
@@ -20,6 +23,7 @@ import { FollowPhone } from "../components/FollowPhone.tsx";
 import { WatchPrice } from "../components/WatchPrice.tsx";
 import { PriceChart } from "../components/PriceChart.tsx";
 import { WatchTests } from "../components/WatchTests.tsx";
+import { bestForAreas } from "../lib/area-answers.ts";
 import { ranksOf } from "../lib/best-for.ts";
 import { tierPhrase } from "../lib/best-for-meta.ts";
 import { pendingTests } from "../lib/evidence-file.ts";
@@ -71,6 +75,15 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
   const best = bestInClassSlugs(phones).has(base.identity.slug);
   const cats = CATEGORY_IDS.map((c) => s.groups[c]);
   const top = s.topUseCases[0] ?? "photography";
+  // A weak area is never sold as "Best for", even when it is the phone's strongest one.
+  const goodAt = bestForAreas(s);
+  const localNow = (["EG", "SA"] as const).flatMap((m) => {
+    // The lowest price that is in stock; an out-of-stock price is only shown inside, with its note.
+    const now = localPrices(p.identity.slug, m)
+      .filter((x) => x.inStock)
+      .sort((x, y) => x.price - y.price)[0];
+    return now ? [money(now.price, MARKETS[m].currency, locale)] : [];
+  });
   const topChain = p.useCases[top].chain;
   const releaseSrc = p.sources.find((x) => x.id === p.identity.releaseSourceId);
   // Suggested comparisons: the curated pairs first (they have their own pages), then the same-format phones in
@@ -142,12 +155,12 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
               </p>
             ) : null}
             <p className="verdict">{p.verdict.headline}</p>
-            <ul className="tags" aria-label={T("Best for")}>
+            <ul className="tags" aria-label={goodAt.length || !s.topUseCases.length ? T("Best for") : T("Strongest area")}>
               <li>
-                <b>{T("Best for:")}</b>
+                <b>{goodAt.length || !s.topUseCases.length ? T("Best for:") : T("Strongest area, but still weak:")}</b>
               </li>
               {s.topUseCases.length ? (
-                s.topUseCases.map((c) => (
+                (goodAt.length ? goodAt : s.topUseCases.slice(0, 1)).map((c) => (
                   <li key={c}>
                     {groupName(locale, c)} · {s.groups[c].confident?.toFixed(1)}
                   </li>
@@ -186,9 +199,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
             <div className="overall-fp">
             <div className="overall">
               <strong className={best ? "best-pick" : undefined}>{s.overall?.toFixed(1) ?? "—"}</strong>
-              <span>
+              <div className="overall-text">
                 {T("Overall Basis read")} · {assessment(locale, s.overall, s)}
-                <br />
+                <Fold small title={T("How this score works")}>
                 {T("Mean of the five use-case scores, given only when each has at least 60% evidence")}
                 <br />
                 {s.thinAreas.length
@@ -199,25 +212,27 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 <a className="text-link" href={href(locale, "/methodology/#price-classes")}>
                   {T("How")}
                 </a>
+                </Fold>
                 {standing ? (
                   <>
-                    <br />
                     {T("Among phones at its price: {score}/10, rank {rank} of {of}", { score: standing.score.toFixed(1), rank: standing.rank, of: standing.of })}
                   </>
                 ) : null}
                 {best ? (
                   <>
-                    <br />
+                    {standing ? <br /> : null}
                     <b>{T("Best overall in its price range")}</b>
                   </>
                 ) : null}
-              </span>
+              </div>
             </div>
             <Fingerprint series={[{ name: p.identity.model, score: s }]} locale={locale} size="md" />
             </div>
+            <AreaAnswers groups={cats} locale={locale} />
           </div>
           <div className="hero-side">
             <PhoneIllustration phone={p} locale={locale} />
+            <Fold small title={T("Score history and updates")}>
             {history.length ? (
               <div className="score-history">
                 <p className="score-history-h">{T("Score history")}</p>
@@ -250,6 +265,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 </a>
               </p>
             ) : null}
+            </Fold>
             {/* SHORTLIST SLOT: browser-only "Save" toggle (components/ShortlistButton.tsx) */}
             <p className="hero-links shortlist-slot-page">
               <ShortlistButton slug={p.identity.slug} name={p.identity.model} variant="page" />
@@ -287,6 +303,10 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         jumpLabel={T("Jump to a section")}
       />
       <ProofToggle locale={locale} />
+      <FoldLinks />
+      <h2 className="fold-title section-shell">{T("Open what you need")}</h2>
+
+      <Fold title={T("How the scores are built")} hint={T("The reasoning chain and the evidence behind each number")}>
 
       <section className="basis-moment section-shell" aria-labelledby="chain-title">
         <div>
@@ -312,6 +332,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         {waiting.length ? <WatchTests slug={base.identity.slug} tests={waiting} /> : null}
       </section>
 
+      </Fold>
+
+      <Fold title={T("Prices in Egypt and Saudi Arabia")} hint={localNow.length ? localNow.join(" · ") : localPrices(p.identity.slug, "EG").length || localPrices(p.identity.slug, "SA").length ? T("Out of stock at the official stores") : T("No official-store price tracked yet.")}>
       <section className="section section-shell" aria-labelledby="value-title">
           <div className="split">
             <div>
@@ -546,6 +569,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           </div>
         </section>
 
+      </Fold>
+
+      <Fold title={T("Match it to your priorities")} hint={T("Set what matters to you and see if it fits")}>
       <section id="fit" className="matcher" aria-labelledby="fit-title">
         <div className="matcher-inner section-shell">
           <div className="matcher-intro">
@@ -561,6 +587,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
+      </Fold>
+
+      <Fold title={T("What the hardware gives you")} hint={T("Each area in full: facts, sources and limits")}>
       <section className="deep-dives section-shell" aria-labelledby="deep-dives-title">
         <div className="section-heading">
           <p className="eyebrow">{T("The practical read")}</p>
@@ -663,6 +692,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
+      </Fold>
+
+      <Fold title={T("The full verdict")} hint={T("Strengths, limitations and what is easy to miss")}>
       <section className="section section-shell" aria-labelledby="sw-title">
         <h2 id="sw-title" className="visually-hidden">
           {T("Strengths and limitations")}
@@ -730,6 +762,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
+      </Fold>
+
+      <Fold title={T("Full specifications")} hint={T("Every row links to where it came from.")}>
       <section id="specs" className="section section-shell" aria-labelledby="specs-title">
         <div className="split">
           <div className="split-intro">
@@ -783,6 +818,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
+      </Fold>
+
+      <Fold title={T("What changes where you buy it")} hint={T("SIM, bands, charging and availability by market")}>
       <section className="section section-shell" aria-labelledby="regions-title">
         <div className="section-heading" style={{ marginBottom: 28 }}>
           <p className="eyebrow">{T("Regional notes")}</p>
@@ -818,6 +856,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
+      </Fold>
+
+      <Fold title={T("A checklist for the shop")} hint={T("What to check before you pay")}>
       <section id="checklist" className="section section-shell shop-check" aria-labelledby="checklist-title">
         <div className="section-heading" style={{ marginBottom: 28 }}>
           <p className="eyebrow">{T("Before you buy")}</p>
@@ -855,6 +896,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
         })()}
       </section>
 
+      </Fold>
+
+      <Fold title={T("Compare by what changes for you")} hint={T("Rankings and suggested comparisons")}>
       <section className="compare section-shell" aria-labelledby="cmp-title">
         <div>
           <p className="eyebrow">{T("Comparison")}</p>
@@ -909,6 +953,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
           </p>
         </div>
       </section>
+      </Fold>
     </>
   );
 }

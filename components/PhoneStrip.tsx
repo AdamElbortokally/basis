@@ -53,7 +53,9 @@ export function PhoneStrip({
       const line = head + 120;
       let cur: string | null = null;
       for (const j of jumps) {
-        const el = document.getElementById(j.id);
+        // Inside a closed fold a section has no place of its own yet: use the fold's row.
+        const at = document.getElementById(j.id);
+        const el = at?.closest("details.fold:not([open])") ?? at;
         if (el && el.getBoundingClientRect().top <= line) cur = j.id;
       }
       setActive(cur);
