@@ -12,14 +12,16 @@ export const UA = "BasisPriceCheck/1.0 (+https://basis-phones.vercel.app/methodo
 /**
  * Official brand stores Basis may read, keyed by the brand as phone files write it (identity.brand).
  * A page for a phone must be on that phone's own brand's store. Extend only with official brand stores.
+ * www.oppostore.com is where OPPO Egypt's own site sends its "Buy now" and "Online Store" links; it calls
+ * itself OPPO's official online store in Egypt, run by OPPO's exclusive distributor there.
  */
-export const OFFICIAL_STORES: Record<string, RegExp> = {
-  Samsung: /^https:\/\/www\.samsung\.com\//,
-  Apple: /^https:\/\/www\.apple\.com\//,
-  Honor: /^https:\/\/www\.honor\.com\//,
-  OPPO: /^https:\/\/www\.oppo\.com\//,
+export const OFFICIAL_STORES: Record<string, RegExp[]> = {
+  Samsung: [/^https:\/\/www\.samsung\.com\//],
+  Apple: [/^https:\/\/www\.apple\.com\//],
+  Honor: [/^https:\/\/www\.honor\.com\//],
+  OPPO: [/^https:\/\/www\.oppo\.com\//, /^https:\/\/www\.oppostore\.com\//],
 };
-export const OFFICIAL_STORE = new RegExp(Object.values(OFFICIAL_STORES).map((r) => `(?:${r.source})`).join("|"));
+export const OFFICIAL_STORE = new RegExp(Object.values(OFFICIAL_STORES).flat().map((r) => `(?:${r.source})`).join("|"));
 
 export class HttpError extends Error {
   status: number;
@@ -262,6 +264,11 @@ function jsonAfter(html: string, marker: string): unknown {
   if (at < 0) return undefined;
   const start = html.indexOf("{", at + marker.length);
   if (start < 0 || html.slice(at + marker.length, start).trim()) return undefined;
+  return jsonAt(html, start);
+}
+
+/** The JSON object or list that starts exactly at `start`, or undefined. */
+function jsonAt(html: string, start: number): unknown {
   let depth = 0;
   let inString = false;
   for (let i = start; i < html.length; i++) {
@@ -360,6 +367,59 @@ async function oppoPrices(url: string, match: string, currency: string, fetchOnc
   return keepBest(found);
 }
 
+/** The page data a Next.js page embeds as script chunks (self.__next_f.push([1,"…"])), joined back together. */
+function embeddedData(html: string): string {
+  let out = "";
+  for (const m of html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)) {
+    try {
+      out += JSON.parse(m[1]);
+    } catch {
+      return "";
+    }
+  }
+  return out;
+}
+
+/**
+ * OPPO's Egyptian store (www.oppostore.com/products/…). The page's schema.org Product names the phone, its product
+ * id and one Offer, for the default colour, without a memory size. The store's own product data, embedded in the
+ * same page, lists every version ("Pop White / 12GB+256GB") with its price in piastres and its stock, but it also
+ * lists OTHER phones (the Reno14 page carries the cheaper Reno14 F). So a version counts only when it has this
+ * product's id, and only when the product name is exactly `match` and the default version's price equals the
+ * published Offer. Anything else returns no price, never a guess.
+ */
+export function oppoEgyptPrices(url: string, html: string, match: string, currency: string): VariantPrice[] {
+  let product: Json | undefined;
+  for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      const o = obj(JSON.parse(m[1]));
+      if (o["@type"] === "Product" && typeof o.url === "string" && sameUrl(o.url, url)) product = o;
+    } catch {
+      continue;
+    }
+  }
+  if (!product || clean(String(product.name ?? "")).toLowerCase() !== match.toLowerCase()) return [];
+  const id = /^#main-product-(prod_\w+)$/.exec(String(product["@id"] ?? ""))?.[1];
+  const offer = Array.isArray(product.offers) ? {} : obj(product.offers);
+  const main = /^#main-variant-(variant_\w+)-main-offer$/.exec(String(offer["@id"] ?? ""))?.[1];
+  if (!id || !main || offer.priceCurrency !== currency) return [];
+  const data = embeddedData(html);
+  const versions = new Map<string, Json>();
+  for (const m of data.matchAll(/"variants":(?=\[)/g)) {
+    for (const v of list(jsonAt(data, m.index + m[0].length))) if (v.product_id === id && typeof v.id === "string") versions.set(v.id, v);
+  }
+  const price = (v: Json | undefined) => Number(v?.calculated_price) / 100;
+  if (!versions.has(main) || price(versions.get(main)) !== Number(offer.price)) return [];
+  const found: VariantPrice[] = [];
+  for (const v of versions.values()) {
+    const mem = /\/\s*(\d+)\s*GB\s*\+\s*(\d+)\s*(GB|TB)$/i.exec(clean(String(v.title ?? "")));
+    const inCurrency = list(v.prices).some((p) => String(p.currency_code).toUpperCase() === currency);
+    if (!mem || !inCurrency || v.status !== "published" || v.deleted_at || !(price(v) > 0)) continue;
+    found.push({ variant: `${size(mem[2], mem[3])} | ${size(mem[1], "GB")}`, price: price(v), inStock: Number(v.inventory_quantity) > 0 || v.allow_backorder === true });
+  }
+  return keepBest(found);
+}
+
 type FetchOnce = (url: string, init?: { json?: boolean; body?: unknown }) => Promise<string>;
 
 /**
@@ -386,6 +446,7 @@ export async function storePrices(url: string, match: string, currency: string, 
     return /\/buy\/?$/.test(new URL(url).pathname) ? variantPrices(await fetchOnce(url), match, currency) : samsungProductPrice(url, await fetchOnce(url), match, currency);
   if (host === "www.apple.com") return applePrices(await fetchOnce(url), match, currency);
   if (host === "www.honor.com") return honorPrices(url, await fetchOnce(url), match, currency, fetchOnce);
+  if (host === "www.oppostore.com") return oppoEgyptPrices(url, await fetchOnce(url), match, currency);
   if (host === "www.oppo.com") {
     if (!(await allowed(url))) throw new Error("robots.txt disallows this page");
     return oppoPrices(url, match, currency, fetchOnce);

@@ -22,6 +22,8 @@ Rules of the project live in `CLAUDE.md` and `docs/`; this file is only status, 
 - Raise the top of the graphics scale above 8,500, so the Motorola Signature 27 (8,520) can be scored?
 - Raise the top of the brightness scale above 4,500 nits, so the POCO F9 Pro and F9 Ultra (4,500) and the vivo X500 Pro Max (5,000) can be scored?
 
+**Egyptian prices for 7 OPPO phones (28 December).** Read daily from www.oppostore.com, the shop that OPPO Egypt's own "Buy now" links open (run by OPPO's exclusive distributor; Adam accepted it as official). Reader: `oppoEgyptPrices` in `lib/offers.ts`. A page there also lists other phones, so only versions with the page's own product id count. The Supabase migration and the `prices` function were updated first; keep that order for any new store.
+
 **Sites that refuse automated visits. Leave them alone.**
 - GSMArena sent our browser to a paid gate for robots on 28 December (HTTP 402). Before that it asked us to slow down.
 - Notebookcheck opens. Its reviews show Geekbench 7 first; Basis scores Geekbench 6, further down the same page. Do not mix them up.

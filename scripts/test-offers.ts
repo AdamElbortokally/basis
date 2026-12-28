@@ -1,6 +1,6 @@
 // Store price readers (lib/offers.ts). Fixtures are minimal hand-written pages, not copies of a store's page.
 import assert from "node:assert/strict";
-import { samsungProductPrice, variantPrices } from "../lib/offers.ts";
+import { OFFICIAL_STORE, oppoEgyptPrices, samsungProductPrice, variantPrices } from "../lib/offers.ts";
 
 const URL_A27 = "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/";
 
@@ -47,4 +47,44 @@ const buy = `<script type="application/ld+json">${JSON.stringify({
 })}</script>`;
 assert.deepEqual(variantPrices(buy, "Galaxy S26", "EGP"), [{ variant: "256 GB | 12 GB", price: 45950, inStock: true }]);
 
+// OPPO's Egyptian store: the page embeds this phone's versions and other phones' too.
+const URL_R16 = "https://www.oppostore.com/products/oppo-reno16-5g";
+type V = Record<string, unknown>;
+const ver = (id: string, title: string, amount: number, more: V = {}): V => ({
+  id: `variant_${id}`, title, product_id: "prod_R16", status: "published", deleted_at: null, inventory_quantity: 2, allow_backorder: false,
+  calculated_price: amount, prices: [{ amount, currency_code: "egp" }], ...more,
+});
+const oppo = (versions: V[], o: { name?: string; url?: string; price?: number; currency?: string; id?: string } = {}) => {
+  const ld = {
+    "@type": "Product", name: o.name ?? "OPPO Reno16 5G", url: o.url ?? URL_R16, "@id": `#main-product-${o.id ?? "prod_R16"}`,
+    offers: { "@type": "Offer", "@id": "#main-variant-variant_A-main-offer", price: o.price ?? 39999, priceCurrency: o.currency ?? "EGP", availability: "https://schema.org/InStock" },
+  };
+  // Split in two chunks, as the store does, with a "variants" list of another kind before the real one.
+  const data = `1:{"x":{"variants":[{"value":1}]},"product":{"title":"p","variants":${JSON.stringify(versions)}}}`;
+  const half = Math.floor(data.length / 2);
+  const chunk = (s: string) => `<script>self.__next_f.push([1,${JSON.stringify(s)}])</script>`;
+  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>${chunk(data.slice(0, half))}${chunk(data.slice(half))}`;
+};
+const read = (html: string, match = "OPPO Reno16 5G", url = URL_R16, currency = "EGP") => oppoEgyptPrices(url, html, match, currency);
+const A = ver("A", "Pop White / 12GB+256GB", 3999900);
+// Prices are in piastres; colours of one size share an entry; another phone's cheaper version on the page is ignored.
+assert.deepEqual(
+  read(oppo([A, ver("B", "Black / 12GB+256GB", 3999900), ver("C", "Black / 12GB+512GB", 4599900, { inventory_quantity: 0 }), ver("F", "Green / 8GB+256GB", 1999000, { product_id: "prod_R16F" })])),
+  [{ variant: "256 GB | 12 GB", price: 39999, inStock: true }, { variant: "512 GB | 12 GB", price: 45999, inStock: false }],
+);
+assert.deepEqual(read(oppo([{ ...A, inventory_quantity: 0, allow_backorder: true }]))[0].inStock, true, "a version that can be ordered counts as in stock");
+const noOppo = (html: string, why: string, ...rest: [string?, string?, string?]) => assert.deepEqual(read(html, ...rest), [], why);
+noOppo(oppo([A], { price: 41999 }), "the embedded price differs from the published offer");
+noOppo(oppo([A], { name: "OPPO Reno16 F 5G" }), "another phone's page");
+noOppo(oppo([A]), "Reno16 must not match Reno16 Pro", "OPPO Reno16 Pro 5G");
+noOppo(oppo([A], { url: "https://www.oppostore.com/products/oppo-reno16-f-5g" }), "product data for another address");
+noOppo(oppo([A], { id: "prod_OTHER" }), "no version has this product's id");
+noOppo(oppo([A], { currency: "SAR" }), "offer in another currency");
+noOppo(oppo([{ ...A, prices: [{ amount: 3999900, currency_code: "usd" }] }]), "version not priced in EGP");
+noOppo(oppo([{ ...A, title: "Pop White" }]), "no memory size: never guessed");
+noOppo(oppo([{ ...A, status: "draft" }]), "unpublished version");
+noOppo(oppo([A]).replace(/<script>self[\s\S]*/, ""), "no embedded product data");
+assert.ok(OFFICIAL_STORE.test(URL_R16) && !OFFICIAL_STORE.test("https://www.oppostore.com.example.net/products/x") && !OFFICIAL_STORE.test("https://oppostore.example/products/x"));
+
+console.log("✓ store readers: OPPO Egypt (own product id, matching offer, memory size)");
 console.log("✓ store readers: Samsung product pages (model code, buying-options table, address storage) and buy pages");

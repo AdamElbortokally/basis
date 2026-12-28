@@ -33,6 +33,7 @@ const B3B = "2026-12-20"; // batch B3 pages opened on 2026-12-20
 const B4 = "2026-12-16"; // batch B4 product pages opened
 const B4B = "2026-12-20"; // batch B4 product pages opened in the second session
 const B1 = "2026-12-16"; // Samsung EG/SA product pages opened for the December 2026 batch
+const O1 = "2026-12-28"; // OPPO's Egyptian store product pages opened (tracked in data/price-sources.ts)
 const official = (url: string, checked = D, note?: string): AvailabilityClaim => ({ status: "official", url, checked, ...(note ? { note } : {}) });
 
 const sEg = "https://www.samsung.com/eg/smartphones/galaxy-s26/buy/";
@@ -68,8 +69,8 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "honor-600-pro": {
     sa: official("https://www.honor.com/sa-en/phones/honor-600-pro/buy/", T),
   },
-  "oppo-reno16": { sa: official("https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991", T) },
-  "oppo-reno16-pro": { sa: official("https://www.oppo.com/sa-en/product/reno16-pro.P.P1100992", T) },
+  "oppo-reno16": { eg: official("https://www.oppostore.com/products/oppo-reno16-5g", O1), sa: official("https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991", T) },
+  "oppo-reno16-pro": { eg: official("https://www.oppostore.com/products/oppo-reno16-pro-5g", O1), sa: official("https://www.oppo.com/sa-en/product/reno16-pro.P.P1100992", T) },
   // Product pages opened on the brand's own country site.
   "galaxy-a57": {
     eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a57-5g/buy/", R),
@@ -135,14 +136,14 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
     sa: official("https://www.honor.com/sa-en/phones/honor-x9c/spec/", B3, "Spec page on the official Honor Saudi Arabia site."),
   },
   "oppo-find-x9-pro": {
-    eg: official("https://www.oppo.com/eg/smartphones/series-find-x/find-x9-pro/", B3B, "Product page on the official OPPO Egypt site."),
+    eg: official("https://www.oppostore.com/products/oppo-findx9-pro", O1),
     sa: official("https://www.oppo.com/sa-en/smartphones/series-find-x/find-x9-pro/", B3B, "Product page on the official OPPO Saudi Arabia site."),
   },
   "oppo-reno14": {
-    eg: official("https://www.oppo.com/eg/smartphones/series-reno/reno14/", B3B, "Product page on the official OPPO Egypt site; the Egypt Reno listing links to it."),
+    eg: official("https://www.oppostore.com/products/oppo-reno14-5g", O1),
   },
   "oppo-reno14-pro": {
-    eg: official("https://www.oppo.com/eg/smartphones/series-reno/reno14-pro/", B3B, "Product page on the official OPPO Egypt site; the Egypt Reno listing links to it."),
+    eg: official("https://www.oppostore.com/products/oppo-reno14-pro-5g", O1),
   },
   "oneplus-13": {
     eg: official("https://www.oneplus.com/eg/13", B3B, "Product page on the official OnePlus Egypt site."),
@@ -179,4 +180,6 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "redmi-17-5g": { sa: official("https://www.mi.com/sa-en/product/redmi-17-5g/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
   "poco-m8-pro-5g": { sa: official("https://www.mi.com/sa-en/product/poco-m8-pro-5g/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
   "poco-c95-pro": { sa: official("https://www.mi.com/sa-en/product/poco-c95-pro/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
+  "oppo-find-x10": { eg: official("https://www.oppostore.com/products/oppo-find-x10-5g", O1) },
+  "oppo-find-x10-pro-max": { eg: official("https://www.oppostore.com/products/oppo-find-x10-pro-max-5g", O1) },
 };

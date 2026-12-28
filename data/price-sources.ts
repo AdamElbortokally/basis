@@ -35,6 +35,10 @@ const samsungProduct = (market: Market, path: string, slug: string, match: strin
   },
 ];
 
+const oppoEgypt = (path: string, slug: string, match: string): PriceSource[] => [
+  { slug, market: "EG", store: "OPPO Egypt", url: `https://www.oppostore.com/products/${path}`, match },
+];
+
 const SA = (store: string, url: string, list: [string, string][]): PriceSource[] =>
   list.map(([slug, match]) => ({ slug, market: "SA", store: `${store} Saudi Arabia`, url, match }));
 
@@ -73,7 +77,15 @@ export const PRICE_SOURCES: PriceSource[] = [
     ["iphone-18-pro-max", "iPhone 18 Pro Max"],
   ]),
   ...SA("Apple", "https://www.apple.com/sa-en/shop/buy-iphone/iphone-17e", [["iphone-17e", "iPhone 17e"]]),
-  // Honor and OPPO sell online in Saudi Arabia but not in Egypt.
+  // OPPO's Egyptian store, the one oppo.com/eg links to for buying. Opened 2026-12-28.
+  ...oppoEgypt("oppo-reno16-5g", "oppo-reno16", "OPPO Reno16 5G"),
+  ...oppoEgypt("oppo-reno16-pro-5g", "oppo-reno16-pro", "OPPO Reno16 Pro 5G"),
+  ...oppoEgypt("oppo-reno14-5g", "oppo-reno14", "OPPO Reno14 5G"),
+  ...oppoEgypt("oppo-reno14-pro-5g", "oppo-reno14-pro", "OPPO Reno14 Pro 5G"),
+  ...oppoEgypt("oppo-findx9-pro", "oppo-find-x9-pro", "OPPO Find X9 Pro 5G"),
+  ...oppoEgypt("oppo-find-x10-5g", "oppo-find-x10", "OPPO Find X10"),
+  ...oppoEgypt("oppo-find-x10-pro-max-5g", "oppo-find-x10-pro-max", "OPPO Find X10 Pro Max"),
+  // Honor sells online in Saudi Arabia but not in Egypt.
   ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-600-pro/buy/", [["honor-600-pro", "HONOR 600 Pro"]]),
   ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-600/buy/", [["honor-600", "HONOR 600"]]),
   ...SA("OPPO", "https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991", [["oppo-reno16", "Reno16 5G"]]),

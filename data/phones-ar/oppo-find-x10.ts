@@ -22,8 +22,8 @@ export const text: PhoneTextAr = {
     "تذكر مقارنة OPPO البريطانية بطارية أوروبية بسعة 7,150mAh نموذجية (6,960mAh اسمية) وتطلب من المشترين التأكد من الطراز البريطاني النهائي.",
   "OPPO UK publishes a Find X10 series comparison; UK pricing not confirmed by Basis sources — check local listing.":
     "تنشر OPPO UK مقارنة لسلسلة Find X10؛ السعر في المملكة المتحدة غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
-  "OPPO Egypt promoted the 21 October 2026 global launch; local pricing not confirmed by Basis sources — check local listing.":
-    "روّجت OPPO مصر للإطلاق العالمي في 21 أكتوبر 2026؛ السعر المحلي غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
+  "Sold by OPPO's official online store in Egypt (opened 28 December 2026).":
+    "يُباع في متجر OPPO الرسمي عبر الإنترنت في مصر (فُتح في 28 ديسمبر 2026).",
   "India: sold by OPPO from 22 October 2026, ₹1,39,999 (12GB + 256GB).":
     "الهند: تبيعه OPPO منذ 22 أكتوبر 2026 بسعر ₹1,39,999 (12GB + 256GB).",
   "6.59-inch AMOLED, FHD+":
