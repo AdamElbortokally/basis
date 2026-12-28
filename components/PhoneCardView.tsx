@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { assessment, groupName, scaleLabel } from "../lib/labels.ts";
+import { bestForAreas } from "../lib/area-answers.ts";
 import { scorePhone } from "../lib/scoring.ts";
 import type { PhoneData } from "../lib/types.ts";
 import { EvidenceBar } from "./EvidenceBar.tsx";
@@ -32,6 +33,13 @@ export function PhoneCardView({
   scoreGlyph?: ReactNode;
 }) {
   const s = scorePhone(phone);
+  // Same rule as the phone page: only areas good enough to be sold as a strength. When there are none, the strongest
+  // one is shown, greyed and named as what it is.
+  const good = bestForAreas(s);
+  const areas = good.length ? good : s.topUseCases.slice(0, 1);
+  const weak = !good.length;
+  const areasLabel = t(locale, weak && areas.length ? "Strongest area, but still weak:" : "Top use cases");
+  const areaText = (c: (typeof areas)[number]) => (weak ? `${t(locale, "Strongest area")}: ${groupName(locale, c)}` : groupName(locale, c));
   if (dense) {
     return (
       <div className="shortlist-slot">
@@ -56,10 +64,10 @@ export function PhoneCardView({
           </span>
           <b className={best ? "best-pick" : undefined}>{s.overall?.toFixed(1) ?? "—"}</b> <span>{t(locale, "overall")}</span>
         </div>
-        <ul className="cd-areas" aria-label={t(locale, "Top use cases")}>
-          {s.topUseCases.map((c) => (
-            <li key={c}>
-              <span>{groupName(locale, c)}</span>
+        <ul className="cd-areas" aria-label={areasLabel}>
+          {areas.map((c) => (
+            <li key={c} className={weak ? "weak-area" : undefined}>
+              <span>{areaText(c)}</span>
               <b>{s.groups[c].confident?.toFixed(1)}</b>
             </li>
           ))}
@@ -95,10 +103,10 @@ export function PhoneCardView({
           <small className="scale-note">{scaleLabel(locale)}</small>
         </p>
       ) : null}
-      <ul aria-label={t(locale, "Top use cases")}>
-        {s.topUseCases.map((c) => (
-          <li key={c}>
-            {groupName(locale, c)} {s.groups[c].confident?.toFixed(1)}
+      <ul aria-label={areasLabel}>
+        {areas.map((c) => (
+          <li key={c} className={weak ? "weak-area" : undefined}>
+            {areaText(c)} {s.groups[c].confident?.toFixed(1)}
           </li>
         ))}
       </ul>

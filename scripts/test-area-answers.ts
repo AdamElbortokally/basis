@@ -25,6 +25,8 @@ for (const p of phones) {
     reasons += (helps ? 1 : 0) + (hurts ? 1 : 0);
   }
 }
+// The library's "Best for" filter uses the same rule: no choice may come up empty.
+for (const c of CATEGORY_IDS) assert.ok(phones.some((p) => bestForAreas(scorePhone(p)).includes(c)), `library filter: no phone is "Best for" ${c}`);
 const a57 = scorePhone(phones.find((p) => p.identity.slug === "galaxy-a57")!);
 assert.ok(!bestForAreas(a57).includes("gaming"), "Galaxy A57: Gaming is weak, so it is not 'Best for'");
 console.log(`area answers: ${reasons} short reasons on ${phones.length} phones, all from counted facts; ${none} phones have no area good enough for "Best for"`);

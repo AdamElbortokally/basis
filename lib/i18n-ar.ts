@@ -1074,7 +1074,7 @@ const CORE: Record<string, string> = {
   "Sharper photos in low light, where the shutter stays open longer, and steadier video when you walk.": "صور أوضح في الإضاءة المنخفضة حيث يبقى الغالق مفتوحًا لفترة أطول، وفيديو أكثر ثباتًا أثناء المشي.",
   "Short definitions live in the {glossary}. How every factor is rated and weighted is in the {methodology}.": "التعريفات المختصرة في {glossary}، وطريقة تقييم كل عامل ووزنه في {methodology}.",
   "Show prices for": "اعرض الأسعار لـ",
-  "Showing {n} of {total} phones. \"Best for\" uses each phone's top three computed use-case scores.": "عرض {n} من {total} هاتفًا. «الأنسب لـ» تعتمد على أعلى ثلاث درجات محسوبة لحالات استخدام كل هاتف.",
+  "Showing {n} of {total} phones. \"Best for\" uses each phone's top three computed use-case scores, when they are 5 or more.": "عرض {n} من {total} هاتفًا. «الأنسب لـ» تعتمد على أعلى ثلاث درجات محسوبة لحالات استخدام كل هاتف، بشرط ألا تقل عن 5.",
   "Simplify": "التبسيط",
   "Simplifying specs": "تبسيط المواصفات",
   "Size": "الحجم",

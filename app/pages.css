@@ -135,3 +135,6 @@ html.nf-ar .nf-to-ar{display:none}
   .fold-small>summary i{grid-row:1}
   .fold-small>summary b{font-size:13px;color:var(--green)}
 }
+
+/* A card whose strongest area is still weak (under 5): grey, so it does not read as a strength. */
+.weak-area,.weak-area b,.card-dense .cd-areas .weak-area :is(span,b){color:var(--muted)}
