@@ -58,3 +58,26 @@ html.nf-ar .nf-to-ar{display:none}
   .hero-copy .overall-fp{margin-bottom:0}
   .hero-side .device{margin-top:-96px}
 }
+
+/* Evidence tables on phone pages: every data table is at least 730px wide, so on a phone the value, its "not verified"
+   label and the evidence badge started off screen. Here each factor becomes one block that fits: its name with weight
+   and rating at the end edge, the value and label across the full width, then evidence, then source. */
+@media (max-width:760px){
+  .evidence-table{display:block;min-width:0}
+  .evidence-table tbody{display:block}
+  .evidence-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .evidence-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:8px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .evidence-table td{display:block;padding:0;border:0}
+  .evidence-table .ev-factor{grid-column:1;grid-row:1/3;font-size:14px;font-weight:600}
+  .evidence-table .ev-factor small{font-weight:400}
+  .evidence-table .ev-weight{grid-column:2;grid-row:1}
+  .evidence-table .ev-rating{grid-column:2;grid-row:2}
+  html[dir] .evidence-table .num{direction:inherit;text-align:end}
+  .evidence-table .num::before,.evidence-table .ev-source::before{content:attr(data-label) " ";color:var(--muted)}
+  .evidence-table .ev-value{grid-column:1/-1;font-size:14px}
+  .evidence-table .ev-value .note,.evidence-table .ev-value .unproven{max-width:none}
+  .evidence-table .ev-evidence,.evidence-table .ev-source{grid-column:1/-1}
+  .evidence-table .ev-evidence small,.evidence-table .ev-source small{display:inline;margin-inline-start:8px}
+  /* The 44px tap area (themes.css) moves this link's border 16px down, onto the value below it. */
+  .evidence-table .learn-more{border-bottom:0;text-decoration:underline;text-decoration-color:var(--underline);text-underline-offset:3px}
+}

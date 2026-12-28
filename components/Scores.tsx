@@ -85,33 +85,37 @@ export function CalcPanel({ group, locale }: { group: GroupScore; locale: Locale
   );
 }
 
-/** `slug` is the phone the table belongs to: it lets a pending row show an unverified figure from another site, labelled. */
+/**
+ * `slug` is the phone the table belongs to: it lets a pending row show an unverified figure from another site, labelled.
+ * On phones each row is a stacked block (.evidence-table in app/pages.css). Changing `display` can drop a table's
+ * meaning for screen readers, so the roles are written out.
+ */
 export function EvidenceTable({ group, locale, slug }: { group: GroupScore; locale: Locale; slug: string }) {
   return (
     <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "{name} evidence table", { name: groupName(locale, group.id) })}>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">{t(locale, "Factor")}</th>
-            <th scope="col">{t(locale, "Weight")}</th>
-            <th scope="col">{t(locale, "Value")}</th>
-            <th scope="col">{t(locale, "Rating")}</th>
-            <th scope="col">{t(locale, "Evidence")}</th>
-            <th scope="col">{t(locale, "Source")}</th>
+      <table className="evidence-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">{t(locale, "Factor")}</th>
+            <th scope="col" role="columnheader">{t(locale, "Weight")}</th>
+            <th scope="col" role="columnheader">{t(locale, "Value")}</th>
+            <th scope="col" role="columnheader">{t(locale, "Rating")}</th>
+            <th scope="col" role="columnheader">{t(locale, "Evidence")}</th>
+            <th scope="col" role="columnheader">{t(locale, "Source")}</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {group.factors.map((f) => {
             const e = f.entry;
             return (
-              <tr key={f.key} className={f.counted ? "" : "excluded"}>
-                <td>
+              <tr key={f.key} role="row" className={f.counted ? "" : "excluded"}>
+                <td role="cell" className="ev-factor">
                   {factorName(locale, f.key)}
                   <small>{factorMeaning(locale, f.key)}</small>
                   <LearnMore k={f.key} locale={locale} />
                 </td>
-                <td className="num">{f.optional ? "+" : ""}{f.weight}%</td>
-                <td>
+                <td role="cell" className="num ev-weight" data-label={t(locale, "Weight")}>{f.optional ? "+" : ""}{f.weight}%</td>
+                <td role="cell" className="ev-value">
                   {e ? e.value : t(locale, "Not entered")}
                   {e?.variants?.map((v) => (
                     <span className="variant" key={v.label}>
@@ -122,8 +126,8 @@ export function EvidenceTable({ group, locale, slug }: { group: GroupScore; loca
                   <ReportedLine slug={slug} factor={f.key} entry={e} locale={locale} />
                   <FactorProof entry={e} source={f.source} counted={f.counted} locale={locale} />
                 </td>
-                <td className="num">{f.rating === null ? "—" : <span className="rating">{f.rating.toFixed(1)}</span>}</td>
-                <td>
+                <td role="cell" className="num ev-rating" data-label={t(locale, "Rating")}>{f.rating === null ? "—" : <span className="rating">{f.rating.toFixed(1)}</span>}</td>
+                <td role="cell" className="ev-evidence">
                   <Badge type={f.counted ? e!.evidence : "Data pending"} locale={locale} />
                   {e && !f.counted && e.evidence !== "Data pending" ? <small>{exclusion(locale, f.exclusion)}</small> : null}
                   {e && f.counted ? (
@@ -136,7 +140,7 @@ export function EvidenceTable({ group, locale, slug }: { group: GroupScore; loca
                     </small>
                   ) : null}
                 </td>
-                <td>
+                <td role="cell" className="ev-source" data-label={t(locale, "Source")}>
                   {f.source ? (
                     <>
                       {f.source.url && f.source.status === "verified" ? (
