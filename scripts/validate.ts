@@ -382,7 +382,7 @@ for (const p of phones) {
   const slugs = new Set(phones.map((p) => p.identity.slug));
   const brandOf = new Map(phones.map((p) => [p.identity.slug, p.identity.brand]));
   /** The page must be on the official store of the phone's own brand (an apple.com page can't price an Honor). */
-  const ownStore = (slug: string, url: string) => OFFICIAL_STORES[brandOf.get(slug) ?? ""]?.test(url) ?? false;
+  const ownStore = (slug: string, url: string) => OFFICIAL_STORES[brandOf.get(slug) ?? ""]?.some((re) => re.test(url)) ?? false;
   for (const src of PRICE_SOURCES) {
     if (!slugs.has(src.slug)) err("prices", `price source for unknown phone ${src.slug}`);
     if (!ownStore(src.slug, src.url)) err("prices", `${src.url} is not an approved official ${brandOf.get(src.slug) ?? ""} store`);
@@ -402,7 +402,7 @@ for (const p of phones) {
     .map((f) => readFileSync(join(migDir, f), "utf8"))
     .filter((s) => s.includes("price_history_url_check"))
     .pop();
-  for (const [brand, re] of Object.entries(OFFICIAL_STORES)) {
+  for (const [brand, re] of Object.entries(OFFICIAL_STORES).flatMap(([b, all]) => all.map((x) => [b, x] as const))) {
     const prefix = re.source.replace(/^\^/, "").replace(/\\/g, "");
     if (!urlCheck?.includes(`'${prefix}%'`))
       err("prices", `${brand} store (${prefix}) is missing from price_history_url_check — add a migration that allows it, apply it in Supabase`);

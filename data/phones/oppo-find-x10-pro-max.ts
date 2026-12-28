@@ -34,7 +34,7 @@ const phone: PhoneData = {
       sim: "Not confirmed by Basis sources — check local listing.",
       bands: "Not confirmed by Basis sources — check local listing.",
       charging: "Not confirmed by Basis sources — check local listing.",
-      availability: "OPPO Egypt promoted the 21 October 2026 global launch; local pricing not confirmed by Basis sources — check local listing.",
+      availability: "Sold by OPPO's official online store in Egypt (opened 28 December 2026).",
     },
     asia: {
       sim: "Not confirmed by Basis sources — check local listing.",

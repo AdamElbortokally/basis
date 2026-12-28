@@ -814,6 +814,7 @@ const CORE: Record<string, string> = {
   "Notifications are blocked in your browser, so this price is watched on this device only: you will see a banner when you come back.": "الإشعارات محظورة في متصفحك، لذا يُراقَب هذا السعر على هذا الجهاز فقط: سيظهر لك شريط عند عودتك.",
   "Notifications couldn't be turned on right now, so this price is watched on this device only.": "تعذّر تفعيل الإشعارات الآن، لذا يُراقَب هذا السعر على هذا الجهاز فقط.",
   "Notifications on": "الإشعارات مفعّلة",
+  "OPPO Egypt": "أوبو مصر",
   "OPPO Saudi Arabia": "أوبو السعودية",
   "OS": "نظام التشغيل",
   "OS at launch": "نظام التشغيل عند الإطلاق",
