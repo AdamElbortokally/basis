@@ -78,6 +78,4 @@ html.nf-ar .nf-to-ar{display:none}
   .evidence-table .ev-value .note,.evidence-table .ev-value .unproven{max-width:none}
   .evidence-table .ev-evidence,.evidence-table .ev-source{grid-column:1/-1}
   .evidence-table .ev-evidence small,.evidence-table .ev-source small{display:inline;margin-inline-start:8px}
-  /* The 44px tap area (themes.css) moves this link's border 16px down, onto the value below it. */
-  .evidence-table .learn-more{border-bottom:0;text-decoration:underline;text-decoration-color:var(--underline);text-underline-offset:3px}
 }

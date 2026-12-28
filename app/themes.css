@@ -544,6 +544,12 @@ body .site-header{background:var(--header-bg)}
 @media (max-width:760px){
   :where(main,.site-footer) a:where(:not([class])){padding-block:12px}
   a.learn-more,a.text-link,a.qv-more,a.shop-check-src,a.sn-all,.tip-trigger,.tip-trigger.plain,.logo{padding-block:16px;margin-block:-14px}
+  /* That padding also pushes a border underline 12 to 16px down, through the text below. Draw it as a text underline
+     instead, which stays under the words; the border stays, unseen, so nothing moves. */
+  a.learn-more,a.text-link,a.qv-more,a.shop-check-src,a.sn-all,.best-leaders dd a,.local-value-why a,.translator-out p a,.local-prices a,.value-wide>small a,.price-view small a,.price-alerts a,.same-less a,.advisor-a a,.learn-level-names a,.learn-pending a,.learn-see a,.bf-local small a,.ladder-leaders a,.tip-trigger:not(.plain),.score-grid .tip-trigger{border-bottom-color:transparent!important;text-decoration:underline;text-decoration-color:var(--underline);text-decoration-thickness:1px;text-underline-offset:4px}
+  .matcher a.text-link{text-decoration-color:var(--m-line)}
+  .tip-trigger:not(.plain){text-decoration-style:dotted;text-decoration-color:currentColor}
+  .score-grid .tip-trigger{text-decoration-style:dotted;text-decoration-color:var(--line)}
   .sn-more li>a,.lang-switch{min-height:44px}
   .pstrip-jump a{position:relative}
   .pstrip-jump a::after{content:"";position:absolute;inset:-7px 0}
