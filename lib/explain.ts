@@ -30,6 +30,8 @@ export const partialAreas = (r: MatchResult, unscored: PriorityId[], locale: Loc
 export interface AnswerLine {
   kind: "budget" | "budget-mix" | "held-back" | "floor" | "ceiling" | "store-priced" | "tie" | "partial" | "gaps" | "low-fit" | "unpriced";
   text: string;
+  /** A long list the card keeps folded under the note. */
+  more?: { label: string; text: string };
 }
 
 /**
@@ -155,7 +157,9 @@ export function answerText(
   if (result.heldBack.length)
     notes.push({
       kind: "held-back",
-      text: t(locale, "{phones} has a higher fit ({fit}%), but part of it rests on a provisional score (under 60% of the evidence), so Basis never names it the best match. It is listed below.", {
+      text: t(locale, result.heldBack.length > 1
+        ? "{phones} have a higher fit (up to {fit}%), but part of each rests on a provisional score (under 60% of the evidence), so Basis never names them the best match. They are listed below."
+        : "{phones} has a higher fit ({fit}%), but part of it rests on a provisional score (under 60% of the evidence), so Basis never names it the best match. It is listed below.", {
         phones: list(locale, result.heldBack.map((r) => fullName(r.phone))),
         fit: result.heldBack[0].fit,
       }),
@@ -182,7 +186,11 @@ export function answerText(
   // Phones a price limit could not be checked against are out of the answer; say which, not only in the formula details.
   const unpriced = result.filteredOut.filter((f) => f.kind === "no-price").map((f) => fullName(f.phone));
   if (unpriced.length)
-    notes.push({ kind: "unpriced", text: t(locale, "Left out because Basis has no price for them: {phones}. Compare their local prices yourself.", { phones: list(locale, unpriced) }) });
+    notes.push({
+      kind: "unpriced",
+      text: t(locale, "Some phones were left out because Basis has no price for them. Compare their local prices yourself."),
+      more: { label: t(locale, "See which phones ({n})", { n: unpriced.length }), text: list(locale, unpriced) },
+    });
   const tradeOff =
     best.compromise && best.lines.filter((l) => l.score !== null).length > 1
       ? t(locale, "{area} is its weakest area for you ({score}/10).", { area: lower(locale, best.compromise.name), score: best.compromise.score?.toFixed(1) ?? "" })

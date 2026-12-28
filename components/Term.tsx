@@ -39,6 +39,11 @@ const PATTERNS: [RegExp, string][] = [
   [/\blog (?:video|profile|recording|footage)\b/i, "log"],
 ];
 
+/** "48 MP" has no Arabic letters, so a right-to-left page would show it as "MP 48": keep such a value left to right. */
+export function LtrValue({ text, locale }: { text: string; locale: Locale }) {
+  return locale === "ar" && !/[\u0600-\u06ff]/.test(text) ? <bdi dir="ltr">{text}</bdi> : <>{text}</>;
+}
+
 /** Renders text with the first occurrence of each glossary term as a tooltip. */
 export function TermText({ text, locale }: { text: string; locale: Locale }) {
   type Hit = { start: number; end: number; id: string };
@@ -48,7 +53,7 @@ export function TermText({ text, locale }: { text: string; locale: Locale }) {
     if (m && !hits.some((h) => m.index < h.end && m.index + m[0].length > h.start))
       hits.push({ start: m.index, end: m.index + m[0].length, id });
   }
-  if (!hits.length) return <>{text}</>;
+  if (!hits.length) return <LtrValue text={text} locale={locale} />;
   hits.sort((a, b) => a.start - b.start);
   const out: ReactNode[] = [];
   let pos = 0;

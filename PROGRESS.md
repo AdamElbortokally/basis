@@ -146,7 +146,7 @@ All three builders were stopped by the account's 5-hour usage limit (three times
 
 - **Other brands' Egyptian stores** have no price reader yet.
 - **Adam's remaining decisions:** personas proposals C–F (a just-over-budget band for converted prices, more Egyptian store pages); Product JSON-LD `offers`.
-- Home performance (82 local after the tour start-up fix): render-blocking CSS (needs `scripts/build-css.mjs`); re-measure tour frame times on a real device (headless can't judge GPU cost).
+- Home performance: the styles are now inside the home page (`scripts/inline-home-css.mjs`, run by `postbuild`). Measured 28 December 2026 in local headless Chrome at phone size, 1.6 Mbps, 150 ms delay, 4x slower processor, middle of 3 runs: first view 1.25 s to 0.45 s in English, 1.45 s to 0.47 s in Arabic. Still open: re-measure tour frame times on a real device (headless can't judge GPU cost).
 - Arabic pages still load the English font rules (one 15 KB stylesheet, 1.8 KB compressed). The duplicate copy English pages loaded is gone: `components/latin-fonts.ts` is now the only place Plex Sans and Serif are declared.
 - The Arabic text on the 404 frame uses the system Arabic font (the frame loads only the English fonts).
 - Arabic fonts: measured on 8 Arabic pages, every loaded Plex Sans Arabic weight is in use (200–1,805 elements each), so nothing was trimmed; only Noto Naskh 400 is nearly unused (14 elements).

@@ -54,6 +54,14 @@ export function supportOf(p: PhoneData, locale: Locale = "en"): Support | null {
   };
 }
 
+/**
+ * True when the maker promises security updates in writing but no number of system upgrades, so there is no support
+ * date to estimate, yet "no written promise" would be wrong. Reads the recorded value, English or Arabic.
+ */
+export function securityOnly(p: PhoneData): boolean {
+  return num(p, "software-support-years") === null && /security (updates|support)|(تحديثات|دعم) (ال)?أمان|دعم أمني/.test(p.factors["software-support-years"]?.value ?? "");
+}
+
 // ---------- Same for less ----------
 
 /** Smaller gaps than this aren't a real saving (and converted prices carry rounding). */

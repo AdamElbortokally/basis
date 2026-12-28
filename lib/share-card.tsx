@@ -17,6 +17,7 @@ import { msg, t, type Locale } from "./i18n.ts";
 import { assessment, groupName } from "./labels.ts";
 import { localizePhone } from "./localize.ts";
 import { featuredPairs, getPhone, pairSlug } from "./phones.ts";
+import { bestForAreas } from "./area-answers.ts";
 import { scorePhone, type GroupScore } from "./scoring.ts";
 import { SITE } from "./site.ts";
 import { CATEGORY_IDS, type PriorityId } from "./types.ts";
@@ -277,7 +278,7 @@ export function phoneCard(locale: Locale, slug: string) {
       </div>
       <div style={{ display: "flex", flexDirection: ar ? "row-reverse" : "row", justifyContent: "space-between", marginTop: 34, marginBottom: 26 }}>
         {CATEGORY_IDS.map((c) => (
-          <AreaScore key={c} locale={locale} g={s.groups[c]} best={s.topUseCases.includes(c)} />
+          <AreaScore key={c} locale={locale} g={s.groups[c]} best={bestForAreas(s).includes(c)} />
         ))}
       </div>
     </Frame>,

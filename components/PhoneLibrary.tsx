@@ -14,6 +14,7 @@ import { availabilityOf } from "../lib/availability.ts";
 import { libraryMatch } from "../lib/library-search.ts";
 import { OfficialSaleToggle, useSaleMarket } from "./OfficialSaleToggle.tsx";
 import { bestInClassSlugs } from "../lib/bestpick.ts";
+import { bestForAreas } from "../lib/area-answers.ts";
 import { PhoneCardView } from "./PhoneCardView.tsx";
 
 const SORTS = ["overall", "photography", "video", "gaming", "battery", "productivity", "price-low", "price-high", "newest"] as const;
@@ -90,7 +91,7 @@ export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
       if (needle && !libraryMatch(p, needle)) return false;
       if (brand !== "all" && p.identity.brand !== brand) return false;
       if (tier !== "all" && !PRICE_TIERS.find((x) => x.id === tier)!.test(p.pricing.launchPriceUSD)) return false;
-      if (best !== "all" && !scorePhone(p).topUseCases.includes(best as (typeof CATEGORY_IDS)[number])) return false;
+      if (best !== "all" && !bestForAreas(scorePhone(p)).includes(best as (typeof CATEGORY_IDS)[number])) return false;
       if (onlyOfficial && saleMarket && availabilityOf(p.identity.slug, saleMarket).status !== "official") return false;
       return true;
     });
@@ -146,7 +147,7 @@ export function PhoneLibrary({ phones }: { phones: PhoneData[] }) {
         ))}
       </div>
       <p className="count" aria-live="polite">
-        {t(locale, "Showing {n} of {total} phones. \"Best for\" uses each phone's top three computed use-case scores.", { n: list.length, total: phones.length })}
+        {t(locale, "Showing {n} of {total} phones. \"Best for\" uses each phone's top three computed use-case scores, when they are 5 or more.", { n: list.length, total: phones.length })}
       </p>
       {list.length ? (
         <div className="card-grid card-grid-dense">

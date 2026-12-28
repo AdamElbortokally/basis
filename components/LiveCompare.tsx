@@ -7,6 +7,7 @@ import { ensureMarket } from "../lib/scoring.ts";
 import type { PhoneData } from "../lib/types.ts";
 import { ComparisonView } from "./ComparisonView.tsx";
 import { PhoneSelects, compareHref } from "./ComparePicker.tsx";
+import { PhoneOptions } from "./PhoneOptions.tsx";
 import { ThreeWayView } from "./ThreeWayView.tsx";
 
 /**
@@ -18,7 +19,7 @@ import { ThreeWayView } from "./ThreeWayView.tsx";
 export function LiveCompare({ phones, start }: { phones: PhoneData[]; start: [string, string] }) {
   ensureMarket(phones);
   const locale = useLocale();
-  const options = phones.map((p) => ({ slug: p.identity.slug, name: p.identity.model }));
+  const options = phones.map((p) => ({ slug: p.identity.slug, name: p.identity.model, brand: p.identity.brand }));
   // The newest phones are the least tested, so opening on them answered nothing. `start` is a pair with clear answers.
   const [a, setA] = useState(start[0]);
   const [b, setB] = useState(start[1]);
@@ -76,11 +77,7 @@ export function LiveCompare({ phones, start }: { phones: PhoneData[]; start: [st
               <label>
                 {t(locale, "Third phone")}
                 <select value={c} onChange={(e) => choose(a, b, e.target.value)}>
-                  {options.map((o) => (
-                    <option key={o.slug} value={o.slug}>
-                      {o.name}
-                    </option>
-                  ))}
+                  <PhoneOptions phones={options} />
                 </select>
               </label>
               <button type="button" className="text-link" onClick={() => choose(a, b, "")}>

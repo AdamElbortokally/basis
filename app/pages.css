@@ -58,3 +58,86 @@ html.nf-ar .nf-to-ar{display:none}
   .hero-copy .overall-fp{margin-bottom:0}
   .hero-side .device{margin-top:-96px}
 }
+
+/* Evidence tables on phone pages: every data table is at least 730px wide, so on a phone the value, its "not verified"
+   label and the evidence badge started off screen. Here each factor becomes one block that fits: its name with weight
+   and rating at the end edge, the value and label across the full width, then evidence, then source. */
+@media (max-width:760px){
+  .evidence-table{display:block;min-width:0}
+  .evidence-table tbody{display:block}
+  .evidence-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .evidence-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:8px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .evidence-table td{display:block;padding:0;border:0}
+  .evidence-table .ev-factor{grid-column:1;grid-row:1/3;font-size:14px;font-weight:600}
+  .evidence-table .ev-factor small{font-weight:400}
+  .evidence-table .ev-weight{grid-column:2;grid-row:1}
+  .evidence-table .ev-rating{grid-column:2;grid-row:2}
+  html[dir] .evidence-table .num{direction:inherit;text-align:end}
+  .evidence-table .num::before,.evidence-table .ev-source::before{content:attr(data-label) " ";color:var(--muted)}
+  .evidence-table .ev-value{grid-column:1/-1;font-size:14px}
+  .evidence-table .ev-value .note,.evidence-table .ev-value .unproven{max-width:none}
+  .evidence-table .ev-evidence,.evidence-table .ev-source{grid-column:1/-1}
+  .evidence-table .ev-evidence small,.evidence-table .ev-source small{display:inline;margin-inline-start:8px}
+}
+
+/* ===== Phone page, answer first (components/Fold.tsx, components/AreaAnswers.tsx) =====
+   Computers keep the full page: a fold there shows its content whether or not it is open, and has no row. */
+.fold{border:0}
+.fold>summary i{font-style:normal}
+.area-answers,.area-facts,.fold-title{display:none}
+.overall-text{font-size:13px;color:var(--muted)}
+/* The reference rule turns every plus inside an open <details>, closed ones included. */
+.fold[open] details:not([open])>summary span{transform:none}
+@media (min-width:761px){
+  .fold>summary{display:none}
+  .fold::details-content{display:block;content-visibility:visible}
+  .hero-side .fold::details-content{display:flex;flex-direction:column;gap:var(--space-3,16px)}
+  @supports not selector(::details-content){html:not(.js) .fold:not([open])>summary{display:flex}}
+}
+@media (scripting:none){.fold:has(:target)::details-content{content-visibility:visible}}
+@media (max-width:760px){
+  /* First screen: name and price beside a small drawing, the verdict, who it suits, then the scores. */
+  .hero>.eyebrow,.hero .tags,.overall-fp .fp-fig{display:none}
+  .hero-layout{display:grid;grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:auto auto 1fr;gap:0 12px}
+  .hero-copy,.hero-side{display:contents}
+  .hero-layout>*>*{grid-column:1/-1}
+  .hero-layout .brand,.hero-layout h1,.hero-layout .meta{grid-column:1}
+  .hero .meta{margin-bottom:12px}
+  .hero-side .device:not(.small){grid-column:2;grid-row:1/span 3;flex-direction:column;width:auto;height:auto;margin:0;transform:none}
+  .hero-side .device .stage-lg{height:120px}
+  /* The size is in the text beside it; "Illustrative rendering" and "Camera layout not verified" stay. */
+  .hero-side .device-caption{margin-top:4px;gap:0;font-size:12px}
+  .hero-side .device-caption span:nth-child(2){display:none}
+  .hero-links a[href="#fit"]{display:none}
+  .quick-view{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .overall-fp{display:block}
+  .overall{flex-wrap:nowrap;align-items:flex-start}
+  html[dir] .area-answers{display:block;list-style:none;margin:16px 0 0;padding:0}
+  .area-answers a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:12px 0 14px;border-top:1px solid var(--line)}
+  .area-answers b{font-size:15px;font-weight:600;align-self:center}
+  .area-answers strong{font:500 22px/1.2 var(--serif);letter-spacing:-.5px}
+  .area-answers small{grid-column:1/-1;font-size:13px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+  .area-answers .aa-line{font-size:14px;color:var(--ink)}
+  .area-facts{display:block;margin:0 0 24px;font-size:14px;overflow-wrap:anywhere}
+  .area-facts p{margin:0 0 8px}
+  .area-facts b{color:var(--green)}
+  .area-facts .aa-hurts b{color:var(--warn)}
+  .aa-mark{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .aa-bar{grid-column:1/-1;height:4px;margin:6px 0 8px;background:var(--track)}
+  .aa-bar i{display:block;height:100%;background:var(--green)}
+  .area-answers .few strong{color:var(--muted)}
+  .area-answers .few .aa-few{color:var(--warn)}
+  .area-answers .few .aa-bar i{background:repeating-linear-gradient(135deg,var(--muted) 0 1.5px,transparent 1.5px 4.5px)}
+  .fold-title{display:block;margin:24px auto 8px;font:500 26px/1.15 var(--serif);letter-spacing:-.6px}
+  .fold>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center;min-height:44px;margin-inline:21px;padding:12px 0;border-top:1px solid var(--line)}
+  .fold>summary b{font-size:15px;font-weight:600}
+  .fold>summary small{grid-column:1;font-size:13px;font-weight:400;color:var(--muted)}
+  .fold>summary i{grid-column:2;grid-row:1/span 2;font-size:20px;font-weight:400;color:var(--green)}
+  .fold[open]>summary i{transform:rotate(45deg)}
+  .fold-small>summary{margin-inline:0;border:0;padding:8px 0}
+  .fold-small>summary i{grid-row:1}
+  .fold-small>summary b{font-size:13px;color:var(--green)}
+}
+
+/* A card whose strongest area is still weak (under 5): grey, so it does not read as a strength. */
+.weak-area,.weak-area b,.card-dense .cd-areas .weak-area :is(span,b){color:var(--muted)}

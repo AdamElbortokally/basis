@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { supportOf, upgrade } from "../lib/insights.ts";
+import { securityOnly, supportOf, upgrade } from "../lib/insights.ts";
 import { useCurrency } from "../lib/currency.ts";
 import { arrow, href, msg, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { fullName } from "../lib/names.ts";
 import { usdIn } from "../lib/prices.ts";
 import type { PhoneData } from "../lib/types.ts";
+import { PhoneOptions } from "./PhoneOptions.tsx";
 
 const VERDICT = { gain: msg("Better"), loss: msg("Worse"), same: msg("About the same"), unknown: msg("Not enough evidence") } as const;
 
@@ -47,6 +48,7 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
     }
   };
 
+  const menu = options.map((p) => ({ slug: p.identity.slug, name: fullName(p), brand: p.identity.brand }));
   const a = options.find((p) => p.identity.slug === from);
   const b = options.find((p) => p.identity.slug === to);
   const r = a && b && a !== b ? upgrade(a, b, locale) : null;
@@ -60,11 +62,7 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
         <label>
           {t(locale, "The phone you have")}
           <select value={from} onChange={(e) => choose(e.target.value, to)}>
-            {options.map((p) => (
-              <option key={p.identity.slug} value={p.identity.slug}>
-                {fullName(p)}
-              </option>
-            ))}
+            <PhoneOptions phones={menu} />
           </select>
         </label>
         <button type="button" className="vs swap" onClick={() => choose(to, from)} aria-label={t(locale, "Swap the two phones")} title={t(locale, "Swap")}>
@@ -73,11 +71,7 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
         <label>
           {t(locale, "The phone you're considering")}
           <select value={to} onChange={(e) => choose(from, e.target.value)}>
-            {options.map((p) => (
-              <option key={p.identity.slug} value={p.identity.slug}>
-                {fullName(p)}
-              </option>
-            ))}
+            <PhoneOptions phones={menu} />
           </select>
         </label>
       </div>
@@ -152,11 +146,15 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
             <b>{t(locale, "Updates:")}</b>{" "}
             {sa
               ? t(locale, "Basis estimates the {phone} gets both OS and security updates until about {date}", { phone: a.identity.model, date: sa.until })
-              : t(locale, "the {phone} has no written update promise on Basis", { phone: a.identity.model })}
+              : securityOnly(a)
+                ? t(locale, "the maker of the {phone} promises security updates, but no number of system upgrades", { phone: a.identity.model })
+                : t(locale, "the {phone} has no written update promise on Basis", { phone: a.identity.model })}
             {locale === "ar" ? "؛ " : "; "}
             {sb
               ? t(locale, "the {phone} until about {date}", { phone: b.identity.model, date: sb.until })
-              : t(locale, "the {phone} has no written update promise on Basis", { phone: b.identity.model })}
+              : securityOnly(b)
+                ? t(locale, "the maker of the {phone} promises security updates, but no number of system upgrades", { phone: b.identity.model })
+                : t(locale, "the {phone} has no written update promise on Basis", { phone: b.identity.model })}
             .
           </p>
           <p className="fine-print">

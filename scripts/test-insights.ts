@@ -168,3 +168,17 @@ console.log("✓ evidence ledger: unlock maths only counts phones still missing 
   assert.deepEqual(newSince([{ slug: "no-such-phone", seen: null, since: "2000-01-01" }], file), []);
   console.log("✓ follow a phone: only changes after the last one seen");
 }
+
+// 9. A maker that promises only security updates is told apart from one that promises nothing, the same in both languages.
+{
+  const { securityOnly } = await import("../lib/insights.ts");
+  const { localizePhone } = await import("../lib/localize.ts");
+  let n = 0;
+  for (const p of phones) {
+    const en = securityOnly(p);
+    assert.equal(securityOnly(localizePhone(p, "ar")), en, `${p.identity.slug}: security-only promise reads the same in Arabic`);
+    if (en) { n++; assert.equal(supportOf(p), null, `${p.identity.slug}: a security-only promise gives no support date`); }
+  }
+  assert.ok(n > 0, "some phones have a security-only promise");
+  console.log(`✓ security-only update promises: ${n} phones, same in both languages`);
+}
