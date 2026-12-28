@@ -14,6 +14,8 @@ Rules of the project live in `CLAUDE.md` and `docs/`; this file is only status, 
 **On the branch `poco-f9-2026-12-28`, waiting for Adam.**
 - New phones: POCO F9 Pro and F9 Ultra (on sale since 1 September 2026). Official figures and Notebookcheck's tests were each read by two agents. Their overall score is provisional until a main sensor size, camera test or battery test exists.
 - Galaxy S25 FE: US launch price $649.99, from Samsung's US release, read by two agents.
+- New phones: OPPO Reno17 F (Indonesia) and vivo V80 FE (India), both on sale since 23 December 2026. Brand pages read by two agents. No independent tests yet. The V80 FE's eSIM is pending because two vivo pages disagree.
+- `npm run qa:pages` now fails when a page does not load. Before, it printed "ok" for Chrome's own error page.
 
 **Decisions for Adam (each moves other phones' scores).**
 - Raise the top of the graphics scale above 8,500, so the Motorola Signature 27 (8,520) can be scored?

@@ -278,4 +278,6 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"evidence","date":"2026-12-28","phone":"galaxy-s25-fe","name":"Samsung Galaxy S25 FE","factors":[{"key":"launch-price-usd","from":null,"to":649.99}],"scores":[]},
   {"type":"added","date":"2026-12-28","phone":"poco-f9-pro","name":"Xiaomi POCO F9 Pro","scores":[{"field":"video","from":null,"to":6.4},{"field":"gaming","from":null,"to":6.4},{"field":"productivity","from":null,"to":5.9},{"field":"travel","from":null,"to":7.9},{"field":"coverage","from":0,"to":64}]},
   {"type":"added","date":"2026-12-28","phone":"poco-f9-ultra","name":"Xiaomi POCO F9 Ultra","scores":[{"field":"video","from":null,"to":6.4},{"field":"gaming","from":null,"to":7.5},{"field":"productivity","from":null,"to":6.4},{"field":"travel","from":null,"to":7.9},{"field":"coverage","from":0,"to":64}]},
+  {"type":"added","date":"2026-12-28","phone":"oppo-reno17-f","name":"OPPO Reno17 F","scores":[{"field":"video","from":null,"to":2.7},{"field":"productivity","from":null,"to":3.3},{"field":"travel","from":null,"to":4},{"field":"coverage","from":0,"to":46}]},
+  {"type":"added","date":"2026-12-28","phone":"vivo-v80-fe","name":"vivo V80 FE","scores":[{"field":"photography","from":null,"to":4.1},{"field":"productivity","from":null,"to":3.3},{"field":"coverage","from":0,"to":46}]},
 ];

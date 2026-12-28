@@ -75,6 +75,8 @@ import { text as pixel10 } from "./pixel-10.ts";
 import { text as redmi15c } from "./redmi-15c.ts";
 import { text as vivoX500ProMax } from "./vivo-x500-pro-max.ts";
 import { text as vivoV80 } from "./vivo-v80.ts";
+import { text as vivoV80Fe } from "./vivo-v80-fe.ts";
+import { text as oppoReno17F } from "./oppo-reno17-f.ts";
 import { text as vivoX500 } from "./vivo-x500.ts";
 import { text as realme16Pro } from "./realme-16-pro.ts";
 import { text as vivoV80Lite } from "./vivo-v80-lite.ts";
@@ -183,6 +185,8 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "honor-magic8-pro": honorMagic8Pro,
   "vivo-x500-pro-max": vivoX500ProMax,
   "vivo-v80": vivoV80,
+  "vivo-v80-fe": vivoV80Fe,
+  "oppo-reno17-f": oppoReno17F,
   "vivo-x500": vivoX500,
   "realme-16-pro": realme16Pro,
   "vivo-v80-lite": vivoV80Lite,
