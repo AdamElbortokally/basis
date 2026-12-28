@@ -12,3 +12,8 @@
 /* Reason-line dots: theme tokens instead of fixed hex, so Paper, Dark and Navy each use their own green and amber. */
 .need-reasons li.tone-good::before{background:var(--green)}
 .need-reasons li.tone-ok::before{background:var(--amber)}
+
+/* Find my phone: the question box is first in the page, then the formula. Wide screens show them side by side with
+   the formula at the start edge; on phones they stack in page order, so the box is what a visitor meets first. */
+@media(min-width:761px){.matcher-intro{grid-column:1;grid-row:1}.matcher-panel{grid-column:2;grid-row:1}}
+@media(max-width:760px){.matcher-panel{margin-top:0}.matcher-intro{margin-top:35px}}

@@ -2,6 +2,9 @@
 // Every other pair still works live on /compare/. Keep this list curated (successors, same-price rivals,
 // pairs buyers in Egypt and Saudi Arabia weigh up): pre-building every pair grows with the square of the
 // phone count. Order within a pair doesn't matter; the URL sorts the slugs. Checked by scripts/validate.ts.
+/** What /compare/ opens on: two phones sold in Egypt and Saudi Arabia, with a clear answer to nearly every question. */
+export const START_PAIR: [string, string] = ["galaxy-s26", "xiaomi-17t"];
+
 export const FEATURED_PAIRS: [string, string][] = [
   // Successors: is the new one worth it?
   ["galaxy-s25-ultra", "galaxy-s26-ultra"],

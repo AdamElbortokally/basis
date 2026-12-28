@@ -25,6 +25,10 @@ export function FindMyPhoneView({ locale }: { locale: Locale }) {
       </section>
       <section className="matcher" aria-labelledby="matcher-title">
         <div className="matcher-inner section-shell">
+          {/* The question comes first in the page order, so on a phone it is not below the formula. Wide screens keep the formula on the start side (app/matcher.css). */}
+          <div className="matcher-panel" id="describe">
+            <MatcherLoader />
+          </div>
           <div className="matcher-intro">
             <h2 id="matcher-title">{t(locale, "The formula")}</h2>
             {/* The formula is a sentence in the page language: in Arabic its words, brackets and symbols read right to left.
@@ -44,9 +48,6 @@ export function FindMyPhoneView({ locale }: { locale: Locale }) {
                 {t(locale, "How the scores are built")} <span>{arrow(locale)}</span>
               </a>
             </p>
-          </div>
-          <div className="matcher-panel" id="describe">
-            <MatcherLoader />
           </div>
         </div>
       </section>

@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { phones } from "../data/phones/index.ts";
-import { FEATURED_PAIRS } from "../data/featured-pairs.ts";
+import { FEATURED_PAIRS, START_PAIR } from "../data/featured-pairs.ts";
 import { explainers, explainerTexts } from "../data/explainers.ts";
 import { glossary, glossaryById } from "../data/glossary.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
@@ -353,6 +353,7 @@ for (const p of phones) {
 {
   const slugs = new Set(phones.map((p) => p.identity.slug));
   const seen = new Set<string>();
+  for (const s of START_PAIR) if (!slugs.has(s)) err("featured-pairs", `unknown starting phone ${s}`);
   for (const [a, b] of FEATURED_PAIRS) {
     for (const s of [a, b]) if (!slugs.has(s)) err("featured-pairs", `unknown phone ${s}`);
     if (a === b) err("featured-pairs", `${a} paired with itself`);
