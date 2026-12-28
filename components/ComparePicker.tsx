@@ -2,8 +2,7 @@
 
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
-
-type Option = { slug: string; name: string };
+import { PhoneOptions, type PhoneOption } from "./PhoneOptions.tsx";
 
 /** Two phone selects for the live comparison. */
 export function PhoneSelects({
@@ -12,7 +11,7 @@ export function PhoneSelects({
   b,
   onChange,
 }: {
-  options: Option[];
+  options: PhoneOption[];
   a: string;
   b: string;
   onChange: (a: string, b: string) => void;
@@ -23,11 +22,7 @@ export function PhoneSelects({
       <label>
         {t(locale, "First phone")}
         <select value={a} onChange={(e) => onChange(e.target.value, b)}>
-          {options.map((o) => (
-            <option key={o.slug} value={o.slug}>
-              {o.name}
-            </option>
-          ))}
+          <PhoneOptions phones={options} />
         </select>
       </label>
       <button
@@ -42,11 +37,7 @@ export function PhoneSelects({
       <label>
         {t(locale, "Second phone")}
         <select value={b} onChange={(e) => onChange(a, e.target.value)}>
-          {options.map((o) => (
-            <option key={o.slug} value={o.slug}>
-              {o.name}
-            </option>
-          ))}
+          <PhoneOptions phones={options} />
         </select>
       </label>
     </>
