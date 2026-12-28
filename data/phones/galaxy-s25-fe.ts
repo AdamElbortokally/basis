@@ -14,11 +14,11 @@ const phone: PhoneData = {
     weight: "190 g",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
+    launchPriceUSD: 649.99,
+    display: "From $649.99 at US launch",
     note:
-      "Basis has not yet opened an official Samsung page giving the US launch price, so it is left pending. Samsung Saudi Arabia and Samsung Egypt list the 8GB/512GB version (checked December 2026). It has since been succeeded by the Galaxy S26 FE.",
-    sourceId: "samsung-sa",
+      "Samsung's US launch release says it was available from 4 September 2025, starting at $649.99. Samsung Saudi Arabia and Samsung Egypt list the 8GB/512GB version (checked December 2026). It has since been succeeded by the Galaxy S26 FE.",
+    sourceId: "samsung-us-newsroom",
   },
   regional: {
     us: {
@@ -77,6 +77,15 @@ const phone: PhoneData = {
       accessed: "2026-12",
       status: "verified",
       note: "Launch release with specification table: Memory & Storage 8 + 128GB, 8 + 256GB, 8 + 512GB (options vary by country); seven generations of OS upgrades and seven years of security updates from the global launch date.",
+    },
+    {
+      id: "samsung-us-newsroom",
+      name: "Samsung US Newsroom — Meet Samsung Galaxy S25 FE",
+      publisher: "Samsung",
+      url: "https://news.samsung.com/us/meet-samsung-galaxy-s25-fe-gateway-galaxy-ai-flagship-essentials/",
+      accessed: "2026-12",
+      status: "verified",
+      note: "US launch release: \"available today, September 4, starting at $649.99\". Opened 2026-12-28.",
     },
     {
       id: "dxomark",
@@ -333,13 +342,12 @@ const phone: PhoneData = {
       note: "Samsung's Saudi page lists no satellite feature.",
     },
     "launch-price-usd": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis has not yet opened an official Samsung page with the US launch price.",
+      value: "$649.99 (starting price)",
+      measure: 649.99,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "samsung-us-newsroom",
+      date: "2025-09-04",
     },
   },
   useCases: {

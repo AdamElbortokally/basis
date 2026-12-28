@@ -67,6 +67,8 @@ import p_pixel_11_pro_xl from "./pixel-11-pro-xl.ts";
 import p_pixel_11_pro from "./pixel-11-pro.ts";
 import p_pixel_11 from "./pixel-11.ts";
 import p_poco_c95_pro from "./poco-c95-pro.ts";
+import p_poco_f9_pro from "./poco-f9-pro.ts";
+import p_poco_f9_ultra from "./poco-f9-ultra.ts";
 import p_poco_m8_5g from "./poco-m8-5g.ts";
 import p_poco_m8_pro_5g from "./poco-m8-pro-5g.ts";
 import p_poco_m8s_5g from "./poco-m8s-5g.ts";
@@ -173,6 +175,8 @@ export const phones: PhoneData[] = [
   p_pixel_11_pro,
   p_pixel_11,
   p_poco_c95_pro,
+  p_poco_f9_pro,
+  p_poco_f9_ultra,
   p_poco_m8_5g,
   p_poco_m8_pro_5g,
   p_poco_m8s_5g,
