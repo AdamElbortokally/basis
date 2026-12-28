@@ -75,6 +75,8 @@ import { text as pixel10 } from "./pixel-10.ts";
 import { text as redmi15c } from "./redmi-15c.ts";
 import { text as vivoX500ProMax } from "./vivo-x500-pro-max.ts";
 import { text as vivoV80 } from "./vivo-v80.ts";
+import { text as vivoV80Fe } from "./vivo-v80-fe.ts";
+import { text as oppoReno17F } from "./oppo-reno17-f.ts";
 import { text as vivoX500 } from "./vivo-x500.ts";
 import { text as realme16Pro } from "./realme-16-pro.ts";
 import { text as vivoV80Lite } from "./vivo-v80-lite.ts";
@@ -94,6 +96,8 @@ import { text as galaxyS25 } from "./galaxy-s25.ts";
 import { text as galaxyS25Edge } from "./galaxy-s25-edge.ts";
 import { text as galaxyZFold7 } from "./galaxy-z-fold7.ts";
 import { text as pocoX8Pro } from "./poco-x8-pro.ts";
+import { text as pocoF9Pro } from "./poco-f9-pro.ts";
+import { text as pocoF9Ultra } from "./poco-f9-ultra.ts";
 import { text as pocoM85g } from "./poco-m8-5g.ts";
 import { text as pocoX8 } from "./poco-x8.ts";
 import { text as redmiNote17Pro5g } from "./redmi-note-17-pro-5g.ts";
@@ -181,6 +185,8 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "honor-magic8-pro": honorMagic8Pro,
   "vivo-x500-pro-max": vivoX500ProMax,
   "vivo-v80": vivoV80,
+  "vivo-v80-fe": vivoV80Fe,
+  "oppo-reno17-f": oppoReno17F,
   "vivo-x500": vivoX500,
   "realme-16-pro": realme16Pro,
   "vivo-v80-lite": vivoV80Lite,
@@ -200,6 +206,8 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-s25-edge": galaxyS25Edge,
   "galaxy-z-fold7": galaxyZFold7,
   "poco-x8-pro": pocoX8Pro,
+  "poco-f9-pro": pocoF9Pro,
+  "poco-f9-ultra": pocoF9Ultra,
   "poco-m8-5g": pocoM85g,
   "poco-x8": pocoX8,
   "redmi-note-17-pro-5g": redmiNote17Pro5g,

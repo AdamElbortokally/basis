@@ -15,12 +15,13 @@ import { ThreeWayView } from "./ThreeWayView.tsx";
  * The choice is kept in the address (?a=…&b=…, plus &c=… for a third phone) so it can be shared or bookmarked.
  * Every phone in the registry is available automatically — nothing to pre-build.
  */
-export function LiveCompare({ phones }: { phones: PhoneData[] }) {
+export function LiveCompare({ phones, start }: { phones: PhoneData[]; start: [string, string] }) {
   ensureMarket(phones);
   const locale = useLocale();
   const options = phones.map((p) => ({ slug: p.identity.slug, name: p.identity.model }));
-  const [a, setA] = useState(options[0]?.slug ?? "");
-  const [b, setB] = useState(options[1]?.slug ?? "");
+  // The newest phones are the least tested, so opening on them answered nothing. `start` is a pair with clear answers.
+  const [a, setA] = useState(start[0]);
+  const [b, setB] = useState(start[1]);
   // The optional third phone: "" when only two are being compared.
   const [c, setC] = useState("");
 
@@ -35,8 +36,8 @@ export function LiveCompare({ phones }: { phones: PhoneData[] }) {
     const known = (s: string | null): s is string => !!s && options.some((o) => o.slug === s);
     if (known(qa)) setA(qa);
     if (known(qb)) setB(qb);
-    // Only one phone given (e.g. "compare with any phone" from a phone page): pair it with the first other phone.
-    else if (known(qa)) setB(options.find((o) => o.slug !== qa && o.slug !== qc)?.slug ?? "");
+    // Only one phone given (e.g. "compare with any phone" from a phone page): pair it with a starting phone.
+    else if (known(qa)) setB([...start, ...options.map((o) => o.slug)].find((s) => s !== qa && s !== qc) ?? "");
     if (known(qc)) setC(qc);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

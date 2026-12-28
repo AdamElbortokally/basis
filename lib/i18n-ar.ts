@@ -1558,6 +1558,8 @@ const CORE: Record<string, string> = {
   "Each line is worked out from the same scores as the comparison page it links to. Any other pair works on the live comparison page.": "كل سطر محسوب من الدرجات نفسها التي تعتمد عليها صفحة المقارنة المرتبطة به. وأي ثنائي آخر يعمل في صفحة المقارنة المباشرة.",
   "Compare any two phones": "قارن بين أي هاتفين",
   "See all pre-built comparisons": "شاهد كل المقارنات الجاهزة",
+  "On record: {text}.": "المسجَّل: {text}.",
+  "Basis gives a date only when the maker promises both OS and security updates in writing.": "لا يعطي Basis تاريخًا إلا عندما تتعهد الشركة كتابيًا بتحديثات النظام والأمان معًا.",
   "{brand} has no written update period for this phone on the pages Basis read, so Basis can't say how long it will be supported.": "لا تذكر {brand} مدة تحديثات مكتوبة لهذا الهاتف في الصفحات التي قرأها Basis، لذا لا يستطيع Basis أن يقول كم سيستمر دعمه.",
   "{b} A fixed rubric turns a sourced value into a 0–10 rating. The same rubric applies to every phone, so a rating means the same thing everywhere.": "{b} يحوّل معيار ثابت القيمة الموثقة المصدر إلى تقييم من 0 إلى 10. وينطبق المعيار نفسه على كل هاتف، فيعني التقييم الشيء نفسه في كل مكان.",
   "{b} Category score = Σ(weight × rating) ÷ Σ(weights of evidenced factors).": "{b} درجة المجال = Σ(الوزن × التقييم) ÷ Σ(أوزان العوامل المدعومة بالأدلة).",

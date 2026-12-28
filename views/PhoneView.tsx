@@ -88,6 +88,8 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
   // Only phones in the top of a computed /best/ ranking (full-market scale), never a claim typed by hand.
   const ranks = ranksOf(base.identity.slug).slice(0, 4);
   const support = supportOf(p, locale);
+  // A maker that dates only its security updates is not "no written period": show what it does promise.
+  const securityOnly = !support && /security (updates|support)/.test(base.factors["software-support-years"]?.value ?? "") ? p.factors["software-support-years"]?.value : null;
   const savings = sameForLess(base, phones);
   const waiting = pendingTests(base);
   const change = latestChange(p.identity.slug);
@@ -485,6 +487,11 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                       ) : null}
                     </p>
                   </>
+                ) : securityOnly ? (
+                  <p>
+                    {T("On record: {text}.", { text: securityOnly })}{" "}
+                    {T("Basis gives a date only when the maker promises both OS and security updates in writing.")}
+                  </p>
                 ) : (
                   <p>
                     {T("{brand} has no written update period for this phone on the pages Basis read, so Basis can't say how long it will be supported.", {

@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.7 بوصة",
   "190 g":
     "190 غ",
-  "Price varies by market":
-    "يختلف السعر حسب السوق",
-  "Basis has not yet opened an official Samsung page giving the US launch price, so it is left pending. Samsung Saudi Arabia and Samsung Egypt list the 8GB/512GB version (checked December 2026). It has since been succeeded by the Galaxy S26 FE.":
-    "لم يفتح Basis بعد صفحة رسمية من Samsung تذكر سعر الإطلاق الأمريكي، لذا يبقى معلّقًا. ويذكر موقعا Samsung السعودية وSamsung مصر نسخة 8GB/512GB (تم التحقق في ديسمبر 2026). وقد خلفه منذ ذلك الحين Galaxy S26 FE.",
+  "From $649.99 at US launch":
+    "من $649.99 عند الإطلاق الأمريكي",
+  "Samsung's US launch release says it was available from 4 September 2025, starting at $649.99. Samsung Saudi Arabia and Samsung Egypt list the 8GB/512GB version (checked December 2026). It has since been succeeded by the Galaxy S26 FE.":
+    "يذكر بيان الإطلاق الأمريكي من Samsung أنه توفر من 4 سبتمبر 2025 بسعر يبدأ من $649.99. ويذكر موقعا Samsung السعودية وSamsung مصر نسخة 8GB/512GB (تم التحقق في ديسمبر 2026). وقد خلفه منذ ذلك الحين Galaxy S26 FE.",
   "Not confirmed by Basis sources — check the carrier's compatibility page.":
     "غير مؤكد في مصادر Basis — تحقّق من صفحة التوافق لدى شركة الاتصالات.",
   "Not confirmed by Basis sources — check local listing.":
@@ -116,8 +116,8 @@ export const text: PhoneTextAr = {
     "غير مؤكد لهذا الطراز",
   "Samsung's Saudi page lists no satellite feature.":
     "لا تذكر صفحة Samsung السعودية أي ميزة أقمار صناعية.",
-  "Basis has not yet opened an official Samsung page with the US launch price.":
-    "لم يفتح Basis بعد صفحة رسمية من Samsung تذكر سعر الإطلاق الأمريكي.",
+  "$649.99 (starting price)":
+    "$649.99 (سعر البداية)",
   "A flagship-style trio: 50MP main, 12MP ultra-wide and a 3× telephoto.":
     "ثلاثية بأسلوب الهواتف الرائدة: رئيسية 50MP وفائقة الاتساع 12MP وتقريب 3×.",
   "The telephoto is only 8MP, and DXOMARK scored the camera 118, well below current flagships.":

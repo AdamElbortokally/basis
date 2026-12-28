@@ -5,6 +5,29 @@ Rules of the project live in `CLAUDE.md` and `docs/`; this file is only status, 
 
 ---
 
+## 28 December 2026: labelled figures live, POCO F9 series added
+
+**Live since 28 December (pull request 112).** 71 newly proven facts, and 104 figures on 66 phones that Basis has not verified.
+- The unverified figures are in `data/reported.ts`. A phone page shows them beside "Data pending" with the site's name, a link and the words "not verified". They never reach a score, a ranking, a comparison or `/data/phones.json`; `npm run test:reported` and `check:out` fail if they do.
+- When a figure gets real evidence, delete its line there. Never add one the maker's own page contradicts (two were removed for that: vivo V70 FE and realme 16 Pro+ update years).
+
+**Also launched on 28 December, approved by Adam (branch `beginner-fixes-2026-12-28`).**
+- New phones: POCO F9 Pro and F9 Ultra (on sale since 1 September 2026). Official figures and Notebookcheck's tests were each read by two agents. Their overall score is provisional until a main sensor size, camera test or battery test exists.
+- Galaxy S25 FE: US launch price $649.99, from Samsung's US release, read by two agents.
+- New phones: OPPO Reno17 F (Indonesia) and vivo V80 FE (India), both on sale since 23 December 2026. Brand pages read by two agents. No independent tests yet. The V80 FE's eSIM is pending because two vivo pages disagree.
+- Find my phone puts the question before the formula on phones. Compare opens on Galaxy S26 and Xiaomi 17T (`START_PAIR` in `data/featured-pairs.ts`).
+- `npm run qa:pages` now fails when a page does not load. Before, it printed "ok" for Chrome's own error page.
+
+**Decisions for Adam (each moves other phones' scores).**
+- Raise the top of the graphics scale above 8,500, so the Motorola Signature 27 (8,520) can be scored?
+- Raise the top of the brightness scale above 4,500 nits, so the POCO F9 Pro and F9 Ultra (4,500) and the vivo X500 Pro Max (5,000) can be scored?
+
+**Sites that refuse automated visits. Leave them alone.**
+- GSMArena sent our browser to a paid gate for robots on 28 December (HTTP 402). Before that it asked us to slow down.
+- Notebookcheck opens. Its reviews show Geekbench 7 first; Basis scores Geekbench 6, further down the same page. Do not mix them up.
+
+---
+
 ## Run 2026-11-20: orchestrated review and build (integration branch `orchestra-2026-11-20`)
 
 ### State of Basis (verified 20 Nov 2026 from the code, a full build and the live site)

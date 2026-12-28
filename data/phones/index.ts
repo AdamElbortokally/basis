@@ -57,6 +57,7 @@ import p_oppo_reno14_pro from "./oppo-reno14-pro.ts";
 import p_oppo_reno14 from "./oppo-reno14.ts";
 import p_oppo_reno16_pro from "./oppo-reno16-pro.ts";
 import p_oppo_reno16 from "./oppo-reno16.ts";
+import p_oppo_reno17_f from "./oppo-reno17-f.ts";
 import p_oppo_reno17 from "./oppo-reno17.ts";
 import p_pixel_10_pro_xl from "./pixel-10-pro-xl.ts";
 import p_pixel_10_pro from "./pixel-10-pro.ts";
@@ -67,6 +68,8 @@ import p_pixel_11_pro_xl from "./pixel-11-pro-xl.ts";
 import p_pixel_11_pro from "./pixel-11-pro.ts";
 import p_pixel_11 from "./pixel-11.ts";
 import p_poco_c95_pro from "./poco-c95-pro.ts";
+import p_poco_f9_pro from "./poco-f9-pro.ts";
+import p_poco_f9_ultra from "./poco-f9-ultra.ts";
 import p_poco_m8_5g from "./poco-m8-5g.ts";
 import p_poco_m8_pro_5g from "./poco-m8-pro-5g.ts";
 import p_poco_m8s_5g from "./poco-m8s-5g.ts";
@@ -92,6 +95,7 @@ import p_tecno_spark_50_5g from "./tecno-spark-50-5g.ts";
 import p_tecno_spark_50 from "./tecno-spark-50.ts";
 import p_vivo_v70_fe from "./vivo-v70-fe.ts";
 import p_vivo_v70 from "./vivo-v70.ts";
+import p_vivo_v80_fe from "./vivo-v80-fe.ts";
 import p_vivo_v80_lite from "./vivo-v80-lite.ts";
 import p_vivo_v80 from "./vivo-v80.ts";
 import p_vivo_x300_fe from "./vivo-x300-fe.ts";
@@ -163,6 +167,7 @@ export const phones: PhoneData[] = [
   p_oppo_reno14,
   p_oppo_reno16_pro,
   p_oppo_reno16,
+  p_oppo_reno17_f,
   p_oppo_reno17,
   p_pixel_10_pro_xl,
   p_pixel_10_pro,
@@ -173,6 +178,8 @@ export const phones: PhoneData[] = [
   p_pixel_11_pro,
   p_pixel_11,
   p_poco_c95_pro,
+  p_poco_f9_pro,
+  p_poco_f9_ultra,
   p_poco_m8_5g,
   p_poco_m8_pro_5g,
   p_poco_m8s_5g,
@@ -198,6 +205,7 @@ export const phones: PhoneData[] = [
   p_tecno_spark_50,
   p_vivo_v70_fe,
   p_vivo_v70,
+  p_vivo_v80_fe,
   p_vivo_v80_lite,
   p_vivo_v80,
   p_vivo_x300_fe,
