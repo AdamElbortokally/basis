@@ -84,7 +84,7 @@ html.nf-ar .nf-to-ar{display:none}
    Computers keep the full page: a fold there shows its content whether or not it is open, and has no row. */
 .fold{border:0}
 .fold>summary i{font-style:normal}
-.area-answers,.fold-title{display:none}
+.area-answers,.area-facts,.fold-title{display:none}
 .overall-text{font-size:13px;color:var(--muted)}
 /* The reference rule turns every plus inside an open <details>, closed ones included. */
 .fold[open] details:not([open])>summary span{transform:none}
@@ -117,8 +117,11 @@ html.nf-ar .nf-to-ar{display:none}
   .area-answers b{font-size:15px;font-weight:600;align-self:center}
   .area-answers strong{font:500 22px/1.2 var(--serif);letter-spacing:-.5px}
   .area-answers small{grid-column:1/-1;font-size:13px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
-  .area-answers em{font-style:normal;font-weight:600;color:var(--green)}
-  .area-answers .aa-hurts em{color:var(--warn)}
+  .area-answers .aa-line{font-size:14px;color:var(--ink)}
+  .area-facts{display:block;margin:0 0 24px;font-size:14px;overflow-wrap:anywhere}
+  .area-facts p{margin:0 0 8px}
+  .area-facts b{color:var(--green)}
+  .area-facts .aa-hurts b{color:var(--warn)}
   .aa-mark{white-space:nowrap;font-variant-numeric:tabular-nums}
   .aa-bar{grid-column:1/-1;height:4px;margin:6px 0 8px;background:var(--track)}
   .aa-bar i{display:block;height:100%;background:var(--green)}

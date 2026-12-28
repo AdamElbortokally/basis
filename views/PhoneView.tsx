@@ -13,7 +13,7 @@ import { ShareButton } from "../components/ShareButton.tsx";
 import { ShortlistButton } from "../components/ShortlistButton.tsx";
 import { Price } from "../components/Price.tsx";
 import { CalcPanel, EvidenceTable, ScoreGrid, ScoreNumber } from "../components/Scores.tsx";
-import { AreaAnswers } from "../components/AreaAnswers.tsx";
+import { AreaAnswers, AreaFacts } from "../components/AreaAnswers.tsx";
 import { Fold } from "../components/Fold.tsx";
 import { FoldLinks } from "../components/FoldLinks.tsx";
 import { TermText } from "../components/Term.tsx";
@@ -615,6 +615,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                 <p className="lead">
                   <TermText text={u.summary} locale={locale} />
                 </p>
+                <AreaFacts group={g} locale={locale} />
                 <div className="detail-grid">
                   <div>
                     <p className="detail-label">{T("What it can actually do")}</p>
