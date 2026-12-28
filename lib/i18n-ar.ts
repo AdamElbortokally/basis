@@ -1509,6 +1509,7 @@ const CORE: Record<string, string> = {
   "tested battery life and charging": "عمر البطارية المُختبر والشحن",
   "the address on the contact page": "العنوان الموجود في صفحة التواصل",
   "the {phone} ({ev})": "{phone} ({ev})",
+  "the maker of the {phone} promises security updates, but no number of system upgrades": "الشركة المصنّعة لـ {phone} تعد بتحديثات أمان دون عدد لترقيات النظام",
   "the {phone} has no written update promise on Basis": "لا يوجد لـ {phone} وعد تحديثات مكتوب على Basis",
   "Basis estimates the {phone} gets both OS and security updates until about {date}": "يقدّر Basis أن {phone} يحصل على تحديثات النظام والأمان معًا حتى {date} تقريبًا",
   "the {phone} scores {a} vs {b} and launched {saving} cheaper.": "يحصل {phone} على {a} مقابل {b} وطُرح أرخص بمقدار {saving}.",

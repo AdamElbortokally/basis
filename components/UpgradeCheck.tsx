@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { supportOf, upgrade } from "../lib/insights.ts";
+import { securityOnly, supportOf, upgrade } from "../lib/insights.ts";
 import { useCurrency } from "../lib/currency.ts";
 import { arrow, href, msg, t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
@@ -152,11 +152,15 @@ export function UpgradeCheck({ phones }: { phones: PhoneData[] }) {
             <b>{t(locale, "Updates:")}</b>{" "}
             {sa
               ? t(locale, "Basis estimates the {phone} gets both OS and security updates until about {date}", { phone: a.identity.model, date: sa.until })
-              : t(locale, "the {phone} has no written update promise on Basis", { phone: a.identity.model })}
+              : securityOnly(a)
+                ? t(locale, "the maker of the {phone} promises security updates, but no number of system upgrades", { phone: a.identity.model })
+                : t(locale, "the {phone} has no written update promise on Basis", { phone: a.identity.model })}
             {locale === "ar" ? "؛ " : "; "}
             {sb
               ? t(locale, "the {phone} until about {date}", { phone: b.identity.model, date: sb.until })
-              : t(locale, "the {phone} has no written update promise on Basis", { phone: b.identity.model })}
+              : securityOnly(b)
+                ? t(locale, "the maker of the {phone} promises security updates, but no number of system upgrades", { phone: b.identity.model })
+                : t(locale, "the {phone} has no written update promise on Basis", { phone: b.identity.model })}
             .
           </p>
           <p className="fine-print">

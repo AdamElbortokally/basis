@@ -162,9 +162,15 @@ export function AnswerCard({
           {/* The phone page's labelled second line: how it ranks among phones at its price. The fit above stays whole-market. */}
           {text.atItsPrice ? <p className="need-scale need-class">{text.atItsPrice}</p> : null}
           {text.notes.map((n) => (
-            <p key={n.kind} className="need-scale" data-note={n.kind}>
+            <div key={n.kind} className="need-scale" data-note={n.kind}>
               {n.text}
-            </p>
+              {n.more ? (
+                <details className="need-formula">
+                  <summary>{n.more.label}</summary>
+                  <p>{n.more.text}</p>
+                </details>
+              ) : null}
+            </div>
           ))}
           <ul className="need-reasons">
             {text.reasons.map((r) => (

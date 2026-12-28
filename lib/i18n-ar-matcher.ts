@@ -23,7 +23,8 @@ export const AR_MATCHER: Record<string, string> = {
     "لا يتتبع Basis سعرًا في متجر رسمي في {country} لهذا الهاتف، لذا قورنت ميزانيتك {budget} بسعره لدى {store}، {original}، محوَّلًا إلى {usd} (نحو {local} بسعر صرف {asOf}). والأسعار في {country} أعلى في الغالب، فتحقق منها قبل الشراء.",
   "official launch price {launch} in another country, about {local}, over your {budget}": "سعر الإطلاق الرسمي {launch} في بلد آخر، نحو {local}، أعلى من ميزانيتك {budget}",
   "official launch price {launch} in another country, about ${price}, over your ${budget}": "سعر الإطلاق الرسمي {launch} في بلد آخر، نحو ${price}، أعلى من ميزانيتك ${budget}",
-  "Left out because Basis has no price for them: {phones}. Compare their local prices yourself.": "استُبعدت لأن Basis لا يملك سعرًا لها: {phones}. قارن أسعارها المحلية بنفسك.",
+  "Some phones were left out because Basis has no price for them. Compare their local prices yourself.": "استُبعدت بعض الهواتف لأن Basis لا يملك سعرًا لها. قارن أسعارها المحلية بنفسك.",
+  "See which phones ({n})": "عرض أسماء الهواتف ({n})",
   // Left-out reason for a pounds or riyals budget checked against a converted launch price (lib/matcher.ts).
   "US launch price ${price} (about {local}), over your {budget}": "سعر الإطلاق الأمريكي ${price} (نحو {local})، أعلى من ميزانيتك {budget}",
   // A dirham budget: Basis reads no store prices in dirhams (lib/understand.ts).
@@ -43,6 +44,8 @@ export const AR_MATCHER: Record<string, string> = {
   // The best match is never decided by a provisional score (lib/matcher.ts top, lib/explain.ts).
   "{phones} has a higher fit ({fit}%), but part of it rests on a provisional score (under 60% of the evidence), so Basis never names it the best match. It is listed below.":
     "{phones} نسبة ملاءمته أعلى ({fit}%)، لكن جزءًا منها يقوم على درجة مبدئية (أقل من 60% من الأدلة)، لذا لا يسمّيه Basis أبدًا الأنسب. وهو مذكور أدناه.",
+  "{phones} have a higher fit (up to {fit}%), but part of each rests on a provisional score (under 60% of the evidence), so Basis never names them the best match. They are listed below.":
+    "{phones}: نسبة ملاءمتها أعلى (حتى {fit}%)، لكن جزءًا من كل منها يقوم على درجة مبدئية (أقل من 60% من الأدلة)، لذا لا يسمّيها Basis أبدًا الأنسب. وهي مذكورة أدناه.",
   "provisional: {areas} (under 60% of the evidence)": "مبدئية: {areas} (أقل من 60% من الأدلة)",
   "a wish, not a must: not used as a filter (say it is a must to keep only phones rated IP67 or better)": "رغبة لا شرط: لا تُستخدم كشرط (قل إنها ضرورية ليُبقي Basis الهواتف المصنّفة IP67 أو أفضل فقط)",
 };

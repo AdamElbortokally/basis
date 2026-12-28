@@ -8,6 +8,7 @@ import { EvidenceBar } from "./EvidenceBar.tsx";
 import { Badge, Meter } from "./Evidence.tsx";
 import { FactorProof } from "./Proof.tsx";
 import { ReportedLine } from "./Reported.tsx";
+import { LtrValue } from "./Term.tsx";
 import { Tip } from "./Tip.tsx";
 
 export function ScoreNumber({ group, locale, align }: { group: GroupScore; locale: Locale; align?: "left" | "right" }) {
@@ -116,7 +117,7 @@ export function EvidenceTable({ group, locale, slug }: { group: GroupScore; loca
                 </td>
                 <td role="cell" className="num ev-weight" data-label={t(locale, "Weight")}>{f.optional ? "+" : ""}{f.weight}%</td>
                 <td role="cell" className="ev-value">
-                  {e ? e.value : t(locale, "Not entered")}
+                  {e ? <LtrValue text={e.value} locale={locale} /> : t(locale, "Not entered")}
                   {e?.variants?.map((v) => (
                     <span className="variant" key={v.label}>
                       {v.label}: {v.value}
