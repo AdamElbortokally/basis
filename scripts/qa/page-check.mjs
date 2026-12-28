@@ -10,7 +10,7 @@
 //   node scripts/qa/page-check.mjs --base http://localhost:4173 --widths 390,820,1440 --theme light|dark|navy \
 //     [--shots out-dir] [--locale-country EG] [--max-height 3200] [--probe "<js expression>"] /path/ /other/path/ ...
 // Serve a build first, e.g. `npx --yes serve out -l 4173` (pick a free port), or point --base at the live site.
-// Exit code is 1 when any page overflows, logs an error or a request fails (4xx/5xx), else 0.
+// Exit code is 1 when any page does not load, overflows, logs an error or a request fails (4xx/5xx), else 0.
 import { spawn } from "node:child_process";
 import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -96,11 +96,13 @@ for (const path of paths) {
     const h = w < 600 ? 844 : w < 1000 ? 1180 : 900;
     await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: w < 1000 });
     events = [];
-    await send("Page.navigate", { url: base + path });
+    const { errorText } = await send("Page.navigate", { url: base + path });
     for (let i = 0; i < 75 && !events.some((e) => e.method === "Page.loadEventFired"); i++) await sleep(200);
     await sleep(2500);
     const probe = JSON.parse((await send("Runtime.evaluate", { expression: PROBE, returnByValue: true })).result.value);
     const problems = [
+      // Without this a page that never opened (server down, bad address) is Chrome's own error page, which looks "ok".
+      ...(errorText ? [`DID NOT LOAD ${base + path}: ${errorText}`] : []),
       ...events.filter((e) => e.method === "Runtime.exceptionThrown").map((e) => "exception: " + (e.params.exceptionDetails.exception?.description || e.params.exceptionDetails.text || "")),
       ...events.filter((e) => e.method === "Runtime.consoleAPICalled" && e.params.type === "error").map((e) => "console.error: " + e.params.args.map((a) => a.value ?? a.description).join(" ")),
       ...events.filter((e) => e.method === "Network.responseReceived" && e.params.response.status >= 400).map((e) => `HTTP ${e.params.response.status} ${e.params.response.url}`),
@@ -108,7 +110,7 @@ for (const path of paths) {
     const overflow = probe.sw > probe.W + 1;
     if (overflow || problems.length) failures++;
     console.log(
-      `${String(w).padStart(4)} ${theme.padEnd(5)} ${path.padEnd(46)} ${overflow ? `OVERFLOW ${probe.sw}>${probe.W} ${probe.out.join(" | ")}` : "ok"}` +
+      `${String(w).padStart(4)} ${theme.padEnd(5)} ${path.padEnd(46)} ${overflow ? `OVERFLOW ${probe.sw}>${probe.W} ${probe.out.join(" | ")}` : errorText ? "FAILED" : "ok"}` +
         (problems.length ? `  PROBLEMS: ${[...new Set(problems)].join(" || ")}` : "") +
         (probe.theme !== theme ? `  (page theme: ${probe.theme})` : "") +
         (probe.mode ? `  tour=${probe.mode}` : ""),
