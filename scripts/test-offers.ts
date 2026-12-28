@@ -1,6 +1,6 @@
 // Store price readers (lib/offers.ts). Fixtures are minimal hand-written pages, not copies of a store's page.
 import assert from "node:assert/strict";
-import { OFFICIAL_STORE, oppoEgyptPrices, samsungProductPrice, variantPrices } from "../lib/offers.ts";
+import { OFFICIAL_STORE, oppoEgyptPrices, samsungProductPrice, soldOutPrice, variantPrices } from "../lib/offers.ts";
 
 const URL_A27 = "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/";
 
@@ -37,6 +37,19 @@ none(page({ table: { "SM-A276BZKJMEA": { a: "8GB", b: "256GB", c: "12GB" } } }),
 none(page({}).replace(/<input[^>]*>/, ""), "no buying-options table");
 none(page({}), "wrong currency", URL_A27, "SAR");
 none(page({}), "address without a model code", "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g/");
+
+// A sold-out phone whose store no longer states the memory: out of stock, size left empty, never a guess.
+const sold = (...os: { name?: string; price?: number; stock?: string; currency?: string }[]) =>
+  `<script type="application/ld+json">${JSON.stringify(
+    os.map((o) => ({ "@type": "Product", name: o.name ?? "HONOR 600 Pro", offers: { "@type": "Offer", price: o.price ?? 2999, priceCurrency: o.currency ?? "SAR", availability: `https://schema.org/${o.stock ?? "OutOfStock"}` } })),
+  )}</script>`;
+const soldOut = (html: string, match = "HONOR 600 Pro") => soldOutPrice(html, match, "SAR");
+assert.deepEqual(soldOut(sold({}, {})), [{ variant: "", price: 2999, inStock: false }], "two colours, both sold out");
+assert.deepEqual(soldOut(sold({}, { stock: "InStock" })), [], "one colour still in stock: the size is needed");
+assert.deepEqual(soldOut(sold({}, { price: 3299 })), [], "two prices could be two sizes");
+assert.deepEqual(soldOut(sold({}), "HONOR 600"), [], "HONOR 600 must not match HONOR 600 Pro");
+assert.deepEqual(soldOut(sold({ currency: "EGP" })), [], "wrong currency");
+assert.deepEqual(soldOut("<html></html>"), [], "no offers");
 
 // The buy-page reader is unchanged: the model name must be followed by a storage size.
 const buy = `<script type="application/ld+json">${JSON.stringify({

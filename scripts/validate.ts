@@ -423,6 +423,7 @@ for (const p of phones) {
     if (!ownStore(x.slug, x.url)) err("prices", `${x.url} is not an approved official ${brandOf.get(x.slug) ?? ""} store`);
     if (x.currency !== MARKETS[x.market].currency) err("prices", `${x.slug} ${x.market}: currency ${x.currency} does not match the market`);
     if (!(x.price > 0)) err("prices", `${x.slug} ${x.market}: price must be positive`);
+    if (!x.variant && x.inStock) err("prices", `${x.slug} ${x.market}: a price in stock needs its memory size`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(x.checked) || x.checked > today) err("prices", `${x.slug} ${x.market}: bad check date ${x.checked}`);
   }
   for (const [c, r] of Object.entries(FX)) {

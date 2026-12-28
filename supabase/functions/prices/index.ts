@@ -77,7 +77,8 @@ async function record() {
     try {
       const found = await storePrices(s.url, s.match, CURRENCY[s.market], pages);
       if (!found.length) throw new Error(`no ${CURRENCY[s.market]} offers for "${s.match}"`);
-      for (const v of found)
+      // A sold-out phone with no stated memory size (variant "") is not a configuration a history can follow.
+      for (const v of found.filter((x) => x.variant))
         rows.push({ slug: s.slug, market: s.market, store: s.store, url: s.url, variant: v.variant, price: v.price, currency: CURRENCY[s.market], in_stock: v.inStock, checked: today });
       report.push(`${s.slug} ${s.market}: ${found.length} configurations`);
     } catch (e) {

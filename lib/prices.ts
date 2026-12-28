@@ -49,7 +49,7 @@ export interface LocalPrice {
   url: string;
   price: number;
   currency: "EGP" | "SAR";
-  /** e.g. "256 GB | 12 GB" */
+  /** e.g. "256 GB | 12 GB"; empty for a sold-out phone whose store no longer states the memory size. */
   variant: string;
   inStock: boolean;
   /** When this figure was last read from the store (YYYY-MM-DD). */
@@ -267,7 +267,7 @@ export function priceView(p: Pick<PhoneData, "identity" | "pricing">, c: Currenc
   if (local)
     return {
       text: t(locale, "From {price}", { price: money(local.price, c, locale) }),
-      note: `${t(locale, local.store)}, ${local.variant}${local.inStock ? "" : t(locale, ", out of stock")} · ${t(locale, "checked {date}", { date: local.checked })}`,
+      note: `${t(locale, local.store)}${local.variant ? `, ${local.variant}` : ""}${local.inStock ? "" : t(locale, ", out of stock")} · ${t(locale, "checked {date}", { date: local.checked })}`,
       kind: "local",
       href: local.url,
       drop: priceDrop(local),

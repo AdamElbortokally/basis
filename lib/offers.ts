@@ -150,7 +150,7 @@ const clean = (s: string) => s.replace(/&lrm;|&rlm;|\u200e|\u200f/g, "").replace
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export interface VariantPrice {
-  /** e.g. "256 GB | 12 GB" */
+  /** e.g. "256 GB | 12 GB"; empty only for a sold-out phone whose store no longer states the memory (soldOutPrice). */
   variant: string;
   price: number;
   inStock: boolean;
@@ -316,10 +316,21 @@ export function applePrices(html: string, match: string, currency: string): Vari
 }
 
 /**
+ * A phone the store still lists but has sold out, once the store no longer says which memory sizes it had: one
+ * out-of-stock figure with the size left empty, never guessed. Only when every Offer in this currency is named
+ * exactly `match`, all are out of stock and all carry the same price; anything else returns no price.
+ */
+export function soldOutPrice(html: string, match: string, currency: string): VariantPrice[] {
+  const all = offers(html).filter((o) => o.currency === currency);
+  const same = all.every((o) => clean(o.name).toLowerCase() === match.toLowerCase() && !o.inStock && o.price === all[0].price);
+  return all.length && same ? [{ variant: "", price: all[0].price, inStock: false }] : [];
+}
+
+/**
  * HONOR store buy pages (honor.com/sa-en/phones/…/buy/). Price and stock are the page's schema.org
  * Offers, one per colour SKU; the Offer has no memory size, so the SKU's full name ("HONOR 600 Pro
  * 12GB+512GB Black Dual Card") comes from the store's product data service the page itself calls, with
- * the product id the page carries.
+ * the product id the page carries. A sold-out phone can have no SKUs left in that service: see soldOutPrice.
  */
 const HONOR_PRODUCT_API = "https://selfservice-sg.hihonor.com/ccpcmd/services/dispatch/secured/CCPC/EN/eCommerce/queryPrdDisplayDetailInfo/1000";
 async function honorPrices(url: string, html: string, match: string, currency: string, fetchOnce: FetchOnce): Promise<VariantPrice[]> {
@@ -330,6 +341,7 @@ async function honorPrices(url: string, html: string, match: string, currency: s
   const res = obj(JSON.parse(await fetchOnce(api, { json: true })));
   if (String(res.resultCode) !== "0") throw new Error(`HONOR product data: result ${res.resultCode}`);
   const names = new Map(list(obj(res.data).sbomList).map((s) => [String(s.sbomCode), String(s.name ?? "")]));
+  if (!names.size) return soldOutPrice(html, match, currency);
   const found: VariantPrice[] = [];
   for (const o of offers(html)) {
     const variant = o.sku && names.has(o.sku) ? ramStorage(names.get(o.sku)!, match) : null;
