@@ -1668,6 +1668,7 @@ const CORE: Record<string, string> = {
   "{total} sources across {n} phones. “Verified” means the page was opened and the figure confirmed when it was checked. Unavailable sources are kept visible and excluded from scoring.": "{total} مصدرًا عبر {n} هاتفًا. «موثَّق» يعني أن الصفحة فُتحت وتأكد الرقم وقت فحصها. وتبقى المصادر غير المتاحة ظاهرة لكنها مستبعدة من التقييم.",
   "{variant} at {store}": "{variant} لدى {store}",
   "{variant}, out of stock at {store}": "{variant}، غير متوفر لدى {store}",
+  "Out of stock at {store}, which no longer lists a memory size": "غير متوفر لدى {store}، ولم يعد المتجر يذكر سعة الذاكرة",
   "{weight} g is heavier than you want": "{weight} غرامًا أثقل مما تريد",
   "{w}% of the {group} score": "{w}% من درجة {group}",
   "© {year} {name}. Basis is run from {country} and is not affiliated with any phone maker or seller. Phone and brand names belong to their owners.": "© {year} {name}. يُدار Basis من {country} ولا يرتبط بأي شركة مصنّعة للهواتف أو بائع. أسماء الهواتف والعلامات التجارية مملوكة لأصحابها.",

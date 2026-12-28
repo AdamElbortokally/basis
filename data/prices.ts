@@ -680,9 +680,9 @@ export const PRICES: LocalPrice[] = [
     "url": "https://www.honor.com/sa-en/phones/honor-600-pro/buy/",
     "price": 2999,
     "currency": "SAR",
-    "variant": "512 GB | 12 GB",
-    "inStock": true,
-    "checked": "2026-11-24"
+    "variant": "",
+    "inStock": false,
+    "checked": "2026-12-28"
   },
   {
     "slug": "honor-600",

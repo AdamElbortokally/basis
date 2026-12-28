@@ -383,8 +383,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                         })()}
                         {list.length ? (
                           list.map((x) => {
-                            const drop = priceDrop(x);
-                            const verdict = priceVerdict(x);
+                            // No memory size stated (sold out): nothing to compare over time, chart or watch.
+                            const drop = x.variant ? priceDrop(x) : null;
+                            const verdict = x.variant ? priceVerdict(x) : null;
                             return (
                               <div className="local-price" key={`${x.url}|${x.variant}`}>
                                 <span className="value-big">{money(x.price, cur, locale)}</span>
@@ -395,7 +396,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                                   </span>
                                 ) : null}
                                 <small>
-                                  {rich(locale, x.inStock ? "{variant} at {store}" : "{variant}, out of stock at {store}", {
+                                  {rich(locale, x.inStock ? "{variant} at {store}" : x.variant ? "{variant}, out of stock at {store}" : "Out of stock at {store}, which no longer lists a memory size", {
                                     variant: x.variant,
                                     store: (
                                       <a href={x.url} target="_blank" rel="noopener noreferrer">
@@ -405,22 +406,26 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                                   })}{" "}
                                   · {T("checked {date}", { date: formatDate(x.checked, locale) })}
                                 </small>
-                                {verdict.kind === "judged" ? (
+                                {verdict?.kind === "judged" ? (
                                   <small className={`price-verdict${verdict.lowest ? " good" : ""}`}>
                                     {verdict.lowest
                                       ? T("Lowest price at this store in the last {n} days (range {low} to {high}).", { n: VERDICT_DAYS, low: money(verdict.low, cur, locale), high: money(verdict.high, cur, locale) })
                                       : T("{over} above this store's lowest in the last {n} days ({low}).", { over: money(x.price - verdict.low, cur, locale), n: VERDICT_DAYS, low: money(verdict.low, cur, locale) })}
                                   </small>
                                 ) : null}
-                                <PriceChart price={x} locale={locale} />
-                                <WatchPrice price={x} name={p.identity.model} />
+                                {x.variant ? (
+                                  <>
+                                    <PriceChart price={x} locale={locale} />
+                                    <WatchPrice price={x} name={p.identity.model} />
+                                  </>
+                                ) : null}
                               </div>
                             );
                           })
                         ) : null}
                         {(() => {
                           // One note per country while Basis can't judge yet, rather than the same sentence under every option.
-                          const wait = list.map((x) => priceVerdict(x)).find((v) => v.kind === "too-soon");
+                          const wait = list.filter((x) => x.variant).map((x) => priceVerdict(x)).find((v) => v.kind === "too-soon");
                           if (!wait || wait.kind !== "too-soon") return null;
                           return (
                             <small className="price-verdict">
