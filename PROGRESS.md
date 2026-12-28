@@ -11,10 +11,11 @@ Rules of the project live in `CLAUDE.md` and `docs/`; this file is only status, 
 - The unverified figures are in `data/reported.ts`. A phone page shows them beside "Data pending" with the site's name, a link and the words "not verified". They never reach a score, a ranking, a comparison or `/data/phones.json`; `npm run test:reported` and `check:out` fail if they do.
 - When a figure gets real evidence, delete its line there. Never add one the maker's own page contradicts (two were removed for that: vivo V70 FE and realme 16 Pro+ update years).
 
-**On the branch `poco-f9-2026-12-28`, waiting for Adam.**
+**Also launched on 28 December, approved by Adam (branch `beginner-fixes-2026-12-28`).**
 - New phones: POCO F9 Pro and F9 Ultra (on sale since 1 September 2026). Official figures and Notebookcheck's tests were each read by two agents. Their overall score is provisional until a main sensor size, camera test or battery test exists.
 - Galaxy S25 FE: US launch price $649.99, from Samsung's US release, read by two agents.
 - New phones: OPPO Reno17 F (Indonesia) and vivo V80 FE (India), both on sale since 23 December 2026. Brand pages read by two agents. No independent tests yet. The V80 FE's eSIM is pending because two vivo pages disagree.
+- Find my phone puts the question before the formula on phones. Compare opens on Galaxy S26 and Xiaomi 17T (`START_PAIR` in `data/featured-pairs.ts`).
 - `npm run qa:pages` now fails when a page does not load. Before, it printed "ok" for Chrome's own error page.
 
 **Decisions for Adam (each moves other phones' scores).**
