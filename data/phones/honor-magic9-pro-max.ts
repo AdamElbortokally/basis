@@ -3,7 +3,6 @@ import type { PhoneData } from "../../lib/types.ts";
 const D = "2026-12-29";
 const P = (note: string, value = "Data pending") => ({ value, measure: null, evidence: "Data pending" as const, reportedBy: "none" as const, sourceId: null, date: null, note });
 const spec = (value: string, measure: number | string, note?: string, sourceId = "honor-sa-spec") => ({ value, measure, evidence: "Official specification" as const, reportedBy: "manufacturer" as const, sourceId, date: D, ...(note ? { note } : {}) });
-const test = (value: string, measure: number, note: string) => ({ value, measure, evidence: "Independent measurement" as const, reportedBy: "independent" as const, sourceId: "techadvisor-review", date: D, note });
 
 const phone: PhoneData = {
   identity: {
@@ -70,7 +69,6 @@ const phone: PhoneData = {
     { id: "honor-global-launch", name: "HONOR Global — HONOR Launches HONOR Magic9 Pro Max (global launch)", publisher: "Honor", url: "https://www.honor.com/global/news/honor-magic9-launch-global/", accessed: "2026-12", status: "verified", note: "Kuala Lumpur, 24 November 2026: native ARRI LogC3 Curve, ARRI CINEMA Mode at up to 4K 60fps, 4K video at up to 120fps in supported modes." },
     { id: "honor-cn-launch", name: "HONOR Global — HONOR Launches HONOR Magic9 Pro Max in China", publisher: "Honor", url: "https://www.honor.com/global/news/honor-magic9-launch/", accessed: "2026-12", status: "verified", note: "Beijing, 28 September 2026: China launch." },
     { id: "technave-sale", name: "TechNave — HONOR Magic9 Pro Max goes on sale nationwide", publisher: "TechNave", url: "https://technave.com/gadget/HONOR-Magic9-Pro-Max-Goes-on-Sale-Nationwide-Alongside-Sunway-Pyramid-Alpha-Experience-Store-Grand-Opening-47873.html", accessed: "2026-12", status: "verified", note: "Reports the first day of sales across Malaysia, at RM5,999." },
-    { id: "techadvisor-review", name: "Tech Advisor — Honor Magic 9 Pro Max review (in progress)", publisher: "Tech Advisor", url: "https://www.techadvisor.com/article/3303016/honor-magic-9-pro-max-review.html", accessed: "2026-12", status: "verified", note: "Geekbench 6 multi-core 9,337; 3DMark Wild Life Extreme 7,865; Wild Life Extreme Stress Test 67.1% stability." },
   ],
   factors: {
     "main-sensor-size": spec("1/1.28-inch type", 0.781),
@@ -82,13 +80,13 @@ const phone: PhoneData = {
     "independent-video-score": P("DXOMARK's smartphone list, read on 2026-12-29, has no Magic9 Pro Max.", "Not tested"),
     "display-refresh-rate": spec("120 Hz", 120, undefined, "honor-sa-product"),
     "cooling-design": P("Honor's Saudi spec and overview pages, read on 2026-12-29, make no vapor-chamber or graphite claim.", "Not stated by Honor"),
-    "gpu-benchmark": test("3DMark Wild Life Extreme: 7,865 points", 7865, "Tech Advisor's review was still in progress when Basis read it."),
-    "sustained-performance": test("67.1% GPU stress-test stability", 67.1, "Tech Advisor's 3DMark Wild Life Extreme Stress Test."),
+    "gpu-benchmark": P("No result yet from a test lab Basis scores from. A figure from another site is shown as not verified."),
+    "sustained-performance": P("No result yet from a test lab Basis scores from. A figure from another site is shown as not verified."),
     "display-size": spec("6.8 inches", 6.8),
     "ram": spec("12 GB", 12),
     "base-storage": spec("256 GB", 256, "The 256GB model is listed in Saudi Arabia; a 512GB model is also sold."),
     "software-support-years": P("Basis found no written update promise for this model on the Honor pages it read on 2026-12-29."),
-    "cpu-benchmark": test("Geekbench 6 multi-core: 9,337 points", 9337, "Tech Advisor also reports an unusually low Geekbench 7 result, which it suspects is a compatibility problem."),
+    "cpu-benchmark": P("No result yet from a test lab Basis scores from. A figure from another site is shown as not verified."),
     "battery-capacity": { ...spec("7,030 mAh (Spanish version)", 7030, "Lower regional figure scored. Honor's Saudi Arabia page lists 8,000mAh (typical).", "honor-es-spec"), variants: [{ label: "Saudi Arabia", value: "8,000 mAh", sourceId: "honor-sa-spec" }] },
     "wired-charging": spec("100 W", 100),
     "wireless-charging": spec("80 W", 80),
@@ -113,14 +111,14 @@ const phone: PhoneData = {
       limitations: "Log video looks grey until it is edited, and there is no independent video score yet.",
     },
     gaming: {
-      summary: "Fast graphics that keep about two thirds of their speed in a long stress test.",
-      chain: { spec: "Snapdragon 8 Elite Extreme Gen 6, 120Hz OLED", hardware: "Adreno 850 scoring 7,865 in Wild Life Extreme, 67.1% stability", capability: "Top settings in short sessions; slower in long ones", benefit: "Demanding games run well", bestFor: "Gamers who want a large, fast screen" },
+      summary: "A top-end chip and a 120Hz screen, but no speed test Basis scores yet.",
+      chain: { spec: "Snapdragon 8 Elite Extreme Gen 6, 120Hz OLED", hardware: "Adreno 850 graphics", capability: "Built for demanding games; speed not confirmed yet", benefit: "A large screen for games", bestFor: "Gamers who want a large, fast screen" },
       scenarios: ["Demanding 3D games", "High-refresh casual games"],
-      limitations: "Speed drops by about a third in Tech Advisor's stress test, and Honor names no cooling system.",
+      limitations: "How well it holds its speed in long sessions is not confirmed, and Honor names no cooling system.",
     },
     productivity: {
-      summary: "A large 6.8-inch screen, 12GB of memory and a fast processor, but no written update promise found.",
-      chain: { spec: "6.8-inch 120Hz, 12GB RAM, 256GB base", hardware: "Geekbench 6 multi-core 9,337", capability: "Fast multitasking on a large screen", benefit: "Comfortable for reading and documents", bestFor: "People who work on their phone" },
+      summary: "A large 6.8-inch screen and 12GB of memory, but no written update promise found.",
+      chain: { spec: "6.8-inch 120Hz, 12GB RAM, 256GB base", hardware: "Snapdragon 8 Elite Extreme Gen 6", capability: "Multitasking on a large screen", benefit: "Comfortable for reading and documents", bestFor: "People who work on their phone" },
       scenarios: ["Work email and documents on the go", "Long reading sessions"],
       limitations: "Basis found no written promise of how many years of updates it gets.",
     },
@@ -132,7 +130,7 @@ const phone: PhoneData = {
     },
   },
   strengths: ["Large 1/1.28-inch main sensor and a 200MP 3.5x telephoto.", "Log video with ARRI's LogC3 curve, at up to 4K 60fps.", "8,000mAh battery in Saudi Arabia, with 100W wired and 80W wireless charging.", "IP68, IP69 and IP69K protection."],
-  weaknesses: ["Loses about a third of its graphics speed in a long stress test (Tech Advisor).", "No written update promise found.", "Large and heavy: 6.8 inches and about 233 g.", "The Spanish version gets a smaller 7,030mAh battery."],
+  weaknesses: ["No speed or battery test Basis scores yet.", "No written update promise found.", "Large and heavy: 6.8 inches and about 233 g.", "The Spanish version gets a smaller 7,030mAh battery."],
   verdict: {
     headline: "A large video-first flagship with ARRI log recording, two 200MP cameras and an 8,000mAh battery in Saudi Arabia.",
     bestFor: ["People who edit their own videos", "Heavy users who want a big battery", "Zoom photography"],
