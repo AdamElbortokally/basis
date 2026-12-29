@@ -12,33 +12,22 @@ import { compare } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { basisNote, factorName, groupName, scaleLabel } from "../lib/labels.ts";
 import { formatMonth } from "../lib/dates.ts"; // not lib/phones.ts: that would ship the whole catalogue to the browser
+import { compareSpecs, type SpecPart } from "../lib/spec-rows.ts";
 import { FACTOR_KEYS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
 
-function specUnion(a: PhoneData, b: PhoneData) {
-  const rows: { group: string; label: string; a: string; b: string }[] = [];
-  const key = (g: string, l: string) => `${g}|${l}`.toLowerCase();
-  const seen = new Map<string, number>();
-  for (const r of a.specs) {
-    seen.set(key(r.group, r.label), rows.length);
-    rows.push({ group: r.group, label: r.label, a: r.value, b: "—" });
-  }
-  for (const r of b.specs) {
-    const i = seen.get(key(r.group, r.label));
-    if (i !== undefined) {
-      rows[i].b = r.value;
-      continue;
-    }
-    // A row only the second phone lists goes after the last row of its own group, not at the end of the table.
-    let at = -1;
-    rows.forEach((x, j) => x.group.toLowerCase() === r.group.toLowerCase() && (at = j));
-    const row = { group: r.group, label: r.label, a: "—", b: r.value };
-    if (at < 0) rows.push(row);
-    else rows.splice(at + 1, 0, row);
-    seen.forEach((j, k) => j > at && at >= 0 && seen.set(k, j + 1));
-    seen.set(key(r.group, r.label), at < 0 ? rows.length - 1 : at + 1);
-  }
-  return rows;
+/** One phone's cell: each of its own spec rows on a line, named when the row title alone would be unclear. */
+function SpecCell({ parts, locale }: { parts: SpecPart[]; locale: Locale }) {
+  return (
+    <td>
+      {parts.map((x, i) => (
+        <div className="spec-part" key={i}>
+          {x.label && <small>{t(locale, x.label)}</small>}
+          {x.value ?? (x.optional ? t(locale, "Not entered") : <Badge type="Data pending" locale={locale} />)}
+        </div>
+      ))}
+    </td>
+  );
 }
 
 /** `a` and `b` must already be in the page's language (lib/localize.ts). */
@@ -309,14 +298,14 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
               </tr>
             </thead>
             <tbody>
-              {specUnion(a, b).map((r, i) => (
-                <tr key={i}>
+              {compareSpecs(a, b).map((r) => (
+                <tr key={r.title.join()}>
                   <td>
-                    {t(locale, r.label)}
+                    {r.title.map((x) => t(locale, x)).join(" · ")}
                     <small>{t(locale, r.group)}</small>
                   </td>
-                  <td>{r.a}</td>
-                  <td>{r.b}</td>
+                  <SpecCell parts={r.a} locale={locale} />
+                  <SpecCell parts={r.b} locale={locale} />
                 </tr>
               ))}
             </tbody>

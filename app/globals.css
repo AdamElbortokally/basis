@@ -280,6 +280,8 @@ tr.excluded td{color:var(--muted)}
 .region-grid dt{font-size:12px;text-transform:none;letter-spacing:0;color:var(--green);margin-top:10px;font-weight:600}
 .region-grid dd{margin:2px 0 0;font-size:13px}
 .spec-table th:first-child{width:22%}
+.spec-part+.spec-part{margin-top:10px}
+.spec-part small{margin:0 0 2px}
 .spec-group td{background:var(--panel);font-size:12px;letter-spacing:0;text-transform:none;color:var(--green);font-weight:600}
 .extra-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .extra-groups article{border-top:1px solid var(--line);padding-top:16px}
