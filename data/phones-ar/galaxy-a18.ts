@@ -72,8 +72,10 @@ export const text: PhoneTextAr = {
     "يعرض الجدول المواصفاتي السعودي من Samsung خيارات تسجيل الفيديو، لكن Basis لم يتمكن من تأكيد قسم الفيديو في صفحة مواصفات رسمية كاملة، لذا يبقى تقييم غياب Log/RAW معلقًا.",
   "No independent video score (e.g. DXOMARK) is available for this model.":
     "لا يتوفر تقييم مستقل للفيديو (مثل DXOMARK) لهذا الطراز.",
-  "Samsung's Saudi page does not state the refresh rate.":
-    "لا تذكر صفحة Samsung السعودية معدل التحديث.",
+  "90 Hz":
+    "90 Hz",
+  "Samsung's Saudi page does not state the refresh rate. Notebookcheck's review says the screen refreshes up to 90 times per second.":
+    "لا تذكر صفحة Samsung السعودية معدل التحديث. وتقول مراجعة Notebookcheck إن الشاشة تتحدّث حتى 90 مرة في الثانية.",
   "Not stated by Samsung":
     "لا تذكره Samsung",
   "Samsung's page does not describe a cooling system for this model.":

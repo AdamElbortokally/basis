@@ -86,6 +86,7 @@ export const PRICE_SOURCES: PriceSource[] = [
   ...oppoEgypt("oppo-find-x10-5g", "oppo-find-x10", "OPPO Find X10"),
   ...oppoEgypt("oppo-find-x10-pro-max-5g", "oppo-find-x10-pro-max", "OPPO Find X10 Pro Max"),
   // Honor sells online in Saudi Arabia but not in Egypt.
+  ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-magic9-pro-max/buy/", [["honor-magic9-pro-max", "HONOR Magic9 Pro Max"]]),
   ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-600-pro/buy/", [["honor-600-pro", "HONOR 600 Pro"]]),
   ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-600/buy/", [["honor-600", "HONOR 600"]]),
   ...SA("OPPO", "https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991", [["oppo-reno16", "Reno16 5G"]]),

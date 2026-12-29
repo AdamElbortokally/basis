@@ -152,6 +152,12 @@ export const LOCAL_BUY: Record<
       },
     },
   },
+  "honor-magic9-pro-max": {
+    sa: {
+      variants: { value: ["256 GB / 12 GB", "512 GB / 12 GB"], url: "https://www.honor.com/sa-en/phones/honor-magic9-pro-max/spec/", checked: "2026-12-29" },
+      esim: { value: true, url: "https://www.honor.com/sa-en/phones/honor-magic9-pro-max/spec/", checked: "2026-12-29" },
+    },
+  },
   "honor-600-pro": {
     sa: {
       variants: {
