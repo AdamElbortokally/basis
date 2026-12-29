@@ -15,7 +15,7 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { compare } from "./compare.ts";
 import { msg, t, type Locale } from "./i18n.ts";
 import { assessment, groupName } from "./labels.ts";
-import { localizePhone } from "./localize.ts";
+import { localizePhonePlain } from "./localize.ts";
 import { featuredPairs, getPhone, pairSlug } from "./phones.ts";
 import { bestForAreas } from "./area-answers.ts";
 import { scorePhone, type GroupScore } from "./scoring.ts";
@@ -233,7 +233,7 @@ function AreaScore({ locale, g, best }: { locale: Locale; g: GroupScore; best: b
 export function phoneCard(locale: Locale, slug: string) {
   const base = getPhone(slug);
   if (!base) throw new Error(`Share card: no phone "${slug}"`);
-  const p = localizePhone(base, locale);
+  const p = localizePhonePlain(base, locale);
   const s = scorePhone(base);
   const ar = locale === "ar";
   const align = ar ? "flex-end" : "flex-start";

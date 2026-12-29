@@ -1,3 +1,4 @@
+import { figureIn } from "../lib/bidi.ts";
 import { notFound } from "next/navigation";
 import { Badge } from "../components/Evidence.tsx";
 import { Price } from "../components/Price.tsx";
@@ -224,7 +225,7 @@ export function BestForView({ locale, areaSlug, tierId }: { locale: Locale; area
             {T(
               "Price ranges follow US launch prices. For a rough idea only, at the {asOf} exchange rate this range is {egp}, or {sar}. That is a currency conversion, not a local price: shop prices in Egypt and Saudi Arabia differ, so use the official store prices below where Basis has them.",
               {
-                asOf: rateFor("EGP")!.asOf,
+                asOf: figureIn(locale, rateFor("EGP")!.asOf),
                 egp: tierLabel(tier, "EGP", locale),
                 sar: tierLabel(tier, "SAR", locale),
               },

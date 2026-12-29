@@ -250,24 +250,24 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
           <p className="eyebrow">{t(locale, "Evidence side by side")}</p>
           <h2 id="factors-title">{t(locale, "Every scored factor")}</h2>
         </div>
-        <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Factor comparison")}>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t(locale, "Factor")}</th>
-                <th scope="col">{A}</th>
-                <th scope="col">{B}</th>
+        <div className="table-wrap pair-table" tabIndex={0} role="region" aria-label={t(locale, "Factor comparison")}>
+          <table role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">{t(locale, "Factor")}</th>
+                <th scope="col" role="columnheader">{A}</th>
+                <th scope="col" role="columnheader">{B}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {FACTOR_KEYS.map((k) => {
                 const fa = a.factors[k];
                 const fb = b.factors[k];
                 return (
-                  <tr key={k}>
-                    <td>{factorName(locale, k)}</td>
+                  <tr key={k} role="row">
+                    <td role="rowheader">{factorName(locale, k)}</td>
                     {[fa, fb].map((f, i) => (
-                      <td key={i}>
+                      <td key={i} role="cell">
                         {f ? f.value : t(locale, "Not entered")}
                         <small>
                           <Badge type={f?.evidence ?? "Data pending"} locale={locale} />
@@ -288,7 +288,7 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
           <h2 id="specs-title">{t(locale, "The raw inputs")}</h2>
           <p>{t(locale, "Sources for each row are on the individual phone pages.")}</p>
         </div>
-        <div className="table-wrap spec-pair" tabIndex={0} role="region" aria-label={t(locale, "Full specification comparison")}>
+        <div className="table-wrap pair-table" tabIndex={0} role="region" aria-label={t(locale, "Full specification comparison")}>
           <table className="spec-table" role="table">
             <thead role="rowgroup">
               <tr role="row">

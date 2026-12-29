@@ -8,7 +8,7 @@
 import { compare } from "./compare.ts";
 import { msg, t, type Locale, type Msg } from "./i18n.ts";
 import { xt } from "./learn.ts";
-import { localizePhone } from "./localize.ts";
+import { localizePhonePlain } from "./localize.ts";
 import { fullName } from "./names.ts";
 import { localPrices } from "./prices.ts";
 import { scoreFactor } from "./scoring.ts";
@@ -174,7 +174,7 @@ function priceTitles(base: PhoneData, locale: Locale, name: string): string[] {
 }
 
 export function phoneText(base: PhoneData, locale: Locale): { title: string; description: string } {
-  const p = localizePhone(base, locale);
+  const p = localizePhonePlain(base, locale);
   const name = fullName(p);
   const priceFirst = priceTitles(base, locale, name).filter((o) => fullTitle(o).length <= TITLE_TARGET);
   const title = fit([...priceFirst, ...(batteryTested(base) ? PHONE_TESTED : PHONE_UNTESTED).map((o) => t(locale, o, { name }))]);
@@ -198,7 +198,7 @@ export function vsSummary(a: PhoneData, b: PhoneData, locale: Locale) {
 }
 
 export function vsText(baseA: PhoneData, baseB: PhoneData, locale: Locale): { title: string; description: string } {
-  const [a, b] = [baseA, baseB].map((p) => localizePhone(p, locale));
+  const [a, b] = [baseA, baseB].map((p) => localizePhonePlain(p, locale));
   const vars = { a: a.identity.model, b: b.identity.model };
   const title = fit(VS_TITLES.map((o) => t(locale, o, vars)));
   return { title: fullTitle(title), description: clamp(`${t(locale, "{a} vs {b}, question by question.", vars)} ${vsSummary(a, b, locale)}`) };

@@ -1,6 +1,6 @@
 // Builds public/data/evidence.json (see lib/tested.ts) and lists a phone's pending independent tests.
 // Build-time and server-render only: it reads the full phone data and the Arabic write-ups.
-import { localizePhone } from "./localize.ts";
+import { localizePhonePlain } from "./localize.ts";
 import { scoreFactor } from "./scoring.ts";
 import { TEST_KEYS, type EvidenceFile, type TestKey, type TestResult } from "./tested.ts";
 import type { PhoneData } from "./types.ts";
@@ -17,7 +17,7 @@ export function evidenceFile(list: PhoneData[], generated = new Date().toISOStri
     generated,
     phones: Object.fromEntries(
       list.map((p) => {
-        const ar = localizePhone(p, "ar");
+        const ar = localizePhonePlain(p, "ar");
         const tests: Partial<Record<TestKey, TestResult>> = {};
         for (const k of TEST_KEYS) {
           if (!evidenced(p, k)) continue;

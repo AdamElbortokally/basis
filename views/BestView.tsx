@@ -166,7 +166,7 @@ export function BestView({ locale }: { locale: Locale }) {
                           {link(r.phone.identity.slug, fullName(localizePhone(r.phone, locale)))}
                           <small className="local-value-why">
                             {t(locale, "{score} overall at {price}, where that price usually buys {expected}", { score: r.overall.toFixed(1), price: money(r.offer.price, currency, locale), expected: r.expected.toFixed(1) })} ·{" "}
-                            {r.offer.variant} ·{" "}
+                            <bdi dir="ltr">{r.offer.variant}</bdi> ·{" "}
                             <a href={r.offer.url} target="_blank" rel="noopener noreferrer">
                               {t(locale, r.offer.store)}
                             </a>{" "}

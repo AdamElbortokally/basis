@@ -3,6 +3,7 @@
 //    address). A line is left out when Basis doesn't have the figure; nothing is guessed.
 //  - "basis": general checks Basis suggests for any new phone (Basis analysis). They make no claim about the
 //    phone itself, its warranty or its seller.
+import { figureIn } from "./bidi.ts";
 import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { formatDate } from "./dates.ts";
 import { t, type Locale } from "./i18n.ts";
@@ -40,7 +41,7 @@ export function shopChecklist(p: PhoneData, locale: Locale = "en", fullName = `$
       text: T("Official price in {country}: {price} for {variant} at {store} (checked {date}).", {
         country: T(MARKETS[m].name),
         price: money(now.price, now.currency, locale),
-        variant: now.variant,
+        variant: figureIn(locale, now.variant),
         store: T(now.store),
         date: formatDate(now.checked, locale),
       }),
