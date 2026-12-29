@@ -7,7 +7,7 @@ const phone: PhoneData = {
     "model": "Honor X9e Pro",
     "announced": "2026-09-24",
     "released": "2026-10-09",
-    "releaseSourceId": "technave-sale",
+    "releaseSourceId": "gadgetmtech-first-day",
     "displaySize": "6.8 inches",
     "weight": "203 g"
   },
@@ -173,13 +173,13 @@ const phone: PhoneData = {
       "note": "24 September 2026: Malaysian release from RM1,899, pre-orders until 8 October 2026."
     },
     {
-      "id": "technave-sale",
-      "name": "TechNave — HONOR X9e Pro sells out pre-orders ahead of 9 October first sale",
-      "publisher": "TechNave",
-      "url": "https://technave.com/gadget/HONOR-X9e-Pro-Sells-Out-Pre-Orders-in-Malaysia-Ahead-of-9-October-First-Sale-47572.html",
+      "id": "gadgetmtech-first-day",
+      "name": "GadgetMTech — HONOR X9e Pro sells over 10,000 units on first day in Malaysia",
+      "publisher": "GadgetMTech",
+      "url": "https://gadgetmtech.com/honor-x9e-pro-sells-over-10000-units-on-first-day-in-malaysia/",
       "accessed": "2026-12",
       "status": "verified",
-      "note": "States that the official first sale starts on 9 October 2026."
+      "note": "12 October 2026: reports the first day of sales in Malaysia on Friday, 9 October 2026."
     }
   ],
   "factors": {
