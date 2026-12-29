@@ -152,6 +152,16 @@ export const LOCAL_BUY: Record<
       },
     },
   },
+  "honor-magic9-pro-max": {
+    sa: {
+      variants: { value: ["256 GB / 12 GB", "512 GB / 12 GB"], url: "https://www.honor.com/sa-en/phones/honor-magic9-pro-max/spec/", checked: "2026-12-29" },
+      esim: { value: true, url: "https://www.honor.com/sa-en/phones/honor-magic9-pro-max/spec/", checked: "2026-12-29" },
+    },
+  },
+  "honor-x9e-pro": {
+    eg: { variants: { value: ["256 GB / 8 GB"], url: "https://www.honor.com/eg/phones/honor-x9e-pro/spec/", checked: "2026-12-29" }, simSlots: { value: 2, url: "https://www.honor.com/eg/phones/honor-x9e-pro/spec/", checked: "2026-12-29" } },
+    sa: { variants: { value: ["256 GB / 8 GB","256 GB / 12 GB"], url: "https://www.honor.com/sa-en/phones/honor-x9e-pro/spec/", checked: "2026-12-29" }, simSlots: { value: 2, url: "https://www.honor.com/sa-en/phones/honor-x9e-pro/spec/", checked: "2026-12-29" } },
+  },
   "honor-600-pro": {
     sa: {
       variants: {

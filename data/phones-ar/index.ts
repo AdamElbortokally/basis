@@ -108,6 +108,8 @@ import { text as pocoC95Pro } from "./poco-c95-pro.ts";
 import { text as pocoM8s5g } from "./poco-m8s-5g.ts";
 
 import { text as honorMagic8Pro } from "./honor-magic8-pro.ts";
+import { text as honorX9ePro } from "./honor-x9e-pro.ts";
+import { text as honorMagic9ProMax } from "./honor-magic9-pro-max.ts";
 export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-a07": galaxyA07,
   "galaxy-a17-5g": galaxyA175g,
@@ -183,6 +185,8 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "pixel-10": pixel10,
   "redmi-15c": redmi15c,
   "honor-magic8-pro": honorMagic8Pro,
+  "honor-magic9-pro-max": honorMagic9ProMax,
+  "honor-x9e-pro": honorX9ePro,
   "vivo-x500-pro-max": vivoX500ProMax,
   "vivo-v80": vivoV80,
   "vivo-v80-fe": vivoV80Fe,

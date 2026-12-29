@@ -16,6 +16,32 @@ export interface ReportedFigure {
 }
 
 export const reported: Record<string, Partial<Record<FactorKey, ReportedFigure>>> = {
+  "honor-magic9-pro-max": {
+    "gpu-benchmark": {
+      "value": "7865",
+      "by": "Tech Advisor",
+      "kind": "test",
+      "test": "3DMark Wild Life Extreme",
+      "url": "https://www.techadvisor.com/article/3303016/honor-magic-9-pro-max-review.html",
+      "checked": "2026-12-29"
+    },
+    "sustained-performance": {
+      "value": "67.1%",
+      "by": "Tech Advisor",
+      "kind": "test",
+      "test": "3DMark Wild Life Extreme Stress Test",
+      "url": "https://www.techadvisor.com/article/3303016/honor-magic-9-pro-max-review.html",
+      "checked": "2026-12-29"
+    },
+    "cpu-benchmark": {
+      "value": "9337",
+      "by": "Tech Advisor",
+      "kind": "test",
+      "test": "Geekbench 6 multi-core",
+      "url": "https://www.techadvisor.com/article/3303016/honor-magic-9-pro-max-review.html",
+      "checked": "2026-12-29"
+    }
+  },
   "iphone-duo": {
     "main-sensor-size": {
       "value": "1/1.56\"",
@@ -699,6 +725,24 @@ export const reported: Record<string, Partial<Record<FactorKey, ReportedFigure>>
       "test": "3DMark Wild Life Extreme Stress Test",
       "url": "https://bandicootlab.com/phone/oneplus-15",
       "checked": "2026-12-27"
+    }
+  },
+  "honor-x9e-pro": {
+    "gpu-benchmark": {
+      "value": "1232",
+      "by": "UL Benchmarks (median of user results)",
+      "kind": "test",
+      "test": "3DMark Wild Life Extreme",
+      "url": "https://benchmarks.ul.com/hardware/phone/Honor+X9e+Pro+review",
+      "checked": "2026-12-29"
+    },
+    "cpu-benchmark": {
+      "value": "3309",
+      "by": "tbreak",
+      "kind": "test",
+      "test": "Geekbench 6 multi-core",
+      "url": "https://tbreak.com/honor-x9e-pro-review/",
+      "checked": "2026-12-29"
     }
   },
   "honor-x9c": {
