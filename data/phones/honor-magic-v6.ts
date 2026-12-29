@@ -436,7 +436,7 @@ const phone: PhoneData = {
   weaknesses: ["Throttles and can overheat in long stress tests (Notebookcheck).", "No DXOMARK camera or video score yet.", "No log video and unstated 4K frame rate.", "Expensive at its Malaysia launch price."],
   verdict: {
     headline: "The slimmest-feeling big-screen foldable with a record foldable battery and 7 years of updates.",
-    bestFor: ["Big-screen productivity", "Long battery life in a foldable", "Long-term owners"],
+    bestFor: ["Big-screen productivity", "A foldable that lasts about as long as an ordinary phone", "Long-term owners"],
     avoidIf: ["You game for hours at max settings", "You need a proven camera score"],
     reasonToBuy: "A 6,660mAh foldable battery, 7.95-inch 120Hz screen and 7-year update promise.",
     reasonNotTo: "It overheats in sustained benchmarks and its camera is unproven by DXOMARK.",

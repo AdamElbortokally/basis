@@ -190,8 +190,8 @@ export const text: PhoneTextAr = {
     "المراسلة والمكالمات",
   "A long-supported phone for a parent or child":
     "هاتف مدعوم طويلًا لأحد الوالدين أو لطفل",
-  "Strong endurance for the price.":
-    "قدرة تحمّل قوية مقارنة بالسعر.",
+  "13:10h in GSMArena's battery test, with 25W charging.":
+    "13:10 ساعة في اختبار البطارية من GSMArena، مع شحن 25W.",
   "Charging wattage is not stated by Samsung's Saudi page, and no wireless charging is listed.":
     "لا تذكر صفحة Samsung السعودية قدرة الشحن، ولا يُذكر شحن لاسلكي.",
   "5,000mAh":
@@ -208,8 +208,6 @@ export const text: PhoneTextAr = {
     "استخدام عطلة نهاية الأسبوع للمستخدمين الخفيفين",
   "Up to six OS upgrades and six years of security updates — rare at this price.":
     "حتى ست ترقيات للنظام وست سنوات من تحديثات الأمان — أمر نادر بهذا السعر.",
-  "Strong endurance: GSMArena Active Use Score 13:10h.":
-    "قدرة تحمّل قوية: درجة الاستخدام النشط في GSMArena ‏13:10h.",
   "6.7-inch FHD+ Super AMOLED screen.":
     "شاشة Super AMOLED بدقة FHD+ مقاس 6.7 بوصة.",
   "IP64 dust and water protection.":
@@ -226,20 +224,20 @@ export const text: PhoneTextAr = {
     "ذاكرة 4GB فقط في النسخة التي تذكرها Samsung السعودية.",
   "No US launch price, so value can't be compared on that basis.":
     "لا يوجد سعر إطلاق أمريكي، لذا لا يمكن مقارنة القيمة على هذا الأساس.",
-  "A budget Samsung with an AMOLED screen, long battery life and six years of updates.":
-    "هاتف Samsung اقتصادي بشاشة AMOLED وبطارية طويلة العمر وست سنوات من التحديثات.",
+  "A budget Samsung with an AMOLED screen and six years of updates, but modest battery life.":
+    "هاتف Samsung اقتصادي بشاشة AMOLED وست سنوات من التحديثات، لكن عمر بطاريته متواضع.",
   "People who keep a phone for years":
     "من يحتفظون بالهاتف لسنوات",
-  "Anyone who wants long battery life on a budget":
-    "كل من يريد بطارية طويلة العمر بميزانية محدودة",
+  "Anyone who wants an AMOLED screen on a budget":
+    "كل من يريد شاشة AMOLED بميزانية محدودة",
   "You want 5G or eSIM":
     "تريد 5G أو eSIM",
   "You play 3D games":
     "تلعب ألعاب 3D",
   "You record a lot of video":
     "تسجّل الكثير من الفيديو",
-  "Six years of updates, an AMOLED screen and strong endurance at a budget price.":
-    "ست سنوات من التحديثات وشاشة AMOLED وقدرة تحمّل قوية بسعر اقتصادي.",
+  "Six years of updates and an AMOLED screen at a budget price.":
+    "ست سنوات من التحديثات وشاشة AMOLED بسعر اقتصادي.",
   "The Galaxy A17 5G adds 5G with the same six-year promise.":
     "يضيف Galaxy A17 5G تقنية 5G مع وعد السنوات الست نفسه.",
   "Its graphics speed barely drops under load (98.7% stability), so it doesn't slow down in long sessions.":

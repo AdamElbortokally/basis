@@ -202,8 +202,8 @@ export const text: PhoneTextAr = {
     "تعدد مهام كثيف",
   "Editing photos and video":
     "تحرير الصور والفيديو",
-  "Solid all-day endurance with 45W charging.":
-    "صمود متين طوال اليوم مع شحن 45W.",
+  "14:49h in GSMArena's battery test, with 45W charging.":
+    "14:49 ساعة في اختبار البطارية من GSMArena، مع شحن 45W.",
   "5,000mAh is small next to newer silicon-carbon phones, and the charger is sold separately.":
     "سعة 5,000mAh صغيرة مقارنة بهواتف السيليكون-كربون الأحدث، والشاحن يُباع منفصلًا.",
   "5,000mAh, 45W wired, Fast Wireless Charging 2.0":

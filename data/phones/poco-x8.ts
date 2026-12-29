@@ -403,7 +403,7 @@ const phone: PhoneData = {
   ],
   verdict: {
     headline: "A battery-first budget POCO with a bright rugged screen — but a basic camera kit and no 4K video.",
-    bestFor: ["Budget buyers", "People who want long battery life", "Light users"],
+    bestFor: ["Budget buyers", "People who want a big battery", "Light users"],
     avoidIf: ["You want an ultra-wide camera", "You need 4K video", "You need eSIM or microSD"],
     reasonToBuy: "A huge battery, a bright 120Hz screen and IP69K at a low price.",
     reasonNotTo: "One main camera and a depth helper, capped at 1080p video.",

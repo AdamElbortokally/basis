@@ -31,6 +31,13 @@ import { checkEasyModes } from "../lib/easy.ts";
 /** Currencies pegged to the dollar, and the peg. */
 const PEGS: Record<string, number> = { SAR: 3.75, AED: 3.6725, QAR: 3.64 };
 
+/**
+ * Battery praise ("long battery life", "strong endurance") needs a battery test behind it that rates at least this
+ * (about the middle of the tested phones in December 2026). Otherwise the text gives the test's own figure.
+ */
+const BATTERY_PRAISE_MIN = 4.1;
+const BATTERY_PRAISE = /(?:long|strong|great|excellent|good|solid|impressive|outstanding|reliable)(?:er|est)?[- ](?:\w+[- ]){0,2}(?:battery|endurance)|finally lasts/i;
+
 const errors: string[] = [];
 const warnings: string[] = [];
 const err = (p: string, m: string) => errors.push(`✗ [${p}] ${m}`);
@@ -220,6 +227,13 @@ function checkPhone(p: PhoneData) {
   if (p.strengths.length < 2 || p.weaknesses.length < 2) err(id, "need at least 2 strengths and 2 weaknesses");
   for (const [k, v] of Object.entries(p.verdict)) {
     if (Array.isArray(v) ? v.length === 0 || !v.every(filled) : !filled(v)) err(id, `verdict.${k} empty`);
+  }
+  const lasts = p.factors["independent-endurance"];
+  const lastsRating = lasts && lasts.evidence !== "Data pending" ? (scorePhone(p).groups.battery.factors.find((f) => f.key === "independent-endurance")?.rating ?? null) : null;
+  if (lastsRating === null || lastsRating < BATTERY_PRAISE_MIN) {
+    const b = p.useCases.battery;
+    for (const text of [b.summary, ...Object.values(b.chain), ...p.strengths, p.verdict.headline, p.verdict.reasonToBuy, ...p.verdict.bestFor])
+      if (BATTERY_PRAISE.test(text)) err(id, `praises the battery, but ${lastsRating === null ? "no independent test is on file" : `its test rates ${lastsRating.toFixed(1)}/10`}: "${text}"`);
   }
   if (!MONTH.test(p.analysisUpdated)) err(id, "analysisUpdated must be YYYY-MM");
 

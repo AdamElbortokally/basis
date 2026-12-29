@@ -218,8 +218,8 @@ export const text: PhoneTextAr = {
     "تطبيقات الاستخدام اليومي تعمل؛ والتعدد للمهام محدود",
   "Days of battery for messaging, maps and media":
     "أيام من البطارية للمراسلة والخرائط والوسائط",
-  "Light users who need long battery":
-    "مستخدمون خفيفون يحتاجون بطارية طويلة",
+  "Light users who want a big battery":
+    "مستخدمون خفيفون يريدون بطارية كبيرة",
   "Messaging and browsing all day":
     "مراسلة وتصفح طوال اليوم",
   "Storing media on a microSD card":

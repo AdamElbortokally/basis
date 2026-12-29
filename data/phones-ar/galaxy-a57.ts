@@ -208,8 +208,8 @@ export const text: PhoneTextAr = {
     "قراءة المستندات ومشاهدة الفيديو على شاشة كبيرة",
   "Split-screen messaging and browsing":
     "الرسائل والتصفح بتقسيم الشاشة",
-  "Solid endurance and 45W wired charging, but no wireless charging.":
-    "صمود جيد وشحن سلكي 45W، لكن دون شحن لاسلكي.",
+  "13:59h in GSMArena's battery test and 45W wired charging, but no wireless charging.":
+    "13:59 ساعة في اختبار البطارية من GSMArena وشحن سلكي 45W، لكن دون شحن لاسلكي.",
   "No wireless charging at all (rates 0), and endurance is mid-pack among the phones on Basis.":
     "لا يوجد شحن لاسلكي إطلاقًا (يحصل على 0)، والصمود في منتصف الترتيب بين هواتف Basis.",
   "5,000mAh typical, 45W wired, no wireless":

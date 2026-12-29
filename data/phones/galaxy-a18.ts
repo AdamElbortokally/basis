@@ -393,7 +393,7 @@ const phone: PhoneData = {
       limitations: "4GB of RAM limits multitasking; the microSD slot shares space with the second SIM.",
     },
     battery: {
-      summary: "Strong endurance for the price.",
+      summary: "13:10h in GSMArena's battery test, with 25W charging.",
       chain: {
         spec: "5,000mAh",
         hardware: "Efficient chip with an FHD+ AMOLED screen",
@@ -407,7 +407,6 @@ const phone: PhoneData = {
   },
   strengths: [
     "Up to six OS upgrades and six years of security updates — rare at this price.",
-    "Strong endurance: GSMArena Active Use Score 13:10h.",
     "6.7-inch FHD+ Super AMOLED screen.",
     "IP64 dust and water protection.",
     "128GB plus microSD up to 2TB.",
@@ -420,10 +419,10 @@ const phone: PhoneData = {
     "No US launch price, so value can't be compared on that basis.",
   ],
   verdict: {
-    headline: "A budget Samsung with an AMOLED screen, long battery life and six years of updates.",
-    bestFor: ["First phones and light users", "People who keep a phone for years", "Anyone who wants long battery life on a budget"],
+    headline: "A budget Samsung with an AMOLED screen and six years of updates, but modest battery life.",
+    bestFor: ["First phones and light users", "People who keep a phone for years", "Anyone who wants an AMOLED screen on a budget"],
     avoidIf: ["You want 5G or eSIM", "You play 3D games", "You record a lot of video"],
-    reasonToBuy: "Six years of updates, an AMOLED screen and strong endurance at a budget price.",
+    reasonToBuy: "Six years of updates and an AMOLED screen at a budget price.",
     reasonNotTo: "The Galaxy A17 5G adds 5G with the same six-year promise.",
     overlookedAdvantage: "Its graphics speed barely drops under load (98.7% stability), so it doesn't slow down in long sessions.",
     overlookedWeakness: "Using a microSD card means giving up the second SIM.",

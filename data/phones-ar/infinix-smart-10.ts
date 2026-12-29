@@ -250,8 +250,8 @@ export const text: PhoneTextAr = {
     "شحن 15W ولا يوجد شحن لاسلكي.",
   "No independent camera, video or endurance tests found.":
     "لم تُعثر على اختبارات مستقلة للكاميرا أو الفيديو أو مدة البطارية.",
-  "A durable, long-battery entry phone with IP64 and a 120Hz screen for under ₹7,000.":
-    "هاتف مبتدئ متين ببطارية طويلة وتصنيف IP64 وشاشة 120Hz بأقل من ₹7,000.",
+  "A durable entry phone with IP64 and a 120Hz screen for under ₹7,000.":
+    "هاتف مبتدئ متين بتصنيف IP64 وشاشة 120Hz بأقل من ₹7,000.",
   "First-time smartphone users":
     "مستخدمو الهواتف الذكية لأول مرة",
   "Students on a strict budget":

@@ -457,7 +457,7 @@ const phone: PhoneData = {
         "spec": "5,160mAh, 45W wired, 10W reverse",
         "hardware": "A large cell packed into a very thin body",
         "capability": "Over a day for most users",
-        "benefit": "Long battery life from a slim phone",
+        "benefit": "A slim phone; its battery life is not tested yet",
         "bestFor": "Users who want slimness without short battery life"
       },
       "scenarios": [

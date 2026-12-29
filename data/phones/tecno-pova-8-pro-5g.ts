@@ -437,7 +437,7 @@ const phone: PhoneData = {
         "hardware": "Large cell with a 45W charger",
         "capability": "A full day or more for most users",
         "benefit": "Fewer charging stops",
-        "bestFor": "Heavy users who want long battery life"
+        "bestFor": "Heavy users who want a big battery"
       },
       "scenarios": [
         "All-day use",

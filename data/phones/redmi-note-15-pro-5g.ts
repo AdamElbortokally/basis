@@ -417,7 +417,7 @@ const phone: PhoneData = {
       limitations: "2,913 multi-core is low, memory and storage are older types, and Xiaomi publishes no OS upgrade count.",
     },
     battery: {
-      summary: "Long endurance with a 45W charger included, but charging is slow.",
+      summary: "15:27h in GSMArena's battery test, with a 45W charger included, but charging is slow.",
       chain: {
         spec: "6,580mAh, 45W with charger in the box",
         hardware: "Large silicon-carbon cell",
@@ -432,7 +432,6 @@ const phone: PhoneData = {
   strengths: [
     "Large 1/1.4-inch 200MP main camera with OIS.",
     "IP66/IP68/IP69/IP69K protection.",
-    "Long endurance: GSMArena Active Use Score 15:27h.",
     "45W charger in the box and 256GB base storage.",
     "eSIM support in Egypt and Saudi Arabia.",
   ],
@@ -444,7 +443,7 @@ const phone: PhoneData = {
     "Expensive at launch (GSMArena).",
   ],
   verdict: {
-    headline: "A tough, big-screen Redmi with a strong main camera and long battery life, but a slow chip.",
+    headline: "A tough, big-screen Redmi with a strong main camera, but a slow chip.",
     bestFor: ["Night photography on a budget", "People who need a water- and dust-proof phone", "Big-screen media watching"],
     avoidIf: ["You play 3D games", "You want fast charging", "You want a zoom camera"],
     reasonToBuy: "A 1/1.4-inch main camera, IP69K and 15:27h measured endurance, with a charger included.",

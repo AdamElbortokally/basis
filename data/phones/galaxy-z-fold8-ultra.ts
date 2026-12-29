@@ -397,7 +397,7 @@ const phone: PhoneData = {
       limitations: "IP48 is weaker dust protection than IP68 phones.",
     },
     battery: {
-      summary: "Good endurance for a foldable, with 45W wired and 20W wireless charging.",
+      summary: "13:06h in GSMArena's battery test, with 45W wired and 20W wireless charging.",
       chain: {
         spec: "5,000mAh dual battery, 45W wired, 20W wireless",
         hardware: "Efficient flagship chip with two screens",
@@ -413,7 +413,6 @@ const phone: PhoneData = {
     "8.0-inch main screen with 3,000 nits peak brightness (Samsung).",
     "200MP main, 50MP ultra-wide and 3× telephoto cameras.",
     "Flagship speed: Geekbench 6 multi-core 11,124; Wild Life Extreme 6,772.",
-    "Good endurance for a foldable: GSMArena Active Use Score 13:06h.",
     "45W wired and 20W wireless charging; up to 7 OS upgrades.",
   ],
   weaknesses: [

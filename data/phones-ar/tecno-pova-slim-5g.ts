@@ -218,8 +218,8 @@ export const text: PhoneTextAr = {
     "خلية كبيرة مضغوطة في جسم نحيف جدًا",
   "Over a day for most users":
     "أكثر من يوم لمعظم المستخدمين",
-  "Long battery life from a slim phone":
-    "عمر بطارية طويل من هاتف نحيف",
+  "A slim phone; its battery life is not tested yet":
+    "هاتف نحيف لم يُختبر عمر بطاريته بعد",
   "Users who want slimness without short battery life":
     "من يريدون النحافة دون عمر بطارية قصير",
   "All-day use":

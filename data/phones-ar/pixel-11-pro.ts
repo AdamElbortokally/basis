@@ -256,8 +256,8 @@ export const text: PhoneTextAr = {
     "لا يوجد فيديو Log أو RAW، ولا اختبار مستقل للكاميرا أو الفيديو بعد.",
   "Base RAM is 12GB, down from 16GB on the Pixel 10 Pro, and the price rose $100.":
     "الذاكرة الأساسية 12GB، بانخفاض من 16GB في Pixel 10 Pro، وارتفع السعر $100.",
-  "A compact Pixel that finally lasts all day, but still lags on graphics performance.":
-    "هاتف Pixel صغير يصمد أخيرًا طوال اليوم، لكنه ما زال متأخرًا في أداء الرسوميات.",
+  "A compact Pixel with average battery life that still lags on graphics performance.":
+    "هاتف Pixel صغير بعمر بطارية متوسط، وما زال متأخرًا في أداء الرسوميات.",
   "People who want a smaller phone with a real 5x zoom":
     "من يريدون هاتفًا أصغر بتقريب 5x حقيقي",
   "Long-term owners":

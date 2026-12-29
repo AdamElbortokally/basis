@@ -206,8 +206,8 @@ export const text: PhoneTextAr = {
     "البث على شاشة كبيرة وساطعة",
   "Keeping a big photo library":
     "الاحتفاظ بمكتبة صور كبيرة",
-  "Long endurance with a 45W charger included, but charging is slow.":
-    "صمود طويل مع شاحن 45W مرفق، لكن الشحن بطيء.",
+  "15:27h in GSMArena's battery test, with a 45W charger included, but charging is slow.":
+    "15:27 ساعة في اختبار البطارية من GSMArena مع شاحن 45W مرفق، لكن الشحن بطيء.",
   "45W charging is slow next to the Note 15 Pro+ (100W), and no wireless charging is listed.":
     "الشحن 45W بطيء مقارنة بـ Note 15 Pro+ ‏(100W)، ولا يوجد شحن لاسلكي مذكور.",
   "6,580mAh, 45W with charger in the box":
@@ -228,8 +228,6 @@ export const text: PhoneTextAr = {
     "كاميرا رئيسية كبيرة 200MP مقاس 1/1.4 بوصة مع OIS.",
   "IP66/IP68/IP69/IP69K protection.":
     "حماية IP66/IP68/IP69/IP69K.",
-  "Long endurance: GSMArena Active Use Score 15:27h.":
-    "صمود طويل: نقاط استخدام فعلي 15:27 ساعة في GSMArena.",
   "45W charger in the box and 256GB base storage.":
     "شاحن 45W في العلبة وتخزين أساسي 256GB.",
   "eSIM support in Egypt and Saudi Arabia.":
@@ -244,8 +242,8 @@ export const text: PhoneTextAr = {
     "لا يُنشر عدد ترقيات النظام (6 سنوات من تحديثات الأمان فقط).",
   "Expensive at launch (GSMArena).":
     "غالٍ عند الإطلاق (GSMArena).",
-  "A tough, big-screen Redmi with a strong main camera and long battery life, but a slow chip.":
-    "هاتف Redmi متين بشاشة كبيرة وكاميرا رئيسية قوية وعمر بطارية طويل، لكن بمعالج بطيء.",
+  "A tough, big-screen Redmi with a strong main camera, but a slow chip.":
+    "هاتف Redmi متين بشاشة كبيرة وكاميرا رئيسية قوية، لكن بمعالج بطيء.",
   "Night photography on a budget":
     "التصوير الليلي بميزانية محدودة",
   "People who need a water- and dust-proof phone":

@@ -516,7 +516,7 @@ const phone: PhoneData = {
   strengths: ["A 5× optical telephoto in a 6.3-inch phone (on Basis, only the Pixel 11 Pro and Pixel 10 Pro also pair 5× with a screen this small).", "7 years of OS, security and Pixel Drop updates.", "12GB of RAM and 256GB base storage.", "25W magnetic Qi2.2 wireless charging and Satellite SOS."],
   weaknesses: ["US model is eSIM only.", "No log or RAW video and no 4K 120fps.", "13MP ultra-wide on a small 1/3.1-inch sensor.", "Modest graphics performance that drops to about two-thirds under sustained load."],
   verdict: {
-    headline: "Google's compact Pixel with a 5× telephoto and seven years of updates; its tests show strong battery life but modest graphics performance.",
+    headline: "Google's compact Pixel with a 5× telephoto and seven years of updates; its tests show average battery life and modest graphics performance.",
     bestFor: ["People who want zoom in a compact phone", "Buyers who keep phones for many years", "Users of magnetic wireless chargers"],
     avoidIf: ["You need a physical SIM in the US", "You shoot log or high-frame-rate video", "You want top graphics performance for long gaming sessions"],
     reasonToBuy: "A 5× telephoto, 12GB of RAM, 256GB storage and seven years of updates in a 6.3-inch body.",

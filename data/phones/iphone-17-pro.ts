@@ -447,13 +447,13 @@ const phone: PhoneData = {
       limitations: "The 6.3-inch screen is smaller than Pro Max-class phones. Apple does not publish RAM or a written number of update years for this model, so Basis leaves both pending.",
     },
     battery: {
-      summary: "Solid tested endurance and 25W wireless charging, but no charger in the box and no published capacity.",
+      summary: "Average tested endurance and 25W wireless charging, but no charger in the box and no published capacity.",
       chain: {
         spec: "Apple claims up to 33 hours video playback; 25W MagSafe/Qi2",
         hardware: "Battery capacity not published; eSIM-only models have a larger battery per Apple",
         capability: "15h 23m in GSMArena's Active Use Score (nano-SIM unit)",
         benefit: "A full day of mixed use for most people, with fast top-ups",
-        bestFor: "Users who want reliable all-day battery in a compact phone",
+        bestFor: "Users who want fast wireless charging in a compact phone",
       },
       scenarios: [
         "A full workday of messaging, browsing and photos",

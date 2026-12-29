@@ -222,8 +222,8 @@ export const text: PhoneTextAr = {
     "البريد والدردشة والخرائط وتطبيقات البنوك طوال اليوم",
   "Keeping one phone well past 2030 with security patches":
     "الاحتفاظ بهاتف واحد إلى ما بعد 2030 بكثير مع تصحيحات الأمان",
-  "Strong measured endurance for its size; charging is ordinary.":
-    "صمود مقيس قوي بالنسبة إلى حجمه؛ والشحن عادي.",
+  "15:13h in GSMArena's battery test; charging is ordinary.":
+    "15:13 ساعة في اختبار البطارية من GSMArena؛ والشحن عادي.",
   "Google does not state the charging wattage, so charging is not scored; GSMArena measured 52% in 30 minutes and 1:29h to full. No charger in the box.":
     "لا تذكر Google قدرة الشحن، لذا لا يُحتسب الشحن؛ وقاس GSMArena ‏52% في 30 دقيقة و1:29 ساعة حتى الامتلاء. لا يوجد شاحن في العلبة.",
   "5,100 mAh typical, 50% in about 30 minutes":
@@ -258,8 +258,8 @@ export const text: PhoneTextAr = {
     "هاتف متوسط بدعم طويل ويدوم طويلًا، لكن كاميرته ومعالجه عاديان مقابل المال.",
   "Buyers who keep phones five years or more":
     "المشترون الذين يحتفظون بالهواتف خمس سنوات أو أكثر",
-  "People who want a compact phone with strong battery life":
-    "من يريدون هاتفًا صغيرًا بعمر بطارية قوي",
+  "People who want a compact phone with long software support":
+    "من يريدون هاتفًا صغيرًا بدعم برمجي طويل",
   "Everyday photos at 1x":
     "صور يومية عند 1x",
   "You zoom a lot":
