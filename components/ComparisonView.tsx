@@ -19,7 +19,7 @@ import type { PhoneData } from "../lib/types.ts";
 /** One phone's cell: each of its own spec rows on a line, named when the row title alone would be unclear. */
 function SpecCell({ parts, locale }: { parts: SpecPart[]; locale: Locale }) {
   return (
-    <td>
+    <td role="cell">
       {parts.map((x, i) => (
         <div className="spec-part" key={i}>
           {x.label && <small>{t(locale, x.label)}</small>}
@@ -288,19 +288,19 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
           <h2 id="specs-title">{t(locale, "The raw inputs")}</h2>
           <p>{t(locale, "Sources for each row are on the individual phone pages.")}</p>
         </div>
-        <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Full specification comparison")}>
-          <table className="spec-table">
-            <thead>
-              <tr>
-                <th scope="col">{t(locale, "Specification")}</th>
-                <th scope="col">{A}</th>
-                <th scope="col">{B}</th>
+        <div className="table-wrap spec-pair" tabIndex={0} role="region" aria-label={t(locale, "Full specification comparison")}>
+          <table className="spec-table" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">{t(locale, "Specification")}</th>
+                <th scope="col" role="columnheader">{A}</th>
+                <th scope="col" role="columnheader">{B}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {compareSpecs(a, b).map((r) => (
-                <tr key={r.title.join()}>
-                  <td>
+                <tr key={r.title.join()} role="row">
+                  <td role="rowheader">
                     {r.title.map((x) => t(locale, x)).join(" · ")}
                     <small>{t(locale, r.group)}</small>
                   </td>
