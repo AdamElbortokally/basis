@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { BACKEND, advisorEndpoint } from "../lib/backend.ts";
-import { href, msg, t, type Locale } from "../lib/i18n.ts";
+import { href, msg, t, tPlain, type Locale } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
 import { rich } from "../lib/rich.tsx";
 import { AnswerSkeleton } from "./Skeleton.tsx";
@@ -114,7 +114,7 @@ export function Advisor({ names, compact = false }: { names: Record<string, stri
             <p>{t(locale, "Ask in plain words. Ask Basis is an AI assistant, instructed to answer only from the phones and scores published on Basis.")}</p>
             <div className="advisor-starters">
               {STARTERS.map((s) => (
-                <button key={s} type="button" onClick={() => void ask(t(locale, s))} disabled={busy}>
+                <button key={s} type="button" onClick={() => void ask(tPlain(locale, s))} disabled={busy}>
                   {t(locale, s)}
                 </button>
               ))}

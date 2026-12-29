@@ -1,6 +1,6 @@
 // Every English UI string the site can show, so lib/i18n-ar.ts can be checked for completeness.
 // Two sources:
-//   1. string literals passed to t(locale, …), T(…) and rich(locale, …) anywhere in the code
+//   1. string literals passed to t(locale, …), tPlain(locale, …), T(…) and rich(locale, …) anywhere in the code
 //      (including both sides of a ternary inside the call);
 //   2. strings that reach t() from data: rubric names and notes, glossary entries, navigation,
 //      price tiers, phone spec labels, evidence types and the like.
@@ -60,7 +60,7 @@ export function codeKeys(): Set<string> {
     for (const file of files(join(ROOT, dir))) {
       const src = readFileSync(file, "utf8");
       for (const m of src.matchAll(/\bmsg\(\s*("(?:[^"\\]|\\.)*")\s*\)/g)) keys.add(unquote(m[1]));
-      for (const m of src.matchAll(/\b(?:t\(\s*(?:locale|"ar"|"en")\s*,|T\(|rich\(\s*locale\s*,)\s*/g)) {
+      for (const m of src.matchAll(/\b(?:t(?:Plain)?\(\s*(?:locale|"ar"|"en")\s*,|T\(|rich\(\s*locale\s*,)\s*/g)) {
         const arg = argument(src, m.index! + m[0].length);
         for (const lit of arg.matchAll(/"(?:[^"\\]|\\.)*"/g)) {
           const v = unquote(lit[0]);

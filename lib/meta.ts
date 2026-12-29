@@ -1,3 +1,4 @@
+import { withoutMarks } from "./bidi.ts";
 import type { Metadata } from "next";
 import { href, msg, t, type Locale } from "./i18n.ts";
 import { pageText } from "./seo.ts";
@@ -30,7 +31,8 @@ export function rawMeta(
   card: { url: string; alt: string },
   type: "website" | "article" = "article",
 ): Metadata {
-  const images = shareImages(href(locale, card.url), card.alt);
+  [title, description] = [title, description].map(withoutMarks);
+  const images = shareImages(href(locale, card.url), withoutMarks(card.alt));
   return {
     title: { absolute: title },
     description,

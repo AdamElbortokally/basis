@@ -1,8 +1,9 @@
 // Titles and descriptions of the /best/<area>/ pages, in either language. Kept apart from the view so
 // scripts/test-best-for.ts can check their lengths without rendering anything.
 import type { Metadata } from "next";
+import { withoutMarks } from "./bidi.ts";
 import { pageFor, type BestPage, type PriceTierDef } from "./best-for.ts";
-import { msg, t, type Locale } from "./i18n.ts";
+import { msg, t, tPlain, type Locale } from "./i18n.ts";
 import { rawMeta } from "./meta.ts";
 import { fullName } from "./names.ts";
 
@@ -30,18 +31,18 @@ export function bestForMeta(locale: Locale, areaSlug: string, tierId: string | n
   if (!page) return {};
   const { ranking } = page;
   const top = ranking.ranked[0];
-  const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
+  const T = (en: string, vars?: Record<string, string | number>) => tPlain(locale, en, vars);
   const aspect = T(page.area.aspect);
   const lead = top ? T("{name} leads with {score}/10.", { name: fullName(top.phone), score: top.score.toFixed(1) }) : "";
   const body = page.tier
     ? T("{n} phones ({tier}, US launch price) ranked for {aspect}, computed from sourced evidence.", {
         n: ranking.ranked.length,
-        tier: tierPhrase(locale, page.tier),
+        tier: withoutMarks(tierPhrase(locale, page.tier)),
         aspect,
       })
     : T("{n} phones ranked for {aspect}, computed from sourced evidence.", { n: ranking.ranked.length, aspect });
   const description = `${body} ${lead}`.trim().length <= 160 ? `${body} ${lead}`.trim() : body;
-  const title = `${bestForTitle(locale, page)}${SUFFIX}`;
+  const title = `${withoutMarks(bestForTitle(locale, page))}${SUFFIX}`;
   const meta = rawMeta(
     locale,
     page.path,

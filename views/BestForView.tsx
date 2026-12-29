@@ -1,6 +1,7 @@
 import { figureIn } from "../lib/bidi.ts";
 import { notFound } from "next/navigation";
 import { Badge } from "../components/Evidence.tsx";
+import { JsonLd } from "../components/JsonLd.tsx";
 import { Price } from "../components/Price.tsx";
 import { MARGIN, withinMargin } from "../lib/compare.ts";
 import {
@@ -183,7 +184,7 @@ export function BestForView({ locale, areaSlug, tierId }: { locale: Locale; area
   return (
     <>
       {jsonLd.map((j, i) => (
-        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j) }} />
+        <JsonLd key={i} data={j} />
       ))}
       <section className="page-head section-shell">
         <p className="eyebrow">

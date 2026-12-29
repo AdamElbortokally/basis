@@ -1,6 +1,7 @@
 // What the explainer pages (/learn/) compute from the phone data. Nothing here is typed by hand: every
 // rating comes from lib/scoring.ts (scoreGroup, so caps such as sustained performance apply exactly as on
 // phone pages), every value is the phone's own sourced factor value, localized by lib/localize.ts.
+import { figureIn } from "./bidi.ts";
 import { EXPLAINERS_AR } from "../data/explainers-ar.ts";
 import type { Locale } from "./i18n.ts";
 import { localizePhone } from "./localize.ts";
@@ -11,7 +12,9 @@ import { rateFactor, scoreGroup, type ScoredFactor } from "./scoring.ts";
 import { PRIORITY_IDS, type EvidenceType, type FactorKey, type PhoneData, type PriorityId } from "./types.ts";
 
 /** An explainer sentence in the page's language (data/explainers-ar.ts). Untranslated text stays English. */
-export const xt = (locale: Locale, en: string) => (locale === "ar" ? (EXPLAINERS_AR[en] ?? en) : en);
+export const xtPlain = (locale: Locale, en: string) => (locale === "ar" ? (EXPLAINERS_AR[en] ?? en) : en);
+/** The same for a web page, with its figures kept left to right (lib/bidi.ts). */
+export const xt = (locale: Locale, en: string) => figureIn(locale, xtPlain(locale, en));
 
 /** Every priority group a factor is weighted in, with its weight. */
 export const factorWeights = (key: FactorKey): { group: PriorityId; weight: number }[] =>

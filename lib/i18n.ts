@@ -7,6 +7,7 @@
 // Arabic text keeps Western digits, so scripts/validate.ts can check that every number in a translation
 // matches the English (a translation must never change a figure). A missing translation falls back to
 // English and fails validation; see scripts/check-i18n.ts.
+import { ltrFigures } from "./bidi.ts";
 import { AR } from "./i18n-ar.ts";
 
 export const LOCALES = ["en", "ar"] as const;
@@ -22,8 +23,21 @@ type Vars = Record<string, string | number>;
 const fill = (s: string, vars?: Vars) =>
   vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? (typeof vars[k] === "number" ? (vars[k] as number).toLocaleString("en-US") : String(vars[k])) : m)) : s;
 
-/** A UI string in the page's language. Unknown keys fall back to English. */
+const marked = new Map<string, string>();
+
+/**
+ * A UI string in the page's language. Unknown keys fall back to English. Figures in Arabic carry invisible marks that
+ * keep them left to right (lib/bidi.ts), so use tPlain for anything that is not visible page text: titles, feeds, pictures, questions sent on.
+ */
 export function t(locale: Locale, en: string, vars?: Vars): string {
+  if (locale !== "ar") return tPlain(locale, en, vars);
+  if (vars) return ltrFigures(tPlain(locale, en, vars));
+  let s = marked.get(en);
+  if (s === undefined) marked.set(en, (s = ltrFigures(tPlain(locale, en))));
+  return s;
+}
+
+export function tPlain(locale: Locale, en: string, vars?: Vars): string {
   if (locale !== "ar") return fill(en, vars);
   const ar = AR[en] ?? en;
   if (!vars) return ar;

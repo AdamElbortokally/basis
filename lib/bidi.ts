@@ -6,14 +6,16 @@ import type { Locale } from "./i18n.ts";
 const LRI = "\u2066";
 const PDI = "\u2069";
 
-/** Text between Arabic letters, Arabic punctuation, quotes and direction marks; a sentence, a clause or a list item ends a run too. */
-const RUN = /(?:(?![;:,.](?:\s|$)| — )[^\u0600-\u06ff«»\u200e\u200f\u2066-\u2069\n])+/g;
+/** Text between Arabic letters, Arabic punctuation, quotes, direction marks and unfilled {placeholders}; a sentence, a clause or a list item ends a run too. */
+const RUN = /(?:(?![;:,.](?:\s|$)| — )[^\u0600-\u06ff«»{}\u200e\u200f\n])+/g;
 /** A lone number, clock time, date with dots or slashes, or percentage already reads correctly. */
 const PLAIN = /^[\d.,:/]+%?$/;
 
-export function ltrFigures(s: string): string {
+/** Safe to run twice: marks already there are dropped first, so a figure placed into a sentence is marked with its neighbours. */
+export function ltrFigures(text: string): string {
+  const s = withoutMarks(text);
   if (!/\d|[A-Za-z]\+/.test(s)) return s;
-  if (!/[\u0600-\u06ff]/.test(s)) return LRI + s + PDI;
+  if (!/[\u0600-\u06ff\u200f]/.test(s)) return LRI + s + PDI;
   return s.replace(RUN, mark);
 }
 
