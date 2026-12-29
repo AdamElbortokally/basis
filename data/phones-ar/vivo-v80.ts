@@ -113,7 +113,7 @@ export const text: PhoneTextAr = {
   "vivo's full Saudi spec sheet has a Battery section (7200 mAh, 90W) and lists no wireless charging; read 2026-12-20.":
     "تحتوي صفحة مواصفات vivo السعودية الكاملة على قسم البطارية (7200 mAh، 90W) ولا تذكر شحنًا لاسلكيًا؛ قُرئت في 2026-12-20.",
   "Active use score 17h 09m":
-    "درجة الاستخدام الفعلي 17 ساعة و09 دقيقة",
+    "درجة الاستخدام الفعلي 17 ساعة و09 دقائق",
   "GSMArena's Active use score on its spec page.":
     "درجة الاستخدام الفعلي من GSMArena في صفحة المواصفات.",
   "Physical SIM and eSIM (Saudi Arabia)":
@@ -201,7 +201,7 @@ export const text: PhoneTextAr = {
   "Switching between many apps":
     "التنقل بين تطبيقات كثيرة",
   "A 7,200mAh battery in a 7.69 mm body, with a 17h 09m Active use score and 90W charging.":
-    "بطارية 7,200mAh في جسم بسماكة 7.69 مم، مع درجة استخدام فعلي 17 ساعة و09 دقيقة وشحن 90W.",
+    "بطارية 7,200mAh في جسم بسماكة 7.69 مم، مع درجة استخدام فعلي 17 ساعة و09 دقائق وشحن 90W.",
   "No wireless charging.":
     "لا يوجد شحن لاسلكي.",
   "7,200mAh typical, 90W FlashCharge":
@@ -209,7 +209,7 @@ export const text: PhoneTextAr = {
   "Large silicon-carbon cell in a slim body":
     "خلية سيليكون-كربون كبيرة في جسم نحيف",
   "GSMArena Active use score 17h 09m":
-    "درجة الاستخدام الفعلي من GSMArena 17 ساعة و09 دقيقة",
+    "درجة الاستخدام الفعلي من GSMArena 17 ساعة و09 دقائق",
   "A full day and more of use":
     "يوم كامل من الاستخدام وأكثر",
   "People who want a slim phone that lasts":
@@ -221,7 +221,7 @@ export const text: PhoneTextAr = {
   "7,200mAh battery in a 7.69 mm body with 90W charging.":
     "بطارية 7,200mAh في جسم بسماكة 7.69 مم مع شحن 90W.",
   "GSMArena Active use score of 17h 09m.":
-    "درجة استخدام فعلي من GSMArena تبلغ 17 ساعة و09 دقيقة.",
+    "درجة استخدام فعلي من GSMArena تبلغ 17 ساعة و09 دقائق.",
   "Real 3× periscope telephoto.":
     "تيليفوتو بريسكوبي حقيقي بتقريب 3×.",
   "IP68 and IP69 with eSIM in Saudi Arabia.":

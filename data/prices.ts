@@ -601,7 +601,7 @@ export const PRICES: LocalPrice[] = [
     "market": "EG",
     "store": "OPPO Egypt",
     "url": "https://www.oppostore.com/products/oppo-reno16-5g",
-    "price": 39999,
+    "price": 45999,
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": false,
@@ -692,6 +692,28 @@ export const PRICES: LocalPrice[] = [
     "price": 5299,
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-12-29"
+  },
+  {
+    "slug": "honor-x9e-pro",
+    "market": "SA",
+    "store": "Honor Saudi Arabia",
+    "url": "https://www.honor.com/sa-en/phones/honor-x9e-pro/buy/",
+    "price": 1799,
+    "currency": "SAR",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-12-29"
+  },
+  {
+    "slug": "honor-x9e-pro",
+    "market": "SA",
+    "store": "Honor Saudi Arabia",
+    "url": "https://www.honor.com/sa-en/phones/honor-x9e-pro/buy/",
+    "price": 2199,
+    "currency": "SAR",
+    "variant": "256 GB | 12 GB",
     "inStock": true,
     "checked": "2026-12-29"
   },

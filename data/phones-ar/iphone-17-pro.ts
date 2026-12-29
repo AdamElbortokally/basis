@@ -190,8 +190,8 @@ export const text: PhoneTextAr = {
     "$1,099 (256GB)",
   "A strong, well-tested camera phone with three 48MP rear cameras and a true 4× telephoto.":
     "هاتف تصوير قوي ومختبر جيدًا بثلاث كاميرات خلفية بدقة 48MP وعدسة تقريب 4× حقيقية.",
-  "DXOMARK scored it 168 overall but only 141 for tele zoom, so long-range shots are its weaker area. Apple does not publish the main sensor size, so Basis cannot score it.":
-    "منحه DXOMARK ‏168 إجمالًا لكن 141 فقط للتقريب، لذا اللقطات البعيدة هي جانبه الأضعف. ولا تنشر Apple حجم المستشعر الرئيسي، لذا لا يستطيع Basis احتسابه.",
+  "DXOMARK scored it 168 overall but only 141 for tele zoom, so long-range shots are its weaker area. Apple does not publish the main sensor size; Basis uses the size named in GSMArena's review.":
+    "منحه DXOMARK ‏168 إجمالًا لكن 141 فقط للتقريب، لذا اللقطات البعيدة هي جانبه الأضعف. ولا تنشر Apple حجم المستشعر الرئيسي؛ ويستخدم Basis الحجم المذكور في مراجعة GSMArena.",
   "48MP main, 48MP ultra-wide and 48MP 4× (100mm) telephoto":
     "رئيسية 48MP، وواسعة جدًا 48MP، وتقريب 48MP بمعامل 4× ‏(100mm)",
   "Three high-resolution rear cameras; the telephoto uses a tetraprism with 3D sensor-shift stabilization":

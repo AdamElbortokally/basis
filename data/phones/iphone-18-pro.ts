@@ -363,7 +363,7 @@ const phone: PhoneData = {
         bestFor: "People who care most about photo quality",
       },
       scenarios: ["Portraits with real background blur from the wide aperture", "Landscapes stopped down to ƒ/4.0 for sharpness front to back"],
-      limitations: "Native zoom is 4x; the 8x option is a crop. Apple does not publish the sensor size, so that factor is pending.",
+      limitations: "Native zoom is 4x; the 8x option is a crop. Apple does not publish the sensor size; Basis uses the size named in GSMArena's review.",
     },
     video: {
       summary: "The most complete video toolset on Basis: 4K120, ProRes RAW and Apple Log 2.",

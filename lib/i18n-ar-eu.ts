@@ -4,7 +4,7 @@ export const AR_EU: Record<string, string> = {
   "EU energy label": "ملصق الطاقة الأوروبي",
   "Energy class": "فئة كفاءة الطاقة",
   "Battery per full charge": "البطارية في الشحنة الكاملة",
-  "{h} h {m} min": "{h} ساعة و{m} دقيقة",
+  "{h} h {m} min": "{h} ساعات و{m} دقائق",
   "Charge cycles before 80% capacity": "دورات الشحن قبل أن تهبط السعة إلى 80%",
   "Drop reliability class": "فئة التحمّل عند السقوط",
   "Repairability class": "فئة قابلية الإصلاح",

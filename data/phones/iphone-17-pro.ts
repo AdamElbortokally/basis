@@ -396,7 +396,7 @@ const phone: PhoneData = {
         "Interiors and landscapes with the 48MP ultra-wide",
         "Stage or sports shots using the 8× crop in good light",
       ],
-      limitations: "DXOMARK scored it 168 overall but only 141 for tele zoom, so long-range shots are its weaker area. Apple does not publish the main sensor size, so Basis cannot score it.",
+      limitations: "DXOMARK scored it 168 overall but only 141 for tele zoom, so long-range shots are its weaker area. Apple does not publish the main sensor size; Basis uses the size named in GSMArena's review.",
     },
     video: {
       summary: "One of the most capable video phones on paper and in testing, with 4K 120 fps, Log and ProRes RAW.",

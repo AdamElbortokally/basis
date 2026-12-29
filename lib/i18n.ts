@@ -40,6 +40,8 @@ const COUNTED: Record<string, [string, string, string, string, string]> = {
   "سنوات": ["سنة واحدة", "سنتان", "سنتين", "سنة", "سنة"],
   "ساعات": ["ساعة واحدة", "ساعتان", "ساعتين", "ساعة", "ساعة"],
   "نقاط": ["نقطة واحدة", "نقطتان", "نقطتين", "نقطة", "نقطة"],
+  "أشهر": ["شهر واحد", "شهران", "شهرين", "شهرًا", "شهر"],
+  "دقائق": ["دقيقة واحدة", "دقيقتان", "دقيقتين", "دقيقة", "دقيقة"],
 };
 const COUNT_RE = new RegExp(`(^|[^\\d.,/:–-])(لـ |(?:من|في|على|درجات|يمتد|تشمل) )?(\\d[\\d,]*) (${Object.keys(COUNTED).join("|")})(?![\\u0600-\\u06FF])`, "g");
 /** Some strings are written with the 11-to-99 form instead, a few with an adjective that has to agree. */

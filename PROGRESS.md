@@ -5,6 +5,23 @@ Rules of the project live in `CLAUDE.md` and `docs/`; this file is only status, 
 
 ---
 
+## 29 December 2026: two Honor phones live
+
+**Live since 29 December.** Pull request 117: a sold-out Honor phone shows as out of stock without a guessed memory size. Pull request 118: Honor Magic9 Pro Max and Honor X9e Pro, and the Galaxy A18's measured refresh rate.
+
+**Waiting on the branch `honor-memory-2026-12-29`.**
+- Honor X9e Pro price in Saudi Arabia. The store's names count virtual memory ("24GB*+256GB"), so `honorVariant` in `lib/offers.ts` reads the real memory from the page's own footnote and gives no price without it. The Supabase `prices` function must be updated with the new `_lib/offers.ts` **before** the merge.
+- Best pages state the real ranking rule (under 80% evidence, or fewer than 3 factors, is pulled towards the typical phone) and say on each phone when it applied. The order is unchanged.
+- Arabic months and minutes agree with their number ("6 أشهر", not "6 شهرًا"), through `countAr`.
+- iPhone 17 Pro and 18 Pro no longer say the sensor size is unscored: it is scored, from GSMArena's reviews.
+
+**Decisions for Adam (each changes scores, winners or price tiers).**
+- When only one of two phones has a camera or video test, should Compare still name a winner?
+- UK launch prices include 20% VAT and US prices do not. Take it out before converting?
+- Raise the top of the battery scale above 10,000 mAh, so the Honor X9e Pro (11,000) can be scored?
+
+---
+
 ## 28 December 2026: labelled figures live, POCO F9 series added
 
 **Live since 28 December (pull request 112).** 71 newly proven facts, and 104 figures on 66 phones that Basis has not verified.
