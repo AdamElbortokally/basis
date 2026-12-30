@@ -441,7 +441,9 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                             {p.pricing.launchPriceUSD !== null && rate ? (
                               <small>
                                 {T(
-                                  "The US launch price converts to about {price} at {rate} {cur}/USD ({date}) — a conversion, not a local price; local prices can differ a lot because of taxes and import costs.",
+                                  p.pricing.converted
+                                    ? "The launch price in another country converts to about {price} at {rate} {cur}/USD ({date}) — a conversion, not a local price; local prices can differ a lot because of taxes and import costs."
+                                    : "The US launch price converts to about {price} at {rate} {cur}/USD ({date}) — a conversion, not a local price; local prices can differ a lot because of taxes and import costs.",
                                   {
                                     price: money(p.pricing.launchPriceUSD * rate.perUSD, cur, locale),
                                     rate: String(rate.perUSD),
