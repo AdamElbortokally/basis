@@ -1161,6 +1161,7 @@ const CORE: Record<string, string> = {
   "The Basis chain": "سلسلة Basis",
   "The Basis method": "منهج Basis",
   "The US launch price converts to about {price} at {rate} {cur}/USD ({date}) — a conversion, not a local price; local prices can differ a lot because of taxes and import costs.": "سعر الإطلاق الأمريكي يعادل نحو {price} بسعر {rate} {cur}/USD ({date}) — وهذا تحويل وليس سعرًا محليًا، فقد تختلف الأسعار المحلية كثيرًا بسبب الضرائب وتكاليف الاستيراد.",
+  "The launch price in another country converts to about {price} at {rate} {cur}/USD ({date}) — a conversion, not a local price; local prices can differ a lot because of taxes and import costs.": "سعر الإطلاق في بلد آخر يعادل نحو {price} بسعر {rate} {cur}/USD ({date}) — وهذا تحويل وليس سعرًا محليًا، فقد تختلف الأسعار المحلية كثيرًا بسبب الضرائب وتكاليف الاستيراد.",
   "The advisor couldn't load the phone data. Please try again shortly.": "تعذّر على المستشار تحميل بيانات الهواتف. يُرجى المحاولة بعد قليل.",
   "The advisor has reached its daily limit. Please try again tomorrow.": "بلغ المستشار حده اليومي. يُرجى المحاولة غدًا.",
   "The advisor is busy or has used today's free allowance. Please try again later.": "المستشار مشغول أو استهلك حصته المجانية لليوم. يُرجى المحاولة لاحقًا.",
