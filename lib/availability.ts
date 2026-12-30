@@ -22,7 +22,8 @@ export function availabilityText(status: AvailabilityStatus, market: Market, loc
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 // www.oppostore.com is OPPO's shop for Egypt only, so its address has no country part to look for.
-const COUNTRY_HOST: Record<AvailabilityCountry, RegExp> = { eg: /\/\/[^/]*\/(?:[^?#]*\/)?eg(?:[/\-.]|$)|\/\/(?:www\.)?[^/]*\.eg\/|^https:\/\/www\.oppostore\.com\//i, sa: /\/\/[^/]*\/(?:[^?#]*\/)?sa(?:[/\-_.]|$)|\/\/(?:www\.)?[^/]*\.sa\//i };
+// Nothing puts the country in front (sa.nothing.tech is its Saudi store), so that one address is named too.
+const COUNTRY_HOST: Record<AvailabilityCountry, RegExp> = { eg: /\/\/[^/]*\/(?:[^?#]*\/)?eg(?:[/\-.]|$)|\/\/(?:www\.)?[^/]*\.eg\/|^https:\/\/www\.oppostore\.com\//i, sa: /\/\/[^/]*\/(?:[^?#]*\/)?sa(?:[/\-_.]|$)|\/\/(?:www\.)?[^/]*\.sa\/|^https:\/\/sa\.nothing\.tech\//i };
 
 /**
  * Problems with the availability table, as messages (empty = fine). Rules: known phones and countries only;

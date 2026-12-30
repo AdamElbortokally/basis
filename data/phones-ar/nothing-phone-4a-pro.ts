@@ -140,8 +140,8 @@ export const text: PhoneTextAr = {
     "لم يعتمد Basis بعد اختبارًا قابلًا للمقارنة للذكاء الاصطناعي على الجهاز عبر المنصات.",
   "$499 (8GB / 128GB)":
     "$499 (8GB / 128GB)",
-  "The only phone under $500 on Basis with a real periscope telephoto (3.5x).":
-    "الهاتف الوحيد بأقل من $500 في Basis بعدسة تقريب بيريسكوب حقيقية (3.5x).",
+  "A real periscope telephoto (3.5x) for under $500.":
+    "عدسة تقريب بيريسكوب حقيقية (3.5x) بأقل من $500.",
   "The ultra-wide uses a small 1/4\" sensor and Nothing does not list its resolution. No independent camera test yet. Beyond 3.5x, zoom is cropped or digital.":
     "تستخدم الواسعة جدًا مستشعرًا صغيرًا مقاس 1/4\" ولا تذكر Nothing دقتها. ولا يوجد اختبار كاميرا مستقل بعد. وبعد 3.5x يكون التقريب قصًا أو رقميًا.",
   "50MP 1/1.56\" main with OIS, 50MP 3.5x periscope with OIS, ultra-wide":

@@ -484,6 +484,15 @@ export const reported: Record<string, Partial<Record<FactorKey, ReportedFigure>>
       "checked": "2026-12-27"
     }
   },
+  "nothing-phone-4a": {
+    "ultrawide-resolution": {
+      "value": "8 MP",
+      "by": "NanoReview",
+      "kind": "database",
+      "url": "https://nanoreview.net/en/phone/nothing-phone-4a",
+      "checked": "2026-12-30"
+    }
+  },
   "nothing-phone-4a-pro": {
     "ultrawide-resolution": {
       "value": "8 MP",

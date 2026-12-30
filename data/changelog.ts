@@ -283,4 +283,5 @@ export const CHANGELOG: ChangeEntry[] = [
   {"type":"evidence","date":"2026-12-29","phone":"galaxy-a18","name":"Samsung Galaxy A18","factors":[{"key":"display-refresh-rate","from":null,"to":90}],"scores":[{"field":"gaming","from":0.5,"to":1},{"field":"coverage","from":75,"to":78}]},
   {"type":"added","date":"2026-12-29","phone":"honor-magic9-pro-max","name":"Honor Magic9 Pro Max","scores":[{"field":"photography","from":null,"to":7.3},{"field":"video","from":null,"to":9.1},{"field":"travel","from":null,"to":8.1},{"field":"coverage","from":0,"to":45}]},
   {"type":"added","date":"2026-12-29","phone":"honor-x9e-pro","name":"Honor X9e Pro","scores":[{"field":"photography","from":null,"to":1.8},{"field":"travel","from":null,"to":4},{"field":"coverage","from":0,"to":36}]},
+  {"type":"added","date":"2026-12-30","phone":"nothing-phone-4a","name":"Nothing Phone (4a)","scores":[{"field":"video","from":null,"to":2.7},{"field":"gaming","from":null,"to":2.8},{"field":"productivity","from":null,"to":2.2},{"field":"travel","from":null,"to":3.3},{"field":"coverage","from":0,"to":71}]},
 ];
