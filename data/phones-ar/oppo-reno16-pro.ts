@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.32 بوصة",
   "191 g":
     "191 غ",
-  "About $1,210 (12GB / 512GB) — converted from £899, OPPO UK's official list price (September 2026)":
-    "نحو $1,210 (12GB / 512GB) — محوّلًا من £899، سعر القائمة الرسمي لدى OPPO UK ‏(سبتمبر 2026)",
-  "No US launch. OPPO UK lists £899 for the 12GB / 512GB model (OPPO UK's list price as of 16 September 2026; Basis found no earlier UK launch price). Converted at 0.74317 GBP per US dollar (European Central Bank reference rate, 2026-09-16). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
-    "لا يوجد إطلاق في الولايات المتحدة. تذكر OPPO UK سعر £899 لطراز 12GB / 512GB (سعر القائمة لدى OPPO UK في 16 سبتمبر 2026؛ ولم يجد Basis سعر إطلاق بريطانيًا أقدم). حُوّل بسعر 0.74317 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-09-16). تشمل الأسعار البريطانية ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا بجانب الأسعار الأمريكية.",
+  "About $1,008 (12GB / 512GB) — converted from £899, OPPO UK's official list price (September 2026), without the 20% UK tax":
+    "نحو $1,008 (12GB / 512GB) — محوّلًا من £899، سعر القائمة الرسمي لدى OPPO UK ‏(سبتمبر 2026)، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. OPPO UK lists £899 for the 12GB / 512GB model (OPPO UK's list price as of 16 September 2026; Basis found no earlier UK launch price). Converted at 0.74317 GBP per US dollar (European Central Bank reference rate, 2026-09-16). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£899 becomes £749.17; rate from gov.uk).":
+    "لا يوجد إطلاق في الولايات المتحدة. تذكر OPPO UK سعر £899 لطراز 12GB / 512GB (سعر القائمة لدى OPPO UK في 16 سبتمبر 2026؛ ولم يجد Basis سعر إطلاق بريطانيًا أقدم). حُوّل بسعر 0.74317 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-09-16). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£899 تصبح £749.17؛ والنسبة من gov.uk).",
   "Basis found no US listing from OPPO.":
     "لم يجد Basis قائمة أمريكية من OPPO.",
   "Not confirmed by Basis sources.":
@@ -138,10 +138,10 @@ export const text: PhoneTextAr = {
     "لم يُقَس بعد",
   "Basis has not adopted a comparable cross-platform on-device AI test.":
     "لم يعتمد Basis بعد اختبارًا قابلًا للمقارنة للذكاء الاصطناعي على الجهاز عبر المنصات.",
-  "About $1,210 (12GB / 512GB, converted from £899)":
-    "نحو $1,210 (12GB / 512GB، محوّلًا من £899)",
-  "Converted from OPPO UK's official list price (16 September 2026) at 0.74317 GBP/USD (ECB, 2026-09-16); includes VAT.":
-    "محوّل من سعر القائمة الرسمي لدى OPPO UK ‏(16 سبتمبر 2026) بسعر 0.74317 GBP/USD ‏(ECB، 2026-09-16)؛ شامل ضريبة القيمة المضافة.",
+  "About $1,008 (12GB / 512GB, converted from £899 without the 20% UK tax)":
+    "نحو $1,008 (12GB / 512GB، محوّلًا من £899 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from OPPO UK's official list price (16 September 2026) at 0.74317 GBP/USD (ECB, 2026-09-16); the 20% UK VAT is taken out first (gov.uk).":
+    "محوّل من سعر القائمة الرسمي لدى OPPO UK ‏(16 سبتمبر 2026) بسعر 0.74317 GBP/USD ‏(ECB، 2026-09-16)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "Four strong cameras in a compact body: 200MP main, 3.5× telephoto, 50MP autofocus ultra-wide and selfie.":
     "أربع كاميرات قوية في هيكل صغير: رئيسية 200MP، وتقريب 3.5×، وواسعة جدًا 50MP بتركيز تلقائي، وسيلفي.",
   "OPPO does not publish sensor sizes, and there is no independent camera score.":

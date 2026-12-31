@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "229 g",
   },
   pricing: {
-    launchPriceUSD: 1845,
-    display: "About $1,845 (12GB / 256GB) — converted from £1,399, the official UK launch price",
+    launchPriceUSD: 1538,
+    display: "About $1,538 (12GB / 256GB) — converted from £1,399, the official UK launch price, without the 20% UK tax",
     note:
-      "No US launch. Xiaomi UK's launch terms list an original price of £1,399 for the 12GB / 256GB model and £1,599 for 12GB / 512GB (promotion from 17 November 2026). Converted at 0.75808 GBP per US dollar (European Central Bank reference rates for 17 November 2026: 1.0989 USD and 0.83305 GBP per euro). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices. Reported euro price: €1,599 for 12GB / 256GB (Android Authority). Xiaomi's global spec page also lists a 16GB / 1TB version.",
+      "No US launch. Xiaomi UK's launch terms list an original price of £1,399 for the 12GB / 256GB model and £1,599 for 12GB / 512GB (promotion from 17 November 2026). Converted at 0.75808 GBP per US dollar (European Central Bank reference rates for 17 November 2026: 1.0989 USD and 0.83305 GBP per euro). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£1,399 becomes £1,165.83; rate from gov.uk). Reported euro price: €1,599 for 12GB / 256GB (Android Authority). Xiaomi's global spec page also lists a 16GB / 1TB version.",
     sourceId: "mi-uk-18promax-launch",
-    converted: { amount: 1399, currency: "GBP", perUSD: 0.75808, asOf: "2026-11-17" },
+    converted: { amount: 1399, currency: "GBP", perUSD: 0.75808, asOf: "2026-11-17", tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -359,13 +359,13 @@ const phone: PhoneData = {
       note: "Xiaomi: \"4000 nits multi-scenario peak brightness\"; read 2026-11-21.",
     },
     "launch-price-usd": {
-      value: "About $1,845 (12GB / 256GB, converted from £1,399)",
-      measure: 1845,
+      value: "About $1,538 (12GB / 256GB, converted from £1,399 without the 20% UK tax)",
+      measure: 1538,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "mi-uk-18promax-launch",
       date: "2026-11-17",
-      note: "Converted from the official UK launch price at 0.75808 GBP/USD (ECB, 2026-11-17); includes VAT.",
+      note: "Converted from the official UK launch price at 0.75808 GBP/USD (ECB, 2026-11-17); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {

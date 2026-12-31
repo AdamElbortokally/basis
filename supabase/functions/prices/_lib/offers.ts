@@ -14,12 +14,15 @@ export const UA = "BasisPriceCheck/1.0 (+https://basis-phones.vercel.app/methodo
  * A page for a phone must be on that phone's own brand's store. Extend only with official brand stores.
  * www.oppostore.com is where OPPO Egypt's own site sends its "Buy now" and "Online Store" links; it calls
  * itself OPPO's official online store in Egypt, run by OPPO's exclusive distributor there.
+ * www.vivostore.me is where vivo Saudi Arabia's own site sends its "Buy now" and "Online Store" links (Adam accepted it
+ * on 2026-12-31).
  */
 export const OFFICIAL_STORES: Record<string, RegExp[]> = {
   Samsung: [/^https:\/\/www\.samsung\.com\//],
   Apple: [/^https:\/\/www\.apple\.com\//],
   Honor: [/^https:\/\/www\.honor\.com\//],
   OPPO: [/^https:\/\/www\.oppo\.com\//, /^https:\/\/www\.oppostore\.com\//],
+  vivo: [/^https:\/\/www\.vivostore\.me\//],
 };
 export const OFFICIAL_STORE = new RegExp(Object.values(OFFICIAL_STORES).flat().map((r) => `(?:${r.source})`).join("|"));
 
@@ -407,14 +410,15 @@ function embeddedData(html: string): string {
 }
 
 /**
- * OPPO's Egyptian store (www.oppostore.com/products/…). The page's schema.org Product names the phone, its product
+ * The versions a product page of the OPPO Egypt or vivo Saudi store lists for exactly this phone (both shops run on the
+ * same system). The page's schema.org Product names the phone, its product
  * id and one Offer, for the default colour, without a memory size. The store's own product data, embedded in the
  * same page, lists every version ("Pop White / 12GB+256GB") with its price in piastres and its stock, but it also
  * lists OTHER phones (the Reno14 page carries the cheaper Reno14 F). So a version counts only when it has this
  * product's id, and only when the product name is exactly `match` and the default version's price equals the
  * published Offer. Anything else returns no price, never a guess.
  */
-export function oppoEgyptPrices(url: string, html: string, match: string, currency: string): VariantPrice[] {
+function ownVersions(url: string, html: string, match: string, currency: string): (VersionPrice & { version: Json })[] {
   let product: Json | undefined;
   for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
     try {
@@ -436,12 +440,38 @@ export function oppoEgyptPrices(url: string, html: string, match: string, curren
   }
   const price = (v: Json | undefined) => Number(v?.calculated_price) / 100;
   if (!versions.has(main) || price(versions.get(main)) !== Number(offer.price)) return [];
+  return [...versions.values()]
+    .filter((v) => list(v.prices).some((p) => String(p.currency_code).toUpperCase() === currency) && v.status === "published" && !v.deleted_at && price(v) > 0)
+    .map((version) => ({ version, price: price(version), inStock: Number(version.inventory_quantity) > 0 || version.allow_backorder === true }));
+}
+type VersionPrice = Omit<VariantPrice, "variant">;
+
+/** OPPO's Egyptian store: the memory size ends the version's title ("Pop White / 12GB+256GB"). */
+export function oppoEgyptPrices(url: string, html: string, match: string, currency: string): VariantPrice[] {
   const found: VariantPrice[] = [];
-  for (const v of versions.values()) {
-    const mem = /\/\s*(\d+)\s*GB\s*\+\s*(\d+)\s*(GB|TB)$/i.exec(clean(String(v.title ?? "")));
-    const inCurrency = list(v.prices).some((p) => String(p.currency_code).toUpperCase() === currency);
-    if (!mem || !inCurrency || v.status !== "published" || v.deleted_at || !(price(v) > 0)) continue;
-    found.push({ variant: `${size(mem[2], mem[3])} | ${size(mem[1], "GB")}`, price: price(v), inStock: Number(v.inventory_quantity) > 0 || v.allow_backorder === true });
+  for (const { version, ...rest } of ownVersions(url, html, match, currency)) {
+    const mem = /\/\s*(\d+)\s*GB\s*\+\s*(\d+)\s*(GB|TB)$/i.exec(clean(String(version.title ?? "")));
+    if (mem) found.push({ variant: `${size(mem[2], mem[3])} | ${size(mem[1], "GB")}`, ...rest });
+  }
+  return keepBest(found);
+}
+
+/**
+ * vivo's Saudi store (www.vivostore.me/products/…). Titles there are written by hand, so the memory comes from the
+ * version's own options ("12GB+256GB", "12+256"). "24GB*(8+16)+256GB" is 8 GB of real memory plus 16 GB borrowed from
+ * storage: only the 8 counts. A version sold with a camera or lens kit costs more than the phone, so any version with a
+ * kit in its options or title is left out. Gifts that come with every version stay. Coupons are never applied.
+ */
+export function vivoSaudiPrices(url: string, html: string, match: string, currency: string): VariantPrice[] {
+  const found: VariantPrice[] = [];
+  for (const { version, ...rest } of ownVersions(url, html, match, currency)) {
+    const options = list(version.options).map((o) => clean(String(o.value ?? "")));
+    if ([...options, String(version.title ?? "")].some((x) => /\bkit\b/i.test(x))) continue;
+    const mems = options.flatMap((x) => {
+      const m = /^(?:(\d+)\s*(?:GB)?|\d+\s*GB\s*\*\s*\((\d+)\s*\+\s*\d+\))\s*\+\s*(\d+)\s*(GB|TB)?$/i.exec(x);
+      return m ? [`${size(m[3], m[4] ?? "GB")} | ${size(m[1] ?? m[2], "GB")}`] : [];
+    });
+    if (mems.length === 1) found.push({ variant: mems[0], ...rest });
   }
   return keepBest(found);
 }
@@ -473,6 +503,7 @@ export async function storePrices(url: string, match: string, currency: string, 
   if (host === "www.apple.com") return applePrices(await fetchOnce(url), match, currency);
   if (host === "www.honor.com") return honorPrices(url, await fetchOnce(url), match, currency, fetchOnce);
   if (host === "www.oppostore.com") return oppoEgyptPrices(url, await fetchOnce(url), match, currency);
+  if (host === "www.vivostore.me") return vivoSaudiPrices(url, await fetchOnce(url), match, currency);
   if (host === "www.oppo.com") {
     if (!(await allowed(url))) throw new Error("robots.txt disallows this page");
     return oppoPrices(url, match, currency, fetchOnce);

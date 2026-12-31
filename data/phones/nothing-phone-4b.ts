@@ -12,10 +12,11 @@ const phone: PhoneData = {
     weight: "210 g",
   },
   pricing: {
-    launchPriceUSD: null,
-    display: "Price varies by market",
-    note: "No US launch. Nothing's launch post lists £299, €329 and ₹29,999 for 8GB + 128GB. Not converted yet: the UK price includes 20% tax, so next to the Phone (4a), priced from the UAE, it would look more expensive than it is.",
+    launchPriceUSD: 334,
+    display: "About $334 (8GB / 128GB) — converted from £299, the official UK launch price, without the 20% UK tax",
+    note: "No US launch. Nothing's launch post of 7 July 2026 lists £299, €329 and ₹29,999 for 8GB + 128GB. The UK price is converted at 0.74706 GBP per US dollar (European Central Bank reference rates, 2026-07-07). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£299 becomes £249.17; rate from gov.uk).",
     sourceId: "nothing-community-launch",
+    converted: { amount: 299, currency: "GBP", perUSD: 0.74706, asOf: "2026-07-07", tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -308,13 +309,13 @@ const phone: PhoneData = {
       note: "Nothing's spec sheet has a full connectivity section (SIM, 2G to 5G bands, Wi-Fi, Bluetooth, location, NFC) with no satellite feature.",
     },
     "launch-price-usd": {
-      value: "No US launch price",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "No US launch. Nothing's launch post lists £299, €329 and ₹29,999 for 8GB + 128GB. Not converted yet: the UK price includes 20% tax, so next to the Phone (4a), priced from the UAE, it would look more expensive than it is.",
+      value: "About $334 (8GB / 128GB, converted from £299 without the 20% UK tax)",
+      measure: 334,
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "nothing-community-launch",
+      date: "2026-07-07",
+      note: "Converted from the official UK launch price at 0.74706 GBP/USD (ECB, 2026-07-07); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {

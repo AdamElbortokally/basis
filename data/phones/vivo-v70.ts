@@ -377,7 +377,7 @@ const phone: PhoneData = {
         bestFor: "Casual gamers",
       },
       scenarios: ["Short sessions of popular 3D games", "Casual games at 120Hz"],
-      limitations: "64.8% GPU stability is the lowest of the Android mid-rangers on Basis; GSMArena also could not get games to run dependably above 60fps.",
+      limitations: "GPU stability is only 64.8%, so long games slow down; GSMArena also could not get games to run dependably above 60fps.",
     },
     productivity: {
       summary: "12GB RAM and 256GB in the Middle East, with a capable CPU that never throttled.",

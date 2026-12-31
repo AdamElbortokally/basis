@@ -81,7 +81,7 @@ const A = `[[redmi-note-17-pro-max]] هو الأفضل للبطارية بأقل
 - بطارية 10.0/10، أعلى تقييم في فئته السعرية.
 - سفر 7.0/10 وقيمة 7.9/10، وهو خيار متوازن للاستخدام اليومي والتنقل.
 - سعر الإطلاق نحو $494 (محوّل من MYR)، وتختلف أسعار المتاجر المحلية.
-- إن أردت بديلًا، فإن [[honor-600]] يحقق بطارية 7.6/10 بسعر نحو $749.
+- إن أردت بديلًا، فإن [[honor-600]] يحقق بطارية 7.6/10 بسعر نحو $624.
 المقابل: نقاط ضعفه غير مذكورة هنا؛ راجع صفحته على Basis.`;
 assert.deepEqual(trimHistory([{ role: "user", content: Q }, { role: "assistant", content: A }]).map((m) => m.content), [Q, A], "the last exchange is kept whole");
 const long = trimHistory([{ role: "user", content: "x" }, { role: "assistant", content: "y" }, { role: "user", content: Q }, { role: "assistant", content: `${A}\n${A}\n${A}` }]);

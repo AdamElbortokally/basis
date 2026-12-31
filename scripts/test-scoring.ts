@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { diffStates, statesOf } from "../lib/changelog.ts";
-import { bestInClassSlugs } from "../lib/bestpick.ts";
+import { MIN_SOLID_AREAS, bestInClassSlugs } from "../lib/bestpick.ts";
 import { basisNote } from "../lib/labels.ts";
 import { MIN_COVERAGE, VALUE_POINTS_PER_OVERALL_POINT, rankScore, trust, bestFor, buildValueModel, classOf, classStanding, expectedOverall, fitPriceCurve, localValueRanking, rateFactor, registerMarket, scoreFactor, scoreGroup, scorePhone, valueAt, valueModel } from "../lib/scoring.ts";
 import { rateFor } from "../lib/prices.ts";
@@ -20,6 +20,7 @@ import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { matchPhones } from "../lib/matcher.ts";
 import { AT_TOP, compare, withinMargin } from "../lib/compare.ts";
 import { compareThree } from "../lib/compare3.ts";
+import { leadHolds, sharedScores } from "../lib/compare.ts";
 import { allPairs, pairSlug } from "../lib/phones.ts";
 import { CATEGORY_IDS, PRIORITY_IDS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -311,8 +312,22 @@ for (const [a, b] of allPairs()) {
   }
   for (const p of phones) if (scorePhone(p).overall === null) assert.equal(classStanding(p, phones), null, `${p.identity.slug}: no overall, no standing`);
 }
-// The two lines on a phone page must not contradict: the best-pick badge and "rank 1 among phones at its price" agree.
-for (const p of phones) assert.equal(bestInClassSlugs(phones).has(p.identity.slug), classStanding(p, phones)?.rank === 1, `${p.identity.slug}: best-pick badge and class rank disagree`);
+// The two lines on a phone page must not contradict: a phone has the best-pick badge exactly when it has the highest
+// overall in its price class AND ranks first among phones at its price. Worked out here without lib/bestpick.ts.
+{
+  const badge = bestInClassSlugs(phones);
+  const eligible = phones.map((p) => ({ p, cls: classOf(p), s: scorePhone(p) })).filter((x) => x.cls !== null && x.s.overall !== null && x.s.areasTotal - x.s.thinAreas.length >= MIN_SOLID_AREAS);
+  const without: string[] = [];
+  for (const cls of new Set(eligible.map((x) => x.cls))) {
+    const peers = eligible.filter((x) => x.cls === cls);
+    const max = Math.max(...peers.map((x) => x.s.overall as number));
+    const winners = peers.filter((x) => x.s.overall === max && classStanding(x.p, phones)?.rank === 1);
+    if (!winners.length) without.push(cls as string);
+    for (const x of peers) assert.equal(badge.has(x.p.identity.slug), winners.includes(x), `${x.p.identity.slug}: the badge must mean first on both scales, and first on both scales must mean the badge`);
+  }
+  for (const slug of badge) assert.ok(eligible.some((x) => x.p.identity.slug === slug), `${slug}: badge without a class, an overall or enough solid areas`);
+  console.log(`✓ best pick: first on both scales or no badge (price classes without one now: ${without.join(", ") || "none"})`);
+}
 console.log("✓ one number: comparisons, pages and cards share the market scale; the class standing is secondary only");
 
 // 8. The margin is exact: a 0.3 lead names a winner, a 0.2 lead is a tie (scores have one decimal; no float drift).
@@ -321,8 +336,43 @@ assert.equal(withinMargin(6.9, 6.7), true);
 for (const [a, b] of allPairs())
   for (const q of compare(a, b).questions)
     if (q.a.confident !== null && q.b.confident !== null && Math.round(Math.abs(q.a.confident - q.b.confident) * 10) >= 3)
-      assert.notEqual(q.winner, "tie", `${pairSlug(a, b)} ${q.id}: a lead of 0.3 or more must name a winner`);
-console.log("✓ margin: leads of 0.3 or more always name a winner");
+      assert.notEqual(q.winner, "tie", `${pairSlug(a, b)} ${q.id}: a lead of 0.3 or more is never a tie`);
+console.log("✓ margin: leads of 0.3 or more are never called a tie");
+
+// 8b. Two phones not tested the same way: the higher score names a winner only if that phone also leads on the factors
+// evidenced for both. Worked out here from the raw factors, over every pair, in both orders.
+{
+  let held = 0;
+  let uneven = 0;
+  for (const [a, b] of allPairs()) {
+    const back = compare(b, a).questions;
+    for (const q of compare(a, b).questions) {
+      const at = `${pairSlug(a, b)} ${q.id}`;
+      const mirror = back.find((x) => x.id === q.id)!;
+      assert.equal(mirror.winner, q.winner === "a" ? "b" : q.winner === "b" ? "a" : q.winner, `${at}: the order of the phones changed the answer`);
+      assert.equal(q.uneven !== null, mirror.uneven !== null, `${at}: the order of the phones changed the reason`);
+      const oneSided = q.a.factors.filter((f, i) => f.counted !== q.b.factors[i].counted);
+      if (q.uneven) {
+        uneven++;
+        assert.equal(q.winner, "unknown", `${at}: an uneven lead must not name a winner`);
+        assert.ok(oneSided.length > 0 && q.uneven.only.length === oneSided.length, `${at}: the one-sided factors must be listed`);
+        assert.ok(q.uneven.only.every((r) => (r.a === null) !== (r.b === null)), `${at}: each is known for exactly one phone`);
+        assert.notEqual(q.uneven.leader, (q.a.confident as number) > (q.b.confident as number) ? "a" : "b", `${at}: the higher score leads on shared factors too, so it should have won`);
+      }
+      if (q.winner !== "a" && q.winner !== "b") continue;
+      const [w, l] = q.winner === "a" ? [q.a, q.b] : [q.b, q.a];
+      assert.ok(leadHolds(w, l), `${at}: winner does not lead on the shared factors`);
+      if (!oneSided.length) continue;
+      held++;
+      const both = w.factors.map((f, i) => [f, l.factors[i]] as const).filter(([x, y]) => x.counted && y.counted);
+      assert.ok(both.some(([x, y]) => (x.rating as number) > (y.rating as number)), `${at}: the winner is ahead on no shared factor`);
+    }
+  }
+  assert.ok(held > 0 && uneven > 0, "both outcomes occur in the real data");
+  // Tested alike, the shared scores are the scores themselves.
+  for (const p of phones) for (const g of Object.values(scorePhone(p).groups)) if (g.id !== "value" && g.confident !== null) assert.deepEqual(sharedScores(g, g), { a: g.confident, b: g.confident, even: true }, `${p.identity.slug} ${g.id}: shared score differs from the score`);
+  console.log(`✓ not tested the same way: ${uneven} answers name no winner; ${held} uneven leads hold on the shared factors`);
+}
 
 // 9. Value: what the price curve says a phone's price usually buys, and how far the phone is above or below it.
 {

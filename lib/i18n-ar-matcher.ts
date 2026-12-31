@@ -21,6 +21,7 @@ export const AR_MATCHER: Record<string, string> = {
     "لا يتتبع Basis سعرًا في متجر رسمي في {country} لهذا الهاتف ولم يُطرح في الولايات المتحدة، لذا قورنت ميزانيتك {budget} بسعر إطلاقه الرسمي في بلد آخر، {original}، محوَّلًا إلى {usd} (نحو {local} بسعر صرف {asOf}). والأسعار في {country} أعلى في الغالب، فتحقق منها قبل الشراء.",
   "Basis tracks no official-store price in {country} for this phone, so your {budget} was compared with its price at {store}, {original}, converted to {usd} (about {local} at the {asOf} rate). Prices in {country} are often higher, so check before you buy.":
     "لا يتتبع Basis سعرًا في متجر رسمي في {country} لهذا الهاتف، لذا قورنت ميزانيتك {budget} بسعره لدى {store}، {original}، محوَّلًا إلى {usd} (نحو {local} بسعر صرف {asOf}). والأسعار في {country} أعلى في الغالب، فتحقق منها قبل الشراء.",
+  "{price} (compared without its {rate}% tax)": "{price} (قورن دون ضريبته البالغة {rate}%)",
   "official launch price {launch} in another country, about {local}, over your {budget}": "سعر الإطلاق الرسمي {launch} في بلد آخر، نحو {local}، أعلى من ميزانيتك {budget}",
   "official launch price {launch} in another country, about ${price}, over your ${budget}": "سعر الإطلاق الرسمي {launch} في بلد آخر، نحو ${price}، أعلى من ميزانيتك ${budget}",
   "Some phones were left out because Basis has no price for them. Compare their local prices yourself.": "استُبعدت بعض الهواتف لأن Basis لا يملك سعرًا لها. قارن أسعارها المحلية بنفسك.",

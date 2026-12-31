@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.4 بوصة",
   "198 g":
     "198 غ",
-  "About $1,582 (12GB / 256GB) — converted from £1,199, the official UK launch price":
-    "نحو $1,582 (12GB / 256GB) — محوَّل من £1,199، سعر الإطلاق الرسمي في المملكة المتحدة",
-  "No US launch. Xiaomi UK's launch terms list an original price of £1,199 for the 12GB / 256GB model and £1,399 for 12GB / 512GB (promotion from 17 November 2026). Converted at 0.75808 GBP per US dollar (European Central Bank reference rates for 17 November 2026: 1.0989 USD and 0.83305 GBP per euro). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices. Reported euro price: €1,399 for 12GB / 256GB (Android Authority).":
-    "لا يوجد إطلاق أمريكي. تذكر شروط إطلاق Xiaomi UK سعرًا أصليًا قدره £1,199 لطراز 12GB / 256GB و£1,399 لطراز 12GB / 512GB (العرض يبدأ في 17 نوفمبر 2026). حُوِّل بسعر 0.75808 جنيه إسترليني لكل دولار أمريكي (أسعار البنك المركزي الأوروبي المرجعية ليوم 17 نوفمبر 2026: 1.0989 دولار و0.83305 جنيه لكل يورو). أسعار المملكة المتحدة تشمل ضريبة القيمة المضافة؛ وأسعار الإطلاق الأمريكية لا تشمل ضريبة المبيعات، لذا يبدو هذا الرقم أعلى قليلًا مقارنةً بالأسعار الأمريكية. السعر المعلن باليورو: €1,399 لطراز 12GB / 256GB (Android Authority).",
+  "About $1,318 (12GB / 256GB) — converted from £1,199, the official UK launch price, without the 20% UK tax":
+    "نحو $1,318 (12GB / 256GB) — محوَّل من £1,199، سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Xiaomi UK's launch terms list an original price of £1,199 for the 12GB / 256GB model and £1,399 for 12GB / 512GB (promotion from 17 November 2026). Converted at 0.75808 GBP per US dollar (European Central Bank reference rates for 17 November 2026: 1.0989 USD and 0.83305 GBP per euro). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£1,199 becomes £999.17; rate from gov.uk). Reported euro price: €1,399 for 12GB / 256GB (Android Authority).":
+    "لا يوجد إطلاق أمريكي. تذكر شروط إطلاق Xiaomi UK سعرًا أصليًا قدره £1,199 لطراز 12GB / 256GB و£1,399 لطراز 12GB / 512GB (العرض يبدأ في 17 نوفمبر 2026). حُوِّل بسعر 0.75808 جنيه إسترليني لكل دولار أمريكي (أسعار البنك المركزي الأوروبي المرجعية ليوم 17 نوفمبر 2026: 1.0989 دولار و0.83305 جنيه لكل يورو). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£1,199 تصبح £999.17؛ والنسبة من gov.uk). السعر المعلن باليورو: €1,399 لطراز 12GB / 256GB (Android Authority).",
   "Basis found no US listing from Xiaomi.":
     "لم يجد Basis قائمة أمريكية من Xiaomi.",
   "Not confirmed by Basis sources — check carrier support before importing.":
@@ -132,10 +132,10 @@ export const text: PhoneTextAr = {
     "ذروة 4,000 nits",
   "Xiaomi: \"4000 nits multi-scenario peak brightness\"; read 2026-11-21.":
     "Xiaomi: \"4000 nits multi-scenario peak brightness\"؛ قُرئت في 2026-11-21.",
-  "About $1,582 (12GB / 256GB, converted from £1,199)":
-    "نحو $1,582 (12GB / 256GB، محوَّل من £1,199)",
-  "Converted from the official UK launch price at 0.75808 GBP/USD (ECB, 2026-11-17); includes VAT.":
-    "محوَّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.75808 GBP/USD (البنك المركزي الأوروبي، 2026-11-17)؛ يشمل ضريبة القيمة المضافة.",
+  "About $1,318 (12GB / 256GB, converted from £1,199 without the 20% UK tax)":
+    "نحو $1,318 (12GB / 256GB، محوَّل من £1,199 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from the official UK launch price at 0.75808 GBP/USD (ECB, 2026-11-17); the 20% UK VAT is taken out first (gov.uk).":
+    "محوَّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.75808 GBP/USD (البنك المركزي الأوروبي، 2026-11-17)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "Two large 200MP sensors: a 1/1.28-inch main camera and a 1/1.56-inch 3.2× periscope, both stabilised, co-engineered with Leica.":
     "مستشعران كبيران بدقة 200MP: كاميرا رئيسية بحجم 1/1.28 بوصة وعدسة بيريسكوبية 3.2× بحجم 1/1.56 بوصة، كلاهما مثبّت، بالتعاون مع Leica.",
   "The telephoto is 3.2×, shorter than a 5× periscope, and there is no independent camera score yet.":

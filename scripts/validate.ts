@@ -1,4 +1,5 @@
 // Data validation. Runs before every build (`npm run build`) and fails it on any error.
+import { convertedErrors } from "../lib/converted.ts";
 import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -141,9 +142,7 @@ function checkPhone(p: PhoneData) {
   }
   const cv = p.pricing.converted;
   if (cv) {
-    if (p.pricing.launchPriceUSD === null) err(id, "pricing.converted needs launchPriceUSD");
-    else if (Math.abs(Math.round(cv.amount / cv.perUSD) - p.pricing.launchPriceUSD) > 1)
-      err(id, `pricing.converted: ${cv.amount} ${cv.currency} at ${cv.perUSD}/USD is $${Math.round(cv.amount / cv.perUSD)}, not $${p.pricing.launchPriceUSD}`);
+    for (const e of convertedErrors(p.pricing, p.factors["launch-price-usd"]?.value ?? "")) err(id, e);
     if (!/convert/i.test(p.pricing.display)) err(id, 'pricing.display must say the price is converted');
     if (!DATE.test(cv.asOf)) err(id, "pricing.converted.asOf must be YYYY-MM or YYYY-MM-DD");
     if (!/convert/i.test(p.factors["launch-price-usd"]?.value ?? "")) err(id, "factors.launch-price-usd value must say the price is converted");

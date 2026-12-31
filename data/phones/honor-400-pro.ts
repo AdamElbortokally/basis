@@ -12,11 +12,11 @@ const phone: PhoneData = {
     weight: "205 g",
   },
   pricing: {
-    launchPriceUSD: 944,
-    display: "About $944 (UK model) — converted from £699.99, the official UK price",
-    note: "No US launch. Honor UK's official buying guide gives the HONOR 400 Pro at £699.99 from its 22 May 2025 release (global rollout began in early June). Converted at 0.7417 GBP per US dollar (European Central Bank reference rates via Frankfurter, 2025-05-23). UK prices include VAT; US launch prices exclude sales tax.",
+    launchPriceUSD: 786,
+    display: "About $786 (UK model) — converted from £699.99, the official UK price, without the 20% UK tax",
+    note: "No US launch. Honor UK's official buying guide gives the HONOR 400 Pro at £699.99 from its 22 May 2025 release (global rollout began in early June). Converted at 0.7417 GBP per US dollar (European Central Bank reference rates via Frankfurter, 2025-05-23). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£699.99 becomes £583.33; rate from gov.uk).",
     sourceId: "honor-uk-buying-guide",
-    converted: {"amount": 699.99, "currency": "GBP", "perUSD": 0.7417, "asOf": "2025-05-23"},
+    converted: {"amount": 699.99, "currency": "GBP", "perUSD": 0.7417, "asOf": "2025-05-23", tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" }},
   },
   regional: {
     us: {
@@ -322,13 +322,13 @@ const phone: PhoneData = {
       note: "Honor's spec sheet read on 2026-12-16 gives no nit figure for the 400 Pro display.",
     },
     "launch-price-usd": {
-      value: "About $944 (UK model, converted from £699.99)",
-      measure: 944,
+      value: "About $786 (UK model, converted from £699.99 without the 20% UK tax)",
+      measure: 786,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "honor-uk-buying-guide",
       date: "2025-05-22",
-      note: "Converted from the official UK price at 0.7417 GBP/USD (ECB via Frankfurter, 2025-05-23); includes VAT.",
+      note: "Converted from the official UK price at 0.7417 GBP/USD (ECB via Frankfurter, 2025-05-23); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {

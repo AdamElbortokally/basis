@@ -11,7 +11,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -22,7 +22,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -33,7 +33,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -44,7 +44,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -55,7 +55,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -66,7 +66,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -77,7 +77,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -88,7 +88,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512GB | 12GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -99,7 +99,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "1TB | 12GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -110,7 +110,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -121,7 +121,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -132,7 +132,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a57",
@@ -143,7 +143,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a57",
@@ -154,7 +154,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a57",
@@ -165,7 +165,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a37",
@@ -176,7 +176,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a37",
@@ -187,7 +187,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a07",
@@ -209,7 +209,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB",
     "inStock": false,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a27",
@@ -220,7 +220,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26",
@@ -231,7 +231,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26",
@@ -242,7 +242,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -253,7 +253,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-plus",
@@ -264,7 +264,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -275,7 +275,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "128 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -286,7 +286,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-fe",
@@ -297,7 +297,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -308,7 +308,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -319,7 +319,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s26-ultra",
@@ -330,7 +330,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -341,7 +341,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256GB | 12GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -352,7 +352,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512GB | 12GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-s25-ultra",
@@ -363,7 +363,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1TB | 12GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -374,7 +374,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -385,7 +385,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-z-fold8",
@@ -396,7 +396,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB | 16 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-z-flip8",
@@ -407,7 +407,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-z-flip8",
@@ -418,7 +418,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a57",
@@ -429,7 +429,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "128 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a57",
@@ -440,7 +440,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a57",
@@ -451,7 +451,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a57",
@@ -462,7 +462,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a37",
@@ -473,7 +473,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "128 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "galaxy-a37",
@@ -484,7 +484,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "iphone-18-pro",
@@ -495,7 +495,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "iphone-18-pro",
@@ -506,7 +506,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "iphone-18-pro",
@@ -517,7 +517,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "iphone-18-pro",
@@ -528,7 +528,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "2 TB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -539,7 +539,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -550,7 +550,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -561,7 +561,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "1 TB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "iphone-18-pro-max",
@@ -572,7 +572,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "2 TB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "iphone-17e",
@@ -583,7 +583,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "iphone-17e",
@@ -594,7 +594,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "oppo-reno16",
@@ -604,8 +604,8 @@ export const PRICES: LocalPrice[] = [
     "price": 45999,
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
-    "inStock": false,
-    "checked": "2026-12-29"
+    "inStock": true,
+    "checked": "2026-12-31"
   },
   {
     "slug": "oppo-reno16-pro",
@@ -616,7 +616,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "oppo-reno14",
@@ -627,7 +627,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": false,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "oppo-reno14-pro",
@@ -638,7 +638,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 12 GB",
     "inStock": false,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "oppo-find-x9-pro",
@@ -649,7 +649,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 16 GB",
     "inStock": false,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "oppo-find-x10",
@@ -660,7 +660,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "oppo-find-x10-pro-max",
@@ -671,7 +671,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "EGP",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "honor-magic9-pro-max",
@@ -682,7 +682,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "honor-magic9-pro-max",
@@ -693,7 +693,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "honor-x9e-pro",
@@ -704,7 +704,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "honor-x9e-pro",
@@ -715,7 +715,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "honor-600-pro",
@@ -726,7 +726,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "",
     "inStock": false,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "honor-600",
@@ -737,7 +737,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": false,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "honor-600",
@@ -748,7 +748,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "oppo-reno16",
@@ -759,7 +759,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "oppo-reno16",
@@ -770,7 +770,7 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "256 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   {
     "slug": "oppo-reno16-pro",
@@ -781,6 +781,149 @@ export const PRICES: LocalPrice[] = [
     "currency": "SAR",
     "variant": "512 GB | 12 GB",
     "inStock": true,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-x500",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/vivo-x-500",
+    "price": 3999,
+    "currency": "SAR",
+    "variant": "256 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-x500-pro-max",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/vivo-x-500-pro-max",
+    "price": 5999,
+    "currency": "SAR",
+    "variant": "512 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-x300-ultra",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/vivo-x-300-ultra",
+    "price": 6499,
+    "currency": "SAR",
+    "variant": "512 GB | 16 GB",
+    "inStock": true,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-x300-pro",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/vivo-x-300-pro",
+    "price": 4499,
+    "currency": "SAR",
+    "variant": "512 GB | 16 GB",
+    "inStock": false,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-x300-fe",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/vivo-x-300-fe",
+    "price": 3199,
+    "currency": "SAR",
+    "variant": "256 GB | 12 GB",
+    "inStock": false,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-x300-fe",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/vivo-x-300-fe",
+    "price": 3499,
+    "currency": "SAR",
+    "variant": "512 GB | 12 GB",
+    "inStock": false,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-v80",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/v-80",
+    "price": 2499,
+    "currency": "SAR",
+    "variant": "256 GB | 8 GB",
+    "inStock": false,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-v80-lite",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/v-80-lite",
+    "price": 1699,
+    "currency": "SAR",
+    "variant": "128 GB | 8 GB",
+    "inStock": false,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-v80-lite",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/v-80-lite",
+    "price": 1820,
+    "currency": "SAR",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-v70",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/vivo-v-70",
+    "price": 2149,
+    "currency": "SAR",
+    "variant": "256 GB | 8 GB",
+    "inStock": false,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-v70",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/vivo-v-70",
+    "price": 2299,
+    "currency": "SAR",
+    "variant": "256 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-v70",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/vivo-v-70",
+    "price": 2399,
+    "currency": "SAR",
+    "variant": "512 GB | 12 GB",
+    "inStock": true,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "vivo-v70-fe",
+    "market": "SA",
+    "store": "vivo Saudi Arabia",
+    "url": "https://www.vivostore.me/products/vivo-v-70-fe",
+    "price": 1799,
+    "currency": "SAR",
+    "variant": "256 GB | 12 GB",
+    "inStock": false,
+    "checked": "2026-12-31"
   }
 ];

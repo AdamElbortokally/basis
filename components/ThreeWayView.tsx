@@ -28,7 +28,9 @@ export function ThreeWayView({
         ? t(locale, "{a} and {b} lead together", { a: names[r.leaders[0]], b: names[r.leaders[1]] })
         : r.outcome === "close"
           ? t(locale, "Too close to call")
-          : short(r);
+          : r.outcome === "uneven"
+            ? t(locale, "Not all tested the same way")
+            : short(r);
   // Name the phones whose score is provisional, thin or pending, so the reader knows what blocks the call.
   const short = (r: AreaRow) => {
     const who = r.scores.flatMap((g, i) => (g.solid === null ? [names[i]] : []));
@@ -50,7 +52,7 @@ export function ThreeWayView({
         <p className="eyebrow">{t(locale, "Comparison")}</p>
         <h2 className="cmp-title">{names.join(vs)}</h2>
         <p className="lede">
-          {t(locale, "Area by area, on the same rules as a two-phone comparison: a phone leads only when it is at least 0.3 points ahead of both others and all three have at least 60% of the evidence in. Open any pair below for the reasoning.")}
+          {t(locale, "Area by area, on the same rules as a two-phone comparison: a phone leads only when it is at least 0.3 points ahead of both others and all three have at least 60% of the evidence in. If one phone has a test another lacks, it must also lead on what is known for both. Open any pair below for the reasoning.")}
         </p>
       </section>
 
@@ -86,34 +88,34 @@ export function ThreeWayView({
         <h2 id="trio-areas" className="visually-hidden">
           {t(locale, "Area by area")}
         </h2>
-        <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Area by area")}>
-          <table className="trio-table">
-            <thead>
-              <tr>
-                <th scope="col">{t(locale, "Area")}</th>
+        <div className="table-wrap pair-table" tabIndex={0} role="region" aria-label={t(locale, "Area by area")}>
+          <table className="trio-table" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">{t(locale, "Area")}</th>
                 {names.map((n) => (
-                  <th scope="col" key={n}>
+                  <th scope="col" role="columnheader" key={n}>
                     {n}
                   </th>
                 ))}
-                <th scope="col">{t(locale, "Verdict")}</th>
+                <th scope="col" role="columnheader" className="trio-call">{t(locale, "Verdict")}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {rows.map((r) => (
-                <tr key={r.id}>
-                  <th scope="row">{groupName(locale, r.id)}</th>
+                <tr key={r.id} role="row">
+                  <th scope="row" role="rowheader">{groupName(locale, r.id)}</th>
                   {r.scores.map((g, i) => {
                     const note = basisNote(locale, g);
                     return (
-                      <td key={i} className={r.leaders.includes(i) ? "lead" : undefined}>
+                      <td key={i} role="cell" className={r.leaders.includes(i) ? "lead" : undefined}>
                         <b className={g.provisional ? "provisional" : undefined}>{g.score?.toFixed(1) ?? "—"}</b>
                         {g.provisional ? <small> {t(locale, "provisional")}</small> : null}
                         {note ? <small> {note}</small> : null}
                       </td>
                     );
                   })}
-                  <td className={r.leaders.length ? "trio-call win" : "trio-call"}>{call(r)}</td>
+                  <td role="cell" className={r.leaders.length ? "trio-call win" : "trio-call"}>{call(r)}</td>
                 </tr>
               ))}
             </tbody>

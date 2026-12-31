@@ -4,12 +4,15 @@
 //        rules as the build: robots.txt checked, structured product data only, see _lib/offers.ts) and stores
 //        one row per configuration per day. Called daily by .github/workflows/daily-prices.yml before the
 //        site rebuilds. Prices are read from the stores themselves, never taken from the caller, and the
-//        stores are fetched at most once an hour however often this is called.
+//        stores are fetched at most once an hour however often this is called. Different stores are read side
+//        by side, one page at a time within each (readAll in _lib/run.ts), and every phone is saved as soon as it is
+//        read: Supabase stops a call after 150 seconds, and honor.com asks for 30 seconds between pages.
 // GET  → { history: LocalPrice[] } for the last HISTORY_DAYS days. The site's build reads this.
 //
 // _lib/offers.ts must stay identical to lib/offers.ts (scripts/validate.ts checks).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { OFFICIAL_STORE, storePrices } from "./_lib/offers.ts";
+import { readAll, type Source } from "./_lib/run.ts";
 
 const SITE = Deno.env.get("BASIS_SITE_URL") || "https://basis-phones.vercel.app";
 const HISTORY_DAYS = 400;
@@ -21,14 +24,6 @@ const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json", ...extra } });
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-
-interface Source {
-  slug: string;
-  market: string;
-  store: string;
-  url: string;
-  match: string;
-}
 
 async function history() {
   const from = new Date(Date.now() - HISTORY_DAYS * 86_400_000).toISOString().slice(0, 10);
@@ -71,25 +66,27 @@ async function record() {
   const sources = ((await res.json()) as { sources: Source[] }).sources.filter((s) => OFFICIAL_STORE.test(s.url) && CURRENCY[s.market]);
   const today = new Date().toISOString().slice(0, 10);
   const pages = new Map<string, Promise<string>>();
-  const report: string[] = [];
-  const rows: Record<string, unknown>[] = [];
-  for (const s of sources) {
-    try {
+  const { recorded, report, failed } = await readAll(
+    sources,
+    async (s) => {
       const found = await storePrices(s.url, s.match, CURRENCY[s.market], pages);
       if (!found.length) throw new Error(`no ${CURRENCY[s.market]} offers for "${s.match}"`);
+      return found;
+    },
+    async (s, found) => {
       // A sold-out phone with no stated memory size (variant "") is not a configuration a history can follow.
-      for (const v of found.filter((x) => x.variant))
-        rows.push({ slug: s.slug, market: s.market, store: s.store, url: s.url, variant: v.variant, price: v.price, currency: CURRENCY[s.market], in_stock: v.inStock, checked: today });
-      report.push(`${s.slug} ${s.market}: ${found.length} configurations`);
-    } catch (e) {
-      report.push(`${s.slug} ${s.market}: ${(e as Error).message}`);
-    }
-  }
-  if (rows.length) {
-    const { error } = await db.from("price_history").upsert(rows, { onConflict: "slug,market,url,variant,checked" });
-    if (error) return json({ error: error.message, report }, 500);
-  }
-  return json({ recorded: rows.length, report });
+      const rows = found
+        .filter((x) => x.variant)
+        .map((v) => ({ slug: s.slug, market: s.market, store: s.store, url: s.url, variant: v.variant, price: v.price, currency: CURRENCY[s.market], in_stock: v.inStock, checked: today }));
+      if (!rows.length) return 0;
+      const { error } = await db.from("price_history").upsert(rows, { onConflict: "slug,market,url,variant,checked" });
+      if (error) throw new Error(error.message);
+      return rows.length;
+    },
+  );
+  // A reading that could not be saved is a fault here, not at a store: the daily job must show it.
+  if (failed) return json({ error: `${failed} readings could not be saved`, recorded, report }, 500);
+  return json({ recorded, report });
 }
 
 Deno.serve(async (req) => {

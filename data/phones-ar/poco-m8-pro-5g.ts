@@ -212,8 +212,8 @@ export const text: PhoneTextAr = {
     "قراءة وخرائط وتعدد مهام مريح",
   "Fast 100W charging and modern Wi-Fi 6E":
     "شحن سريع 100W وWi-Fi 6E حديث",
-  "Mid-range users who want a bright screen":
-    "مستخدمون من الفئة المتوسطة يريدون شاشة مشرقة",
+  "People who want a bright screen":
+    "من يريدون شاشة مشرقة",
   "Navigation and hotspot on a trip":
     "ملاحة ونقطة اتصال في رحلة",
   "Streaming video on a bright display":
@@ -252,10 +252,10 @@ export const text: PhoneTextAr = {
     "إعلانات في HyperOS (Notebookcheck).",
   "No published update period on Xiaomi's pages.":
     "لا توجد مدة تحديثات منشورة على صفحات Xiaomi.",
-  "A bright, well-cooled mid-ranger with a big-sensor camera and 100W charging — held back only by the lack of expandable storage and eSIM.":
-    "هاتف متوسط الفئة ساطع ومُبرَّد جيدًا بكاميرا بمستشعر كبير وشحن 100W — تعيقه فقط غياب التخزين القابل للتوسعة وeSIM.",
-  "Mid-range buyers":
-    "مشترو الفئة المتوسطة",
+  "A bright, well-cooled budget phone with a big-sensor camera and 100W charging — held back only by the lack of expandable storage and eSIM.":
+    "هاتف اقتصادي ساطع ومُبرَّد جيدًا بكاميرا بمستشعر كبير وشحن 100W — تعيقه فقط غياب التخزين القابل للتوسعة وeSIM.",
+  "Buyers spending about £300":
+    "من ينفق نحو £300",
   "People who want a bright display":
     "أشخاص يريدون شاشة مشرقة",
   "Casual gamers":
@@ -266,20 +266,20 @@ export const text: PhoneTextAr = {
     "تريد كاميرا تقريب ضوئي",
   "You want flagship-level performance":
     "تريد أداءً بمستوى الرائد",
-  "A 3,200-nit AMOLED, a 1/1.55-inch camera, 100W charging and IP69K at mid-range money.":
-    "شاشة AMOLED بسطوع 3,200 nits، وكاميرا بمقاس 1/1.55 بوصة، وشحن 100W وIP69K بسعر فئة متوسطة.",
+  "A 3,200-nit AMOLED, a 1/1.55-inch camera, 100W charging and IP69K for about £300.":
+    "شاشة AMOLED بسطوع 3,200 nits، وكاميرا بمقاس 1/1.55 بوصة، وشحن 100W وIP69K بنحو £300.",
   "Fixed storage, no eSIM, and ads in the software.":
     "تخزين ثابت، ولا eSIM، وإعلانات في النظام.",
   "The IceLoop cooling and graphite keep sustained performance stable at 99.6%.":
     "يحافظ تبريد IceLoop والغرافيت على استقرار الأداء المستمر عند 99.6%.",
   "The base storage is UFS 2.2, which Notebookcheck found slow.":
     "التخزين الأساسي من نوع UFS 2.2، ووجد Notebookcheck أنه بطيء.",
-  "About $402 (8GB / 256GB) — converted from £299, the official UK launch price":
-    "نحو $402 (8GB / 256GB) — محوَّل من £299، وهو سعر الإطلاق الرسمي في المملكة المتحدة",
-  "About $402 (8GB / 256GB, converted from £299)":
-    "نحو $402 (8GB / 256GB، محوَّل من £299)",
-  "No US launch. Xiaomi UK lists £299 as the original price of the 8GB / 256GB model (UK first sale, 8 January 2026). Converted at 0.74407 GBP per US dollar (European Central Bank reference rates, 2026-01-08). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
-    "لا يوجد إطلاق أمريكي. تذكر Xiaomi UK ‏£299 كسعر أصلي لطراز 8GB / 256GB (إطلاق في المملكة المتحدة، 8 يناير 2026). حُوِّل بسعر 0.74407 جنيه إسترليني للدولار الأمريكي (أسعار البنك المركزي الأوروبي المرجعية، 2026-01-08). أسعار المملكة المتحدة تشمل ضريبة القيمة المضافة؛ بينما أسعار الإطلاق الأمريكية تستثني ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا مقارنة بالأسعار الأمريكية.",
-  "Converted from the official UK launch price at 0.74407 GBP/USD (ECB, 2026-01-08); includes VAT.":
-    "حُوِّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74407 GBP/USD (البنك المركزي الأوروبي، 2026-01-08)؛ ويشمل ضريبة القيمة المضافة.",
+  "About $335 (8GB / 256GB) — converted from £299, the official UK launch price, without the 20% UK tax":
+    "نحو $335 (8GB / 256GB) — محوَّل من £299، وهو سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "About $335 (8GB / 256GB, converted from £299 without the 20% UK tax)":
+    "نحو $335 (8GB / 256GB، محوَّل من £299 دون ضريبة المملكة المتحدة 20%)",
+  "No US launch. Xiaomi UK lists £299 as the original price of the 8GB / 256GB model (UK first sale, 8 January 2026). Converted at 0.74407 GBP per US dollar (European Central Bank reference rates, 2026-01-08). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£299 becomes £249.17; rate from gov.uk).":
+    "لا يوجد إطلاق أمريكي. تذكر Xiaomi UK ‏£299 كسعر أصلي لطراز 8GB / 256GB (إطلاق في المملكة المتحدة، 8 يناير 2026). حُوِّل بسعر 0.74407 جنيه إسترليني للدولار الأمريكي (أسعار البنك المركزي الأوروبي المرجعية، 2026-01-08). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£299 تصبح £249.17؛ والنسبة من gov.uk).",
+  "Converted from the official UK launch price at 0.74407 GBP/USD (ECB, 2026-01-08); the 20% UK VAT is taken out first (gov.uk).":
+    "حُوِّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74407 GBP/USD (البنك المركزي الأوروبي، 2026-01-08)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
 };

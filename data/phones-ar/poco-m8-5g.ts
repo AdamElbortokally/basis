@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.77 بوصة",
   "178 g":
     "178 غ",
-  "About $308 (8GB / 256GB) — converted from £229, the official UK launch price":
-    "نحو $308 (8GB / 256GB) — محوَّل من £229، سعر الإطلاق الرسمي في المملكة المتحدة",
-  "No US launch. Xiaomi UK lists £229 as the original price of the 8GB / 256GB model (UK launch, 8 January 2026). Converted at 0.74407 GBP per US dollar (European Central Bank reference rates, 2026-01-08). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
-    "لا يوجد إطلاق أمريكي. تذكر Xiaomi UK ‏£229 كسعر أصلي لطراز 8GB / 256GB (إطلاق في المملكة المتحدة، 8 يناير 2026). حُوِّل بسعر 0.74407 جنيه إسترليني للدولار الأمريكي (أسعار البنك المركزي الأوروبي المرجعية، 2026-01-08). أسعار المملكة المتحدة تشمل ضريبة القيمة المضافة؛ بينما أسعار الإطلاق الأمريكية تستثني ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا مقارنة بالأسعار الأمريكية.",
+  "About $256 (8GB / 256GB) — converted from £229, the official UK launch price, without the 20% UK tax":
+    "نحو $256 (8GB / 256GB) — محوَّل من £229، سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Xiaomi UK lists £229 as the original price of the 8GB / 256GB model (UK launch, 8 January 2026). Converted at 0.74407 GBP per US dollar (European Central Bank reference rates, 2026-01-08). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£229 becomes £190.83; rate from gov.uk).":
+    "لا يوجد إطلاق أمريكي. تذكر Xiaomi UK ‏£229 كسعر أصلي لطراز 8GB / 256GB (إطلاق في المملكة المتحدة، 8 يناير 2026). حُوِّل بسعر 0.74407 جنيه إسترليني للدولار الأمريكي (أسعار البنك المركزي الأوروبي المرجعية، 2026-01-08). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£229 تصبح £190.83؛ والنسبة من gov.uk).",
   "Basis found no US listing from Xiaomi.":
     "لم يجد Basis قائمة أمريكية من Xiaomi.",
   "Xiaomi's global band list includes n71/n77/n78 but check carrier support before importing.":
@@ -132,10 +132,10 @@ export const text: PhoneTextAr = {
     "ذروة 3,200 nits",
   "Xiaomi's global spec sheet lists 3200 nits peak brightness (800 nits typical); read 2026-12-16.":
     "تذكر ورقة المواصفات العالمية من Xiaomi سطوعًا أقصى 3200 شمعة (800 شمعة نمطية)؛ قُرئت 2026-12-16.",
-  "About $308 (8GB / 256GB, converted from £229)":
-    "نحو $308 (8GB / 256GB، محوَّل من £229)",
-  "Converted from the official UK launch price at 0.74407 GBP/USD (ECB, 2026-01-08); includes VAT.":
-    "حُوِّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74407 GBP/USD (البنك المركزي الأوروبي، 2026-01-08)؛ ويشمل ضريبة القيمة المضافة.",
+  "About $256 (8GB / 256GB, converted from £229 without the 20% UK tax)":
+    "نحو $256 (8GB / 256GB، محوَّل من £229 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from the official UK launch price at 0.74407 GBP/USD (ECB, 2026-01-08); the 20% UK VAT is taken out first (gov.uk).":
+    "حُوِّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74407 GBP/USD (البنك المركزي الأوروبي، 2026-01-08)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "A single small 1/2.88-inch main camera with a depth helper; no ultra-wide.":
     "كاميرا رئيسية واحدة صغيرة بمستشعر 1/2.88 بوصة مع مساعد عمق؛ ولا توجد فائقة الاتساع.",
   "No ultra-wide, no telephoto and no independent camera score.":

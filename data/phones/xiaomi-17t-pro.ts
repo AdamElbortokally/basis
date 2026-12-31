@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "219 g",
   },
   pricing: {
-    launchPriceUSD: 1071,
-    display: "About $1,071 (12GB / 256GB) — converted from £799, the official UK launch price",
+    launchPriceUSD: 893,
+    display: "About $893 (12GB / 256GB) — converted from £799, the official UK launch price, without the 20% UK tax",
     note:
-      "No US launch. Xiaomi UK lists £799 for the 12GB / 256GB model (UK launch, 28 May 2026). Converted at 0.74602 GBP per US dollar (European Central Bank reference rate, 2026-05-28). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+      "No US launch. Xiaomi UK lists £799 for the 12GB / 256GB model (UK launch, 28 May 2026). Converted at 0.74602 GBP per US dollar (European Central Bank reference rate, 2026-05-28). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£799 becomes £665.83; rate from gov.uk).",
     sourceId: "mi-uk-17t-launch",
-    converted: { amount: 799, currency: "GBP", perUSD: 0.74602, asOf: "2026-05-28" },
+    converted: { amount: 799, currency: "GBP", perUSD: 0.74602, asOf: "2026-05-28", tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -235,7 +235,7 @@ const phone: PhoneData = {
       reportedBy: "independent",
       sourceId: "gsmarena-review-performance",
       date: "2026-05",
-      note: "3DMark Wild Life Extreme Stress Test (best loop 6,939, lowest 4,293). Even throttled, its lowest loop beats the best run of every mid-ranger on Basis.",
+      note: "3DMark Wild Life Extreme Stress Test (best loop 6,939, lowest 4,293). Even throttled, its lowest loop beats the best runs of the Galaxy S25 FE (4,262) and iPhone 17e (4,226) in the same test.",
     },
     "display-size": {
       value: "6.83 inches",
@@ -352,13 +352,13 @@ const phone: PhoneData = {
       note: "Xiaomi's global spec sheet lists peak brightness of 3500 nits (UHBM) at 25% APL; read 2026-11-06.",
     },
     "launch-price-usd": {
-      value: "About $1,071 (12GB / 256GB, converted from £799)",
-      measure: 1071,
+      value: "About $893 (12GB / 256GB, converted from £799 without the 20% UK tax)",
+      measure: 893,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "mi-uk-17t-launch",
       date: "2026-05-28",
-      note: "Converted from the official UK launch price at 0.74602 GBP/USD (ECB, 2026-05-28); includes VAT.",
+      note: "Converted from the official UK launch price at 0.74602 GBP/USD (ECB, 2026-05-28); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {
@@ -443,7 +443,7 @@ const phone: PhoneData = {
     avoidIf: ["You play demanding games for hours", "You want a charger in the box", "You want a written update promise"],
     reasonToBuy: "21:41h measured endurance, a 5× periscope and flagship performance in one phone.",
     reasonNotTo: "GSMArena notes last year's Xiaomi 15T Pro offers largely the same hardware for much less and charges faster.",
-    overlookedAdvantage: "Even when throttled, its graphics (4,293) beat the best runs of every mid-ranger on Basis.",
+    overlookedAdvantage: "Even when throttled, its graphics (4,293) beat the best runs of the Galaxy S25 FE (4,262) and iPhone 17e (4,226).",
     overlookedWeakness: "The CPU drops to around half its peak within minutes of sustained load.",
   },
   analysisUpdated: "2026-10",

@@ -12,11 +12,11 @@ const phone: PhoneData = {
     weight: "184 g",
   },
   pricing: {
-    launchPriceUSD: 607,
-    display: "About $607 (UK model) — converted from £449.99, the official UK price",
-    note: "No US launch. Honor UK's official buying guide gives the HONOR 400 from £449.99; the HONOR 400 and 400 Pro went on sale on 22 May 2025 with a global rollout from early June. Converted at 0.7417 GBP per US dollar (European Central Bank reference rates via Frankfurter, 2025-05-23). UK prices include VAT; US launch prices exclude sales tax.",
+    launchPriceUSD: 506,
+    display: "About $506 (UK model) — converted from £449.99, the official UK price, without the 20% UK tax",
+    note: "No US launch. Honor UK's official buying guide gives the HONOR 400 from £449.99; the HONOR 400 and 400 Pro went on sale on 22 May 2025 with a global rollout from early June. Converted at 0.7417 GBP per US dollar (European Central Bank reference rates via Frankfurter, 2025-05-23). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£449.99 becomes £374.99; rate from gov.uk).",
     sourceId: "honor-uk-buying-guide",
-    converted: {"amount": 449.99, "currency": "GBP", "perUSD": 0.7417, "asOf": "2025-05-23"},
+    converted: {"amount": 449.99, "currency": "GBP", "perUSD": 0.7417, "asOf": "2025-05-23", tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" }},
   },
   regional: {
     us: {
@@ -325,13 +325,13 @@ const phone: PhoneData = {
       note: "Honor's pages read on 2026-12-16 give no nit figure for the HONOR 400 display.",
     },
     "launch-price-usd": {
-      value: "About $607 (UK model, converted from £449.99)",
-      measure: 607,
+      value: "About $506 (UK model, converted from £449.99 without the 20% UK tax)",
+      measure: 506,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "honor-uk-buying-guide",
       date: "2025-05-22",
-      note: "Converted from the official UK price at 0.7417 GBP/USD (ECB via Frankfurter, 2025-05-23); includes VAT.",
+      note: "Converted from the official UK price at 0.7417 GBP/USD (ECB via Frankfurter, 2025-05-23); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {

@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.77 بوصة",
   "210 g":
     "210 غ",
-  "Price varies by market":
-    "السعر يختلف حسب السوق",
-  "No US launch. Nothing's launch post lists £299, €329 and ₹29,999 for 8GB + 128GB. Not converted yet: the UK price includes 20% tax, so next to the Phone (4a), priced from the UAE, it would look more expensive than it is.":
-    "لم يُطلق في الولايات المتحدة. يذكر منشور إطلاق Nothing ‏£299 و€329 و₹29,999 لنسخة 8GB + 128GB. لم يُحوّل بعد: يشمل السعر البريطاني ضريبة 20%، فسيبدو بجانب Phone (4a) المسعّر من الإمارات أغلى مما هو عليه.",
+  "About $334 (8GB / 128GB) — converted from £299, the official UK launch price, without the 20% UK tax":
+    "نحو $334 (8GB / 128GB) — محوّل من £299، سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Nothing's launch post of 7 July 2026 lists £299, €329 and ₹29,999 for 8GB + 128GB. The UK price is converted at 0.74706 GBP per US dollar (European Central Bank reference rates, 2026-07-07). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£299 becomes £249.17; rate from gov.uk).":
+    "لم يُطلق في الولايات المتحدة. يذكر منشور إطلاق Nothing في 7 يوليو 2026 ‏£299 و€329 و₹29,999 لنسخة 8GB + 128GB. حُوّل السعر البريطاني بسعر 0.74706 جنيه إسترليني للدولار الأمريكي (أسعار البنك المركزي الأوروبي المرجعية، 2026-07-07). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (يصبح £299 ‏£249.17؛ والنسبة من gov.uk).",
   "Not sold in the US.":
     "لا يُباع في الولايات المتحدة.",
   "Nothing's launch post gives no US price or sale date.":
@@ -142,8 +142,10 @@ export const text: PhoneTextAr = {
     "لا توجد ميزة أقمار صناعية مذكورة",
   "Nothing's spec sheet has a full connectivity section (SIM, 2G to 5G bands, Wi-Fi, Bluetooth, location, NFC) with no satellite feature.":
     "في ورقة مواصفات Nothing قسم كامل للاتصال (الشريحة، ونطاقات 2G إلى 5G، وWi-Fi، وBluetooth، والموقع، وNFC) بلا ميزة أقمار صناعية.",
-  "No US launch price":
-    "لا يوجد سعر إطلاق أمريكي",
+  "About $334 (8GB / 128GB, converted from £299 without the 20% UK tax)":
+    "نحو $334 (8GB / 128GB، محوّل من £299 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from the official UK launch price at 0.74706 GBP/USD (ECB, 2026-07-07); the 20% UK VAT is taken out first (gov.uk).":
+    "حُوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74706 GBP/USD (البنك المركزي الأوروبي، 2026-07-07)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "One useful camera: a 50MP main with stabilisation. There is no zoom lens.":
     "كاميرا واحدة مفيدة: رئيسية 50MP مع تثبيت. ولا توجد عدسة تقريب.",
   "Notebookcheck says the main camera quickly reaches its limits in low light. DXOMARK has not tested the phone.":

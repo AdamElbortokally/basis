@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.59 بوصة",
   "187 g":
     "187 غ",
-  "About $544 (12GB / 512GB) — converted from AED 1,999, OPPO UAE's official launch price (31 July 2025)":
-    "نحو $544 ‏(12GB / 512GB) — محوّلًا من AED 1,999، سعر إطلاق OPPO الإماراتي الرسمي (31 يوليو 2025)",
-  "No US launch. OPPO UAE's newsroom listed the Reno14 5G at AED 1,999 at the UAE launch on 31 July 2025. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
-    "لا يوجد إطلاق في الولايات المتحدة. أدرج قسم الأخبار في OPPO الإماراتي هاتف Reno14 5G بسعر AED 1,999 في إطلاق الإمارات في 31 يوليو 2025. حُوّل بسعر 3.6725 درهمًا إماراتيًا لكل دولار أمريكي (ExchangeRate-API وصول مفتوح، 2026-11-24). تشمل أسعار الإمارات ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو هذا الرقم مرتفعًا بعض الشيء مقارنة بالأسعار الأمريكية.",
+  "About $518 (12GB / 512GB) — converted from AED 1,999, OPPO UAE's official launch price (31 July 2025), without the 5% UAE tax":
+    "نحو $518 ‏(12GB / 512GB) — محوّلًا من AED 1,999، سعر إطلاق OPPO الإماراتي الرسمي (31 يوليو 2025)، دون ضريبة الإمارات 5%",
+  "No US launch. OPPO UAE's newsroom listed the Reno14 5G at AED 1,999 at the UAE launch on 31 July 2025. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include 5% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (AED 1,999 becomes AED 1,903.81; rate from the UAE Ministry of Finance).":
+    "لا يوجد إطلاق في الولايات المتحدة. أدرج قسم الأخبار في OPPO الإماراتي هاتف Reno14 5G بسعر AED 1,999 في إطلاق الإمارات في 31 يوليو 2025. حُوّل بسعر 3.6725 درهمًا إماراتيًا لكل دولار أمريكي (ExchangeRate-API وصول مفتوح، 2026-11-24). تشمل أسعار الإمارات ضريبة القيمة المضافة 5% بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis الضريبة قبل التحويل (يصبح AED 1,999 ‏AED 1,903.81؛ والنسبة من وزارة المالية الإماراتية).",
   "Basis found no US listing from OPPO.":
     "لم يجد Basis قائمة أمريكية من OPPO.",
   "Not confirmed by Basis sources.":
@@ -138,10 +138,10 @@ export const text: PhoneTextAr = {
     "1,200 نيت HBM",
   "OPPO's spec sheet lists only 600 nits typical and 1200 nits HBM, with no separate peak figure, so HBM is used.":
     "تدرج ورقة مواصفات OPPO ‏600 نيت نموذجيًا و1200 نيت HBM فقط دون رقم ذروة منفصل، لذا استُخدم رقم HBM.",
-  "About $544 (UAE launch price, converted from AED 1,999)":
-    "نحو $544 ‏(سعر إطلاق الإمارات، محوّلًا من AED 1,999)",
-  "OPPO UAE's launch release lists AED 1,999 for the Reno14 5G on 31 July 2025; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). Includes VAT.":
-    "يذكر بيان إطلاق OPPO الإمارات ‏AED 1,999 لهاتف Reno14 5G في 31 يوليو 2025؛ حُوّل بسعر 3.6725 درهمًا/دولار (ExchangeRate-API، 2026-11-24). يشمل ضريبة القيمة المضافة.",
+  "About $518 (UAE launch price, converted from AED 1,999 without the 5% UAE tax)":
+    "نحو $518 ‏(سعر إطلاق الإمارات، محوّلًا من AED 1,999 دون ضريبة الإمارات 5%)",
+  "OPPO UAE's launch release lists AED 1,999 for the Reno14 5G on 31 July 2025; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). The 5% UAE VAT is taken out first (UAE Ministry of Finance).":
+    "يذكر بيان إطلاق OPPO الإمارات ‏AED 1,999 لهاتف Reno14 5G في 31 يوليو 2025؛ حُوّل بسعر 3.6725 درهمًا/دولار (ExchangeRate-API، 2026-11-24). وتُخصم ضريبة القيمة المضافة الإماراتية 5% أولًا (وزارة المالية الإماراتية).",
   "A 50MP main with OIS, a 50MP 3.5× optical telephoto and an 8MP ultra-wide — strong zoom for the price.":
     "كاميرا رئيسية 50MP مع OIS، وتليفوتو بصري 3.5× بـ50MP، وواسعة 8MP — تقريب قوي مقابل السعر.",
   "The 8MP ultra-wide is lower resolution than rivals' 50MP units, and no sensor size or DXOMARK score is published.":
@@ -268,8 +268,8 @@ export const text: PhoneTextAr = {
     "تحتاج إلى عمر بطارية مثبت أو تقييمات كاميرا",
   "You want the longest software support":
     "تريد أطول دعم للبرامج",
-  "Three rear cameras with a 3.5× optical zoom and a 6,000mAh battery at around $544.":
-    "ثلاث كاميرات خلفية مع تقريب بصري 3.5× وبطارية 6,000mAh بنحو $544.",
+  "Three rear cameras with a 3.5× optical zoom and a 6,000mAh battery at around $518.":
+    "ثلاث كاميرات خلفية مع تقريب بصري 3.5× وبطارية 6,000mAh بنحو $518.",
   "Wireless charging is absent and almost everything performance- and camera-related is unverified by independent tests.":
     "الشحن اللاسلكي غائب وكل ما يتعلق بالأداء والكاميرا غير مؤكد باختبارات مستقلة تقريبًا.",
   "Underwater video shooting and an IR remote built in.":

@@ -109,6 +109,7 @@ import p_vivo_x500_pro_max from "./vivo-x500-pro-max.ts";
 import p_vivo_x500_pro from "./vivo-x500-pro.ts";
 import p_vivo_x500 from "./vivo-x500.ts";
 import p_xiaomi_17_ultra from "./xiaomi-17-ultra.ts";
+import p_xiaomi_17 from "./xiaomi-17.ts";
 import p_xiaomi_17t_pro from "./xiaomi-17t-pro.ts";
 import p_xiaomi_17t from "./xiaomi-17t.ts";
 import p_xiaomi_18_pro_max from "./xiaomi-18-pro-max.ts";
@@ -223,6 +224,7 @@ export const phones: PhoneData[] = [
   p_vivo_x500_pro,
   p_vivo_x500,
   p_xiaomi_17_ultra,
+  p_xiaomi_17,
   p_xiaomi_17t_pro,
   p_xiaomi_17t,
   p_xiaomi_18_pro_max,

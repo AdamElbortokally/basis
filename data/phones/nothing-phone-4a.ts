@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "205 g",
   },
   pricing: {
-    launchPriceUSD: 326,
-    display: "About $326 (8GB / 128GB) — converted from AED 1,199, Nothing's official UAE launch price (March 2026)",
+    launchPriceUSD: 311,
+    display: "About $311 (8GB / 128GB) — converted from AED 1,199, Nothing's official UAE launch price (March 2026), without the 5% UAE tax",
     note:
-      "No US launch. Nothing's launch release for the UAE and Saudi Arabia prices the 8GB + 128GB model at AED 1,199 and SAR 1,399, 8GB + 256GB at AED 1,499 and SAR 1,599, and 12GB + 256GB at AED 1,599 and SAR 1,899. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-12-29). UAE prices include 5% VAT; US launch prices exclude sales tax.",
+      "No US launch. Nothing's launch release for the UAE and Saudi Arabia prices the 8GB + 128GB model at AED 1,199 and SAR 1,399, 8GB + 256GB at AED 1,499 and SAR 1,599, and 12GB + 256GB at AED 1,599 and SAR 1,899. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-12-29). UAE prices include 5% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (AED 1,199 becomes AED 1,141.90; rate from the UAE Ministry of Finance).",
     sourceId: "nothing-mea-release",
-    converted: { amount: 1199, currency: "AED", perUSD: 3.6725, asOf: "2026-12-29" },
+    converted: { amount: 1199, currency: "AED", perUSD: 3.6725, asOf: "2026-12-29", tax: { rate: 5, url: "https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -320,13 +320,13 @@ const phone: PhoneData = {
       note: "Nothing's spec sheet has a full connectivity section (SIM, 2G to 5G bands, Wi-Fi, Bluetooth, location, NFC) with no satellite feature.",
     },
     "launch-price-usd": {
-      value: "About $326 (UAE launch price, converted from AED 1,199)",
-      measure: 326,
+      value: "About $311 (UAE launch price, converted from AED 1,199 without the 5% UAE tax)",
+      measure: 311,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "nothing-mea-release",
       date: "2026-12-30",
-      note: "Nothing's launch release lists AED 1,199 and SAR 1,399 for the 8GB / 128GB model; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-12-29). Includes 5% VAT.",
+      note: "Nothing's launch release lists AED 1,199 and SAR 1,399 for the 8GB / 128GB model; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-12-29). The 5% UAE VAT is taken out first (UAE Ministry of Finance).",
     },
   },
   useCases: {

@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "182 g",
   },
   pricing: {
-    launchPriceUSD: 941,
-    display: "About $941 (8GB / 512GB) — converted from £699, OPPO UK's official list price (September 2026)",
+    launchPriceUSD: 784,
+    display: "About $784 (8GB / 512GB) — converted from £699, OPPO UK's official list price (September 2026), without the 20% UK tax",
     note:
-      "No US launch. OPPO UK lists £699 for the 8GB / 512GB model (OPPO UK's list price as of 16 September 2026; Basis found no earlier UK launch price). Converted at 0.74317 GBP per US dollar (European Central Bank reference rate, 2026-09-16). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+      "No US launch. OPPO UK lists £699 for the 8GB / 512GB model (OPPO UK's list price as of 16 September 2026; Basis found no earlier UK launch price). Converted at 0.74317 GBP per US dollar (European Central Bank reference rate, 2026-09-16). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£699 becomes £582.50; rate from gov.uk).",
     sourceId: "oppo-uk-guide",
-    converted: { amount: 699, currency: "GBP", perUSD: 0.74317, asOf: "2026-09-16" },
+    converted: { amount: 699, currency: "GBP", perUSD: 0.74317, asOf: "2026-09-16", tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -376,13 +376,13 @@ const phone: PhoneData = {
       note: "OPPO UAE's spec sheet lists only 600 nits typical and 1800 nits HBM, with no separate peak figure, so HBM is used; read 2026-11-06.",
     },
     "launch-price-usd": {
-      value: "About $941 (8GB / 512GB, converted from £699)",
-      measure: 941,
+      value: "About $784 (8GB / 512GB, converted from £699 without the 20% UK tax)",
+      measure: 784,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "oppo-uk-guide",
       date: "2026-09-16",
-      note: "Converted from OPPO UK's official list price (16 September 2026) at 0.74317 GBP/USD (ECB, 2026-09-16); includes VAT.",
+      note: "Converted from OPPO UK's official list price (16 September 2026) at 0.74317 GBP/USD (ECB, 2026-09-16); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {

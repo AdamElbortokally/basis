@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "178 g",
   },
   pricing: {
-    launchPriceUSD: 334,
-    display: "About $334 (8GB / 256GB) — converted from £249, the official UK launch price",
+    launchPriceUSD: 278,
+    display: "About $278 (8GB / 256GB) — converted from £249, the official UK launch price, without the 20% UK tax",
     note:
-      "No US launch. Xiaomi UK lists £249 for the 8GB / 256GB model (UK launch, 15 January 2026). Converted at 0.74621 GBP per US dollar (European Central Bank reference rate, 2026-01-15). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices. The UK's cheapest version is 8GB/256GB; the global 6GB/128GB base model had no UK price.",
+      "No US launch. Xiaomi UK lists £249 for the 8GB / 256GB model (UK launch, 15 January 2026). Converted at 0.74621 GBP per US dollar (European Central Bank reference rate, 2026-01-15). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£249 becomes £207.50; rate from gov.uk). The UK's cheapest version is 8GB/256GB; the global 6GB/128GB base model had no UK price.",
     sourceId: "mi-uk-n15-launch",
-    converted: { amount: 249, currency: "GBP", perUSD: 0.74621, asOf: "2026-01-15" },
+    converted: { amount: 249, currency: "GBP", perUSD: 0.74621, asOf: "2026-01-15", tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -352,13 +352,13 @@ const phone: PhoneData = {
       note: "Xiaomi's global spec sheet lists 3200 nits peak brightness (800 nits typical); read 2026-11-06.",
     },
     "launch-price-usd": {
-      value: "About $334 (8GB / 256GB, converted from £249)",
-      measure: 334,
+      value: "About $278 (8GB / 256GB, converted from £249 without the 20% UK tax)",
+      measure: 278,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "mi-uk-n15-launch",
       date: "2026-01-15",
-      note: "Converted from the official UK launch price at 0.74621 GBP/USD (ECB, 2026-01-15); includes VAT.",
+      note: "Converted from the official UK launch price at 0.74621 GBP/USD (ECB, 2026-01-15); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {
