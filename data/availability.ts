@@ -182,6 +182,7 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "galaxy-a17-4g": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-light-blue-256gb-sm-a175flbomea/", B1, "Product page on Samsung Egypt for the 4G Galaxy A17 (SM-A175F)."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a17-black-128gb-sm-a175fzknmea/", B1, "Product page on Samsung Saudi Arabia (SM-A175F) for the 4G Galaxy A17.") },
   "galaxy-s25": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-s25/", B1, "Product page on Samsung Egypt for the Galaxy S25."), sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-s25/", B1, "Product page on Samsung Saudi Arabia for the Galaxy S25.") },
   "galaxy-s25-edge": { sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-s25-edge/", B1, "Product page on Samsung Saudi Arabia for the Galaxy S25 Edge.") },
+  "galaxy-z-flip7": { sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-z-flip7/buy/", "2026-12-31", "Buy page on Samsung Saudi Arabia (SM-F766B); it showed no price when read.") },
   "galaxy-z-fold7": { sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-z-fold7/", B1, "Product page on Samsung Saudi Arabia for the Galaxy Z Fold7.") },
   // Batch B2 (2026-12-16): Xiaomi Saudi Arabia product pages with a Buy Now button. Xiaomi Egypt pages for the same
   // models have no online buy button, so Egypt is left unknown (as with Honor 600 Pro Egypt).
