@@ -88,34 +88,34 @@ export function ThreeWayView({
         <h2 id="trio-areas" className="visually-hidden">
           {t(locale, "Area by area")}
         </h2>
-        <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Area by area")}>
-          <table className="trio-table">
-            <thead>
-              <tr>
-                <th scope="col">{t(locale, "Area")}</th>
+        <div className="table-wrap pair-table" tabIndex={0} role="region" aria-label={t(locale, "Area by area")}>
+          <table className="trio-table" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">{t(locale, "Area")}</th>
                 {names.map((n) => (
-                  <th scope="col" key={n}>
+                  <th scope="col" role="columnheader" key={n}>
                     {n}
                   </th>
                 ))}
-                <th scope="col">{t(locale, "Verdict")}</th>
+                <th scope="col" role="columnheader" className="trio-call">{t(locale, "Verdict")}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {rows.map((r) => (
-                <tr key={r.id}>
-                  <th scope="row">{groupName(locale, r.id)}</th>
+                <tr key={r.id} role="row">
+                  <th scope="row" role="rowheader">{groupName(locale, r.id)}</th>
                   {r.scores.map((g, i) => {
                     const note = basisNote(locale, g);
                     return (
-                      <td key={i} className={r.leaders.includes(i) ? "lead" : undefined}>
+                      <td key={i} role="cell" className={r.leaders.includes(i) ? "lead" : undefined}>
                         <b className={g.provisional ? "provisional" : undefined}>{g.score?.toFixed(1) ?? "—"}</b>
                         {g.provisional ? <small> {t(locale, "provisional")}</small> : null}
                         {note ? <small> {note}</small> : null}
                       </td>
                     );
                   })}
-                  <td className={r.leaders.length ? "trio-call win" : "trio-call"}>{call(r)}</td>
+                  <td role="cell" className={r.leaders.length ? "trio-call win" : "trio-call"}>{call(r)}</td>
                 </tr>
               ))}
             </tbody>

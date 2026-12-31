@@ -282,8 +282,8 @@ tr.excluded td{color:var(--muted)}
 .spec-table th:first-child{width:22%}
 .spec-part+.spec-part{margin-top:10px}
 .spec-part small{margin:0 0 2px}
-/* Two phones on a phone screen: the fact's name on its own line, both phones side by side under it, their names kept in view.
-   The roles in ComparisonView keep it a table for screen readers once display changes. */
+/* Two or three phones on a phone screen: the fact's name on its own line, the phones side by side under it, their names kept
+   in view. The roles in ComparisonView and ThreeWayView keep it a table for screen readers once display changes. */
 @media (max-width:760px){
   .pair-table{overflow:visible}
   .pair-table table{display:block;min-width:0}
@@ -292,8 +292,8 @@ tr.excluded td{color:var(--muted)}
   .pair-table th,.pair-table td{border:0;padding:0}
   .pair-table .badge{margin-inline-start:0;white-space:normal}
   .pair-table thead{position:sticky;top:60px;z-index:4;background:var(--paper)}
-  .pair-table th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .pair-table td:first-child{grid-column:1/-1;margin-bottom:6px;font-weight:600}
+  .pair-table thead th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pair-table :is(td,tbody th):first-child{grid-column:1/-1;margin-bottom:6px;font-weight:600}
   .pair-table td:first-child small{display:inline-block;margin:0;margin-inline-start:8px;font-weight:400} /* inline would join the last Arabic letter to this word */
 }
 .spec-group td{background:var(--panel);font-size:12px;letter-spacing:0;text-transform:none;color:var(--green);font-weight:600}
@@ -564,13 +564,23 @@ strong.provisional{color:var(--muted);font-style:normal}
 .trio-table thead th{white-space:normal;min-width:84px}
 .trio-table td small{display:block;font-size:12px;color:var(--muted)}
 .trio-table td b{font:600 15px/1.3 var(--sans)}
+/* The page's intro style is also called .lead; its margin and type would push a leading score off the line of the others. */
+.trio-table td.lead{margin:0;font:inherit}
 .trio-table td.lead b{color:var(--green)}
 .trio-table .trio-call{white-space:normal;min-width:160px;color:var(--muted)}
 .trio-table .trio-call.win{color:var(--ink);font-weight:600}
 .trio-pairs{margin-top:8px;margin-bottom:24px}
 .trio-pairs h2{font:500 21px/1.25 var(--serif);margin:0 0 8px}
 .trio-pairs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
-@media(max-width:760px){.duel.trio{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .duel.trio{grid-template-columns:1fr}
+  /* The verdict takes its own line under the three scores; its column heading stays for screen readers. */
+  .pair-table .trio-table tr{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
+  .trio-table thead th,.trio-table .trio-call{min-width:0}
+  .trio-table td{white-space:normal}
+  .trio-table td.trio-call{grid-column:1/-1;margin-top:6px}
+  .trio-table th.trio-call{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
 @media(max-width:760px){.upgrade .compare-picker.live{grid-template-columns:1fr;gap:10px}.upgrade .compare-picker .vs.swap{justify-self:start;padding:6px 12px}}
 
 /* Large device drawing: caption below the drawing instead of absolutely positioned over it */
