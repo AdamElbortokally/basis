@@ -4,7 +4,7 @@
 // synthetic-customer report (scripts/personas.ts) show exactly the same words.
 import { msg, t, type Locale } from "./i18n.ts";
 import { basisNote } from "./labels.ts";
-import type { MatchFilters, MatchResult, matchPhones } from "./matcher.ts";
+import { launchPriceText, type MatchFilters, type MatchResult, type matchPhones } from "./matcher.ts";
 import { fullName } from "./names.ts";
 import { MARKETS, money, rateFor } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
@@ -56,7 +56,7 @@ function budgetLines(result: MatchOutcome, filters: MatchFilters, locale: Locale
     const vars = {
       country,
       budget,
-      original: `${b.original!.amount.toLocaleString("en-US")} ${b.original!.currency}`,
+      original: launchPriceText(b.original!.amount, b.original!.currency, b.original!.taxRate, locale),
       store: t(locale, b.store ?? ""),
       usd: money(b.usd, "USD"),
       local: rate ? money(b.usd * rate.perUSD, local.currency, locale) : "",

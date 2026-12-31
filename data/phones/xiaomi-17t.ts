@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "200 g",
   },
   pricing: {
-    launchPriceUSD: 870,
-    display: "About $870 (12GB / 256GB) — converted from £649, the official UK launch price",
+    launchPriceUSD: 725,
+    display: "About $725 (12GB / 256GB) — converted from £649, the official UK launch price, without the 20% UK tax",
     note:
-      "No US launch. Xiaomi UK lists £649 for the 12GB / 256GB model (UK launch, 28 May 2026). Converted at 0.74602 GBP per US dollar (European Central Bank reference rate, 2026-05-28). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+      "No US launch. Xiaomi UK lists £649 for the 12GB / 256GB model (UK launch, 28 May 2026). Converted at 0.74602 GBP per US dollar (European Central Bank reference rate, 2026-05-28). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£649 becomes £540.83; rate from gov.uk).",
     sourceId: "mi-uk-17t-launch",
-    converted: { amount: 649, currency: "GBP", perUSD: 0.74602, asOf: "2026-05-28" },
+    converted: { amount: 649, currency: "GBP", perUSD: 0.74602, asOf: "2026-05-28", tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -360,13 +360,13 @@ const phone: PhoneData = {
       note: "Xiaomi's global spec sheet lists peak brightness of 3500 nits (UHBM) at 25% APL; read 2026-11-06.",
     },
     "launch-price-usd": {
-      value: "About $870 (12GB / 256GB, converted from £649)",
-      measure: 870,
+      value: "About $725 (12GB / 256GB, converted from £649 without the 20% UK tax)",
+      measure: 725,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "mi-uk-17t-launch",
       date: "2026-05-28",
-      note: "Converted from the official UK launch price at 0.74602 GBP/USD (ECB, 2026-05-28); includes VAT.",
+      note: "Converted from the official UK launch price at 0.74602 GBP/USD (ECB, 2026-05-28); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {

@@ -125,7 +125,7 @@ export interface FilteredOut {
 export interface BudgetCheck {
   against: "local-store" | "launch" | "converted-launch" | "official-store";
   /** For "converted-launch": the official launch price as announced; for "official-store": the store's own figure. */
-  original?: { amount: number; currency: string };
+  original?: { amount: number; currency: string; taxRate?: number };
   /** The price compared, in `currency`: the store's own figure for "local-store", dollars otherwise. */
   price: number;
   currency: "USD" | "EGP" | "SAR";
@@ -260,7 +260,7 @@ export function applyFilters(phones: PhoneData[], filters: MatchFilters = {}, lo
         // A budget typed in pounds or riyals is answered in pounds or riyals: the converted launch price beside the budget as typed.
         const rate = filters.budgetLocal ? ctx.perUSD(filters.budgetLocal.currency) : null;
         const conv = basis!.source === "launch" ? phone.pricing.converted : undefined;
-        const launch = conv ? `${conv.amount.toLocaleString("en-US")} ${conv.currency}` : "";
+        const launch = conv ? launchPriceText(conv.amount, conv.currency, conv.tax?.rate, locale) : "";
         reason =
           conv && filters.budgetLocal && rate
             ? t(locale, "official launch price {launch} in another country, about {local}, over your {budget}", {
@@ -329,6 +329,12 @@ function passesOther(phone: PhoneData, filters: MatchFilters, filteredOut: Filte
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** An official launch price as announced, e.g. "1,999 MYR"; a price whose tax was taken out before converting says so. */
+export const launchPriceText = (amount: number, currency: string, taxRate: number | undefined, locale: Locale) => {
+  const price = `${amount.toLocaleString("en-US")} ${currency}`;
+  return taxRate ? t(locale, "{price} (compared without its {rate}% tax)", { price, rate: taxRate }) : price;
+};
+
 /** The price a budget is checked against for this phone: the same order applyFilters uses. null without a budget or a price. */
 export function budgetCheck(phone: PhoneData, filters: MatchFilters, ctx: MatchContext = DEFAULT_CONTEXT): BudgetCheck | null {
   if (filters.maxPriceUSD == null) return null;
@@ -342,7 +348,7 @@ export function budgetCheck(phone: PhoneData, filters: MatchFilters, ctx: MatchC
   if (basis.source === "official-store" && basis.local)
     return { against: "official-store", price: basis.usd, currency: "USD", usd: basis.usd, store: basis.local.store, original: { amount: basis.local.price, currency: basis.local.currency } };
   const conv = phone.pricing.converted;
-  if (conv) return { against: "converted-launch", price: basis.usd, currency: "USD", usd: basis.usd, original: { amount: conv.amount, currency: conv.currency } };
+  if (conv) return { against: "converted-launch", price: basis.usd, currency: "USD", usd: basis.usd, original: { amount: conv.amount, currency: conv.currency, taxRate: conv.tax?.rate } };
   return { against: "launch", price: basis.usd, currency: "USD", usd: basis.usd };
 }
 

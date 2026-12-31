@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.67 بوصة",
   "178 g":
     "178 غ",
-  "About $334 (8GB / 256GB) — converted from £249, the official UK launch price":
-    "نحو $334 (8GB / 256GB) — محوّلًا من £249، سعر الإطلاق الرسمي في المملكة المتحدة",
-  "No US launch. Xiaomi UK lists £249 for the 8GB / 256GB model (UK launch, 15 January 2026). Converted at 0.74621 GBP per US dollar (European Central Bank reference rate, 2026-01-15). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices. The UK's cheapest version is 8GB/256GB; the global 6GB/128GB base model had no UK price.":
-    "لا يوجد إطلاق في الولايات المتحدة. تذكر Xiaomi UK سعر £249 لطراز 8GB / 256GB (الإطلاق البريطاني، 15 يناير 2026). حُوّل بسعر 0.74621 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-01-15). تشمل الأسعار البريطانية ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا بجانب الأسعار الأمريكية. وأرخص نسخة بريطانية 8GB/256GB؛ ولم يكن للطراز الأساسي العالمي 6GB/128GB سعر بريطاني.",
+  "About $278 (8GB / 256GB) — converted from £249, the official UK launch price, without the 20% UK tax":
+    "نحو $278 (8GB / 256GB) — محوّلًا من £249، سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Xiaomi UK lists £249 for the 8GB / 256GB model (UK launch, 15 January 2026). Converted at 0.74621 GBP per US dollar (European Central Bank reference rate, 2026-01-15). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£249 becomes £207.50; rate from gov.uk). The UK's cheapest version is 8GB/256GB; the global 6GB/128GB base model had no UK price.":
+    "لا يوجد إطلاق في الولايات المتحدة. تذكر Xiaomi UK سعر £249 لطراز 8GB / 256GB (الإطلاق البريطاني، 15 يناير 2026). حُوّل بسعر 0.74621 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-01-15). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£249 تصبح £207.50؛ والنسبة من gov.uk). وأرخص نسخة بريطانية 8GB/256GB؛ ولم يكن للطراز الأساسي العالمي 6GB/128GB سعر بريطاني.",
   "Basis found no US listing from Xiaomi.":
     "لم يجد Basis قائمة أمريكية من Xiaomi.",
   "Xiaomi's global band list includes n77/n78 but check carrier support before importing.":
@@ -134,10 +134,10 @@ export const text: PhoneTextAr = {
     "لم يُقَس بعد",
   "Basis has not adopted a comparable cross-platform on-device AI test.":
     "لم يعتمد Basis بعد اختبارًا قابلًا للمقارنة للذكاء الاصطناعي على الجهاز عبر المنصات.",
-  "About $334 (8GB / 256GB, converted from £249)":
-    "نحو $334 (8GB / 256GB، محوّلًا من £249)",
-  "Converted from the official UK launch price at 0.74621 GBP/USD (ECB, 2026-01-15); includes VAT.":
-    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74621 GBP/USD ‏(ECB، 2026-01-15)؛ شامل ضريبة القيمة المضافة.",
+  "About $278 (8GB / 256GB, converted from £249 without the 20% UK tax)":
+    "نحو $278 (8GB / 256GB، محوّلًا من £249 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from the official UK launch price at 0.74621 GBP/USD (ECB, 2026-01-15); the 20% UK VAT is taken out first (gov.uk).":
+    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74621 GBP/USD ‏(ECB، 2026-01-15)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "A 108MP 1/1.67-inch main camera that GSMArena rates very good day and night; the ultra-wide is average.":
     "كاميرا رئيسية 108MP مقاس 1/1.67 بوصة يقيّمها GSMArena بأنها جيدة جدًا نهارًا وليلًا؛ والواسعة جدًا متوسطة.",
   "No telephoto, an average ultra-wide and no independent camera score.":

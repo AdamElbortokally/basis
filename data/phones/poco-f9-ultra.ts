@@ -12,15 +12,16 @@ const phone: PhoneData = {
     weight: "235 g",
   },
   pricing: {
-    launchPriceUSD: 1216,
-    display: "About $1,216 (12GB / 256GB) — converted from £899, Xiaomi UK's original price",
-    note: "No US launch. Xiaomi UK lists an original price of £899 for the 12GB / 256GB model. Converted at 0.73904 GBP per US dollar (European Central Bank reference rates for 1 September 2026: 1.159 USD and 0.85655 GBP per euro). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+    launchPriceUSD: 1014,
+    display: "About $1,014 (12GB / 256GB) — converted from £899, Xiaomi UK's original price, without the 20% UK tax",
+    note: "No US launch. Xiaomi UK lists an original price of £899 for the 12GB / 256GB model. Converted at 0.73904 GBP per US dollar (European Central Bank reference rates for 1 September 2026: 1.159 USD and 0.85655 GBP per euro). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£899 becomes £749.17; rate from gov.uk).",
     sourceId: "mi-uk-prices",
     converted: {
       amount: 899,
       currency: "GBP",
       perUSD: 0.73904,
       asOf: "2026-09-01",
+      tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" },
     },
   },
   regional: {
@@ -414,13 +415,13 @@ const phone: PhoneData = {
       note: "Xiaomi lists 10,000 nits on 1% of the screen and 4,500 nits on 25%. Held back: Basis compares Xiaomi phones on the 25% figure, and 4,500 nits reaches the top of the brightness scale.",
     },
     "launch-price-usd": {
-      value: "About $1,216 (12GB / 256GB, converted from £899)",
-      measure: 1216,
+      value: "About $1,014 (12GB / 256GB, converted from £899 without the 20% UK tax)",
+      measure: 1014,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "mi-uk-prices",
       date: "2026-12-28",
-      note: "Converted from Xiaomi UK's original price at 0.73904 GBP/USD (ECB, 2026-09-01); includes VAT.",
+      note: "Converted from Xiaomi UK's original price at 0.73904 GBP/USD (ECB, 2026-09-01); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {

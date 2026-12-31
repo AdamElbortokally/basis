@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "200 g",
   },
   pricing: {
-    launchPriceUSD: 1226,
-    display: "About $1,226 (UK base model) — converted from £899.99, the official UK launch price",
+    launchPriceUSD: 1021,
+    display: "About $1,021 (UK base model) — converted from £899.99, the official UK launch price, without the 20% UK tax",
     note:
-      "No US launch. Honor UK lists £899.99 for the UK base model (UK release, 6 May 2026). Converted at 0.73431 GBP per US dollar (European Central Bank reference rate, 2026-05-06). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+      "No US launch. Honor UK lists £899.99 for the UK base model (UK release, 6 May 2026). Converted at 0.73431 GBP per US dollar (European Central Bank reference rate, 2026-05-06). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£899.99 becomes £749.99; rate from gov.uk).",
     sourceId: "honor-uk-guide",
-    converted: { amount: 899.99, currency: "GBP", perUSD: 0.73431, asOf: "2026-05-06" },
+    converted: { amount: 899.99, currency: "GBP", perUSD: 0.73431, asOf: "2026-05-06", tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -383,13 +383,13 @@ const phone: PhoneData = {
       note: "Honor's product page lists 8000 nits HDR peak brightness (Honor Labs data, only in certain scenarios; the spec sheet gives no brightness), but that is far above Basis's 4,500-nit scale, so it is not scored; read 2026-11-06.",
     },
     "launch-price-usd": {
-      value: "About $1,226 (UK base model, converted from £899.99)",
-      measure: 1226,
+      value: "About $1,021 (UK base model, converted from £899.99 without the 20% UK tax)",
+      measure: 1021,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "honor-uk-guide",
       date: "2026-05-06",
-      note: "Converted from the official UK launch price at 0.73431 GBP/USD (ECB, 2026-05-06); includes VAT.",
+      note: "Converted from the official UK launch price at 0.73431 GBP/USD (ECB, 2026-05-06); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {

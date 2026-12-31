@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "218.4 g (Black, White); 219 g (Starlit Green) — global model",
   },
   pricing: {
-    launchPriceUSD: 1750,
-    display: "About $1,750 (16GB / 512GB) — converted from £1,299, the official UK launch price",
+    launchPriceUSD: 1458,
+    display: "About $1,458 (16GB / 512GB) — converted from £1,299, the official UK launch price, without the 20% UK tax",
     note:
-      "No US launch. Xiaomi UK lists £1,299 for the 16GB / 512GB model (UK launch, 28 February 2026). Converted at 0.74231 GBP per US dollar (European Central Bank reference rate, 2026-02-27). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices. Rate from 27 February 2026, the last ECB reference day before the Saturday launch.",
+      "No US launch. Xiaomi UK lists £1,299 for the 16GB / 512GB model (UK launch, 28 February 2026). Converted at 0.74231 GBP per US dollar (European Central Bank reference rate, 2026-02-27). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£1,299 becomes £1,082.50; rate from gov.uk). Rate from 27 February 2026, the last ECB reference day before the Saturday launch.",
     sourceId: "mi-uk-17-launch",
-    converted: { amount: 1299, currency: "GBP", perUSD: 0.74231, asOf: "2026-02-27" },
+    converted: { amount: 1299, currency: "GBP", perUSD: 0.74231, asOf: "2026-02-27", tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -444,13 +444,13 @@ const phone: PhoneData = {
       note: "Xiaomi's global spec sheet lists 3500 nits multi-scenario peak brightness; read 2026-11-06.",
     },
     "launch-price-usd": {
-      value: "About $1,750 (16GB / 512GB, converted from £1,299)",
-      measure: 1750,
+      value: "About $1,458 (16GB / 512GB, converted from £1,299 without the 20% UK tax)",
+      measure: 1458,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "mi-uk-17-launch",
       date: "2026-02-28",
-      note: "Converted from the official UK launch price at 0.74231 GBP/USD (ECB, 2026-02-27); includes VAT.",
+      note: "Converted from the official UK launch price at 0.74231 GBP/USD (ECB, 2026-02-27); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {

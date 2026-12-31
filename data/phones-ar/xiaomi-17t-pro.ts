@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.83 بوصة",
   "219 g":
     "219 غ",
-  "About $1,071 (12GB / 256GB) — converted from £799, the official UK launch price":
-    "نحو $1,071 (12GB / 256GB) — محوّلًا من £799، سعر الإطلاق الرسمي في المملكة المتحدة",
-  "No US launch. Xiaomi UK lists £799 for the 12GB / 256GB model (UK launch, 28 May 2026). Converted at 0.74602 GBP per US dollar (European Central Bank reference rate, 2026-05-28). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
-    "لا يوجد إطلاق في الولايات المتحدة. تذكر Xiaomi UK سعر £799 لطراز 12GB / 256GB (الإطلاق البريطاني، 28 مايو 2026). حُوّل بسعر 0.74602 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-05-28). تشمل الأسعار البريطانية ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا بجانب الأسعار الأمريكية.",
+  "About $893 (12GB / 256GB) — converted from £799, the official UK launch price, without the 20% UK tax":
+    "نحو $893 (12GB / 256GB) — محوّلًا من £799، سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Xiaomi UK lists £799 for the 12GB / 256GB model (UK launch, 28 May 2026). Converted at 0.74602 GBP per US dollar (European Central Bank reference rate, 2026-05-28). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£799 becomes £665.83; rate from gov.uk).":
+    "لا يوجد إطلاق في الولايات المتحدة. تذكر Xiaomi UK سعر £799 لطراز 12GB / 256GB (الإطلاق البريطاني، 28 مايو 2026). حُوّل بسعر 0.74602 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-05-28). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£799 تصبح £665.83؛ والنسبة من gov.uk).",
   "Basis found no US listing from Xiaomi.":
     "لم يجد Basis قائمة أمريكية من Xiaomi.",
   "Xiaomi's global band list includes n71/n77/n78 but check carrier support before importing.":
@@ -96,8 +96,8 @@ export const text: PhoneTextAr = {
     "أدنى دورة في اختبار الإجهاد 4,293.",
   "61.9% GPU stress-test stability":
     "ثبات 61.9% في اختبار إجهاد معالج الرسوميات",
-  "3DMark Wild Life Extreme Stress Test (best loop 6,939, lowest 4,293). Even throttled, its lowest loop beats the best run of every mid-ranger on Basis.":
-    "اختبار 3DMark Wild Life Extreme Stress Test (أفضل دورة 6,939، وأدنى دورة 4,293). وحتى مع خفض الأداء، تتفوق أدنى دوراته على أفضل تشغيل لكل هاتف متوسط في Basis.",
+  "3DMark Wild Life Extreme Stress Test (best loop 6,939, lowest 4,293). Even throttled, its lowest loop beats the best runs of the Galaxy S25 FE (4,262) and iPhone 17e (4,226) in the same test.":
+    "اختبار 3DMark Wild Life Extreme Stress Test (أفضل دورة 6,939، وأدنى دورة 4,293). وحتى مع خفض الأداء، تتفوق أدنى دوراته على أفضل نتيجة لهاتفي Galaxy S25 FE ‏(4,262) وiPhone 17e ‏(4,226) في الاختبار نفسه.",
   "12 GB":
     "12 GB",
   "256 GB":
@@ -134,10 +134,10 @@ export const text: PhoneTextAr = {
     "لم يُقَس بعد",
   "Basis has not adopted a comparable cross-platform on-device AI test.":
     "لم يعتمد Basis بعد اختبارًا قابلًا للمقارنة للذكاء الاصطناعي على الجهاز عبر المنصات.",
-  "About $1,071 (12GB / 256GB, converted from £799)":
-    "نحو $1,071 (12GB / 256GB، محوّلًا من £799)",
-  "Converted from the official UK launch price at 0.74602 GBP/USD (ECB, 2026-05-28); includes VAT.":
-    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74602 GBP/USD ‏(ECB، 2026-05-28)؛ شامل ضريبة القيمة المضافة.",
+  "About $893 (12GB / 256GB, converted from £799 without the 20% UK tax)":
+    "نحو $893 (12GB / 256GB، محوّلًا من £799 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from the official UK launch price at 0.74602 GBP/USD (ECB, 2026-05-28); the 20% UK VAT is taken out first (gov.uk).":
+    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74602 GBP/USD ‏(ECB، 2026-05-28)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "A flagship-class camera set: a large 1/1.31-inch main sensor and a 5× periscope telephoto, both stabilised, co-engineered with Leica.":
     "مجموعة كاميرات بمستوى الهواتف الرائدة: مستشعر رئيسي كبير مقاس 1/1.31 بوصة وعدسة تقريب بيريسكوب 5×، وكلاهما مثبّت، بهندسة مشتركة مع Leica.",
   "No autofocus on the ultra-wide, an average selfie camera (GSMArena), and no independent camera score.":
@@ -262,8 +262,8 @@ export const text: PhoneTextAr = {
     "صمود مقيس 21:41 ساعة، وبيريسكوب 5×، وأداء الهواتف الرائدة في هاتف واحد.",
   "GSMArena notes last year's Xiaomi 15T Pro offers largely the same hardware for much less and charges faster.":
     "يلاحظ GSMArena أن Xiaomi 15T Pro من العام الماضي يقدم العتاد نفسه تقريبًا بسعر أقل بكثير ويشحن أسرع.",
-  "Even when throttled, its graphics (4,293) beat the best runs of every mid-ranger on Basis.":
-    "حتى مع خفض الأداء، تتفوق رسومياته (4,293) على أفضل تشغيل لكل هاتف متوسط في Basis.",
+  "Even when throttled, its graphics (4,293) beat the best runs of the Galaxy S25 FE (4,262) and iPhone 17e (4,226).":
+    "حتى مع خفض الأداء، تتفوق رسومياته (4,293) على أفضل نتيجة لهاتفي Galaxy S25 FE ‏(4,262) وiPhone 17e ‏(4,226).",
   "The CPU drops to around half its peak within minutes of sustained load.":
     "ينخفض المعالج إلى نحو نصف ذروته خلال دقائق من الحمل المستمر.",
   "Xiaomi's global spec sheet lists IP68; read 2026-11-06.":

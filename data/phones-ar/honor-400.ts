@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.55 بوصة",
   "184 g":
     "184 غ",
-  "About $607 (UK model) — converted from £449.99, the official UK price":
-    "نحو $607 (الطراز البريطاني) — محوّلًا من £449.99، السعر الرسمي في المملكة المتحدة",
-  "No US launch. Honor UK's official buying guide gives the HONOR 400 from £449.99; the HONOR 400 and 400 Pro went on sale on 22 May 2025 with a global rollout from early June. Converted at 0.7417 GBP per US dollar (European Central Bank reference rates via Frankfurter, 2025-05-23). UK prices include VAT; US launch prices exclude sales tax.":
-    "لا يوجد إطلاق في الولايات المتحدة. يذكر دليل الشراء الرسمي من Honor UK هاتف HONOR 400 ابتداءً من £449.99؛ وطُرح HONOR 400 و400 Pro للبيع في 22 مايو 2025 مع طرح عالمي ابتداءً من أوائل يونيو. حُوّل بسعر 0.7417 جنيه إسترليني لكل دولار أمريكي (الأسعار المرجعية للبنك المركزي الأوروبي عبر Frankfurter، 2025-05-23). تشمل الأسعار البريطانية ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات.",
+  "About $506 (UK model) — converted from £449.99, the official UK price, without the 20% UK tax":
+    "نحو $506 (الطراز البريطاني) — محوّلًا من £449.99، السعر الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Honor UK's official buying guide gives the HONOR 400 from £449.99; the HONOR 400 and 400 Pro went on sale on 22 May 2025 with a global rollout from early June. Converted at 0.7417 GBP per US dollar (European Central Bank reference rates via Frankfurter, 2025-05-23). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£449.99 becomes £374.99; rate from gov.uk).":
+    "لا يوجد إطلاق في الولايات المتحدة. يذكر دليل الشراء الرسمي من Honor UK هاتف HONOR 400 ابتداءً من £449.99؛ وطُرح HONOR 400 و400 Pro للبيع في 22 مايو 2025 مع طرح عالمي ابتداءً من أوائل يونيو. حُوّل بسعر 0.7417 جنيه إسترليني لكل دولار أمريكي (الأسعار المرجعية للبنك المركزي الأوروبي عبر Frankfurter، 2025-05-23). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£449.99 تصبح £374.99؛ والنسبة من gov.uk).",
   "Basis found no US listing from Honor.":
     "لم يجد Basis قائمة أمريكية من Honor.",
   "Not confirmed by Basis sources.":
@@ -122,10 +122,10 @@ export const text: PhoneTextAr = {
     "قُرئت ورقة مواصفات Honor في 2026-12-16: لا تذكر أي ميزة أقمار صناعية.",
   "Honor's pages read on 2026-12-16 give no nit figure for the HONOR 400 display.":
     "الصفحات التي قرأتها Honor في 2026-12-16 لا تذكر رقم nits لشاشة HONOR 400.",
-  "About $607 (UK model, converted from £449.99)":
-    "نحو $607 (الطراز البريطاني، محوّلًا من £449.99)",
-  "Converted from the official UK price at 0.7417 GBP/USD (ECB via Frankfurter, 2025-05-23); includes VAT.":
-    "حُوّل من السعر الرسمي في المملكة المتحدة بسعر 0.7417 GBP/USD (البنك المركزي الأوروبي عبر Frankfurter، 2025-05-23)؛ ويشمل ضريبة القيمة المضافة.",
+  "About $506 (UK model, converted from £449.99 without the 20% UK tax)":
+    "نحو $506 (الطراز البريطاني، محوّلًا من £449.99 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from the official UK price at 0.7417 GBP/USD (ECB via Frankfurter, 2025-05-23); the 20% UK VAT is taken out first (gov.uk).":
+    "حُوّل من السعر الرسمي في المملكة المتحدة بسعر 0.7417 GBP/USD (البنك المركزي الأوروبي عبر Frankfurter، 2025-05-23)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "A 200MP main camera with OIS and AI zoom, but no telephoto and only a 12MP ultra-wide.":
     "كاميرا رئيسية 200MP مع OIS وتقريب ذكي، لكن دون تليفوتوغرافية ودون سوى عريضة جدًا 12MP.",
   "No telephoto; digital zoom only past 1x; no DXOMARK camera score.":

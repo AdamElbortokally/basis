@@ -98,6 +98,7 @@ function Entry({ locale, e, id }: { locale: Locale; e: ChangeEntry; id: string }
           <h3>
             <PhoneLink locale={locale} slug={e.phone} name={entryTitle(locale, e)} />
           </h3>
+          {e.type === "evidence" && e.note ? <p className="change-note">{t(locale, e.note)}</p> : null}
           {e.type === "evidence" && e.factors.length ? (
             <ul className="change-factors">
               {e.factors.map((f) => (

@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.57 بوصة",
   "190 g":
     "190 غ",
-  "About $749 (UK base model) — converted from £549.99, the official UK launch price":
-    "نحو $749 (الطراز البريطاني الأساسي) — محوّلًا من £549.99، سعر الإطلاق الرسمي في المملكة المتحدة",
-  "No US launch. Honor UK lists £549.99 for the UK base model (UK release, 6 May 2026). Converted at 0.73431 GBP per US dollar (European Central Bank reference rate, 2026-05-06). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
-    "لا يوجد إطلاق في الولايات المتحدة. تذكر Honor UK سعر £549.99 للطراز البريطاني الأساسي (الإصدار البريطاني، 6 مايو 2026). حُوّل بسعر 0.73431 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-05-06). تشمل الأسعار البريطانية ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا بجانب الأسعار الأمريكية.",
+  "About $624 (UK base model) — converted from £549.99, the official UK launch price, without the 20% UK tax":
+    "نحو $624 (الطراز البريطاني الأساسي) — محوّلًا من £549.99، سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Honor UK lists £549.99 for the UK base model (UK release, 6 May 2026). Converted at 0.73431 GBP per US dollar (European Central Bank reference rate, 2026-05-06). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£549.99 becomes £458.33; rate from gov.uk).":
+    "لا يوجد إطلاق في الولايات المتحدة. تذكر Honor UK سعر £549.99 للطراز البريطاني الأساسي (الإصدار البريطاني، 6 مايو 2026). حُوّل بسعر 0.73431 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-05-06). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£549.99 تصبح £458.33؛ والنسبة من gov.uk).",
   "Basis found no US listing from Honor.":
     "لم يجد Basis قائمة أمريكية من Honor.",
   "Not confirmed by Basis sources.":
@@ -144,10 +144,10 @@ export const text: PhoneTextAr = {
     "لم يُقَس بعد",
   "Basis has not adopted a comparable cross-platform on-device AI test.":
     "لم يعتمد Basis بعد اختبارًا قابلًا للمقارنة للذكاء الاصطناعي على الجهاز عبر المنصات.",
-  "About $749 (UK base model, converted from £549.99)":
-    "نحو $749 (الطراز البريطاني الأساسي، محوّلًا من £549.99)",
-  "Converted from the official UK launch price at 0.73431 GBP/USD (ECB, 2026-05-06); includes VAT.":
-    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.73431 GBP/USD ‏(ECB، 2026-05-06)؛ شامل ضريبة القيمة المضافة.",
+  "About $624 (UK base model, converted from £549.99 without the 20% UK tax)":
+    "نحو $624 (الطراز البريطاني الأساسي، محوّلًا من £549.99 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from the official UK launch price at 0.73431 GBP/USD (ECB, 2026-05-06); the 20% UK VAT is taken out first (gov.uk).":
+    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.73431 GBP/USD ‏(ECB، 2026-05-06)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "A large 1/1.4-inch 200MP main sensor with OIS and a 12MP ultra-wide with autofocus; no telephoto.":
     "مستشعر رئيسي كبير 200MP مقاس 1/1.4 بوصة مع OIS وواسعة جدًا 12MP بتركيز تلقائي؛ دون عدسة تقريب.",
   "No telephoto, and no independent camera score.":

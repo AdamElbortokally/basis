@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.83 بوصة",
   "207.1 g":
     "207.1 غ",
-  "About $575 (8GB / 256GB) — converted from £429, the official UK launch price":
-    "نحو $575 (8GB / 256GB) — محوّلًا من £429، سعر الإطلاق الرسمي في المملكة المتحدة",
-  "No US launch. Xiaomi UK lists £429 for the 8GB / 256GB model (UK launch, 15 January 2026). Converted at 0.74621 GBP per US dollar (European Central Bank reference rate, 2026-01-15). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
-    "لا يوجد إطلاق في الولايات المتحدة. تذكر Xiaomi UK سعر £429 لطراز 8GB / 256GB (الإطلاق البريطاني، 15 يناير 2026). حُوّل بسعر 0.74621 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-01-15). تشمل الأسعار البريطانية ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا بجانب الأسعار الأمريكية.",
+  "About $479 (8GB / 256GB) — converted from £429, the official UK launch price, without the 20% UK tax":
+    "نحو $479 (8GB / 256GB) — محوّلًا من £429، سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Xiaomi UK lists £429 for the 8GB / 256GB model (UK launch, 15 January 2026). Converted at 0.74621 GBP per US dollar (European Central Bank reference rate, 2026-01-15). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£429 becomes £357.50; rate from gov.uk).":
+    "لا يوجد إطلاق في الولايات المتحدة. تذكر Xiaomi UK سعر £429 لطراز 8GB / 256GB (الإطلاق البريطاني، 15 يناير 2026). حُوّل بسعر 0.74621 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-01-15). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£429 تصبح £357.50؛ والنسبة من gov.uk).",
   "Basis found no US listing from Xiaomi.":
     "لم يجد Basis قائمة أمريكية من Xiaomi.",
   "Xiaomi's global band list includes n77/n78 but check carrier support before importing.":
@@ -138,10 +138,10 @@ export const text: PhoneTextAr = {
     "لم يُقَس بعد",
   "Basis has not adopted a comparable cross-platform on-device AI test.":
     "لم يعتمد Basis بعد اختبارًا قابلًا للمقارنة للذكاء الاصطناعي على الجهاز عبر المنصات.",
-  "About $575 (8GB / 256GB, converted from £429)":
-    "نحو $575 (8GB / 256GB، محوّلًا من £429)",
-  "Converted from the official UK launch price at 0.74621 GBP/USD (ECB, 2026-01-15); includes VAT.":
-    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74621 GBP/USD ‏(ECB، 2026-01-15)؛ شامل ضريبة القيمة المضافة.",
+  "About $479 (8GB / 256GB, converted from £429 without the 20% UK tax)":
+    "نحو $479 (8GB / 256GB، محوّلًا من £429 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from the official UK launch price at 0.74621 GBP/USD (ECB, 2026-01-15); the 20% UK VAT is taken out first (gov.uk).":
+    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74621 GBP/USD ‏(ECB، 2026-01-15)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "A large 1/1.4-inch 200MP main sensor with OIS; the ultra-wide is a basic 8MP and there is no zoom lens.":
     "مستشعر رئيسي كبير 200MP مقاس 1/1.4 بوصة مع OIS؛ والواسعة جدًا أساسية بدقة 8MP ولا توجد عدسة تقريب.",
   "No telephoto, an 8MP ultra-wide and no independent camera score.":

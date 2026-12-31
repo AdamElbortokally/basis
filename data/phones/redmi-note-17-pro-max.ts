@@ -15,7 +15,7 @@ const phone: PhoneData = {
     launchPriceUSD: 494,
     display: "About $494 (8GB / 256GB) — converted from RM1,999, the official Malaysia launch price",
     note:
-      "No US launch. Xiaomi Malaysia lists RM1,999 for the 8GB / 256GB model (recommended retail price at the Malaysian launch, 2 September 2026). Converted at 4.0455 MYR per US dollar (European Central Bank reference rate, 2026-09-02). Malaysia prices include local taxes (VAT or sales tax); US launch prices exclude sales tax, so this reads somewhat high next to US prices. The global 8GB/128GB base model had no Malaysian price. GSMArena separately reported a $500 global starting price.",
+      "No US launch. Xiaomi Malaysia lists RM1,999 for the 8GB / 256GB model (recommended retail price at the Malaysian launch, 2 September 2026). Converted at 4.0455 MYR per US dollar (European Central Bank reference rate, 2026-09-02). Malaysian prices include local sales tax; US launch prices exclude sales tax, so this reads somewhat high next to US prices. The global 8GB/128GB base model had no Malaysian price. GSMArena separately reported a $500 global starting price.",
     sourceId: "mi-my-n17-launch",
     converted: { amount: 1999, currency: "MYR", perUSD: 4.0455, asOf: "2026-09-02" },
   },

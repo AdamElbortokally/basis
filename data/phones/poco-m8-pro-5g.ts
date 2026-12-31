@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "205.9 g",
   },
   pricing: {
-    launchPriceUSD: 402,
-    display: "About $402 (8GB / 256GB) — converted from £299, the official UK launch price",
+    launchPriceUSD: 335,
+    display: "About $335 (8GB / 256GB) — converted from £299, the official UK launch price, without the 20% UK tax",
     note:
-      "No US launch. Xiaomi UK lists £299 as the original price of the 8GB / 256GB model (UK first sale, 8 January 2026). Converted at 0.74407 GBP per US dollar (European Central Bank reference rates, 2026-01-08). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+      "No US launch. Xiaomi UK lists £299 as the original price of the 8GB / 256GB model (UK first sale, 8 January 2026). Converted at 0.74407 GBP per US dollar (European Central Bank reference rates, 2026-01-08). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£299 becomes £249.17; rate from gov.uk).",
     sourceId: "mi-uk-m8-launch",
-    converted: { amount: 299, currency: "GBP", perUSD: 0.74407, asOf: "2026-01-08" },
+    converted: { amount: 299, currency: "GBP", perUSD: 0.74407, asOf: "2026-01-08", tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -338,13 +338,13 @@ const phone: PhoneData = {
       note: "Xiaomi's global spec sheet lists 3200 nits peak brightness and 1800 nits HBM; read 2026-12-20.",
     },
     "launch-price-usd": {
-      value: "About $402 (8GB / 256GB, converted from £299)",
-      measure: 402,
+      value: "About $335 (8GB / 256GB, converted from £299 without the 20% UK tax)",
+      measure: 335,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "mi-uk-m8-launch",
       date: "2026-01-08",
-      note: "Converted from the official UK launch price at 0.74407 GBP/USD (ECB, 2026-01-08); includes VAT.",
+      note: "Converted from the official UK launch price at 0.74407 GBP/USD (ECB, 2026-01-08); the 20% UK VAT is taken out first (gov.uk).",
     },
   },
   useCases: {
@@ -391,7 +391,7 @@ const phone: PhoneData = {
         hardware: "Snapdragon 7s Gen 4 with Geekbench 6 multi-core 3,183",
         capability: "Comfortable reading, maps and multitasking",
         benefit: "Fast 100W charging and modern Wi-Fi 6E",
-        bestFor: "Mid-range users who want a bright screen",
+        bestFor: "People who want a bright screen",
       },
       scenarios: ["Navigation and hotspot on a trip", "Streaming video on a bright display"],
       limitations: "No microSD slot, no eSIM, and Xiaomi's page publishes no update period.",
@@ -422,10 +422,10 @@ const phone: PhoneData = {
     "No published update period on Xiaomi's pages.",
   ],
   verdict: {
-    headline: "A bright, well-cooled mid-ranger with a big-sensor camera and 100W charging — held back only by the lack of expandable storage and eSIM.",
-    bestFor: ["Mid-range buyers", "People who want a bright display", "Casual gamers"],
+    headline: "A bright, well-cooled budget phone with a big-sensor camera and 100W charging — held back only by the lack of expandable storage and eSIM.",
+    bestFor: ["Buyers spending about £300", "People who want a bright display", "Casual gamers"],
     avoidIf: ["You need microSD or eSIM", "You want a telephoto camera", "You want flagship-level performance"],
-    reasonToBuy: "A 3,200-nit AMOLED, a 1/1.55-inch camera, 100W charging and IP69K at mid-range money.",
+    reasonToBuy: "A 3,200-nit AMOLED, a 1/1.55-inch camera, 100W charging and IP69K for about £300.",
     reasonNotTo: "Fixed storage, no eSIM, and ads in the software.",
     overlookedAdvantage: "The IceLoop cooling and graphite keep sustained performance stable at 99.6%.",
     overlookedWeakness: "The base storage is UFS 2.2, which Notebookcheck found slow.",
