@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.78 بوصة",
   "205 g":
     "205 غ",
-  "About $326 (8GB / 128GB) — converted from AED 1,199, Nothing's official UAE launch price (March 2026)":
-    "نحو $326 (8GB / 128GB) — محوّل من AED 1,199، سعر الإطلاق الرسمي من Nothing في الإمارات (مارس 2026)",
-  "No US launch. Nothing's launch release for the UAE and Saudi Arabia prices the 8GB + 128GB model at AED 1,199 and SAR 1,399, 8GB + 256GB at AED 1,499 and SAR 1,599, and 12GB + 256GB at AED 1,599 and SAR 1,899. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-12-29). UAE prices include 5% VAT; US launch prices exclude sales tax.":
-    "لم يُطلق في الولايات المتحدة. يحدد بيان إطلاق Nothing في الإمارات والسعودية سعر نسخة 8GB + 128GB بـ AED 1,199 وSAR 1,399، و8GB + 256GB بـ AED 1,499 وSAR 1,599، و12GB + 256GB بـ AED 1,599 وSAR 1,899. حُوّل بسعر 3.6725 درهم للدولار (ExchangeRate-API المفتوح، 2026-12-29). تشمل أسعار الإمارات ضريبة القيمة المضافة 5%؛ أما أسعار الإطلاق الأمريكية فلا تشمل ضريبة المبيعات.",
+  "About $311 (8GB / 128GB) — converted from AED 1,199, Nothing's official UAE launch price (March 2026), without the 5% UAE tax":
+    "نحو $311 (8GB / 128GB) — محوّل من AED 1,199، سعر الإطلاق الرسمي من Nothing في الإمارات (مارس 2026)، دون ضريبة الإمارات 5%",
+  "No US launch. Nothing's launch release for the UAE and Saudi Arabia prices the 8GB + 128GB model at AED 1,199 and SAR 1,399, 8GB + 256GB at AED 1,499 and SAR 1,599, and 12GB + 256GB at AED 1,599 and SAR 1,899. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-12-29). UAE prices include 5% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (AED 1,199 becomes AED 1,141.90; rate from the UAE Ministry of Finance).":
+    "لم يُطلق في الولايات المتحدة. يحدد بيان إطلاق Nothing في الإمارات والسعودية سعر نسخة 8GB + 128GB بـ AED 1,199 وSAR 1,399، و8GB + 256GB بـ AED 1,499 وSAR 1,599، و12GB + 256GB بـ AED 1,599 وSAR 1,899. حُوّل بسعر 3.6725 درهم للدولار (ExchangeRate-API المفتوح، 2026-12-29). تشمل أسعار الإمارات ضريبة القيمة المضافة 5% بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis الضريبة قبل التحويل (يصبح AED 1,199 ‏AED 1,141.90؛ والنسبة من وزارة المالية الإماراتية).",
   "Not sold in the US (9to5Google).":
     "لا يُباع في الولايات المتحدة (9to5Google).",
   "Not sold in the US.":
@@ -148,10 +148,10 @@ export const text: PhoneTextAr = {
     "لا توجد ميزة أقمار صناعية مذكورة",
   "Nothing's spec sheet has a full connectivity section (SIM, 2G to 5G bands, Wi-Fi, Bluetooth, location, NFC) with no satellite feature.":
     "في ورقة مواصفات Nothing قسم كامل للاتصال (الشريحة، ونطاقات 2G إلى 5G، وWi-Fi، وBluetooth، والموقع، وNFC) بلا ميزة أقمار صناعية.",
-  "About $326 (UAE launch price, converted from AED 1,199)":
-    "نحو $326 (سعر الإطلاق في الإمارات، محوّل من AED 1,199)",
-  "Nothing's launch release lists AED 1,199 and SAR 1,399 for the 8GB / 128GB model; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-12-29). Includes 5% VAT.":
-    "يذكر بيان إطلاق Nothing ‏AED 1,199 وSAR 1,399 لنسخة 8GB / 128GB؛ حُوّل بسعر 3.6725 AED/USD ‏(ExchangeRate-API، 2026-12-29). ويشمل ضريبة القيمة المضافة 5%.",
+  "About $311 (UAE launch price, converted from AED 1,199 without the 5% UAE tax)":
+    "نحو $311 (سعر الإطلاق في الإمارات، محوّل من AED 1,199 دون ضريبة الإمارات 5%)",
+  "Nothing's launch release lists AED 1,199 and SAR 1,399 for the 8GB / 128GB model; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-12-29). The 5% UAE VAT is taken out first (UAE Ministry of Finance).":
+    "يذكر بيان إطلاق Nothing ‏AED 1,199 وSAR 1,399 لنسخة 8GB / 128GB؛ حُوّل بسعر 3.6725 AED/USD ‏(ExchangeRate-API، 2026-12-29). وتُخصم ضريبة القيمة المضافة الإماراتية 5% أولًا (وزارة المالية الإماراتية).",
   "A real 3.5x periscope telephoto with stabilisation, which is rare at this price. The ultra-wide is the weak camera.":
     "عدسة تقريب بيريسكوب حقيقية 3.5x مع تثبيت، وهذا نادر بهذا السعر. والكاميرا الواسعة جدًا هي الأضعف.",
   "Notebookcheck calls the ultra-wide rather weak. DXOMARK has not tested the phone. Beyond 3.5x, zoom is cropped or digital.":

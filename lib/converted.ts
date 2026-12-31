@@ -1,17 +1,20 @@
 // Launch prices converted from another country (pricing.converted), and the tax inside them.
 //
-// US launch prices leave out sales tax. A UK price has 20% VAT in it, so converting it as it stands made every
-// UK-priced phone look about a fifth dearer than it is next to a US-priced one. For the currencies in TAX_IN_PRICE the
+// US launch prices leave out sales tax. A UK price has 20% VAT in it and a UAE price 5%, so converting them as they
+// stand made those phones look dearer than they are next to a US-priced one. For the currencies in TAX_IN_PRICE the
 // tax is therefore taken out before converting. The page still shows the real price with tax.
 //
 // Only currencies whose rate and "shop prices include it" rule are both verified belong here. A currency that is not
 // listed must not carry a tax: its dollar figure stays a plain conversion.
 import type { PhoneData } from "./types.ts";
 
-export const TAX_IN_PRICE: Record<string, { rate: number; url: string }> = {
+export const TAX_IN_PRICE: Record<string, { rate: number; url: string; place: string }> = {
   // "The standard VAT rate is 20%", since 4 January 2011. UK shop prices include it by law:
   // https://www.legislation.gov.uk/uksi/2004/102/article/1/made
-  GBP: { rate: 20, url: "https://www.gov.uk/vat-rates" },
+  GBP: { rate: 20, url: "https://www.gov.uk/vat-rates", place: "UK" },
+  // "a standard rate of 5%", since 1 January 2018. Published prices include it: Article 27 of the VAT Executive Regulation,
+  // https://mof.gov.ae/wp-content/uploads/2024/10/Executive-Regulation-of-Federal-Decree-Law-No-8-of-2017.pdf
+  AED: { rate: 5, url: "https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/", place: "UAE" },
 };
 
 type Pricing = PhoneData["pricing"];
@@ -33,9 +36,9 @@ export function convertedErrors(pricing: Pricing, factorValue: string): string[]
       if (c.tax.url !== rule.url) out.push(`pricing.converted.tax.url must be the official source, ${rule.url}`);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(c.tax.checked)) out.push("pricing.converted.tax.checked must be YYYY-MM-DD");
     }
-    const says = new RegExp(`without the ${rule.rate}% UK tax`);
-    if (!says.test(pricing.display)) out.push(`pricing.display must say the dollar figure is "without the ${rule.rate}% UK tax"`);
-    if (!says.test(factorValue)) out.push(`factors.launch-price-usd value must say "without the ${rule.rate}% UK tax"`);
+    const says = new RegExp(`without the ${rule.rate}% ${rule.place} tax`);
+    if (!says.test(pricing.display)) out.push(`pricing.display must say the dollar figure is "without the ${rule.rate}% ${rule.place} tax"`);
+    if (!says.test(factorValue)) out.push(`factors.launch-price-usd value must say "without the ${rule.rate}% ${rule.place} tax"`);
     if (/reads somewhat high/i.test(pricing.note)) out.push("pricing.note still says the price reads high, but its tax is taken out");
   } else if (c.tax) out.push(`pricing.converted.tax: no verified tax rule for ${c.currency} (lib/converted.ts TAX_IN_PRICE)`);
 

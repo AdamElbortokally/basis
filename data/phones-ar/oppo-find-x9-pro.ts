@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.78 بوصة",
   "224 g":
     "224 غ",
-  "About $1,225 (16GB / 512GB) — converted from AED 4,499, OPPO UAE's official launch price (announced 29 October 2025; UAE sale from 14 November 2025)":
-    "نحو $1,225 ‏(16GB / 512GB) — محوّلًا من AED 4,499، سعر إطلاق OPPO الإماراتي الرسمي (أُعلن في 29 أكتوبر 2025؛ بيع الإمارات ابتداءً من 14 نوفمبر 2025)",
-  "No US launch. OPPO UAE's global-launch release lists the Find X9 Pro at AED 4,499 for the 16GB+512GB model, on sale in the UAE from 14 November 2025 with a bundled case, 50W wireless charger and extended warranty valued at AED 1,999. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include VAT; US launch prices exclude sales tax.":
-    "لا يوجد إطلاق في الولايات المتحدة. يدرج بيان الإطلاق العالمي في OPPO الإماراتي هاتف Find X9 Pro بسعر AED 4,499 لطراز 16GB+512GB، ويُباع في الإمارات ابتداءً من 14 نوفمبر 2025 مع علبة وحالة شحن لاسلكي 50W وضمان ممتد قيمتها AED 1,999. حُوّل بسعر 3.6725 درهمًا إماراتيًا لكل دولار أمريكي (ExchangeRate-API وصول مفتوح، 2026-11-24). تشمل أسعار الإمارات ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات.",
+  "About $1,167 (16GB / 512GB) — converted from AED 4,499, OPPO UAE's official launch price (announced 29 October 2025; UAE sale from 14 November 2025), without the 5% UAE tax":
+    "نحو $1,167 ‏(16GB / 512GB) — محوّلًا من AED 4,499، سعر إطلاق OPPO الإماراتي الرسمي (أُعلن في 29 أكتوبر 2025؛ بيع الإمارات ابتداءً من 14 نوفمبر 2025)، دون ضريبة الإمارات 5%",
+  "No US launch. OPPO UAE's global-launch release lists the Find X9 Pro at AED 4,499 for the 16GB+512GB model, on sale in the UAE from 14 November 2025 with a bundled case, 50W wireless charger and extended warranty valued at AED 1,999. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include 5% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (AED 4,499 becomes AED 4,284.76; rate from the UAE Ministry of Finance).":
+    "لا يوجد إطلاق في الولايات المتحدة. يدرج بيان الإطلاق العالمي في OPPO الإماراتي هاتف Find X9 Pro بسعر AED 4,499 لطراز 16GB+512GB، ويُباع في الإمارات ابتداءً من 14 نوفمبر 2025 مع غطاء وشاحن لاسلكي 50W وضمان ممتد قيمتها AED 1,999. حُوّل بسعر 3.6725 درهمًا إماراتيًا لكل دولار أمريكي (ExchangeRate-API وصول مفتوح، 2026-11-24). تشمل أسعار الإمارات ضريبة القيمة المضافة 5% بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis الضريبة قبل التحويل (يصبح AED 4,499 ‏AED 4,284.76؛ والنسبة من وزارة المالية الإماراتية).",
   "Basis found no US listing from OPPO.":
     "لم يجد Basis قائمة أمريكية من OPPO.",
   "Not confirmed by Basis sources.":
@@ -150,10 +150,10 @@ export const text: PhoneTextAr = {
     "1,800 nits في وضع السطوع العالي (HBM)",
   "OPPO's spec sheet lists only 800 nits typical and 1800 nits HBM, with no separate peak figure, so HBM is used. GSMArena's spec table lists a 3600-nit peak and its review measured about 1,803 nits — spec-database and review figures, not scored here.":
     "تدرج ورقة مواصفات OPPO ‏800 نيت نموذجيًا و1800 نيت HBM فقط دون رقم ذروة منفصل، لذا استُخدم رقم HBM. يدرج جدول مواصفات GSMArena ذروة 3600 نيت وقاست مراجعته نحو 1,803 نيت — وهي أرقام قاعدة مواصفات ومراجعة، لا تُحسب هنا.",
-  "About $1,225 (UAE launch price, converted from AED 4,499)":
-    "نحو $1,225 ‏(سعر إطلاق الإمارات، محوّلًا من AED 4,499)",
-  "OPPO UAE's launch release lists AED 4,499 for the 16GB+512GB model; UAE sale began 14 November 2025. Converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). Includes VAT; bundle extras valued at AED 1,999 are included in the price.":
-    "يذكر بيان إطلاق OPPO الإمارات ‏AED 4,499 لطراز 16GB+512GB؛ وبدأ بيع الإمارات في 14 نوفمبر 2025. حُوّل بسعر 3.6725 درهمًا/دولار (ExchangeRate-API، 2026-11-24). يشمل ضريبة القيمة المضافة؛ وتشمل الإضافات المجمعة البالغة AED 1,999 ضمن السعر.",
+  "About $1,167 (UAE launch price, converted from AED 4,499 without the 5% UAE tax)":
+    "نحو $1,167 ‏(سعر إطلاق الإمارات، محوّلًا من AED 4,499 دون ضريبة الإمارات 5%)",
+  "OPPO UAE's launch release lists AED 4,499 for the 16GB+512GB model; UAE sale began 14 November 2025. Converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). The 5% UAE VAT is taken out first (UAE Ministry of Finance); bundle extras valued at AED 1,999 are included in the price.":
+    "يذكر بيان إطلاق OPPO الإمارات ‏AED 4,499 لطراز 16GB+512GB؛ وبدأ بيع الإمارات في 14 نوفمبر 2025. حُوّل بسعر 3.6725 درهمًا/دولار (ExchangeRate-API، 2026-11-24). وتُخصم ضريبة القيمة المضافة الإماراتية 5% أولًا (وزارة المالية الإماراتية)؛ وتشمل الإضافات المجمعة البالغة AED 1,999 ضمن السعر.",
   "A Hasselblad-tuned camera system with a 1/1.28-inch main sensor and a large-sensor 200MP 3× periscope telephoto.":
     "نظام كاميرات مضبوط من Hasselblad مع مستشعر رئيسي 1/1.28 بوصة وتليفوتو بيريسكوب 200MP بمستشعر كبير وتقريب 3×.",
   "DXOMARK scored the camera 166, with its weakest sub-score on the ultra-wide (151); the ultra-wide is unchanged from the previous generation.":

@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "187 g",
   },
   pricing: {
-    launchPriceUSD: 544,
-    display: "About $544 (12GB / 512GB) — converted from AED 1,999, OPPO UAE's official launch price (31 July 2025)",
+    launchPriceUSD: 518,
+    display: "About $518 (12GB / 512GB) — converted from AED 1,999, OPPO UAE's official launch price (31 July 2025), without the 5% UAE tax",
     note:
-      "No US launch. OPPO UAE's newsroom listed the Reno14 5G at AED 1,999 at the UAE launch on 31 July 2025. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.",
+      "No US launch. OPPO UAE's newsroom listed the Reno14 5G at AED 1,999 at the UAE launch on 31 July 2025. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include 5% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (AED 1,999 becomes AED 1,903.81; rate from the UAE Ministry of Finance).",
     sourceId: "oppo-ae-newsroom",
-    converted: { amount: 1999, currency: "AED", perUSD: 3.6725, asOf: "2026-11-24" },
+    converted: { amount: 1999, currency: "AED", perUSD: 3.6725, asOf: "2026-11-24", tax: { rate: 5, url: "https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -335,13 +335,13 @@ const phone: PhoneData = {
       note: "OPPO's spec sheet lists only 600 nits typical and 1200 nits HBM, with no separate peak figure, so HBM is used.",
     },
     "launch-price-usd": {
-      value: "About $544 (UAE launch price, converted from AED 1,999)",
-      measure: 544,
+      value: "About $518 (UAE launch price, converted from AED 1,999 without the 5% UAE tax)",
+      measure: 518,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "oppo-ae-newsroom",
       date: "2026-12-20",
-      note: "OPPO UAE's launch release lists AED 1,999 for the Reno14 5G on 31 July 2025; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). Includes VAT.",
+      note: "OPPO UAE's launch release lists AED 1,999 for the Reno14 5G on 31 July 2025; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). The 5% UAE VAT is taken out first (UAE Ministry of Finance).",
     },
   },
   useCases: {
@@ -425,7 +425,7 @@ const phone: PhoneData = {
     headline: "A well-rounded mid-ranger with a genuine 3.5× zoom and 6,000mAh battery — but no wireless charging and almost no independent testing yet.",
     bestFor: ["Portrait and zoom shooters on a budget", "Big-screen everyday users", "Travellers wanting IP68/IP69"],
     avoidIf: ["You need wireless charging", "You need proven battery life or camera scores", "You want the longest software support"],
-    reasonToBuy: "Three rear cameras with a 3.5× optical zoom and a 6,000mAh battery at around $544.",
+    reasonToBuy: "Three rear cameras with a 3.5× optical zoom and a 6,000mAh battery at around $518.",
     reasonNotTo: "Wireless charging is absent and almost everything performance- and camera-related is unverified by independent tests.",
     overlookedAdvantage: "Underwater video shooting and an IR remote built in.",
     overlookedWeakness: "The ultra-wide camera is only 8MP.",

@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "201 g",
   },
   pricing: {
-    launchPriceUSD: 708,
-    display: "About $708 (12GB / 512GB) — converted from AED 2,599, OPPO UAE's official launch price (31 July 2025)",
+    launchPriceUSD: 674,
+    display: "About $674 (12GB / 512GB) — converted from AED 2,599, OPPO UAE's official launch price (31 July 2025), without the 5% UAE tax",
     note:
-      "No US launch. OPPO UAE's newsroom listed the Reno14 Pro 5G at AED 2,599 (12GB/512GB) at the UAE launch on 31 July 2025. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices. OPPO India's launch price was ₹49,999 (12GB/256GB) and ₹54,999 (12GB/512GB).",
+      "No US launch. OPPO UAE's newsroom listed the Reno14 Pro 5G at AED 2,599 (12GB/512GB) at the UAE launch on 31 July 2025. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include 5% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (AED 2,599 becomes AED 2,475.24; rate from the UAE Ministry of Finance). OPPO India's launch price was ₹49,999 (12GB/256GB) and ₹54,999 (12GB/512GB).",
     sourceId: "oppo-ae-newsroom",
-    converted: { amount: 2599, currency: "AED", perUSD: 3.6725, asOf: "2026-11-24" },
+    converted: { amount: 2599, currency: "AED", perUSD: 3.6725, asOf: "2026-11-24", tax: { rate: 5, url: "https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -342,13 +342,13 @@ const phone: PhoneData = {
       note: "OPPO's spec sheet lists only 600 nits typical and 1200 nits HBM, with no separate peak figure, so HBM is used. GSMArena's spec table lists a 3600-nit peak — a spec-database figure, not scored.",
     },
     "launch-price-usd": {
-      value: "About $708 (UAE launch price, converted from AED 2,599)",
-      measure: 708,
+      value: "About $674 (UAE launch price, converted from AED 2,599 without the 5% UAE tax)",
+      measure: 674,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "oppo-ae-newsroom",
       date: "2026-12-20",
-      note: "OPPO UAE's launch release lists AED 2,599 for the 12GB/512GB model on 31 July 2025; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). Includes VAT.",
+      note: "OPPO UAE's launch release lists AED 2,599 for the 12GB/512GB model on 31 July 2025; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). The 5% UAE VAT is taken out first (UAE Ministry of Finance).",
     },
   },
   useCases: {
@@ -430,7 +430,7 @@ const phone: PhoneData = {
     headline: "A camera-flexible mid-ranger with a genuine 3.5× zoom and 50W wireless charging — but almost no independent testing yet.",
     bestFor: ["Portrait and zoom shooters on a budget", "Users who want wireless charging", "Big-screen everyday users"],
     avoidIf: ["You need proven battery life or camera scores", "You want the longest software support", "You want the fastest chip in class"],
-    reasonToBuy: "Three 50MP cameras with a 3.5× optical zoom and 50W wireless charging at around $700.",
+    reasonToBuy: "Three 50MP cameras with a 3.5× optical zoom and 50W wireless charging for under $700.",
     reasonNotTo: "Almost everything performance- and camera-related is unverified by independent tests.",
     overlookedAdvantage: "The front camera also records 4K at 60fps.",
     overlookedWeakness: "UAE and India list different storage bases; check the exact variant before buying.",

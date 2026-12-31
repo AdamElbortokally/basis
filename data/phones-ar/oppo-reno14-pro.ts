@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.83 بوصة",
   "201 g":
     "201 غ",
-  "About $708 (12GB / 512GB) — converted from AED 2,599, OPPO UAE's official launch price (31 July 2025)":
-    "نحو $708 ‏(12GB / 512GB) — محوّلًا من AED 2,599، سعر إطلاق OPPO الإماراتي الرسمي (31 يوليو 2025)",
-  "No US launch. OPPO UAE's newsroom listed the Reno14 Pro 5G at AED 2,599 (12GB/512GB) at the UAE launch on 31 July 2025. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices. OPPO India's launch price was ₹49,999 (12GB/256GB) and ₹54,999 (12GB/512GB).":
-    "لا يوجد إطلاق في الولايات المتحدة. أدرج قسم الأخبار في OPPO الإماراتي هاتف Reno14 Pro 5G بسعر AED 2,599 ‏(12GB/512GB) في إطلاق الإمارات في 31 يوليو 2025. حُوّل بسعر 3.6725 درهمًا إماراتيًا لكل دولار أمريكي (ExchangeRate-API وصول مفتوح، 2026-11-24). تشمل أسعار الإمارات ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو هذا الرقم مرتفعًا بعض الشيء مقارنة بالأسعار الأمريكية. كان سعر إطلاق OPPO الهندي ₹49,999 ‏(12GB/256GB) و₹54,999 ‏(12GB/512GB).",
+  "About $674 (12GB / 512GB) — converted from AED 2,599, OPPO UAE's official launch price (31 July 2025), without the 5% UAE tax":
+    "نحو $674 ‏(12GB / 512GB) — محوّلًا من AED 2,599، سعر إطلاق OPPO الإماراتي الرسمي (31 يوليو 2025)، دون ضريبة الإمارات 5%",
+  "No US launch. OPPO UAE's newsroom listed the Reno14 Pro 5G at AED 2,599 (12GB/512GB) at the UAE launch on 31 July 2025. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include 5% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (AED 2,599 becomes AED 2,475.24; rate from the UAE Ministry of Finance). OPPO India's launch price was ₹49,999 (12GB/256GB) and ₹54,999 (12GB/512GB).":
+    "لا يوجد إطلاق في الولايات المتحدة. أدرج قسم الأخبار في OPPO الإماراتي هاتف Reno14 Pro 5G بسعر AED 2,599 ‏(12GB/512GB) في إطلاق الإمارات في 31 يوليو 2025. حُوّل بسعر 3.6725 درهمًا إماراتيًا لكل دولار أمريكي (ExchangeRate-API وصول مفتوح، 2026-11-24). تشمل أسعار الإمارات ضريبة القيمة المضافة 5% بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis الضريبة قبل التحويل (يصبح AED 2,599 ‏AED 2,475.24؛ والنسبة من وزارة المالية الإماراتية). كان سعر إطلاق OPPO الهندي ₹49,999 ‏(12GB/256GB) و₹54,999 ‏(12GB/512GB).",
   "Basis found no US listing from OPPO.":
     "لم يجد Basis قائمة أمريكية من OPPO.",
   "Not confirmed by Basis sources.":
@@ -134,10 +134,10 @@ export const text: PhoneTextAr = {
     "1,200 نيت HBM",
   "OPPO's spec sheet lists only 600 nits typical and 1200 nits HBM, with no separate peak figure, so HBM is used. GSMArena's spec table lists a 3600-nit peak — a spec-database figure, not scored.":
     "تدرج ورقة مواصفات OPPO ‏600 نيت نموذجيًا و1200 نيت HBM فقط دون رقم ذروة منفصل، لذا استُخدم رقم HBM. يدرج جدول مواصفات GSMArena ذروة 3600 نيت — وهو رقم قاعدة مواصفات غير محسوب.",
-  "About $708 (UAE launch price, converted from AED 2,599)":
-    "نحو $708 ‏(سعر إطلاق الإمارات، محوّلًا من AED 2,599)",
-  "OPPO UAE's launch release lists AED 2,599 for the 12GB/512GB model on 31 July 2025; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). Includes VAT.":
-    "يذكر بيان إطلاق OPPO الإمارات ‏AED 2,599 لطراز 12GB/512GB في 31 يوليو 2025؛ حُوّل بسعر 3.6725 درهمًا/دولار (ExchangeRate-API، 2026-11-24). يشمل ضريبة القيمة المضافة.",
+  "About $674 (UAE launch price, converted from AED 2,599 without the 5% UAE tax)":
+    "نحو $674 ‏(سعر إطلاق الإمارات، محوّلًا من AED 2,599 دون ضريبة الإمارات 5%)",
+  "OPPO UAE's launch release lists AED 2,599 for the 12GB/512GB model on 31 July 2025; converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). The 5% UAE VAT is taken out first (UAE Ministry of Finance).":
+    "يذكر بيان إطلاق OPPO الإمارات ‏AED 2,599 لطراز 12GB/512GB في 31 يوليو 2025؛ حُوّل بسعر 3.6725 درهمًا/دولار (ExchangeRate-API، 2026-11-24). وتُخصم ضريبة القيمة المضافة الإماراتية 5% أولًا (وزارة المالية الإماراتية).",
   "Three 50MP rear cameras with a real 3.5× optical telephoto and OIS on both main and zoom.":
     "ثلاث كاميرات خلفية 50MP مع تليفوتو بصري حقيقي 3.5× وOIS على كل من الرئيسية والتقريب.",
   "No sensor sizes published by OPPO, no DXOMARK camera score, and no independent camera test exists.":
@@ -260,8 +260,8 @@ export const text: PhoneTextAr = {
     "تريد أطول دعم للبرامج",
   "You want the fastest chip in class":
     "تريد أسرع شريحة في الفئة",
-  "Three 50MP cameras with a 3.5× optical zoom and 50W wireless charging at around $700.":
-    "ثلاث كاميرات 50MP مع تقريب بصري 3.5× وشحن لاسلكي 50W بنحو $700.",
+  "Three 50MP cameras with a 3.5× optical zoom and 50W wireless charging for under $700.":
+    "ثلاث كاميرات 50MP مع تقريب بصري 3.5× وشحن لاسلكي 50W بأقل من $700.",
   "Almost everything performance- and camera-related is unverified by independent tests.":
     "كل ما يتعلق بالأداء والكاميرا غير مؤكد باختبارات مستقلة تقريبًا.",
   "The front camera also records 4K at 60fps.":

@@ -322,7 +322,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         <p className="fine-print">
           {rich(
             locale,
-            "Value compares a phone with what its US launch price typically buys, not with how cheap it is. When a phone had no US launch, Basis uses the brand's own official launch price in another currency (never a store price), converts it at a stated, dated rate and labels it “converted”. US launch prices exclude sales tax and UK prices include 20% VAT, so the VAT is taken out of a UK price before it is converted; the phone's page still shows the full UK price. Prices from other countries are converted as announced, because Basis has not confirmed how much tax is in each of them. Read Value next to the other scores rather than as a verdict on its own. See also the {sources}.",
+            "Value compares a phone with what its US launch price typically buys, not with how cheap it is. When a phone had no US launch, Basis uses the brand's own official launch price in another currency (never a store price), converts it at a stated, dated rate and labels it “converted”. US launch prices exclude sales tax, UK prices include 20% VAT and UAE prices 5%, so that VAT is taken out before converting; the phone's page still shows the full local price. Prices from other countries are converted as announced, because Basis has not confirmed how much tax is in each of them. Read Value next to the other scores rather than as a verdict on its own. See also the {sources}.",
             {
               sources: (
                 <a className="text-link" href={href(locale, "/sources/")}>

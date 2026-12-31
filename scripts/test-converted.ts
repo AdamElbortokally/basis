@@ -1,5 +1,5 @@
 // npm run test:converted
-// Launch prices converted from another country: the tax inside a UK price is taken out, and a UK price that still has
+// Launch prices converted from another country: the tax inside a UK or UAE price is taken out, and one that still has
 // its tax in it cannot pass (lib/converted.ts, used by scripts/validate.ts).
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
@@ -34,6 +34,14 @@ fails(change({ display: good.display.replace("£649", "£599") }), /must show th
 fails(good, /value must say/, "the factor must say the tax is out", "About $725 (converted from £649)");
 fails(change({ note: "UK prices include VAT, so this reads somewhat high next to US prices." }), /reads high/, "the old warning is gone");
 
+// A UAE price: 5%, with its own wording and source.
+const dirham: Pricing = { ...good, launchPriceUSD: 518, display: "About $518 (12GB / 512GB) — converted from AED 1,999, the UAE launch price, without the 5% UAE tax", converted: { amount: 1999, currency: "AED", perUSD: 3.6725, asOf: "2026-11-24", tax: { rate: 5, url: TAX_IN_PRICE.AED.url, checked: "2026-12-31" } }, note: "" };
+const dirhamValue = "About $518 (converted from AED 1,999 without the 5% UAE tax)";
+assert.deepEqual(convertedErrors(dirham, dirhamValue), []);
+fails({ ...dirham, launchPriceUSD: 544 }, /is \$518, not \$544/, "a UAE price with its tax still in it fails", dirhamValue);
+fails({ ...dirham, converted: { ...dirham.converted!, tax } }, /verified AED rate is 5/, "the UK rate is wrong for the UAE", dirhamValue);
+fails({ ...dirham, display: dirham.display.replace("UAE tax", "UK tax") }, /5% UAE tax/, "the page names the right country", dirhamValue);
+
 // Other countries stay plain conversions until their tax is verified.
 const ringgit = { amount: 1999, currency: "MYR", perUSD: 4.0455, asOf: "2026-09-02" };
 const malaysia: Pricing = { ...good, launchPriceUSD: 494, display: "About $494, converted from RM1,999", converted: ringgit };
@@ -45,6 +53,8 @@ assert.ok(uk.length > 0, "there are UK-priced phones");
 for (const p of phones) {
   if (!p.pricing.converted) continue;
   assert.deepEqual(convertedErrors(p.pricing, p.factors["launch-price-usd"]?.value ?? ""), [], p.identity.slug);
-  if (p.pricing.converted.currency !== "GBP") assert.equal(p.pricing.converted.tax, undefined, `${p.identity.slug}: only UK prices have their tax taken out`);
+  if (!(p.pricing.converted.currency in TAX_IN_PRICE)) assert.equal(p.pricing.converted.tax, undefined, `${p.identity.slug}: only UK and UAE prices have their tax taken out`);
 }
-console.log(`✓ converted prices: ${uk.length} UK prices without their 20% tax, and a UK price with its tax still in it fails`);
+const uae = phones.filter((p) => p.pricing.converted?.currency === "AED");
+assert.ok(uae.length > 0, "there are UAE-priced phones");
+console.log(`✓ converted prices: ${uk.length} UK prices without their 20% tax, ${uae.length} UAE prices without their 5%, and one with its tax still in it fails`);
