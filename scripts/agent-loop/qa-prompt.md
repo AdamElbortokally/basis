@@ -13,7 +13,7 @@ Do this:
    - check the light, dark and navy themes;
    - check a phone width (390px) and a desktop width;
    - note console errors, failed network requests, layout overflow and anything that looks broken.
-3. If it helps, also run `node scripts/qa/page-check.mjs --base <site URL> --widths 390,1440 <paths>` and include its findings.
+3. If it helps, also run `npm run qa:pages -- --base <site URL> --widths 390,1440 <paths>` and include its findings. Use exactly that command, on its own and outside the sandbox (it starts Chrome); other commands outside the sandbox are refused.
 
 Write QA_REPORT.md like this:
 # QA report
