@@ -7,7 +7,7 @@ export const text: PhoneTextAr = {
   "188 g":
     "188 غ",
   "From $1,099.99 (12GB / 256GB)":
-    "ابتداءً من 1,099.99 دولارًا (12GB / 256GB)",
+    "من $1,099.99 (12GB / 256GB)",
   "Samsung US newsroom (9 July 2025): \"Galaxy Z Flip7 starts at $1,099.99\", with general availability from 25 July 2025.":
     "غرفة أخبار Samsung الأمريكية (9 يوليو 2025): «يبدأ سعر Galaxy Z Flip7 من $1,099.99»، مع توفر عام منذ 25 يوليو 2025.",
   "Not confirmed by Basis sources — check the carrier's compatibility page.":
