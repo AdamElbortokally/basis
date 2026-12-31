@@ -128,6 +128,10 @@ export const text: PhoneTextAr = {
     "تذكر ورقة مواصفات Nothing الشحن السلكي والعكسي السلكي فقط؛ ولا يذكر GSMArena شحنًا لاسلكيًا.",
   "GSMArena Active Use Score 15:16h":
     "نقاط الاستخدام الفعلي في GSMArena ‏15:16 ساعة",
+  "Dual nano-SIM plus eSIM (no eSIM in India)":
+    "شريحتا nano-SIM إضافة إلى eSIM (لا eSIM في الهند)",
+  "Nothing Saudi Arabia lists \"Nano-SIM (4FF), Dual SIM\" and eSIM \"Yes (Excluding India)\"; read 2026-12-31. Basis scores the version sold in Saudi Arabia. India models have no eSIM.":
+    "تذكر Nothing السعودية «Nano-SIM (4FF), Dual SIM» وeSIM ‏«Yes (Excluding India)»؛ قُرئت في 2026-12-31. ويحتسب Basis النسخة المبيعة في السعودية. ولا تدعم الطرازات الهندية eSIM.",
   "No satellite feature listed":
     "لا توجد ميزة أقمار صناعية مذكورة",
   "Not yet measured":
@@ -260,16 +264,12 @@ export const text: PhoneTextAr = {
     "بيريسكوب 3.5x، وشاشة 144Hz، وشحن 50W بسعر $499.",
   "The Pixel 10a and Galaxy A57 promise twice as many years of OS updates.":
     "يعد Pixel 10a وGalaxy A57 بضعف عدد سنوات تحديثات النظام.",
+  "It keeps both a dual nano-SIM tray and eSIM in the US — the most SIM-flexible phone on Basis.":
+    "يحتفظ بدرج لشريحتي nano-SIM وeSIM معًا في الولايات المتحدة — أكثر هواتف Basis مرونة في الشرائح.",
   "IP65 means splash and jet resistance only; Nothing tested immersion to just 25 cm.":
     "معيار IP65 يعني مقاومة للرذاذ والتدفق فقط؛ واختبرت Nothing الغمر حتى عمق 25 cm فقط.",
   "Vapour cooling system":
     "نظام تبريد بالبخار",
   "Nothing says \"5,300 mm² large vapour cooling system\".":
     "تذكر Nothing ‏\"5,300 mm² large vapour cooling system\".",
-  "Physical SIM only (India); eSIM in the US":
-    "شريحة فعلية فقط (الهند)؛ وeSIM في الولايات المتحدة",
-  "Nothing's spec sheet says eSIM is supported \"Excluding India\". Basis found no Egypt or Saudi Arabia page for this phone, so the most restrictive version elsewhere (India) is scored. The US model has eSIM.":
-    "تقول ورقة مواصفات Nothing إن eSIM مدعوم «Excluding India» أي باستثناء الهند. ولم يجد Basis صفحة لهذا الهاتف في مصر أو السعودية، لذا تُحتسب النسخة الأكثر تقييدًا في غيرهما (الهند). أما الطراز الأمريكي ففيه eSIM.",
-  "The US model has both a dual nano-SIM tray and eSIM.":
-    "يجمع الطراز الأمريكي بين درج nano-SIM مزدوج وeSIM.",
 };

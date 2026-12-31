@@ -63,6 +63,14 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "nothing-sa-product",
+      name: "Nothing Saudi Arabia — Phone (4a) Pro specifications",
+      publisher: "Nothing",
+      url: "https://sa.nothing.tech/products/phone-4a-pro",
+      accessed: "2026-12",
+      status: "verified",
+    },
+    {
       id: "nothing-us-product",
       name: "Nothing US — Phone (4a) Pro product page and spec sheet",
       publisher: "Nothing",
@@ -274,13 +282,13 @@ const phone: PhoneData = {
       date: "2026-04",
     },
     "esim-support": {
-      value: "Physical SIM only (India); eSIM in the US",
-      measure: "physical-only",
+      value: "Dual nano-SIM plus eSIM (no eSIM in India)",
+      measure: "physical-and-esim",
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "nothing-us-product",
-      date: "2026-03",
-      note: "Nothing's spec sheet says eSIM is supported \"Excluding India\". Basis found no Egypt or Saudi Arabia page for this phone, so the most restrictive version elsewhere (India) is scored. The US model has eSIM.",
+      sourceId: "nothing-sa-product",
+      date: "2026-12-31",
+      note: "Nothing Saudi Arabia lists \"Nano-SIM (4FF), Dual SIM\" and eSIM \"Yes (Excluding India)\"; read 2026-12-31. Basis scores the version sold in Saudi Arabia. India models have no eSIM.",
     },
     "satellite-messaging": {
       value: "No satellite feature listed",
@@ -379,7 +387,7 @@ const phone: PhoneData = {
     avoidIf: ["You keep phones more than three years", "You play demanding games", "You want wireless charging"],
     reasonToBuy: "A 3.5x periscope, 144Hz screen and 50W charging for $499.",
     reasonNotTo: "The Pixel 10a and Galaxy A57 promise twice as many years of OS updates.",
-    overlookedAdvantage: "The US model has both a dual nano-SIM tray and eSIM.",
+    overlookedAdvantage: "It keeps both a dual nano-SIM tray and eSIM in the US — the most SIM-flexible phone on Basis.",
     overlookedWeakness: "IP65 means splash and jet resistance only; Nothing tested immersion to just 25 cm.",
   },
   analysisUpdated: "2026-10",
