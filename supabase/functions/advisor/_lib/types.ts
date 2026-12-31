@@ -341,7 +341,7 @@ export interface PhoneData {
       asOf: string;
       /**
        * Tax inside `amount`, taken out before converting because US launch prices exclude sales tax.
-       * Required for every currency in lib/converted.ts TAX_IN_PRICE (UK prices), forbidden for the others.
+       * Required for every currency in lib/converted.ts TAX_IN_PRICE (UK and UAE prices), forbidden for the others.
        */
       tax?: {
         /** Percent, e.g. 20. */

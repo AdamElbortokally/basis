@@ -12,12 +12,12 @@ const phone: PhoneData = {
     weight: "224 g",
   },
   pricing: {
-    launchPriceUSD: 1225,
-    display: "About $1,225 (16GB / 512GB) — converted from AED 4,499, OPPO UAE's official launch price (announced 29 October 2025; UAE sale from 14 November 2025)",
+    launchPriceUSD: 1167,
+    display: "About $1,167 (16GB / 512GB) — converted from AED 4,499, OPPO UAE's official launch price (announced 29 October 2025; UAE sale from 14 November 2025), without the 5% UAE tax",
     note:
-      "No US launch. OPPO UAE's global-launch release lists the Find X9 Pro at AED 4,499 for the 16GB+512GB model, on sale in the UAE from 14 November 2025 with a bundled case, 50W wireless charger and extended warranty valued at AED 1,999. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include VAT; US launch prices exclude sales tax.",
+      "No US launch. OPPO UAE's global-launch release lists the Find X9 Pro at AED 4,499 for the 16GB+512GB model, on sale in the UAE from 14 November 2025 with a bundled case, 50W wireless charger and extended warranty valued at AED 1,999. Converted at 3.6725 AED per US dollar (ExchangeRate-API open access, 2026-11-24). UAE prices include 5% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (AED 4,499 becomes AED 4,284.76; rate from the UAE Ministry of Finance).",
     sourceId: "oppo-ae-newsroom",
-    converted: { amount: 4499, currency: "AED", perUSD: 3.6725, asOf: "2026-11-24" },
+    converted: { amount: 4499, currency: "AED", perUSD: 3.6725, asOf: "2026-11-24", tax: { rate: 5, url: "https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/", checked: "2026-12-31" } },
   },
   regional: {
     us: {
@@ -380,13 +380,13 @@ const phone: PhoneData = {
       note: "OPPO's spec sheet lists only 800 nits typical and 1800 nits HBM, with no separate peak figure, so HBM is used. GSMArena's spec table lists a 3600-nit peak and its review measured about 1,803 nits — spec-database and review figures, not scored here.",
     },
     "launch-price-usd": {
-      value: "About $1,225 (UAE launch price, converted from AED 4,499)",
-      measure: 1225,
+      value: "About $1,167 (UAE launch price, converted from AED 4,499 without the 5% UAE tax)",
+      measure: 1167,
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "oppo-ae-newsroom",
       date: "2026-12-20",
-      note: "OPPO UAE's launch release lists AED 4,499 for the 16GB+512GB model; UAE sale began 14 November 2025. Converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). Includes VAT; bundle extras valued at AED 1,999 are included in the price.",
+      note: "OPPO UAE's launch release lists AED 4,499 for the 16GB+512GB model; UAE sale began 14 November 2025. Converted at 3.6725 AED/USD (ExchangeRate-API, 2026-11-24). The 5% UAE VAT is taken out first (UAE Ministry of Finance); bundle extras valued at AED 1,999 are included in the price.",
     },
   },
   useCases: {
