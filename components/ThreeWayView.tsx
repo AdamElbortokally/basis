@@ -29,7 +29,7 @@ export function ThreeWayView({
         : r.outcome === "close"
           ? t(locale, "Too close to call")
           : r.outcome === "uneven"
-            ? t(locale, "Not tested the same way")
+            ? t(locale, "Not all tested the same way")
             : short(r);
   // Name the phones whose score is provisional, thin or pending, so the reader knows what blocks the call.
   const short = (r: AreaRow) => {

@@ -794,6 +794,7 @@ const CORE: Record<string, string> = {
   "No wireless charging.": "لا يوجد شحن لاسلكي.",
   "No {country} price yet": "لا يوجد سعر في {country} بعد",
   "None = 0; emergency only = 7; general messaging = 10. Availability depends on country.": "لا شيء = 0، والطوارئ فقط = 7، والمراسلة العامة = 10. التوفر يعتمد على الدولة.",
+  "Not all tested the same way": "لم تُختبر كلها بالطريقة نفسها",
   "Not tested the same way": "لم يُختبرا بالطريقة نفسها",
   "Not tested the same way.": "لم يُختبرا بالطريقة نفسها.",
   "Known for both phones": "معروف عن الهاتفين",
