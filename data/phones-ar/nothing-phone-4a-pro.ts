@@ -130,8 +130,8 @@ export const text: PhoneTextAr = {
     "نقاط الاستخدام الفعلي في GSMArena ‏15:16 ساعة",
   "Dual nano-SIM plus eSIM (no eSIM in India)":
     "شريحتا nano-SIM إضافة إلى eSIM (لا eSIM في الهند)",
-  "India models lack eSIM; the US model has both, which is what Basis scores.":
-    "طرازات الهند بلا eSIM؛ والطراز الأمريكي فيه الاثنان، وهو ما يحتسبه Basis.",
+  "Nothing Saudi Arabia lists \"Nano-SIM (4FF), Dual SIM\" and eSIM \"Yes (Excluding India)\"; read 2026-12-31. Basis scores the version sold in Saudi Arabia. India models have no eSIM.":
+    "تذكر Nothing السعودية «Nano-SIM (4FF), Dual SIM» وeSIM ‏«Yes (Excluding India)»؛ قُرئت في 2026-12-31. ويحتسب Basis النسخة المبيعة في السعودية. ولا تدعم الطرازات الهندية eSIM.",
   "No satellite feature listed":
     "لا توجد ميزة أقمار صناعية مذكورة",
   "Not yet measured":

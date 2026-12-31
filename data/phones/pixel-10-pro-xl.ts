@@ -396,11 +396,8 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "google-specs-us",
       date: "2025-08",
-      note: "Scored on the most restrictive major-market model (US). UK and India models keep a physical nano SIM plus eSIM.",
-      variants: [
-        { label: "UK model", value: "Single nano SIM + eSIM", sourceId: "google-specs-uk" },
-        { label: "India model", value: "Single nano SIM + eSIM", sourceId: "google-specs-in" },
-      ],
+      note: "Basis has no confirmed Egypt or Saudi Arabia version, so the most restrictive version elsewhere (US) is scored. UK and India models keep a physical nano SIM plus eSIM.",
+      variants: [{ label: "UK model", value: "Single nano SIM + eSIM", sourceId: "google-specs-uk" }, { label: "India model", value: "Single nano SIM + eSIM", sourceId: "google-specs-in" }],
     },
     "satellite-messaging": {
       value: "Satellite SOS (emergency)",

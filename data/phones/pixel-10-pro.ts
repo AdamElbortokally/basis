@@ -404,11 +404,8 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "google-store-us-specs",
       date: "2025-08",
-      note: "Scored on the most restrictive major-market model (US). UK and India models have one nano-SIM plus eSIM.",
-      variants: [
-        { label: "UK / Europe", value: "Nano-SIM + eSIM", sourceId: "google-store-uk-specs" },
-        { label: "India", value: "Nano-SIM + eSIM", sourceId: "google-store-in-specs" },
-      ],
+      note: "Basis has no confirmed Egypt or Saudi Arabia version, so the most restrictive version elsewhere (US) is scored. UK and India models have one nano-SIM plus eSIM.",
+      variants: [{ label: "UK / Europe", value: "Nano-SIM + eSIM", sourceId: "google-store-uk-specs" }, { label: "India", value: "Nano-SIM + eSIM", sourceId: "google-store-in-specs" }],
     },
     "satellite-messaging": {
       value: "Satellite SOS (emergency)",

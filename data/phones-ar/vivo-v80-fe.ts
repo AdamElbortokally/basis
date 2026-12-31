@@ -106,8 +106,6 @@ export const text: PhoneTextAr = {
     "لا تذكره vivo",
   "vivo India's full spec page has a Battery section with 90W charging and lists no wireless charging; read 2026-12-28.":
     "في صفحة مواصفات vivo الهند الكاملة قسم بطارية بشحن 90W ولا تذكر شحنًا لاسلكيًا؛ قُرئت 2026-12-28.",
-  "vivo's own pages disagree: the India spec page lists SIM1 + SIM2 only, while its online store also lists eSIM. Not scored until vivo's pages agree.":
-    "تختلف صفحات vivo نفسها: تذكر صفحة المواصفات في الهند ‏SIM1 + SIM2 فقط، بينما يذكر متجرها أيضًا eSIM. لا يُحتسب حتى تتفق صفحات vivo.",
   "Not listed":
     "غير مذكور",
   "vivo India's full spec page has Network, Connectivity and Location sections and lists no satellite messaging; read 2026-12-28.":
@@ -220,8 +218,6 @@ export const text: PhoneTextAr = {
     "لا توجد اختبارات مستقلة بعد.",
   "No telephoto camera.":
     "لا توجد عدسة تقريب.",
-  "vivo's pages disagree on eSIM.":
-    "تختلف صفحات vivo بشأن eSIM.",
   "No wireless charging and no memory card.":
     "لا شحن لاسلكي ولا بطاقة ذاكرة.",
   "A slim 6.59-inch vivo with a 50MP ultra-wide and a 7,000mAh battery, but no telephoto and no independent tests yet.":
@@ -230,8 +226,6 @@ export const text: PhoneTextAr = {
     "تريد تقريبًا بصريًا",
   "You want measured results before buying":
     "تريد نتائج مُقاسة قبل الشراء",
-  "You depend on eSIM":
-    "تعتمد على eSIM",
   "A big battery and a detailed ultra-wide in a slim body.":
     "بطارية كبيرة وعدسة واسعة جدًا مفصّلة في هيكل نحيف.",
   "No telephoto, and its speed and battery life are still unmeasured.":
@@ -240,4 +234,14 @@ export const text: PhoneTextAr = {
     "للكاميرا الأمامية تركيز تلقائي وتسجل 4K.",
   "The security promise is six years, but system upgrades stop after four.":
     "وعد الأمان ست سنوات، لكن ترقيات النظام تتوقف بعد أربع.",
+  "Physical SIM and eSIM (Egypt)":
+    "شريحة فعلية وeSIM (مصر)",
+  "vivo Egypt lists SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2, and Basis scores the version sold there. In India, vivo's own pages disagree: the spec page lists SIM1 + SIM2 only, while its online store also lists eSIM.":
+    "تذكر vivo مصر SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2، ويحتسب Basis النسخة المبيعة هناك. أما في الهند فصفحات vivo نفسها غير متفقة: صفحة المواصفات تذكر SIM1 + SIM2 فقط، بينما يذكر متجرها الإلكتروني eSIM أيضًا.",
+  "In India, vivo's pages disagree on eSIM.":
+    "في الهند، صفحات vivo غير متفقة بشأن eSIM.",
+  "You need eSIM on an Indian model":
+    "تحتاج إلى eSIM في طراز هندي",
+  "vivo Egypt lists SIM1 + SIM2, SIM1 + eSIM or two eSIMs.":
+    "تذكر vivo مصر SIM1 + SIM2 أو SIM1 + eSIM أو شريحتي eSIM.",
 };

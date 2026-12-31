@@ -122,8 +122,6 @@ export const text: PhoneTextAr = {
     "نقاط الاستخدام الفعلي في GSMArena ‏18:18 ساعة",
   "Physical SIM only (outside the EU)":
     "شريحة فعلية فقط (خارج أوروبا)",
-  "realme Egypt: \"eSIM: not supported\". realme's global page lists eSIM for the EU version only; the most restrictive major-market model is scored.":
-    "realme مصر: «eSIM: غير مدعومة». وتذكر صفحة realme العالمية eSIM للنسخة الأوروبية فقط؛ ويُحتسب الطراز الأكثر تقييدًا في الأسواق الكبرى.",
   "Not listed":
     "غير مذكور",
   "realme's spec page lists no satellite feature.":
@@ -280,4 +278,6 @@ export const text: PhoneTextAr = {
     "لا يُنشر عدد ترقيات النظام (تحديثات الأمان حتى أبريل 2032)",
   "realme's UK PSTI table lists security updates for the realme 16 Pro+ until 1 April 2032 (statement of compliance for model RMX5131), but no number of OS upgrades. Basis scores the period covered by both, so this is not scored.":
     "يذكر جدول PSTI من realme في المملكة المتحدة أن تحديثات الأمان لهاتف realme 16 Pro+ مستمرة حتى 1 أبريل 2032 (بيان الامتثال للطراز RMX5131)، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه.",
+  "realme Egypt: \"eSIM: not supported\". realme's global page lists eSIM for the EU version only; the Egyptian version is scored.":
+    "realme مصر: «eSIM: غير مدعوم». وتذكر صفحة realme العالمية eSIM لنسخة الاتحاد الأوروبي فقط؛ وتُحتسب النسخة المصرية.",
 };

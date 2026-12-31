@@ -31,7 +31,7 @@ const phone: PhoneData = {
       availability: "Not confirmed by Basis sources — check the local Apple Store.",
     },
     middleEast: {
-      sim: "Not confirmed by Basis sources — check the local Apple spec page.",
+      sim: "Saudi Arabia: dual eSIM only, no physical SIM (Apple Saudi Arabia).",
       bands: "Not confirmed by Basis sources — check local listing.",
       charging: "Not confirmed by Basis sources — check local listing.",
       availability: "Not confirmed by Basis sources — check local listing.",
@@ -63,6 +63,14 @@ const phone: PhoneData = {
     { group: "Connectivity", label: "Satellite", value: "Emergency SOS, Roadside Assistance, Messages and Find My via satellite", sourceId: "apple-specs" },
   ],
   sources: [
+    {
+      id: "apple-sa-specs",
+      name: "Apple Saudi Arabia — iPhone 17 technical specifications",
+      publisher: "Apple",
+      url: "https://www.apple.com/sa/iphone-17/specs/",
+      accessed: "2026-12",
+      status: "verified",
+    },
     {
       id: "gsmarena-specs",
       name: "GSMArena — Apple iPhone 17 specifications (Tests section)",
@@ -344,13 +352,13 @@ const phone: PhoneData = {
       note: "Figure from the Tests section of GSMArena's spec page (checked 27 November 2026); the date is when Basis read it.",
     },
     "esim-support": {
-      value: "US: eSIM only",
+      value: "eSIM only (Saudi Arabia and the US)",
       measure: "esim-only",
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "apple-specs",
-      date: "2025-09",
-      note: "Scored on the most restrictive major-market model (US). Apple's newsroom says the eSIM-only model is sold in several countries; Basis has not confirmed SIM options elsewhere.",
+      sourceId: "apple-sa-specs",
+      date: "2026-12-31",
+      note: "Apple Saudi Arabia lists dual eSIM only, \"not compatible with physical SIM cards\", and Basis scores the version sold there.",
     },
     "satellite-messaging": {
       value: "Messages via satellite, plus Emergency SOS, Roadside Assistance and Find My",

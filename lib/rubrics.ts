@@ -221,7 +221,7 @@ export const FACTORS: Record<FactorKey, FactorDefinition> = {
         "physical-and-esim": { rating: 10, label: "Physical SIM and eSIM" },
       },
     },
-    rubricNote: "Physical only = 4; eSIM only = 7; physical plus eSIM = 10. Scored on the most restrictive major-market model.",
+    rubricNote: "Physical only = 4; eSIM only = 7; physical plus eSIM = 10. Scored on the most restrictive version sold in Egypt or Saudi Arabia. If neither is known, on the most restrictive version Basis has confirmed in another country, such as the US, the UK or India. Versions sold in China are not scored.",
     absent: "physical-only",
   }),
   "satellite-messaging": d({

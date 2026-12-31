@@ -132,8 +132,6 @@ export const text: PhoneTextAr = {
     "الرقم من قسم الاختبارات في صفحة مواصفات GSMArena (تحقق في 25 أكتوبر 2026)؛ والتاريخ هو وقت قراءة Basis له.",
   "US: eSIM only (dual eSIM)":
     "الولايات المتحدة: eSIM فقط (eSIM مزدوجة)",
-  "Scored on the most restrictive major-market model (US). Google's Malaysia page lists a single nano-SIM plus eSIM.":
-    "احتُسب على الطراز الأكثر تقييدًا في الأسواق الكبرى (الولايات المتحدة). وتذكر صفحة Google الماليزية شريحة nano-SIM واحدة إضافة إلى eSIM.",
   "Malaysia (Google Store)":
     "ماليزيا (متجر Google)",
   "Nano-SIM + eSIM":
@@ -280,4 +278,6 @@ export const text: PhoneTextAr = {
     "3,600 nits (ذروة)",
   "Google lists up to 2400 nits (HDR) and up to 3600 nits (peak brightness); the peak is scored.":
     "تذكر Google حتى 2400 nits (HDR) وحتى 3600 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
+  "Basis has no confirmed Egypt or Saudi Arabia version, so the most restrictive version elsewhere (US) is scored. Google's Malaysia page lists a single nano-SIM plus eSIM.":
+    "ليس لدى Basis نسخة مؤكدة لمصر أو السعودية، لذا تُحتسب النسخة الأكثر تقييدًا في غيرهما (الولايات المتحدة). وتذكر صفحة Google في ماليزيا شريحة nano-SIM واحدة مع eSIM.",
 };

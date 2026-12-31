@@ -63,6 +63,14 @@ const phone: PhoneData = {
   ],
   sources: [
     {
+      id: "nothing-sa-product",
+      name: "Nothing Saudi Arabia — Phone (4a) Pro specifications",
+      publisher: "Nothing",
+      url: "https://sa.nothing.tech/products/phone-4a-pro",
+      accessed: "2026-12",
+      status: "verified",
+    },
+    {
       id: "nothing-us-product",
       name: "Nothing US — Phone (4a) Pro product page and spec sheet",
       publisher: "Nothing",
@@ -278,9 +286,9 @@ const phone: PhoneData = {
       measure: "physical-and-esim",
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "nothing-us-product",
-      date: "2026-03",
-      note: "India models lack eSIM; the US model has both, which is what Basis scores.",
+      sourceId: "nothing-sa-product",
+      date: "2026-12-31",
+      note: "Nothing Saudi Arabia lists \"Nano-SIM (4FF), Dual SIM\" and eSIM \"Yes (Excluding India)\"; read 2026-12-31. Basis scores the version sold in Saudi Arabia. India models have no eSIM.",
     },
     "satellite-messaging": {
       value: "No satellite feature listed",

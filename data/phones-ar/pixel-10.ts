@@ -158,8 +158,6 @@ export const text: PhoneTextAr = {
     "تعذّر فتح اختبار البطارية في GSMArena في 2026-12-20 (عرض الموقع فحص تحقق)، لذا لم تُسجَّل نتيجة Active Use Score بعد.",
   "US: eSIM only (dual eSIM)":
     "الولايات المتحدة: eSIM فقط (eSIM مزدوجة)",
-  "Scored on the most restrictive major-market model (US). The UK model has one nano-SIM plus eSIM.":
-    "يُحتسب على طراز السوق الرئيسية الأكثر تقييدًا (الولايات المتحدة). أما الطراز البريطاني فيأتي بشريحة nano-SIM واحدة إضافة إلى eSIM.",
   "UK / Europe":
     "المملكة المتحدة / أوروبا",
   "Nano-SIM + eSIM":
@@ -312,4 +310,6 @@ export const text: PhoneTextAr = {
     "تقول Google إن البطارية تدوم أكثر من 24 ساعة؛ ونقاط الاستخدام الفعلي في GSMArena ‏12:08 ساعة",
   "30W wired and 15W wireless are slow, and there is no charger in the box.":
     "الشحن السلكي 30W واللاسلكي 15W بطيئان، ولا يوجد شاحن في العلبة.",
+  "Basis has no confirmed Egypt or Saudi Arabia version, so the most restrictive version elsewhere (US) is scored. The UK model has one nano-SIM plus eSIM.":
+    "ليس لدى Basis نسخة مؤكدة لمصر أو السعودية، لذا تُحتسب النسخة الأكثر تقييدًا في غيرهما (الولايات المتحدة). ويحمل الطراز البريطاني شريحة nano-SIM واحدة مع eSIM.",
 };

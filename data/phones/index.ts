@@ -9,6 +9,7 @@ import p_galaxy_a17_4g from "./galaxy-a17-4g.ts";
 import p_galaxy_a17_5g from "./galaxy-a17-5g.ts";
 import p_galaxy_a18 from "./galaxy-a18.ts";
 import p_galaxy_a27 from "./galaxy-a27.ts";
+import p_galaxy_a36 from "./galaxy-a36.ts";
 import p_galaxy_a37 from "./galaxy-a37.ts";
 import p_galaxy_a57 from "./galaxy-a57.ts";
 import p_galaxy_s25_edge from "./galaxy-s25-edge.ts";
@@ -19,6 +20,7 @@ import p_galaxy_s26_fe from "./galaxy-s26-fe.ts";
 import p_galaxy_s26_plus from "./galaxy-s26-plus.ts";
 import p_galaxy_s26_ultra from "./galaxy-s26-ultra.ts";
 import p_galaxy_s26 from "./galaxy-s26.ts";
+import p_galaxy_z_flip7 from "./galaxy-z-flip7.ts";
 import p_galaxy_z_flip8 from "./galaxy-z-flip8.ts";
 import p_galaxy_z_fold7 from "./galaxy-z-fold7.ts";
 import p_galaxy_z_fold8_ultra from "./galaxy-z-fold8-ultra.ts";
@@ -51,6 +53,7 @@ import p_moto_g_2026 from "./moto-g-2026.ts";
 import p_motorola_signature_27 from "./motorola-signature-27.ts";
 import p_nothing_phone_4a_pro from "./nothing-phone-4a-pro.ts";
 import p_nothing_phone_4a from "./nothing-phone-4a.ts";
+import p_nothing_phone_4b from "./nothing-phone-4b.ts";
 import p_oneplus_13 from "./oneplus-13.ts";
 import p_oneplus_15 from "./oneplus-15.ts";
 import p_oppo_find_x10_pro_max from "./oppo-find-x10-pro-max.ts";
@@ -123,6 +126,7 @@ export const phones: PhoneData[] = [
   p_galaxy_a17_5g,
   p_galaxy_a18,
   p_galaxy_a27,
+  p_galaxy_a36,
   p_galaxy_a37,
   p_galaxy_a57,
   p_galaxy_s25_edge,
@@ -133,6 +137,7 @@ export const phones: PhoneData[] = [
   p_galaxy_s26_plus,
   p_galaxy_s26_ultra,
   p_galaxy_s26,
+  p_galaxy_z_flip7,
   p_galaxy_z_flip8,
   p_galaxy_z_fold7,
   p_galaxy_z_fold8_ultra,
@@ -165,6 +170,7 @@ export const phones: PhoneData[] = [
   p_motorola_signature_27,
   p_nothing_phone_4a_pro,
   p_nothing_phone_4a,
+  p_nothing_phone_4b,
   p_oneplus_13,
   p_oneplus_15,
   p_oppo_find_x10_pro_max,

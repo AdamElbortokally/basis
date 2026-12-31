@@ -122,10 +122,6 @@ export const text: PhoneTextAr = {
     "نقاط الاستخدام الفعلي في GSMArena: ‏19:20 ساعة",
   "Tested on the nano-SIM model. Apple claims up to 30 hours of typical use.":
     "اختُبر على طراز nano-SIM. وتدّعي Apple حتى 30 ساعة من الاستخدام النموذجي.",
-  "US: eSIM only (dual eSIM)":
-    "الولايات المتحدة: eSIM فقط (eSIM مزدوجة)",
-  "Scored on the most restrictive major-market model (US). Basis has not confirmed SIM options for other regions.":
-    "احتُسب على الطراز الأكثر تقييدًا في الأسواق الكبرى (الولايات المتحدة). ولم يؤكد Basis خيارات الشريحة في المناطق الأخرى.",
   "Messages via satellite, plus Emergency SOS, Roadside Assistance and Find My":
     "الرسائل عبر الأقمار الصناعية، إضافة إلى طوارئ SOS والمساعدة على الطريق وFind My",
   "Availability varies by country; some features require a carrier plan.":
@@ -276,4 +272,10 @@ export const text: PhoneTextAr = {
     "3,000 nits (ذروة)",
   "Apple lists 1000 nits typical, 1600 nits peak (HDR) and 3000 nits peak (outdoor); the outdoor peak is scored.":
     "تذكر Apple سطوعًا نموذجيًا 1000 nits وذروة 1600 nits (HDR) وذروة 3000 nits (في الخارج)؛ وتُحتسب ذروة الاستخدام الخارجي.",
+  "eSIM only (Saudi Arabia and the US)":
+    "eSIM فقط (السعودية والولايات المتحدة)",
+  "Apple Saudi Arabia lists dual eSIM only, \"not compatible with physical SIM cards\", and Basis scores the version sold there. Apple Egypt lists nano-SIM and eSIM.":
+    "تذكر Apple السعودية eSIM مزدوجة فقط، «not compatible with physical SIM cards» أي غير متوافق مع الشرائح الفعلية، ويحتسب Basis النسخة المبيعة هناك. وتذكر Apple مصر nano-SIM وeSIM.",
+  "Saudi Arabia: dual eSIM only, no physical SIM. Egypt: nano-SIM and eSIM (Apple's pages for each country).":
+    "السعودية: eSIM مزدوجة فقط دون شريحة فعلية. مصر: nano-SIM وeSIM (صفحات Apple لكل دولة).",
 };

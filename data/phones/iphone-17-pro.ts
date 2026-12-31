@@ -360,7 +360,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "apple-newsroom",
       date: "2025-09-09",
-      note: "Scored on the most restrictive major-market model. Apple lists eSIM-only models for the US, Canada, Japan, Mexico, Saudi Arabia, the UAE and other Gulf states. GSMArena lists nano-SIM + eSIM internationally and dual nano-SIM in China.",
+      note: "Scored on the Saudi Arabian version, which is eSIM only. Apple lists eSIM-only models for the US, Canada, Japan, Mexico, Saudi Arabia, the UAE and other Gulf states. GSMArena lists nano-SIM + eSIM internationally and dual nano-SIM in China.",
       variants: [{ label: "International model (per GSMArena)", value: "Nano-SIM + eSIM", sourceId: "gsmarena-specs" }],
     },
     "satellite-messaging": {

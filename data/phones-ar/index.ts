@@ -3,6 +3,7 @@ import type { PhoneTextAr } from "../../lib/localize.ts";
 import { text as galaxyA07 } from "./galaxy-a07.ts";
 import { text as galaxyA175g } from "./galaxy-a17-5g.ts";
 import { text as galaxyA27 } from "./galaxy-a27.ts";
+import { text as galaxyA36 } from "./galaxy-a36.ts";
 import { text as galaxyA37 } from "./galaxy-a37.ts";
 import { text as galaxyA57 } from "./galaxy-a57.ts";
 import { text as galaxyS25Ultra } from "./galaxy-s25-ultra.ts";
@@ -10,6 +11,7 @@ import { text as galaxyS26 } from "./galaxy-s26.ts";
 import { text as galaxyS26Fe } from "./galaxy-s26-fe.ts";
 import { text as galaxyS26Plus } from "./galaxy-s26-plus.ts";
 import { text as galaxyS26Ultra } from "./galaxy-s26-ultra.ts";
+import { text as galaxyZFlip7 } from "./galaxy-z-flip7.ts";
 import { text as galaxyZFlip8 } from "./galaxy-z-flip8.ts";
 import { text as galaxyZFold8 } from "./galaxy-z-fold8.ts";
 import { text as honor400 } from "./honor-400.ts";
@@ -35,6 +37,7 @@ import { text as iphoneDuo } from "./iphone-duo.ts";
 import { text as motoG2026 } from "./moto-g-2026.ts";
 import { text as motorolaSignature27 } from "./motorola-signature-27.ts";
 import { text as nothingPhone4a } from "./nothing-phone-4a.ts";
+import { text as nothingPhone4b } from "./nothing-phone-4b.ts";
 import { text as nothingPhone4aPro } from "./nothing-phone-4a-pro.ts";
 import { text as oneplus13 } from "./oneplus-13.ts";
 import { text as oneplus15 } from "./oneplus-15.ts";
@@ -116,6 +119,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-a07": galaxyA07,
   "galaxy-a17-5g": galaxyA175g,
   "galaxy-a27": galaxyA27,
+  "galaxy-a36": galaxyA36,
   "galaxy-a37": galaxyA37,
   "galaxy-a57": galaxyA57,
   "galaxy-s25-ultra": galaxyS25Ultra,
@@ -123,6 +127,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-s26-fe": galaxyS26Fe,
   "galaxy-s26-plus": galaxyS26Plus,
   "galaxy-s26-ultra": galaxyS26Ultra,
+  "galaxy-z-flip7": galaxyZFlip7,
   "galaxy-z-flip8": galaxyZFlip8,
   "galaxy-z-fold8": galaxyZFold8,
   "honor-400": honor400,
@@ -148,6 +153,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "moto-g-2026": motoG2026,
   "motorola-signature-27": motorolaSignature27,
   "nothing-phone-4a": nothingPhone4a,
+  "nothing-phone-4b": nothingPhone4b,
   "nothing-phone-4a-pro": nothingPhone4aPro,
   "oneplus-13": oneplus13,
   "oneplus-15": oneplus15,

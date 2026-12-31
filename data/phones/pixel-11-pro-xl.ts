@@ -352,7 +352,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "google-store-us-specs",
       date: "2026-08",
-      note: "Scored on the most restrictive major-market model (US). Google's Malaysia page lists a single nano-SIM plus eSIM.",
+      note: "Basis has no confirmed Egypt or Saudi Arabia version, so the most restrictive version elsewhere (US) is scored. Google's Malaysia page lists a single nano-SIM plus eSIM.",
       variants: [{ label: "Malaysia (Google Store)", value: "Nano-SIM + eSIM", sourceId: "google-store-my-specs" }],
     },
     "satellite-messaging": {

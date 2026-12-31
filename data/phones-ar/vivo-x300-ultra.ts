@@ -272,10 +272,6 @@ export const text: PhoneTextAr = {
     "vivo السعودية: \"5-Year OS Upgrades & 7-Year Security Maintenance\". ويُقيّم Basis المدة التي تشملها تحديثات النظام والأمان معًا (5 سنوات).",
   "5 years of OS upgrades, 7 years of security":
     "5 سنوات من ترقيات النظام، و7 سنوات من الأمان",
-  "Physical SIM only (India); eSIM in Saudi Arabia":
-    "شريحة فعلية فقط (الهند)؛ وeSIM في السعودية",
-  "vivo India lists 2 nano SIMs and no eSIM; vivo Saudi Arabia lists SIM1+SIM2 / SIM1+eSIM1 / eSIM1+eSIM2. Basis scores the most restrictive major market.":
-    "تذكر vivo الهند 2 nano SIMs دون eSIM؛ وتذكر vivo السعودية SIM1+SIM2 / SIM1+eSIM1 / eSIM1+eSIM2. ويُقيّم Basis السوق الرئيسية الأكثر تقييدًا.",
   "Five years of OS upgrades is shorter than the seven offered by Samsung and Google.":
     "خمس سنوات من ترقيات النظام أقصر من السبع التي تقدمها Samsung وGoogle.",
   "Five years of OS upgrades, shorter than Samsung's and Google's seven.":
@@ -294,4 +290,6 @@ export const text: PhoneTextAr = {
     "بطارية 6,600mAh مع شحن سلكي 100W ولاسلكي 40W؛ وقاست GSMArena ‏15:45 ساعة من الاستخدام الفعلي.",
   "15:45h is good but not among the longest for a battery this size.":
     "‏15:45 ساعة مدة جيدة لكنها ليست من الأطول لبطارية بهذا الحجم.",
+  "vivo Saudi Arabia lists SIM1+SIM2 / SIM1+eSIM1 / eSIM1+eSIM2, and vivo Egypt lists eSIM too. Basis scores the version sold in Saudi Arabia and Egypt. The Indian version has two nano SIMs and no eSIM.":
+    "تذكر vivo السعودية SIM1+SIM2 / SIM1+eSIM1 / eSIM1+eSIM2، وتذكر vivo مصر eSIM أيضًا. ويحتسب Basis النسخة المبيعة في السعودية ومصر. أما النسخة الهندية فبشريحتي nano SIM ودون eSIM.",
 };

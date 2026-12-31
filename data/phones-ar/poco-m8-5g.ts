@@ -9,7 +9,7 @@ export const text: PhoneTextAr = {
   "About $256 (8GB / 256GB) — converted from £229, the official UK launch price, without the 20% UK tax":
     "نحو $256 (8GB / 256GB) — محوَّل من £229، سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
   "No US launch. Xiaomi UK lists £229 as the original price of the 8GB / 256GB model (UK launch, 8 January 2026). Converted at 0.74407 GBP per US dollar (European Central Bank reference rates, 2026-01-08). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£229 becomes £190.83; rate from gov.uk).":
-    "لا يوجد إطلاق أمريكي. تذكر Xiaomi UK ‏£229 كسعر أصلي لطراز 8GB / 256GB (إطلاق في المملكة المتحدة، 8 يناير 2026). حُوِّل بسعر 0.74407 جنيه إسترليني للدولار الأمريكي (أسعار البنك المركزي الأوروبي المرجعية، 2026-01-08). أسعار المملكة المتحدة تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£229 تصبح £190.83؛ والنسبة من gov.uk).",
+    "لا يوجد إطلاق أمريكي. تذكر Xiaomi UK ‏£229 كسعر أصلي لطراز 8GB / 256GB (إطلاق في المملكة المتحدة، 8 يناير 2026). حُوِّل بسعر 0.74407 جنيه إسترليني للدولار الأمريكي (أسعار البنك المركزي الأوروبي المرجعية، 2026-01-08). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£229 تصبح £190.83؛ والنسبة من gov.uk).",
   "Basis found no US listing from Xiaomi.":
     "لم يجد Basis قائمة أمريكية من Xiaomi.",
   "Xiaomi's global band list includes n71/n77/n78 but check carrier support before importing.":

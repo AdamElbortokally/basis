@@ -132,8 +132,6 @@ export const text: PhoneTextAr = {
     "تعرض صفحة مواصفات GSMArena ‏15:39 ساعة؛ ويُحتسب رقم المراجعة.",
   "US: eSIM only (dual eSIM)":
     "الولايات المتحدة: eSIM فقط (eSIM مزدوجة)",
-  "Scored on the most restrictive major-market model (US). GSMArena lists nano-SIM + eSIM elsewhere.":
-    "احتُسب على الطراز الأكثر تقييدًا في الأسواق الكبرى (الولايات المتحدة). ويذكر GSMArena شريحة nano-SIM وeSIM في أماكن أخرى.",
   "Outside the US (GSMArena)":
     "خارج الولايات المتحدة (GSMArena)",
   "Nano-SIM + eSIM":
@@ -284,4 +282,6 @@ export const text: PhoneTextAr = {
     "3,600 nits (ذروة)",
   "Google lists up to 2400 nits (HDR) and up to 3600 nits (peak brightness); the peak is scored.":
     "تذكر Google حتى 2400 nits (HDR) وحتى 3600 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
+  "Basis has no confirmed Egypt or Saudi Arabia version, so the most restrictive version elsewhere (US) is scored. GSMArena lists nano-SIM + eSIM elsewhere.":
+    "ليس لدى Basis نسخة مؤكدة لمصر أو السعودية، لذا تُحتسب النسخة الأكثر تقييدًا في غيرهما (الولايات المتحدة). ويذكر GSMArena ‏nano-SIM + eSIM في غيرها.",
 };

@@ -172,8 +172,6 @@ export const text: PhoneTextAr = {
     "كانت وحدة اختبار GSMArena طراز nano-SIM ‏(3,998mAh وفق GSMArena). وطراز eSIM فقط ببطارية أكبر، تقول Apple إنها تضيف نحو ساعتين من تشغيل الفيديو؛ ولم تختبره مصادر Basis بشكل منفصل.",
   "eSIM only in the US and several other countries":
     "eSIM فقط في الولايات المتحدة وعدة دول أخرى",
-  "Scored on the most restrictive major-market model. Apple lists eSIM-only models for the US, Canada, Japan, Mexico, Saudi Arabia, the UAE and other Gulf states. GSMArena lists nano-SIM + eSIM internationally and dual nano-SIM in China.":
-    "احتُسب على الطراز الأكثر تقييدًا في الأسواق الكبرى. وتذكر Apple طرازات eSIM فقط للولايات المتحدة وكندا واليابان والمكسيك والسعودية والإمارات ودول خليجية أخرى. ويذكر GSMArena ‏nano-SIM وeSIM دوليًا وشريحتي nano-SIM في الصين.",
   "International model (per GSMArena)":
     "الطراز الدولي (وفق GSMArena)",
   "Nano-SIM + eSIM":
@@ -336,4 +334,6 @@ export const text: PhoneTextAr = {
     "3,000 nits (ذروة)",
   "Apple lists 1000 nits typical, 1600 nits peak (HDR) and 3000 nits peak (outdoor); the outdoor peak is scored.":
     "تذكر Apple سطوعًا نموذجيًا 1000 nits وذروة 1600 nits (HDR) وذروة 3000 nits (في الخارج)؛ وتُحتسب ذروة الاستخدام الخارجي.",
+  "Scored on the Saudi Arabian version, which is eSIM only. Apple lists eSIM-only models for the US, Canada, Japan, Mexico, Saudi Arabia, the UAE and other Gulf states. GSMArena lists nano-SIM + eSIM internationally and dual nano-SIM in China.":
+    "يُحتسب وفق النسخة السعودية، وهي بشريحة eSIM فقط. وتذكر Apple طرازات eSIM فقط للولايات المتحدة وكندا واليابان والمكسيك والسعودية والإمارات ودول خليجية أخرى. ويذكر GSMArena ‏nano-SIM وeSIM دوليًا وشريحتي nano-SIM في الصين.",
 };

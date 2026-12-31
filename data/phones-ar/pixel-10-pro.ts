@@ -164,8 +164,6 @@ export const text: PhoneTextAr = {
     "معروض في قسم «Our Tests» في صفحة مواصفات GSMArena؛ وأعاد GSMArena اختبار البطارية والشحن في تحديث بتاريخ 28 أكتوبر 2025.",
   "US: eSIM only (dual eSIM)":
     "الولايات المتحدة: eSIM فقط (eSIM مزدوجة)",
-  "Scored on the most restrictive major-market model (US). UK and India models have one nano-SIM plus eSIM.":
-    "احتُسب على الطراز الأكثر تقييدًا في الأسواق الكبرى (الولايات المتحدة). وطرازا المملكة المتحدة والهند بشريحة nano-SIM واحدة إضافة إلى eSIM.",
   "UK / Europe":
     "المملكة المتحدة / أوروبا",
   "Nano-SIM + eSIM":
@@ -324,4 +322,6 @@ export const text: PhoneTextAr = {
     "تذكر Google حتى 2200 nits (HDR) وحتى 3300 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
   "Camera layout and side keys were checked by looking at the pictures on Google Store's product page (2026-11-05, visual) and re-drawn as original art; Google's blog also calls it a camera bar. Lens sizes, positions, corner radius and key positions are estimated by eye from an angled picture. Front camera style was not seen on that page, so no cutout is drawn.":
     "تم التحقق من ترتيب الكاميرات والأزرار الجانبية بالنظر إلى الصور في صفحة المنتج على Google Store ‏(2026-11-05، فحص بصري) وأُعيد رسمها رسمًا أصليًا؛ وتسمّيها مدونة Google أيضًا شريط الكاميرا (camera bar). أحجام العدسات ومواضعها ونصف قطر الزوايا ومواضع الأزرار مقدَّرة بالعين من صورة مائلة. ولم يظهر شكل الكاميرا الأمامية في تلك الصفحة، لذا لا تُرسم لها فتحة.",
+  "Basis has no confirmed Egypt or Saudi Arabia version, so the most restrictive version elsewhere (US) is scored. UK and India models have one nano-SIM plus eSIM.":
+    "ليس لدى Basis نسخة مؤكدة لمصر أو السعودية، لذا تُحتسب النسخة الأكثر تقييدًا في غيرهما (الولايات المتحدة). ويحمل الطرازان البريطاني والهندي شريحة nano-SIM واحدة مع eSIM.",
 };

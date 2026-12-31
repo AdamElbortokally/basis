@@ -114,10 +114,10 @@ export const text: PhoneTextAr = {
     "نقاط الاستخدام الفعلي في GSMArena ‏11:48 ساعة",
   "GSMArena calls this below average for the price range.":
     "يصفها GSMArena بأنها أقل من المتوسط لهذه الفئة السعرية.",
-  "Physical SIM and eSIM":
-    "شريحة فعلية وeSIM",
-  "Samsung's statement covers the Galaxy A series; GSMArena also lists a dual nano-SIM variant without eSIM in some markets.":
-    "تصريح Samsung يشمل سلسلة Galaxy A؛ ويذكر GSMArena أيضًا نسخة بشريحتي nano-SIM دون eSIM في بعض الأسواق.",
+  "Physical SIM only (Saudi Arabia, Egypt)":
+    "شريحة فعلية فقط (السعودية ومصر)",
+  "Samsung Saudi Arabia and Samsung Egypt list two nano-SIMs (the second slot takes a SIM or a microSD card) and no eSIM.":
+    "تذكر Samsung السعودية وSamsung مصر شريحتي nano-SIM (يتسع المنفذ الثاني لشريحة أو لبطاقة microSD) ولا تذكران eSIM.",
   "No satellite feature listed":
     "لا توجد ميزة أقمار صناعية مذكورة",
   "Not yet measured":
@@ -258,4 +258,6 @@ export const text: PhoneTextAr = {
     "بانتظار البيانات",
   "Samsung's Galaxy A17 5G pages do not state a brightness figure.":
     "لا تذكر صفحات Samsung لهاتف Galaxy A17 5G رقم السطوع.",
+  "Samsung Saudi Arabia, Egypt and India list only nano-SIM, with \"SIM 1 + Hybrid (SIM or MicroSD)\"; read 2026-12-31. A US support page says the Galaxy A series supports \"Dual SIM and eSIM\", so the US model may differ. Basis scores the version sold in Saudi Arabia and Egypt.":
+    "تذكر Samsung في السعودية ومصر والهند nano-SIM فقط، مع «SIM 1 + Hybrid (SIM or MicroSD)»؛ قُرئت في 2026-12-31. وتقول صفحة دعم أمريكية إن سلسلة Galaxy A تدعم «Dual SIM and eSIM»، فقد يختلف الطراز الأمريكي. ويحتسب Basis النسخة المبيعة في السعودية ومصر.",
 };

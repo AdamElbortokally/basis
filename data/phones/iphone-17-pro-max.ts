@@ -370,17 +370,14 @@ const phone: PhoneData = {
       note: "GSMArena tested the physical-SIM version. The eSIM-only model has a larger battery and may last longer, but that was not measured here.",
     },
     "esim-support": {
-      value: "eSIM only in the US (most restrictive major market)",
+      value: "eSIM only (Saudi Arabia, the US and others)",
       measure: "esim-only",
       evidence: "Official specification",
       reportedBy: "manufacturer",
       sourceId: "apple-newsroom",
       date: "2025-09-09",
       note: "eSIM-only in the US, Canada, Mexico, Japan, Guam, US Virgin Islands, Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the UAE. The UK model has nano-SIM + eSIM; the mainland China model has dual nano-SIM.",
-      variants: [
-        { label: "UK model", value: "Nano-SIM + eSIM", sourceId: "apple-specs-uk" },
-        { label: "Mainland China model", value: "Dual nano-SIM", sourceId: "apple-specs-cn" },
-      ],
+      variants: [{ label: "UK model", value: "Nano-SIM + eSIM", sourceId: "apple-specs-uk" }, { label: "Mainland China model", value: "Dual nano-SIM", sourceId: "apple-specs-cn" }],
     },
     "satellite-messaging": {
       value: "Messages via satellite, Emergency SOS, Roadside Assistance, Find My",

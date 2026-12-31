@@ -26,8 +26,6 @@ export const text: PhoneTextAr = {
     "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "Apple's UK newsroom lists a £1,199 starting price.":
     "تذكر غرفة أخبار Apple البريطانية سعرًا يبدأ من £1,199.",
-  "Not confirmed by Basis sources — GSMArena lists nano-SIM + eSIM for international models.":
-    "غير مؤكد في مصادر Basis — يذكر GSMArena شريحة nano-SIM وeSIM للطرازات الدولية.",
   "Not confirmed by Basis sources — check local listing.":
     "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية.",
   "Apple published UAE and Saudi Arabia newsroom pages for the launch.":
@@ -132,10 +130,6 @@ export const text: PhoneTextAr = {
     "نقاط الاستخدام الفعلي في GSMArena ‏16:43 ساعة",
   "Measured on the physical-SIM model; GSMArena's spec page shows 16:44h. The US eSIM-only model has a larger battery per GSMArena.":
     "قيس على طراز الشريحة الفعلية؛ وتعرض صفحة مواصفات GSMArena ‏16:44 ساعة. ووفق GSMArena فإن طراز eSIM فقط الأمريكي ذو بطارية أكبر.",
-  "US: eSIM only (dual eSIM)":
-    "الولايات المتحدة: eSIM فقط (eSIM مزدوجة)",
-  "Scored on the most restrictive major-market model (US). GSMArena lists nano-SIM + eSIM internationally.":
-    "احتُسب على الطراز الأكثر تقييدًا في الأسواق الكبرى (الولايات المتحدة). ويذكر GSMArena شريحة nano-SIM وeSIM دوليًا.",
   "International (GSMArena)":
     "الطرازات الدولية (GSMArena)",
   "Nano-SIM + eSIM":
@@ -288,4 +282,10 @@ export const text: PhoneTextAr = {
     "3,000 nits (ذروة)",
   "Apple lists 1000 nits typical, 1600 nits peak (HDR) and 3000 nits peak (outdoor); the outdoor peak is scored.":
     "تذكر Apple سطوعًا نموذجيًا 1000 nits وذروة 1600 nits (HDR) وذروة 3000 nits (في الخارج)؛ وتُحتسب ذروة الاستخدام الخارجي.",
+  "eSIM only (Saudi Arabia and the US)":
+    "eSIM فقط (السعودية والولايات المتحدة)",
+  "Apple Saudi Arabia lists dual eSIM only, \"not compatible with physical SIM cards\", and Basis scores the version sold there. Apple Egypt lists nano-SIM and eSIM.":
+    "تذكر Apple السعودية eSIM مزدوجة فقط، «not compatible with physical SIM cards» أي غير متوافق مع الشرائح الفعلية، ويحتسب Basis النسخة المبيعة هناك. وتذكر Apple مصر nano-SIM وeSIM.",
+  "Saudi Arabia: dual eSIM only, no physical SIM. Egypt: nano-SIM and eSIM (Apple's pages for each country).":
+    "السعودية: eSIM مزدوجة فقط دون شريحة فعلية. مصر: nano-SIM وeSIM (صفحات Apple لكل دولة).",
 };

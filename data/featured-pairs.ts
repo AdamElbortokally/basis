@@ -36,6 +36,7 @@ export const FEATURED_PAIRS: [string, string][] = [
   ["galaxy-a57", "pixel-10a"],
   ["nothing-phone-4a-pro", "pixel-10a"],
   ["nothing-phone-4a", "nothing-phone-4a-pro"],
+  ["nothing-phone-4a", "nothing-phone-4b"],
   ["galaxy-a57", "redmi-note-15-pro-plus"],
   ["galaxy-a57", "realme-16-pro-plus"],
   ["realme-16-pro-plus", "redmi-note-15-pro-plus"],
