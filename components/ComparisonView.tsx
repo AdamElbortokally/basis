@@ -49,7 +49,7 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
           {A} <span className="vs">{t(locale, "vs")}</span> {B}
         </H>
         <p className="lede">
-          {t(locale, "Answered one question at a time from computed scores. A winner is only named when the gap is at least 0.3 points and both phones have at least 60% of the evidence in.")}
+          {t(locale, "Answered one question at a time from computed scores. A winner is only named when the gap is at least 0.3 points and both phones have at least 60% of the evidence in. If one phone has a test the other lacks, the winner must also lead on what is known for both.")}
         </p>
         <p className="updated">{t(locale, "Basis analysis updated {date}. Not live data.", { date: formatMonth(updated, locale) })}</p>
       </section>
@@ -128,7 +128,9 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                 ? q.tie?.atTop
                   ? t(locale, "Both at the top of our scale")
                   : t(locale, "Too close to call")
-                : t(locale, "Not enough evidence");
+                : q.uneven
+                  ? t(locale, "Not tested the same way")
+                  : t(locale, "Not enough evidence");
           const decided = q.winner === "a" || q.winner === "b";
           return (
             <article className="q sv-q" key={q.id}>
@@ -171,11 +173,45 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
                     ))}
                   </ul>
                 ) : null}
+                {q.uneven ? (
+                  <>
+                    <p>{q.verdict}</p>
+                    <ul className="tie-values" aria-label={t(locale, "Known for both phones")}>
+                      {q.uneven.shared.slice(0, 4).map((r) => (
+                        <li key={r.name}>
+                          <b>{r.name}</b>
+                          <span>
+                            {A}: {r.a}
+                          </span>
+                          <span>
+                            {B}: {r.b}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p>{t(locale, "Known for one phone only")}</p>
+                    <ul className="tie-values">
+                      {q.uneven.only.map((r) => (
+                        <li key={r.name}>
+                          <b>{r.name}</b>
+                          <span>
+                            {A}: {r.a ?? t(locale, "Data pending")}
+                          </span>
+                          <span>
+                            {B}: {r.b ?? t(locale, "Data pending")}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : null}
                 <details className="sv-why">
                   <summary>{t(locale, "Why?")}</summary>
-                  <p>
-                    <TermText text={q.verdict} locale={locale} />
-                  </p>
+                  {q.uneven ? null : (
+                    <p>
+                      <TermText text={q.verdict} locale={locale} />
+                    </p>
+                  )}
                   <div className="duel">
                     {(["a", "b"] as const).map((side) => {
                       const g = q[side];

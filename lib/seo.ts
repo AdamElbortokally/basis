@@ -193,7 +193,7 @@ export function vsSummary(a: PhoneData, b: PhoneData, locale: Locale) {
   return c.questions
     .map((q) => {
       if (q.winner === "a" || q.winner === "b") return `${q.question} ${(q.winner === "a" ? a : b).identity.model}.`;
-      return `${q.question} ${q.winner === "tie" ? (q.tie?.atTop ? tPlain(locale, "Both at the top of our scale.") : tPlain(locale, "Too close to call.")) : tPlain(locale, "Not enough evidence yet.")}`;
+      return `${q.question} ${q.winner === "tie" ? (q.tie?.atTop ? tPlain(locale, "Both at the top of our scale.") : tPlain(locale, "Too close to call.")) : q.uneven ? tPlain(locale, "Not tested the same way.") : tPlain(locale, "Not enough evidence yet.")}`;
     })
     .join(" ");
 }

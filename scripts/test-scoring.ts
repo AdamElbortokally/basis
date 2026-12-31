@@ -20,6 +20,7 @@ import { PRICE_SOURCES } from "../data/price-sources.ts";
 import { matchPhones } from "../lib/matcher.ts";
 import { AT_TOP, compare, withinMargin } from "../lib/compare.ts";
 import { compareThree } from "../lib/compare3.ts";
+import { leadHolds, sharedScores } from "../lib/compare.ts";
 import { allPairs, pairSlug } from "../lib/phones.ts";
 import { CATEGORY_IDS, PRIORITY_IDS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
@@ -321,8 +322,43 @@ assert.equal(withinMargin(6.9, 6.7), true);
 for (const [a, b] of allPairs())
   for (const q of compare(a, b).questions)
     if (q.a.confident !== null && q.b.confident !== null && Math.round(Math.abs(q.a.confident - q.b.confident) * 10) >= 3)
-      assert.notEqual(q.winner, "tie", `${pairSlug(a, b)} ${q.id}: a lead of 0.3 or more must name a winner`);
-console.log("✓ margin: leads of 0.3 or more always name a winner");
+      assert.notEqual(q.winner, "tie", `${pairSlug(a, b)} ${q.id}: a lead of 0.3 or more is never a tie`);
+console.log("✓ margin: leads of 0.3 or more are never called a tie");
+
+// 8b. Two phones not tested the same way: the higher score names a winner only if that phone also leads on the factors
+// evidenced for both. Worked out here from the raw factors, over every pair, in both orders.
+{
+  let held = 0;
+  let uneven = 0;
+  for (const [a, b] of allPairs()) {
+    const back = compare(b, a).questions;
+    for (const q of compare(a, b).questions) {
+      const at = `${pairSlug(a, b)} ${q.id}`;
+      const mirror = back.find((x) => x.id === q.id)!;
+      assert.equal(mirror.winner, q.winner === "a" ? "b" : q.winner === "b" ? "a" : q.winner, `${at}: the order of the phones changed the answer`);
+      assert.equal(q.uneven !== null, mirror.uneven !== null, `${at}: the order of the phones changed the reason`);
+      const oneSided = q.a.factors.filter((f, i) => f.counted !== q.b.factors[i].counted);
+      if (q.uneven) {
+        uneven++;
+        assert.equal(q.winner, "unknown", `${at}: an uneven lead must not name a winner`);
+        assert.ok(oneSided.length > 0 && q.uneven.only.length === oneSided.length, `${at}: the one-sided factors must be listed`);
+        assert.ok(q.uneven.only.every((r) => (r.a === null) !== (r.b === null)), `${at}: each is known for exactly one phone`);
+        assert.notEqual(q.uneven.leader, (q.a.confident as number) > (q.b.confident as number) ? "a" : "b", `${at}: the higher score leads on shared factors too, so it should have won`);
+      }
+      if (q.winner !== "a" && q.winner !== "b") continue;
+      const [w, l] = q.winner === "a" ? [q.a, q.b] : [q.b, q.a];
+      assert.ok(leadHolds(w, l), `${at}: winner does not lead on the shared factors`);
+      if (!oneSided.length) continue;
+      held++;
+      const both = w.factors.map((f, i) => [f, l.factors[i]] as const).filter(([x, y]) => x.counted && y.counted);
+      assert.ok(both.some(([x, y]) => (x.rating as number) > (y.rating as number)), `${at}: the winner is ahead on no shared factor`);
+    }
+  }
+  assert.ok(held > 0 && uneven > 0, "both outcomes occur in the real data");
+  // Tested alike, the shared scores are the scores themselves.
+  for (const p of phones) for (const g of Object.values(scorePhone(p).groups)) if (g.id !== "value" && g.confident !== null) assert.deepEqual(sharedScores(g, g), { a: g.confident, b: g.confident, even: true }, `${p.identity.slug} ${g.id}: shared score differs from the score`);
+  console.log(`✓ not tested the same way: ${uneven} answers name no winner; ${held} uneven leads hold on the shared factors`);
+}
 
 // 9. Value: what the price curve says a phone's price usually buys, and how far the phone is above or below it.
 {
