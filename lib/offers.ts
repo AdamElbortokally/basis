@@ -258,6 +258,20 @@ function ramStorage(name: string, match: string): string | null {
   return m ? `${size(m[2], m[3])} | ${size(m[1], "GB")}` : null;
 }
 
+/**
+ * Some HONOR names count virtual memory and mark it with a star: "HONOR X9e Pro 24GB*+256GB". The real memory is
+ * read only from the page's own footnote ("8GB operating memory can be effectively expanded to 24GB"). No footnote
+ * for that size, or two that disagree, gives no memory and so no price.
+ */
+export function honorVariant(name: string, match: string, html: string): string | null {
+  const m = new RegExp(`^${esc(match)}\\s+(\\d+)\\s*GB\\s*\\*\\s*\\+\\s*(\\d+)\\s*(GB|TB)\\b`, "i").exec(clean(name));
+  if (!m) return ramStorage(name, match);
+  const notes = html.matchAll(/(?<![\d.])(\d+)\s*GB operating memory can be effectively expanded to (\d+)\s*GB\b/gi);
+  const real = new Set([...notes].filter((n) => Number(n[2]) === Number(m[1])).map((n) => Number(n[1])));
+  const [ram] = real;
+  return real.size === 1 && ram < Number(m[1]) ? `${size(m[2], m[3])} | ${size(String(ram), "GB")}` : null;
+}
+
 /** The JSON value (object) that starts right after `marker` in a page, or undefined. */
 function jsonAfter(html: string, marker: string): unknown {
   const at = html.indexOf(marker);
@@ -330,7 +344,7 @@ export function soldOutPrice(html: string, match: string, currency: string): Var
  * HONOR store buy pages (honor.com/sa-en/phones/…/buy/). Price and stock are the page's schema.org
  * Offers, one per colour SKU; the Offer has no memory size, so the SKU's full name ("HONOR 600 Pro
  * 12GB+512GB Black Dual Card") comes from the store's product data service the page itself calls, with
- * the product id the page carries. A sold-out phone can have no SKUs left in that service: see soldOutPrice.
+ * the product id the page carries (honorVariant reads the memory from it). A sold-out phone can have no SKUs left in that service: see soldOutPrice.
  */
 const HONOR_PRODUCT_API = "https://selfservice-sg.hihonor.com/ccpcmd/services/dispatch/secured/CCPC/EN/eCommerce/queryPrdDisplayDetailInfo/1000";
 async function honorPrices(url: string, html: string, match: string, currency: string, fetchOnce: FetchOnce): Promise<VariantPrice[]> {
@@ -344,7 +358,7 @@ async function honorPrices(url: string, html: string, match: string, currency: s
   if (!names.size) return soldOutPrice(html, match, currency);
   const found: VariantPrice[] = [];
   for (const o of offers(html)) {
-    const variant = o.sku && names.has(o.sku) ? ramStorage(names.get(o.sku)!, match) : null;
+    const variant = o.sku && names.has(o.sku) ? honorVariant(names.get(o.sku)!, match, html) : null;
     if (variant && o.currency === currency) found.push({ variant, price: o.price, inStock: o.inStock });
   }
   return keepBest(found);

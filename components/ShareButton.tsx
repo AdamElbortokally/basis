@@ -1,5 +1,6 @@
 "use client";
 
+import { withoutMarks } from "../lib/bidi.ts";
 import { useEffect, useId, useRef, useState } from "react";
 import { t } from "../lib/i18n.ts";
 import { useLocale } from "../lib/locale.tsx";
@@ -18,7 +19,7 @@ export function ShareButton({ variant = "page", title }: { variant?: "page" | "f
   const button = useRef<HTMLButtonElement>(null);
   const menuId = useId();
 
-  const current = () => ({ url: window.location.origin + window.location.pathname + window.location.search, title: title ?? document.title });
+  const current = () => ({ url: window.location.origin + window.location.pathname + window.location.search, title: withoutMarks(title ?? document.title) });
 
   useEffect(() => {
     if (!open) return;

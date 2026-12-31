@@ -1,5 +1,6 @@
 // RSS 2.0 feed of the "What changed" log, one item per entry, newest first. Served as a static file
 // at /changes/feed.xml (and /ar/changes/feed.xml) by the route handlers in app/.
+import { withoutMarks } from "./bidi.ts";
 import { changesForPhone, changesNewestFirst, entryLines, entryTitle } from "./changelog-text.ts";
 import { href, t, type Locale } from "./i18n.ts";
 import { fullName } from "./names.ts";
@@ -9,7 +10,7 @@ import { SITE } from "./site.ts";
 /** Items in the feed; the page keeps the full log. */
 const LIMIT = 100;
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const esc = (s: string) => withoutMarks(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** RFC 822 date for a YYYY-MM-DD entry date. */
 const rfc822 = (d: string) => new Date(`${d}T00:00:00Z`).toUTCString();
 

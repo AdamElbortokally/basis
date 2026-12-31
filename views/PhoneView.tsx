@@ -397,7 +397,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                                 ) : null}
                                 <small>
                                   {rich(locale, x.inStock ? "{variant} at {store}" : x.variant ? "{variant}, out of stock at {store}" : "Out of stock at {store}, which no longer lists a memory size", {
-                                    variant: x.variant,
+                                    variant: <bdi dir="ltr">{x.variant}</bdi>,
                                     store: (
                                       <a href={x.url} target="_blank" rel="noopener noreferrer">
                                         {T(x.store)}
@@ -465,7 +465,7 @@ export function PhoneView({ locale, slug }: { locale: Locale; slug: string }) {
                   const latest = links.map((x) => x.checked).sort().at(-1) as string;
                   return (
                     <p className="seller-links">
-                      <b>{T("Also sold on Amazon")}</b> ({links[0].variant}):{" "}
+                      <b>{T("Also sold on Amazon")}</b> (<bdi dir="ltr">{links[0].variant}</bdi>):{" "}
                       {links.map((x, i) => (
                         <span key={x.country}>
                           {i ? " · " : ""}

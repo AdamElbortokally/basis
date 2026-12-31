@@ -12,33 +12,22 @@ import { compare } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { basisNote, factorName, groupName, scaleLabel } from "../lib/labels.ts";
 import { formatMonth } from "../lib/dates.ts"; // not lib/phones.ts: that would ship the whole catalogue to the browser
+import { compareSpecs, type SpecPart } from "../lib/spec-rows.ts";
 import { FACTOR_KEYS } from "../lib/types.ts";
 import type { PhoneData } from "../lib/types.ts";
 
-function specUnion(a: PhoneData, b: PhoneData) {
-  const rows: { group: string; label: string; a: string; b: string }[] = [];
-  const key = (g: string, l: string) => `${g}|${l}`.toLowerCase();
-  const seen = new Map<string, number>();
-  for (const r of a.specs) {
-    seen.set(key(r.group, r.label), rows.length);
-    rows.push({ group: r.group, label: r.label, a: r.value, b: "—" });
-  }
-  for (const r of b.specs) {
-    const i = seen.get(key(r.group, r.label));
-    if (i !== undefined) {
-      rows[i].b = r.value;
-      continue;
-    }
-    // A row only the second phone lists goes after the last row of its own group, not at the end of the table.
-    let at = -1;
-    rows.forEach((x, j) => x.group.toLowerCase() === r.group.toLowerCase() && (at = j));
-    const row = { group: r.group, label: r.label, a: "—", b: r.value };
-    if (at < 0) rows.push(row);
-    else rows.splice(at + 1, 0, row);
-    seen.forEach((j, k) => j > at && at >= 0 && seen.set(k, j + 1));
-    seen.set(key(r.group, r.label), at < 0 ? rows.length - 1 : at + 1);
-  }
-  return rows;
+/** One phone's cell: each of its own spec rows on a line, named when the row title alone would be unclear. */
+function SpecCell({ parts, locale }: { parts: SpecPart[]; locale: Locale }) {
+  return (
+    <td role="cell">
+      {parts.map((x, i) => (
+        <div className="spec-part" key={i}>
+          {x.label && <small>{t(locale, x.label)}</small>}
+          {x.value ?? (x.optional ? t(locale, "Not entered") : <Badge type="Data pending" locale={locale} />)}
+        </div>
+      ))}
+    </td>
+  );
 }
 
 /** `a` and `b` must already be in the page's language (lib/localize.ts). */
@@ -261,24 +250,24 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
           <p className="eyebrow">{t(locale, "Evidence side by side")}</p>
           <h2 id="factors-title">{t(locale, "Every scored factor")}</h2>
         </div>
-        <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Factor comparison")}>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t(locale, "Factor")}</th>
-                <th scope="col">{A}</th>
-                <th scope="col">{B}</th>
+        <div className="table-wrap pair-table" tabIndex={0} role="region" aria-label={t(locale, "Factor comparison")}>
+          <table role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">{t(locale, "Factor")}</th>
+                <th scope="col" role="columnheader">{A}</th>
+                <th scope="col" role="columnheader">{B}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {FACTOR_KEYS.map((k) => {
                 const fa = a.factors[k];
                 const fb = b.factors[k];
                 return (
-                  <tr key={k}>
-                    <td>{factorName(locale, k)}</td>
+                  <tr key={k} role="row">
+                    <td role="rowheader">{factorName(locale, k)}</td>
                     {[fa, fb].map((f, i) => (
-                      <td key={i}>
+                      <td key={i} role="cell">
                         {f ? f.value : t(locale, "Not entered")}
                         <small>
                           <Badge type={f?.evidence ?? "Data pending"} locale={locale} />
@@ -299,24 +288,24 @@ export function ComparisonView({ a, b, locale, headingLevel = 1 }: { a: PhoneDat
           <h2 id="specs-title">{t(locale, "The raw inputs")}</h2>
           <p>{t(locale, "Sources for each row are on the individual phone pages.")}</p>
         </div>
-        <div className="table-wrap" tabIndex={0} role="region" aria-label={t(locale, "Full specification comparison")}>
-          <table className="spec-table">
-            <thead>
-              <tr>
-                <th scope="col">{t(locale, "Specification")}</th>
-                <th scope="col">{A}</th>
-                <th scope="col">{B}</th>
+        <div className="table-wrap pair-table" tabIndex={0} role="region" aria-label={t(locale, "Full specification comparison")}>
+          <table className="spec-table" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">{t(locale, "Specification")}</th>
+                <th scope="col" role="columnheader">{A}</th>
+                <th scope="col" role="columnheader">{B}</th>
               </tr>
             </thead>
-            <tbody>
-              {specUnion(a, b).map((r, i) => (
-                <tr key={i}>
-                  <td>
-                    {t(locale, r.label)}
+            <tbody role="rowgroup">
+              {compareSpecs(a, b).map((r) => (
+                <tr key={r.title.join()} role="row">
+                  <td role="rowheader">
+                    {r.title.map((x) => t(locale, x)).join(" · ")}
                     <small>{t(locale, r.group)}</small>
                   </td>
-                  <td>{r.a}</td>
-                  <td>{r.b}</td>
+                  <SpecCell parts={r.a} locale={locale} />
+                  <SpecCell parts={r.b} locale={locale} />
                 </tr>
               ))}
             </tbody>

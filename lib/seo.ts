@@ -5,10 +5,11 @@
 // for entry-level phones, so every title ends with the full name and leads with the words people search.
 // Titles aim at 60 characters including the suffix, descriptions at 150-160; scripts/check-seo.ts enforces
 // the hard limits.
+import { withoutMarks } from "./bidi.ts";
 import { compare } from "./compare.ts";
-import { msg, t, type Locale, type Msg } from "./i18n.ts";
-import { xt } from "./learn.ts";
-import { localizePhone } from "./localize.ts";
+import { msg, tPlain, type Locale, type Msg } from "./i18n.ts";
+import { xtPlain } from "./learn.ts";
+import { localizePhonePlain } from "./localize.ts";
 import { fullName } from "./names.ts";
 import { localPrices } from "./prices.ts";
 import { scoreFactor } from "./scoring.ts";
@@ -142,7 +143,7 @@ export const PAGE_META: Record<string, PageText> = {
 /** The page's title (suffix included) and description in the page's language. */
 export function pageText(locale: Locale, path: string): { title: string; description: string } {
   const m = PAGE_META[path];
-  return { title: fullTitle(t(locale, m.title)), description: t(locale, m.description) };
+  return { title: fullTitle(tPlain(locale, m.title)), description: tPlain(locale, m.description) };
 }
 
 /** True when the phone has a counted, independently measured battery-life result: the only case its title says "battery test". */
@@ -168,18 +169,18 @@ const COUNTRY_NAMES = { EG: msg("Egypt"), SA: msg("Saudi Arabia") } as const;
 function priceTitles(base: PhoneData, locale: Locale, name: string): string[] {
   if (locale !== "ar") return [];
   const priced = (["EG", "SA"] as const).filter((m) => localPrices(base.identity.slug, m).length > 0);
-  const one = (o: Msg) => priced.map((m) => t(locale, o, { name, country: t(locale, COUNTRY_NAMES[m]) }));
-  const both = priced.length === 2 ? [t(locale, PRICE_BOTH, { name }), t(locale, PRICE_BOTH_SHORT, { name })] : [];
+  const one = (o: Msg) => priced.map((m) => tPlain(locale, o, { name, country: tPlain(locale, COUNTRY_NAMES[m]) }));
+  const both = priced.length === 2 ? [tPlain(locale, PRICE_BOTH, { name }), tPlain(locale, PRICE_BOTH_SHORT, { name })] : [];
   return [...both, ...one(PRICE_ONE), ...one(PRICE_ONE_SHORT)];
 }
 
 export function phoneText(base: PhoneData, locale: Locale): { title: string; description: string } {
-  const p = localizePhone(base, locale);
+  const p = localizePhonePlain(base, locale);
   const name = fullName(p);
   const priceFirst = priceTitles(base, locale, name).filter((o) => fullTitle(o).length <= TITLE_TARGET);
-  const title = fit([...priceFirst, ...(batteryTested(base) ? PHONE_TESTED : PHONE_UNTESTED).map((o) => t(locale, o, { name }))]);
+  const title = fit([...priceFirst, ...(batteryTested(base) ? PHONE_TESTED : PHONE_UNTESTED).map((o) => tPlain(locale, o, { name }))]);
   // The verdict, then the longest closing line that still fits in 160 characters.
-  const closers = [t(locale, "Evidence-led Basis analysis of the {name}: computed scores, sources and limits.", { name }), t(locale, "Computed scores, sources and limits.")];
+  const closers = [tPlain(locale, "Evidence-led Basis analysis of the {name}: computed scores, sources and limits.", { name }), tPlain(locale, "Computed scores, sources and limits.")];
   const description = closers.map((c) => `${p.verdict.headline} ${c}`).find((d) => d.length <= 160) ?? clamp(p.verdict.headline);
   return { title: fullTitle(title), description };
 }
@@ -192,20 +193,20 @@ export function vsSummary(a: PhoneData, b: PhoneData, locale: Locale) {
   return c.questions
     .map((q) => {
       if (q.winner === "a" || q.winner === "b") return `${q.question} ${(q.winner === "a" ? a : b).identity.model}.`;
-      return `${q.question} ${q.winner === "tie" ? (q.tie?.atTop ? t(locale, "Both at the top of our scale.") : t(locale, "Too close to call.")) : t(locale, "Not enough evidence yet.")}`;
+      return `${q.question} ${q.winner === "tie" ? (q.tie?.atTop ? tPlain(locale, "Both at the top of our scale.") : tPlain(locale, "Too close to call.")) : tPlain(locale, "Not enough evidence yet.")}`;
     })
     .join(" ");
 }
 
 export function vsText(baseA: PhoneData, baseB: PhoneData, locale: Locale): { title: string; description: string } {
-  const [a, b] = [baseA, baseB].map((p) => localizePhone(p, locale));
+  const [a, b] = [baseA, baseB].map((p) => localizePhonePlain(p, locale));
   const vars = { a: a.identity.model, b: b.identity.model };
-  const title = fit(VS_TITLES.map((o) => t(locale, o, vars)));
-  return { title: fullTitle(title), description: clamp(`${t(locale, "{a} vs {b}, question by question.", vars)} ${vsSummary(a, b, locale)}`) };
+  const title = fit(VS_TITLES.map((o) => tPlain(locale, o, vars)));
+  return { title: fullTitle(title), description: clamp(`${tPlain(locale, "{a} vs {b}, question by question.", vars)} ${withoutMarks(vsSummary(a, b, locale))}`) };
 }
 
 export function explainerText(slug: string, locale: Locale): { title: string; description: string } | null {
   const e = explainerBySlug[slug];
   if (!e) return null;
-  return { title: fullTitle(fit([xt(locale, e.headline), xt(locale, e.title)])), description: clamp(xt(locale, e.summary)) };
+  return { title: fullTitle(fit([xtPlain(locale, e.headline), xtPlain(locale, e.title)])), description: clamp(xtPlain(locale, e.summary)) };
 }

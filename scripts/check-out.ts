@@ -70,6 +70,8 @@ for (const path of htmlFiles(OUT)) {
   const at = path.endsWith("/") ? path : `${path}/`;
   const ar = at === "/ar/" || at.startsWith("/ar/");
   const titles = [...html.matchAll(/<title>([^<]*)<\/title>/g)].map((m) => m[1]);
+  // The invisible marks that keep figures readable in Arabic (lib/bidi.ts) are for page text only.
+  if (/[\u2066\u2069]/.test([...html.matchAll(/<title>[\s\S]*?<\/title>|<meta [^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g)].join())) fail(at, "direction marks in the title, description or JSON-LD: use tPlain or withoutMarks");
   if (titles.length !== 1 || !titles[0].trim()) fail(at, `expected one non-empty <title>, found ${titles.length}`);
   const description = tags(html, "meta").find((m) => m.name === "description")?.content ?? "";
   if (!description.trim()) fail(at, "no meta description");

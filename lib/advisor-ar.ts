@@ -2,7 +2,7 @@
 // (supabase/functions/advisor/prompt.ts), which can't import the site's TypeScript. Per phone only the
 // first "best for" and first weakness, the two sentences its catalog line quotes, so the file stays small.
 // A sentence with no translation yet is left out, and the advisor falls back to the English one.
-import { localizePhone } from "./localize.ts";
+import { localizePhonePlain } from "./localize.ts";
 import type { PhoneData } from "./types.ts";
 
 export type AdvisorArabicFile = { generated: string; phones: Record<string, { bestFor?: string; weakness?: string }> };
@@ -12,7 +12,7 @@ export function advisorArabicFile(list: PhoneData[], generated = new Date().toIS
     generated,
     phones: Object.fromEntries(
       list.map((p) => {
-        const ar = localizePhone(p, "ar");
+        const ar = localizePhonePlain(p, "ar");
         const bestFor = ar.verdict.bestFor[0];
         const weakness = ar.weaknesses[0];
         return [

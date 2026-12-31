@@ -270,10 +270,10 @@ export const text: PhoneTextAr = {
     "يعتمد المعالج على المنطقة (Exynos 2600 أو Snapdragon 8 Elite Gen 5)، ولم تُختبر إلا وحدات Exynos في مصادر Basis.",
   "US price rose from $899.99 at launch to $999.99 on Samsung's store.":
     "ارتفع السعر الأمريكي من $899.99 عند الإطلاق إلى $999.99 في متجر Samsung.",
-  "A compact, long-supported Samsung with good tested battery life, held back by slow charging and weak sustained graphics.":
-    "هاتف Samsung صغير بدعم طويل وعمر بطارية جيد في الاختبار، يعيقه الشحن البطيء وضعف الرسوميات المستدامة.",
-  "People who want a smaller phone with full-day battery life":
-    "من يريدون هاتفًا أصغر ببطارية تدوم يومًا كاملًا",
+  "A compact, long-supported Samsung with average tested battery life, held back by slow charging and weak sustained graphics.":
+    "هاتف Samsung صغير بدعم طويل وعمر بطارية متوسط في الاختبار، يعيقه الشحن البطيء وضعف الرسوميات المستدامة.",
+  "People who want a smaller phone with long software support":
+    "من يريدون هاتفًا أصغر بدعم برمجي طويل",
   "Buyers who keep phones for many years":
     "المشترون الذين يحتفظون بهواتفهم لسنوات طويلة",
   "Everyday photographers who value a 3× telephoto":

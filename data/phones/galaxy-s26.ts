@@ -582,9 +582,9 @@ const phone: PhoneData = {
     "US price rose from $899.99 at launch to $999.99 on Samsung's store.",
   ],
   verdict: {
-    headline: "A compact, long-supported Samsung with good tested battery life, held back by slow charging and weak sustained graphics.",
+    headline: "A compact, long-supported Samsung with average tested battery life, held back by slow charging and weak sustained graphics.",
     bestFor: [
-      "People who want a smaller phone with full-day battery life",
+      "People who want a smaller phone with long software support",
       "Buyers who keep phones for many years",
       "Everyday photographers who value a 3× telephoto",
     ],

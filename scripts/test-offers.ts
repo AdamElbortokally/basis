@@ -1,6 +1,6 @@
 // Store price readers (lib/offers.ts). Fixtures are minimal hand-written pages, not copies of a store's page.
 import assert from "node:assert/strict";
-import { OFFICIAL_STORE, oppoEgyptPrices, samsungProductPrice, soldOutPrice, variantPrices } from "../lib/offers.ts";
+import { OFFICIAL_STORE, honorVariant, oppoEgyptPrices, samsungProductPrice, soldOutPrice, variantPrices } from "../lib/offers.ts";
 
 const URL_A27 = "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/";
 
@@ -50,6 +50,18 @@ assert.deepEqual(soldOut(sold({}, { price: 3299 })), [], "two prices could be tw
 assert.deepEqual(soldOut(sold({}), "HONOR 600"), [], "HONOR 600 must not match HONOR 600 Pro");
 assert.deepEqual(soldOut(sold({ currency: "EGP" })), [], "wrong currency");
 assert.deepEqual(soldOut("<html></html>"), [], "no offers");
+
+// HONOR names that count virtual memory: the real memory comes from the page's own footnote, or there is no price.
+const NOTE = "1. 8GB operating memory can be effectively expanded to 24GB. <br />\r\n 2. 12GB operating memory can be effectively expanded to 28GB.";
+const honor = (name: string, html = NOTE, match = "HONOR X9e Pro") => honorVariant(name, match, html);
+assert.equal(honor("HONOR X9e Pro 24GB*+256GB Midnight Black Dual Card"), "256 GB | 8 GB");
+assert.equal(honor("HONOR X9e Pro 28GB*+256GB Dawn Gold Dual Card"), "256 GB | 12 GB");
+assert.equal(honor("HONOR X9e Pro 24GB*+256GB", ""), null, "no footnote: never guess");
+assert.equal(honor("HONOR X9e Pro 20GB*+256GB"), null, "a size the footnote does not explain");
+assert.equal(honor("HONOR X9e Pro 24GB*+256GB", NOTE + " 12GB operating memory can be effectively expanded to 24GB."), null, "two footnotes that disagree");
+assert.equal(honor("HONOR X9e Pro 24GB*+256GB", "24GB operating memory can be effectively expanded to 24GB."), null, "nothing was expanded");
+assert.equal(honor("HONOR X9e Pro 24GB*+256GB", NOTE, "HONOR X9e"), null, "X9e must not match X9e Pro");
+assert.equal(honor("HONOR 600 12GB+512GB Black", NOTE, "HONOR 600"), "512 GB | 12 GB", "names without a star are read as before");
 
 // The buy-page reader is unchanged: the model name must be followed by a storage size.
 const buy = `<script type="application/ld+json">${JSON.stringify({

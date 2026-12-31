@@ -222,8 +222,8 @@ export const text: PhoneTextAr = {
     "الاحتفاظ بالتطبيقات والملفات على الهاتف",
   "A 5,160mAh battery with 45W charging; Gizguide's PCMark test gave about 15h35m.":
     "بطارية 5,160mAh مع شحن 45W؛ وأعطى اختبار PCMark من Gizguide نحو 15 ساعة و35 دقيقة.",
-  "No wireless charging, and endurance is not GSMArena-tested.":
-    "لا يوجد شحن لاسلكي، ولم تُختبر مدة البطارية من GSMArena.",
+  "No wireless charging, and only 11:11h in GSMArena's battery test.":
+    "لا شحن لاسلكي، و11:11 ساعة فقط في اختبار البطارية من GSMArena.",
   "5,160mAh, 45W wired":
     "5,160mAh وشحن سلكي 45W",
   "Large cell in a 155g body":
@@ -232,8 +232,8 @@ export const text: PhoneTextAr = {
     "نحو يوم كامل من الاستخدام المتنوع",
   "All-day battery in a very light phone":
     "بطارية تدوم اليوم كله في هاتف خفيف جدًا",
-  "People who want light weight and long battery":
-    "من يريدون وزنًا خفيفًا وبطارية طويلة",
+  "People who want a light phone with quick charging":
+    "من يريدون هاتفًا خفيفًا بشحن سريع",
   "A workday of messaging, video and browsing":
     "يوم عمل من المراسلة والفيديو والتصفح",
   "Overnight charging":

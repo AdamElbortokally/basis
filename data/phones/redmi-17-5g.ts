@@ -381,7 +381,7 @@ const phone: PhoneData = {
         hardware: "Snapdragon 4 Gen 5 with Geekbench 6 multi-core 1,538",
         capability: "Everyday apps run; multitasking is limited",
         benefit: "Days of battery for messaging, maps and media",
-        bestFor: "Light users who need long battery",
+        bestFor: "Light users who want a big battery",
       },
       scenarios: ["Messaging and browsing all day", "Storing media on a microSD card"],
       limitations: "Only 4GB RAM, a low-resolution 720p screen, no eSIM and ads in the software.",

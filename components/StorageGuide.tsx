@@ -1,3 +1,4 @@
+import { figureIn } from "../lib/bidi.ts";
 import { formatDate } from "../lib/phones.ts";
 import { t, type Locale } from "../lib/i18n.ts";
 import { localPrices, MARKETS, money, type Market } from "../lib/prices.ts";
@@ -16,6 +17,7 @@ export function StorageGuide({ phone, locale }: { phone: PhoneData; locale: Loca
   });
   if (!markets.length) return null;
   const card = cardSlot(phone);
+  const size = (gb: number) => figureIn(locale, sizeLabel(gb));
   return (
     <div className="storage-guide">
       <p className="detail-label" id="storage">
@@ -32,8 +34,8 @@ export function StorageGuide({ phone, locale }: { phone: PhoneData; locale: Loca
               {ladder.steps.map((s) => (
                 <li key={s.to.gb}>
                   {t(locale, "{from} to {to}: {extra} more ({percent}%)", {
-                    from: sizeLabel(s.from.gb),
-                    to: sizeLabel(s.to.gb),
+                    from: size(s.from.gb),
+                    to: size(s.to.gb),
                     extra: money(s.extra, cur, locale),
                     percent: String(s.percent),
                   })}

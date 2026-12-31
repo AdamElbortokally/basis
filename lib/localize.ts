@@ -5,6 +5,7 @@
 // correction) has no translation until it is retranslated, so the page shows the new English rather
 // than a stale Arabic claim. scripts/check-i18n.ts checks every translation keeps the English numbers.
 import { PHONES_AR } from "../data/phones-ar/index.ts";
+import { ltrFigures } from "./bidi.ts";
 import type { Locale } from "./i18n.ts";
 import type { PhoneData } from "./types.ts";
 
@@ -49,15 +50,26 @@ export function phoneTexts(p: PhoneData): [string, string][] {
 
 const cache = new Map<string, PhoneData>();
 
-/** The phone with its text in the page's language. Sentences with no translation stay in English. */
-export function localizePhone(p: PhoneData, locale: Locale): PhoneData {
+/**
+ * The phone with its text in the page's language. Sentences with no translation stay in English.
+ * For web pages: figures in Arabic text carry invisible marks that keep them left to right (lib/bidi.ts).
+ * Files, search titles, share pictures and the advisor use localizePhonePlain.
+ */
+export const localizePhone = (p: PhoneData, locale: Locale) => localize(p, locale, true);
+export const localizePhonePlain = (p: PhoneData, locale: Locale) => localize(p, locale, false);
+
+function localize(p: PhoneData, locale: Locale, marks: boolean): PhoneData {
   if (locale === "en") return p;
   const ar = PHONES_AR[p.identity.slug];
   if (!ar) return p;
-  const key = `${locale}:${p.identity.slug}`;
+  const key = `${locale}:${marks}:${p.identity.slug}`;
   const hit = cache.get(key);
   if (hit) return hit;
-  const tr = <T extends string | undefined>(s: T): T => (s && ar[s] ? (ar[s] as T) : s);
+  const tr = <T extends string | undefined>(s: T): T => {
+    if (!s) return s;
+    const text = ar[s] ?? s;
+    return (marks ? ltrFigures(text) : text) as T;
+  };
   const out: PhoneData = {
     ...p,
     identity: { ...p.identity, displaySize: tr(p.identity.displaySize), weight: tr(p.identity.weight) },

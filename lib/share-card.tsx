@@ -13,9 +13,9 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import { compare } from "./compare.ts";
-import { msg, t, type Locale } from "./i18n.ts";
+import { msg, tPlain, type Locale } from "./i18n.ts";
 import { assessment, groupName } from "./labels.ts";
-import { localizePhone } from "./localize.ts";
+import { localizePhonePlain } from "./localize.ts";
 import { featuredPairs, getPhone, pairSlug } from "./phones.ts";
 import { bestForAreas } from "./area-answers.ts";
 import { scorePhone, type GroupScore } from "./scoring.ts";
@@ -123,7 +123,7 @@ function visual(word: string): string {
  * the punctuation between them) stay one run; <Line> lays the runs out right to left.
  */
 function runs(text: string): { text: string; kaf: boolean }[] {
-  const words = text.replace(/[\u200e\u200f\u061c]/g, "").split(/\s+/).filter(Boolean);
+  const words = text.replace(/[\u200e\u200f\u061c\u2066-\u2069]/g, "").split(/\s+/).filter(Boolean);
   const out: { text: string; kaf: boolean }[] = [];
   let ltr: string[] = [];
   const flush = () => {
@@ -190,13 +190,13 @@ function Frame({ locale, children, kicker }: { locale: Locale; children: ReactNo
         </div>
         <Line
           locale={locale}
-          text={ar ? (kicker ?? t(locale, SITE.tagline)) : (kicker ?? SITE.tagline).toUpperCase()}
+          text={ar ? (kicker ?? tPlain(locale, SITE.tagline)) : (kicker ?? SITE.tagline).toUpperCase()}
           style={{ color: C.green, fontSize: ar ? 24 : 17, fontWeight: 600, letterSpacing: ar ? 0 : 2.2 }}
         />
       </div>
       <div style={{ display: "flex", flexDirection: "column", flexGrow: 1 }}>{children}</div>
       <div style={{ display: "flex", flexDirection: row, justifyContent: "space-between", color: C.muted, fontSize: 17, borderTop: `1px solid ${C.line}`, paddingTop: 16 }}>
-        <Line locale={locale} text={t(locale, "Computed scores. Sources on every page.")} style={{ fontSize: ar ? 20 : 17 }} />
+        <Line locale={locale} text={tPlain(locale, "Computed scores. Sources on every page.")} style={{ fontSize: ar ? 20 : 17 }} />
         <div style={{ display: "flex", fontFamily: "Sans" }}>{host()}</div>
       </div>
     </div>
@@ -214,7 +214,7 @@ function render(node: ReactElement) {
 function AreaScore({ locale, g, best }: { locale: Locale; g: GroupScore; best: boolean }) {
   const ar = locale === "ar";
   const align = ar ? "flex-end" : "flex-start";
-  const label = g.score === null ? t(locale, "not scored yet") : g.provisional ? t(locale, "/10 · provisional") : t(locale, "/10 · computed");
+  const label = g.score === null ? tPlain(locale, "not scored yet") : g.provisional ? tPlain(locale, "/10 · provisional") : tPlain(locale, "/10 · computed");
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: align, width: 190 }}>
       <Line locale={locale} text={groupName(locale, g.id)} style={{ fontSize: ar ? 22 : 19, color: C.ink, fontWeight: best ? 600 : 400 }} />
@@ -233,7 +233,7 @@ function AreaScore({ locale, g, best }: { locale: Locale; g: GroupScore; best: b
 export function phoneCard(locale: Locale, slug: string) {
   const base = getPhone(slug);
   if (!base) throw new Error(`Share card: no phone "${slug}"`);
-  const p = localizePhone(base, locale);
+  const p = localizePhonePlain(base, locale);
   const s = scorePhone(base);
   const ar = locale === "ar";
   const align = ar ? "flex-end" : "flex-start";
@@ -264,11 +264,11 @@ export function phoneCard(locale: Locale, slug: string) {
         </div>
         <div style={{ display: "flex", flexDirection: "column", alignItems: ar ? "flex-start" : "flex-end", width: 300 }}>
           {s.overall === null ? (
-            <Line locale={locale} text={t(locale, "Pending")} style={{ fontFamily: ar ? "Arabic" : "Serif", fontWeight: 500, fontSize: ar ? 64 : 72, letterSpacing: ar ? 0 : -2, color: C.soft }} />
+            <Line locale={locale} text={tPlain(locale, "Pending")} style={{ fontFamily: ar ? "Arabic" : "Serif", fontWeight: 500, fontSize: ar ? 64 : 72, letterSpacing: ar ? 0 : -2, color: C.soft }} />
           ) : (
             <div style={{ display: "flex", fontFamily: "Serif", fontWeight: 500, fontSize: 124, lineHeight: 1, letterSpacing: -4, color: C.green }}>{s.overall.toFixed(1)}</div>
           )}
-          <Line locale={locale} text={t(locale, "Overall Basis read")} style={{ fontSize: ar ? 22 : 19, fontWeight: 600, marginTop: 4 }} />
+          <Line locale={locale} text={tPlain(locale, "Overall Basis read")} style={{ fontSize: ar ? 22 : 19, fontWeight: 600, marginTop: 4 }} />
           <Line
             locale={locale}
             text={assessment(locale, s.overall, s)}
@@ -326,10 +326,10 @@ export function vsCard(locale: Locale, pair: string) {
     </div>
   );
   return render(
-    <Frame locale={locale} kicker={t(locale, "Basis comparison")}>
+    <Frame locale={locale} kicker={tPlain(locale, "Basis comparison")}>
       <div style={{ display: "flex", flexDirection: row, justifyContent: "space-between", alignItems: "flex-end", marginTop: 30 }}>
         <Name p={a} side="start" />
-        <Line locale={locale} text={t(locale, "vs")} style={{ fontFamily: ar ? "Arabic" : "Serif", fontSize: 30, color: C.green, paddingBottom: 6 }} />
+        <Line locale={locale} text={tPlain(locale, "vs")} style={{ fontFamily: ar ? "Arabic" : "Serif", fontSize: 30, color: C.green, paddingBottom: 6 }} />
         <Name p={b} side="end" />
       </div>
       <div style={{ display: "flex", flexDirection: "column", marginTop: 20 }}>
@@ -346,7 +346,7 @@ export function vsCard(locale: Locale, pair: string) {
       </div>
       <Line
         locale={locale}
-        text={t(locale, "Highlighted: the clear winner in that area. — means not enough evidence yet.")}
+        text={tPlain(locale, "Highlighted: the clear winner in that area. — means not enough evidence yet.")}
         style={{ fontSize: ar ? 17 : 15, color: C.muted, marginTop: ar ? 4 : 8, marginBottom: ar ? 2 : 14, justifyContent: "center" }}
       />
     </Frame>,
@@ -356,12 +356,12 @@ export function vsCard(locale: Locale, pair: string) {
 /** The card for every other page: name, tagline and what Basis does. */
 export function siteCard(locale: Locale) {
   const ar = locale === "ar";
-  const chain = [msg("Specification"), msg("Hardware"), msg("Capability"), msg("Real-world benefit")].map((x) => t(locale, x));
+  const chain = [msg("Specification"), msg("Hardware"), msg("Capability"), msg("Real-world benefit")].map((x) => tPlain(locale, x));
   return render(
     <Frame locale={locale}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: ar ? "flex-end" : "flex-start", justifyContent: "center", flexGrow: 1 }}>
         {ar ? (
-          <Line locale={locale} text={t(locale, SITE.tagline)} style={{ fontSize: 104, fontWeight: 600, lineHeight: 1.15 }} />
+          <Line locale={locale} text={tPlain(locale, SITE.tagline)} style={{ fontSize: 104, fontWeight: 600, lineHeight: 1.15 }} />
         ) : (
           <div style={{ display: "flex", flexDirection: "column", fontFamily: "Serif", fontWeight: 500, fontSize: 116, lineHeight: 0.98, letterSpacing: -4.5 }}>
             <span>Technology,</span>
@@ -370,7 +370,7 @@ export function siteCard(locale: Locale) {
         )}
         <Line
           locale={locale}
-          text={t(locale, "What phone specs actually change — with every score’s sources shown.")}
+          text={tPlain(locale, "What phone specs actually change — with every score’s sources shown.")}
           style={{ fontSize: 32, color: C.muted, marginTop: 26, maxWidth: 940 }}
         />
         <Line

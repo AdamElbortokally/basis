@@ -407,7 +407,7 @@ const phone: PhoneData = {
       limitations: "3,345 multi-core is low for the price; 6GB RAM and 128GB in the base model, with no microSD.",
     },
     battery: {
-      summary: "Solid endurance and 45W wired charging, but no wireless charging.",
+      summary: "13:49h in GSMArena's battery test and 45W wired charging, but no wireless charging.",
       chain: {
         spec: "5,000mAh typical, 45W wired, no wireless",
         hardware: "Large cell with an efficient 4nm chip",

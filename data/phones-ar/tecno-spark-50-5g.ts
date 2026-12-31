@@ -216,8 +216,8 @@ export const text: PhoneTextAr = {
     "يوم كامل أو أكثر لمعظم المستخدمين",
   "Fewer charging stops":
     "توقفات شحن أقل",
-  "People who want long battery life on a budget":
-    "من يريدون عمر بطارية طويلًا بميزانية محدودة",
+  "People who want a big battery on a budget":
+    "من يريدون بطارية كبيرة بميزانية محدودة",
   "All-day use":
     "استخدام طوال اليوم",
   "Quick top-ups at 45W":

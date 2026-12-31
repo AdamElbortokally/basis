@@ -12,7 +12,7 @@
 // Serve a build first, e.g. `npx --yes serve out -l 4173` (pick a free port), or point --base at the live site.
 // Exit code is 1 when any page does not load, overflows, logs an error or a request fails (4xx/5xx), else 0.
 import { spawn } from "node:child_process";
-import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -37,7 +37,18 @@ if (shotsDir) mkdirSync(shotsDir, { recursive: true });
 
 const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const port = 9300 + Math.floor(Math.random() * 600);
-const proc = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "basis-qa-"))}`, "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+const profile = mkdtempSync(join(tmpdir(), "basis-qa-"));
+const proc = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
+// However this ends, crash included, close Chrome and delete its profile (tens of MB a run). Chrome needs a moment to let go of its files.
+process.on("exit", () => {
+  proc.kill();
+  try {
+    rmSync(profile, { recursive: true, force: true, maxRetries: 20, retryDelay: 250 });
+  } catch (e) {
+    console.error(`Could not delete ${profile}: ${e.message}`);
+  }
+});
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(130));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function json(path) {
   for (let i = 0; i < 75; i++) {
@@ -121,10 +132,9 @@ for (const path of paths) {
     }
     if (shotsDir) {
       const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: w, height: Math.min(probe.h, maxHeight), scale: 1 } });
-      writeFileSync(join(shotsDir, `${path.replace(/\/+/g, "_").replace(/^_|_$/g, "") || "home"}-${w}-${theme}.png`), Buffer.from(shot.data, "base64"));
+      writeFileSync(join(shotsDir, `${path.replace(/[/\\?*:"<>|&=]+/g, "_").replace(/^_|_$/g, "") || "home"}-${w}-${theme}.png`), Buffer.from(shot.data, "base64"));
     }
   }
 }
 ws.close();
-proc.kill();
 process.exit(failures ? 1 : 0);

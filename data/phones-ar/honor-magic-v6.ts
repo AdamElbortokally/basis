@@ -242,8 +242,8 @@ export const text: PhoneTextAr = {
     "أكثر الهاتف القابل للطي كبير الشاشة إحساسًا بالنحافة، مع بطارية قياسية لهاتف قابل للطي و7 سنوات من التحديثات.",
   "Big-screen productivity":
     "إنتاجية بشاشة كبيرة",
-  "Long battery life in a foldable":
-    "عمر بطارية طويل في هاتف قابل للطي",
+  "A foldable that lasts about as long as an ordinary phone":
+    "هاتف قابل للطي يصمد تقريبًا مثل الهاتف العادي",
   "Long-term owners":
     "المالكون الدائمون",
   "You game for hours at max settings":

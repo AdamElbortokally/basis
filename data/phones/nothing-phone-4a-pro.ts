@@ -349,7 +349,7 @@ const phone: PhoneData = {
       limitations: "Only 3 years of OS updates, 128GB base storage and a modest CPU (Geekbench 6 multi-core 4,170).",
     },
     battery: {
-      summary: "Good measured endurance and the fastest wired charging of the mid-range phones on Basis.",
+      summary: "15:16h in GSMArena's battery test, with 50W wired charging.",
       chain: {
         spec: "5,080mAh, 50W wired",
         hardware: "Efficient 4nm Snapdragon 7 Gen 4",

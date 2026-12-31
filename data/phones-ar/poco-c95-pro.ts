@@ -210,10 +210,10 @@ export const text: PhoneTextAr = {
     "7,500mAh، ‏45W",
   "Large Si/C cell in a 232g body":
     "خلية Si/C كبيرة في جسم بوزن 232g",
-  "7,500mAh suggests long battery life; no independent endurance test confirmed":
-    "تُشير سعة 7,500mAh إلى عمر بطارية طويل؛ ولا اختبار تحمّل مستقل مؤكد",
-  "Very long battery life":
-    "عمر بطارية طويل جدًا",
+  "A large 7,500mAh battery; no independent endurance test confirmed":
+    "بطارية كبيرة بسعة 7,500mAh؛ ولا يوجد اختبار صمود مستقل مؤكد",
+  "A big battery, not yet tested independently":
+    "بطارية كبيرة لم تُختبر بشكل مستقل بعد",
   "Heavy battery users":
     "المستخدمون الكثيفون للبطارية",
   "A full day or more of messaging and video":

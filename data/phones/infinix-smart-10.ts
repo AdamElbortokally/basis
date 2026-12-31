@@ -391,7 +391,7 @@ const phone: PhoneData = {
     "No independent camera, video or endurance tests found.",
   ],
   verdict: {
-    headline: "A durable, long-battery entry phone with IP64 and a 120Hz screen for under ₹7,000.",
+    headline: "A durable entry phone with IP64 and a 120Hz screen for under ₹7,000.",
     bestFor: ["First-time smartphone users", "Students on a strict budget", "Seniors who want simple reliability"],
     avoidIf: ["You take photos seriously", "You play 3D games", "You want a sharp high-resolution screen"],
     reasonToBuy: "IP64, 5,000mAh battery, microSD to 2TB and TÜV-certified longevity at entry prices.",

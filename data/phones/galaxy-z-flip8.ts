@@ -408,7 +408,7 @@ const phone: PhoneData = {
       limitations: "Only IP48 dust protection.",
     },
     battery: {
-      summary: "Great battery life for a flip phone, but slow charging.",
+      summary: "14:14h in GSMArena's battery test, with slow charging.",
       chain: {
         spec: "4,300mAh dual battery, 25W wired, 15W wireless",
         hardware: "Efficient Exynos 2600",
@@ -422,7 +422,6 @@ const phone: PhoneData = {
   },
   strengths: [
     "Folds to a compact square; light at 180g.",
-    "Great battery life for a flip phone: GSMArena Active Use Score 14:14h.",
     "Seven years of OS and security updates.",
     "4K at 60fps and rear-camera selfies via the cover screen.",
     "15W wireless charging and Wireless PowerShare.",
@@ -435,7 +434,7 @@ const phone: PhoneData = {
     "Barely any major upgrades over the Z Flip7 (GSMArena).",
   ],
   verdict: {
-    headline: "A compact, long-supported flip phone with great battery life for its size — not a gaming phone.",
+    headline: "A compact, long-supported flip phone with modest battery life — not a gaming phone.",
     bestFor: ["People who want a phone that folds small", "Social and selfie photography", "Keeping a phone for years"],
     avoidIf: ["You play demanding games", "You want a zoom camera", "You want fast charging"],
     reasonToBuy: "A full-size screen that folds in half, seven years of updates and 14:14h measured endurance.",

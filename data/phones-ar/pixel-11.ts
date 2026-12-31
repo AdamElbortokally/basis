@@ -236,8 +236,8 @@ export const text: PhoneTextAr = {
     "واسعة جدًا 13MP على مستشعر صغير مقاس 1/3.1 بوصة.",
   "Modest graphics performance that drops to about two-thirds under sustained load.":
     "أداء رسوميات متواضع ينخفض إلى نحو الثلثين تحت الحمل المستمر.",
-  "Google's compact Pixel with a 5× telephoto and seven years of updates; its tests show strong battery life but modest graphics performance.":
-    "هاتف Pixel الصغير من Google بعدسة تقريب 5× وسبع سنوات من التحديثات؛ وتُظهر اختباراته عمر بطارية قويًا لكن أداء رسوميات متواضعًا.",
+  "Google's compact Pixel with a 5× telephoto and seven years of updates; its tests show average battery life and modest graphics performance.":
+    "هاتف Pixel الصغير من Google بعدسة تقريب 5× وسبع سنوات من التحديثات؛ وتُظهر اختباراته عمر بطارية متوسطًا وأداء رسوميات متواضعًا.",
   "People who want zoom in a compact phone":
     "من يريدون التقريب في هاتف صغير",
   "Buyers who keep phones for many years":

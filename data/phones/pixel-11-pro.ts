@@ -424,7 +424,7 @@ const phone: PhoneData = {
     "Base RAM is 12GB, down from 16GB on the Pixel 10 Pro, and the price rose $100.",
   ],
   verdict: {
-    headline: "A compact Pixel that finally lasts all day, but still lags on graphics performance.",
+    headline: "A compact Pixel with average battery life that still lags on graphics performance.",
     bestFor: ["People who want a smaller phone with a real 5x zoom", "Long-term owners", "Magnetic wireless charging users"],
     avoidIf: ["You play demanding 3D games", "You need a physical SIM in the US", "You shoot log or RAW video"],
     reasonToBuy: "Much better measured battery life than its predecessor, a strong camera layout and seven years of updates.",

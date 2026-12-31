@@ -252,8 +252,8 @@ export const text: PhoneTextAr = {
     "هاتف POCO اقتصادي يقدّم البطارية أولًا بشاشة ساطعة ومتين — لكن بكاميرات أساسية وبدون فيديو 4K.",
   "Budget buyers":
     "المشترون بميزانية محدودة",
-  "People who want long battery life":
-    "من يريدون عمر بطارية طويل",
+  "People who want a big battery":
+    "من يريدون بطارية كبيرة",
   "Light users":
     "المستخدمون الخفيفون",
   "You want an ultra-wide camera":

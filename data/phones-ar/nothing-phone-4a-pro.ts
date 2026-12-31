@@ -212,8 +212,8 @@ export const text: PhoneTextAr = {
     "قراءة المستندات الطويلة في الخارج",
   "Split-screen chat and browsing":
     "الدردشة والتصفح بتقسيم الشاشة",
-  "Good measured endurance and the fastest wired charging of the mid-range phones on Basis.":
-    "صمود مقيس جيد وأسرع شحن سلكي بين الهواتف المتوسطة في Basis.",
+  "15:16h in GSMArena's battery test, with 50W wired charging.":
+    "15:16 ساعة في اختبار البطارية من GSMArena، مع شحن سلكي 50W.",
   "No wireless charging listed.":
     "لا يوجد شحن لاسلكي مذكور.",
   "5,080mAh, 50W wired":

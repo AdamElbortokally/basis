@@ -411,7 +411,7 @@ const phone: PhoneData = {
       limitations: "6GB RAM in the base model, a microSD card takes the second SIM slot, and Xiaomi publishes no OS upgrade count.",
     },
     battery: {
-      summary: "Excellent endurance for its size, with average charging.",
+      summary: "14:12h in GSMArena's battery test, with average charging.",
       chain: {
         spec: "5,520mAh, 45W",
         hardware: "Efficient 4nm chip in a 178g body",
@@ -425,7 +425,6 @@ const phone: PhoneData = {
   },
   strengths: [
     "Light and slim: 178g and 7.35mm.",
-    "Good endurance: GSMArena Active Use Score 14:12h.",
     "108MP 1/1.67-inch main camera, very good day and night (GSMArena).",
     "Never throttles (99.4% GPU stability).",
     "microSD up to 1TB.",
@@ -441,7 +440,7 @@ const phone: PhoneData = {
     headline: "A light, efficient budget Redmi with a good main camera — basic everywhere else.",
     bestFor: ["Budget buyers", "People who want a light phone", "Main-camera photos"],
     avoidIf: ["You play 3D games", "You need eSIM", "You shoot handheld 4K video"],
-    reasonToBuy: "A good main camera, long battery life and microSD in a 178g phone.",
+    reasonToBuy: "A good main camera and microSD in a 178g phone.",
     reasonNotTo: "The Redmi Note 15 Pro 5G adds a 1/1.4-inch camera, eSIM, IP69K and a charger in the box.",
     overlookedAdvantage: "It is one of the lightest phones on Basis with a battery over 5,500mAh.",
     overlookedWeakness: "Adding a microSD card means giving up the second SIM.",

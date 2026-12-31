@@ -353,8 +353,8 @@ const phone: PhoneData = {
       chain: {
         spec: "7,000mAh, 33W",
         hardware: "Large Si/C cell in a 217g body",
-        capability: "7,000mAh suggests long battery life; no independent endurance test confirmed",
-        benefit: "Very long battery life",
+        capability: "A large 7,000mAh battery; no independent endurance test confirmed",
+        benefit: "A big battery, not yet tested independently",
         bestFor: "Heavy battery users",
       },
       scenarios: ["A full day or more of messaging and video", "Charging other devices by cable at up to 18W"],

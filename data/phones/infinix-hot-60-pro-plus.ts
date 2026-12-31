@@ -398,10 +398,10 @@ const phone: PhoneData = {
         hardware: "Large cell in a 155g body",
         capability: "Around a full day of mixed use",
         benefit: "All-day battery in a very light phone",
-        bestFor: "People who want light weight and long battery",
+        bestFor: "People who want a light phone with quick charging",
       },
       scenarios: ["A workday of messaging, video and browsing", "Overnight charging"],
-      limitations: "No wireless charging, and endurance is not GSMArena-tested.",
+      limitations: "No wireless charging, and only 11:11h in GSMArena's battery test.",
     },
   },
   strengths: [

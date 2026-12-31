@@ -418,7 +418,7 @@ const phone: PhoneData = {
       limitations: "Heavy at 218g.",
     },
     battery: {
-      summary: "Solid all-day endurance with 45W charging.",
+      summary: "14:49h in GSMArena's battery test, with 45W charging.",
       chain: {
         spec: "5,000mAh, 45W wired, Fast Wireless Charging 2.0",
         hardware: "Efficient 3nm chip",

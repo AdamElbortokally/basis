@@ -208,8 +208,8 @@ export const text: PhoneTextAr = {
     "الرسائل والتصفح",
   "Storing media on a microSD card":
     "تخزين الوسائط على بطاقة microSD",
-  "Excellent endurance for its size, with average charging.":
-    "صمود ممتاز بالنسبة إلى حجمه، مع شحن متوسط.",
+  "14:12h in GSMArena's battery test, with average charging.":
+    "14:12 ساعة في اختبار البطارية من GSMArena، مع شحن متوسط.",
   "No charger in the box and no wireless charging listed.":
     "لا يوجد شاحن في العلبة ولا شحن لاسلكي مذكور.",
   "5,520mAh, 45W":
@@ -228,8 +228,6 @@ export const text: PhoneTextAr = {
     "الشحن طوال الليل",
   "Light and slim: 178g and 7.35mm.":
     "خفيف ونحيف: 178 غ و7.35mm.",
-  "Good endurance: GSMArena Active Use Score 14:12h.":
-    "صمود جيد: نقاط استخدام فعلي 14:12 ساعة في GSMArena.",
   "108MP 1/1.67-inch main camera, very good day and night (GSMArena).":
     "كاميرا رئيسية 108MP مقاس 1/1.67 بوصة، جيدة جدًا نهارًا وليلًا (GSMArena).",
   "Never throttles (99.4% GPU stability).":
@@ -260,8 +258,8 @@ export const text: PhoneTextAr = {
     "تحتاج إلى eSIM",
   "You shoot handheld 4K video":
     "تصوّر فيديو 4K باليد",
-  "A good main camera, long battery life and microSD in a 178g phone.":
-    "كاميرا رئيسية جيدة، وعمر بطارية طويل، وmicroSD في هاتف بوزن 178 غ.",
+  "A good main camera and microSD in a 178g phone.":
+    "كاميرا رئيسية جيدة وmicroSD في هاتف بوزن 178 غ.",
   "The Redmi Note 15 Pro 5G adds a 1/1.4-inch camera, eSIM, IP69K and a charger in the box.":
     "يضيف Redmi Note 15 Pro 5G كاميرا مقاس 1/1.4 بوصة وeSIM وIP69K وشاحنًا في العلبة.",
   "It is one of the lightest phones on Basis with a battery over 5,500mAh.":

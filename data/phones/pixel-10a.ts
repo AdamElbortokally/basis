@@ -413,7 +413,7 @@ const phone: PhoneData = {
       limitations: "4,545 in Geekbench 6 multi-core is modest, and 8GB RAM with 128GB base storage leaves less headroom over time.",
     },
     battery: {
-      summary: "Strong measured endurance for its size; charging is ordinary.",
+      summary: "15:13h in GSMArena's battery test; charging is ordinary.",
       chain: {
         spec: "5,100 mAh typical, 50% in about 30 minutes",
         hardware: "Large battery for a 6.3-inch phone, efficient 1080p panel",
@@ -439,7 +439,7 @@ const phone: PhoneData = {
   ],
   verdict: {
     headline: "A long-supported, long-lasting mid-ranger whose camera and chip are ordinary for the money.",
-    bestFor: ["Buyers who keep phones five years or more", "People who want a compact phone with strong battery life", "Everyday photos at 1x"],
+    bestFor: ["Buyers who keep phones five years or more", "People who want a compact phone with long software support", "Everyday photos at 1x"],
     avoidIf: ["You zoom a lot", "You play demanding 3D games", "You want fast charging"],
     reasonToBuy: "Seven years of updates, IP68 and 15+ hours of measured active use at $499.",
     reasonNotTo: "Benchmarks and camera scores are low, and Google largely carried over the Pixel 9a's hardware.",

@@ -396,7 +396,7 @@ const phone: PhoneData = {
         "Interiors and landscapes with the 48MP ultra-wide",
         "Stage or sports shots using the 8× crop in good light",
       ],
-      limitations: "DXOMARK scored it 168 overall but only 141 for tele zoom, so long-range shots are its weaker area. Apple does not publish the main sensor size, so Basis cannot score it.",
+      limitations: "DXOMARK scored it 168 overall but only 141 for tele zoom, so long-range shots are its weaker area. Apple does not publish the main sensor size; Basis uses the size named in GSMArena's review.",
     },
     video: {
       summary: "One of the most capable video phones on paper and in testing, with 4K 120 fps, Log and ProRes RAW.",
@@ -447,13 +447,13 @@ const phone: PhoneData = {
       limitations: "The 6.3-inch screen is smaller than Pro Max-class phones. Apple does not publish RAM or a written number of update years for this model, so Basis leaves both pending.",
     },
     battery: {
-      summary: "Solid tested endurance and 25W wireless charging, but no charger in the box and no published capacity.",
+      summary: "Average tested endurance and 25W wireless charging, but no charger in the box and no published capacity.",
       chain: {
         spec: "Apple claims up to 33 hours video playback; 25W MagSafe/Qi2",
         hardware: "Battery capacity not published; eSIM-only models have a larger battery per Apple",
         capability: "15h 23m in GSMArena's Active Use Score (nano-SIM unit)",
         benefit: "A full day of mixed use for most people, with fast top-ups",
-        bestFor: "Users who want reliable all-day battery in a compact phone",
+        bestFor: "Users who want fast wireless charging in a compact phone",
       },
       scenarios: [
         "A full workday of messaging, browsing and photos",

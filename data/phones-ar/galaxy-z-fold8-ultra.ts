@@ -206,8 +206,8 @@ export const text: PhoneTextAr = {
     "تطبيقان جنبًا إلى جنب",
   "Reading documents and editing spreadsheets":
     "قراءة المستندات وتحرير جداول البيانات",
-  "Good endurance for a foldable, with 45W wired and 20W wireless charging.":
-    "قدرة تحمّل جيدة لهاتف قابل للطي، مع شحن سلكي 45W ولاسلكي 20W.",
+  "13:06h in GSMArena's battery test, with 45W wired and 20W wireless charging.":
+    "13:06 ساعة في اختبار البطارية من GSMArena، مع شحن سلكي 45W ولاسلكي 20W.",
   "The charger is sold separately.":
     "الشاحن يُباع منفصلًا.",
   "5,000mAh dual battery, 45W wired, 20W wireless":
@@ -228,8 +228,6 @@ export const text: PhoneTextAr = {
     "كاميرات رئيسية 200MP وفائقة الاتساع 50MP وتقريب 3×.",
   "Flagship speed: Geekbench 6 multi-core 11,124; Wild Life Extreme 6,772.":
     "سرعة الهواتف الرائدة: Geekbench 6 متعدد النوى 11,124؛ وWild Life Extreme ‏6,772.",
-  "Good endurance for a foldable: GSMArena Active Use Score 13:06h.":
-    "قدرة تحمّل جيدة لهاتف قابل للطي: درجة الاستخدام النشط في GSMArena ‏13:06h.",
   "45W wired and 20W wireless charging; up to 7 OS upgrades.":
     "شحن سلكي 45W ولاسلكي 20W؛ وحتى 7 ترقيات للنظام.",
   "Very expensive: from $2,099.99.":

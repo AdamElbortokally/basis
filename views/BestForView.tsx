@@ -1,5 +1,7 @@
+import { figureIn } from "../lib/bidi.ts";
 import { notFound } from "next/navigation";
 import { Badge } from "../components/Evidence.tsx";
+import { JsonLd } from "../components/JsonLd.tsx";
 import { Price } from "../components/Price.tsx";
 import { MARGIN, withinMargin } from "../lib/compare.ts";
 import {
@@ -22,7 +24,7 @@ import { compareUrl, featuredPairs, formatDate, fullName, pairSlug } from "../li
 import { MARKETS, localPrices, money, rateFor, tierLabel, type Market } from "../lib/prices.ts";
 import { rich } from "../lib/rich.tsx";
 import { GROUPS } from "../lib/rubrics.ts";
-import { MIN_COVERAGE } from "../lib/scoring.ts";
+import { MIN_COVERAGE, RANK_FULL_TRUST } from "../lib/scoring.ts";
 import { SITE } from "../lib/site.ts";
 
 export const bestForAreaParams = () => BEST_AREAS.map((a) => ({ area: a.slug }));
@@ -90,6 +92,11 @@ function Entry({ row, i, prev, page, locale }: { row: RankedRow; i: number; prev
         {limitation ? (
           <p className="bf-note">
             <b>{T("Trade-off")}</b> {limitation}
+          </p>
+        ) : null}
+        {row.adjusted.toFixed(1) !== row.score.toFixed(1) ? (
+          <p className="bf-note">
+            <b>{T("Ranked as {n}", { n: row.adjusted.toFixed(1) })}</b> {T("The score is {s}, but only {c}% of its evidence is in.", { s: row.score.toFixed(1), c: String(row.group.coverage) })}
           </p>
         ) : null}
         {pending.length ? (
@@ -177,7 +184,7 @@ export function BestForView({ locale, areaSlug, tierId }: { locale: Locale; area
   return (
     <>
       {jsonLd.map((j, i) => (
-        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j) }} />
+        <JsonLd key={i} data={j} />
       ))}
       <section className="page-head section-shell">
         <p className="eyebrow">
@@ -193,11 +200,12 @@ export function BestForView({ locale, areaSlug, tierId }: { locale: Locale; area
         <p className="lede">
           {rich(
             locale,
-            "Ranked by each phone's Basis {area} score: a weighted average of {factors}, computed from sourced evidence on the full-market scale, never typed by hand. Only phones with at least {min}% of that evidence are ranked, and scores within {m} points are called a tie. A score resting on fewer than 3 evidenced factors says so, is ranked as if pulled towards the typical phone, and cannot take first place. {how}",
+            "Ranked by each phone's Basis {area} score: a weighted average of {factors}, computed from sourced evidence on the full-market scale, never typed by hand. Only phones with at least {min}% of that evidence are ranked, and scores within {m} points are called a tie. A score with less than {full}% of its evidence in, or resting on fewer than 3 evidenced factors, is ranked as if pulled towards the typical phone, and the phone says so. One resting on fewer than 3 cannot take first place. {how}",
             {
               area: groupLabel,
               factors: group.factors.map((f) => factorName(locale, f.key)).join(sep),
               min: String(MIN_COVERAGE),
+              full: String(RANK_FULL_TRUST),
               m: String(MARGIN),
               how: (
                 <a className="text-link" href={href(locale, "/methodology/")}>
@@ -218,7 +226,7 @@ export function BestForView({ locale, areaSlug, tierId }: { locale: Locale; area
             {T(
               "Price ranges follow US launch prices. For a rough idea only, at the {asOf} exchange rate this range is {egp}, or {sar}. That is a currency conversion, not a local price: shop prices in Egypt and Saudi Arabia differ, so use the official store prices below where Basis has them.",
               {
-                asOf: rateFor("EGP")!.asOf,
+                asOf: figureIn(locale, rateFor("EGP")!.asOf),
                 egp: tierLabel(tier, "EGP", locale),
                 sar: tierLabel(tier, "SAR", locale),
               },

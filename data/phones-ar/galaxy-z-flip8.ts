@@ -196,8 +196,8 @@ export const text: PhoneTextAr = {
     "تفقد الرسائل على الشاشة الخارجية",
   "Fitting the phone into a small bag or pocket":
     "وضع الهاتف في حقيبة أو جيب صغير",
-  "Great battery life for a flip phone, but slow charging.":
-    "عمر بطارية رائع لهاتف قابل للطي عموديًا، لكن الشحن بطيء.",
+  "14:14h in GSMArena's battery test, with slow charging.":
+    "14:14 ساعة في اختبار البطارية من GSMArena، مع شحن بطيء.",
   "25W wired charging is slow.":
     "الشحن السلكي 25W بطيء.",
   "4,300mAh dual battery, 25W wired, 15W wireless":
@@ -216,8 +216,6 @@ export const text: PhoneTextAr = {
     "شحنات لاسلكية",
   "Folds to a compact square; light at 180g.":
     "ينطوي إلى مربع صغير؛ وخفيف بوزن 180 غ.",
-  "Great battery life for a flip phone: GSMArena Active Use Score 14:14h.":
-    "عمر بطارية رائع لهاتف قابل للطي عموديًا: نقاط استخدام فعلي 14:14 ساعة في GSMArena.",
   "Seven years of OS and security updates.":
     "سبع سنوات من تحديثات النظام والأمان.",
   "4K at 60fps and rear-camera selfies via the cover screen.":
@@ -232,8 +230,8 @@ export const text: PhoneTextAr = {
     "شحن بطيء 25W: ‏79 دقيقة حتى الامتلاء.",
   "Barely any major upgrades over the Z Flip7 (GSMArena).":
     "بالكاد توجد ترقيات رئيسية عن Z Flip7 ‏(GSMArena).",
-  "A compact, long-supported flip phone with great battery life for its size — not a gaming phone.":
-    "هاتف صغير قابل للطي عموديًا بدعم طويل وعمر بطارية رائع بالنسبة إلى حجمه — وليس هاتف ألعاب.",
+  "A compact, long-supported flip phone with modest battery life — not a gaming phone.":
+    "هاتف صغير قابل للطي عموديًا بدعم طويل وعمر بطارية متواضع — وليس هاتف ألعاب.",
   "People who want a phone that folds small":
     "من يريدون هاتفًا ينطوي إلى حجم صغير",
   "Social and selfie photography":

@@ -87,8 +87,8 @@ export const PRICE_SOURCES: PriceSource[] = [
   ...oppoEgypt("oppo-find-x10-pro-max-5g", "oppo-find-x10-pro-max", "OPPO Find X10 Pro Max"),
   // Honor sells online in Saudi Arabia but not in Egypt.
   ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-magic9-pro-max/buy/", [["honor-magic9-pro-max", "HONOR Magic9 Pro Max"]]),
-  // Honor X9e Pro (Saudi store, opened 2026-12-29) is not tracked: the store names its versions "24GB*+256GB" and
-  // "28GB*+256GB", counting 16GB of virtual memory, so the reader finds no true memory size and gives no price.
+  // The X9e Pro's store names count virtual memory ("24GB*+256GB"); the page's footnote gives the real 8GB (honorVariant).
+  ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-x9e-pro/buy/", [["honor-x9e-pro", "HONOR X9e Pro"]]),
   ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-600-pro/buy/", [["honor-600-pro", "HONOR 600 Pro"]]),
   ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-600/buy/", [["honor-600", "HONOR 600"]]),
   ...SA("OPPO", "https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991", [["oppo-reno16", "Reno16 5G"]]),

@@ -7,6 +7,7 @@
 // is for ("for my mom"), size/weight wishes, brands, and budgets in USD, EGP or SAR.
 // The output only sets the matcher's inputs; ranking still uses the published formula.
 
+import { withoutMarks } from "./bidi.ts";
 import { msg, t, type Locale } from "./i18n.ts";
 import type { MatchFilters, Selection } from "./matcher.ts";
 import { rateFor } from "./prices.ts";
@@ -286,7 +287,7 @@ const q = (locale: Locale, w: string) => (locale === "ar" ? `«${w}»` : `“${w
 
 export function understand(input: string, locale: Locale = "en"): Understood {
   const T = (en: string, vars?: Record<string, string | number>) => t(locale, en, vars);
-  const text = input.trim().slice(0, 500);
+  const text = withoutMarks(input).trim().slice(0, 500);
   const selection: Selection = {};
   const filters: MatchFilters = {};
   const triggers: Understood["triggers"] = {};

@@ -280,6 +280,22 @@ tr.excluded td{color:var(--muted)}
 .region-grid dt{font-size:12px;text-transform:none;letter-spacing:0;color:var(--green);margin-top:10px;font-weight:600}
 .region-grid dd{margin:2px 0 0;font-size:13px}
 .spec-table th:first-child{width:22%}
+.spec-part+.spec-part{margin-top:10px}
+.spec-part small{margin:0 0 2px}
+/* Two phones on a phone screen: the fact's name on its own line, both phones side by side under it, their names kept in view.
+   The roles in ComparisonView keep it a table for screen readers once display changes. */
+@media (max-width:760px){
+  .pair-table{overflow:visible}
+  .pair-table table{display:block;min-width:0}
+  .pair-table thead,.pair-table tbody{display:block}
+  .pair-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;border-bottom:1px solid var(--line);padding:12px 0}
+  .pair-table th,.pair-table td{border:0;padding:0}
+  .pair-table .badge{margin-inline-start:0;white-space:normal}
+  .pair-table thead{position:sticky;top:60px;z-index:4;background:var(--paper)}
+  .pair-table th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .pair-table td:first-child{grid-column:1/-1;margin-bottom:6px;font-weight:600}
+  .pair-table td:first-child small{display:inline-block;margin:0;margin-inline-start:8px;font-weight:400} /* inline would join the last Arabic letter to this word */
+}
 .spec-group td{background:var(--panel);font-size:12px;letter-spacing:0;text-transform:none;color:var(--green);font-weight:600}
 .extra-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .extra-groups article{border-top:1px solid var(--line);padding-top:16px}

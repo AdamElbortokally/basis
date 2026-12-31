@@ -190,8 +190,8 @@ export const text: PhoneTextAr = {
     "$1,099 (256GB)",
   "A strong, well-tested camera phone with three 48MP rear cameras and a true 4× telephoto.":
     "هاتف تصوير قوي ومختبر جيدًا بثلاث كاميرات خلفية بدقة 48MP وعدسة تقريب 4× حقيقية.",
-  "DXOMARK scored it 168 overall but only 141 for tele zoom, so long-range shots are its weaker area. Apple does not publish the main sensor size, so Basis cannot score it.":
-    "منحه DXOMARK ‏168 إجمالًا لكن 141 فقط للتقريب، لذا اللقطات البعيدة هي جانبه الأضعف. ولا تنشر Apple حجم المستشعر الرئيسي، لذا لا يستطيع Basis احتسابه.",
+  "DXOMARK scored it 168 overall but only 141 for tele zoom, so long-range shots are its weaker area. Apple does not publish the main sensor size; Basis uses the size named in GSMArena's review.":
+    "منحه DXOMARK ‏168 إجمالًا لكن 141 فقط للتقريب، لذا اللقطات البعيدة هي جانبه الأضعف. ولا تنشر Apple حجم المستشعر الرئيسي؛ ويستخدم Basis الحجم المذكور في مراجعة GSMArena.",
   "48MP main, 48MP ultra-wide and 48MP 4× (100mm) telephoto":
     "رئيسية 48MP، وواسعة جدًا 48MP، وتقريب 48MP بمعامل 4× ‏(100mm)",
   "Three high-resolution rear cameras; the telephoto uses a tetraprism with 3D sensor-shift stabilization":
@@ -268,8 +268,8 @@ export const text: PhoneTextAr = {
     "تصدير مقاطع الفيديو دون انتظار طويل",
   "Driving an external display over USB-C (DisplayPort)":
     "تشغيل شاشة خارجية عبر USB-C ‏(DisplayPort)",
-  "Solid tested endurance and 25W wireless charging, but no charger in the box and no published capacity.":
-    "صمود مختبر متين وشحن لاسلكي 25W، لكن دون شاحن في العلبة ودون سعة منشورة.",
+  "Average tested endurance and 25W wireless charging, but no charger in the box and no published capacity.":
+    "صمود متوسط في الاختبار وشحن لاسلكي 25W، لكن دون شاحن في العلبة ودون سعة منشورة.",
   "No charger is included. Apple publishes no mAh or peak wired wattage; GSMArena measured about 35W peak with third-party chargers. eSIM-only models were not separately tested.":
     "لا يوجد شاحن مرفق. ولا تنشر Apple سعة mAh ولا أقصى قدرة للشحن السلكي؛ وقاس GSMArena ذروة نحو 35W بشواحن طرف ثالث. ولم تُختبر طرازات eSIM فقط بشكل منفصل.",
   "Apple claims up to 33 hours video playback; 25W MagSafe/Qi2":
@@ -280,8 +280,8 @@ export const text: PhoneTextAr = {
     "15 ساعة و23 دقيقة في نقاط الاستخدام الفعلي لدى GSMArena (وحدة nano-SIM)",
   "A full day of mixed use for most people, with fast top-ups":
     "يوم كامل من الاستخدام المتنوع لمعظم الناس، مع شحنات سريعة",
-  "Users who want reliable all-day battery in a compact phone":
-    "المستخدمون الذين يريدون بطارية يُعتمد عليها طوال اليوم في هاتف صغير",
+  "Users who want fast wireless charging in a compact phone":
+    "المستخدمون الذين يريدون شحنًا لاسلكيًا سريعًا في هاتف صغير",
   "A full workday of messaging, browsing and photos":
     "يوم عمل كامل من الرسائل والتصفح والصور",
   "Quick wired top-ups with a 40W-or-higher adapter":

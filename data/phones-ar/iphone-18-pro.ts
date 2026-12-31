@@ -152,8 +152,8 @@ export const text: PhoneTextAr = {
     "$1,199 (256GB)",
   "The highest independent camera score on Basis, with a variable-aperture main camera and a 4x tetraprism telephoto.":
     "أعلى نتيجة كاميرا مستقلة في Basis، مع كاميرا رئيسية بفتحة متغيرة وعدسة تقريب 4x بمنشور رباعي.",
-  "Native zoom is 4x; the 8x option is a crop. Apple does not publish the sensor size, so that factor is pending.":
-    "التقريب الأصلي 4x؛ وخيار 8x قص. لا تنشر Apple حجم المستشعر، لذا هذا العامل بانتظار البيانات.",
+  "Native zoom is 4x; the 8x option is a crop. Apple does not publish the sensor size; Basis uses the size named in GSMArena's review.":
+    "التقريب الأصلي 4x؛ وخيار 8x قص. لا تنشر Apple حجم المستشعر؛ ويستخدم Basis الحجم المذكور في مراجعة GSMArena.",
   "48MP main with ƒ/1.48–ƒ/4.0 variable aperture, 48MP ultra-wide, 48MP 4x telephoto":
     "رئيسية 48MP بفتحة متغيرة ƒ/1.48–ƒ/4.0، وواسعة جدًا 48MP، وتقريب 48MP 4x",
   "Three 48MP cameras; aperture control on the main camera":
