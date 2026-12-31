@@ -285,7 +285,7 @@ export function Matcher({
               <p className="warnline">{t(locale, "Priorities without solid evidence for this phone count as 0 in its fit and are listed above.")}</p>
             ) : null}
             {focus ? (
-              top && top.fit > lead.fit ? (
+              top && top !== lead && top.fit !== lead.fit ? (
                 <p>
                   {t(locale, "For these priorities, the strongest match on Basis is")}{" "}
                   <a className="text-link" href={href(locale, `/phones/${top.phone.identity.slug}/`)}>

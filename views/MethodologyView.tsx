@@ -219,6 +219,11 @@ export function MethodologyView({ locale }: { locale: Locale }) {
             "Find my phone ranks with the displayed scores, except that a thinly or partly evidenced area is pulled towards the typical phone (the market median for that area) by how little evidence stands behind it: full trust at 80% coverage and three evidenced factors, in proportion below that. An area with no score at all counts as 0, and an area nobody has evidence for is left out of every phone's fit; if that is all you ask for, Basis says so instead of listing phones. The scores you see are never changed by this, and the % shown is computed from the same counted scores, so it always agrees with the order.",
           )}
         </p>
+        <p>
+          {T(
+            "The first phone Find my phone names must also be good at what matters most to you: in every area you gave the highest importance, it must reach at least 60% of the best score among the phones that fit your filters. A phone that does not can still be listed, and the answer says why it is not first. Asking for the cheapest phone goes by price instead.",
+          )}
+        </p>
       </Step>
 
       <Step n="06" title={T("Why Basis doesn't rank raw specs")}>

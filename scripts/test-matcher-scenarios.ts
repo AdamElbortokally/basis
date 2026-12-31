@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { DEFAULT_CONTEXT, budgetCheck, cheapCeilingUSD, decentFloor, firstNumber, matchPhones, priceBasis } from "../lib/matcher.ts";
-import type { MatchContext, MatchFilters } from "../lib/matcher.ts";
+import type { MatchContext, MatchFilters, MatchResult } from "../lib/matcher.ts";
 import { classStanding, rankScore, scoreFactor, scorePhone } from "../lib/scoring.ts";
 import { understand } from "../lib/understand.ts";
 import { answerText, reasonsFor } from "../lib/explain.ts";
@@ -71,11 +71,13 @@ function universal(r: Run, ctx: MatchContext = DEFAULT_CONTEXT) {
  * Phones whose area is thin are left out of the yardstick (thin areas never decide anything on the site,
  * and rankScore parks them near the market median, so a phone with almost no evidence could outrank one
  * that is measured). A top result that is itself thin is still placed and checked.
+ * The phone the answer names first (`top`) is always checked. With n = 1 it is the only one: a phone held back above it
+ * is listed with the reason, not recommended (the hold-back rules have their own test below).
  */
 function nearTop(r: Run, area: PriorityId, n = 3, within = 10) {
   const pool = r.ranked.map((x) => x.phone);
   const rs = (p: (typeof pool)[number]) => rankScore(scorePhone(p).groups[area]);
-  for (const x of r.ranked.slice(0, n)) {
+  for (const x of new Set([r.top!, ...(n > 1 ? r.ranked.slice(0, n) : [])])) {
     const order = pool.filter((p) => p === x.phone || !scorePhone(p).groups[area].thin).sort((a, b) => rs(b) - rs(a)).map((p) => p.identity.slug);
     const pos = order.indexOf(x.phone.identity.slug);
     assert.ok(pos < within, `“${r.text}”: ${x.phone.identity.slug} is #${pos + 1} for ${area} among the allowed phones, expected within the top ${within}`);
@@ -267,7 +269,7 @@ for (const s of scenarios) {
     if (!r.top) continue;
     const i = r.ranked.indexOf(r.top);
     assert.deepEqual(r.heldBack, r.ranked.slice(0, i), `${text}: heldBack is what ranks above the best match`);
-    for (const h of r.heldBack) assert.ok(h.leansOnProvisional, `${text}: only provisional phones are held back`);
+    for (const h of r.heldBack) assert.ok(h.leansOnProvisional || h.weakIn.length > 0, `${text}: only a provisional phone, or one weak in a most important area, is held back`);
     if (r.ranked.some((x) => !x.leansOnProvisional) && !r.filters.cheapest) assert.equal(r.top.leansOnProvisional, false, `${text}: #1 rests on a provisional score`);
     const t = answerText(r, r.selection, r.filters, {}, locale)!;
     if (r.heldBack.length) {
@@ -279,6 +281,47 @@ for (const s of scenarios) {
   assert.notEqual(sar.top!.phone.identity.slug, "nothing-phone-4a-pro", "the reviewer\x27s case: a provisional camera score never wins");
   assert.ok(sar.heldBack.some((h) => h.phone.identity.slug === "nothing-phone-4a-pro"), "and it is still listed, labelled");
   assert.ok(held >= 1, "the rule is exercised on the real catalogue");
+}
+
+// Adam, 31 December 2026: the first phone must also be good at what matters most. In every area given the highest weight it
+// reaches 60% of the best counted score among the allowed phones. Worked out here from rankScore, not from weakIn.
+{
+  const areas = ["photography", "video", "gaming", "battery", "productivity", "travel"] as const;
+  const budgets = [300, 400, 533, 700, 900, 1200, undefined];
+  let moved = 0;
+  let none = 0;
+  const check = (r: ReturnType<typeof matchPhones>, selection: Partial<Record<PriorityId, number>>, where: string) => {
+    if (!r.top) return;
+    const most = Math.max(...Object.values(selection));
+    const ids = (Object.keys(selection) as PriorityId[]).filter((id) => selection[id] === most && !r.unscored.includes(id));
+    const counted = (x: MatchResult, id: PriorityId) => rankScore(scorePhone(x.phone).groups[id]);
+    const strong = (x: MatchResult) => ids.every((id) => counted(x, id) >= 0.6 * Math.max(...r.ranked.map((y) => counted(y, id))));
+    for (const x of r.ranked) assert.equal(x.weakIn.length === 0, strong(x), `${where}: ${x.phone.identity.slug} weak or not`);
+    // The list itself keeps its fit order.
+    for (let i = 1; i < r.ranked.length; i++) assert.ok(r.ranked[i - 1].exactFit >= r.ranked[i].exactFit, `${where}: the list left its fit order`);
+    const first = r.ranked.find((x) => !x.leansOnProvisional && strong(x));
+    if (!first) return void none++;
+    assert.equal(r.top, first, `${where}: the answer is the best fit that is solid and strong where it matters`);
+    if (r.heldBack.some((h) => !h.leansOnProvisional)) moved++;
+  };
+  for (let i = 0; i < areas.length; i++)
+    for (let j = i + 1; j < areas.length; j++)
+      for (const maxPriceUSD of budgets) {
+        const selection = { [areas[i]]: 3, [areas[j]]: 3 };
+        check(matchPhones(phones, selection, { maxPriceUSD }), selection, `${areas[i]} + ${areas[j]} under ${maxPriceUSD ?? "any"}`);
+      }
+  assert.ok(moved > 0, "the rule is exercised on the real catalogue");
+  const ask = run("ابي جوال كاميرته قوية وبطاريته تطول، ميزانيتي 2000 ريال", "ar");
+  const redmi = ask.ranked.find((x) => x.phone.identity.slug === "redmi-note-17-pro-max")!;
+  assert.deepEqual(redmi.weakIn.map((l) => l.id), ["photography"], "the case that led to the rule: a great battery does not hide a poor camera");
+  assert.notEqual(ask.top, redmi);
+  assert.ok(ask.heldBack.includes(redmi), "and it is still listed");
+  // A lower-weight area never holds a phone back, and "cheapest" goes by price.
+  const low = matchPhones(phones, { battery: 3, photography: 1 }, { maxPriceUSD: 533 });
+  assert.ok(low.ranked.every((x) => x.weakIn.every((l) => l.id === "battery")), "only the most important areas count");
+  const cheap = matchPhones(phones, { photography: 3 }, { cheapest: true });
+  assert.equal(cheap.top, cheap.ranked[0], "cheapest goes by price");
+  console.log(`✓ first match is strong in what matters most: ${moved} of ${(areas.length * (areas.length - 1) * budgets.length) / 2} pairs name another phone; ${none} have no phone strong in both`);
 }
 
 // Round 3 (Adam: add it): the answer shows the phone page's "Among phones at its price" line, from classStanding, as a

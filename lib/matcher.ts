@@ -64,9 +64,17 @@ export interface MatchResult {
   complete: boolean;
   /** Part of this fit rests on a provisional score (under MIN_COVERAGE evidence): it may be listed, never named the best match. */
   leansOnProvisional: boolean;
+  /**
+   * The most important areas asked for in which this phone is under NEAR_BEST of the best phone allowed. Such a phone may
+   * be listed, never named the best match: a great battery must not hide a poor camera from someone who asked for both.
+   */
+  weakIn: PriorityLine[];
   /** The fit before rounding, used only to order phones whose rounded % is equal. */
   exactFit: number;
 }
+
+/** The best match must reach this share of the best counted score among the allowed phones, in every most important area. */
+export const NEAR_BEST = 0.6;
 
 export interface MatchFilters {
   /** Upper limit in dollars: the US launch price, or for a phone without one its official-store price converted at the dated rate. */
@@ -398,8 +406,17 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
       compromise,
       complete,
       leansOnProvisional: lines.some((l) => l.score === null && l.counted > 0 && !unscored.includes(l.id)),
+      weakIn: [],
     };
   });
+  // Most important = the highest weight the visitor gave. The yardstick is what the fit counts, not a place in a list,
+  // so adding phones to the catalogue changes nothing unless one of them is the new best.
+  const highest = Math.max(0, ...chosen.map(([, w]) => w));
+  for (const [id] of chosen.filter(([id, w]) => w === highest && !unscored.includes(id))) {
+    const line = (r: MatchResult) => r.lines.find((l) => l.id === id)!;
+    const best = Math.max(...results.map((r) => line(r).counted));
+    for (const r of results) if (line(r).counted < NEAR_BEST * best) r.weakIn.push(line(r));
+  }
   // Equal rounded % are common (two phones at 95%): order by the unrounded fit, then evidence, then the lower price
   // (when both are known), then name, so the order never depends on the order of the data files.
   const byFit = (a: MatchResult, b: MatchResult) =>
@@ -414,10 +431,13 @@ export function matchPhones(allPhones: PhoneData[], selection: Selection, filter
     r.tied = (i > 0 && ranked[i - 1].fit === r.fit) || (i < ranked.length - 1 && ranked[i + 1].fit === r.fit);
   });
   // The best match is never decided by a provisional score (CLAUDE.md: provisional scores never rank). The list keeps
-  // its fit order; #1 is the first phone whose fit rests on no provisional area, and the phones ranked above it are
-  // returned as heldBack so the answer can say why. With nothing but provisional phones, the first one stays (labelled).
+  // its fit order; #1 is the first phone whose fit rests on no provisional area and that is not weak in a most important
+  // one (weakIn), and the phones ranked above it are returned as heldBack so the answer can say why. When no phone passes
+  // both, the first without a provisional area is named; with nothing but provisional phones, the first one (labelled).
   // "Cheapest decent" orders by price, so no score decides its #1.
-  const firstSolid = filters.cheapest ? 0 : Math.max(0, ranked.findIndex((r) => !r.leansOnProvisional));
+  const solid = ranked.findIndex((r) => !r.leansOnProvisional);
+  const strong = ranked.findIndex((r) => !r.leansOnProvisional && !r.weakIn.length);
+  const firstSolid = filters.cheapest ? 0 : Math.max(0, strong >= 0 ? strong : solid);
   const top = (ranked[firstSolid] as MatchResult | undefined) ?? null;
   const heldBack = ranked.slice(0, firstSolid);
   return { ranked, top, heldBack, unscored, noEvidence, filteredOut, cheapCeilingUSD: ceiling, decentFloor: floor };
