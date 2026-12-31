@@ -301,7 +301,7 @@ const phone: PhoneData = {
   },
   useCases: {
     photography: {
-      summary: "The only phone under $500 on Basis with a real periscope telephoto (3.5x).",
+      summary: "A real periscope telephoto (3.5x) for under $500.",
       chain: {
         spec: "50MP 1/1.56\" main with OIS, 50MP 3.5x periscope with OIS, ultra-wide",
         hardware: "Tetraprism periscope plus a mid-size Sony main sensor",

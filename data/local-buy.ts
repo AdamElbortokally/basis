@@ -158,6 +158,14 @@ export const LOCAL_BUY: Record<
       esim: { value: true, url: "https://www.honor.com/sa-en/phones/honor-magic9-pro-max/spec/", checked: "2026-12-29" },
     },
   },
+  "nothing-phone-4a": {
+    sa: {
+      variants: { value: ["128 GB / 8 GB", "256 GB / 8 GB", "256 GB / 12 GB"], url: "https://sa.nothing.tech/products/phone-4a", checked: "2026-12-30" },
+      simSlots: { value: 2, url: "https://sa.nothing.tech/products/phone-4a", checked: "2026-12-30" },
+      esim: { value: false, url: "https://sa.nothing.tech/products/phone-4a", checked: "2026-12-30" },
+      cable: { value: true, url: "https://sa.nothing.tech/products/phone-4a", checked: "2026-12-30" },
+    },
+  },
   "honor-x9e-pro": {
     eg: { variants: { value: ["256 GB / 8 GB"], url: "https://www.honor.com/eg/phones/honor-x9e-pro/spec/", checked: "2026-12-29" }, simSlots: { value: 2, url: "https://www.honor.com/eg/phones/honor-x9e-pro/spec/", checked: "2026-12-29" } },
     sa: { variants: { value: ["256 GB / 8 GB","256 GB / 12 GB"], url: "https://www.honor.com/sa-en/phones/honor-x9e-pro/spec/", checked: "2026-12-29" }, simSlots: { value: 2, url: "https://www.honor.com/sa-en/phones/honor-x9e-pro/spec/", checked: "2026-12-29" } },

@@ -461,6 +461,9 @@ console.log("✓ margin: leads of 0.3 or more always name a winner");
   assert.ok(check({ a: { eg: { status: "official" } } }).length >= 2, "official without a URL and date fails");
   assert.ok(check({ a: { eg: { ...ok, checked: "2027-01-01" } } }).some((m) => /check date/.test(m)), "a future check date fails");
   assert.ok(check({ a: { sa: { ...ok } } }).some((m) => /country's own page/.test(m)), "an Egypt URL cannot back a Saudi claim");
+  assert.deepEqual(check({ a: { sa: { ...ok, url: "https://sa.nothing.tech/products/phone-4a" } } }), [], "Nothing's Saudi store backs a Saudi claim");
+  for (const url of ["https://ae.nothing.tech/products/phone-4a", "https://sa.nothing.tech.example.com/x", "https://sa.example.com/x"])
+    assert.ok(check({ a: { sa: { ...ok, url } } }).some((m) => /country's own page/.test(m)), `${url} cannot back a Saudi claim`);
   assert.ok(check({ a: { eg: { ...ok, status: "not-sold" } } }).some((m) => /needs a note/.test(m)), "not-sold needs a note");
   assert.ok(check({ a: { sa: { status: "grey-import", url: "https://www.example.sa/x", checked: "2026-11-01" } } }).some((m) => /needs a note/.test(m)), "grey-import needs a cited note");
   assert.ok(check({ a: { eg: { status: "unknown", url: ok.url } } }).some((m) => /must not carry a source/.test(m)), "unknown carries no source");

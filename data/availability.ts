@@ -69,6 +69,7 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "honor-magic9-pro-max": {
     sa: official("https://www.honor.com/sa-en/phones/honor-magic9-pro-max/buy/", "2026-12-29"),
   },
+  "nothing-phone-4a": { sa: official("https://sa.nothing.tech/products/phone-4a", "2026-12-30", "Product page on Nothing's official Saudi site; it sends buyers to Jarir.") },
   "honor-x9e-pro": {
     eg: official("https://www.honor.com/eg/phones/honor-x9e-pro/spec/", "2026-12-29", "Spec page on the official Honor Egypt site."),
     sa: official("https://www.honor.com/sa-en/phones/honor-x9e-pro/buy/", "2026-12-29"),
