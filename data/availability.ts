@@ -89,6 +89,10 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
     eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a37-5g/buy/", R),
     sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a37-5g/buy/", D, "Buy page on Samsung Saudi Arabia."),
   },
+  "galaxy-a36": {
+    eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a36-5g/buy/", "2026-12-31", "Buy page on Samsung Egypt; it showed no price when read."),
+    sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a36-5g/buy/", "2026-12-31", "Buy page on Samsung Saudi Arabia."),
+  },
   "galaxy-a07": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a07-light-violet-128gb-sm-a075flvhegy/", R, "Product page on Samsung Egypt (SM-A075F) with an in-stock EGP offer for the Galaxy A07.") },
   "galaxy-a17-5g": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a17-5g-gray-256gb-sm-a176bzagmea/", R, "Product page on Samsung Egypt (SM-A176B) with an in-stock EGP offer for the Galaxy A17 5G.") },
   "galaxy-a27": { eg: official("https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/", R, "Product page on Samsung Egypt (SM-A276B) with an in-stock EGP offer for the Galaxy A27 5G.") },

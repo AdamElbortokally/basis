@@ -71,6 +71,7 @@ export const PRICE_SOURCES: PriceSource[] = [
   ...samsung("SA", "galaxy-z-flip8", [["galaxy-z-flip8", "Galaxy Z Flip8"]]),
   ...samsung("SA", "galaxy-a/galaxy-a57-5g", [["galaxy-a57", "Galaxy A57 5G"]]),
   ...samsung("SA", "galaxy-a/galaxy-a37-5g", [["galaxy-a37", "Galaxy A37 5G"]]),
+  ...samsung("SA", "galaxy-a/galaxy-a36-5g", [["galaxy-a36", "Galaxy A36 5G"]]), // opened 2026-12-31
   // Apple has no online store in Egypt. iPhone 17 Pro and Pro Max are no longer sold on apple.com/sa.
   ...SA("Apple", "https://www.apple.com/sa-en/shop/buy-iphone/iphone-18-pro", [
     ["iphone-18-pro", "iPhone 18 Pro"],

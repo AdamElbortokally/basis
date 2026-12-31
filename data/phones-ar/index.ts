@@ -3,6 +3,7 @@ import type { PhoneTextAr } from "../../lib/localize.ts";
 import { text as galaxyA07 } from "./galaxy-a07.ts";
 import { text as galaxyA175g } from "./galaxy-a17-5g.ts";
 import { text as galaxyA27 } from "./galaxy-a27.ts";
+import { text as galaxyA36 } from "./galaxy-a36.ts";
 import { text as galaxyA37 } from "./galaxy-a37.ts";
 import { text as galaxyA57 } from "./galaxy-a57.ts";
 import { text as galaxyS25Ultra } from "./galaxy-s25-ultra.ts";
@@ -117,6 +118,7 @@ export const PHONES_AR: Record<string, PhoneTextAr> = {
   "galaxy-a07": galaxyA07,
   "galaxy-a17-5g": galaxyA175g,
   "galaxy-a27": galaxyA27,
+  "galaxy-a36": galaxyA36,
   "galaxy-a37": galaxyA37,
   "galaxy-a57": galaxyA57,
   "galaxy-s25-ultra": galaxyS25Ultra,
