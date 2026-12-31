@@ -362,7 +362,7 @@ export const PRICES: LocalPrice[] = [
     "price": 5259,
     "currency": "SAR",
     "variant": "1TB | 12GB",
-    "inStock": true,
+    "inStock": false,
     "checked": "2026-12-31"
   },
   {
@@ -481,6 +481,28 @@ export const PRICES: LocalPrice[] = [
     "store": "Samsung Saudi Arabia",
     "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a37-5g/buy/",
     "price": 1899,
+    "currency": "SAR",
+    "variant": "256 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "galaxy-a36",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a36-5g/buy/",
+    "price": 1399,
+    "currency": "SAR",
+    "variant": "128 GB | 8 GB",
+    "inStock": true,
+    "checked": "2026-12-31"
+  },
+  {
+    "slug": "galaxy-a36",
+    "market": "SA",
+    "store": "Samsung Saudi Arabia",
+    "url": "https://www.samsung.com/sa_en/smartphones/galaxy-a/galaxy-a36-5g/buy/",
+    "price": 1549,
     "currency": "SAR",
     "variant": "256 GB | 8 GB",
     "inStock": true,
