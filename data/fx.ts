@@ -3,32 +3,32 @@ import type { FxRate, LocalCurrency } from "../lib/prices.ts";
 
 export const FX: Partial<Record<LocalCurrency, FxRate>> = {
   "EGP": {
-    "perUSD": 53.8818,
-    "asOf": "2026-12-29",
+    "perUSD": 53.4469,
+    "asOf": "2026-12-31",
     "source": "ExchangeRate-API (open access)",
     "url": "https://www.exchangerate-api.com"
   },
   "SAR": {
     "perUSD": 3.75,
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-31",
     "source": "ExchangeRate-API (open access)",
     "url": "https://www.exchangerate-api.com"
   },
   "AED": {
     "perUSD": 3.6725,
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-31",
     "source": "ExchangeRate-API (open access)",
     "url": "https://www.exchangerate-api.com"
   },
   "QAR": {
     "perUSD": 3.64,
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-31",
     "source": "ExchangeRate-API (open access)",
     "url": "https://www.exchangerate-api.com"
   },
   "KWD": {
-    "perUSD": 0.3123,
-    "asOf": "2026-12-29",
+    "perUSD": 0.3121,
+    "asOf": "2026-12-31",
     "source": "ExchangeRate-API (open access)",
     "url": "https://www.exchangerate-api.com"
   }

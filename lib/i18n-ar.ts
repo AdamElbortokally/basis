@@ -823,6 +823,7 @@ const CORE: Record<string, string> = {
   "Notifications couldn't be turned on right now, so this price is watched on this device only.": "تعذّر تفعيل الإشعارات الآن، لذا يُراقَب هذا السعر على هذا الجهاز فقط.",
   "Notifications on": "الإشعارات مفعّلة",
   "OPPO Egypt": "أوبو مصر",
+  "vivo Saudi Arabia": "فيفو السعودية",
   "OPPO Saudi Arabia": "أوبو السعودية",
   "OS": "نظام التشغيل",
   "OS at launch": "نظام التشغيل عند الإطلاق",

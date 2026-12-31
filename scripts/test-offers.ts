@@ -1,6 +1,6 @@
 // Store price readers (lib/offers.ts). Fixtures are minimal hand-written pages, not copies of a store's page.
 import assert from "node:assert/strict";
-import { OFFICIAL_STORE, honorVariant, oppoEgyptPrices, samsungProductPrice, soldOutPrice, variantPrices } from "../lib/offers.ts";
+import { OFFICIAL_STORE, honorVariant, oppoEgyptPrices, samsungProductPrice, soldOutPrice, variantPrices, vivoSaudiPrices } from "../lib/offers.ts";
 
 const URL_A27 = "https://www.samsung.com/eg/smartphones/galaxy-a/galaxy-a27-5g-black-256gb-sm-a276bzkjmea/";
 
@@ -110,6 +110,19 @@ noOppo(oppo([{ ...A, title: "Pop White" }]), "no memory size: never guessed");
 noOppo(oppo([{ ...A, status: "draft" }]), "unpublished version");
 noOppo(oppo([A]).replace(/<script>self[\s\S]*/, ""), "no embedded product data");
 assert.ok(OFFICIAL_STORE.test(URL_R16) && !OFFICIAL_STORE.test("https://www.oppostore.com.example.net/products/x") && !OFFICIAL_STORE.test("https://oppostore.example/products/x"));
+
+// vivo's Saudi store: the published offer can be the version with a camera kit; the phone alone is what a buyer pays.
+const URL_X5 = "https://www.vivostore.me/products/vivo-x-500-pro-max";
+const vv = (id: string, options: string[], amount: number, more: V = {}): V => ver(id, `vivo ${id}`, amount, { options: options.map((value) => ({ value })), prices: [{ amount, currency_code: "sar" }], ...more });
+const vivo = (versions: V[], price: number, match = "vivo X500 Pro Max") => vivoSaudiPrices(URL_X5, oppo(versions, { name: "vivo X500 Pro Max", url: URL_X5, price, currency: "SAR" }), match, "SAR");
+const KIT = vv("A", ["12GB+512GB", "Moonlit Black", " Photographer Kit"], 799900);
+assert.deepEqual(vivo([KIT, vv("B", ["vivo care+vivo Buds Pro", "12GB+512GB", "Sunset Orange"], 599900)], 7999), [{ variant: "512 GB | 12 GB", price: 5999, inStock: true }], "the kit version is left out");
+assert.deepEqual(vivo([KIT, vv("B", ["12GB+512GB", "Lens kit+vivo care+vivo buds Pro"], 689900)], 7999), [], "only kit versions: no price");
+assert.deepEqual(vivo([vv("A", ["24GB*(8+16)+256GB", "Green"], 182000, { inventory_quantity: 0 }), vv("B", ["12+256", "Purple"], 179900), vv("C", ["Black", " 16GB+1TB"], 449900)], 1820), [{ variant: "256 GB | 12 GB", price: 1799, inStock: true }, { variant: "256 GB | 8 GB", price: 1820, inStock: false }, { variant: "1 TB | 16 GB", price: 4499, inStock: true }], "real memory only");
+assert.deepEqual(vivo([vv("A", ["Black"], 599900)], 5999), [], "no memory size: never guessed");
+assert.deepEqual(vivo([vv("A", ["12GB+512GB"], 599900)], 5999, "vivo X500"), [], "X500 must not match X500 Pro Max");
+assert.deepEqual(vivo([vv("A", ["12GB+512GB"], 599900)], 7999), [], "the embedded price differs from the published offer");
+console.log("✓ store readers: vivo Saudi (kits left out, real memory only)");
 
 console.log("✓ store readers: OPPO Egypt (own product id, matching offer, memory size)");
 console.log("✓ store readers: Samsung product pages (model code, buying-options table, address storage) and buy pages");
