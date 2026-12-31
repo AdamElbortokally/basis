@@ -93,4 +93,15 @@ export const PRICE_SOURCES: PriceSource[] = [
   ...SA("Honor", "https://www.honor.com/sa-en/phones/honor-600/buy/", [["honor-600", "HONOR 600"]]),
   ...SA("OPPO", "https://www.oppo.com/sa-en/product/reno16-5g.P.P1100991", [["oppo-reno16", "Reno16 5G"]]),
   ...SA("OPPO", "https://www.oppo.com/sa-en/product/reno16-pro.P.P1100992", [["oppo-reno16-pro", "Reno16 Pro 5G"]]),
+  // vivo's Saudi store, the one vivo.com/sa links to for buying. Opened 2026-12-31;
+  // two people checked every version's price by hand, and the reader gives the same ones.
+  ...SA("vivo", "https://www.vivostore.me/products/vivo-x-500", [["vivo-x500", "vivo X500"]]),
+  ...SA("vivo", "https://www.vivostore.me/products/vivo-x-500-pro-max", [["vivo-x500-pro-max", "vivo X500 Pro Max"]]),
+  ...SA("vivo", "https://www.vivostore.me/products/vivo-x-300-ultra", [["vivo-x300-ultra", "vivo X300 Ultra"]]),
+  ...SA("vivo", "https://www.vivostore.me/products/vivo-x-300-pro", [["vivo-x300-pro", "vivo X300 Pro"]]),
+  ...SA("vivo", "https://www.vivostore.me/products/vivo-x-300-fe", [["vivo-x300-fe", "vivo X300 FE"]]),
+  ...SA("vivo", "https://www.vivostore.me/products/v-80", [["vivo-v80", "vivo V80"]]),
+  ...SA("vivo", "https://www.vivostore.me/products/v-80-lite", [["vivo-v80-lite", "vivo V80 Lite"]]),
+  ...SA("vivo", "https://www.vivostore.me/products/vivo-v-70", [["vivo-v70", "vivo V70 5G"]]),
+  ...SA("vivo", "https://www.vivostore.me/products/vivo-v-70-fe", [["vivo-v70-fe", "vivo V70 FE 5G"]]),
 ];

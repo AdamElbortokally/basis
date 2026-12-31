@@ -36,6 +36,46 @@ export interface TieDetail {
   rows: FactorEdge[];
 }
 
+/** A higher score that names no winner, because it does not hold on the factors known for both phones. */
+export interface UnevenDetail {
+  /** Who leads on the shared factors alone. */
+  leader: "a" | "b" | "level";
+  /** Factors evidenced for both phones, biggest difference first. */
+  shared: FactorEdge[];
+  /** Factors evidenced for one phone only; the other phone's value is null. */
+  only: { name: string; a: string | null; b: string | null }[];
+}
+
+/**
+ * The two group scores worked out again from only the factors evidenced for both phones, to one decimal like every
+ * score. `even` is true when no factor is evidenced for just one of them: then these are simply the group scores.
+ * A stand-in weight (battery capacity without an endurance test) applies to both as soon as either phone needs it.
+ */
+export function sharedScores(a: GroupScore, b: GroupScore): { a: number; b: number; even: boolean } | null {
+  let even = true;
+  let weight = 0;
+  let sumA = 0;
+  let sumB = 0;
+  a.factors.forEach((fa, i) => {
+    const fb = b.factors[i];
+    if (fa.counted !== fb.counted) even = false;
+    if (!fa.counted || !fb.counted) return;
+    const w = fa.weight !== fa.baseWeight ? fa.weight : fb.weight;
+    weight += w;
+    sumA += w * (fa.rating as number);
+    sumB += w * (fb.rating as number);
+  });
+  if (!weight) return null;
+  const round = (n: number) => Math.round((n / weight) * 10) / 10;
+  return { a: round(sumA), b: round(sumB), even };
+}
+
+/** True when `x`'s higher score may name it the winner over `y`: tested alike, or also ahead on the shared factors. */
+export function leadHolds(x: GroupScore, y: GroupScore): boolean {
+  const s = sharedScores(x, y);
+  return s !== null && (s.even || s.a > s.b);
+}
+
 export interface QuestionResult {
   id: PriorityId;
   question: string;
@@ -46,6 +86,8 @@ export interface QuestionResult {
   edges: FactorEdge[];
   gaps: string[];
   tie: TieDetail | null;
+  /** Set when the higher score names no winner because the phones were not tested the same way. */
+  uneven: UnevenDetail | null;
 }
 
 function edgesFor(a: GroupScore, b: GroupScore, locale: Locale): FactorEdge[] {
@@ -89,6 +131,7 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
     let winner: QuestionResult["winner"];
     let verdict: string;
     let tie: TieDetail | null = null;
+    let uneven: UnevenDetail | null = null;
     const ca = a.confident;
     const cb = b.confident;
     if (a.score === null && b.score === null) {
@@ -128,6 +171,28 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
       verdict = atTop
         ? T("Both at the top of our scale: {a} vs {b}. Each reaches the 10/10 mark on the factors below, so there is nothing left to separate them here.", { a: ca.toFixed(1), b: cb.toFixed(1) })
         : T("Too close to call: {a} vs {b} is inside Basis's {m}-point margin.", { a: ca.toFixed(1), b: cb.toFixed(1), m: String(MARGIN) });
+    } else if (!(ca > cb ? leadHolds(a, b) : leadHolds(b, a))) {
+      winner = "unknown";
+      const s = sharedScores(a, b);
+      const leader = s === null || s.a === s.b ? "level" : s.a > s.b ? "a" : "b";
+      uneven = {
+        leader,
+        shared: edges,
+        only: a.factors.flatMap((fa, i) => {
+          const fb = b.factors[i];
+          return fa.counted === fb.counted ? [] : [{ name: T(fa.definition.name), a: fa.counted ? fa.entry!.value : null, b: fb.counted ? fb.entry!.value : null }];
+        }),
+      };
+      const vars = { phone: ca > cb ? nameA : nameB, hi: Math.max(ca, cb).toFixed(1), lo: Math.min(ca, cb).toFixed(1) };
+      verdict =
+        s === null || leader === "level"
+          ? T("No winner here. The {phone} scores higher ({hi} to {lo}), but the two phones were not tested the same way, and on what is known for both they are level.", vars)
+          : T("No winner here. The {phone} scores higher ({hi} to {lo}), but the two phones were not tested the same way, and on what is known for both the {other} leads {x} to {y}.", {
+              ...vars,
+              other: leader === "a" ? nameA : nameB,
+              x: Math.max(s.a, s.b).toFixed(1),
+              y: Math.min(s.a, s.b).toFixed(1),
+            });
     } else {
       winner = ca > cb ? "a" : "b";
       const w = winner === "a" ? nameA : nameB;
@@ -145,7 +210,7 @@ export function compare(pa: PhoneData, pb: PhoneData, locale: Locale = "en") {
           })
         : T("The {phone} leads {hi} to {lo}.", { phone: w, hi, lo });
     }
-    return { id, question: T(GROUPS[id].question), a, b, winner, verdict, edges, gaps, tie };
+    return { id, question: T(GROUPS[id].question), a, b, winner, verdict, edges, gaps, tie, uneven };
   });
 
   const winsA = questions.filter((q) => q.winner === "a");

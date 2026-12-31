@@ -211,6 +211,11 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         </p>
         <p>
           {T(
+            "Two phones are not always tested the same way. When one of them has a test or figure the other lacks, the higher score names a winner only if that phone also leads on the factors known for both. If it does not, the comparison says “Not tested the same way” and shows what is known. The scores themselves do not change.",
+          )}
+        </p>
+        <p>
+          {T(
             "Find my phone ranks with the displayed scores, except that a thinly or partly evidenced area is pulled towards the typical phone (the market median for that area) by how little evidence stands behind it: full trust at 80% coverage and three evidenced factors, in proportion below that. An area with no score at all counts as 0, and an area nobody has evidence for is left out of every phone's fit; if that is all you ask for, Basis says so instead of listing phones. The scores you see are never changed by this, and the % shown is computed from the same counted scores, so it always agrees with the order.",
           )}
         </p>
