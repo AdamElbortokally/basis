@@ -99,6 +99,15 @@ const phone: PhoneData = {
       note: "Full specification table for the Indian model (SM-A366E).",
     },
     {
+      id: "samsung-dev-log",
+      name: "Samsung Developers — Samsung Log Video: Support Information",
+      publisher: "Samsung",
+      url: "https://developer.samsung.com/mobile/samsung-log-video.html",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Support table read 2026-12-31; it names no Galaxy A phone.",
+    },
+    {
       id: "samsung-uk-charger-table",
       name: "Samsung UK — Which type of charger does my Galaxy device accept?",
       publisher: "Samsung",
@@ -192,9 +201,9 @@ const phone: PhoneData = {
       measure: "none",
       evidence: "Confirmed absent",
       reportedBy: "manufacturer",
-      sourceId: "samsung-sa",
+      sourceId: "samsung-dev-log",
       date: "2026-12-31",
-      note: "Samsung Saudi Arabia's full specification table has a Camera section with video recording and slow motion, and lists no log or RAW video; read 2026-12-31.",
+      note: "Samsung's Log support table names the phones that can film in Log (Galaxy S24 and later, and recent Z Fold and Z Flip models) and no Galaxy A phone; the Saudi specification table lists no RAW video. Read 2026-12-31.",
     },
     "independent-video-score": {
       value: "Not tested",

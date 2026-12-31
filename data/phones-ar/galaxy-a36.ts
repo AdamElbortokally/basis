@@ -92,8 +92,8 @@ export const text: PhoneTextAr = {
     "4K بمعدل 30 fps",
   "No log or RAW video listed":
     "لا يوجد فيديو Log أو RAW مذكور",
-  "Samsung Saudi Arabia's full specification table has a Camera section with video recording and slow motion, and lists no log or RAW video; read 2026-12-31.":
-    "يحتوي جدول المواصفات الكامل لدى Samsung السعودية على قسم للكاميرا يشمل تسجيل الفيديو والحركة البطيئة، ولا يذكر فيديو Log أو RAW؛ قُرئ في 2026-12-31.",
+  "Samsung's Log support table names the phones that can film in Log (Galaxy S24 and later, and recent Z Fold and Z Flip models) and no Galaxy A phone; the Saudi specification table lists no RAW video. Read 2026-12-31.":
+    "يسمّي جدول دعم Log من Samsung الهواتف التي تصوّر بصيغة Log ‏(Galaxy S24 والأحدث، وطرازات Z Fold وZ Flip الحديثة) دون أي هاتف Galaxy A؛ ولا يذكر جدول المواصفات السعودي فيديو RAW. قُرئ في 2026-12-31.",
   "Basis has no DXOMARK test for the Galaxy A36 (December 2026).":
     "ليس لدى Basis اختبار من DXOMARK لهاتف Galaxy A36 ‏(ديسمبر 2026).",
   "120 Hz":
