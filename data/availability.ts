@@ -180,6 +180,7 @@ export const AVAILABILITY: Record<string, PhoneAvailability> = {
   "galaxy-z-fold7": { sa: official("https://www.samsung.com/sa_en/smartphones/galaxy-z-fold7/", B1, "Product page on Samsung Saudi Arabia for the Galaxy Z Fold7.") },
   // Batch B2 (2026-12-16): Xiaomi Saudi Arabia product pages with a Buy Now button. Xiaomi Egypt pages for the same
   // models have no online buy button, so Egypt is left unknown (as with Honor 600 Pro Egypt).
+  "xiaomi-17": { sa: official("https://www.mi.com/sa-en/product/xiaomi-17/", "2026-12-31", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
   "poco-x8-pro": { sa: official("https://www.mi.com/sa-en/product/poco-x8-pro/", "2026-12-16", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
   "poco-m8-5g": { sa: official("https://www.mi.com/sa-en/product/poco-m8-5g/", "2026-12-16", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },
   "poco-x8": { sa: official("https://www.mi.com/sa-en/product/poco-x8/", "2026-12-20", "Product page on Xiaomi Saudi Arabia with a Buy Now button.") },

@@ -163,6 +163,7 @@ const LABELS: Record<string, FactId[]> = {
   "Display|Refresh rate": ["refresh"],
   "In the box|Contents": ["box"],
   "In the box|Contents (Europe)": ["box"],
+  "In the box|Contents (UK)": ["box"],
   "Memory|RAM / storage": ["ram", "storage"],
   "Performance|Chip": ["chip"],
   "Performance|Chipset": ["chip"],

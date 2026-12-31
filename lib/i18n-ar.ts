@@ -323,6 +323,7 @@ const CORE: Record<string, string> = {
   "Contact us: corrections and better sources": "تواصل معنا: التصحيحات ومصادر أفضل",
   "Contents": "محتويات العلبة",
   "Contents (Europe)": "محتويات العلبة (أوروبا)",
+  "Contents (UK)": "محتويات العلبة (المملكة المتحدة)",
   "Convenient wireless top-ups, but slow.": "شحن لاسلكي مريح لكنه بطيء.",
   "Cookie policy": "سياسة ملفات تعريف الارتباط",
   "Cookie policy: no cookies, no trackers": "سياسة ملفات الارتباط: لا كوكيز ولا متتبّعات",
