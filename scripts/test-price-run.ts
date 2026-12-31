@@ -55,6 +55,18 @@ async function run(sources: Source[], cost: (s: Source) => number, opts: { bad?:
   assert.equal(r.recorded, 8);
   assert.deepEqual(r.report, ["a1 SA: 2 configurations", "b1 SA: 2 configurations", "a2 SA: 2 configurations", "b2 SA: 2 configurations"]);
 }
+// Two stores saving at the same moment: neither count is lost.
+{
+  const r = await readAll(
+    [src("a.com", "a1"), src("b.com", "b1"), src("c.com", "c1")],
+    async () => [1, 2],
+    async (_, found) => {
+      await new Promise((r) => setTimeout(r, 5));
+      return found.length;
+    },
+  );
+  assert.equal(r.recorded, 6, "every saved row is counted");
+}
 // One store failing stops neither its own next page nor the others; it is not a save failure.
 {
   const r = await run([src("a.com", "a1"), src("a.com", "a2"), src("b.com", "b1")], () => 5, { bad: "a1" });

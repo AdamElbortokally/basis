@@ -48,7 +48,8 @@ export async function readAll<T>(
           continue;
         }
         try {
-          recorded += await save(s, found);
+          const rows = await save(s, found); // on its own line: `recorded += await …` loses counts when stores save together
+          recorded += rows;
           lines.set(s, `${at}: ${found.length} configurations`);
         } catch (e) {
           failed++;
