@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { phones } from "../data/phones/index.ts";
 import { FACTORS, GROUPS } from "../lib/rubrics.ts";
 import { diffStates, statesOf } from "../lib/changelog.ts";
-import { bestInClassSlugs } from "../lib/bestpick.ts";
+import { MIN_SOLID_AREAS, bestInClassSlugs } from "../lib/bestpick.ts";
 import { basisNote } from "../lib/labels.ts";
 import { MIN_COVERAGE, VALUE_POINTS_PER_OVERALL_POINT, rankScore, trust, bestFor, buildValueModel, classOf, classStanding, expectedOverall, fitPriceCurve, localValueRanking, rateFactor, registerMarket, scoreFactor, scoreGroup, scorePhone, valueAt, valueModel } from "../lib/scoring.ts";
 import { rateFor } from "../lib/prices.ts";
@@ -312,8 +312,22 @@ for (const [a, b] of allPairs()) {
   }
   for (const p of phones) if (scorePhone(p).overall === null) assert.equal(classStanding(p, phones), null, `${p.identity.slug}: no overall, no standing`);
 }
-// The two lines on a phone page must not contradict: the best-pick badge and "rank 1 among phones at its price" agree.
-for (const p of phones) assert.equal(bestInClassSlugs(phones).has(p.identity.slug), classStanding(p, phones)?.rank === 1, `${p.identity.slug}: best-pick badge and class rank disagree`);
+// The two lines on a phone page must not contradict: a phone has the best-pick badge exactly when it has the highest
+// overall in its price class AND ranks first among phones at its price. Worked out here without lib/bestpick.ts.
+{
+  const badge = bestInClassSlugs(phones);
+  const eligible = phones.map((p) => ({ p, cls: classOf(p), s: scorePhone(p) })).filter((x) => x.cls !== null && x.s.overall !== null && x.s.areasTotal - x.s.thinAreas.length >= MIN_SOLID_AREAS);
+  const without: string[] = [];
+  for (const cls of new Set(eligible.map((x) => x.cls))) {
+    const peers = eligible.filter((x) => x.cls === cls);
+    const max = Math.max(...peers.map((x) => x.s.overall as number));
+    const winners = peers.filter((x) => x.s.overall === max && classStanding(x.p, phones)?.rank === 1);
+    if (!winners.length) without.push(cls as string);
+    for (const x of peers) assert.equal(badge.has(x.p.identity.slug), winners.includes(x), `${x.p.identity.slug}: the badge must mean first on both scales, and first on both scales must mean the badge`);
+  }
+  for (const slug of badge) assert.ok(eligible.some((x) => x.p.identity.slug === slug), `${slug}: badge without a class, an overall or enough solid areas`);
+  console.log(`✓ best pick: first on both scales or no badge (price classes without one now: ${without.join(", ") || "none"})`);
+}
 console.log("✓ one number: comparisons, pages and cards share the market scale; the class standing is secondary only");
 
 // 8. The margin is exact: a 0.3 lead names a winner, a 0.2 lead is a tie (scores have one decimal; no float drift).
