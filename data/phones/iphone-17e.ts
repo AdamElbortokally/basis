@@ -31,7 +31,7 @@ const phone: PhoneData = {
       availability: "Apple's newsroom lists France, Germany and the UK among launch markets.",
     },
     middleEast: {
-      sim: "Not confirmed by Basis sources — check local listing.",
+      sim: "Saudi Arabia: dual eSIM only, no physical SIM. Egypt: nano-SIM and eSIM (Apple's pages for each country).",
       bands: "Not confirmed by Basis sources — check local listing.",
       charging: "Not confirmed by Basis sources — check local listing.",
       availability: "Apple's newsroom lists the UAE and Türkiye among launch markets.",
@@ -62,6 +62,14 @@ const phone: PhoneData = {
     { group: "Connectivity", label: "Satellite", value: "Emergency SOS, Roadside Assistance, Messages and Find My via satellite", sourceId: "apple-specs" },
   ],
   sources: [
+    {
+      id: "apple-sa-specs",
+      name: "Apple Saudi Arabia — iPhone 17e technical specifications",
+      publisher: "Apple",
+      url: "https://www.apple.com/sa/iphone-17e/specs/",
+      accessed: "2026-12",
+      status: "verified",
+    },
     {
       id: "apple-specs",
       name: "Apple — iPhone 17e technical specifications",
@@ -314,13 +322,13 @@ const phone: PhoneData = {
       date: "2026-03",
     },
     "esim-support": {
-      value: "US: eSIM only (dual eSIM)",
+      value: "eSIM only (Saudi Arabia and the US)",
       measure: "esim-only",
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "apple-specs",
-      date: "2026-03",
-      note: "Scored on the most restrictive major-market model (US). GSMArena lists nano-SIM + eSIM for international and China models.",
+      sourceId: "apple-sa-specs",
+      date: "2026-12-31",
+      note: "Apple Saudi Arabia lists dual eSIM only, \"not compatible with physical SIM cards\", and Basis scores the version sold there. Apple Egypt lists nano-SIM and eSIM.",
       variants: [{ label: "International / China (GSMArena)", value: "Nano-SIM + eSIM", sourceId: "gsmarena-specs" }],
     },
     "satellite-messaging": {

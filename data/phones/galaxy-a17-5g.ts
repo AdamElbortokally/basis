@@ -329,7 +329,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "samsung-sa",
       date: "2026-12-31",
-      note: "Samsung Saudi Arabia, Egypt and India list only nano-SIM, with \"SIM 1 + Hybrid (SIM or MicroSD)\"; read 2026-12-31. A US support page says the Galaxy A series supports \"Dual SIM and eSIM\", so the US model may differ. Basis scores the most restrictive major market.",
+      note: "Samsung Saudi Arabia, Egypt and India list only nano-SIM, with \"SIM 1 + Hybrid (SIM or MicroSD)\"; read 2026-12-31. A US support page says the Galaxy A series supports \"Dual SIM and eSIM\", so the US model may differ. Basis scores the version sold in Saudi Arabia and Egypt.",
     },
     "satellite-messaging": {
       value: "No satellite feature listed",

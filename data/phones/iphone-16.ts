@@ -31,7 +31,7 @@ const phone: PhoneData = {
       availability: "Check the local Apple Store.",
     },
     middleEast: {
-      sim: "GSMArena lists the Middle East model (A3286) with Nano-SIM + eSIM options; the US model is eSIM only.",
+      sim: "Egypt and Saudi Arabia: nano-SIM and eSIM (Apple's pages for each country).",
       bands: "Check the local Apple spec page for the model number.",
       charging: "No adapter in the box. Up to 50% in 30 minutes with a 20W adapter or higher; MagSafe and Qi2 up to 25W.",
       availability: "Apple Saudi Arabia lists the phone at SAR 3,799.",
@@ -64,6 +64,15 @@ const phone: PhoneData = {
     { group: "Software", label: "OS", value: "Ships with iOS 18; Apple does not publish an upgrade count", sourceId: "apple-specs" },
   ],
   sources: [
+    {
+      id: "apple-sa-specs",
+      name: "Apple Saudi Arabia — iPhone 16 technical specifications",
+      publisher: "Apple",
+      url: "https://www.apple.com/sa/iphone-16/specs/",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Apple Egypt's page lists the same SIM options.",
+    },
     {
       id: "apple-specs",
       name: "Apple — iPhone 16 technical specifications",
@@ -305,14 +314,14 @@ const phone: PhoneData = {
       note: "Figure from the Tests section of GSMArena's spec page (checked 20 December 2026); the date is when Basis read it. Notebookcheck measured 18h 16min of Wi-Fi web surfing, a different test that is not scored here.",
     },
     "esim-support": {
-      value: "US: eSIM only (dual eSIM)",
-      measure: "esim-only",
+      value: "Physical SIM and eSIM",
+      measure: "physical-and-esim",
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "apple-specs",
-      date: "2024-09",
-      note: "Scored on the most restrictive major-market model (US). Apple's spec page says the phone is \"not compatible with physical SIM cards\" and stores eight or more eSIMs.",
-      variants: [{ label: "International / Middle East (GSMArena)", value: "Nano-SIM + eSIM", sourceId: "gsmarena-specs" }],
+      sourceId: "apple-sa-specs",
+      date: "2026-12-31",
+      note: "Apple's Egypt and Saudi Arabia pages list \"Dual SIM (nano-SIM and eSIM)\", and Basis scores the version sold there. The US model is eSIM only.",
+      variants: [{ label: "US model", value: "eSIM only", sourceId: "apple-specs" }],
     },
     "satellite-messaging": {
       value: "Messages via satellite, plus Emergency SOS, Roadside Assistance and Find My",

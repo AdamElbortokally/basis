@@ -330,7 +330,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "realme-eg-specs",
       date: "2026-01",
-      note: "realme Egypt: \"eSIM: not supported\". realme's global page lists eSIM for the EU version only; the most restrictive major-market model is scored.",
+      note: "realme Egypt: \"eSIM: not supported\". realme's global page lists eSIM for the EU version only; the Egyptian version is scored.",
     },
     "satellite-messaging": {
       value: "Not listed",

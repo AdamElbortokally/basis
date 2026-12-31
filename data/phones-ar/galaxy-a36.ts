@@ -142,10 +142,6 @@ export const text: PhoneTextAr = {
     "لم يُختبر بطريقة قابلة للمقارنة",
   "Notebookcheck's Wi-Fi browsing test ran for 14h 48min. Basis scores only GSMArena's Active Use Score, so this is not scored.":
     "استمر اختبار التصفح عبر Wi-Fi لدى Notebookcheck مدة 14 ساعة و48 دقيقة. ولا يحتسب Basis إلا نقاط الاستخدام الفعلي في GSMArena، لذا لا يُحتسب هذا.",
-  "Physical SIM only (India); eSIM in Saudi Arabia":
-    "شريحة فعلية فقط (الهند)؛ وeSIM في السعودية",
-  "Samsung India lists two nano-SIMs and no eSIM; Samsung Saudi Arabia lists SIM 1 + SIM 2 / SIM 1 + eSIM / dual eSIM. Basis scores the most restrictive major market.":
-    "تذكر Samsung الهند شريحتي nano-SIM دون eSIM؛ وتذكر Samsung السعودية SIM 1 + SIM 2 / SIM 1 + eSIM / eSIM مزدوجة. ويحتسب Basis السوق الرئيسي الأكثر تقييدًا.",
   "No satellite feature listed":
     "لا توجد ميزة أقمار صناعية مذكورة",
   "Samsung Saudi Arabia's full specification table has Network and Connectivity sections and lists no satellite messaging; read 2026-12-31.":
@@ -284,4 +280,8 @@ export const text: PhoneTextAr = {
     "ثبات 99% في اختبار الإجهاد يعني أن الأداء بالكاد ينخفض في الجلسات الطويلة.",
   "It launched in March 2025, so a phone bought at the end of 2026 has a little over four years of security updates left.":
     "أُطلق في مارس 2025، لذا يتبقى لهاتف يُشترى في نهاية 2026 ما يزيد قليلًا على أربع سنوات من تحديثات الأمان.",
+  "Physical SIM and eSIM (Saudi Arabia)":
+    "شريحة فعلية وeSIM (السعودية)",
+  "Samsung Saudi Arabia lists SIM 1 + SIM 2 / SIM 1 + eSIM / dual eSIM, and Basis scores the version sold there. Samsung India lists two nano-SIMs and no eSIM.":
+    "تذكر Samsung السعودية SIM 1 + SIM 2 / SIM 1 + eSIM / eSIM مزدوجة، ويحتسب Basis النسخة المبيعة هناك. وتذكر Samsung الهند شريحتي nano-SIM دون eSIM.",
 };

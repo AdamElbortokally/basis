@@ -168,8 +168,6 @@ export const text: PhoneTextAr = {
     "17 ساعة و58 دقيقة نقاط استخدام فعلي (GSMArena، طراز nano-SIM)",
   "GSMArena tested the physical-SIM version. The eSIM-only model has a larger battery and may last longer, but that was not measured here.":
     "اختبر GSMArena نسخة الشريحة الفعلية. وطراز eSIM فقط ببطارية أكبر وقد يدوم أطول، لكن ذلك لم يُقَس هنا.",
-  "eSIM only in the US (most restrictive major market)":
-    "eSIM فقط في الولايات المتحدة (السوق الكبرى الأكثر تقييدًا)",
   "eSIM-only in the US, Canada, Mexico, Japan, Guam, US Virgin Islands, Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the UAE. The UK model has nano-SIM + eSIM; the mainland China model has dual nano-SIM.":
     "eSIM فقط في الولايات المتحدة وكندا والمكسيك واليابان وغوام وجزر العذراء الأمريكية والبحرين والكويت وعُمان وقطر والسعودية والإمارات. والطراز البريطاني بـ nano-SIM + eSIM؛ وطراز البر الرئيسي الصيني بشريحتي nano-SIM.",
   "UK model":
@@ -332,4 +330,6 @@ export const text: PhoneTextAr = {
     "3,000 nits (ذروة)",
   "Apple lists 1000 nits typical, 1600 nits peak (HDR) and 3000 nits peak (outdoor); the outdoor peak is scored.":
     "تذكر Apple سطوعًا نموذجيًا 1000 nits وذروة 1600 nits (HDR) وذروة 3000 nits (في الخارج)؛ وتُحتسب ذروة الاستخدام الخارجي.",
+  "eSIM only (Saudi Arabia, the US and others)":
+    "eSIM فقط (السعودية والولايات المتحدة وغيرهما)",
 };

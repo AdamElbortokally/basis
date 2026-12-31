@@ -26,8 +26,6 @@ export const text: PhoneTextAr = {
     "لا يوجد محوّل في العلبة. حتى 50% في 30 دقيقة مع محوّل 20W أو أعلى؛ وMagSafe وQi2 حتى 25W.",
   "Check the local Apple Store.":
     "تحقّق من متجر Apple المحلي.",
-  "GSMArena lists the Middle East model (A3286) with Nano-SIM + eSIM options; the US model is eSIM only.":
-    "يذكر GSMArena طراز الشرق الأوسط (A3286) بخيارات Nano-SIM + eSIM؛ أما الطراز الأمريكي فـ eSIM فقط.",
   "Apple Saudi Arabia lists the phone at SAR 3,799.":
     "تعرض Apple السعودية الهاتف بسعر SAR 3,799.",
   "GSMArena lists the China model (A3288) with dual Nano-SIM; other regions differ.":
@@ -134,14 +132,6 @@ export const text: PhoneTextAr = {
     "نقاط الاستخدام النشط من GSMArena: 15:42h",
   "Figure from the Tests section of GSMArena's spec page (checked 20 December 2026); the date is when Basis read it. Notebookcheck measured 18h 16min of Wi-Fi web surfing, a different test that is not scored here.":
     "رقم من قسم الاختبارات في صفحة مواصفات GSMArena (تحقّق في 20 ديسمبر 2026)؛ والتاريخ هو وقت قراءة Basis له. وقاس Notebookcheck تصفح الويب عبر Wi-Fi لمدة 18h 16min، وهو اختبار مختلف لا يُحتسب هنا.",
-  "US: eSIM only (dual eSIM)":
-    "الولايات المتحدة: eSIM فقط (eSIM مزدوجة)",
-  "Scored on the most restrictive major-market model (US). Apple's spec page says the phone is \"not compatible with physical SIM cards\" and stores eight or more eSIMs.":
-    "يُحتسب على أكثر الطرازات تقييدًا في الأسواق الكبرى (الولايات المتحدة). وتقول صفحة مواصفات Apple إن الهاتف «غير متوافق مع بطاقات SIM الفعلية» ويخزن ثماني بطاقات eSIM أو أكثر.",
-  "International / Middle East (GSMArena)":
-    "دولي / الشرق الأوسط (GSMArena)",
-  "Nano-SIM + eSIM":
-    "Nano-SIM وeSIM",
   "Messages via satellite, plus Emergency SOS, Roadside Assistance and Find My":
     "الرسائل عبر الأقمار الصناعية، إضافة إلى طوارئ SOS والمساعدة على الطريق وFind My",
   "Availability varies by country.":
@@ -292,4 +282,14 @@ export const text: PhoneTextAr = {
     "معالج رسوميات A18 بنتيجة 4,142 في Wild Life Extreme Unlimited مع استقرار 68.7% في اختبار الإجهاد Extreme ‏(Notebookcheck)",
   "A18 performance: Geekbench 6.7 multi-core 8,362 and 68.7% Extreme stress-test stability (Notebookcheck).":
     "أداء A18: ‏Geekbench 6.7 متعدد النوى 8,362 واستقرار 68.7% في اختبار الإجهاد Extreme ‏(Notebookcheck).",
+  "Physical SIM and eSIM":
+    "شريحة فعلية وeSIM",
+  "Apple's Egypt and Saudi Arabia pages list \"Dual SIM (nano-SIM and eSIM)\", and Basis scores the version sold there. The US model is eSIM only.":
+    "تذكر صفحتا Apple في مصر والسعودية «Dual SIM (nano-SIM and eSIM)»، ويحتسب Basis النسخة المبيعة هناك. أما الطراز الأمريكي فبشريحة eSIM فقط.",
+  "US model":
+    "الطراز الأمريكي",
+  "eSIM only":
+    "eSIM فقط",
+  "Egypt and Saudi Arabia: nano-SIM and eSIM (Apple's pages for each country).":
+    "مصر والسعودية: nano-SIM وeSIM (صفحات Apple لكل دولة).",
 };

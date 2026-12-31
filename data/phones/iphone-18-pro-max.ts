@@ -32,7 +32,7 @@ const phone: PhoneData = {
       availability: "Not confirmed by Basis sources — check the local Apple Store.",
     },
     middleEast: {
-      sim: "Not confirmed by Basis sources — check the local Apple spec page.",
+      sim: "Saudi Arabia: dual eSIM only, no physical SIM. Egypt: nano-SIM and eSIM (Apple's pages for each country).",
       bands: "Not confirmed by Basis sources — check local listing.",
       charging: "Not confirmed by Basis sources — check local listing.",
       availability: "Apple publishes a UAE spec page for the iPhone 18 Pro and Pro Max; Basis has not confirmed local pricing.",
@@ -62,6 +62,14 @@ const phone: PhoneData = {
     { group: "Connectivity", label: "Satellite", value: "Emergency SOS, Roadside Assistance, Messages and Find My via satellite", sourceId: "apple-specs" },
   ],
   sources: [
+    {
+      id: "apple-sa-specs",
+      name: "Apple Saudi Arabia — iPhone 18 Pro and 18 Pro Max technical specifications",
+      publisher: "Apple",
+      url: "https://www.apple.com/sa/iphone-18-pro/specs/",
+      accessed: "2026-12",
+      status: "verified",
+    },
     {
       id: "apple-specs",
       name: "Apple — iPhone 18 Pro and 18 Pro Max technical specifications",
@@ -309,13 +317,13 @@ const phone: PhoneData = {
       note: "Tested on the nano-SIM model. Apple claims up to 30 hours of typical use.",
     },
     "esim-support": {
-      value: "US: eSIM only (dual eSIM)",
+      value: "eSIM only (Saudi Arabia and the US)",
       measure: "esim-only",
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "apple-specs",
-      date: "2026-09",
-      note: "Scored on the most restrictive major-market model (US). Basis has not confirmed SIM options for other regions.",
+      sourceId: "apple-sa-specs",
+      date: "2026-12-31",
+      note: "Apple Saudi Arabia lists dual eSIM only, \"not compatible with physical SIM cards\", and Basis scores the version sold there. Apple Egypt lists nano-SIM and eSIM.",
     },
     "satellite-messaging": {
       value: "Messages via satellite, plus Emergency SOS, Roadside Assistance and Find My",

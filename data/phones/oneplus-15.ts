@@ -38,7 +38,7 @@ const phone: PhoneData = {
         "Global launch 13 November 2025: €950 (12GB/256GB) and €1,100 (16GB/512GB); UK £850 and £980 (GSMArena launch-price report).",
     },
     middleEast: {
-      sim: "Not confirmed by Basis sources — check local listing.",
+      sim: "OnePlus Saudi Arabia lists a dual nano-SIM slot and eSIM.",
       bands: "Not confirmed by Basis sources — check local listing.",
       charging: "Not confirmed by Basis sources — check local listing.",
       availability: "Not confirmed by Basis sources — check local listing.",
@@ -81,6 +81,15 @@ const phone: PhoneData = {
     { group: "Software", label: "OS at launch", value: "OxygenOS 16 (Android 16); ColorOS 16 in China", sourceId: "gsmarena-specs" },
   ],
   sources: [
+    {
+      id: "oneplus-sa-specs",
+      name: "OnePlus Saudi Arabia — OnePlus 15 specs",
+      publisher: "OnePlus",
+      url: "https://www.oneplus.com/sa/15/specs",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Arabic page, read in a browser.",
+    },
     {
       id: "oneplus-us",
       name: "OnePlus — OnePlus 15 product page (US)",
@@ -425,13 +434,13 @@ const phone: PhoneData = {
       note: "GSMArena calls this the highest Active Use Score it has recorded. European unit.",
     },
     "esim-support": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "GSMArena's European unit has two physical SIM slots plus eSIM (one slot disabled when eSIM is used). OnePlus US/UK/India pages list Dual eSIM, with a footnote that it is 'scheduled to be supported via OTA'. Basis could not confirm whether the US model has a physical SIM tray, so the most restrictive major-market configuration is not yet known.",
+      value: "Physical SIM and eSIM (Saudi Arabia)",
+      measure: "physical-and-esim",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "oneplus-sa-specs",
+      date: "2026-12-31",
+      note: "OnePlus Saudi Arabia lists eSIM as supported and a dual nano-SIM slot, and Basis scores the version sold there. Using eSIM disables one of the two slots on GSMArena's European unit. Basis could not confirm whether the US model has a physical SIM tray.",
     },
     "satellite-messaging": {
       value: "No satellite feature listed",

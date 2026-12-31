@@ -120,8 +120,6 @@ export const text: PhoneTextAr = {
     "الرقم من قسم الاختبارات في صفحة مواصفات GSMArena (تحقق في 25 أكتوبر 2026)؛ والتاريخ هو وقت قراءة Basis له.",
   "US: eSIM only (dual eSIM)":
     "الولايات المتحدة: eSIM فقط (eSIM مزدوجة)",
-  "Scored on the most restrictive major-market model (US). Other regions were not checked on this network.":
-    "احتُسب على الطراز الأكثر تقييدًا في الأسواق الكبرى (الولايات المتحدة). ولم تُفحص المناطق الأخرى على هذه الشبكة.",
   "Satellite SOS (emergency)":
     "Satellite SOS (للطوارئ)",
   "Availability depends on country.":
@@ -264,4 +262,6 @@ export const text: PhoneTextAr = {
     "3,000 nits (ذروة)",
   "Google lists up to 2000 nits (HDR) and up to 3000 nits (peak brightness); the peak is scored.":
     "تذكر Google حتى 2000 nits (HDR) وحتى 3000 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
+  "Basis has no confirmed Egypt or Saudi Arabia version, so the most restrictive version elsewhere (US) is scored. Other regions were not checked on this network.":
+    "ليس لدى Basis نسخة مؤكدة لمصر أو السعودية، لذا تُحتسب النسخة الأكثر تقييدًا في غيرهما (الولايات المتحدة). ولم تُراجَع المناطق الأخرى على هذه الشبكة.",
 };

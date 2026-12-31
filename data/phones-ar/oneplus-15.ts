@@ -154,8 +154,6 @@ export const text: PhoneTextAr = {
     "23 ساعة و07 دقائق — نقاط الاستخدام الفعلي في GSMArena",
   "GSMArena calls this the highest Active Use Score it has recorded. European unit.":
     "يصفها GSMArena بأنها أعلى نقاط استخدام فعلي سجّلها. وحدة أوروبية.",
-  "GSMArena's European unit has two physical SIM slots plus eSIM (one slot disabled when eSIM is used). OnePlus US/UK/India pages list Dual eSIM, with a footnote that it is 'scheduled to be supported via OTA'. Basis could not confirm whether the US model has a physical SIM tray, so the most restrictive major-market configuration is not yet known.":
-    "وحدة GSMArena الأوروبية بمنفذين لشريحتين فعليتين إضافة إلى eSIM (يتعطل منفذ عند استخدام eSIM). وتذكر صفحات OnePlus الأمريكية والبريطانية والهندية eSIM مزدوجة، مع حاشية بأنها «من المقرر دعمها عبر تحديث OTA». ولم يتمكن Basis من تأكيد ما إذا كان الطراز الأمريكي يملك درج شريحة فعلية، لذا لا تُعرف بعد الإعدادات الأكثر تقييدًا في الأسواق الكبرى.",
   "No satellite feature listed":
     "لا توجد ميزة أقمار صناعية مذكورة",
   "No satellite feature appears on the OnePlus US product page or in GSMArena's spec sheet.":
@@ -308,4 +306,10 @@ export const text: PhoneTextAr = {
     "لا يُنشر عدد ترقيات النظام (6 سنوات من تحديثات الأمان)",
   "OnePlus's UK PSTI statement for model CPH2747 (OnePlus 15 on oneplus.com/uk/pstisoc) gives a defined security support period of 6 years, until 13 November 2031, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored. Android Authority and Notebookcheck report four major Android updates; Basis has not seen that on a OnePlus page.":
     "يحدد بيان الامتثال PSTI من OnePlus في المملكة المتحدة للطراز CPH2747 ‏(OnePlus 15 في oneplus.com/uk/pstisoc) فترة دعم أمني مدتها 6 سنوات حتى 13 نوفمبر 2031، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه. ويذكر Android Authority وNotebookcheck أربعة تحديثات رئيسية لنظام Android، لكن Basis لم تر ذلك في صفحة من OnePlus.",
+  "Physical SIM and eSIM (Saudi Arabia)":
+    "شريحة فعلية وeSIM (السعودية)",
+  "OnePlus Saudi Arabia lists eSIM as supported and a dual nano-SIM slot, and Basis scores the version sold there. Using eSIM disables one of the two slots on GSMArena's European unit. Basis could not confirm whether the US model has a physical SIM tray.":
+    "تذكر OnePlus السعودية أن eSIM مدعوم مع منفذ nano-SIM مزدوج، ويحتسب Basis النسخة المبيعة هناك. ويعطّل استخدام eSIM أحد المنفذين في وحدة GSMArena الأوروبية. ولم يتمكن Basis من تأكيد وجود درج شريحة فعلية في الطراز الأمريكي.",
+  "OnePlus Saudi Arabia lists a dual nano-SIM slot and eSIM.":
+    "تذكر OnePlus السعودية منفذ nano-SIM مزدوجًا وeSIM.",
 };

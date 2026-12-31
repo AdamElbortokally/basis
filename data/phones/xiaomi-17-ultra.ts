@@ -33,7 +33,7 @@ const phone: PhoneData = {
       availability: "Announced globally in Barcelona on February 28, 2026 at €1,499 (512GB) and €1,699 (1TB), with availability from early March 2026, per TechCabal. GSMArena lists the global model as released March 10, 2026.",
     },
     middleEast: {
-      sim: "Not confirmed by Basis sources — check local listing.",
+      sim: "Xiaomi Saudi Arabia and Egypt list nano SIM + nano SIM, nano SIM + eSIM or eSIM + eSIM.",
       bands: "Not confirmed by Basis sources — check local listing.",
       charging: "Not confirmed by Basis sources — check local listing.",
       availability: "Not confirmed by Basis sources — check local listing.",
@@ -75,6 +75,15 @@ const phone: PhoneData = {
     { group: "In the box", label: "Contents (Europe)", value: "Phone, USB-C to USB-A cable, transparent case. No charger.", sourceId: "gsmarena-review-global" },
   ],
   sources: [
+    {
+      id: "mi-sa-specs",
+      name: "Xiaomi Saudi Arabia — Xiaomi 17 Ultra specifications",
+      publisher: "Xiaomi",
+      url: "https://www.mi.com/sa-en/product/xiaomi-17-ultra/specs/",
+      accessed: "2026-12",
+      status: "verified",
+      note: "Xiaomi Egypt's page lists the same SIM options.",
+    },
     {
       id: "mi-global-specs",
       name: "Xiaomi — Xiaomi 17 Ultra specifications (global)",
@@ -407,14 +416,13 @@ const phone: PhoneData = {
       variants: [{ label: "6,800mAh unit (China)", value: "21:29h", sourceId: "gsmarena-review-china-battery" }],
     },
     "esim-support": {
-      value: "Varies by region — not scored",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "Basis scores the most restrictive major-market model, but no Xiaomi page confirms the China model's SIM layout. Notebookcheck's China review unit took two nano-SIMs with no eSIM (GSMArena's China listing agrees) — a third-party report, so it is not scored. Xiaomi's global spec page lists nano + nano, nano + eSIM or eSIM + eSIM, varying by region.",
-      variants: [{ label: "Global model (Xiaomi)", value: "Physical SIM and eSIM (varies by region)", sourceId: "mi-global-specs" }],
+      value: "Physical SIM and eSIM",
+      measure: "physical-and-esim",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "mi-sa-specs",
+      date: "2026-12-31",
+      note: "Xiaomi's Saudi Arabia and Egypt pages list nano + nano, nano + eSIM or eSIM + eSIM, and Basis scores the version sold there. Notebookcheck's Chinese unit had two nano-SIMs and no eSIM; Chinese versions are not scored.",
     },
     "satellite-messaging": {
       value: "Not listed for the global model",

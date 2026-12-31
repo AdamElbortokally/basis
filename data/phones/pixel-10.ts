@@ -335,7 +335,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "google-store-us-specs",
       date: "2025-08",
-      note: "Scored on the most restrictive major-market model (US). The UK model has one nano-SIM plus eSIM.",
+      note: "Basis has no confirmed Egypt or Saudi Arabia version, so the most restrictive version elsewhere (US) is scored. The UK model has one nano-SIM plus eSIM.",
       variants: [{ label: "UK / Europe", value: "Nano-SIM + eSIM", sourceId: "google-store-uk-specs" }],
     },
     "satellite-messaging": {

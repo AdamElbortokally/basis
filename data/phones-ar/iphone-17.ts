@@ -122,10 +122,6 @@ export const text: PhoneTextAr = {
     "نتيجة الاستخدام الفعلي في GSMArena: ‏14:59 ساعة",
   "Figure from the Tests section of GSMArena's spec page (checked 27 November 2026); the date is when Basis read it.":
     "الرقم من قسم الاختبارات في صفحة مواصفات GSMArena (تحقق في 27 نوفمبر 2026)؛ والتاريخ هو وقت قراءة Basis له.",
-  "US: eSIM only":
-    "الولايات المتحدة: eSIM فقط",
-  "Scored on the most restrictive major-market model (US). Apple's newsroom says the eSIM-only model is sold in several countries; Basis has not confirmed SIM options elsewhere.":
-    "احتُسب على الطراز الأكثر تقييدًا في الأسواق الكبرى (الولايات المتحدة). وتقول غرفة أخبار Apple إن الطراز الذي يعمل بـ eSIM فقط يُباع في عدة دول؛ ولم يؤكد Basis خيارات الشريحة في أماكن أخرى.",
   "Messages via satellite, plus Emergency SOS, Roadside Assistance and Find My":
     "الرسائل عبر الأقمار الصناعية، إضافة إلى طوارئ SOS والمساعدة على الطريق وFind My",
   "Availability varies by country.":
@@ -264,4 +260,10 @@ export const text: PhoneTextAr = {
     "لا يُنشر عدد ترقيات النظام (دعم أمني لمدة 5 سنوات على الأقل)",
   "Apple's UK PSTI statement for model A3520 (the iPhone 17 sold outside the US, China and the Gulf, per Apple's model-number page) gives a defined support period of a minimum of 5 years from 19 September 2025, but no number of iOS upgrades. Basis scores the period covered by both, so this is not scored.":
     "يحدد بيان الامتثال PSTI من Apple في المملكة المتحدة للطراز A3520 (هاتف iPhone 17 المبيع خارج الولايات المتحدة والصين والخليج، وفق صفحة أرقام الطرازات لدى Apple) فترة دعم لا تقل عن 5 سنوات من 19 سبتمبر 2025، دون ذكر عدد ترقيات iOS. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه.",
+  "eSIM only (Saudi Arabia and the US)":
+    "eSIM فقط (السعودية والولايات المتحدة)",
+  "Apple Saudi Arabia lists dual eSIM only, \"not compatible with physical SIM cards\", and Basis scores the version sold there.":
+    "تذكر Apple السعودية eSIM مزدوجة فقط، «not compatible with physical SIM cards» أي غير متوافق مع الشرائح الفعلية، ويحتسب Basis النسخة المبيعة هناك.",
+  "Saudi Arabia: dual eSIM only, no physical SIM (Apple Saudi Arabia).":
+    "السعودية: eSIM مزدوجة فقط دون شريحة فعلية (Apple السعودية).",
 };

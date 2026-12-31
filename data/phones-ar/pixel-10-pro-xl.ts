@@ -176,8 +176,6 @@ export const text: PhoneTextAr = {
     "الرقم مأخوذ من قسم الاختبارات في صفحة مواصفات GSMArena. وتقول مراجعة GSMArena إن نتائج البطارية حُدّثت في 28 أكتوبر 2025؛ ولم يتمكن Basis من تأكيد الرقم في صفحة المراجعة نفسها، لذا يعكس التاريخ ذلك التحديث.",
   "US: eSIM only (dual eSIM)":
     "الولايات المتحدة: eSIM فقط (eSIM مزدوجة)",
-  "Scored on the most restrictive major-market model (US). UK and India models keep a physical nano SIM plus eSIM.":
-    "احتُسب على الطراز الأكثر تقييدًا في الأسواق الكبرى (الولايات المتحدة). ويحتفظ طرازا المملكة المتحدة والهند بشريحة nano فعلية إضافة إلى eSIM.",
   "UK model":
     "الطراز البريطاني",
   "India model":
@@ -330,4 +328,6 @@ export const text: PhoneTextAr = {
     "3,300 nits (ذروة)",
   "Google lists up to 2200 nits (HDR) and up to 3300 nits (peak brightness); the peak is scored.":
     "تذكر Google حتى 2200 nits (HDR) وحتى 3300 nits (سطوع الذروة)؛ وتُحتسب الذروة.",
+  "Basis has no confirmed Egypt or Saudi Arabia version, so the most restrictive version elsewhere (US) is scored. UK and India models keep a physical nano SIM plus eSIM.":
+    "ليس لدى Basis نسخة مؤكدة لمصر أو السعودية، لذا تُحتسب النسخة الأكثر تقييدًا في غيرهما (الولايات المتحدة). ويحتفظ الطرازان البريطاني والهندي بشريحة nano SIM فعلية مع eSIM.",
 };

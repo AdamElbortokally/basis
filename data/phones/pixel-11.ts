@@ -431,7 +431,7 @@ const phone: PhoneData = {
       reportedBy: "manufacturer",
       sourceId: "google-store-us-specs",
       date: "2026-08",
-      note: "Scored on the most restrictive major-market model (US). Other regions were not checked on this network.",
+      note: "Basis has no confirmed Egypt or Saudi Arabia version, so the most restrictive version elsewhere (US) is scored. Other regions were not checked on this network.",
     },
     "satellite-messaging": {
       value: "Satellite SOS (emergency)",

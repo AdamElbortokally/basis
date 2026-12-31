@@ -37,7 +37,7 @@ const phone: PhoneData = {
       availability: "Not confirmed by Basis sources — check local listing.",
     },
     middleEast: {
-      sim: "Not confirmed by Basis sources — check local listing.",
+      sim: "vivo Egypt lists SIM1 + SIM2, SIM1 + eSIM or two eSIMs.",
       bands: "Not confirmed by Basis sources — check local listing.",
       charging: "Not confirmed by Basis sources — check local listing.",
       availability: "Not checked by Basis yet: see the brand's local site.",
@@ -124,6 +124,14 @@ const phone: PhoneData = {
     },
   ],
   sources: [
+    {
+      id: "vivo-eg-params",
+      name: "vivo Egypt — V80 FE specifications",
+      publisher: "vivo",
+      url: "https://www.vivo.com/eg/products/param/v80-fe",
+      accessed: "2026-12",
+      status: "verified",
+    },
     {
       id: "vivo-in-params",
       name: "vivo India — vivo V80 FE specifications",
@@ -348,13 +356,13 @@ const phone: PhoneData = {
       note: "Basis has not found an independent test of the vivo V80 FE yet (December 2026).",
     },
     "esim-support": {
-      value: "Data pending",
-      measure: null,
-      evidence: "Data pending",
-      reportedBy: "none",
-      sourceId: null,
-      date: null,
-      note: "vivo's own pages disagree: the India spec page lists SIM1 + SIM2 only, while its online store also lists eSIM. Not scored until vivo's pages agree.",
+      value: "Physical SIM and eSIM (Egypt)",
+      measure: "physical-and-esim",
+      evidence: "Official specification",
+      reportedBy: "manufacturer",
+      sourceId: "vivo-eg-params",
+      date: "2026-12-31",
+      note: "vivo Egypt lists SIM1 + SIM2 / SIM1 + eSIM / eSIM1 + eSIM2, and Basis scores the version sold there. In India, vivo's own pages disagree: the spec page lists SIM1 + SIM2 only, while its online store also lists eSIM.",
     },
     "satellite-messaging": {
       value: "Not listed",
@@ -455,11 +463,11 @@ const phone: PhoneData = {
     },
   },
   strengths: ["50MP ultra-wide with autofocus.", "7,000mAh battery with 90W charging and a charger in the box (India).", "Water and dust protection rated IP68 and IP69.", "Four system upgrades and six years of security updates."],
-  weaknesses: ["No independent tests yet.", "No telephoto camera.", "vivo's pages disagree on eSIM.", "No wireless charging and no memory card."],
+  weaknesses: ["No independent tests yet.", "No telephoto camera.", "In India, vivo's pages disagree on eSIM.", "No wireless charging and no memory card."],
   verdict: {
     headline: "A slim 6.59-inch vivo with a 50MP ultra-wide and a 7,000mAh battery, but no telephoto and no independent tests yet.",
     bestFor: ["People who take group and wide photos", "People who want a smaller phone", "Heavy users who want a big battery"],
-    avoidIf: ["You want optical zoom", "You want measured results before buying", "You depend on eSIM"],
+    avoidIf: ["You want optical zoom", "You want measured results before buying", "You need eSIM on an Indian model"],
     reasonToBuy: "A big battery and a detailed ultra-wide in a slim body.",
     reasonNotTo: "No telephoto, and its speed and battery life are still unmeasured.",
     overlookedAdvantage: "The front camera has autofocus and records 4K.",

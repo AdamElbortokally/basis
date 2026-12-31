@@ -330,13 +330,13 @@ const phone: PhoneData = {
       note: "Notebookcheck's Wi-Fi browsing test ran for 14h 48min. Basis scores only GSMArena's Active Use Score, so this is not scored.",
     },
     "esim-support": {
-      value: "Physical SIM only (India); eSIM in Saudi Arabia",
-      measure: "physical-only",
+      value: "Physical SIM and eSIM (Saudi Arabia)",
+      measure: "physical-and-esim",
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "samsung-in",
+      sourceId: "samsung-sa",
       date: "2026-12-31",
-      note: "Samsung India lists two nano-SIMs and no eSIM; Samsung Saudi Arabia lists SIM 1 + SIM 2 / SIM 1 + eSIM / dual eSIM. Basis scores the most restrictive major market.",
+      note: "Samsung Saudi Arabia lists SIM 1 + SIM 2 / SIM 1 + eSIM / dual eSIM, and Basis scores the version sold there. Samsung India lists two nano-SIMs and no eSIM.",
     },
     "satellite-messaging": {
       value: "No satellite feature listed",

@@ -56,7 +56,7 @@ A figure that only appears in a third-party **spec database** (not the manufactu
 | `wired-charging` | W |
 | `wireless-charging` | W |
 | `independent-endurance` | GSMArena Active Use Score in hours (e.g. 15h 32m → `15.53`) |
-| `esim-support` | `"physical-only"` / `"esim-only"` / `"physical-and-esim"` — score the most restrictive major-market model, note the others |
+| `esim-support` | `"physical-only"` / `"esim-only"` / `"physical-and-esim"` — score the most restrictive version sold in Egypt or Saudi Arabia (the maker's own page for that country). If neither is known, score the most restrictive version confirmed in another country (US, UK, India and so on) and say so in the note. Never score a version sold in China. Decided by Adam on 31 Dec 2026 |
 | `satellite-messaging` | `"none"` / `"emergency-only"` / `"messaging"` |
 | `launch-price-usd` | USD number; must equal `pricing.launchPriceUSD`. If there was no US launch, use the brand's official launch price in another currency (press release or official launch page — never a store price), convert it, fill `pricing.converted` (`amount`, `currency`, `perUSD`, `asOf`) and say "converted" in `pricing.display` and the factor `value`. The build checks the arithmetic. **A UK price has 20% VAT in it:** add `tax: { rate: 20, url: "https://www.gov.uk/vat-rates", checked: "YYYY-MM-DD" }` to `pricing.converted`, make the dollars `amount / 1.2 / perUSD`, and end `display` and the factor value with "without the 20% UK tax" (`lib/converted.ts`; `npm run validate` fails otherwise). **A UAE price has 5% VAT in it:** the same with `rate: 5`, the address in `lib/converted.ts`, `amount / 1.05 / perUSD` and "without the 5% UAE tax". Other countries are converted as announced and must not carry a `tax`. |
 

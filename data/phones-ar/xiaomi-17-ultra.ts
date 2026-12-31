@@ -166,14 +166,6 @@ export const text: PhoneTextAr = {
     "وحدة 6,800mAh (الصين)",
   "21:29h":
     "21:29 ساعة",
-  "Varies by region — not scored":
-    "يختلف حسب المنطقة — لا يُحتسب",
-  "Basis scores the most restrictive major-market model, but no Xiaomi page confirms the China model's SIM layout. Notebookcheck's China review unit took two nano-SIMs with no eSIM (GSMArena's China listing agrees) — a third-party report, so it is not scored. Xiaomi's global spec page lists nano + nano, nano + eSIM or eSIM + eSIM, varying by region.":
-    "يحتسب Basis الطراز الأكثر تقييدًا في الأسواق الكبرى، لكن لا توجد صفحة من Xiaomi تؤكد ترتيب الشرائح في الطراز الصيني. وكانت وحدة مراجعة Notebookcheck الصينية تقبل شريحتي nano-SIM دون eSIM (وتتفق معها قائمة GSMArena الصينية) — وهو تقرير من طرف ثالث، لذا لا يُحتسب. وتذكر صفحة المواصفات العالمية من Xiaomi ‏nano + nano، أو nano + eSIM، أو eSIM + eSIM، بحسب المنطقة.",
-  "Global model (Xiaomi)":
-    "الطراز العالمي (Xiaomi)",
-  "Physical SIM and eSIM (varies by region)":
-    "شريحة فعلية وeSIM (يختلف حسب المنطقة)",
   "Not listed for the global model":
     "غير مذكور للطراز العالمي",
   "Xiaomi's global spec and product pages list no satellite feature ('Xiaomi Offline Communication' is short-range radio, not satellite). GSMArena's China spec page lists two-way satellite communication and PhoneArena lists emergency SOS via satellite; Basis did not confirm either on a Xiaomi page, so the China feature is not scored.":
@@ -324,4 +316,10 @@ export const text: PhoneTextAr = {
     "لا يُنشر عدد ترقيات النظام (تحديثات الأمان حتى فبراير 2032)",
   "Xiaomi's Trust Center support list (trust.mi.com) gives the Xiaomi 17 Ultra a security-update end date of 28 February 2032, 6 years after its 28 February 2026 listing, but no number of OS upgrades. Basis scores the period covered by both, so this is not scored. GSMArena's review says Xiaomi promises 5 major OS upgrades, but Basis could not open a Xiaomi page stating this.":
     "تحدد قائمة الدعم في مركز الثقة لدى Xiaomi ‏(trust.mi.com) لهاتف Xiaomi 17 Ultra تاريخ انتهاء لتحديثات الأمان هو 28 فبراير 2032، أي بعد 6 سنوات من إدراجه في 28 فبراير 2026، دون ذكر عدد ترقيات النظام. تحتسب Basis الفترة التي يشملها الأمران معًا، لذا لا تُحتسب هذه. ويقول GSMArena في مراجعته إن Xiaomi تعد بـ5 ترقيات رئيسية للنظام، لكن Basis لم تتمكن من فتح صفحة من Xiaomi تذكر ذلك.",
+  "Physical SIM and eSIM":
+    "شريحة فعلية وeSIM",
+  "Xiaomi's Saudi Arabia and Egypt pages list nano + nano, nano + eSIM or eSIM + eSIM, and Basis scores the version sold there. Notebookcheck's Chinese unit had two nano-SIMs and no eSIM; Chinese versions are not scored.":
+    "تذكر صفحتا Xiaomi في السعودية ومصر nano + nano أو nano + eSIM أو eSIM + eSIM، ويحتسب Basis النسخة المبيعة هناك. وكانت وحدة Notebookcheck الصينية بشريحتي nano-SIM ودون eSIM؛ والنسخ الصينية لا تُحتسب.",
+  "Xiaomi Saudi Arabia and Egypt list nano SIM + nano SIM, nano SIM + eSIM or eSIM + eSIM.":
+    "تذكر Xiaomi السعودية ومصر nano SIM + nano SIM أو nano SIM + eSIM أو eSIM + eSIM.",
 };

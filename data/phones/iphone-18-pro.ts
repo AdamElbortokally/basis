@@ -32,7 +32,7 @@ const phone: PhoneData = {
       availability: "Apple's UK newsroom lists a £1,199 starting price.",
     },
     middleEast: {
-      sim: "Not confirmed by Basis sources — GSMArena lists nano-SIM + eSIM for international models.",
+      sim: "Saudi Arabia: dual eSIM only, no physical SIM. Egypt: nano-SIM and eSIM (Apple's pages for each country).",
       bands: "Not confirmed by Basis sources — check local listing.",
       charging: "Not confirmed by Basis sources — check local listing.",
       availability: "Apple published UAE and Saudi Arabia newsroom pages for the launch.",
@@ -63,6 +63,14 @@ const phone: PhoneData = {
     { group: "Connectivity", label: "Satellite", value: "Emergency SOS, Roadside Assistance, Messages and Find My via satellite", sourceId: "apple-specs" },
   ],
   sources: [
+    {
+      id: "apple-sa-specs",
+      name: "Apple Saudi Arabia — iPhone 18 Pro and 18 Pro Max technical specifications",
+      publisher: "Apple",
+      url: "https://www.apple.com/sa/iphone-18-pro/specs/",
+      accessed: "2026-12",
+      status: "verified",
+    },
     {
       id: "apple-specs",
       name: "Apple — iPhone 18 Pro and 18 Pro Max technical specifications",
@@ -325,13 +333,13 @@ const phone: PhoneData = {
       note: "Measured on the physical-SIM model; GSMArena's spec page shows 16:44h. The US eSIM-only model has a larger battery per GSMArena.",
     },
     "esim-support": {
-      value: "US: eSIM only (dual eSIM)",
+      value: "eSIM only (Saudi Arabia and the US)",
       measure: "esim-only",
       evidence: "Official specification",
       reportedBy: "manufacturer",
-      sourceId: "apple-specs",
-      date: "2026-09",
-      note: "Scored on the most restrictive major-market model (US). GSMArena lists nano-SIM + eSIM internationally.",
+      sourceId: "apple-sa-specs",
+      date: "2026-12-31",
+      note: "Apple Saudi Arabia lists dual eSIM only, \"not compatible with physical SIM cards\", and Basis scores the version sold there. Apple Egypt lists nano-SIM and eSIM.",
       variants: [{ label: "International (GSMArena)", value: "Nano-SIM + eSIM", sourceId: "gsmarena-specs" }],
     },
     "satellite-messaging": {
