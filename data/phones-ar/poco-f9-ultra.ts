@@ -14,10 +14,10 @@ export const text: PhoneTextAr = {
     "6.9 بوصة",
   "235 g":
     "235 غ",
-  "About $1,216 (12GB / 256GB) — converted from £899, Xiaomi UK's original price":
-    "حوالي $1,216 (‏12GB / 256GB) — محوّل من £899، السعر الأصلي لدى Xiaomi المملكة المتحدة",
-  "No US launch. Xiaomi UK lists an original price of £899 for the 12GB / 256GB model. Converted at 0.73904 GBP per US dollar (European Central Bank reference rates for 1 September 2026: 1.159 USD and 0.85655 GBP per euro). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
-    "لا إطلاق في الولايات المتحدة. تذكر Xiaomi المملكة المتحدة سعرًا أصليًا £899 لنسخة 12GB / 256GB. حُوّل بسعر 0.73904 جنيه إسترليني لكل دولار أمريكي (أسعار البنك المركزي الأوروبي المرجعية ليوم 1 سبتمبر 2026: ‏1.159 دولار و0.85655 جنيه إسترليني لكل يورو). تشمل أسعار المملكة المتحدة ضريبة القيمة المضافة، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو السعر أعلى قليلًا بجانب الأسعار الأمريكية.",
+  "About $1,014 (12GB / 256GB) — converted from £899, Xiaomi UK's original price, without the 20% UK tax":
+    "حوالي $1,014 (‏12GB / 256GB) — محوّل من £899، السعر الأصلي لدى Xiaomi المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Xiaomi UK lists an original price of £899 for the 12GB / 256GB model. Converted at 0.73904 GBP per US dollar (European Central Bank reference rates for 1 September 2026: 1.159 USD and 0.85655 GBP per euro). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£899 becomes £749.17; rate from gov.uk).":
+    "لا إطلاق في الولايات المتحدة. تذكر Xiaomi المملكة المتحدة سعرًا أصليًا £899 لنسخة 12GB / 256GB. حُوّل بسعر 0.73904 جنيه إسترليني لكل دولار أمريكي (أسعار البنك المركزي الأوروبي المرجعية ليوم 1 سبتمبر 2026: ‏1.159 دولار و0.85655 جنيه إسترليني لكل يورو). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£899 تصبح £749.17؛ والنسبة من gov.uk).",
   "Xiaomi's global band list includes n66/n77/n78 but not n71; check carrier support before importing.":
     "تتضمن قائمة النطاقات العالمية من Xiaomi ‏n66/n77/n78 دون n71؛ تحقّق من دعم شركة الاتصالات قبل الاستيراد.",
   "Basis found no official US listing.":
@@ -140,10 +140,10 @@ export const text: PhoneTextAr = {
     "1.5 م من الماء العذب لمدة تصل إلى 30 دقيقة.",
   "Xiaomi lists 10,000 nits on 1% of the screen and 4,500 nits on 25%. Held back: Basis compares Xiaomi phones on the 25% figure, and 4,500 nits reaches the top of the brightness scale.":
     "تذكر Xiaomi ‏10,000 شمعة على 1% من الشاشة و4,500 شمعة على 25%. لم يُحتسب: يقارن Basis هواتف Xiaomi برقم 25%، و4,500 شمعة تبلغ أعلى مقياس السطوع.",
-  "About $1,216 (12GB / 256GB, converted from £899)":
-    "حوالي $1,216 (‏12GB / 256GB، محوّل من £899)",
-  "Converted from Xiaomi UK's original price at 0.73904 GBP/USD (ECB, 2026-09-01); includes VAT.":
-    "محوّل من السعر الأصلي لدى Xiaomi المملكة المتحدة بسعر 0.73904 GBP/USD (‏ECB، ‏2026-09-01)؛ ويشمل ضريبة القيمة المضافة.",
+  "About $1,014 (12GB / 256GB, converted from £899 without the 20% UK tax)":
+    "حوالي $1,014 (‏12GB / 256GB، محوّل من £899 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from Xiaomi UK's original price at 0.73904 GBP/USD (ECB, 2026-09-01); the 20% UK VAT is taken out first (gov.uk).":
+    "محوّل من السعر الأصلي لدى Xiaomi المملكة المتحدة بسعر 0.73904 GBP/USD (‏ECB، ‏2026-09-01)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "A 5× stabilised periscope and a 50MP ultra-wide beside a 200MP main camera that reviewers found weaker in low light than last year's.":
     "بيريسكوب 5× مثبّت وعدسة واسعة جدًا 50MP بجانب كاميرا رئيسية 200MP وجدها المراجعون أضعف في الإضاءة الخافتة من كاميرا العام الماضي.",
   "200MP main, 50MP 5× periscope, 50MP ultra-wide":

@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.9 بوصة",
   "218.4 g (Black, White); 219 g (Starlit Green) — global model":
     "218.4 غ (Black، White)؛ ‏219 غ (Starlit Green) — الطراز العالمي",
-  "About $1,750 (16GB / 512GB) — converted from £1,299, the official UK launch price":
-    "نحو $1,750 (16GB / 512GB) — محوّلًا من £1,299، سعر الإطلاق الرسمي في المملكة المتحدة",
-  "No US launch. Xiaomi UK lists £1,299 for the 16GB / 512GB model (UK launch, 28 February 2026). Converted at 0.74231 GBP per US dollar (European Central Bank reference rate, 2026-02-27). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices. Rate from 27 February 2026, the last ECB reference day before the Saturday launch.":
-    "لا يوجد إطلاق في الولايات المتحدة. تذكر Xiaomi UK سعر £1,299 لطراز 16GB / 512GB (الإطلاق البريطاني، 28 فبراير 2026). حُوّل بسعر 0.74231 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-02-27). تشمل الأسعار البريطانية ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا بجانب الأسعار الأمريكية. السعر من 27 فبراير 2026، آخر يوم مرجعي للبنك المركزي الأوروبي قبل إطلاق يوم السبت.",
+  "About $1,458 (16GB / 512GB) — converted from £1,299, the official UK launch price, without the 20% UK tax":
+    "نحو $1,458 (16GB / 512GB) — محوّلًا من £1,299، سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Xiaomi UK lists £1,299 for the 16GB / 512GB model (UK launch, 28 February 2026). Converted at 0.74231 GBP per US dollar (European Central Bank reference rate, 2026-02-27). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£1,299 becomes £1,082.50; rate from gov.uk). Rate from 27 February 2026, the last ECB reference day before the Saturday launch.":
+    "لا يوجد إطلاق في الولايات المتحدة. تذكر Xiaomi UK سعر £1,299 لطراز 16GB / 512GB (الإطلاق البريطاني، 28 فبراير 2026). حُوّل بسعر 0.74231 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-02-27). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£1,299 تصبح £1,082.50؛ والنسبة من gov.uk). السعر من 27 فبراير 2026، آخر يوم مرجعي للبنك المركزي الأوروبي قبل إطلاق يوم السبت.",
   "Not confirmed by Basis sources — check local listing. Xiaomi's global spec page lists dual SIM (nano + nano, nano + eSIM, or eSIM + eSIM) and says this varies by region.":
     "غير مؤكد في مصادر Basis — تحقّق من القائمة المحلية. وتذكر صفحة المواصفات العالمية من Xiaomi شريحتين (nano + nano، أو nano + eSIM، أو eSIM + eSIM) وتقول إن ذلك يختلف حسب المنطقة.",
   "Xiaomi's global spec page lists LTE B2/4/5/12/13/17/25/26/66/71 and 5G n2/5/25/26/66/71/77 among its bands, but Basis found no official US model or carrier certification. Check your carrier before importing.":
@@ -182,10 +182,10 @@ export const text: PhoneTextAr = {
     "بانتظار البيانات",
   "Basis has not yet adopted a comparable cross-platform on-device AI test.":
     "لم يعتمد Basis بعد اختبارًا قابلًا للمقارنة للذكاء الاصطناعي على الجهاز عبر المنصات.",
-  "About $1,750 (16GB / 512GB, converted from £1,299)":
-    "نحو $1,750 (16GB / 512GB، محوّلًا من £1,299)",
-  "Converted from the official UK launch price at 0.74231 GBP/USD (ECB, 2026-02-27); includes VAT.":
-    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74231 GBP/USD ‏(ECB، 2026-02-27)؛ شامل ضريبة القيمة المضافة.",
+  "About $1,458 (16GB / 512GB, converted from £1,299 without the 20% UK tax)":
+    "نحو $1,458 (16GB / 512GB، محوّلًا من £1,299 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from the official UK launch price at 0.74231 GBP/USD (ECB, 2026-02-27); the 20% UK VAT is taken out first (gov.uk).":
+    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74231 GBP/USD ‏(ECB، 2026-02-27)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "A top-tier camera phone on paper and in testing: 1-inch main sensor, 50MP ultra-wide, and a 200MP telephoto with real continuous optical zoom.":
     "هاتف تصوير من الطراز الأول على الورق وفي الاختبار: مستشعر رئيسي مقاس 1 بوصة، وواسعة جدًا 50MP، وعدسة تقريب 200MP بتقريب بصري مستمر حقيقي.",
   "DXOMARK rated it 166 overall, with the ultra-wide (160) its weakest sub-score. Zoom beyond 100mm is cropping, not optical.":

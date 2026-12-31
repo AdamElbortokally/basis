@@ -95,8 +95,8 @@ export function dataKeys(): Set<string> {
   // The feature registry behind the Explore panel and /features/.
   for (const g of FEATURE_GROUPS) [g.label, g.intro].forEach(add);
   for (const f of FEATURES) [f.name, f.blurb, f.where].forEach(add);
-  // Notes on method changes in the "What changed" log.
-  for (const e of CHANGELOG) if (e.type === "method") add(e.note);
+  // Notes on method and evidence changes in the "What changed" log.
+  for (const e of CHANGELOG) if (e.type === "method" || e.type === "evidence") add(e.note);
   // Reasons lib/scoring.ts attaches to excluded factors, and its empty-score formula.
   ["No entry for this phone.", "Data pending.", "No source attached.", "Source could not be verified.", "Value could not be rated by the rubric.", "Absence can only be confirmed for a yes/no feature.", "No evidenced factors yet, so no score.", "Value is judged against the whole catalogue and is not computed here.", "Value needs a solid overall score first.", "No solid overall score and price, so no Value yet."].forEach(add);
   // Errors the Ask Basis function can return (shown to the visitor).

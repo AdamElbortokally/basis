@@ -178,8 +178,8 @@ export const text: PhoneTextAr = {
     "مقاطع مقرّبة عند 3×",
   "A good peak, but the GPU throttles heavily in long sessions despite the vapor chamber.":
     "ذروة جيدة، لكن معالج الرسوميات يخفض أداءه بشدة في الجلسات الطويلة رغم غرفة التبخير.",
-  "64.8% GPU stability is the lowest of the Android mid-rangers on Basis; GSMArena also could not get games to run dependably above 60fps.":
-    "ثبات 64.8% لمعالج الرسوميات هو الأدنى بين هواتف Android المتوسطة في Basis؛ ولم يتمكن GSMArena أيضًا من تشغيل الألعاب بثبات فوق 60fps.",
+  "GPU stability is only 64.8%, so long games slow down; GSMArena also could not get games to run dependably above 60fps.":
+    "ثبات معالج الرسوميات 64.8% فقط، فيتباطأ الأداء في الألعاب الطويلة؛ ولم يتمكن GSMArena أيضًا من تشغيل الألعاب بثبات فوق 60fps.",
   "Snapdragon 7 Gen 4, 120Hz OLED, vapor chamber":
     "Snapdragon 7 Gen 4، شاشة OLED بمعدل 120Hz، غرفة تبخير",
   "Adreno 722 GPU scoring 2,091 in Wild Life Extreme, falling to 1,354 under sustained load":

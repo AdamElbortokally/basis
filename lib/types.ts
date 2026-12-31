@@ -330,7 +330,7 @@ export interface PhoneData {
     display: string;
     /**
      * Set when launchPriceUSD is converted from an official non-US launch price.
-     * launchPriceUSD must equal round(amount / perUSD); display must say it is converted.
+     * launchPriceUSD must equal round(amount without its tax / perUSD); display must say it is converted.
      */
     converted?: {
       amount: number;
@@ -339,6 +339,18 @@ export interface PhoneData {
       perUSD: number;
       /** When the rate was taken, "YYYY-MM" or "YYYY-MM-DD". */
       asOf: string;
+      /**
+       * Tax inside `amount`, taken out before converting because US launch prices exclude sales tax.
+       * Required for every currency in lib/converted.ts TAX_IN_PRICE (UK prices), forbidden for the others.
+       */
+      tax?: {
+        /** Percent, e.g. 20. */
+        rate: number;
+        /** The official page that states the rate. */
+        url: string;
+        /** When that page was read, "YYYY-MM-DD". */
+        checked: string;
+      };
     };
     note: string;
     sourceId: string | null;

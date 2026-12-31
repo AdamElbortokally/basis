@@ -248,8 +248,8 @@ export function classStanding(phone: PhoneData, phones: PhoneData[]): { cls: Cla
   if (cls === null) return null;
   const own = scorePhone(phone, "class").overall;
   if (own === null) return null;
-  // Ties on the class scale are broken by the headline (market) score, the order the best-pick badge uses,
-  // so "rank 1 among phones at its price" and the badge never disagree.
+  // Ties on the class scale are broken by the headline (market) score. The two orders can still name different phones;
+  // the best-pick badge (lib/bestpick.ts) needs both.
   const ownMarket = scorePhone(phone).overall ?? -1;
   const peers: { o: number; m: number }[] = [];
   for (const p of phones) {

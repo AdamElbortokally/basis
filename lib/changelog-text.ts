@@ -119,7 +119,7 @@ export function entryLines(locale: Locale, e: ChangeEntry): string[] {
       ...e.phones.map((p) => `${p.name}: ${p.scores.map((s) => scoreMoveText(locale, s)).join(sep(locale))}`),
     ];
   if (e.type === "added") return e.scores.map((s) => scoreValueText(locale, s));
-  return [...e.factors.map((f) => factorMoveText(locale, f)), ...e.scores.map((s) => scoreMoveText(locale, s))];
+  return [...(e.note ? [t(locale, e.note)] : []), ...e.factors.map((f) => factorMoveText(locale, f)), ...e.scores.map((s) => scoreMoveText(locale, s))];
 }
 
 /** The log newest first, each entry with its anchor on /changes/. */

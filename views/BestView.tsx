@@ -2,6 +2,7 @@ import { BreadcrumbLd, JsonLd } from "../components/JsonLd.tsx";
 import { Price } from "../components/Price.tsx";
 import { BestForIndex } from "./BestForView.tsx";
 import { CurrencyNote, TierLabel } from "../components/Usd.tsx";
+import { bestInClassSlugs } from "../lib/bestpick.ts";
 import { MARGIN, withinMargin } from "../lib/compare.ts";
 import { href, t, type Locale } from "../lib/i18n.ts";
 import { groupName } from "../lib/labels.ts";
@@ -34,6 +35,7 @@ export function BestView({ locale }: { locale: Locale }) {
     });
     return { tier, rows, overall, leaders, unscored: rows.length - overall.length };
   });
+  const picks = bestInClassSlugs(phones);
   const unpriced = phones.filter((p) => p.pricing.launchPriceUSD === null);
   // Value at local prices: computed in lib/scoring.ts (localValueRanking) from fresh official-store prices.
   const local = (["EG", "SA"] as const).map((m) => ({ m, ...localValue(phones, m) }));
@@ -66,10 +68,12 @@ export function BestView({ locale }: { locale: Locale }) {
         <ol className="ladder">
           {ranges.map(({ tier, rows, overall, leaders, unscored }, step) => {
             // Amber marks the one best pick of a step only when it clearly leads: a full overall score and a gap
-            // beyond the tie margin (same rule as the area leaders below). Otherwise no phone is marked.
+            // beyond the tie margin (same rule as the area leaders below), and when it also ranks first among phones at
+            // its price, as the badge on its own page needs (lib/bestpick.ts). Otherwise no phone is marked.
             const top = overall[0];
             const second = overall[1];
             const clear = top && (!second || !withinMargin(top.s.overall as number, second.s.overall as number));
+            const pick = clear && picks.has(top.p.identity.slug);
             return (
               <li className="ladder-step" key={tier.id} style={{ ["--step" as string]: step }} aria-labelledby={`range-${tier.id}`}>
                 <header>
@@ -83,14 +87,14 @@ export function BestView({ locale }: { locale: Locale }) {
                 {overall.length ? (
                   <ol className="ladder-top">
                     {overall.slice(0, 3).map(({ p, s }, i) => (
-                      <li key={p.identity.slug} className={i === 0 && clear ? "pick" : ""}>
+                      <li key={p.identity.slug} className={i === 0 && pick ? "pick" : ""}>
                         <span className="best-rank">{i + 1}</span>
                         <span className="ladder-name">
                           {link(p.identity.slug, fullName(p))}
                           <small>
                             <Price phone={p} withNote={false} inline />
                           </small>
-                          {i === 0 && clear ? <em className="pick-badge">{t(locale, "Best pick")}</em> : null}
+                          {i === 0 && pick ? <em className="pick-badge">{t(locale, "Best pick")}</em> : null}
                           {i < 2 && second && !clear ? <em className="tie-badge">{t(locale, "too close to call")}</em> : null}
                         </span>
                         <span className="ladder-score">
@@ -215,8 +219,8 @@ export function BestView({ locale }: { locale: Locale }) {
           {rich(
             locale,
             unpriced.length === 1
-              ? "Price ranges follow US launch prices; “about” marks an official non-US launch price converted to dollars. In SAR or EGP, a phone shows its official local store price when Basis tracks one, otherwise its launch price converted and marked ≈. {n} phone has no official launch price Basis could verify ({list}), so it isn't placed in a price range here. To weigh phones across price ranges, use {find} or {compare}, which use the full-market scale."
-              : "Price ranges follow US launch prices; “about” marks an official non-US launch price converted to dollars. In SAR or EGP, a phone shows its official local store price when Basis tracks one, otherwise its launch price converted and marked ≈. {n} phones have no official launch price Basis could verify ({list}), so they aren't placed in a price range here. To weigh phones across price ranges, use {find} or {compare}, which use the full-market scale.",
+              ? "Price ranges follow US launch prices; “about” marks an official non-US launch price converted to dollars (UK prices without their 20% tax). In SAR or EGP, a phone shows its official local store price when Basis tracks one, otherwise its launch price converted and marked ≈. {n} phone has no official launch price Basis could verify ({list}), so it isn't placed in a price range here. To weigh phones across price ranges, use {find} or {compare}, which use the full-market scale."
+              : "Price ranges follow US launch prices; “about” marks an official non-US launch price converted to dollars (UK prices without their 20% tax). In SAR or EGP, a phone shows its official local store price when Basis tracks one, otherwise its launch price converted and marked ≈. {n} phones have no official launch price Basis could verify ({list}), so they aren't placed in a price range here. To weigh phones across price ranges, use {find} or {compare}, which use the full-market scale.",
             {
               n: String(unpriced.length),
               list: unpriced.map(fullName).join(sep),

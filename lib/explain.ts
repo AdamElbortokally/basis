@@ -4,7 +4,7 @@
 // synthetic-customer report (scripts/personas.ts) show exactly the same words.
 import { msg, t, type Locale } from "./i18n.ts";
 import { basisNote } from "./labels.ts";
-import type { MatchFilters, MatchResult, matchPhones } from "./matcher.ts";
+import { launchPriceText, type MatchFilters, type MatchResult, type matchPhones } from "./matcher.ts";
 import { fullName } from "./names.ts";
 import { MARKETS, money, rateFor } from "./prices.ts";
 import { GROUPS } from "./rubrics.ts";
@@ -56,7 +56,7 @@ function budgetLines(result: MatchOutcome, filters: MatchFilters, locale: Locale
     const vars = {
       country,
       budget,
-      original: `${b.original!.amount.toLocaleString("en-US")} ${b.original!.currency}`,
+      original: launchPriceText(b.original!.amount, b.original!.currency, b.original!.taxRate, locale),
       store: t(locale, b.store ?? ""),
       usd: money(b.usd, "USD"),
       local: rate ? money(b.usd * rate.perUSD, local.currency, locale) : "",
@@ -154,14 +154,28 @@ export function answerText(
     notes.push({ kind: "ceiling", text: t(locale, "Limited to the cheapest third of the phones Basis can price (up to about {price}).", { price: usd(result.cheapCeilingUSD) }) });
   if (best.price && best.price.source === "official-store")
     notes.push({ kind: "store-priced", text: t(locale, "No US launch price: priced from its official store listing, about {price}.", { price: usd(best.price.usd) }) });
-  if (result.heldBack.length)
+  // Two reasons to hold a phone back; one that has both is explained by the first.
+  const provisional = result.heldBack.filter((r) => r.leansOnProvisional);
+  const weak = result.heldBack.filter((r) => !r.leansOnProvisional);
+  if (provisional.length)
     notes.push({
       kind: "held-back",
-      text: t(locale, result.heldBack.length > 1
+      text: t(locale, provisional.length > 1
         ? "{phones} have a higher fit (up to {fit}%), but part of each rests on a provisional score (under 60% of the evidence), so Basis never names them the best match. They are listed below."
         : "{phones} has a higher fit ({fit}%), but part of it rests on a provisional score (under 60% of the evidence), so Basis never names it the best match. It is listed below.", {
-        phones: list(locale, result.heldBack.map((r) => fullName(r.phone))),
-        fit: result.heldBack[0].fit,
+        phones: list(locale, provisional.map((r) => fullName(r.phone))),
+        fit: provisional[0].fit,
+      }),
+    });
+  if (weak.length)
+    notes.push({
+      kind: "held-back",
+      text: t(locale, weak.length > 1
+        ? "{phones} have a higher fit (up to {fit}%), but each is too weak in something you called most important: under 60% of the best score among these phones. They are listed below."
+        : "{phones} has a higher fit ({fit}%), but it is too weak in something you called most important ({areas}): under 60% of the best score among these phones. It is listed below.", {
+        phones: list(locale, weak.map((r) => fullName(r.phone))),
+        fit: weak[0].fit,
+        areas: list(locale, weak[0].weakIn.map((l) => l.name)),
       }),
     });
   const twin = others.find((r) => r.fit === best.fit);

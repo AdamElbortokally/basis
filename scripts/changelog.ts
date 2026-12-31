@@ -1,4 +1,4 @@
-// npm run changelog [-- --date YYYY-MM-DD] [--note "What changed in the method"]
+// npm run changelog [-- --date YYYY-MM-DD] [--note "What changed in the method"] [--evidence-note "Why the figures moved"]
 //
 // Compares every phone's computed scores and evidence with the last snapshot
 // (data/changelog-snapshot.json), appends what moved to data/changelog.ts as dated entries,
@@ -6,7 +6,8 @@
 // npm run build: the build fails while the snapshot is out of date (scripts/check-changelog.ts).
 //
 // It reads only the files in the repo, never git, so it works anywhere. --note describes a
-// rubric or scoring change in plain English (it then needs Arabic in lib/i18n-ar.ts).
+// rubric or scoring change in plain English (it then needs Arabic in lib/i18n-ar.ts). --evidence-note does the same for
+// this run's evidence entries, for when the figures alone would mislead (a corrected price is not a price cut).
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,7 +32,8 @@ if (last && date < last) throw new Error(`--date ${date} is before the last entr
 if (!existsSync(SNAPSHOT)) throw new Error("data/changelog-snapshot.json is missing. It is committed; restore it from git rather than starting a new log.");
 const prev: Snapshot = JSON.parse(readFileSync(SNAPSHOT, "utf8"));
 const next = statesOf(phones);
-const entries = diffStates(prev.phones, next, date, note);
+const evidenceNote = arg("--evidence-note");
+const entries = diffStates(prev.phones, next, date, note).map((e) => (e.type === "evidence" && evidenceNote ? { ...e, note: evidenceNote } : e));
 
 if (!entries.length) {
   console.log(`Changelog: no score or evidence changes since ${prev.asOf}.`);

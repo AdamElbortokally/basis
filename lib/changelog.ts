@@ -63,7 +63,7 @@ interface Provenance {
 export type ChangeEntry =
   | (Provenance & { type: "added"; phone: string; name: string; scores: ScoreMove[] })
   | (Provenance & { type: "removed"; phone: string; name: string })
-  | (Provenance & { type: "evidence"; phone: string; name: string; factors: FactorMove[]; scores: ScoreMove[] })
+  | (Provenance & { type: "evidence"; phone: string; name: string; factors: FactorMove[]; scores: ScoreMove[]; /** Why, when the figures alone would mislead (English; translated in lib/i18n-ar.ts). */ note?: string })
   | (Provenance & {
       type: "method";
       /** What changed in the method, in English (translated in lib/i18n-ar.ts). Null when not described. */

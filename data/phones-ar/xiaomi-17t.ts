@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.59 بوصة",
   "200 g":
     "200 غ",
-  "About $870 (12GB / 256GB) — converted from £649, the official UK launch price":
-    "نحو $870 (12GB / 256GB) — محوّلًا من £649، سعر الإطلاق الرسمي في المملكة المتحدة",
-  "No US launch. Xiaomi UK lists £649 for the 12GB / 256GB model (UK launch, 28 May 2026). Converted at 0.74602 GBP per US dollar (European Central Bank reference rate, 2026-05-28). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
-    "لا يوجد إطلاق في الولايات المتحدة. تذكر Xiaomi UK سعر £649 لطراز 12GB / 256GB (الإطلاق البريطاني، 28 مايو 2026). حُوّل بسعر 0.74602 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-05-28). تشمل الأسعار البريطانية ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا بجانب الأسعار الأمريكية.",
+  "About $725 (12GB / 256GB) — converted from £649, the official UK launch price, without the 20% UK tax":
+    "نحو $725 (12GB / 256GB) — محوّلًا من £649، سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Xiaomi UK lists £649 for the 12GB / 256GB model (UK launch, 28 May 2026). Converted at 0.74602 GBP per US dollar (European Central Bank reference rate, 2026-05-28). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£649 becomes £540.83; rate from gov.uk).":
+    "لا يوجد إطلاق في الولايات المتحدة. تذكر Xiaomi UK سعر £649 لطراز 12GB / 256GB (الإطلاق البريطاني، 28 مايو 2026). حُوّل بسعر 0.74602 جنيه إسترليني لكل دولار أمريكي (السعر المرجعي للبنك المركزي الأوروبي، 2026-05-28). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£649 تصبح £540.83؛ والنسبة من gov.uk).",
   "Basis found no US listing from Xiaomi.":
     "لم يجد Basis قائمة أمريكية من Xiaomi.",
   "Xiaomi's global band list includes n71/n77/n78 but check carrier support before importing.":
@@ -136,10 +136,10 @@ export const text: PhoneTextAr = {
     "لم يُقَس بعد",
   "Basis has not adopted a comparable cross-platform on-device AI test.":
     "لم يعتمد Basis بعد اختبارًا قابلًا للمقارنة للذكاء الاصطناعي على الجهاز عبر المنصات.",
-  "About $870 (12GB / 256GB, converted from £649)":
-    "نحو $870 (12GB / 256GB، محوّلًا من £649)",
-  "Converted from the official UK launch price at 0.74602 GBP/USD (ECB, 2026-05-28); includes VAT.":
-    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74602 GBP/USD ‏(ECB، 2026-05-28)؛ شامل ضريبة القيمة المضافة.",
+  "About $725 (12GB / 256GB, converted from £649 without the 20% UK tax)":
+    "نحو $725 (12GB / 256GB، محوّلًا من £649 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from the official UK launch price at 0.74602 GBP/USD (ECB, 2026-05-28); the 20% UK VAT is taken out first (gov.uk).":
+    "محوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74602 GBP/USD ‏(ECB، 2026-05-28)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "A 5× periscope telephoto in a compact phone — GSMArena calls it excellent — plus a stabilised 1/1.55-inch main camera.":
     "عدسة تقريب بيريسكوب 5× في هاتف صغير — ويصفها GSMArena بالممتازة — إضافة إلى كاميرا رئيسية مثبّتة مقاس 1/1.55 بوصة.",
   "The selfie camera lacks autofocus (GSMArena), and there is no independent camera score.":

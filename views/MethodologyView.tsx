@@ -139,7 +139,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         <h3 id="price-classes">{T("One scale everywhere, plus a read among phones at its price")}</h3>
         <p>
           {T(
-            "Every headline score on Basis (a phone's page, cards, the library, comparisons, Best, Find my phone, Ask Basis and the home tour) is on one whole-market scale, so a phone has one number wherever you meet it. A $334 phone is not shown as 7/10 on its own page and 3/10 in a comparison.",
+            "Every headline score on Basis (a phone's page, cards, the library, comparisons, Best, Find my phone, Ask Basis and the home tour) is on one whole-market scale, so a phone has one number wherever you meet it. A $300 phone is not shown as 7/10 on its own page and 3/10 in a comparison.",
           )}
         </p>
         <p>
@@ -217,6 +217,11 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         <p>
           {T(
             "Find my phone ranks with the displayed scores, except that a thinly or partly evidenced area is pulled towards the typical phone (the market median for that area) by how little evidence stands behind it: full trust at 80% coverage and three evidenced factors, in proportion below that. An area with no score at all counts as 0, and an area nobody has evidence for is left out of every phone's fit; if that is all you ask for, Basis says so instead of listing phones. The scores you see are never changed by this, and the % shown is computed from the same counted scores, so it always agrees with the order.",
+          )}
+        </p>
+        <p>
+          {T(
+            "The first phone Find my phone names must also be good at what matters most to you: in every area you gave the highest importance, it must reach at least 60% of the best score among the phones that fit your filters. A phone that does not can still be listed, and the answer says why it is not first. Asking for the cheapest phone goes by price instead.",
           )}
         </p>
       </Step>
@@ -317,7 +322,7 @@ export function MethodologyView({ locale }: { locale: Locale }) {
         <p className="fine-print">
           {rich(
             locale,
-            "Value compares a phone with what its US launch price typically buys, not with how cheap it is. When a phone had no US launch, Basis uses the brand's own official launch price in another currency (never a store price), converts it at a stated, dated rate and labels it “converted”. Read Value next to the other scores rather than as a verdict on its own. See also the {sources}.",
+            "Value compares a phone with what its US launch price typically buys, not with how cheap it is. When a phone had no US launch, Basis uses the brand's own official launch price in another currency (never a store price), converts it at a stated, dated rate and labels it “converted”. US launch prices exclude sales tax and UK prices include 20% VAT, so the VAT is taken out of a UK price before it is converted; the phone's page still shows the full UK price. Prices from other countries are converted as announced, because Basis has not confirmed how much tax is in each of them. Read Value next to the other scores rather than as a verdict on its own. See also the {sources}.",
             {
               sources: (
                 <a className="text-link" href={href(locale, "/sources/")}>

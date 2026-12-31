@@ -6,10 +6,10 @@ export const text: PhoneTextAr = {
     "6.71 بوصة",
   "219 g":
     "219 غ",
-  "About $1,478 (UK model) — converted from £1,099.99, the official UK launch price":
-    "نحو $1,478 (الطراز البريطاني) — محوّلًا من £1,099.99، سعر الإطلاق الرسمي في المملكة المتحدة",
-  "No US launch. Honor's UK launch release (8 January 2026) gives £1,099.99; Honor UK lists a single 12GB + 512GB model. Converted at 0.74407 GBP per US dollar (European Central Bank reference rates, 2026-01-08). UK prices include VAT; US launch prices exclude sales tax, so this reads somewhat high next to US prices.":
-    "لا يوجد إطلاق في الولايات المتحدة. يذكر بيان إطلاق Honor في المملكة المتحدة (8 يناير 2026) سعر £1,099.99؛ وتذكر Honor UK طرازًا واحدًا 12GB + 512GB. حُوّل بسعر 0.74407 جنيه إسترليني لكل دولار أمريكي (الأسعار المرجعية للبنك المركزي الأوروبي، 2026-01-08). تشمل الأسعار البريطانية ضريبة القيمة المضافة؛ بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يبدو هذا أعلى قليلًا بجانب الأسعار الأمريكية.",
+  "About $1,232 (UK model) — converted from £1,099.99, the official UK launch price, without the 20% UK tax":
+    "نحو $1,232 (الطراز البريطاني) — محوّلًا من £1,099.99، سعر الإطلاق الرسمي في المملكة المتحدة، دون ضريبة المملكة المتحدة 20%",
+  "No US launch. Honor's UK launch release (8 January 2026) gives £1,099.99; Honor UK lists a single 12GB + 512GB model. Converted at 0.74407 GBP per US dollar (European Central Bank reference rates, 2026-01-08). UK prices include 20% VAT and US launch prices exclude sales tax, so Basis takes the VAT out before converting (£1,099.99 becomes £916.66; rate from gov.uk).":
+    "لا يوجد إطلاق في الولايات المتحدة. يذكر بيان إطلاق Honor في المملكة المتحدة (8 يناير 2026) سعر £1,099.99؛ وتذكر Honor UK طرازًا واحدًا 12GB + 512GB. حُوّل بسعر 0.74407 جنيه إسترليني لكل دولار أمريكي (الأسعار المرجعية للبنك المركزي الأوروبي، 2026-01-08). تشمل الأسعار البريطانية ضريبة القيمة المضافة 20%، بينما لا تشمل أسعار الإطلاق الأمريكية ضريبة المبيعات، لذا يخصم Basis هذه الضريبة قبل التحويل (£1,099.99 تصبح £916.66؛ والنسبة من gov.uk).",
   "Basis found no US listing from Honor.":
     "لم يجد Basis قائمة أمريكية من Honor.",
   "Not confirmed by Basis sources.":
@@ -128,10 +128,10 @@ export const text: PhoneTextAr = {
     "4,000 nits (ذروة على نافذة 20%)",
   "Honor's overview page lists 4,000 nits at a 20% window; its 6,000-nit HDR peak is above Basis's 4,500-nit scale and is not used. The spec sheet gives 1,800 nits global peak.":
     "تذكر صفحة النظرة العامة من Honor ‏4,000 nits على نافذة 20%؛ أما ذروة HDR البالغة 6,000 nits فتتجاوز مقياس Basis البالغ 4,500 nits ولا تُستخدم. وتذكر ورقة المواصفات 1,800 nits ذروة شاملة.",
-  "About $1,478 (UK model, converted from £1,099.99)":
-    "نحو $1,478 (الطراز البريطاني، محوّلًا من £1,099.99)",
-  "Converted from the official UK launch price at 0.74407 GBP/USD (ECB, 2026-01-08); includes VAT.":
-    "حُوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74407 جنيه/دولار (البنك المركزي الأوروبي، 2026-01-08)؛ يشمل ضريبة القيمة المضافة.",
+  "About $1,232 (UK model, converted from £1,099.99 without the 20% UK tax)":
+    "نحو $1,232 (الطراز البريطاني، محوّلًا من £1,099.99 دون ضريبة المملكة المتحدة 20%)",
+  "Converted from the official UK launch price at 0.74407 GBP/USD (ECB, 2026-01-08); the 20% UK VAT is taken out first (gov.uk).":
+    "حُوّل من سعر الإطلاق الرسمي في المملكة المتحدة بسعر 0.74407 جنيه/دولار (البنك المركزي الأوروبي، 2026-01-08)؛ بعد خصم ضريبة القيمة المضافة البريطانية 20% أولًا (gov.uk).",
   "A 1/1.3-inch main camera, a 200MP 3.7x periscope and a 50MP ultra-wide, scored 164 by DXOMARK.":
     "كاميرا رئيسية مقاس 1/1.3 بوصة، وبيريسكوب 200MP بتقريب 3.7x، وواسعة جدًا 50MP، وحصلت على 164 من DXOMARK.",
   "50MP 1/1.3\" main, 200MP 3.7x telephoto, 50MP ultra-wide":
