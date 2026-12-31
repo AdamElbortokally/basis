@@ -184,7 +184,7 @@ export const text: PhoneTextAr = {
     "الرسائل والمكالمات والخرائط",
   "Offline media on a microSD card":
     "وسائط دون اتصال على بطاقة microSD",
-  "The best measured battery life of the budget phones on Basis.":
+  "Long battery life for a budget phone: 16:48h in GSMArena's Active Use test.":
     "عمر بطارية طويل لهاتف اقتصادي: 16:48 ساعة في اختبار الاستخدام النشط من GSMArena.",
   "No wireless charging listed, and Motorola says the in-box charger varies by market.":
     "لا يوجد شحن لاسلكي مذكور، وتقول Motorola إن الشاحن في العلبة يختلف حسب السوق.",
