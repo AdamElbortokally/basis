@@ -386,7 +386,7 @@ const phone: PhoneData = {
       limitations: "4GB RAM, a 2,100 multi-core score, a 720p panel (GSMArena) and no written update commitment from Motorola that Basis could verify.",
     },
     battery: {
-      summary: "The best measured battery life of the budget phones on Basis.",
+      summary: "Long battery life for a budget phone: 16:48h in GSMArena's Active Use test.",
       chain: {
         spec: "5,200mAh typical, 30W TurboPower",
         hardware: "Large battery with a frugal 720p display and 6nm chip",
